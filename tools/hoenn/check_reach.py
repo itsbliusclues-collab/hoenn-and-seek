@@ -47,6 +47,37 @@ STEPS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 KINDS = ("object_events", "bg_events", "coord_events")
 
 
+_MAP_BY_ID = None
+
+
+def neighbour_cells(map_id):
+    """The cells of a connected map (by its MAP_ constant), or None if its layout isn't known."""
+    global _MAP_BY_ID
+    if _MAP_BY_ID is None:
+        _MAP_BY_ID = {}
+        for d in os.listdir(os.path.join(ROOT, "data/maps")):
+            f = os.path.join(ROOT, "data/maps", d, "map.json")
+            if os.path.exists(f):
+                j = json.load(open(f))
+                _MAP_BY_ID[j.get("id")] = j.get("layout")
+    layout = _MAP_BY_ID.get(map_id)
+    return F.grid(layout) if layout in F.LAYOUTS else None
+
+
+def open_across(other, d, offset, x, y):
+    """Is the tile on the other side of a map connection open? (Since Dec 7: OFFICER JENNY's
+    ROUTE 40 seller stood in a strip that only met the map's top edge, where the TRAINER HILL
+    courtyard above is solid rock, and the check counted that edge as a way in.)"""
+    if other is None:
+        return True
+    ow = max(a for a, _ in other) + 1
+    oh = max(b for _, b in other) + 1
+    t = {"up": (x - offset, oh - 1), "down": (x - offset, 0),
+         "left": (ow - 1, y - offset), "right": (0, y - offset)}[d]
+    c = other.get(t)
+    return c is not None and not c[0]
+
+
 def key(kind, e):
     return (kind, int(e["x"]), int(e["y"]), str(e.get("script", "")), str(e.get("graphics_id", "")))
 
@@ -65,9 +96,11 @@ def reachable(cells, m):
     h = max(y for _, y in cells) + 1
     for c in m.get("connections") or []:
         d = c["direction"]
+        other = neighbour_cells(c["map"])
         todo += [(x, y) for (x, y), v in cells.items() if not v[0] and
                  ((d == "up" and y == 0) or (d == "down" and y == h - 1) or
-                  (d == "left" and x == 0) or (d == "right" and x == w - 1))]
+                  (d == "left" and x == 0) or (d == "right" and x == w - 1))
+                 and open_across(other, d, int(c.get("offset", 0)), x, y)]
     seen = set()
     while todo:
         p = todo.pop()
