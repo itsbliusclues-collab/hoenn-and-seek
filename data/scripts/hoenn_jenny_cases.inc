@@ -339,10 +339,10 @@ HoennSeek_Text_Jenny_MEDICINE_Wait::
 	.string "It's OFFICER JENNY. Quiet port,\nOLIVINE. Too quiet. Come back once\lyou've earned a few more BADGES,\land I may have work for you.$"
 
 HoennSeek_Text_Jenny_MEDICINE_Brief::
-	.string "{PLAYER}! Good timing. You've heard\nthe LIGHTHOUSE's AMPHAROS is sick?\pSomeone on the path to ROUTE 40's\nbeach is selling “SECRETPOTION” to\lworried TRAINERS. The real one\lonly comes from\lCIANWOOD's PHARMACY.\pI tested a bottle. Sugar water.\nI'd bet my badge it's ROCKET\lagain. Go and shut that\lstall down.$"
+	.string "{PLAYER}! Good timing. You've heard\nthe LIGHTHOUSE's AMPHAROS is sick?\pSomeone on ROUTE 40's beach is\nselling “SECRETPOTION” to worried\lTRAINERS. The real one only comes\lfrom CIANWOOD's PHARMACY.\pI tested a bottle. Sugar water.\nI'd bet my badge it's ROCKET\lagain. Go and shut that\lstall down.$"
 
 HoennSeek_Text_Jenny_MEDICINE_Remind::
-	.string "The fake SECRETPOTION seller is on\nROUTE 40, on the path down to the\lbeach, just west of here.$"
+	.string "The fake SECRETPOTION seller is on\nROUTE 40's beach, by the gate at\lits west end.$"
 
 HoennSeek_Text_Jenny_MEDICINE_Lead::
 	.string "SECRETPOTION! Cures anything! Only\n5,000 a bottle!\pNo refunds! ...Wait, why are you\nlooking at me like that?$"

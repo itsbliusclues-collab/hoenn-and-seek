@@ -307,10 +307,10 @@
     {
       "local_id": "LOCALID_HOENN_JENNY_LEAD_MEDICINE",
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M_HNS",
-      "x": 15,
-      "y": 8,
+      "x": 10,
+      "y": 16,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
