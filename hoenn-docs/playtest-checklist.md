@@ -1170,3 +1170,7 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Talk to a few scenery Pokémon twice: the second box names the species (256 descriptions changed).
 - [ ] The cruise MEOWTH, GOLDENROD's standoff (ARCANINE, KOFFING) and SOOTOPOLIS's VIGOROTH now show a sound box, then a description.
 - [ ] Phone calls from BRENDAN/MAY read right for who their dads are (BIRCH, NORMAN), and say BILL lives in GOLDENROD.
+
+- **Dec 7 follow-ups:**
+  - [ ] CIANWOOD's hilltop lady reacts to a CLEAR BELL and to a TIDAL BELL on both story paths.
+  - [ ] A POKéMON CENTER hint NPC (Cherrygrove's gentleman, for example) eventually gives the morning/evening hours tip.

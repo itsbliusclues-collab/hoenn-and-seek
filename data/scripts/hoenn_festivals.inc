@@ -173,8 +173,9 @@ HoennSeek_Text_FestivalShopper:
 	.string "Don't tell my dentist.$"
 
 HoennSeek_Text_FestivalDancer:
-	.string "Welcome! On FRIDAYS, from 6 PM, we\n"
-	.string "dance out here under the lanterns.\p"
+	.string "Welcome! On FRIDAY evenings, we\n"
+	.string "dance out here under the lanterns\l"
+	.string "until dawn.\p"
 	.string "Every POKéMON that watches feels\n"
 	.string "a little closer to its trainer.$"
 
@@ -188,7 +189,7 @@ HoennSeek_Text_FestivalDancerAgain:
 
 HoennSeek_Text_FestivalDancerDone:
 	.string "The dance is over for tonight.\n"
-	.string "We'll be back next FRIDAY at 6 PM.$"
+	.string "We'll be back next FRIDAY evening.$"
 
 HoennSeek_Text_FestivalDancerSide:
 	.string "One, two, turn… One, two, turn…\p"
@@ -220,7 +221,7 @@ HoennSeek_Text_FestivalFishmonger:
 
 HoennSeek_Text_FestivalFishmongerBye:
 	.string "Market's on TUESDAYS, THURSDAYS and\n"
-	.string "SATURDAYS, six to ten in the morning!$"
+	.string "SATURDAYS, in the morning!$"
 
 HoennSeek_Text_FestivalFishmongerClosed:
 	.string "Sold out! The fish market closes\n"

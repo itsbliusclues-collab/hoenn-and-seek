@@ -621,3 +621,23 @@ Only the rules above (`…`, weekday capitals, okay, CHAMPION, WEEKDAY FAMILY) c
 
 - Before: `"They say you beat RED himself.\\nI don't care! Battle me anyway!",`
 - After: `"They say you beat LANCE himself.\\nI don't care! Battle me anyway!",`
+
+## Follow-ups (Dec 7, Aidan)
+
+### CIANWOOD's bell lady (`data/maps/CianwoodHouse1_hns/scripts.inc`, HnS's hermit)
+
+- She reacts to whichever bell you carry, CLEAR BELL first, on either story path. Before, the LUGIA path only ever checked the TIDAL BELL, though the TIN TOWER sage hands out the CLEAR BELL on that path too (part 35b).
+- Her lines were reworded:
+  - item names are in capitals (CLEAR BELL, TIDAL BELL);
+  - `…` replaces `...`;
+  - the intro says what she was after (both sets of bells) instead of "I tried to reach the tower and dive into the ocean";
+  - "on this beach" became "up here", since her house is on the hilltop;
+  - the bell stories no longer repeat "just like the ones at the waterfall basin".
+
+### Times of day
+
+- The hour has been taken out of every event line:
+  - 8 hint and rumor lines, 6 journal when-lines and the journal generator's evening text;
+  - the ECRUTEAK dance and SLATEPORT fish market texts, their two radio lines, and ETHAN/LYRA's CERULEAN line.
+- These lines now say "in the evening", "in the morning", "until evening" or "from evening until dawn".
+- A new tip, `TIP_TIMES`, gives the starting hours ("Morning starts at 6 AM and the day at 10 AM. Evening starts at 6 PM, but it's short: night falls at 7 PM."). Ten POKéMON CENTER hint NPCs across the three regions say it.
