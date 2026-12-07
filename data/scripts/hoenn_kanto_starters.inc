@@ -454,6 +454,7 @@ HoennSeek_EventScript_Route6Squirtle::
 	release
 	end
 HoennSeek_EventScript_Route6SquirtleAfter:
+	msgbox HoennSeek_Text_SquadDiggingSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_SquadBackAtPond, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -770,8 +771,8 @@ HoennSeek_Text_SquadDigging::
 	.string "soft ground by the pond.$"
 
 HoennSeek_Text_SquadBackAtPond::
-	.string "Squirt! It's back to playing\n"
-	.string "by the pond. It salutes you!$"
+	.string "SQUIRTLE is back to playing by\n"
+	.string "the pond. It salutes you!$"
 
 HoennSeek_Text_HideoutLaugh::
 	.string "Squirt squirt squirt!\p"

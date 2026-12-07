@@ -1139,10 +1139,10 @@ HoennSeek_Text_Hint_RumorMasquerainAfter::
 	.string "Somebody caught a MASQUERAIN in\nthe rain! I knew those rainy days\lwere worth it.$"
 
 HoennSeek_Text_Hint_RumorLaprasBefore::
-	.string "Every Friday, a LAPRAS is said to\nsing deep down in UNION CAVE.$"
+	.string "Every FRIDAY, a LAPRAS is said to\nsing deep down in UNION CAVE.$"
 
 HoennSeek_Text_Hint_RumorLaprasAfter::
-	.string "Somebody met UNION CAVE's Friday\nLAPRAS! Its song is real\lafter all.$"
+	.string "Somebody met UNION CAVE's FRIDAY\nLAPRAS! Its song is real\lafter all.$"
 
 HoennSeek_Text_Hint_RumorRaltsBefore::
 	.string "They say the only RALTS in HOENN\nlives on ROUTE 102, with a\lGARDEVOIR watching over it.\pIt won't let just anyone near.$"
@@ -1199,10 +1199,10 @@ HoennSeek_Text_Hint_RumorTropiusAfter::
 	.string "Somebody found the hidden orchard\non ROUTE 119! Its tree drops rare\lfruit every day.$"
 
 HoennSeek_Text_Hint_RumorFeudBefore::
-	.string "They say a ZANGOOSE and a SEVIPER\nfight on the lake island on ROUTE\l114, every Sunday night.$"
+	.string "They say a ZANGOOSE and a SEVIPER\nfight on the lake island on ROUTE\l114, every SUNDAY night.$"
 
 HoennSeek_Text_Hint_RumorFeudAfter::
-	.string "Somebody broke up the Sunday fight\non ROUTE 114's island! They'll be\lback next week, though.$"
+	.string "Somebody broke up the SUNDAY fight\non ROUTE 114's island! They'll be\lback next week, though.$"
 
 HoennSeek_Text_Hint_RumorAbsolBefore::
 	.string "They say a white POKéMON stands\nover ROUTE 120 on stormy nights.\lNobody's ever caught it.$"
@@ -1223,7 +1223,7 @@ HoennSeek_Text_Hint_RumorChimechoAfter::
 	.string "Somebody followed the chimes on\nMT. PYRE's summit and found a\lCHIMECHO singing!$"
 
 HoennSeek_Text_Hint_RumorChorusBefore::
-	.string "They say a flock sings on a hidden\ncliff above METEOR FALLS, but only\lon SATURDAYS.$"
+	.string "They say a flock sings on a hidden\ncliff above METEOR FALLS, but only\lon SATURDAY mornings.$"
 
 HoennSeek_Text_Hint_RumorChorusAfter::
 	.string "Somebody watched the ALTARIA\nchorus above METEOR FALLS without\lscaring the flock!$"
@@ -1316,7 +1316,7 @@ HoennSeek_Text_Hint_RumorTauros_StampedeBefore::
 	.string "Hear that rumbling? MONDAY\nmornings, a TAUROS herd stampedes\lacross the highland above\lthe MOUNTAIN.\pEach bull keeps to its own lane.\nThe wardens say the herd's leader\lis no KANTO TAUROS at all!$"
 
 HoennSeek_Text_Hint_RumorTauros_StampedeAfter::
-	.string "Somebody caught the TAUROS herd's\nlead bull! Funny thing is, there's\la new one leading them every\lfew weeks.$"
+	.string "Somebody caught the TAUROS herd's\nlead bull! Funny thing is, there's\la new one leading them every week.$"
 
 HoennSeek_Text_Hint_RumorSeafoam_TitansBefore::
 	.string "Some days the fog over these\nwaters is so thick, I can't see my\lown float.\pGrandpa said the right ORB would\nturn that fog into a storm, and\lwake whatever sleeps under the\lSEAFOAM ISLANDS.$"
@@ -1343,7 +1343,7 @@ HoennSeek_Text_Hint_RumorMew_BlurAfter::
 	.string "Someone's been picking up the\nscraps that pink blur drops. I bet\lthey'd make a map!$"
 
 HoennSeek_Text_Hint_RumorCelebi_MemoryBefore::
-	.string "You caught the forest's time\ntraveller? Take it down ROUTE 22\lwith it following you, healthy\land happy.\pThey say it remembers that road,\nand a boy who stood on it with\lhis father.$"
+	.string "You caught the forest's time\ntraveler? Take it down ROUTE 22\lwith it following you, healthy\land happy.\pThey say it remembers that road,\nand a boy who stood on it with\lhis father.$"
 
 HoennSeek_Text_Hint_RumorCelebi_MemoryAfter::
 	.string "Someone saw a white flash on ROUTE\n22 and a man in a black suit,\lstanding where nobody was a\lsecond later.$"
@@ -1418,7 +1418,7 @@ HoennSeek_Text_Hint_LineTipDaycare::
 	.string "The DAY-CARE couple on ROUTE 34\nwill raise two POKéMON for you.\pLeave two that get along, and one\nday they may find an EGG!$"
 
 HoennSeek_Text_Hint_LineTipBugContest::
-	.string "The BUG-CATCHING CONTEST in\nJOHTO's NATIONAL PARK runs\levery day.\pCatch the best BUG POKéMON you can\nfind and you might win a prize!$"
+	.string "The BUG-CATCHING CONTEST in\nJOHTO's NATIONAL PARK runs on\lTUESDAYS, THURSDAYS and SATURDAYS.\pCatch the best BUG POKéMON you can\nfind and you might win a prize!$"
 
 HoennSeek_Text_Hint_LineTipClock::
 	.string "Did you know? The clock on the\nwall in any POKéMON CENTER lets\lyou set the day and the time.$"
@@ -1505,7 +1505,7 @@ HoennSeek_Text_Hint_LineStoryAideTotodile::
 	.string "The PROF. is writing about a\nFERALIGATR in the LAKE OF RAGE.\pIt raises its TOTODILE in the\nsouth cove. Have you seen them?$"
 
 HoennSeek_Text_Hint_LineStoryBillGarden::
-	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the overlook!$"
+	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the cape's overlook!$"
 
 HoennSeek_Text_Hint_LineStoryCeruleanCharmander::
 	.string "The NURSE keeps looking out at\nthe rain.\pShe saw a CHARMANDER by NUGGET\nBRIDGE at dusk, around six.\pIt was waiting in the rain. Its\nflame was so small…$"
@@ -1562,22 +1562,22 @@ HoennSeek_Text_Hint_LineStoryFeebas::
 	.string "Nobody looks twice at the fish in\nthat little pond up the route.\pGrandpa says it only bites after\ndark, and only on an OLD ROD.$"
 
 HoennSeek_Text_Hint_LineStoryFeud::
-	.string "Every Sunday night, same island on\nROUTE 114's lake, same fight.\pZANGOOSE and SEVIPER. Surf out\nthere if you dare!$"
+	.string "Every SUNDAY night, same island on\nROUTE 114's lake, same fight.\pZANGOOSE and SEVIPER. Surf out\nthere if you dare!$"
 
 HoennSeek_Text_Hint_LineStoryAbsol::
 	.string "The white one stands on the cliff\nwhen the storm rolls in.\pOn ROUTE 120, up on the ridge\nbetween the paths. Only on the\lstormy nights, mind you.$"
 
 HoennSeek_Text_Hint_LineStoryWailord::
-	.string "There's a WAILORD asleep in the\nrocks off ROUTE 131. Been there\lsince spring.\pIt's always listening for its\nlittle ones. Saturday mornings, it\lnearly wakes up.$"
+	.string "There's a WAILORD asleep in the\nrocks off ROUTE 131. Been there\lsince spring.\pIt's always listening for its\nlittle ones. SATURDAY mornings, it\lnearly wakes up.$"
 
 HoennSeek_Text_Hint_LineStoryChimecho::
 	.string "On still nights, the chimes up\nhere ring by themselves.\pFollow the sound between the\ngraves, if you're brave enough.$"
 
 HoennSeek_Text_Hint_LineStoryChorus::
-	.string "Saturday mornings, you can hear\nsinging from the top of METEOR\lFALLS. ALTARIA, I'd bet.\pThere's a way up past the first\nwaterfall. Keep your head down\lbehind the rocks!$"
+	.string "SATURDAY mornings, you can hear\nsinging from the top of METEOR\lFALLS. ALTARIA, I'd bet.\pThere's a way up past the first\nwaterfall. Keep your head down\lbehind the rocks!$"
 
 HoennSeek_Text_Hint_LineStoryBagon::
-	.string "A BAGON lives deep in METEOR\nFALLS. Every morning it jumps off\la ledge, trying to fly.\pIt's been doing it since sunrise\nfor weeks. It never gives up!$"
+	.string "A BAGON lives deep in METEOR\nFALLS. Every morning it jumps off\la ledge, trying to fly.\pIt's been at it every morning for\nweeks. It never gives up!$"
 
 HoennSeek_Text_Hint_LineStoryMetagross::
 	.string "My husband stays at METEOR FALLS\novernight. He says the meteorite\lpieces glow in STEVEN's cave.\pOnce a week, METANG gather around\nthe glow. He's sure something\lhappens then!$"
@@ -1667,7 +1667,7 @@ HoennSeek_Text_Hint_LineStoryLugiaSurfaced::
 	.string "You saw it too? Something huge and\nsilver, singing off the ridge on\lROUTE 41!\pIt dove for the WHIRL ISLANDS.\nThey say the islands keep a\lchamber nobody can find until the\lsea lets them.$"
 
 HoennSeek_Text_Hint_LineStoryWishMonday::
-	.string "Three wishes on three falling\nstars? Then the old story says the\lwhite rock at MT. MOON\lwill answer.\pBut only on the night the CLEFAIRY\ndance there. That's Monday night,\lin my day.$"
+	.string "Three wishes on three falling\nstars? Then the old story says the\lwhite rock at MT. MOON\lwill answer.\pBut only on the night the CLEFAIRY\ndance there. That's MONDAY night,\lin my day.$"
 
 HoennSeek_Text_Hint_LineStoryWishes::
 	.string "When I was a boy, we wished on\nfalling stars in three places:\lwhere the stars fell, where people\lwatch them, and where the moon\lcomes closest.\pMETEOR FALLS, this very SPACE\nCENTER at night… and the third is\la hollow somewhere in JOHTO that\lonly the bears know.$"
@@ -1688,7 +1688,7 @@ HoennSeek_Text_Hint_LineStoryP10AquaArchie::
 	.string "ARCHIE told us about you. He said\nyou battle like a tidal wave.\pComing from him, that's the nicest\nthing anyone's ever been called.$"
 
 HoennSeek_Text_Hint_LineStoryP10AquaKyogre::
-	.string "You caught KYOGRE? The one we\ntried to wake?\p...Take good care of it. And keep\nit away from ARCHIE. He\lgets emotional.$"
+	.string "You caught KYOGRE? The one we\ntried to wake?\p…Take good care of it. And keep it\naway from ARCHIE. He\lgets emotional.$"
 
 HoennSeek_Text_Hint_LineStoryP10MagmaMaxie::
 	.string "MAXIE came up last week with your\nname in his notebook.\pHe underlined it twice. He only\ndoes that for eruptions.$"
@@ -1703,7 +1703,7 @@ HoennSeek_Text_Hint_LineStoryP10SootoRayquaza::
 	.string "They say RAYQUAZA came down and\nstopped the giants. And that you\lwent up and met it.\pTell it the city's nearly fixed.\nIt might want to know.$"
 
 HoennSeek_Text_Hint_LineStoryFestivalMarket::
-	.string "On weekends a travelling merchant\nsets up outside the DEPT. STORE.\lLenses, bells, snacks from\lKALOS... I always spend too much!$"
+	.string "On weekends a traveling merchant\nsets up outside the DEPT. STORE.\lLenses, bells, snacks from KALOS…\lI always spend too much!$"
 
 HoennSeek_Text_Hint_LineStoryFestivalDance::
 	.string "On FRIDAY evenings the KIMONO\nGIRLS dance outside the theater.\lMy POKéMON love watching them.$"

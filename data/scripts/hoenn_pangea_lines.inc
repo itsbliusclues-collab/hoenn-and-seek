@@ -2,622 +2,622 @@
 @ What talking to a Pangea Pokémon says: one line per vignette (src/hoenn_pangea_behaviour_b.c).
 
 HoennSeek_Text_Pangea_Caverns_MEWTWO::
-	.string "MEWTWO pads about, curious\nabout everything.$"
+	.string "MEWTWO wanders the caverns alone.\nIt knows you're here.$"
 
 HoennSeek_Text_Pangea_Caverns_BELDUM_BONSLY_METANG::
-	.string "METAGROSS keeps looking back to\ncheck nobody's been left behind.$"
+	.string "METANG floats ahead with a BELDUM\nin tow. METAGROSS hums nearby.$"
 
 HoennSeek_Text_Pangea_Caverns_BELDUM_BONSLY_SUDOWOODO::
-	.string "A family out for a walk, with\nSUDOWOODO in front.$"
+	.string "The SUDOWOODO walk the cave with\ntheir BONSLY, pretending to\lbe trees.$"
 
 HoennSeek_Text_Pangea_Caverns_WHISMUR_WYNAUT_LOUDRED::
-	.string "EXPLOUD leads the way. The little\nones do their best to keep up.$"
+	.string "LOUDRED and EXPLOUD are trying to\nwhisper for WHISMUR's sake. It\lisn't working.$"
 
 HoennSeek_Text_Pangea_Caverns_WHISMUR_WYNAUT_WOBBUFFET::
-	.string "Wherever WOBBUFFET goes, the\nlittle ones go too.$"
+	.string "The WYNAUT bounce after WOBBUFFET,\nsaluting everything they pass.$"
 
 HoennSeek_Text_Pangea_Caverns_DUNSPARCE_SABLEYE_MAWILE_DUNSPARCE::
-	.string "DUNSPARCE is nibbling at the\ngrass, quite at ease.$"
+	.string "The DUNSPARCE chew at the soft\nrock, their little wings buzzing.$"
 
 HoennSeek_Text_Pangea_Caverns_DUNSPARCE_SABLEYE_MAWILE_SABLEYE::
-	.string "SABLEYE sniffs the air, then goes\nback to exploring.$"
+	.string "The SABLEYE poke around for gems.\nTheir eyes glint in the dark.$"
 
 HoennSeek_Text_Pangea_Caverns_DUNSPARCE_SABLEYE_MAWILE_MAWILE::
-	.string "MAWILE is in no hurry to\nbe anywhere.$"
+	.string "The MAWILE stroll about, their big\njaws swinging behind them.$"
 
 HoennSeek_Text_Pangea_Caverns_DIGLETT_GEODUDE_DIGLETT::
-	.string "Something keeps popping up out of\nthe ground.$"
+	.string "DIGLETT and DUGTRIO keep popping\nup out of the floor, then ducking\lback down.$"
 
 HoennSeek_Text_Pangea_Caverns_DIGLETT_GEODUDE_GRAVELER::
-	.string "A family out for a walk, with\nGOLEM in front.$"
+	.string "GRAVELER rolls in front, the\nGEODUDE clatter behind, and GOLEM\lbrings up the rear.$"
 
 HoennSeek_Text_Pangea_Caverns_ONIX_ARON_STEELIX::
-	.string "STEELIX leads the way. The little\nones do their best to keep up.$"
+	.string "STEELIX grinds through the dark\nwith a young ONIX close behind.$"
 
 HoennSeek_Text_Pangea_Caverns_ONIX_ARON_LAIRON::
-	.string "Wherever AGGRON goes, the little\nones go too.$"
+	.string "LAIRON lead the ARON to a vein of\niron. AGGRON keeps watch.$"
 
 HoennSeek_Text_Pangea_Caverns_ZUBAT_NOSEPASS_ZUBAT::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "ZUBAT, GOLBAT and CROBAT flit from\nledge to ledge, ears turned\ltoward you.$"
 
 HoennSeek_Text_Pangea_Caverns_ZUBAT_NOSEPASS_PROBOPASS::
-	.string "Wherever PROBOPASS goes, the\nlittle ones go too.$"
+	.string "The NOSEPASS march behind\nPROBOPASS, every nose pointing the\lsame way.$"
 
 HoennSeek_Text_Pangea_Caverns_PARAS_NINCADA_PARASECT::
-	.string "PARASECT keeps looking back to\ncheck nobody's been left behind.$"
+	.string "PARASECT nibbles at the cave moss\nwhile little PARAS copies it.$"
 
 HoennSeek_Text_Pangea_Caverns_PARAS_NINCADA_NINCADA::
-	.string "NINJASK watches from up high,\nready to take off.$"
+	.string "NINJASK zip overhead. Below,\nNINCADA digs and SHEDINJA\ljust floats.$"
 
 HoennSeek_Text_Pangea_Deep_FOSSIL_POOL_RELICANTH_OMANYTE::
-	.string "OMASTAR is in no hurry to\nbe anywhere.$"
+	.string "OMANYTE and OMASTAR crawl along\nthe sand, as they did long ago.$"
 
 HoennSeek_Text_Pangea_Deep_FOSSIL_POOL_RELICANTH_KABUTO::
-	.string "KABUTOPS pads about, curious\nabout everything.$"
+	.string "The KABUTO scuttle across the\nseabed. The KABUTOPS stay close.$"
 
 HoennSeek_Text_Pangea_Deep_FOSSIL_POOL_RELICANTH_RELICANTH::
-	.string "RELICANTH sniffs the air, then\ngoes back to exploring.$"
+	.string "RELICANTH drifts over the old\nseabed, unchanged for a hundred\lmillion years.$"
 
 HoennSeek_Text_Pangea_Deep_REMORAID::
-	.string "OCTILLERY is in no hurry to\nbe anywhere.$"
+	.string "The REMORAID shoot about the dark\nwater. OCTILLERY lurk in\lthe rocks.$"
 
 HoennSeek_Text_Pangea_Deep_HORSEA_CHINCHOU_HORSEA::
-	.string "KINGDRA pads about, curious\nabout everything.$"
+	.string "HORSEA, SEADRA and KINGDRA drift\nthrough the kelp in the dark.$"
 
 HoennSeek_Text_Pangea_Deep_HORSEA_CHINCHOU_CHINCHOU::
-	.string "LANTURN sniffs the air, then goes\nback to exploring.$"
+	.string "The CHINCHOU and LANTURN light up\nthe seabed like a string of lamps.$"
 
 HoennSeek_Text_Pangea_Deep_REEF_CLAMPERL_CORSOLA::
-	.string "CORSOLA is in no hurry to\nbe anywhere.$"
+	.string "CORSOLA rests by the reef, its\nbranches swaying in the current.$"
 
 HoennSeek_Text_Pangea_Deep_REEF_CLAMPERL_LUVDISC::
-	.string "LUVDISC pads about, curious\nabout everything.$"
+	.string "The LUVDISC dart about in pairs,\nnever far apart.$"
 
 HoennSeek_Text_Pangea_Deep_REEF_CLAMPERL_CLAMPERL::
-	.string "HUNTAIL sniffs the air, then goes\nback to exploring.$"
+	.string "HUNTAIL and GOREBYSS circle the\nCLAMPERL, keeping an eye on\ltheir pearls.$"
 
 HoennSeek_Text_Pangea_Deep_LUGIA::
-	.string "LUGIA pads about, curious\nabout everything.$"
+	.string "LUGIA glides through the deep,\nslow and silent.$"
 
 HoennSeek_Text_Pangea_Deep_KYOGRE::
-	.string "KYOGRE sniffs the air, then goes\nback to exploring.$"
+	.string "KYOGRE drifts in the deepest\nwater. The whole sea seems to\lbreathe with it.$"
 
 HoennSeek_Text_Pangea_Dunes_LUNATONE_AND_SOLROCK_BALTOY_LUNATONE::
-	.string "LUNATONE pads about, curious\nabout everything.$"
+	.string "LUNATONE drifts over the dunes,\nglowing faintly.$"
 
 HoennSeek_Text_Pangea_Dunes_LUNATONE_AND_SOLROCK_BALTOY_SOLROCK::
-	.string "SOLROCK sniffs the air, then goes\nback to exploring.$"
+	.string "SOLROCK spins slowly over the\nsand. The air around it shimmers.$"
 
 HoennSeek_Text_Pangea_Dunes_LUNATONE_AND_SOLROCK_BALTOY_CLAYDOL::
-	.string "A family out for a walk, with\nCLAYDOL in front.$"
+	.string "The BALTOY spin along behind\nCLAYDOL in a wobbly line.$"
 
 HoennSeek_Text_Pangea_Dunes_SANDSHREW_TRAPINCH_SANDSLASH::
-	.string "A family out for a walk, with\nSANDSLASH in front.$"
+	.string "SANDSLASH digs for water, and\nSANDSHREW digs right where\lit does.$"
 
 HoennSeek_Text_Pangea_Dunes_SANDSHREW_TRAPINCH_TRAPINCH::
-	.string "Something keeps popping up out of\nthe ground.$"
+	.string "TRAPINCH pop up out of the sand.\nVIBRAVA and FLYGON hum overhead.$"
 
 HoennSeek_Text_Pangea_Dunes_CUBONE_GLIGAR_MAROWAK::
-	.string "MAROWAK leads the way. The little\nones do their best to keep up.$"
+	.string "The MAROWAK walk with a CUBONE\nbetween them, bones held high.$"
 
 HoennSeek_Text_Pangea_Dunes_CUBONE_GLIGAR_GLIGAR::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "GLIGAR and GLISCOR glide from rock\nto rock on the hot wind.$"
 
 HoennSeek_Text_Pangea_Dunes_EKANS_RHYHORN_ARBOK::
-	.string "Wherever ARBOK goes, the little\nones go too.$"
+	.string "ARBOK slides across the sand. A\nsmall EKANS follows its track.$"
 
 HoennSeek_Text_Pangea_Dunes_EKANS_RHYHORN_RHYDON::
-	.string "RHYPERIOR keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The RHYHORN trot behind RHYDON.\nRHYPERIOR stomps along nearby.$"
 
 HoennSeek_Text_Pangea_Dunes_PHANPY_CACNEA_DONPHAN::
-	.string "Wherever DONPHAN goes, the little\nones go too.$"
+	.string "DONPHAN rolls ahead and the little\nPHANPY tries to keep up.$"
 
 HoennSeek_Text_Pangea_Dunes_PHANPY_CACNEA_CACTURNE::
-	.string "CACTURNE keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The CACNEA shuffle after CACTURNE,\nlooking for shade.$"
 
 HoennSeek_Text_Pangea_Edge_RALTS::
-	.string "Wherever GARDEVOIR goes, the\nlittle ones go too.$"
+	.string "The RALTS follow KIRLIA. GARDEVOIR\nand GALLADE keep the family safe.$"
 
 HoennSeek_Text_Pangea_Edge_VOLBEAT_AND_ILLUMISE_VOLBEAT::
-	.string "VOLBEAT sniffs the air, then goes\nback to exploring.$"
+	.string "The VOLBEAT draw shapes in the\nnight air with their tails.$"
 
 HoennSeek_Text_Pangea_Edge_VOLBEAT_AND_ILLUMISE_ILLUMISE::
-	.string "ILLUMISE is in no hurry to\nbe anywhere.$"
+	.string "The ILLUMISE drift about,\nfollowing a sweet scent.$"
 
 HoennSeek_Text_Pangea_Edge_KANGASKHAN_TAILLOW_SKITTY_KANGASKHAN::
 	.string "KANGASKHAN stops eating for a\nmoment to look at you.$"
 
 HoennSeek_Text_Pangea_Edge_KANGASKHAN_TAILLOW_SKITTY_TAILLOW::
-	.string "SWELLOW watches from up high,\nready to take off.$"
+	.string "TAILLOW and SWELLOW swoop from\nperch to perch, never still\lfor long.$"
 
 HoennSeek_Text_Pangea_Edge_KANGASKHAN_TAILLOW_SKITTY_DELCATTY::
-	.string "DELCATTY leads the way. The little\nones do their best to keep up.$"
+	.string "The SKITTY chase their tails\nbehind DELCATTY, who pretends not\lto notice.$"
 
 HoennSeek_Text_Pangea_Edge_HOOTHOOT_AIPOM_HOOTHOOT::
-	.string "The flock never stays in one place\nfor long.$"
+	.string "HOOTHOOT and NOCTOWL glide between\nthe branches, hooting in time.$"
 
 HoennSeek_Text_Pangea_Edge_HOOTHOOT_AIPOM_AMBIPOM::
-	.string "AMBIPOM keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The AIPOM swing along behind\nAMBIPOM, tails first.$"
 
 HoennSeek_Text_Pangea_Edge_GIRAFARIG_SNUBBULL_ZIGZAGOON_GIRAFARIG::
-	.string "GIRAFARIG is nibbling at the\ngrass, quite at ease.$"
+	.string "GIRAFARIG nibbles at the grass.\nIts tail keeps an eye on you.$"
 
 HoennSeek_Text_Pangea_Edge_GIRAFARIG_SNUBBULL_ZIGZAGOON_GRANBULL::
-	.string "A family out for a walk, with\nGRANBULL in front.$"
+	.string "GRANBULL stomps about with a\nSNUBBULL at its heels. Neither\llooks friendly.$"
 
 HoennSeek_Text_Pangea_Edge_GIRAFARIG_SNUBBULL_ZIGZAGOON_LINOONE::
-	.string "LINOONE leads the way. The little\nones do their best to keep up.$"
+	.string "LINOONE dashes in a straight line.\nThe ZIGZAGOON zigzag after it.$"
 
 HoennSeek_Text_Pangea_Edge_ELECTRIKE_PLUSLE_AND_MINUN_KECLEON_MANECTRIC::
-	.string "MANECTRIC keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The ELECTRIKE run after MANECTRIC,\nsparks crackling in their fur.$"
 
 HoennSeek_Text_Pangea_Edge_ELECTRIKE_PLUSLE_AND_MINUN_KECLEON_KECLEON::
-	.string "KECLEON doesn't seem to mind you\nat all.$"
+	.string "KECLEON is grazing in plain sight.\nOr it thinks it's invisible.$"
 
 HoennSeek_Text_Pangea_Edge_ELECTRIKE_PLUSLE_AND_MINUN_KECLEON_PLUSLE::
-	.string "These two never stop playing.$"
+	.string "PLUSLE and MINUN never\nstop playing.$"
 
 HoennSeek_Text_Pangea_Edge_NIDORAN_M_MIME_JR_NIDORINO::
-	.string "Wherever NIDOKING goes, the little\nones go too.$"
+	.string "NIDORINO shows a NIDORAN♂ the way.\nNIDOKING patrols nearby.$"
 
 HoennSeek_Text_Pangea_Edge_NIDORAN_M_MIME_JR_MR_MIME::
-	.string "MR. MIME keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The MIME JR. copy every move MR.\nMIME makes, a step behind.$"
 
 HoennSeek_Text_Pangea_Edge_DODUO_EEVEE_DODUO::
-	.string "DODRIO pads about, curious\nabout everything.$"
+	.string "DODUO and DODRIO run about, every\nhead looking a different way.$"
 
 HoennSeek_Text_Pangea_Edge_DODUO_EEVEE_ESPEON::
-	.string "A family out for a walk, with\nESPEON in front.$"
+	.string "An EEVEE trots after ESPEON. The\nUMBREON glow softly in the dark.$"
 
 HoennSeek_Text_Pangea_Edge_MEOWTH_MAREEP_PERSIAN::
-	.string "Wherever PERSIAN goes, the little\nones go too.$"
+	.string "PERSIAN lounges in the grass. A\nMEOWTH copies its every stretch.$"
 
 HoennSeek_Text_Pangea_Edge_MEOWTH_MAREEP_FLAAFFY::
-	.string "AMPHAROS keeps looking back to\ncheck nobody's been left behind.$"
+	.string "FLAAFFY herd the MAREEP along\nwhile AMPHAROS lights the way.$"
 
 HoennSeek_Text_Pangea_Edge_DITTO_SENTRET_MUNCHLAX_DITTO::
-	.string "DITTO is fast asleep. Best not to\nwake it.$"
+	.string "DITTO is fast asleep, a little\npuddle in the grass. Best not to\lwake it.$"
 
 HoennSeek_Text_Pangea_Edge_DITTO_SENTRET_MUNCHLAX_FURRET::
-	.string "Wherever FURRET goes, the little\nones go too.$"
+	.string "The SENTRET stand up tall behind\nFURRET, keeping watch.$"
 
 HoennSeek_Text_Pangea_Edge_DITTO_SENTRET_MUNCHLAX_MUNCHLAX::
-	.string "SNORLAX is snoring softly.$"
+	.string "SNORLAX is snoring softly.\nMUNCHLAX is asleep on its belly.$"
 
 HoennSeek_Text_Pangea_Edge_VOLTORB_PICHU_ELECTRODE::
-	.string "ELECTRODE keeps looking back to\ncheck nobody's been left behind.$"
+	.string "ELECTRODE rolls along with a\nVOLTORB behind it. Careful where\lyou step.$"
 
 HoennSeek_Text_Pangea_Edge_VOLTORB_PICHU_PIKACHU::
-	.string "A family out for a walk, with\nRAICHU in front.$"
+	.string "PICHU scamper after PIKACHU.\nRAICHU is keeping an eye\lon everyone.$"
 
 HoennSeek_Text_Pangea_Edge_LICKITUNG_IGGLYBUFF_LICKILICKY::
-	.string "A family out for a walk, with\nLICKILICKY in front.$"
+	.string "LICKILICKY grazes with LICKITUNG,\nlicking every leaf first.$"
 
 HoennSeek_Text_Pangea_Edge_LICKITUNG_IGGLYBUFF_JIGGLYPUFF::
-	.string "WIGGLYTUFF leads the way. The\nlittle ones do their best to\lkeep up.$"
+	.string "The IGGLYBUFF bounce after\nJIGGLYPUFF. WIGGLYTUFF hums them\la song.$"
 
 HoennSeek_Text_Pangea_Edge_PIDGEY_RATTATA_PIDGEY::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "PIDGEY, PIDGEOTTO and PIDGEOT flit\nfrom perch to perch, keeping an\leye on you.$"
 
 HoennSeek_Text_Pangea_Edge_PIDGEY_RATTATA_RATICATE::
-	.string "Wherever RATICATE goes, the little\nones go too.$"
+	.string "The RATTATA follow RATICATE,\ngnawing at anything they can find.$"
 
 HoennSeek_Text_Pangea_Edge_NIDORAN_F_RANCH_NIDORINA::
-	.string "NIDOQUEEN leads the way. The\nlittle ones do their best to\lkeep up.$"
+	.string "NIDORINA leads a little NIDORAN♀\naround while NIDOQUEEN watches.$"
 
 HoennSeek_Text_Pangea_Edge_NIDORAN_F_RANCH_TAUROS::
-	.string "TAUROS is nibbling at the grass,\nquite at ease.$"
+	.string "The TAUROS graze in the dark,\ntails swishing.$"
 
 HoennSeek_Text_Pangea_Edge_NIDORAN_F_RANCH_MILTANK::
-	.string "MILTANK doesn't seem to mind you\nat all.$"
+	.string "The MILTANK graze calmly. They\ndon't seem to mind you at all.$"
 
 HoennSeek_Text_Pangea_Ember_MOLTRES::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "MOLTRES flies from peak to peak.\nThe sky glows wherever it lands.$"
 
 HoennSeek_Text_Pangea_Ember_ENTEI::
-	.string "ENTEI pads about, curious\nabout everything.$"
+	.string "ENTEI roams the peaks. The ground\ngrows warm where it walks.$"
 
 HoennSeek_Text_Pangea_Ember_CHARMANDER_PONYTA_CHARMELEON::
-	.string "Wherever CHARIZARD goes, the\nlittle ones go too.$"
+	.string "CHARMANDER follows CHARMELEON over\nthe rocks. CHARIZARD\lcircles above.$"
 
 HoennSeek_Text_Pangea_Ember_CHARMANDER_PONYTA_PONYTA::
-	.string "RAPIDASH pads about, curious\nabout everything.$"
+	.string "PONYTA and RAPIDASH trot over the\nhot rocks, manes blazing.$"
 
 HoennSeek_Text_Pangea_Ember_GROWLITHE_CYNDAQUIL_ARCANINE::
-	.string "ARCANINE leads the way. The little\nones do their best to keep up.$"
+	.string "ARCANINE leads the way, and\nGROWLITHE does its best to\lkeep up.$"
 
 HoennSeek_Text_Pangea_Ember_GROWLITHE_CYNDAQUIL_QUILAVA::
-	.string "Wherever TYPHLOSION goes, the\nlittle ones go too.$"
+	.string "The CYNDAQUIL follow QUILAVA,\nflames flaring. TYPHLOSION\lkeeps watch.$"
 
 HoennSeek_Text_Pangea_Ember_KOFFING_SLUGMA_WEEZING::
-	.string "WEEZING keeps looking back to\ncheck nobody's been left behind.$"
+	.string "WEEZING floats along with a\nKOFFING behind it. The air\lsmells awful.$"
 
 HoennSeek_Text_Pangea_Ember_KOFFING_SLUGMA_MAGCARGO::
-	.string "A family out for a walk, with\nMAGCARGO in front.$"
+	.string "The SLUGMA ooze along behind\nMAGCARGO, leaving warm trails.$"
 
 HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_CAMERUPT::
-	.string "CAMERUPT keeps looking back to\ncheck nobody's been left behind.$"
+	.string "CAMERUPT plods along with a NUMEL\nclose behind it.$"
 
 HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_TORKOAL::
-	.string "TORKOAL is fast asleep. Best not\nto wake it.$"
+	.string "TORKOAL is fast asleep, puffing\nsmoke. Best not to wake it.$"
 
 HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_SPINDA::
-	.string "SPINDA sniffs the air, then goes\nback to exploring.$"
+	.string "The SPINDA totter around. Nobody\ncan tell where they're going.$"
 
 HoennSeek_Text_Pangea_Ember_NUMEL_TORKOAL_SPINDA_FLAREON_FLAREON::
-	.string "FLAREON is in no hurry to\nbe anywhere.$"
+	.string "The FLAREON fluff up their fur\nagainst the night air.$"
 
 HoennSeek_Text_Pangea_Ember_VULPIX_TORCHIC_NINETALES::
-	.string "NINETALES keeps looking back to\ncheck nobody's been left behind.$"
+	.string "NINETALES walks slowly so the\nlittle VULPIX can keep up.$"
 
 HoennSeek_Text_Pangea_Ember_VULPIX_TORCHIC_COMBUSKEN::
-	.string "A family out for a walk, with\nBLAZIKEN in front.$"
+	.string "The TORCHIC hop after COMBUSKEN.\nBLAZIKEN watches over them.$"
 
 HoennSeek_Text_Pangea_Ember_HOUNDOUR_MAGBY_HOUNDOOM::
-	.string "HOUNDOOM leads the way. The little\nones do their best to keep up.$"
+	.string "HOUNDOOM prowls the dark with a\nHOUNDOUR at its side.$"
 
 HoennSeek_Text_Pangea_Ember_HOUNDOUR_MAGBY_MAGMAR::
-	.string "Wherever MAGMORTAR goes, the\nlittle ones go too.$"
+	.string "The MAGBY toddle after MAGMAR.\nMAGMORTAR stands guard.$"
 
 HoennSeek_Text_Pangea_Ember_GROUDON::
-	.string "GROUDON is snoring softly.$"
+	.string "GROUDON sleeps by the lava. The\nground rumbles with every breath.$"
 
 HoennSeek_Text_Pangea_Forest_BULBASAUR_HERACROSS_AND_PINSIR_IVYSAUR::
-	.string "Wherever VENUSAUR goes, the little\nones go too.$"
+	.string "The BULBASAUR follow IVYSAUR.\nVENUSAUR soaks up the sun nearby.$"
 
 HoennSeek_Text_Pangea_Forest_BULBASAUR_HERACROSS_AND_PINSIR_HERACROSS::
-	.string "These two aren't about to\nback down.$"
+	.string "HERACROSS and PINSIR aren't about\nto back down.$"
 
 HoennSeek_Text_Pangea_Forest_WEEDLE_VENONAT_KAKUNA::
-	.string "A family out for a walk, with\nBEEDRILL in front.$"
+	.string "WEEDLE inches after KAKUNA.\nBEEDRILL buzzes nearby.$"
 
 HoennSeek_Text_Pangea_Forest_WEEDLE_VENONAT_VENOMOTH::
-	.string "VENOMOTH leads the way. The little\nones do their best to keep up.$"
+	.string "The VENONAT follow VENOMOTH, eyes\nshining in the dark.$"
 
 HoennSeek_Text_Pangea_Forest_TEDDIURSA_SHROOMISH_URSARING::
-	.string "A family out for a walk, with\nURSARING in front.$"
+	.string "A TEDDIURSA follows URSARING,\nsniffing for honey.$"
 
 HoennSeek_Text_Pangea_Forest_TEDDIURSA_SHROOMISH_BRELOOM::
-	.string "BRELOOM leads the way. The little\nones do their best to keep up.$"
+	.string "The SHROOMISH hop after BRELOOM,\npuffing spores.$"
 
 HoennSeek_Text_Pangea_Forest_STANTLER_GULPIN_STANTLER::
-	.string "STANTLER doesn't seem to mind you\nat all.$"
+	.string "The STANTLER graze. They don't\nseem to mind you at all.$"
 
 HoennSeek_Text_Pangea_Forest_STANTLER_GULPIN_SWALOT::
-	.string "Wherever SWALOT goes, the little\nones go too.$"
+	.string "The GULPIN waddle after SWALOT,\nswallowing anything they find.$"
 
 HoennSeek_Text_Pangea_Forest_CATERPIE_LEDYBA_METAPOD::
-	.string "BUTTERFREE keeps looking back to\ncheck nobody's been left behind.$"
+	.string "CATERPIE follows METAPOD very\nslowly. BUTTERFREE flutters above.$"
 
 HoennSeek_Text_Pangea_Forest_CATERPIE_LEDYBA_LEDYBA::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "LEDYBA and LEDIAN flutter from\nbranch to branch.$"
 
 HoennSeek_Text_Pangea_Forest_ODDISH_LEAFEON_GLOOM::
-	.string "Wherever VILEPLUME goes, the\nlittle ones go too.$"
+	.string "ODDISH and GLOOM wander through\nthe leaves. VILEPLUME and\lBELLOSSOM rest nearby.$"
 
 HoennSeek_Text_Pangea_Forest_ODDISH_LEAFEON_LEAFEON::
-	.string "LEAFEON is nibbling at the grass,\nquite at ease.$"
+	.string "The LEAFEON nibble at the grass,\nquite at ease.$"
 
 HoennSeek_Text_Pangea_Forest_HOPPIP_SUNKERN_HOPPIP::
-	.string "The flock never stays in one place\nfor long.$"
+	.string "HOPPIP, SKIPLOOM and JUMPLUFF ride\nthe breeze from tree to tree.$"
 
 HoennSeek_Text_Pangea_Forest_HOPPIP_SUNKERN_SUNFLORA::
-	.string "SUNFLORA leads the way. The little\nones do their best to keep up.$"
+	.string "The SUNKERN follow SUNFLORA from\none sunny spot to the next.$"
 
 HoennSeek_Text_Pangea_Forest_PINECO_SEEDOT_FORRETRESS::
-	.string "Wherever FORRETRESS goes, the\nlittle ones go too.$"
+	.string "FORRETRESS rolls along with a\nPINECO close behind.$"
 
 HoennSeek_Text_Pangea_Forest_PINECO_SEEDOT_NUZLEAF::
-	.string "SHIFTRY keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The SEEDOT follow NUZLEAF. SHIFTRY\nwatches from the trees.$"
 
 HoennSeek_Text_Pangea_Forest_POOCHYENA_SLAKOTH_MIGHTYENA::
-	.string "MIGHTYENA keeps looking back to\ncheck nobody's been left behind.$"
+	.string "MIGHTYENA prowls the forest with a\nPOOCHYENA at its heels.$"
 
 HoennSeek_Text_Pangea_Forest_POOCHYENA_SLAKOTH_SLAKOTH::
-	.string "SLAKING is fast asleep. Best not\nto wake it.$"
+	.string "SLAKING and the SLAKOTH are fast\nasleep. VIGOROTH can't sit still.$"
 
 HoennSeek_Text_Pangea_Forest_TROPIUS_BUDEW_TROPIUS::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "The TROPIUS flap slowly from tree\nto tree.$"
 
 HoennSeek_Text_Pangea_Forest_TROPIUS_BUDEW_ROSELIA::
-	.string "A family out for a walk, with\nROSERADE in front.$"
+	.string "The BUDEW follow ROSELIA. ROSERADE\nfills the air with perfume.$"
 
 HoennSeek_Text_Pangea_Forest_SCYTHER_WURMPLE_SCYTHER::
-	.string "SCIZOR watches from up high, ready\nto take off.$"
+	.string "SCYTHER darts between the trees.\nSCIZOR prowls below.$"
 
 HoennSeek_Text_Pangea_Forest_SCYTHER_WURMPLE_SILCOON::
-	.string "BEAUTIFLY keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The WURMPLE crawl after SILCOON.\nBEAUTIFLY flutters above.$"
 
 HoennSeek_Text_Pangea_Forest_CHIKORITA_CASCOON_BAYLEEF::
-	.string "A family out for a walk, with\nMEGANIUM in front.$"
+	.string "CHIKORITA trots after BAYLEEF.\nMEGANIUM's scent fills the air.$"
 
 HoennSeek_Text_Pangea_Forest_CHIKORITA_CASCOON_CASCOON::
-	.string "DUSTOX pads about, curious\nabout everything.$"
+	.string "The CASCOON shuffle about. DUSTOX\nflutters close by.$"
 
 HoennSeek_Text_Pangea_Forest_BELLSPROUT_SPINARAK_WEEPINBELL::
-	.string "VICTREEBEL keeps looking back to\ncheck nobody's been left behind.$"
+	.string "BELLSPROUT sways after WEEPINBELL.\nVICTREEBEL waits nearby.$"
 
 HoennSeek_Text_Pangea_Forest_BELLSPROUT_SPINARAK_ARIADOS::
-	.string "A family out for a walk, with\nARIADOS in front.$"
+	.string "The SPINARAK creep after ARIADOS,\ntrailing silk.$"
 
 HoennSeek_Text_Pangea_Forest_TANGELA_TREECKO_TANGROWTH::
-	.string "TANGROWTH leads the way. The\nlittle ones do their best to\lkeep up.$"
+	.string "TANGROWTH lumbers along. A TANGELA\nfollows in its tangle.$"
 
 HoennSeek_Text_Pangea_Forest_TANGELA_TREECKO_GROVYLE::
-	.string "Wherever SCEPTILE goes, the little\nones go too.$"
+	.string "The TREECKO follow GROVYLE through\nthe leaves. SCEPTILE keeps watch.$"
 
 HoennSeek_Text_Pangea_Frost_SWINUB_DELIBIRD_GLACEON_PILOSWINE::
-	.string "MAMOSWINE leads the way. The\nlittle ones do their best to\lkeep up.$"
+	.string "SWINUB follows PILOSWINE, snout to\nthe snow. MAMOSWINE stomps nearby.$"
 
 HoennSeek_Text_Pangea_Frost_SWINUB_DELIBIRD_GLACEON_DELIBIRD::
-	.string "DELIBIRD watches from up high,\nready to take off.$"
+	.string "The DELIBIRD hop from rock to rock\nwith their sacks.$"
 
 HoennSeek_Text_Pangea_Frost_SWINUB_DELIBIRD_GLACEON_GLACEON::
-	.string "GLACEON is in no hurry to\nbe anywhere.$"
+	.string "The GLACEON stroll over the snow.\nIt sparkles where they step.$"
 
 HoennSeek_Text_Pangea_Frost_SNEASEL::
-	.string "A family out for a walk, with\nWEAVILE in front.$"
+	.string "The SNEASEL follow WEAVILE through\nthe night, claws flashing.$"
 
 HoennSeek_Text_Pangea_Frost_ARTICUNO::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "ARTICUNO glides from peak to peak.\nSnow falls wherever it goes.$"
 
 HoennSeek_Text_Pangea_Frost_SMOOCHUM_SNORUNT_JYNX::
-	.string "Wherever JYNX goes, the little\nones go too.$"
+	.string "JYNX glides over the snow. A\nSMOOCHUM copies her walk.$"
 
 HoennSeek_Text_Pangea_Frost_SMOOCHUM_SNORUNT_GLALIE::
-	.string "GLALIE keeps looking back to check\nnobody's been left behind.$"
+	.string "A SNORUNT follows GLALIE. The\nFROSLASS drift close behind.$"
 
 HoennSeek_Text_Pangea_Frost_SEEL_SPHEAL_SEEL::
-	.string "DEWGONG pads about, curious\nabout everything.$"
+	.string "SEEL and DEWGONG lounge on the\nice, not bothered by the cold.$"
 
 HoennSeek_Text_Pangea_Frost_SEEL_SPHEAL_SPHEAL::
-	.string "WALREIN sniffs the air, then goes\nback to exploring.$"
+	.string "The SPHEAL roll across the ice.\nSEALEO and WALREIN keep an eye\lon them.$"
 
 HoennSeek_Text_Pangea_Heart_CLEFFA::
-	.string "Wherever CLEFABLE goes, the little\nones go too.$"
+	.string "The CLEFFA follow CLEFAIRY under\nthe stars. CLEFABLE watches\lthe sky.$"
 
 HoennSeek_Text_Pangea_Heart_HAPPINY::
-	.string "BLISSEY keeps looking back to\ncheck nobody's been left behind.$"
+	.string "The HAPPINY follow CHANSEY.\nBLISSEY makes sure no one\lgets lost.$"
 
 HoennSeek_Text_Pangea_Heart_PORYGON::
-	.string "PORYGON-Z floats about, curious\nabout everything.$"
+	.string "PORYGON, PORYGON2 and PORYGON-Z\nfloat about, curious\labout everything.$"
 
 HoennSeek_Text_Pangea_Heart_TOGEPI::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "The TOGEPI toddle about. TOGETIC\nand TOGEKISS fly above them.$"
 
 HoennSeek_Text_Pangea_Heart_CELEBI::
 	.string "CELEBI hovers by the spring.$"
 
 HoennSeek_Text_Pangea_Heart_MEW::
-	.string "MEW sniffs the air, then goes back\nto exploring.$"
+	.string "MEW drifts about the garden,\nplaying with anything it finds.$"
 
 HoennSeek_Text_Pangea_Heart_JIRACHI::
 	.string "JIRACHI is fast asleep. Best not\nto wake it.$"
 
 HoennSeek_Text_Pangea_Heart_DEOXYS_ATTACK::
-	.string "DEOXYS is in no hurry to\nbe anywhere.$"
+	.string "DEOXYS drifts across the garden,\nlooking at everything.$"
 
 HoennSeek_Text_Pangea_Highlands_ZAPDOS::
-	.string "ZAPDOS watches from up high, ready\nto take off.$"
+	.string "ZAPDOS flies from peak to peak.\nThunder follows it.$"
 
 HoennSeek_Text_Pangea_Highlands_RAIKOU::
-	.string "RAIKOU sniffs the air, then goes\nback to exploring.$"
+	.string "RAIKOU roams the highlands.\nThunder rolls wherever it walks.$"
 
 HoennSeek_Text_Pangea_Highlands_RAYQUAZA::
-	.string "RAYQUAZA watches from up high,\nready to take off.$"
+	.string "RAYQUAZA flies from peak to peak,\nhigh above the clouds.$"
 
 HoennSeek_Text_Pangea_Highlands_SPEAROW_BAGON_SPEAROW::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "SPEAROW and FEAROW flap from perch\nto perch, squawking at you.$"
 
 HoennSeek_Text_Pangea_Highlands_SPEAROW_BAGON_SHELGON::
-	.string "Wherever SALAMENCE goes, the\nlittle ones go too.$"
+	.string "The BAGON follow SHELGON.\nSALAMENCE circles the\lcliffs above.$"
 
 HoennSeek_Text_Pangea_Highlands_MANKEY_MACHOP_PRIMEAPE::
-	.string "PRIMEAPE keeps looking back to\ncheck nobody's been left behind.$"
+	.string "PRIMEAPE stomps about. MANKEY\ncopies its every stomp.$"
 
 HoennSeek_Text_Pangea_Highlands_MANKEY_MACHOP_MACHOKE::
-	.string "A family out for a walk, with\nMACHAMP in front.$"
+	.string "The MACHOP march after MACHOKE.\nMACHAMP leads the training.$"
 
 HoennSeek_Text_Pangea_Highlands_LARVITAR_MAKUHITA_PUPITAR::
-	.string "TYRANITAR leads the way. The\nlittle ones do their best to\lkeep up.$"
+	.string "LARVITAR follows PUPITAR.\nTYRANITAR shakes the\lground nearby.$"
 
 HoennSeek_Text_Pangea_Highlands_LARVITAR_MAKUHITA_HARIYAMA::
-	.string "Wherever HARIYAMA goes, the little\nones go too.$"
+	.string "The MAKUHITA follow HARIYAMA,\nslapping at anything in reach.$"
 
 HoennSeek_Text_Pangea_Highlands_HO_OH::
-	.string "The flock never stays in one place\nfor long.$"
+	.string "HO-OH flies from peak to peak.\nRainbow light follows it.$"
 
 HoennSeek_Text_Pangea_Highlands_ELEKID_MEDITITE_ELECTABUZZ::
-	.string "ELECTIVIRE keeps looking back to\ncheck nobody's been left behind.$"
+	.string "ELEKID follows ELECTABUZZ around.\nELECTIVIRE crackles nearby.$"
 
 HoennSeek_Text_Pangea_Highlands_ELEKID_MEDITITE_MEDICHAM::
-	.string "A family out for a walk, with\nMEDICHAM in front.$"
+	.string "The MEDITITE follow MEDICHAM,\npracticing their breathing.$"
 
 HoennSeek_Text_Pangea_Highlands_AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_AERODACTYL::
-	.string "AERODACTYL watches from up high,\nready to take off.$"
+	.string "The AERODACTYL swoop between the\npeaks, screeching.$"
 
 HoennSeek_Text_Pangea_Highlands_AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_SHUCKLE::
-	.string "SHUCKLE is fast asleep. Best not\nto wake it.$"
+	.string "The SHUCKLE are fast asleep in\ntheir shells. Best not to\lwake them.$"
 
 HoennSeek_Text_Pangea_Highlands_AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_SKARMORY::
-	.string "The flock never stays in one place\nfor long.$"
+	.string "The SKARMORY flap from cliff to\ncliff, steel wings clanging.$"
 
 HoennSeek_Text_Pangea_Highlands_AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_CASTFORM_NORMAL::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "CASTFORM floats from perch to\nperch, waiting for the weather\lto change.$"
 
 HoennSeek_Text_Pangea_Highlands_MAGNEMITE_SPOINK_MAGNETON::
-	.string "MAGNEZONE leads the way. The\nlittle ones do their best to\lkeep up.$"
+	.string "MAGNEMITE follows MAGNETON.\nMAGNEZONE hums along beside them.$"
 
 HoennSeek_Text_Pangea_Highlands_MAGNEMITE_SPOINK_SPOINK::
-	.string "GRUMPIG just can't keep still.$"
+	.string "The SPOINK and GRUMPIG bounce in\nplace. They just can't keep still.$"
 
 HoennSeek_Text_Pangea_Highlands_TYROGUE_JOLTEON_HITMONLEE::
-	.string "Wherever HITMONLEE goes, the\nlittle ones go too.$"
+	.string "TYROGUE follows HITMONLEE.\nHITMONCHAN and HITMONTOP\lspar nearby.$"
 
 HoennSeek_Text_Pangea_Highlands_TYROGUE_JOLTEON_JOLTEON::
-	.string "JOLTEON pads about, curious\nabout everything.$"
+	.string "The JOLTEON dart about, sparks\ncrackling in their fur.$"
 
 HoennSeek_Text_Pangea_Highlands_SWABLU_ZANGOOSE_AND_SEVIPER_SWABLU::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "SWABLU and ALTARIA flutter from\nperch to perch, humming.$"
 
 HoennSeek_Text_Pangea_Highlands_SWABLU_ZANGOOSE_AND_SEVIPER_ZANGOOSE::
-	.string "These two aren't about to\nback down.$"
+	.string "ZANGOOSE and SEVIPER aren't about\nto back down.$"
 
 HoennSeek_Text_Pangea_Highlands_ABSOL::
-	.string "ABSOL is in no hurry to\nbe anywhere.$"
+	.string "ABSOL walks the highlands alone,\nwatching the sky.$"
 
 HoennSeek_Text_Pangea_Riverlands_LAPRAS_FERRY_LOMBRE::
-	.string "LUDICOLO is nibbling at the grass,\nquite at ease.$"
+	.string "LOMBRE and LUDICOLO nibble at the\nreeds, humming.$"
 
 HoennSeek_Text_Pangea_Riverlands_LAPRAS_FERRY_LAPRAS::
-	.string "LAPRAS gives the little ones\na ride.$"
+	.string "LAPRAS gives a little LOTAD\na ride.$"
 
 HoennSeek_Text_Pangea_Riverlands_BARBOACH::
-	.string "Splash! Splash! WHISCASH is having\na great time.$"
+	.string "BARBOACH swims laps. Splash!\nWHISCASH is having a great time.$"
 
 HoennSeek_Text_Pangea_Riverlands_DRATINI_YANMA_DRAGONAIR::
-	.string "Wherever DRAGONITE goes, the\nlittle ones go too.$"
+	.string "DRATINI follows DRAGONAIR along\nthe river. DRAGONITE flies above.$"
 
 HoennSeek_Text_Pangea_Riverlands_DRATINI_YANMA_YANMA::
-	.string "YANMEGA watches from up high,\nready to take off.$"
+	.string "YANMA and YANMEGA zip from perch\nto perch over the water.$"
 
 HoennSeek_Text_Pangea_Riverlands_FARFETCHD_TOTODILE_FARFETCHD::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "The FARFETCH'D flap from perch to\nperch, leeks held tight.$"
 
 HoennSeek_Text_Pangea_Riverlands_FARFETCHD_TOTODILE_TOTODILE::
-	.string "FERALIGATR swims round and round\nwithout a care.$"
+	.string "TOTODILE and CROCONAW swim laps.\nFERALIGATR watches from the bank.$"
 
 HoennSeek_Text_Pangea_Riverlands_GOLDEEN_MUDKIP_GOLDEEN::
-	.string "SEAKING glides through the water\nin lazy circles.$"
+	.string "GOLDEEN and SEAKING glide through\nthe water in lazy circles.$"
 
 HoennSeek_Text_Pangea_Riverlands_GOLDEEN_MUDKIP_MUDKIP::
-	.string "SWAMPERT swims round and round\nwithout a care.$"
+	.string "MUDKIP swims laps. MARSHTOMP and\nSWAMPERT wait on the bank.$"
 
 HoennSeek_Text_Pangea_Riverlands_WOOPER_SURSKIT_WOOPER::
-	.string "QUAGSIRE sniffs the air, then goes\nback to exploring.$"
+	.string "WOOPER and QUAGSIRE wander along\nthe bank, smiling at nothing.$"
 
 HoennSeek_Text_Pangea_Riverlands_WOOPER_SURSKIT_SURSKIT::
-	.string "The flock never stays in one place\nfor long.$"
+	.string "The SURSKIT skate about. The\nMASQUERAIN flutter overhead.$"
 
 HoennSeek_Text_Pangea_Riverlands_SUICUNE::
-	.string "SUICUNE is in no hurry to\nbe anywhere.$"
+	.string "SUICUNE walks by the river. The\nwater runs clearer where it goes.$"
 
 HoennSeek_Text_Pangea_Riverlands_PSYDUCK_SLOWPOKE_PSYDUCK::
-	.string "GOLDUCK swims round and round\nwithout a care.$"
+	.string "PSYDUCK and GOLDUCK swim round and\nround without a care.$"
 
 HoennSeek_Text_Pangea_Riverlands_PSYDUCK_SLOWPOKE_SLOWPOKE::
-	.string "SLOWBRO is fast asleep. Best not\nto wake it.$"
+	.string "SLOWPOKE and SLOWBRO are fast\nasleep. SLOWKING swims\llaps nearby.$"
 
 HoennSeek_Text_Pangea_Riverlands_POLIWAG_VAPOREON_POLIWAG::
-	.string "POLIWRATH glides through the water\nin lazy circles.$"
+	.string "POLIWAG and POLIWHIRL swim in lazy\ncircles. POLIWRATH and\lPOLITOED watch.$"
 
 HoennSeek_Text_Pangea_Riverlands_POLIWAG_VAPOREON_VAPOREON::
-	.string "VAPOREON pads about, curious\nabout everything.$"
+	.string "The VAPOREON wander along the\nbank, slipping in and out of\lthe water.$"
 
 HoennSeek_Text_Pangea_Riverlands_MAGIKARP_AZURILL_MAGIKARP::
-	.string "Splash! Splash! GYARADOS is having\na great time.$"
+	.string "Splash! Splash! The MAGIKARP flop\nabout while GYARADOS\lcircles above.$"
 
 HoennSeek_Text_Pangea_Riverlands_MAGIKARP_AZURILL_AZURILL::
-	.string "AZUMARILL glides through the water\nin lazy circles.$"
+	.string "AZURILL bounces on the bank.\nMARILL and AZUMARILL swim in\llazy circles.$"
 
 HoennSeek_Text_Pangea_Riverlands_CORPHISH_FEEBAS_CORPHISH::
-	.string "CRAWDAUNT swims round and round\nwithout a care.$"
+	.string "CORPHISH and CRAWDAUNT swim round\nand round, claws snapping.$"
 
 HoennSeek_Text_Pangea_Riverlands_CORPHISH_FEEBAS_FEEBAS::
-	.string "Splash! Splash! MILOTIC is having\na great time.$"
+	.string "Splash! Splash! FEEBAS and MILOTIC\nplay in the water.$"
 
 HoennSeek_Text_Pangea_Ruins_NATU_MURKROW_NATU::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "NATU and the XATU hop from perch\nto perch, staring at nothing.$"
 
 HoennSeek_Text_Pangea_Ruins_NATU_MURKROW_MURKROW::
-	.string "HONCHKROW watches from up high,\nready to take off.$"
+	.string "The MURKROW flap from ledge to\nledge. The HONCHKROW watch\lover them.$"
 
 HoennSeek_Text_Pangea_Ruins_REGI_TRIO_REGIROCK::
 	.string "REGIROCK is fast asleep. Best not\nto wake it.$"
 
 HoennSeek_Text_Pangea_Ruins_REGI_TRIO_REGICE::
-	.string "REGICE is snoring softly.$"
+	.string "REGICE sleeps, still as ice. The\nair around it is freezing.$"
 
 HoennSeek_Text_Pangea_Ruins_REGI_TRIO_REGISTEEL::
-	.string "REGISTEEL is fast asleep. Best not\nto wake it.$"
+	.string "REGISTEEL is fast asleep. Its body\nis cold to the touch.$"
 
 HoennSeek_Text_Pangea_Ruins_ABRA::
-	.string "Wherever ALAKAZAM goes, the little\nones go too.$"
+	.string "The ABRA follow KADABRA,\nteleporting to keep up.\lALAKAZAM watches.$"
 
 HoennSeek_Text_Pangea_Ruins_GRIMER_GASTLY_MUK::
-	.string "MUK keeps looking back to check\nnobody's been left behind.$"
+	.string "GRIMER oozes after MUK. The smell\nis something else.$"
 
 HoennSeek_Text_Pangea_Ruins_GRIMER_GASTLY_HAUNTER::
-	.string "A family out for a walk, with\nGENGAR in front.$"
+	.string "The GASTLY float after HAUNTER.\nGENGAR grins from the shadows.$"
 
 HoennSeek_Text_Pangea_Ruins_DROWZEE_DUSKULL_HYPNO::
-	.string "HYPNO leads the way. The little\nones do their best to keep up.$"
+	.string "DROWZEE follows HYPNO. Don't look\nat the coin.$"
 
 HoennSeek_Text_Pangea_Ruins_DROWZEE_DUSKULL_DUSCLOPS::
-	.string "Wherever DUSKNOIR goes, the little\nones go too.$"
+	.string "The DUSKULL drift after DUSCLOPS.\nDUSKNOIR watches from the dark.$"
 
 HoennSeek_Text_Pangea_Ruins_UNOWN_SMEARGLE_CHINGLING_UNOWN::
-	.string "UNOWN pads about, curious\nabout everything.$"
+	.string "The UNOWN drift past the old\nwalls, as if they're reading them.$"
 
 HoennSeek_Text_Pangea_Ruins_UNOWN_SMEARGLE_CHINGLING_SMEARGLE::
-	.string "SMEARGLE is nibbling at the grass,\nquite at ease.$"
+	.string "SMEARGLE is painting the ruins,\none stroke at a time.$"
 
 HoennSeek_Text_Pangea_Ruins_UNOWN_SMEARGLE_CHINGLING_CHIMECHO::
-	.string "CHIMECHO leads the way. The little\nones do their best to keep up.$"
+	.string "The CHINGLING jingle along\nbehind CHIMECHO.$"
 
 HoennSeek_Text_Pangea_Ruins_MISDREAVUS_SHUPPET_MISMAGIUS::
-	.string "MISMAGIUS keeps looking back to\ncheck nobody's been left behind.$"
+	.string "MISDREAVUS follows\nMISMAGIUS, whispering.$"
 
 HoennSeek_Text_Pangea_Ruins_MISDREAVUS_SHUPPET_BANETTE::
-	.string "A family out for a walk, with\nBANETTE in front.$"
+	.string "The SHUPPET float after BANETTE,\nlooking for a grudge to nibble.$"
 
 HoennSeek_Text_Pangea_Ruins_REGIGIGAS::
-	.string "REGIGIGAS is snoring softly.$"
+	.string "REGIGIGAS is asleep. Even so, the\nground hums under it.$"
 
 HoennSeek_Text_Pangea_Shore_LATIAS::
-	.string "LATIAS sniffs the air, then goes\nback to exploring.$"
+	.string "LATIAS wanders the shore. It seems\ncurious about you.$"
 
 HoennSeek_Text_Pangea_Shore_LATIOS::
-	.string "LATIOS is in no hurry to\nbe anywhere.$"
+	.string "LATIOS wanders the shore alone,\nwatching the sea.$"
 
 HoennSeek_Text_Pangea_Shore_EXEGGCUTE_WINGULL_EXEGGUTOR::
-	.string "Wherever EXEGGUTOR goes, the\nlittle ones go too.$"
+	.string "EXEGGCUTE rolls along after\nEXEGGUTOR, under the palms.$"
 
 HoennSeek_Text_Pangea_Shore_EXEGGCUTE_WINGULL_WINGULL::
-	.string "They hop from perch to perch,\nkeeping an eye on you.$"
+	.string "WINGULL and PELIPPER hop from\nperch to perch, crying at the sea.$"
 
 HoennSeek_Text_Pangea_Shore_ANCIENT_SEABED_CRADILY::
-	.string "CRADILY keeps looking back to\ncheck nobody's been left behind.$"
+	.string "LILEEP sways after CRADILY, as if\nthey're still at the bottom of\lthe sea.$"
 
 HoennSeek_Text_Pangea_Shore_ANCIENT_SEABED_ARMALDO::
-	.string "A family out for a walk, with\nARMALDO in front.$"
+	.string "The ANORITH follow ARMALDO along\nthe shore, claws raised.$"
 
 HoennSeek_Text_Pangea_Shore_SQUIRTLE_TENTACOOL_SQUIRTLE::
-	.string "BLASTOISE swims round and round\nwithout a care.$"
+	.string "SQUIRTLE, WARTORTLE and BLASTOISE\nswim round and round without\la care.$"
 
 HoennSeek_Text_Pangea_Shore_SQUIRTLE_TENTACOOL_TENTACOOL::
-	.string "Splash! Splash! TENTACRUEL is\nhaving a great time.$"
+	.string "Splash! Splash! The TENTACOOL and\nTENTACRUEL bob in the waves.$"
 
 HoennSeek_Text_Pangea_Shore_STARYU_MANTYKE_STARYU::
-	.string "STARMIE swims round and round\nwithout a care.$"
+	.string "STARYU and the STARMIE swim in\ncircles, their cores glowing.$"
 
 HoennSeek_Text_Pangea_Shore_STARYU_MANTYKE_MANTYKE::
-	.string "MANTINE watches from up high,\nready to take off.$"
+	.string "MANTYKE and MANTINE glide over\nthe waves.$"
 
 HoennSeek_Text_Pangea_Shore_SHELLDER_KRABBY_SHELLDER::
-	.string "CLOYSTER glides through the water\nin lazy circles.$"
+	.string "SHELLDER and the CLOYSTER glide\nthrough the water in lazy circles.$"
 
 HoennSeek_Text_Pangea_Shore_SHELLDER_KRABBY_KRABBY::
-	.string "KINGLER pads about, curious\nabout everything.$"
+	.string "KRABBY and KINGLER scuttle\nsideways across the sand.$"
 
 HoennSeek_Text_Pangea_Shore_QWILFISH_CARVANHA_WAILMER_QWILFISH::
-	.string "QWILFISH glides through the water\nin lazy circles.$"
+	.string "QWILFISH glides through the water\nin lazy circles, spikes out.$"
 
 HoennSeek_Text_Pangea_Shore_QWILFISH_CARVANHA_WAILMER_CARVANHA::
-	.string "Splash! Splash! SHARPEDO is having\na great time.$"
+	.string "CARVANHA and SHARPEDO cut through\nthe water. Splash!$"
 
 HoennSeek_Text_Pangea_Shore_QWILFISH_CARVANHA_WAILMER_WAILMER::
-	.string "Splash! Splash! WAILORD is having\na great time.$"
+	.string "Splash! Splash! WAILMER and\nWAILORD are having a great time.$"
 
 HoennSeek_Text_Pangea_TestB_LAPRAS_FERRY::
 	.string "A LOTAD is riding on its back,\nlooking very pleased with itself.$"

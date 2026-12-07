@@ -176,7 +176,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "KINGDRA pads about, curious about everything."
+      "line": "HORSEA, SEADRA and KINGDRA drift through the kelp in the dark."
     },
     {
       "key": "HORSEA_CHINCHOU_CHINCHOU",
@@ -204,7 +204,7 @@
           "count": 2
         }
       ],
-      "line": "LANTURN sniffs the air, then goes back to exploring."
+      "line": "The CHINCHOU and LANTURN light up the seabed like a string of lamps."
     },
     {
       "key": "FOSSIL_POOL_RELICANTH_OMANYTE",
@@ -230,7 +230,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "OMASTAR is in no hurry to be anywhere."
+      "line": "OMANYTE and OMASTAR crawl along the sand, as they did long ago."
     },
     {
       "key": "FOSSIL_POOL_RELICANTH_KABUTO",
@@ -258,7 +258,7 @@
           "count": 2
         }
       ],
-      "line": "KABUTOPS pads about, curious about everything."
+      "line": "The KABUTO scuttle across the seabed. The KABUTOPS stay close."
     },
     {
       "key": "FOSSIL_POOL_RELICANTH_RELICANTH",
@@ -280,7 +280,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "RELICANTH sniffs the air, then goes back to exploring."
+      "line": "RELICANTH drifts over the old seabed, unchanged for a hundred million years."
     },
     {
       "key": "REEF_CLAMPERL_CORSOLA",
@@ -302,7 +302,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "CORSOLA is in no hurry to be anywhere."
+      "line": "CORSOLA rests by the reef, its branches swaying in the current."
     },
     {
       "key": "REEF_CLAMPERL_LUVDISC",
@@ -325,7 +325,7 @@
           "count": 2
         }
       ],
-      "line": "LUVDISC pads about, curious about everything."
+      "line": "The LUVDISC dart about in pairs, never far apart."
     },
     {
       "key": "REEF_CLAMPERL_CLAMPERL",
@@ -356,7 +356,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "HUNTAIL sniffs the air, then goes back to exploring."
+      "line": "HUNTAIL and GOREBYSS circle the CLAMPERL, keeping an eye on their pearls."
     },
     {
       "key": "REMORAID",
@@ -384,7 +384,7 @@
           "count": 2
         }
       ],
-      "line": "OCTILLERY is in no hurry to be anywhere."
+      "line": "The REMORAID shoot about the dark water. OCTILLERY lurk in the rocks."
     },
     {
       "key": "LUGIA",
@@ -406,7 +406,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "LUGIA pads about, curious about everything."
+      "line": "LUGIA glides through the deep, slow and silent."
     },
     {
       "key": "KYOGRE",
@@ -428,7 +428,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "KYOGRE sniffs the air, then goes back to exploring."
+      "line": "KYOGRE drifts in the deepest water. The whole sea seems to breathe with it."
     }
   ]
 }

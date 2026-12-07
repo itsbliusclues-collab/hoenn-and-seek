@@ -13,7 +13,7 @@ SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc2::
 	end
 
 SaffronCity_PsychicSchool_2F_hoenn_Text_Npc0:
-	.string "Breathe in... breathe out... Shh.\nThe ABRA is asleep. Again.$"
+	.string "Breathe in… breathe out… Shh. The\nABRA is asleep. Again.$"
 
 SaffronCity_PsychicSchool_2F_hoenn_Text_Npc2:
 	.string "In my dreams a pink POKéMON plays\nin the morning mist. Every time I\lwake, it's gone.$"

@@ -198,7 +198,7 @@
           49
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "ZUBAT, GOLBAT and CROBAT flit from ledge to ledge, ears turned toward you."
     },
     {
       "key": "ZUBAT_NOSEPASS_PROBOPASS",
@@ -230,7 +230,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever PROBOPASS goes, the little ones go too."
+      "line": "The NOSEPASS march behind PROBOPASS, every nose pointing the same way."
     },
     {
       "key": "PARAS_NINCADA_PARASECT",
@@ -257,7 +257,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "PARASECT keeps looking back to check nobody's been left behind."
+      "line": "PARASECT nibbles at the cave moss while little PARAS copies it."
     },
     {
       "key": "PARAS_NINCADA_NINCADA",
@@ -306,7 +306,7 @@
           52
         ]
       ],
-      "line": "NINJASK watches from up high, ready to take off."
+      "line": "NINJASK zip overhead. Below, NINCADA digs and SHEDINJA just floats."
     },
     {
       "key": "DIGLETT_GEODUDE_DIGLETT",
@@ -333,7 +333,7 @@
           "behaviour": "pop"
         }
       ],
-      "line": "Something keeps popping up out of the ground."
+      "line": "DIGLETT and DUGTRIO keep popping up out of the floor, then ducking back down."
     },
     {
       "key": "DIGLETT_GEODUDE_GRAVELER",
@@ -365,7 +365,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with GOLEM in front."
+      "line": "GRAVELER rolls in front, the GEODUDE clatter behind, and GOLEM brings up the rear."
     },
     {
       "key": "ONIX_ARON_STEELIX",
@@ -392,7 +392,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "STEELIX leads the way. The little ones do their best to keep up."
+      "line": "STEELIX grinds through the dark with a young ONIX close behind."
     },
     {
       "key": "ONIX_ARON_LAIRON",
@@ -428,7 +428,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever AGGRON goes, the little ones go too."
+      "line": "LAIRON lead the ARON to a vein of iron. AGGRON keeps watch."
     },
     {
       "key": "MEWTWO",
@@ -450,7 +450,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MEWTWO pads about, curious about everything."
+      "line": "MEWTWO wanders the caverns alone. It knows you're here."
     },
     {
       "key": "BELDUM_BONSLY_METANG",
@@ -481,7 +481,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "METAGROSS keeps looking back to check nobody's been left behind."
+      "line": "METANG floats ahead with a BELDUM in tow. METAGROSS hums nearby."
     },
     {
       "key": "BELDUM_BONSLY_SUDOWOODO",
@@ -513,7 +513,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with SUDOWOODO in front."
+      "line": "The SUDOWOODO walk the cave with their BONSLY, pretending to be trees."
     },
     {
       "key": "WHISMUR_WYNAUT_LOUDRED",
@@ -544,7 +544,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "EXPLOUD leads the way. The little ones do their best to keep up."
+      "line": "LOUDRED and EXPLOUD are trying to whisper for WHISMUR's sake. It isn't working."
     },
     {
       "key": "WHISMUR_WYNAUT_WOBBUFFET",
@@ -576,7 +576,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever WOBBUFFET goes, the little ones go too."
+      "line": "The WYNAUT bounce after WOBBUFFET, saluting everything they pass."
     },
     {
       "key": "DUNSPARCE_SABLEYE_MAWILE_DUNSPARCE",
@@ -599,7 +599,7 @@
           "count": 2
         }
       ],
-      "line": "DUNSPARCE is nibbling at the grass, quite at ease."
+      "line": "The DUNSPARCE chew at the soft rock, their little wings buzzing."
     },
     {
       "key": "DUNSPARCE_SABLEYE_MAWILE_SABLEYE",
@@ -622,7 +622,7 @@
           "count": 2
         }
       ],
-      "line": "SABLEYE sniffs the air, then goes back to exploring."
+      "line": "The SABLEYE poke around for gems. Their eyes glint in the dark."
     },
     {
       "key": "DUNSPARCE_SABLEYE_MAWILE_MAWILE",
@@ -645,7 +645,7 @@
           "count": 3
         }
       ],
-      "line": "MAWILE is in no hurry to be anywhere."
+      "line": "The MAWILE stroll about, their big jaws swinging behind them."
     }
   ]
 }

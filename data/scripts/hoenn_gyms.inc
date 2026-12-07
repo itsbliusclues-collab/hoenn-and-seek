@@ -361,7 +361,7 @@ HoennSeek_Text_LeaderRematchAsk:
 	.string "Will you battle me?$"
 
 HoennSeek_Text_LeaderRematchGo:
-	.string "Then show us a champion's strength!$"
+	.string "Then show us a CHAMPION's strength!$"
 
 HoennSeek_Text_LeaderRematchDecline:
 	.string "I understand. I'll be here whenever\n"

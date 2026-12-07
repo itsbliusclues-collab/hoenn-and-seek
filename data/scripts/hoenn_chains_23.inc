@@ -169,7 +169,7 @@ HoennSeek_Text_ChainWhitneyQuizMilkDrink:
 HoennSeek_Text_ChainWhitneyQuizRollout:
 	.string "ROLLOUT? Hey! That's what everyone\n"
 	.string "says after they battle me!\p"
-	.string "...You know what, that's right too.\n"
+	.string "…You know what, that's right too.\n"
 	.string "Ding ding ding!$"
 
 HoennSeek_Text_ChainWhitneyQuizAttract:
@@ -188,7 +188,7 @@ HoennSeek_Text_ChainWhitneyWaitRadio:
 	.string "at the RADIO TOWER, in GOLDENROD.$"
 
 HoennSeek_Text_ChainWhitneyRadio1:
-	.string "{PLAYER}! I did it! Well...\p"
+	.string "{PLAYER}! I did it! Well…\p"
 	.string "A little girl called in. She said\n"
 	.string "she lost her first battle, and\l"
 	.string "asked what to do.\p"
@@ -350,7 +350,7 @@ HoennSeek_EventScript_CallMortyChain::
 	goto HoennSeek_EventScript_CallEnd
 
 HoennSeek_Text_ChainMortyStep1:
-	.string "{PLAYER}... You came on the right day.\p"
+	.string "{PLAYER}… You came on the right day.\p"
 	.string "The KIMONO GIRLS danced something\n"
 	.string "new this morning. A story about\l"
 	.string "the BURNED TOWER.\p"
@@ -368,7 +368,7 @@ HoennSeek_Text_ChainMortyWaitTower:
 
 HoennSeek_Text_ChainMortyTower1:
 	.string "You came. Stand still a moment.\p"
-	.string "...Do you feel that? Cold, right\n"
+	.string "…Do you feel that? Cold, right\n"
 	.string "here, by the edge.\p"
 	.string "A GASTLY lived in this tower before\n"
 	.string "the fire. The monks fed it\l"
@@ -394,7 +394,7 @@ HoennSeek_Text_ChainMortyWaitDance:
 	.string "house. Try not to laugh.$"
 
 HoennSeek_Text_ChainMortyDance1:
-	.string "Don't laugh. ...All right, you can\n"
+	.string "Don't laugh. …All right, you can\n"
 	.string "laugh a little.\p"
 	.string "I can see the future, and I still\n"
 	.string "can't see my own feet.\p"
@@ -451,7 +451,7 @@ HoennSeek_Text_CallMortyChain:
 	.string "They said the trainer is real.\n"
 	.string "They said it's you!\p"
 	.string "MORTY from ECRUTEAK helped them\n"
-	.string "write it. ...Wait, are you smiling?\l"
+	.string "write it. …Wait, are you smiling?\l"
 	.string "I can hear you smiling!$"
 
 @ ---------------------------------------------------------------- 2.3 P9c: SABRINA's weekend chain
@@ -638,7 +638,7 @@ HoennSeek_Text_ChainSabrinaStep4:
 	.string "morning, and the children laugh.\p"
 	.string "It came to them as an ABRA from\n"
 	.string "LAVENDER. It never left her side.\p"
-	.string "...It was too loud with me. It\n"
+	.string "…It was too loud with me. It\n"
 	.string "found somewhere quiet. Good.\p"
 	.string "She sent this with the letter.\n"
 	.string "I want you to have it.$"
@@ -664,7 +664,7 @@ HoennSeek_Text_CallSabrinaChain:
 	.string "It's an old ALAKAZAM now, with a\n"
 	.string "family that loves it.\p"
 	.string "He said a trainer went with her\n"
-	.string "every weekend. ...That's you,\l"
+	.string "every weekend. …That's you,\l"
 	.string "isn't it? I knew it!$"
 
 @ ---------------------------------------------------------------- 2.3 P9d: JUAN's weekend chain
@@ -817,7 +817,7 @@ HoennSeek_Text_ChainJuanWaitIsland:
 HoennSeek_Text_ChainJuanIsland1:
 	.string "You came by water. Good. That's\n"
 	.string "the only proper way to arrive.\p"
-	.string "Watch my LUVDISC. ...It circles,\n"
+	.string "Watch my LUVDISC. …It circles,\n"
 	.string "and circles, and leaps.\p"
 	.string "Each circle is a little wider.\n"
 	.string "That's the whole appeal: becoming.\p"
@@ -838,7 +838,7 @@ HoennSeek_Text_ChainJuanWaitLobby:
 
 HoennSeek_Text_ChainJuanStep4:
 	.string "{PLAYER}! You missed nothing.\n"
-	.string "...No, you missed everything.\p"
+	.string "…No, you missed everything.\p"
 	.string "WALLACE was in the front row. When\n"
 	.string "he saw me come out, he laughed.\p"
 	.string "Then my LUVDISC began to circle,\n"
@@ -864,13 +864,13 @@ HoennSeek_Text_ChainJuanNoRoom:
 
 HoennSeek_Text_CallJuanChain:
 	.string "{PLAYER}! It's MAY.\p"
-	.string "I was at the LILYCOVE CONTEST last\n"
-	.string "night. Guess who performed?\p"
+	.string "I watched the LILYCOVE CONTEST on\n"
+	.string "TV last night. Guess who performed?\p"
 	.string "JUAN! The SOOTOPOLIS GYM LEADER!\n"
 	.string "His LUVDISC did this leap, and\l"
 	.string "WALLACE stood up in the front row.\p"
-	.string "Everybody stood up. I cried a\n"
-	.string "little. Okay, a lot.\p"
-	.string "Afterwards JUAN said a young\n"
-	.string "trainer helped him get ready.\l"
+	.string "Everybody stood up. Even I did, in\n"
+	.string "KANTO. I cried a little. Okay, a lot.\p"
+	.string "Afterwards JUAN told the camera a\n"
+	.string "young TRAINER helped him get ready.\l"
 	.string "I knew it was you!$"

@@ -201,8 +201,8 @@ HoennSeek_Text_NeighborTownVermilion::
 HoennSeek_Text_NeighborTownCerulean::
 	.string "{PLAYER}! I was hoping I'd run\n"
 	.string "into you in CERULEAN!\p"
-	.string "I saw something sad up past\n"
-	.string "NUGGET BRIDGE one evening.\p"
+	.string "I saw something sad past NUGGET\n"
+	.string "BRIDGE one evening, around six.\p"
 	.string "A CHARMANDER, sitting all alone\n"
 	.string "in the rain.\p"
 	.string "It looked like it was waiting for\n"

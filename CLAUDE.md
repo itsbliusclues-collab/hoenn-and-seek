@@ -246,6 +246,7 @@ Phase G sizes (38 on, one part at a time; measured on `hoenn` with every lane pa
 | 2.3 P4 cleanup (Dec 6, Aidan: the 26 new rooms rebuilt from HnS's own room frames, whole stairs; −176 B release, −128 B debug) | 25,708,612 / 7,661 KB | 25,841,428 / 7,532 KB | 255,748 B (97.56%, release, unchanged) |
 | JENNY knows the story (Dec 6, Brock): her move line, call and wait line say so when the city she's off to has had its ROCKET beaten (AZALEA's WELL, GOLDENROD's RADIO TOWER, CERULEAN's part thief); her call rings only near her new city; re-measured on `hoenn` after #269 (P18): +2,272 B release, +2,384 B debug | 25,723,268 / 7,647 KB | 25,856,052 / 7,517 KB | 255,748 B (97.56%, release, unchanged) |
 | Dec 6 merge (#268 P4 cleanup + #270 JENNY knows the story, on `hoenn` at #269 P18; reviewed together: `regen_all.sh --check` clean, `jenny_calls_run.py` 28/28, three rebuilt rooms walked in and out, journal progress re-read: +2,288 B release, +2,400 B debug over P18) | 25,723,284 / 7,647 KB | 25,856,068 / 7,517 KB | 255,748 B (97.56%, release, unchanged) |
+| Dialogue pass (Dec 7, Aidan, 2.2-33: 202 PANGEA vignette lines, 256 voice-line descriptions, ~90 wording fixes, the `…`/weekday/okay sweep; `hoenn-docs/dialogue-pass.md`; on `hoenn` at #270: +4,224 B release, +4,240 B debug) | 25,727,508 / 7,643 KB | 25,860,308 / 7,513 KB | 255,748 B (97.56%, release, unchanged) |
 
 2.2 lane B sizes:
 
@@ -834,4 +835,5 @@ Phase G runs one part at a time after both lanes (`hoenn-docs/lanes/README.md`).
 - **Run `tools/hoenn/check_reach.py` before a PR that adds or moves objects, signs or triggers** (2.1-36): every hit is either fixed or confirmed in the emulator as opened by a script.
 - **Keep the playtest list current.** Anything a part couldn't test in the emulator goes into `hoenn-docs/playtest-checklist.md`, so Bryan's playthrough covers it.
 - Never commit ROMs, base ROMs or patches. `baserom/` and `dist/` are git-ignored.
+- **Text conventions (dialogue pass, Dec 7; `hoenn-docs/dialogue-pass.md`):** `…` (one character), never `...`; weekdays in capitals (MONDAY, SATURDAYS); okay, never OK; CHAMPION, GYM, BERRIES, DAY-CARE, MOVE REMINDER, MT. SILVER, WEEKDAY FAMILY; American spelling. A Pokémon talk is a cry box with no NAME: label, then a description box naming the species. BRENDAN's dad is BIRCH, MAY's is NORMAN. RYAN's lines and CLAUDE's PANGEA message are never edited by a pass.
 - The project owner tests in mGBA. Every part should end with a building ROM and a patch.

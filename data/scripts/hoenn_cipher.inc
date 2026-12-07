@@ -364,7 +364,7 @@ HoennSeek_Text_AlphResearcherInscription:
 	.string "doors. The oldest of the deep, the\l"
 	.string "greatest of the sea…\p"
 	.string "I'll phone PROF. BIRCH. Those\n"
-	.string "sound like Hoenn POKéMON to me!$"
+	.string "sound like HOENN POKéMON to me!$"
 
 HoennSeek_Text_AlphResearcherInscriptionAgain:
 	.string "THREE SLEEP AT SINJOH. The oldest\n"

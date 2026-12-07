@@ -1164,3 +1164,9 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Clear the SLOWPOKE WELL before solving CHERRYGROVE's SENTRET: her move line, AZALEA call and AZALEA wait line (before BUGSY) say you already did it (emulator-tested with the var poked).
 - [ ] Free the RADIO TOWER before reporting OLIVINE's fake medicine: she knows on the way out and from GOLDENROD; and report OLIVINE first, then start the takeover: her GOLDENROD call says her ARCANINE is holding a grunt (both emulator-tested).
 - [ ] Beat ROUTE 24's thief (or return the MACHINE PART) before VERMILION's SQUIRTLE case: her move line, CERULEAN call and CERULEAN wait line follow it (emulator-tested).
+
+## Dialogue pass (Dec 7, `dialogue-pass.md`)
+- [ ] Read a few PANGEA vignettes in each biome: each line should fit the Pokémon in front of you (202 were rewritten).
+- [ ] Talk to a few scenery Pokémon twice: the second box names the species (256 descriptions changed).
+- [ ] The cruise MEOWTH, GOLDENROD's standoff (ARCANINE, KOFFING) and SOOTOPOLIS's VIGOROTH now show a sound box, then a description.
+- [ ] Phone calls from BRENDAN/MAY read right for who their dads are (BIRCH, NORMAN), and say BILL lives in GOLDENROD.

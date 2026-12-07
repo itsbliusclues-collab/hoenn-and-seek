@@ -602,7 +602,7 @@ HoennSeek_Text_SummitRematchAfter:
 
 HoennSeek_Text_RivalsIntro:
 	.string "MAY: You're {PLAYER}! Dad told us\n"
-	.string "everything! The JOHTO champion!\p"
+	.string "everything! The JOHTO CHAMPION!\p"
 	.string "BRENDAN: And you beat WALLACE.\n"
 	.string "Not bad.\p"
 	.string "MAY: We went to KANTO to challenge\n"

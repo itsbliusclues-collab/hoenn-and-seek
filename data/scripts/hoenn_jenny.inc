@@ -192,6 +192,7 @@ HoennSeek_EventScript_StandoffJennyTurn:
 HoennSeek_EventScript_StandoffArcanine::
 	lock
 	playmoncry SPECIES_ARCANINE, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_StandoffArcanineSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_StandoffArcanine, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -200,6 +201,7 @@ HoennSeek_EventScript_StandoffArcanine::
 HoennSeek_EventScript_StandoffKoffing::
 	lock
 	playmoncry SPECIES_KOFFING, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_StandoffKoffingSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_StandoffKoffing, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -228,20 +230,24 @@ HoennSeek_Text_StandoffJennyMet:
 	.string "Find me at the UNDERGROUND entrance\n"
 	.string "when it's over.$"
 
+HoennSeek_Text_StandoffArcanineSound:
+	.string "Grrrr!$"
+
 HoennSeek_Text_StandoffArcanine:
-	.string "ARCANINE: Grrrr!\p"
-	.string "It doesn't take its eyes off the\n"
-	.string "KOFFING for a second.$"
+	.string "ARCANINE doesn't take its eyes\n"
+	.string "off the KOFFING for a second.$"
+
+HoennSeek_Text_StandoffKoffingSound:
+	.string "Kof… koffing…$"
 
 HoennSeek_Text_StandoffKoffing:
-	.string "KOFFING: Kof... koffing...\p"
-	.string "It's hiding behind its own smoke.$"
+	.string "KOFFING hides behind its own smoke.$"
 
 HoennSeek_Text_StandoffGrunt:
 	.string "Don't look at me! That cop's ARCANINE\n"
 	.string "has had us pinned here for an hour!\p"
 	.string "KOFFING, if it moves, use SMOKESCREEN!\n"
-	.string "...KOFFING? Come out from back there!$"
+	.string "…KOFFING? Come out from back there!$"
 
 @ ---------------------------------------------------------------- the call
 @ HOENN_CALL_JENNY (from HoennSeek_EventScript_PhoneEvent21LaneB): she calls from
@@ -285,7 +291,7 @@ HoennSeek_Text_JennyFireStoneOffer:
 
 HoennSeek_Text_JennyFireStoneAfter:
 	.string "A FIRE STONE makes a GROWLITHE an\n"
-	.string "ARCANINE. Only when it's ready, OK?$"
+	.string "ARCANINE. Only when it's ready, okay?$"
 
 HoennSeek_Text_JennyThirdOffer:
 	.string "That's all three of us you've helped.\n"

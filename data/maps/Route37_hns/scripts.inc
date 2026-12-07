@@ -114,7 +114,7 @@ Route37_Text_PsychicGreg_After:
 
 Route37_Text_Sunny_Meet:
 	.string "SUNNY: Hi!\p"
-	.string "I'm SUNNY of the WEEKDAY family!\p"
+	.string "I'm SUNNY of the WEEKDAY FAMILY!\p"
 	.string "My favorite day of the week is\n"
 	.string "{STR_VAR_1}!$"
 
