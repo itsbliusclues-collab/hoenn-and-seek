@@ -115,25 +115,23 @@ FRIENDS = {
             (ALL, (0, 29, 16, 32), {12: 14, 9: 12, 10: 12}),
         ],
         "pixels": [],
-        # The beanie, drawn whole (Aidan, Dec 9: it has to read as a knit
-        # beanie, not as hair or a helmet): a ribbed cuff snug on the head
-        # and a soft crown that slouches toward the back, shaded on that side.
+        # The beanie, drawn whole (Aidan, Dec 9: it has to read as a hat,
+        # not as hair, and sit flush on her head): a round mustard crown,
+        # shaded on the back side, over a ribbed cuff as wide as the head.
         "rows": [
-            (DOWN + UP, 10, [
-                "........DDD.....",
-                "......DDMMMD....",
-                "....DDMMMMMSD...",
-                "...DMMMMMMMMSD..",
-                "...DMMMMMMMMSD..",
+            (DOWN + UP, 11, [
+                "......DDDD......",
+                "....DDMMMMDD....",
+                "...DMMMMMMMSD...",
+                "..DMMMMMMMMMSD..",
                 "..DSMSMSMSMSSD..",
                 "..DSMSMSMSMSSD..",
             ]),
-            (LEFT, 10, [
-                ".........DDD....",
-                "......DDDMMSD...",
-                "....DDMMMMMMSD..",
-                "...DMMMMMMMMSD..",
-                "..DMMMMMMMMMSD..",
+            (LEFT, 11, [
+                ".....DDDDD......",
+                "...DDMMMMMDD....",
+                "..DMMMMMMMMSD...",
+                ".DMMMMMMMMMMSD..",
                 ".DSMSMSMSMSMSD..",
                 ".DSMSMSMSMSMSD..",
             ]),
