@@ -412,8 +412,21 @@ void CameraUpdateNoObjectRefresh(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
+#if IS_HNS
+        const struct Tileset *oldSecondary = gMapHeader.mapLayout->secondaryTileset;
+        bool8 crossed = CameraMove(deltaX, deltaY);
+#else
         CameraMove(deltaX, deltaY);
+#endif
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+#if IS_HNS
+        // Hoenn & Seek (Dec 9): crossing into a map with another secondary tileset
+        // redraws the whole view, so blocks drawn with the old map's tileset (a
+        // secret base tree only the new one has) don't stay garbled on screen.
+        if (crossed && gMapHeader.mapLayout->secondaryTileset != oldSecondary)
+            DrawWholeMapView();
+        else
+#endif
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
     }
 
@@ -475,11 +488,21 @@ void CameraUpdate(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
+#if IS_HNS
+        const struct Tileset *oldSecondary = gMapHeader.mapLayout->secondaryTileset;
+        bool8 crossed = CameraMove(deltaX, deltaY);
+#else
         CameraMove(deltaX, deltaY);
+#endif
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+#if IS_HNS
+        if (crossed && gMapHeader.mapLayout->secondaryTileset != oldSecondary)
+            DrawWholeMapView(); // Hoenn & Seek (Dec 9): see above
+        else
+#endif
         RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
     }
 
