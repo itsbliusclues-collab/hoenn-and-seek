@@ -52,6 +52,8 @@ FRIENDS_DIR = os.path.join(ROOT, "hoenn-docs/2.1-mockups/friends")
 FRAMES = 10
 DOWN, UP, LEFT = (0, 3, 4, 9), (1, 5, 6), (2, 7, 8)
 ALL = tuple(range(FRAMES))
+# Letters used in a friend's "rows" (Bridgette's beanie).
+ROW_KEY = {"D": 13, "M": 5, "S": 11, "_": 0}
 
 # ---------------------------------------------------------------------------
 # The three friends. Colours are RGB; every index the result uses must be
@@ -89,7 +91,7 @@ FRIENDS = {
         "palette": {
             1: (248, 216, 200), 2: (232, 176, 144), 3: (192, 136, 104),
             4: (104, 72, 72),
-            5: (200, 155, 72), 11: (150, 112, 50),               # beanie
+            5: (214, 168, 78), 11: (158, 116, 48),               # beanie
             6: (128, 96, 70), 7: (92, 66, 48), 13: (50, 34, 26),  # hair
             8: (88, 140, 98), 9: (60, 100, 72), 10: (30, 56, 40),  # hoodie
             14: (176, 176, 180), 12: (110, 110, 116),            # greys
@@ -102,8 +104,6 @@ FRIENDS = {
             # The hoodie's hood and shoulders show under the hair's ends.
             (DOWN + UP, (2, 23, 4, 24), {7: 8, 13: 10}),
             (DOWN + UP, (12, 23, 14, 24), {7: 8, 13: 10}),
-            # A mustard beanie over the top four rows of hair.
-            (ALL, (0, 12, 16, 16), {6: 5, 7: 11}),
             # Grey hoodie sleeves on the upper arms (hands stay skin).
             (ALL, (0, 24, 6, 25), {1: 14, 2: 14, 3: 12, 4: 12}),
             (ALL, (10, 24, 16, 25), {1: 14, 2: 14, 3: 12, 4: 12}),
@@ -115,6 +115,29 @@ FRIENDS = {
             (ALL, (0, 29, 16, 32), {12: 14, 9: 12, 10: 12}),
         ],
         "pixels": [],
+        # The beanie, drawn whole (Aidan, Dec 9: it has to read as a knit
+        # beanie, not as hair or a helmet): a ribbed cuff snug on the head
+        # and a soft crown that slouches toward the back, shaded on that side.
+        "rows": [
+            (DOWN + UP, 10, [
+                "........DDD.....",
+                "......DDMMMD....",
+                "....DDMMMMMSD...",
+                "...DMMMMMMMMSD..",
+                "...DMMMMMMMMSD..",
+                "..DSMSMSMSMSSD..",
+                "..DSMSMSMSMSSD..",
+            ]),
+            (LEFT, 10, [
+                ".........DDD....",
+                "......DDDMMSD...",
+                "....DDMMMMMMSD..",
+                "...DMMMMMMMMSD..",
+                "..DMMMMMMMMMSD..",
+                ".DSMSMSMSMSMSD..",
+                ".DSMSMSMSMSMSD..",
+            ]),
+        ],
     },
     "aidan": {
         "base": "engineer_hns.png",
@@ -178,6 +201,13 @@ def draw(name):
                 for x in range(x0, x1):
                     if 0 <= y < 32 and px[16 * f + x, y] in mapping:
                         px[16 * f + x, y] = mapping[px[16 * f + x, y]]
+    for frames, y0, rows in spec.get("rows", []):
+        # Whole rows drawn as text ('.' leaves a pixel as it is).
+        for f in frames:
+            for dy, row in enumerate(rows):
+                for x, ch in enumerate(row):
+                    if ch != ".":
+                        px[16 * f + x, y0 + dy + shift[f]] = ROW_KEY[ch]
     for frames, points in spec["pixels"]:
         for f in frames:
             for x, y, idx in points:
