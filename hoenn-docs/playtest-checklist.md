@@ -665,8 +665,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Long texts:** read the longest rumors and found texts (the SEAFOAM titans, the Unown sanctum) and check none run past the box.
 - [ ] **Old saves:** a save made with the 2.1-05/06 build that has the JOURNAL key item still shows the button (same flag); the item just sits in the bag doing nothing. Fine for testers only.
 
-### 2.1-13 (friend trainers' sprites, still placeholders)
-- [ ] **Look:** Bridgette (Route 111), Aidan (Route 119) and Brock (Route 115) walk and turn with their own sprites, and their battle pics slide in. These are 2.1-01's repaints; swap in Bryan's real designs before 2.1 ships (`tools/hoenn/install_friend_sprites.py`).
+### 2.1-13 (friend trainers' sprites; real art since Dec 9)
+- [ ] **Look (Dec 9):** Bridgette (Lilycove (28,7)), Aidan (Route 119) and Brock (Route 115) now use Pixels by Ejay's commissioned trainer pics and overworlds drawn from them. Checked in the emulator standing still and in each battle intro; on a real playthrough, watch them walk and turn (the cruise moves one aboard on weekends) and look for stray pixels in the walking frames.
 - [ ] **Colours by night:** each sprite has its own palette; check none looks off under the day/night tint.
 
 ### 2.1-16 (ETHAN or LYRA in person)
