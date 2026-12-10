@@ -100,7 +100,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route117 | 15 ⚠ | 6 | 120 | (41, 7), (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | 580 | (21, 21), (25, 8) |
 | MelemeleIsle_hns | 10 | 8 | 736 ⚠ | (22, 11), (22, 11) |
-| FuchsiaCity_SafariZoneBeach_hns | 9 | 8 | 704 ⚠ | (14, 24), (12, 24) |
+| FuchsiaCity_SafariZoneBeach_hns | 9 | 8 | 704 ⚠ | (17, 24), (17, 24) |
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | 224 | (16, 2), (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | 192 | (7, 11), (7, 11) |
 | RuinsOfAlph_Outside_hns | 14 ⚠ | 6 | 528 | (23, 23), (23, 23) |
