@@ -16,9 +16,9 @@ a = hl_room(10, 10, door=4, style='wood', wall_items=[(0, 'shelf'), (2, 'picture
 npc(a, 3, 7, "swim coach"); npc(a, 8, 6, "Psyduck", PET); npc(a, 1, 1, "trophies", ITEM)
 CA = building('CeruleanCity_hns', (46, 17, 4, 4), "Cerulean A  Swim coach (house by the east trees)", "Misty's old swim coach; tips about Water types and Seafoam. Cerulean houses keep the town's existing look.", [("1F", a)])
 a = hl_room(12, 10, door=4, wall_items=[(0, 'shelf'), (2, 'fridge'), (3, 'picture'), (6, 'window'), (9, 'drawers')], table=(3, 3))
-# Kanto review (Dec 10): the berry pots were scattered over the floor; now one tidy row of
-# planters along the right wall, above the corner plant.
-for y in (3, 4, 5): P(a, 11, y, 87)
+# Kanto review (Dec 10): the berry pots were scattered over the floor; now planters along the
+# right wall, above the corner plant. Review 2 (Aidan: cut off): whole potted plants (pot + leaves).
+for y in (3, 5): S(a, 11, y, 'HL', [[245], [253]])
 npc(a, 2, 7, "berry farmer"); npc(a, 10, 7, "Oddish", PET); npc(a, 1, 1, "berry jars", ITEM)
 CB = building('CeruleanCity_hns', (28, 37, 5, 4), "Cerulean B  Berry farmer (south pair, left)", "Grows berries on Route 24/25; gives one a day.", [("1F", a)])
 a = hl_room(17, 10, door=8, style='wood', wall_items=[(0, 'shelf'), (2, 'cabinet'), (3, 'picture'), (6, 'window'), (13, 'shelf'), (15, 'desk'), (16, 'cabinet')], table=(1, 3))
@@ -45,7 +45,7 @@ VE = building('VermilionCity_hns', (36, 1, 4, 4), "Vermilion  Sailors' bunkhouse
 # flower boxes along the walls, potted plants, the shop's counter table.
 a = flower_room(10, 10, door=5)
 S(a, 3, 4, 'DAY', [[669, 670, 671], [677, 678, 679]])          # the herbalist's work table
-S(a, 1, 6, 'DAY', [[828, 830, 831], [822, 823, 822]])          # herb boxes, against the left wall's boxes (Kanto review)
+S(a, 1, 7, 'DAY', [[828, 830, 831], [822, 823, 822]])          # herb boxes; review 2 (Aidan): a row lower, so row 6 is a path to the table's left side
 npc(a, 4, 3, "herbalist"); npc(a, 8, 6, "Bellsprout", PET); npc(a, 1, 1, "herbs", ITEM)
 VI = building('ViridianCity_hns', (31, 6, 4, 4), "Viridian  Herbalist (green roof, north)", "Flower boxes outside, so the Fan Club's soft tiles and lots of plants. Sells/gives healing herbs; Viridian Forest hints.", [("1F", a)])
 

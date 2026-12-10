@@ -1174,4 +1174,5 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Nothing sits on the floor that belongs on a desk or a wall: SILPH annex terminals, CERULEAN field station PCs, CELADON dorm desks, SAFFRON doll bookcases. Tick each building off on its sheet.
 - [ ] You can't walk onto the new desks, tables, terminals, the reception counter or the bookcases; the round cushions and yellow stools are walkable, as in HnS's own SILPH rooms. Does that feel OK?
 - [ ] MAGNET TRAIN staff 1F: talk to the clerk across the counter (from the right of the PC).
+- [ ] Follow-up: VIRIDIAN herbalist, walk round both sides of the table to her; MAGNET TRAIN 2F kitchen and the berry farmer's plants look whole.
 

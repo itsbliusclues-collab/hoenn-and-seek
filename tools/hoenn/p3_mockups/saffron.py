@@ -57,10 +57,16 @@ Y2 = building('SaffronCity_hns', (16, 25, 5, 6), "Saffron 2  Psychic school (yel
 
 a = silph_room2(12, 12, door=6, wall_items=[(8, 'picture')]); up(a, 10)
 S(a, 0, 2, 'SILPH', RECEPTION)
-S(a, 1, 8, 'SILPH', SILPH_SOFA); S(a, 1, 3, 'SILPH', [[914, 914, 914], [914, 914]])   # parcels behind the counter
+S(a, 1, 8, 'SILPH', SILPH_SOFA)
+# Kanto review 2 (Aidan): the parcel crates behind the counter looked odd (a stray stack on the
+# floor); the clerk's side has the office's wall terminals instead, as in the annex.
+terminals(a, 1, 3)
 npc(a, 5, 4, "station clerk"); npc(a, 9, 6, "commuter")
 b = silph_room2(12, 10, wall_items=[(2, 'picture')]); dn(b, 9)
-P(b, 1, 2, 53, 48, 49, 50); S(b, 5, 1, 'SILPH', ORANGE_SOFA)
+# Kanto review 2 (Aidan: "looks cut off"): the kitchen was only the middle row of HnS's kitchen.
+# Now the whole piece as in Akala's house: the fridge (3 tall) and the counter's top and front.
+P(b, 1, 1, 45); P(b, 1, 2, 53, 48, 49, 50); P(b, 1, 3, 61, 56, 57, 58)
+S(b, 5, 1, 'SILPH', ORANGE_SOFA)
 S(b, 2, 5, 'SILPH', GREY_TABLE); S(b, 2, 8, 'SILPH', [[STOOL, None, STOOL]])
 npc(b, 5, 6, "engineer's wife")
 Y3 = building('SaffronCity_hns', (22, 25, 5, 6), "Saffron 3  Magnet Train staff building (yellow block, right)", "1F parcel office for the Magnet Train: the lobby's reception counter, a bench, parcels; 2F a train engineer's flat (kitchen, table, sofa). Times for the train, a Pass hint.", [("1F", a), ("2F flat", b)])
