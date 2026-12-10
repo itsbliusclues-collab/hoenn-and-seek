@@ -69007,7 +69007,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_LEDYBA"
+                "species": "SPECIES_MISDREAVUS"
               },
               {
                 "min_level": 19,
@@ -69047,7 +69047,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_SPINARAK"
+                "species": "SPECIES_SMOOCHUM"
               },
               {
                 "min_level": 19,
@@ -69057,7 +69057,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_SPINARAK"
+                "species": "SPECIES_SMOOCHUM"
               },
               {
                 "min_level": 19,
@@ -69171,7 +69171,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_MAREEP"
+                "species": "SPECIES_WOBBUFFET"
               },
               {
                 "min_level": 19,
@@ -69181,7 +69181,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_TYROGUE"
               },
               {
                 "min_level": 19,
@@ -69325,7 +69325,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_NATU"
+                "species": "SPECIES_SKARMORY"
               },
               {
                 "min_level": 19,
@@ -69389,7 +69389,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_SNUBBULL"
+                "species": "SPECIES_ELEKID"
               },
               {
                 "min_level": 19,
@@ -69404,7 +69404,7 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_HOUNDOUR"
+                "species": "SPECIES_MAGBY"
               },
               {
                 "min_level": 19,
@@ -69687,12 +69687,12 @@
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_MANTINE"
               },
               {
                 "min_level": 19,
                 "max_level": 26,
-                "species": "SPECIES_MARILL"
+                "species": "SPECIES_MANTINE"
               }
             ]
           },
