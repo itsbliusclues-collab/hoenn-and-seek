@@ -8,7 +8,9 @@
     "Emerald table plus its night ops; maps without night ops fall back to the day table.",
     "ops: {swap: {SPECIES_A: SPECIES_B}} or {type: land_mons, slots: [i, ...], species: SPECIES_X}.",
     "Part 33: Ralts (102), Tropius (119) and Absol (119, 120) are swapped out of the day and night",
-    "tables; each comes only from its own event (data/hoenn/distribution.json)."
+    "tables; each comes only from its own event (data/hoenn/distribution.json).",
+    "A rule's no_evolve lists species the level rule must not evolve. Safari rework (Dec 10):",
+    "BELDUM went home from the Fuchsia Safari to Steven's cave in Meteor Falls (slots 8-9, 4% each)."
   ],
   "bands": {
     "ROUTE101": [35, 40], "ROUTE102": [35, 40], "ROUTE103": [35, 40], "ROUTE104": [35, 40],
@@ -36,6 +38,9 @@
   },
   "rules": {
     "METEOR_FALLS": {"night": [{"swap": {"SPECIES_SOLROCK": "SPECIES_LUNATONE"}}]},
+    "METEOR_FALLS_STEVENS_CAVE": {"day": [{"type": "land_mons", "slots": [8, 9], "species": "SPECIES_BELDUM"}],
+                                  "night": [{"swap": {"SPECIES_SOLROCK": "SPECIES_LUNATONE"}}, {"type": "land_mons", "slots": [8, 9], "species": "SPECIES_BELDUM"}],
+                                  "no_evolve": ["SPECIES_BELDUM"]},
     "ROUTE114": {"day": [{"swap": {"SPECIES_SEVIPER": "SPECIES_ZANGOOSE"}}], "night": []},
     "GRANITE_CAVE": {"day": [{"swap": {"SPECIES_SABLEYE": "SPECIES_MAWILE"}}], "night": [{"swap": {"SPECIES_MAWILE": "SPECIES_SABLEYE"}}]},
     "VICTORY_ROAD": {"day": [{"swap": {"SPECIES_SABLEYE": "SPECIES_MAWILE"}}], "night": [{"swap": {"SPECIES_MAWILE": "SPECIES_SABLEYE"}}]},

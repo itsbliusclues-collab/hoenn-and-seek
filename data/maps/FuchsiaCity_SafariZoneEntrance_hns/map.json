@@ -29,7 +29,7 @@
     },
     {
       "local_id": "LOCALID_SAFARIZONEFUCHSIA_STEVEN",
-      "graphics_id": "OBJ_EVENT_GFX_STEVEN_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_HNS",
       "x": 12,
       "y": 5,
       "elevation": 3,
@@ -38,7 +38,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FuchsiaCity_SafariZoneEntrance_Steven",
+      "script": "HoennSeek_EventScript_SafariWarden",
       "flag": "0"
     },
     {
@@ -129,7 +129,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FuchsiaCity_SafariZoneEntrance_UpgradeGuy",
+      "script": "HoennSeek_EventScript_SafariGuide",
       "flag": "0"
     },
     {

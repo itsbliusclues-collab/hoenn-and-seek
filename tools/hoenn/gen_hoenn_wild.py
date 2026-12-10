@@ -52,7 +52,10 @@ def apply_ops(entry, ops):
                     mons[i]["species"] = op["species"]
 
 
-def rescale(entry, band, evo):
+def rescale(entry, band, evo, keep=()):
+    """Stretch every table onto the band and evolve species the new minimum
+    level reaches. Species in `keep` (a rule's "no_evolve") stay as they are:
+    BELDUM in Steven's cave would otherwise be a METAGROSS at Lv 64."""
     lo, hi = band
     for t, v in entry.items():
         if not t.endswith("_mons"):
@@ -66,7 +69,7 @@ def rescale(entry, band, evo):
         for m in mons:
             a, b = f(m["min_level"]), f(m["max_level"])
             m["min_level"], m["max_level"] = min(a, b), max(a, b)
-            while m["species"] in evo and evo[m["species"]][0] <= m["min_level"]:
+            while m["species"] not in keep and m["species"] in evo and evo[m["species"]][0] <= m["min_level"]:
                 m["species"] = evo[m["species"]][1]
 
 
@@ -94,12 +97,13 @@ def main():
         label = "gHoenn_" + e["base_label"][1:] + "_hns"
         day = copy.deepcopy(base)
         apply_ops(day, rule.get("day", []))
-        rescale(day, rules["bands"][bp], evo)
+        keep = set(rule.get("no_evolve", []))
+        rescale(day, rules["bands"][bp], evo, keep)
         out.append({"map": mid, "base_label": label, **day})
         if "night" in rule:
             night = copy.deepcopy(base)
             apply_ops(night, rule["night"])
-            rescale(night, rules["bands"][bp], evo)
+            rescale(night, rules["bands"][bp], evo, keep)
             out.append({"map": mid, "base_label": label + "_Night", **night})
     if missing:
         sys.exit("no level band for: " + ", ".join(missing))

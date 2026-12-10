@@ -92,7 +92,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | 776 ⚠ | (13, 7), (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
 | EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
-| FuchsiaCity_SafariZoneBeach_hns | 7 | 7 | 784 ⚠ | (14, 24), (14, 24) |
 | UnionCave_B1F_hns | 8 | 5 | 784 ⚠ | (13, 19), (13, 24) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (9, 2), (9, 2) |
 | GoldenrodCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (8, 2), (8, 2) |
@@ -110,6 +109,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | MtSilver_MountainSide_hns | 10 | 7 | 688 ⚠ | (21, 35), (23, 34) |
 | SeafoamIslands_1F_hns | 7 | 4 | 688 ⚠ | (17, 9), (17, 9) |
 | MtMoon_Outside_hns | 10 | 5 | 676 ⚠ | (15, 17), (30, 17) |
+| FuchsiaCity_SafariZoneBeach_hns | 7 | 6 | 672 ⚠ | (14, 24), (1, 24) |
 | SafariZone_Top_Mid_hns | 6 | 6 | 672 ⚠ | (10, 7), (10, 7) |
 
 ## Busiest screens within budget (top 20 by palettes, then top 20 by tiles)
