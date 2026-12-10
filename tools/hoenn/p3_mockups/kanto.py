@@ -45,7 +45,8 @@ VE = building('VermilionCity_hns', (36, 1, 4, 4), "Vermilion  Sailors' bunkhouse
 # flower boxes along the walls, potted plants, the shop's counter table.
 a = flower_room(10, 10, door=5)
 S(a, 3, 4, 'DAY', [[669, 670, 671], [677, 678, 679]])          # the herbalist's work table
-S(a, 1, 7, 'DAY', [[828, 830, 831], [822, 823, 822]])          # herb boxes; review 2 (Aidan): a row lower, so row 6 is a path to the table's left side
+S(a, 1, 6, 'DAY', [[814, 815, 815], [828, 830, 831], [822, 823, 822]])          # herb boxes; review 2 (Aidan): a row lower, so row 6 is a path to the table's left side; their
+# flowers' tops (814/815, walkable, as in Goldenrod's shop) on the row above
 npc(a, 4, 3, "herbalist"); npc(a, 8, 6, "Bellsprout", PET); npc(a, 1, 1, "herbs", ITEM)
 VI = building('ViridianCity_hns', (31, 6, 4, 4), "Viridian  Herbalist (green roof, north)", "Flower boxes outside, so the Fan Club's soft tiles and lots of plants. Sells/gives healing herbs; Viridian Forest hints.", [("1F", a)])
 

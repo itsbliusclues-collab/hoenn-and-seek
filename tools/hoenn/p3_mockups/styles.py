@@ -260,7 +260,9 @@ def flower_room(w, h, door):
     r.stamp(2, 0, K, [[812, 813], [820, 821]], 'f')                   # window
     r.stamp(w - 4, 0, K, [[642, 642], [650, 650]], 'f')               # shelves
     r.stamp(0, 2, K, [[837], [828], [822], [737], [745], [689], [697]][:h - 3], 'f')
-    r.stamp(w - 1, 2, K, [[838], [822], [737], [745], [823], [688], [696]][:h - 3], 'f')
+    # Kanto review 2 (Aidan): a flower box's flowers grow into the tile above it, so a box under the
+    # seed machine had its flowers cut off; floor there, as in Goldenrod's shop (no box under it).
+    r.stamp(w - 1, 2, K, [[838], [822], [737], [745], [648], [688], [696]][:h - 3], 'f')
     for i, m in enumerate((685, 686, 687)):
         r.set(door - 1 + i, h - 2, (K, m, 'f'))
     for i, m in enumerate((144, 145, 146)):
