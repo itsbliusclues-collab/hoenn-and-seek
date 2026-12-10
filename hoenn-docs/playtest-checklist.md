@@ -1168,3 +1168,10 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## Kanto interiors review (Dec 10, Aidan; `2.3-doorless-buildings.md` "Kanto review")
+- [ ] Every Kanto staircase stands against the right wall; stairs still go up (stand on the mat, press RIGHT) and down (LEFT) in the SILPH annex, the psychic school and the MAGNET TRAIN staff house. Before/afters: `hoenn-2.3/kanto-interiors-review/` in project files.
+- [ ] Nothing sits on the floor that belongs on a desk or a wall: SILPH annex terminals, CERULEAN field station PCs, CELADON dorm desks, SAFFRON doll bookcases. Tick each building off on its sheet.
+- [ ] You can't walk onto the new desks, tables, terminals, the reception counter or the bookcases; the round cushions and yellow stools are walkable, as in HnS's own SILPH rooms. Does that feel OK?
+- [ ] MAGNET TRAIN staff 1F: talk to the clerk across the counter (from the right of the PC).
+

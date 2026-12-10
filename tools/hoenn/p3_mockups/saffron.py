@@ -13,35 +13,64 @@ def pics(r, *xs): [S(r, x, 0, 'SILPH', [[861], [869]]) for x in xs]
 
 # P4 cleanup (Dec 6): silph_room2 (the Silph Co. lobby's own frame and furniture, whole), HnS's
 # staircases (room.py), and hl_room (HnS's house pieces) with a different look per hut.
+# Kanto review (Dec 10, Aidan: "the feng shui is off"): the yellow blocks are refurnished from
+# HnS's two real Silph Co. rooms (the SILPH CO. lobby and the POWER PLANT's office, same
+# tileset): computers are the office's wall terminals (they stand against the back wall, not on
+# the floor), lab desks are its 4x3 / 3x3 desks with blueprints and papers, the reception is the
+# lobby's own counter corner with its stools and PC. Every 1F staircase stands against the right
+# wall, as in HnS's own houses, and every 2F staircase too (its mat against the wall).
+TERMINAL = [[891, 892], [899, 900]]                      # wall terminal, on the wall face + base rows
+LAB_DESK4 = [[888, 889, 889, 890], [919, 697, 806, 807], [896, 897, 897, 898]]   # clipboard, notes, blueprint
+LAB_DESK3 = [[888, 889, 889, 890], [814, 815, 904, 905], [896, 897, 897, 898]]   # blueprint + notes desk
+GREY_TABLE = [[877, 878, 879], [803, 804, 805], [885, 886, 887]]   # the office's meeting table (3 rows)
+STOOL = 842                                             # its yellow stools
+ROUND_STOOL = 786                                       # the lobby's round orange stool
+ORANGE_SOFA = [[1020, 1021, 1022], [808, 809, 810]]   # its back on the wall face, the seat on the base row
+RECEPTION = [                                           # the lobby's reception corner (top left), x 0-7
+    [None, None, None, None, None, None, 876],
+    [None, None, None, None, None, 786, 876],
+    [None, None, None, None, None, 786, 884],
+    [872, 873, 873, 873, 873, 873, 883],
+    [880, 881, 881, 881, 881, 881, 882],
+    [None, 827, 827, 827, 827, 827, 827, 828]]
+def terminals(r, *xs): [S(r, x, 1, 'SILPH', TERMINAL) for x in xs]
+
 # Yellow blocks: 3 window rows, 6 rows tall -> 2 floors, Silph Co. look
-a = silph_room2(10, 12, door=5, wall_items=[(2, 'picture'), (4, 'picture')]); up(a, 7)
-S(a, 1, 4, 'SILPH', SILPH_SOFA); S(a, 4, 4, 'SILPH', SILPH_SOFA); P(a, 1, 8, 117, 118); P(a, 3, 8, 117, 118)
-npc(a, 2, 7, "scientist"); npc(a, 6, 7, "scientist"); npc(a, 4, 9, "hint")
-b = silph_room2(10, 10, wall_items=[(2, 'bigpicture')]); dn(b, 6)
-P(b, 1, 2, 117, 118); P(b, 4, 2, 117, 118); S(b, 3, 5, 'SILPH', SILPH_GLASS)
-npc(b, 4, 4, "Porygon", PET); npc(b, 2, 7, "engineer")
-Y1 = building('SaffronCity_hns', (12, 25, 4, 6), "Saffron 1  Silph Co. R&D annex (yellow block, left)", "Three window rows, 6 rows tall -> 2 floors. Silph Co. tiles. 1F lab seating and terminals; 2F the Porygon test room. Talks about the Silph Scope and the Master Ball.", [("1F", a), ("2F lab", b)])
+a = silph_room2(10, 12, door=5, wall_items=[(6, 'picture')]); up(a, 8)
+terminals(a, 1, 3)
+S(a, 1, 5, "SILPH", LAB_DESK4); S(a, 6, 5, "SILPH", LAB_DESK3)
+S(a, 0, 8, 'SILPH', [[846], [854]])
+npc(a, 2, 8, "scientist"); npc(a, 7, 8, "scientist"); npc(a, 2, 3, "hint")
+b = silph_room2(10, 10, wall_items=[(5, 'picture')]); dn(b, 7)
+terminals(b, 1, 3); S(b, 2, 5, 'SILPH', SILPH_GLASS)
+npc(b, 3, 4, "Porygon", PET); npc(b, 2, 7, "engineer")
+Y1 = building('SaffronCity_hns', (12, 25, 4, 6), "Saffron 1  Silph Co. R&D annex (yellow block, left)", "Three window rows, 6 rows tall -> 2 floors. Silph Co. tiles. 1F lab desks and wall terminals; 2F the Porygon test room. Talks about the Silph Scope and the Master Ball.", [("1F", a), ("2F lab", b)])
 
-a = silph_room2(12, 12, door=6, wall_items=[(2, 'picture'), (5, 'bigpicture')]); up(a, 9)
-for x in (2, 5):
-    for y in (5, 8): P(a, x, y, 24, 25); P(a, x, y+1, 84, 85)
-npc(a, 7, 4, "teacher"); npc(a, 4, 7, "pupil"); npc(a, 7, 9, "pupil")
+a = silph_room2(12, 12, door=6, wall_items=[(2, 'picture'), (4, 'bigpicture'), (7, 'picture')]); up(a, 10)
+for x in (2, 6):
+    S(a, x, 5, 'SILPH', GREY_TABLE); S(a, x, 8, 'SILPH', [[STOOL, None, STOOL]])
+npc(a, 5, 3, "teacher"); npc(a, 3, 8, "pupil"); npc(a, 7, 8, "pupil")
 b = silph_room2(12, 10, wall_items=[(2, 'plant'), (4, 'bigpicture'), (7, 'plant')]); dn(b, 9)
-npc(b, 4, 5, "medium"); npc(b, 6, 6, "Abra", PET); npc(b, 3, 7, "hint")
-Y2 = building('SaffronCity_hns', (16, 25, 5, 6), "Saffron 2  Psychic school (yellow block, middle)", "Sabrina's junior class. 1F classroom with desks; 2F an empty meditation room with an Abra that teleports between visits.", [("1F", a), ("2F", b)])
+for x, y in ((3, 4), (7, 4), (3, 7), (7, 7), (5, 3)): S(b, x, y, 'SILPH', [[ROUND_STOOL]])
+npc(b, 5, 4, "medium"); npc(b, 5, 6, "Abra", PET); npc(b, 2, 7, "hint")
+Y2 = building('SaffronCity_hns', (16, 25, 5, 6), "Saffron 2  Psychic school (yellow block, middle)", "Sabrina's junior class. 1F classroom: the office's tables with stools; 2F a meditation room, cushions round an Abra that teleports between visits.", [("1F", a), ("2F", b)])
 
-a = silph_room2(12, 12, door=6, wall_items=[(2, 'picture'), (4, 'bigpicture')]); up(a, 9)
-S(a, 1, 5, 'SILPH', SILPH_COUNTER); S(a, 1, 8, 'SILPH', SILPH_SOFA)
-npc(a, 3, 4, "station clerk"); npc(a, 9, 6, "commuter")
+a = silph_room2(12, 12, door=6, wall_items=[(8, 'picture')]); up(a, 10)
+S(a, 0, 2, 'SILPH', RECEPTION)
+S(a, 1, 8, 'SILPH', SILPH_SOFA); S(a, 1, 3, 'SILPH', [[914, 914, 914], [914, 914]])   # parcels behind the counter
+npc(a, 5, 4, "station clerk"); npc(a, 9, 6, "commuter")
 b = silph_room2(12, 10, wall_items=[(2, 'picture')]); dn(b, 9)
-P(b, 1, 2, 48, 49, 50); P(b, 4, 5, 24, 25); P(b, 4, 6, 84, 85); S(b, 6, 4, 'SILPH', SILPH_SOFA)
-npc(b, 3, 6, "engineer's wife")
-Y3 = building('SaffronCity_hns', (22, 25, 5, 6), "Saffron 3  Magnet Train staff building (yellow block, right)", "1F parcel office for the Magnet Train; 2F a train engineer's flat. Times for the train, a Pass hint.", [("1F", a), ("2F flat", b)])
+P(b, 1, 2, 53, 48, 49, 50); S(b, 5, 1, 'SILPH', ORANGE_SOFA)
+S(b, 2, 5, 'SILPH', GREY_TABLE); S(b, 2, 8, 'SILPH', [[STOOL, None, STOOL]])
+npc(b, 5, 6, "engineer's wife")
+Y3 = building('SaffronCity_hns', (22, 25, 5, 6), "Saffron 3  Magnet Train staff building (yellow block, right)", "1F parcel office for the Magnet Train: the lobby's reception counter, a bench, parcels; 2F a train engineer's flat (kitchen, table, sofa). Times for the train, a Pass hint.", [("1F", a), ("2F flat", b)])
 
 # Green huts: Saffron's existing house look
-a = hl_room(10, 12, door=4, wall_items=[(0, 'shelf'), (2, 'fridge'), (3, 'window'), (5, 'picture'), (7, 'drawers')], table=(2, 3))
-P(a, 6, 7, 115, 116); P(a, 6, 8, 115, 116)
-npc(a, 7, 9, "doll collector"); npc(a, 1, 1, "doll shelf", ITEM)
+# Kanto review (Dec 10): the doll shelf was only the middle row of Elm's lab bookcase, twice, standing
+# in the middle of the floor. Now two whole bookcases (top, shelves, base) on the back wall.
+a = hl_room(10, 12, door=4, wall_items=[(0, 'shelf'), (2, 'window'), (4, 'picture')], table=(2, 3))
+S(a, 6, 0, 'HL', [[107, 108, 107, 108], [115, 116, 115, 116], [643, 644, 643, 644]], 't')
+npc(a, 8, 7, "doll collector"); npc(a, 1, 1, "doll shelf", ITEM)
 G1 = building('SaffronCity_hns', (12, 34, 4, 5), "Saffron 4  Doll collector (by the POKéMON CENTER)", "4 x 5 outside -> 10 x 12. Copycat's rival collector; wants a doll you can win elsewhere.", [("1F", a)])
 a = hl_room(10, 10, door=4, style='wood', wall_items=[(0, 'cabinet'), (1, 'picture'), (4, 'window'), (7, 'shelf'), (9, 'desk')], table=(2, 3))
 npc(a, 3, 7, "old karateka"); npc(a, 8, 6, "Machop", PET)
