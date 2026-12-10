@@ -256,3 +256,15 @@ HoennSeek_Text_BaobaDone:
 	.string "One old, one new.\p"
 	.string "And both just as they should be!\n"
 	.string "Ahahahaha, wonderful!$"
+
+@ The two HM pockets in the Fuchsia Safari (Aidan, Dec 10: "things behind HMs
+@ is cleaner"): the BEACH's rocky clearing, behind a CUT tree at (22,22), and
+@ the CAVE's hidden pool, behind a ROCK SMASH rock in its rim at (38,25).
+@ MOON STONE for the NIDORAN that live here, KING'S ROCK for the SLOWPOKE.
+HoennSeek_EventScript_SafariClearingItem::
+	finditem ITEM_MOON_STONE
+	end
+
+HoennSeek_EventScript_SafariPoolItem::
+	finditem ITEM_KINGS_ROCK
+	end

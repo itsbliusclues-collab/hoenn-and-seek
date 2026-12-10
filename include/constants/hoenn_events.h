@@ -938,5 +938,11 @@
 #define FLAG_HOENN_GOT_PRIZE_UPGRADE     (HOENN_FLAGS_SPARE + 0x20) // Goldenrod Game Corner, with the PORYGON prize
 #define FLAG_HOENN_GOT_DIRECTOR_DISC     (HOENN_FLAGS_SPARE + 0x21) // Radio Tower director, after Team Rocket leaves
 #define FLAG_HOENN_GOT_HAPPINY_EGG       (HOENN_FLAGS_SPARE + 0x22) // Route 34 DAY-CARE lady, after your first hatched egg
+
+// Classic Safari rework (Dec 10): the item balls in the Fuchsia Safari's two
+// HM pockets (data/scripts/hoenn_safari_classic.inc). HOENN_FLAGS_SPARE
+// + 0x23-0x24; 75 spare flags left after these.
+#define FLAG_HOENN_ITEM_SAFARI_CLEARING  (HOENN_FLAGS_SPARE + 0x23) // BEACH's rocky clearing, behind the CUT tree
+#define FLAG_HOENN_ITEM_SAFARI_POOL      (HOENN_FLAGS_SPARE + 0x24) // CAVE's hidden pool, behind the ROCK SMASH rock + SURF
 #define HOENN_RESPAWN_FLAGS_COUNT        0x20
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H

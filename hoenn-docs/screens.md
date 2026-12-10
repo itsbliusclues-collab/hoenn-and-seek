@@ -100,6 +100,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route117 | 15 ⚠ | 6 | 120 | (41, 7), (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | 580 | (21, 21), (25, 8) |
 | MelemeleIsle_hns | 10 | 8 | 736 ⚠ | (22, 11), (22, 11) |
+| FuchsiaCity_SafariZoneBeach_hns | 9 | 8 | 704 ⚠ | (14, 24), (12, 24) |
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | 224 | (16, 2), (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | 192 | (7, 11), (7, 11) |
 | RuinsOfAlph_Outside_hns | 14 ⚠ | 6 | 528 | (23, 23), (23, 23) |
@@ -109,8 +110,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | MtSilver_MountainSide_hns | 10 | 7 | 688 ⚠ | (21, 35), (23, 34) |
 | SeafoamIslands_1F_hns | 7 | 4 | 688 ⚠ | (17, 9), (17, 9) |
 | MtMoon_Outside_hns | 10 | 5 | 676 ⚠ | (15, 17), (30, 17) |
-| FuchsiaCity_SafariZoneBeach_hns | 7 | 6 | 672 ⚠ | (14, 24), (1, 24) |
-| SafariZone_Top_Mid_hns | 6 | 6 | 672 ⚠ | (10, 7), (10, 7) |
+| SafariZone_Top_Mid_hns | 7 | 6 | 672 ⚠ | (10, 17), (10, 7) |
 
 ## Busiest screens within budget (top 20 by palettes, then top 20 by tiles)
 
