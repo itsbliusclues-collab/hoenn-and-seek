@@ -56,7 +56,25 @@ only here, so it gets slots 8–9 (8 %) of METEOR FALLS' STEVEN's CAVE by day an
 - **Johto:** the ENGINEERS' flag is set at new game and on every gate visit, so they're gone; Baoba's Route 27 call
   is new text.
 
-## HM pockets
-You reach both Safaris with Cut, Surf, Strength and Rock Smash (Johto through CIANWOOD, Kanto after the Johto
-League), so only WATERFALL (Johto) and the Kanto HMs-in-hand are real gates. Pockets hold the rarest spots. Mockups
-come first (Aidan, Nov 28: show art before building it); this section gets the approved layout.
+## HM gates (Aidan approved the mockups Dec 10, "Build them as shown"; `hoenn-2.3/safari-rework/hm-gates-*.png`)
+STRENGTH is out (boulders jam the straight corridors) and no Safari map has waterfall tiles, so the gates are CUT
+trees and ROCK SMASH rocks (objects, each on its own `FLAG_TEMP_n`, since connected Safari maps share temp flags
+until a warp). Spots were picked by a min-cut over each map's walkable tiles, so one object really closes a pocket.
+- **Kanto:** both MOUNTAIN cave mouths (32,10), (51,16) are behind ROCK SMASH rocks, so the CAVE needs it. The
+  BEACH's hidden clearing is behind a CUT tree at (22,22) (a `composed_maps.json` patch makes that tile and the
+  tree foot above it); its ball is a MOON STONE (27,18). The CAVE's east pool is behind a rock in its rim (38,25),
+  then SURF; its ball is a KING'S ROCK (43,28). Flags `FLAG_HOENN_ITEM_SAFARI_CLEARING`/`_POOL`
+  (`HOENN_FLAGS_SPARE` + 0x23/0x24). **Pending (Dec 10, Aidan: the rim rock is awkward):** a walkway along the
+  pool's back wall (row 20, x 41–47) with two rocks, rim closed again; mockup `cave-pool-path-mockup.png`.
+- **Johto:** LOW_MID's three exits: CUT trees across TOP_MID's south path (18–20,26), ROCK SMASH rocks on LOW_MID's
+  west exit (3,14–17), CUT trees on its east exit (33,14–17).
+
+## Species split by region (Aidan, Dec 10: "Split by region"; rarer Johto species the same evening)
+The Kanto Safari keeps the classic Kanto rares (CHANSEY, KANGASKHAN, SCYTHER, PINSIR, TAUROS, DRATINI/DRAGONAIR,
+EXEGGCUTE, RHYHORN, PARAS, DODUO, TANGELA). In the Johto Safari their slots hold rare Johto Pokémon: MISDREAVUS and
+SMOOCHUM (TOP_MID), WOBBUFFET and TYROGUE (LOW_MID), SKARMORY (LOW_LEFT), GIRAFARIG, ELEKID, MAGBY, STANTLER and
+SMEARGLE (TOP_LEFT), SWINUB and DELIBIRD (LOW_RIGHT), HOPPIP, SUNKERN and MANTINE on the water (TOP_RIGHT),
+REMORAID and OCTILLERY on the rods, next to the LARVITAR, GLIGAR, PHANPY, YANMA, HERACROSS, MILTANK, SHUCKLE,
+QWILFISH, CORSOLA, DUNSPARCE and TEDDIURSA HnS already had there. Scenery Pokémon follow their area's species.
+`living_dex.py`: 416 of 416 species still have a source (PARAS, DODUO, EXEGGCUTE and RHYHORN lost tables, not
+their last one).

@@ -1168,3 +1168,12 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## Classic Safari Zones (Dec 10, Aidan; `safari-rework.md`)
+- [ ] FUCHSIA's Safari gate: the WARDEN welcomes you once (POKéBLOCK CASE if you have none), every area is open with no fee; an old save with SAFARI LEVELS 1–3 opens fully on the next entry.
+- [ ] Each area has only Kanto species; CHANSEY, KANGASKHAN, SCYTHER, PINSIR and TAUROS turn up, the KANGASKHAN baby and the TAUROS stampede still work.
+- [ ] MOUNTAIN's two cave mouths need ROCK SMASH; the BEACH clearing's CUT tree leads to a MOON STONE; the CAVE pool's rock + SURF to a KING'S ROCK (emulator-tested).
+- [ ] BAOBA (Johto gate): show him a Pokémon from each Kanto area; each report gives a keepsake, the last one ends the quest.
+- [ ] STEVEN's house in MOSSDEEP: once Kanto champion, the letter gives the EON TICKET; the Southern Island trip still works.
+- [ ] BELDUM is wild in METEOR FALLS' STEVEN's CAVE (8 %).
+- [ ] Johto Safari: no ENGINEERS; LOW_MID's west exit needs ROCK SMASH, its east exit and TOP_MID's south path need CUT (emulator-tested). Rare Johto species (ELEKID, MAGBY, TYROGUE, SMOOCHUM, MISDREAVUS, WOBBUFFET, SKARMORY, MANTINE) show up; no CHANSEY/SCYTHER/DRATINI there.
