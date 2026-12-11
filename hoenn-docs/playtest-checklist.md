@@ -1172,7 +1172,7 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## Classic Safari Zones (Dec 10, Aidan; `safari-rework.md`)
 - [ ] FUCHSIA's Safari gate: the WARDEN welcomes you once (POKéBLOCK CASE if you have none), every area is open with no fee; an old save with SAFARI LEVELS 1–3 opens fully on the next entry.
 - [ ] Each area has only Kanto species; CHANSEY, KANGASKHAN, SCYTHER, PINSIR and TAUROS turn up, the KANGASKHAN baby and the TAUROS stampede still work.
-- [ ] MOUNTAIN's two cave mouths need ROCK SMASH; the BEACH clearing's CUT tree leads to a MOON STONE; the CAVE pool's rock + SURF to a KING'S ROCK (emulator-tested).
+- [ ] MOUNTAIN's two cave mouths need ROCK SMASH; the BEACH clearing's CUT tree leads to a MOON STONE; the CAVE pool's steps up onto the rim, two ROCK SMASH rocks on the ledge, then SURF to a KING'S ROCK (emulator-tested). Check the steps read as steps.
 - [ ] BAOBA (Johto gate): show him a Pokémon from each Kanto area; each report gives a keepsake, the last one ends the quest.
 - [ ] STEVEN's house in MOSSDEEP: once Kanto champion, the letter gives the EON TICKET; the Southern Island trip still works.
 - [ ] BELDUM is wild in METEOR FALLS' STEVEN's CAVE (8 %).

@@ -62,10 +62,13 @@ trees and ROCK SMASH rocks (objects, each on its own `FLAG_TEMP_n`, since connec
 until a warp). Spots were picked by a min-cut over each map's walkable tiles, so one object really closes a pocket.
 - **Kanto:** both MOUNTAIN cave mouths (32,10), (51,16) are behind ROCK SMASH rocks, so the CAVE needs it. The
   BEACH's hidden clearing is behind a CUT tree at (22,22) (a `composed_maps.json` patch makes that tile and the
-  tree foot above it); its ball is a MOON STONE (27,18). The CAVE's east pool is behind a rock in its rim (38,25),
-  then SURF; its ball is a KING'S ROCK (43,28). Flags `FLAG_HOENN_ITEM_SAFARI_CLEARING`/`_POOL`
-  (`HOENN_FLAGS_SPARE` + 0x23/0x24). **Pending (Dec 10, Aidan: the rim rock is awkward):** a walkway along the
-  pool's back wall (row 20, x 41–47) with two rocks, rim closed again; mockup `cave-pool-path-mockup.png`.
+  tree foot above it); its ball is a MOON STONE (27,18). The CAVE's east pool (Aidan, Dec 11: a sloping path up to it, blocked): steps at (41,20) climb
+  onto the pool's north rim (metatile 0x3fd in `gTileset_WhirlIslands_Hns`, its grey cave stair turned to climb east and
+  recoloured in the rim's palette 8; tiles 266–269 of the secondary), a ledge path along the rim (42–47,20, a
+  `composed_maps.json` grid patch), ROCK SMASH rocks at (42,20) (`FLAG_TEMP_4`, right at the top of the steps, so it
+  closes the way in) and (45,20) (`FLAG_TEMP_5`; you could already SURF past it, so it's mostly scenery), then SURF
+  south. The old rim gap at (38,25) is closed again. Its ball is a KING'S ROCK (43,28). Flags
+  `FLAG_HOENN_ITEM_SAFARI_CLEARING`/`_POOL` (`HOENN_FLAGS_SPARE` + 0x23/0x24).
 - **Johto:** LOW_MID's three exits: CUT trees across TOP_MID's south path (18–20,26), ROCK SMASH rocks on LOW_MID's
   west exit (3,14–17), CUT trees on its east exit (33,14–17).
 
