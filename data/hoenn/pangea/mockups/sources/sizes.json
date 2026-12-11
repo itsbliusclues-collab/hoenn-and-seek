@@ -1,0 +1,97 @@
+{
+  "_comment": "Width and height of each pinned source layout, as it was when the Pangea maps were drawn: the live layout may have been resized since (2.3 map fit narrowed Route 42).",
+  "sizes": {
+    "LAYOUT_DEWFORD_TOWN": [
+      20,
+      20
+    ],
+    "LAYOUT_ROUTE105": [
+      40,
+      80
+    ],
+    "LAYOUT_ROUTE106": [
+      80,
+      20
+    ],
+    "LAYOUT_ROUTE107": [
+      60,
+      20
+    ],
+    "LAYOUT_ROUTE111": [
+      40,
+      140
+    ],
+    "LAYOUT_ROUTE114": [
+      40,
+      80
+    ],
+    "LAYOUT_ROUTE115": [
+      40,
+      80
+    ],
+    "LAYOUT_ROUTE119": [
+      40,
+      140
+    ],
+    "LAYOUT_UNDERWATER_ROUTE126": [
+      80,
+      80
+    ],
+    "LAYOUT_UNDERWATER_ROUTE127": [
+      80,
+      80
+    ],
+    "LAYOUT_MT_CHIMNEY": [
+      40,
+      47
+    ],
+    "LAYOUT_UNDERWATER_ROUTE124": [
+      80,
+      80
+    ],
+    "LAYOUT_ROUTE111_NO_MIRAGE_TOWER": [
+      40,
+      140
+    ],
+    "LAYOUT_FARAWAY_ISLAND_INTERIOR": [
+      29,
+      26
+    ],
+    "LAYOUT_DARK_CAVE_NORTH_SIDE_HNS": [
+      57,
+      44
+    ],
+    "LAYOUT_DARK_CAVE_SOUTH_SIDE_HNS": [
+      78,
+      50
+    ],
+    "LAYOUT_ILEX_FOREST_HNS": [
+      82,
+      73
+    ],
+    "LAYOUT_LAKE_OF_RAGE_HNS": [
+      64,
+      47
+    ],
+    "LAYOUT_ROUTE42_HNS": [
+      94,
+      26
+    ],
+    "LAYOUT_ROUTE43_HNS": [
+      34,
+      53
+    ],
+    "LAYOUT_RUINS_OF_ALPH_OUTSIDE_HNS": [
+      46,
+      48
+    ],
+    "LAYOUT_UNION_CAVE_1F_HNS": [
+      48,
+      60
+    ],
+    "LAYOUT_ROUTE50_HNS": [
+      82,
+      63
+    ]
+  }
+}

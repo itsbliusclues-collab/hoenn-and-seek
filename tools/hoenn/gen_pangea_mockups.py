@@ -102,9 +102,15 @@ def source_blockdata(row):
     and Lake of Rage) would re-vote cells of the finished, hand-checked Pangea
     maps. data/hoenn/pangea/mockups/sources/<LAYOUT_ID>.bin pins each source as
     it was on `hoenn-2.2` when the maps were drawn; the live layout is only
-    read for a source with no snapshot (a new biome's)."""
+    read for a source with no snapshot (a new biome's).
+
+    Returns (blocks, width, height): a snapshot keeps its own size
+    (sources/sizes.json), since the live layout may have been resized since."""
     snap = os.path.join(SPEC_DIR, "sources", row["id"] + ".bin")
-    return open(snap if os.path.exists(snap) else P(row["blockdata_filepath"]), "rb").read()
+    if not os.path.exists(snap):
+        return open(P(row["blockdata_filepath"]), "rb").read(), row["width"], row["height"]
+    w, h = json.load(open(os.path.join(SPEC_DIR, "sources", "sizes.json")))["sizes"][row["id"]]
+    return open(snap, "rb").read(), w, h
 
 
 def attributes(tileset):
@@ -153,9 +159,8 @@ class Source:
                 self.marks[int(i, 16) if isinstance(i, str) else i] = c
         self.maps = []  # (width, height, blocks, classes)
         for r in rows:
-            d = source_blockdata(r)
+            d, w, h = source_blockdata(r)
             b = struct.unpack("<%dH" % (len(d) // 2), d)
-            w, h = r["width"], r["height"]
             self.maps.append((w, h, b, [self.cls(v) for v in b]))
         self.phase = self._phases()
         self._index()
@@ -317,7 +322,7 @@ def fix_pairs(spec, src, w, blocks):
     seen = collections.defaultdict(collections.Counter)
     for lid in src.layout_ids:
         lay = layout_row(lid)
-        data = source_blockdata(lay)
+        data = source_blockdata(lay)[0]
         for v in struct.unpack("<%dH" % (len(data) // 2), data):
             seen[v & 0x3ff][v] += 1
     for i, v in enumerate(blocks):

@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_ROUTE19_HNS",
-      "offset": -29,
+      "offset": -31,
       "direction": "right"
     },
     {
@@ -263,8 +263,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_STARMIE",
-      "x": 31,
-      "y": 10,
+      "x": 32,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
