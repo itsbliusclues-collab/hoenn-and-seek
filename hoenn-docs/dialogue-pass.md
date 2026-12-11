@@ -637,7 +637,8 @@ Only the rules above (`…`, weekday capitals, okay, CHAMPION, WEEKDAY FAMILY) c
 ### Times of day
 
 - The hour has been taken out of every event line:
-  - 8 hint and rumor lines, 6 journal when-lines and the journal generator's evening text;
+  - 8 hint and rumor lines;
   - the ECRUTEAK dance and SLATEPORT fish market texts, their two radio lines, and ETHAN/LYRA's CERULEAN line.
 - These lines now say "in the evening", "in the morning", "until evening" or "from evening until dawn".
+- The journal keeps the hours (Aidan, Dec 11): its when-lines and rumors still say "6 to 7 PM", "from 6 PM until dawn", "6 to 10 AM" and so on.
 - A new tip, `TIP_TIMES`, gives the starting hours ("Morning starts at 6 AM and the day at 10 AM. Evening starts at 6 PM, but it's short: night falls at 7 PM."). Ten POKéMON CENTER hint NPCs across the three regions say it.

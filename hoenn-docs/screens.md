@@ -119,9 +119,9 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | CeruleanCity_hns | 13 | 9 | 520 | (20, 36), (27, 32) |
 | EcruteakCity_Theater_hns | 13 | 9 | 304 | (7, 3), (7, 3) |
 | OlivineCity_hns | 13 | 9 | 624 | (16, 25), (16, 25) |
+| Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
 | NationalPark_Normal_hns | 12 | 9 | 620 | (32, 8), (16, 42) |
-| Route40_hns | 12 | 9 | 464 | (20, 15), (11, 23) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
 | CeladonCity_hns | 11 | 9 | 520 | (16, 18), (33, 12) |

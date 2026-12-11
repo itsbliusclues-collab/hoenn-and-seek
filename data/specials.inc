@@ -890,6 +890,7 @@ gSpecials::
 	def_special HoennJennyLeadDone
 	def_special HoennJennyReward
 	def_special HoennJennySolve
+	def_special HoennJennyLeave
 	def_special HoennJennyFinale
 	def_special HoennJennyFinaleOwed
 	def_special HoennJennyCallBegin

@@ -250,9 +250,9 @@
       "lead": {
         "kind": "trainer",
         "map": "Route40_hns",
-        "x": 15,
-        "y": 8,
-        "facing": "left",
+        "x": 10,
+        "y": 16,
+        "facing": "right",
         "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
         "trainer": "TRAINER_GRUNT_32_HNS"
       },
@@ -275,10 +275,10 @@
         "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. Come back once you've earned a few more BADGES, and I may have work for you.",
         "brief": [
           "{PLAYER}! Good timing. You've heard the LIGHTHOUSE's AMPHAROS is sick?",
-          "Someone on the path to ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
+          "Someone on ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
           "I tested a bottle. Sugar water. I'd bet my badge it's ROCKET again. Go and shut that stall down."
         ],
-        "remind": "The fake SECRETPOTION seller is on ROUTE 40, on the path down to the beach, just west of here.",
+        "remind": "The fake SECRETPOTION seller is on ROUTE 40's beach, by the gate at its west end.",
         "lead": [
           "SECRETPOTION! Cures anything! Only 5,000 a bottle!",
           "No refunds! …Wait, why are you looking at me like that?"

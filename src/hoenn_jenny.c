@@ -53,12 +53,24 @@
 //   first that holds wins, else the plain text. Brock (Dec 6): when she says she's
 //   off to a city whose TEAM ROCKET you've already beaten (the SLOWPOKE WELL, the
 //   RADIO TOWER, CERULEAN's thief), she and her call from there say so.
+//
+// LEAVING
+//   After the report she walks off (HoennJennyLeave), and her GROWLITHE (the people's
+//   pet the pet generator gives her, same hide flag, next to her) follows her out
+//   (Brock, Dec 7: it used to stay behind until the next map load).
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
 #include "hoenn_hints.h"
 #include "rtc.h"
 #include "script.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "field_player_avatar.h"
+#include "metatile_behavior.h"
+#include "script_movement.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "data.h"
 #include "constants/items.h"
 #include "constants/opponents.h"
@@ -440,6 +452,143 @@ void HoennJennyCallBegin(void)
     else
         SetCallsRung(region, Solved(&sJennyRegions[region]));
     gSpecialVar_0x8004 = region;
+}
+
+// specialvar VAR_RESULT, HoennJennyLeave: after her report, the JENNY you talked to
+// walks 4 tiles of open land (away from you first, then to the sides) and her
+// people's pet, if one stands within 2 tiles with her hide flag, steps onto her tile
+// and follows one step behind. VAR_0x8004 = her local ID, VAR_0x8005 = the pet's
+// (LOCALID_NONE if she has none). FALSE when there's no open way: the script fades
+// both out. The script waits for both and removes them.
+extern const u8 HoennSeek_EventScript_PeoplesPet[];
+
+#define JENNY_LEAVE_STEPS 4
+
+static EWRAM_DATA u8 sJennyLeaveMoves[JENNY_LEAVE_STEPS + 1] = {0};
+static EWRAM_DATA u8 sJennyPetMoves[JENNY_LEAVE_STEPS + 1] = {0};
+
+static bool32 JennyOpenLand(s32 x, s32 y, u32 ignoreObj)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u32 id;
+
+    if (MapGridGetCollisionAt(x, y))
+        return FALSE;
+    if (MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y)))
+        return FALSE;
+    if (x == player->currentCoords.x && y == player->currentCoords.y)
+        return FALSE;
+    id = GetObjectEventIdByXY(x, y);
+    return id == OBJECT_EVENTS_COUNT || id == ignoreObj;
+}
+
+static void JennyStartMoves(struct ObjectEvent *obj, const u8 *moves)
+{
+    // As applymovement does: a Pokémon object's own animation is cleared first.
+    if (IS_OW_MON_OBJ(obj))
+    {
+        ClearObjectEventMovement(obj, &gSprites[obj->spriteId]);
+        gSprites[obj->spriteId].animCmdIndex = 0;
+    }
+    obj->directionOverwrite = DIR_NONE;
+    ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, moves);
+}
+
+bool16 HoennJennyLeave(void)
+{
+    static const s8 sDeltas[][2] = {
+        [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0},
+    };
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *jenny, *pet = NULL;
+    const struct ObjectEventTemplate *jt, *t;
+    u32 jennyId, i, k, away, dir = DIR_NONE;
+    u8 order[4];
+    s32 x, y;
+
+    gSpecialVar_0x8005 = LOCALID_NONE;
+    jennyId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum,
+                                              gSaveBlock1Ptr->location.mapGroup);
+    if (jennyId >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+    jenny = &gObjectEvents[jennyId];
+    gSpecialVar_0x8004 = jenny->localId;
+    x = jenny->currentCoords.x;
+    y = jenny->currentCoords.y;
+    jt = GetObjectEventTemplateByLocalIdAndMap(jenny->localId, jenny->mapNum, jenny->mapGroup);
+
+    // Her pet: a people's pet with her hide flag, 2 tiles away at most.
+    for (i = 0; jt != NULL && i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *o = &gObjectEvents[i];
+
+        if (!o->active || i == jennyId || o->mapNum != jenny->mapNum || o->mapGroup != jenny->mapGroup)
+            continue;
+        if (abs(o->currentCoords.x - x) + abs(o->currentCoords.y - y) > 2)
+            continue;
+        t = GetObjectEventTemplateByLocalIdAndMap(o->localId, o->mapNum, o->mapGroup);
+        if (t != NULL && t->script == HoennSeek_EventScript_PeoplesPet && t->flagId == jt->flagId)
+        {
+            pet = o;
+            gSpecialVar_0x8005 = o->localId;
+            break;
+        }
+    }
+
+    if (x < player->currentCoords.x)
+        away = DIR_WEST;
+    else if (x > player->currentCoords.x)
+        away = DIR_EAST;
+    else if (y < player->currentCoords.y)
+        away = DIR_NORTH;
+    else
+        away = DIR_SOUTH;
+    order[0] = away;
+    order[1] = (away == DIR_NORTH || away == DIR_SOUTH) ? DIR_WEST : DIR_NORTH;
+    order[2] = GetOppositeDirection(order[1]);
+    order[3] = GetOppositeDirection(away);
+    for (i = 0; i < ARRAY_COUNT(order) && dir == DIR_NONE; i++)
+    {
+        for (k = 1; k <= JENNY_LEAVE_STEPS; k++)
+            if (!JennyOpenLand(x + sDeltas[order[i]][0] * k, y + sDeltas[order[i]][1] * k, OBJECT_EVENTS_COUNT))
+                break;
+        if (k > JENNY_LEAVE_STEPS)
+            dir = order[i];
+    }
+    if (dir == DIR_NONE)
+        return FALSE;
+
+    for (k = 0; k < JENNY_LEAVE_STEPS; k++)
+        sJennyLeaveMoves[k] = GetWalkNormalMovementAction(dir);
+    sJennyLeaveMoves[k] = MOVEMENT_ACTION_STEP_END;
+    JennyStartMoves(jenny, sJennyLeaveMoves);
+
+    // The pet takes the way to her tile (one step if it's beside her, else two, the
+    // second along her path), then her steps, so it ends one step behind her.
+    if (pet != NULL)
+    {
+        s32 px = pet->currentCoords.x, py = pet->currentCoords.y;
+        u32 n = 0;
+
+        while ((px != x || py != y) && n < 2)
+        {
+            u32 d;
+            if (px != x && JennyOpenLand(px + (x > px ? 1 : -1), py, jennyId))
+                d = x > px ? DIR_EAST : DIR_WEST;
+            else if (py != y)
+                d = y > py ? DIR_SOUTH : DIR_NORTH;
+            else
+                d = x > px ? DIR_EAST : DIR_WEST;
+            sJennyPetMoves[n++] = GetWalkNormalMovementAction(d);
+            px += sDeltas[d][0];
+            py += sDeltas[d][1];
+        }
+        while (n < JENNY_LEAVE_STEPS)
+            sJennyPetMoves[n++] = GetWalkNormalMovementAction(dir);
+        sJennyPetMoves[n] = MOVEMENT_ACTION_STEP_END;
+        JennyStartMoves(pet, sJennyPetMoves);
+    }
+    return TRUE;
 }
 
 #endif // IS_HNS

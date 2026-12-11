@@ -89,7 +89,7 @@ HoennSeek_Text_JournalScizorDuelFoundText::
 	.string "A SCIZOR fighting two SCYTHER for\nthe park's corner. It kept\lits ground.$"
 
 HoennSeek_Text_JournalScizorDuelWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalSlowkingSageHint::
 	.string "A well's riddles?$"
@@ -524,13 +524,13 @@ HoennSeek_Text_JournalFestivalMarketTitle::
 	.string "GOLDENROD's market$"
 
 HoennSeek_Text_JournalFestivalMarketRumor::
-	.string "On SATURDAYS and SUNDAYS a\ntraveling merchant sets up a stall\loutside GOLDENROD's DEPT. STORE,\lfrom morning until evening.$"
+	.string "On SATURDAYS and SUNDAYS a\ntraveling merchant sets up a stall\loutside GOLDENROD's DEPT. STORE,\lfrom morning until 6 PM.$"
 
 HoennSeek_Text_JournalFestivalMarketFoundText::
 	.string "A merchant who sells what no shop\nin JOHTO does: lenses, bells, and\ltreats from far away.$"
 
 HoennSeek_Text_JournalFestivalMarketWhen::
-	.string "Outside the DEPT. STORE\nuntil evening.$"
+	.string "Outside the DEPT. STORE until\n6 PM.$"
 
 HoennSeek_Text_JournalFestivalDanceHint::
 	.string "A FRIDAY dance?$"
@@ -539,13 +539,13 @@ HoennSeek_Text_JournalFestivalDanceTitle::
 	.string "ECRUTEAK's dance$"
 
 HoennSeek_Text_JournalFestivalDanceRumor::
-	.string "On FRIDAY evenings the KIMONO\nGIRLS dance outside ECRUTEAK's\ltheater, from evening until dawn.$"
+	.string "On FRIDAY evenings the KIMONO\nGIRLS dance outside ECRUTEAK's\ltheater, from 6 PM until dawn.$"
 
 HoennSeek_Text_JournalFestivalDanceFoundText::
 	.string "The KIMONO GIRLS dancing in the\nstreet. Every POKéMON that watches\lgrows a little closer to\lits trainer.$"
 
 HoennSeek_Text_JournalFestivalDanceWhen::
-	.string "Outside the theater, evening\nuntil dawn.$"
+	.string "Outside the theater from 6 PM.$"
 
 HoennSeek_Text_JournalWhitneyWeekendsHint::
 	.string "WHITNEY on air?$"
@@ -773,7 +773,7 @@ HoennSeek_Text_JournalCharmanderRainFoundText::
 	.string "A CHARMANDER still waiting for the\ntrainer who left it. It has a new\ltrainer now.$"
 
 HoennSeek_Text_JournalCharmanderRainWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalSquirtleSquadHint::
 	.string "Shady SQUIRTLE?$"
@@ -911,7 +911,7 @@ HoennSeek_Text_JournalKangaBabyFoundText::
 	.string "A baby KANGASKHAN, walked all the\nway back to its mother's pouch.$"
 
 HoennSeek_Text_JournalKangaBabyWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalKangaBabyStep1::
 	.string "The baby KANGASKHAN is following\nyou. Its mother paces in the woods\lof the BRUSH. Don't leave the\lSAFARI ZONE first!$"
@@ -1361,7 +1361,7 @@ HoennSeek_Text_JournalFeebasPondFoundText::
 	.string "A FEEBAS in the mirror pool. Its\nscales shine like a prism if you\llook closely.$"
 
 HoennSeek_Text_JournalFeebasPondWhen::
-	.string "From evening until dawn.$"
+	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalZangooseFeudHint::
 	.string "A SUNDAY fight?$"
@@ -1376,7 +1376,7 @@ HoennSeek_Text_JournalZangooseFeudFoundText::
 	.string "ZANGOOSE and SEVIPER, mid-fight on\nthe island. They turned on\lyou together!$"
 
 HoennSeek_Text_JournalZangooseFeudWhen::
-	.string "From evening until dawn.$"
+	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalAbsolRidgeHint::
 	.string "A white shape?$"
@@ -1391,7 +1391,7 @@ HoennSeek_Text_JournalAbsolRidgeFoundText::
 	.string "ABSOL on the ridge in the storm.\nIt only roams ROUTE 120 on\lstormy nights.$"
 
 HoennSeek_Text_JournalAbsolRidgeWhen::
-	.string "Storm day on ROUTE 120! From\nevening until dawn.$"
+	.string "Storm day on ROUTE 120! From 6 PM\nuntil dawn.$"
 
 HoennSeek_Text_JournalWailordStraitHint::
 	.string "A sleeping whale?$"
@@ -1478,7 +1478,7 @@ HoennSeek_Text_JournalDesertSongFoundText::
 	.string "A TRAPINCH's tracks, a hollow\nwhere the sand drains, and a\lVIBRAVA that gave you its\lSINGING SAND.$"
 
 HoennSeek_Text_JournalDesertSongWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalDesertSongStep1::
 	.string "You heard the desert hum, and a\nTRAPINCH led you to a hollow in\lthe sand. Something in the DESERT\lUNDERPASS hums the same song.$"
@@ -1496,7 +1496,7 @@ HoennSeek_Text_JournalMirageFlygonFoundText::
 	.string "The SAND CHIME raised the MIRAGE\nTOWER, and FLYGON was waiting at\lthe top.$"
 
 HoennSeek_Text_JournalMirageFlygonWhen::
-	.string "In the evening.$"
+	.string "In the evening, 6 to 7 PM.$"
 
 HoennSeek_Text_JournalMirageFlygonStep1::
 	.string "You have the SAND CHIME. Ring it\nin ROUTE 111's desert, and the\lMIRAGE TOWER may rise.$"
@@ -1652,7 +1652,7 @@ HoennSeek_Text_JournalFestivalLanternsFoundText::
 	.string "Lanterns all over MT. PYRE's\nsummit. The keeper hands every\lclimber a little gift.$"
 
 HoennSeek_Text_JournalFestivalLanternsWhen::
-	.string "MT. PYRE's summit, all night.$"
+	.string "MT. PYRE's summit, 7 PM\nuntil dawn.$"
 
 HoennSeek_Text_JournalFestivalFishHint::
 	.string "Fish at dawn?$"
@@ -1667,7 +1667,7 @@ HoennSeek_Text_JournalFestivalFishFoundText::
 	.string "A fish market fresh off the boats,\nwith things for water POKéMON you\lcan't buy in the MART.$"
 
 HoennSeek_Text_JournalFestivalFishWhen::
-	.string "By the harbor, in the morning.$"
+	.string "By the harbor, 6 to 10 AM.$"
 
 HoennSeek_Text_JournalSsTidalCruiseHint::
 	.string "A ship to JOHTO?$"

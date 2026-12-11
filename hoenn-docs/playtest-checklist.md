@@ -1165,6 +1165,10 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] Free the RADIO TOWER before reporting OLIVINE's fake medicine: she knows on the way out and from GOLDENROD; and report OLIVINE first, then start the takeover: her GOLDENROD call says her ARCANINE is holding a grunt (both emulator-tested).
 - [ ] Beat ROUTE 24's thief (or return the MACHINE PART) before VERMILION's SQUIRTLE case: her move line, CERULEAN call and CERULEAN wait line follow it (emulator-tested).
 
+## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
+- [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
+- [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
 ## Dialogue pass (Dec 7, `dialogue-pass.md`)
 - [ ] Read a few PANGEA vignettes in each biome: each line should fit the Pokémon in front of you (202 were rewritten).
 - [ ] Talk to a few scenery Pokémon twice: the second box names the species (256 descriptions changed).
