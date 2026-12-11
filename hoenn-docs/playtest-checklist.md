@@ -1241,3 +1241,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Call JENNY from the POKéGEAR at each stage of a case (waiting, new case, on the lead, lead done): the contact list shows her city, and she says what to do next.
 - [ ] Call her from KANTO and HOENN before meeting those sisters: she says where her sister is posted.
 - [ ] An older save that already solved a case gets JENNY's contact after one map change.
+
+## Dec 9 playtest fixes
+- [ ] Walk from MAHOGANY onto ROUTE 44 with a base on ROUTE 44: no black squares in the tree line.
+- [ ] Make a base at ROUTE 27's stairs spot (147,22) and walk out of it: you land at its door.
+- [ ] Your own starter's scene (meadow, BURNED TOWER or the LAKE OF RAGE cove) is ticked in the journal once you've seen it.
