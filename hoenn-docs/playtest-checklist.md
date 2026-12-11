@@ -1176,4 +1176,5 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] BAOBA (Johto gate): show him a Pokémon from each Kanto area; each report gives a keepsake, the last one ends the quest.
 - [ ] STEVEN's house in MOSSDEEP: once Kanto champion, the letter gives the EON TICKET; the Southern Island trip still works.
 - [ ] BELDUM is wild in METEOR FALLS' STEVEN's CAVE (8 %).
+- [ ] CHANSEY, TAUROS and KANGASKHAN never appear outside the Kanto Safari (Routes 12–15, 38, 39, 47, 48, Rock Tunnel 1F, Union Cave B2F, Poni Island); CHANSEY turns up in the BRUSH, TAUROS on the BEACH.
 - [ ] Johto Safari: no ENGINEERS; LOW_MID's west exit needs ROCK SMASH, its east exit and TOP_MID's south path need CUT (emulator-tested). Rare Johto species (ELEKID, MAGBY, TYROGUE, SMOOCHUM, MISDREAVUS, WOBBUFFET, SKARMORY, MANTINE) show up; no CHANSEY/SCYTHER/DRATINI there.

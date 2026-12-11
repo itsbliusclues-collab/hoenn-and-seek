@@ -29,8 +29,8 @@ each area its own character.
 
 | Area | Grass | Surf | Fishing |
 |---|---|---|---|
-| BEACH | NIDORAN♀, NIDORAN♂, DODUO, EXEGGCUTE, NIDORINA, NIDORINO, VENONAT, PSYDUCK, DODRIO, EXEGGCUTE, CHANSEY (1 %), TAUROS (1 %) | TENTACOOL, SLOWPOKE, PSYDUCK, SLOWBRO, GOLDUCK | MAGIKARP, GOLDEEN / KRABBY / SEAKING, KINGLER, DRATINI |
-| BRUSH | PARAS, VENONAT, EXEGGCUTE, PARASECT, VENOMOTH, SCYTHER, PINSIR, TANGELA, KANGASKHAN, LICKITUNG, CHANSEY (1 %), SCYTHER (1 %) | — | — |
+| BEACH | NIDORAN♀, NIDORAN♂, DODUO, EXEGGCUTE, NIDORINA, NIDORINO, VENONAT, PSYDUCK, DODRIO, TAUROS, CHANSEY (1 %), TAUROS (1 %) | TENTACOOL, SLOWPOKE, PSYDUCK, SLOWBRO, GOLDUCK | MAGIKARP, GOLDEEN / KRABBY / SEAKING, KINGLER, DRATINI |
+| BRUSH | PARAS, VENONAT, EXEGGCUTE, PARASECT, VENOMOTH, SCYTHER, PINSIR, TANGELA, KANGASKHAN, CHANSEY, CHANSEY (1 %), SCYTHER (1 %) | — | — |
 | MOUNTAIN | RHYHORN, CUBONE, TAUROS, DODUO, NIDORINO, NIDORINA, MAROWAK, DODRIO, RHYDON, KANGASKHAN, CHANSEY (1 %), TAUROS (1 %) | PSYDUCK, POLIWAG, POLIWHIRL, GOLDEEN, SEAKING | MAGIKARP, GOLDEEN / POLIWAG / SEAKING, POLIWHIRL, DRATINI, DRAGONAIR |
 | CAVE | GOLBAT, GRAVELER, CUBONE, ONIX, MACHOKE, MAROWAK, RHYHORN, RHYDON | SLOWPOKE, PSYDUCK, GOLDUCK, SLOWBRO, SEEL | MAGIKARP, GOLDEEN / HORSEA / SEADRA, GYARADOS, DRATINI, DRAGONAIR |
 
@@ -78,3 +78,12 @@ REMORAID and OCTILLERY on the rods, next to the LARVITAR, GLIGAR, PHANPY, YANMA,
 QWILFISH, CORSOLA, DUNSPARCE and TEDDIURSA HnS already had there. Scenery Pokémon follow their area's species.
 `living_dex.py`: 416 of 416 species still have a source (PARAS, DODUO, EXEGGCUTE and RHYHORN lost tables, not
 their last one).
+
+## Safari-only Kanto rares (Aidan, Dec 10: "make sure Chansey, Tauros and Kangaskhan are exclusive to safari")
+CHANSEY left Routes 12–15 and Route 47, TAUROS Routes 38, 39, 48 and Poni Island, KANGASKHAN Rock Tunnel 1F and
+Union Cave B2F (each slot took a species already on that table; the scenery Pokémon there were swapped too). In the
+Safari, CHANSEY is 5 % in the BRUSH (LICKITUNG's slot; LICKITUNG stays on Route 44) and 1 % on the BEACH and MOUNTAIN,
+TAUROS 5 % on the BEACH and 11 % on the MOUNTAIN, KANGASKHAN 4 % in the BRUSH and MOUNTAIN. `distribution.json`'s
+`one_of_a_kind` now lists the three with the Safari tables as their only wild source, so `living_dex.py` fails if a
+route gets one back. Not wild: the ROUTE 34 DAY-CARE's HAPPINY egg (2.2.1) still grows into a CHANSEY. Full rates per
+area: `/mnt/project-files/hoenn-2.3/safari-rework/encounter-rates.md` (thread deliverable).
