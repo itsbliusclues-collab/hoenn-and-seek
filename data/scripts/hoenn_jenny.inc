@@ -62,7 +62,7 @@ HoennSeek_EventScript_JennyRemind:
 	end
 
 @ The report: her thanks, the reward, the case solved, then where she's off to.
-@ She walks off (her GROWLITHE follows, HoennJennyLeave); the next map load keeps her away. After the
+@ She walks off until she's off screen (her GROWLITHE follows, HoennJennyLeave); the next map load keeps her away. After the
 @ region's last case she stays, and the finale gives the sisters' thank-you.
 HoennSeek_EventScript_JennyReport:
 	callnative HoennSeek_JennyText
@@ -79,10 +79,10 @@ HoennSeek_EventScript_JennyReport:
 	specialvar VAR_RESULT, HoennJennyLeave
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_JennyWalkOff
 	@ No open way to walk off: she fades out (and so does her GROWLITHE, which shares her flag).
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	call_if_ne VAR_0x8005, LOCALID_NONE, HoennSeek_EventScript_JennyPetGone
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 

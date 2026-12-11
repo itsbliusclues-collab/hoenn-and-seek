@@ -105,6 +105,7 @@ struct HoennJennyCase
     u8 leadKind;  // JENNY_LEAD_*
     u8 rewardCount;
     u16 rewardItem;
+    u8 leaveDir; // DIR_*: the way she walks off after her report (DIR_NONE: away from you)
     const struct HoennHintCond *appears; // she's only in the city once these hold
     u8 appearsCount;
     const struct HoennHintCond *gate; // the case opens when these hold
@@ -455,23 +456,37 @@ void HoennJennyCallBegin(void)
 }
 
 // specialvar VAR_RESULT, HoennJennyLeave: after her report, the JENNY you talked to
-// walks 4 tiles of open land (away from you first, then to the sides) and her
-// people's pet, if one stands within 2 tiles with her hide flag, steps onto her tile
-// and follows one step behind. VAR_0x8004 = her local ID, VAR_0x8005 = the pet's
-// (LOCALID_NONE if she has none). FALSE when there's no open way: the script fades
-// both out. The script waits for both and removes them.
+// walks off over open land until she's off screen, and her people's pet, if one
+// stands within 2 tiles with her hide flag, steps onto her tile and follows one step
+// behind. Which way: her case's "leave" direction first (VERMILION: north, toward
+// CERULEAN), else away from you, then the sides, then back past you. A way counts
+// only if both of them get off screen on it (Aidan, Dec 11: she used to vanish 4
+// tiles away, in plain view). VAR_0x8004 = her local ID, VAR_0x8005 = the pet's
+// (LOCALID_NONE if she has none). FALSE when no way gets her off screen: the script
+// fades both out. The script waits for both and removes them.
 extern const u8 HoennSeek_EventScript_PeoplesPet[];
 
-#define JENNY_LEAVE_STEPS 4
+#define JENNY_LEAVE_MIN_STEPS 4
+#define JENNY_LEAVE_MAX_STEPS 16
+// The screen is 15x10 tiles around the player: 7 columns each side, 4 rows above and
+// 5 below. A person's sprite is two tiles tall, so going down she's gone one row
+// later, going up one row sooner; one more row/column each way for good measure.
+#define JENNY_OFF_SCREEN_X 9
+#define JENNY_OFF_SCREEN_UP 6
+#define JENNY_OFF_SCREEN_DOWN 7
 
-static EWRAM_DATA u8 sJennyLeaveMoves[JENNY_LEAVE_STEPS + 1] = {0};
-static EWRAM_DATA u8 sJennyPetMoves[JENNY_LEAVE_STEPS + 1] = {0};
+static EWRAM_DATA u8 sJennyLeaveMoves[JENNY_LEAVE_MAX_STEPS + 1] = {0};
+static EWRAM_DATA u8 sJennyPetMoves[JENNY_LEAVE_MAX_STEPS + 1] = {0};
 
 static bool32 JennyOpenLand(s32 x, s32 y, u32 ignoreObj)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     u32 id;
 
+    // Stay on this map: a step over its edge would take her into the next map's tiles.
+    if (x < MAP_OFFSET || y < MAP_OFFSET
+     || x >= gMapHeader.mapLayout->width + MAP_OFFSET || y >= gMapHeader.mapLayout->height + MAP_OFFSET)
+        return FALSE;
     if (MapGridGetCollisionAt(x, y))
         return FALSE;
     if (MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x, y)))
@@ -480,6 +495,15 @@ static bool32 JennyOpenLand(s32 x, s32 y, u32 ignoreObj)
         return FALSE;
     id = GetObjectEventIdByXY(x, y);
     return id == OBJECT_EVENTS_COUNT || id == ignoreObj;
+}
+
+static bool32 JennyOffScreen(s32 x, s32 y)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 dx = x - player->currentCoords.x, dy = y - player->currentCoords.y;
+
+    return dx >= JENNY_OFF_SCREEN_X || dx <= -JENNY_OFF_SCREEN_X
+        || dy <= -JENNY_OFF_SCREEN_UP || dy >= JENNY_OFF_SCREEN_DOWN;
 }
 
 static void JennyStartMoves(struct ObjectEvent *obj, const u8 *moves)
@@ -494,6 +518,18 @@ static void JennyStartMoves(struct ObjectEvent *obj, const u8 *moves)
     ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, moves);
 }
 
+// The way this city's case says she leaves (DIR_NONE: none named).
+static u32 CaseLeaveDir(void)
+{
+    u32 i;
+    u16 map = CurrentMap();
+
+    for (i = 0; i < ARRAY_COUNT(sJennyCases); i++)
+        if (sJennyCases[i].cityMap == map)
+            return sJennyCases[i].leaveDir;
+    return DIR_NONE;
+}
+
 bool16 HoennJennyLeave(void)
 {
     static const s8 sDeltas[][2] = {
@@ -502,9 +538,9 @@ bool16 HoennJennyLeave(void)
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     struct ObjectEvent *jenny, *pet = NULL;
     const struct ObjectEventTemplate *jt, *t;
-    u32 jennyId, i, k, away, dir = DIR_NONE;
-    u8 order[4];
-    s32 x, y;
+    u32 jennyId, i, j, k, away, first, steps = 0, dir = DIR_NONE, petApproach = 0;
+    u8 order[5];
+    s32 x, y, px = 0, py = 0;
 
     gSpecialVar_0x8005 = LOCALID_NONE;
     jennyId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum,
@@ -535,42 +571,12 @@ bool16 HoennJennyLeave(void)
         }
     }
 
-    if (x < player->currentCoords.x)
-        away = DIR_WEST;
-    else if (x > player->currentCoords.x)
-        away = DIR_EAST;
-    else if (y < player->currentCoords.y)
-        away = DIR_NORTH;
-    else
-        away = DIR_SOUTH;
-    order[0] = away;
-    order[1] = (away == DIR_NORTH || away == DIR_SOUTH) ? DIR_WEST : DIR_NORTH;
-    order[2] = GetOppositeDirection(order[1]);
-    order[3] = GetOppositeDirection(away);
-    for (i = 0; i < ARRAY_COUNT(order) && dir == DIR_NONE; i++)
-    {
-        for (k = 1; k <= JENNY_LEAVE_STEPS; k++)
-            if (!JennyOpenLand(x + sDeltas[order[i]][0] * k, y + sDeltas[order[i]][1] * k, OBJECT_EVENTS_COUNT))
-                break;
-        if (k > JENNY_LEAVE_STEPS)
-            dir = order[i];
-    }
-    if (dir == DIR_NONE)
-        return FALSE;
-
-    for (k = 0; k < JENNY_LEAVE_STEPS; k++)
-        sJennyLeaveMoves[k] = GetWalkNormalMovementAction(dir);
-    sJennyLeaveMoves[k] = MOVEMENT_ACTION_STEP_END;
-    JennyStartMoves(jenny, sJennyLeaveMoves);
-
-    // The pet takes the way to her tile (one step if it's beside her, else two, the
-    // second along her path), then her steps, so it ends one step behind her.
+    // The pet's way to her tile (one step if it's beside her, else two).
     if (pet != NULL)
     {
-        s32 px = pet->currentCoords.x, py = pet->currentCoords.y;
-        u32 n = 0;
-
-        while ((px != x || py != y) && n < 2)
+        px = pet->currentCoords.x;
+        py = pet->currentCoords.y;
+        while ((px != x || py != y) && petApproach < 2)
         {
             u32 d;
             if (px != x && JennyOpenLand(px + (x > px ? 1 : -1), py, jennyId))
@@ -579,13 +585,65 @@ bool16 HoennJennyLeave(void)
                 d = y > py ? DIR_SOUTH : DIR_NORTH;
             else
                 d = x > px ? DIR_EAST : DIR_WEST;
-            sJennyPetMoves[n++] = GetWalkNormalMovementAction(d);
+            sJennyPetMoves[petApproach++] = GetWalkNormalMovementAction(d);
             px += sDeltas[d][0];
             py += sDeltas[d][1];
         }
-        while (n < JENNY_LEAVE_STEPS)
-            sJennyPetMoves[n++] = GetWalkNormalMovementAction(dir);
-        sJennyPetMoves[n] = MOVEMENT_ACTION_STEP_END;
+    }
+
+    if (x < player->currentCoords.x)
+        away = DIR_WEST;
+    else if (x > player->currentCoords.x)
+        away = DIR_EAST;
+    else if (y < player->currentCoords.y)
+        away = DIR_NORTH;
+    else
+        away = DIR_SOUTH;
+    first = CaseLeaveDir();
+    i = 0;
+    if (first != DIR_NONE)
+        order[i++] = first;
+    order[i++] = away;
+    order[i] = (away == DIR_NORTH || away == DIR_SOUTH) ? DIR_WEST : DIR_NORTH;
+    order[i + 1] = GetOppositeDirection(order[i]);
+    i += 2;
+    order[i++] = GetOppositeDirection(away);
+    for (j = 0; j < i && dir == DIR_NONE; j++)
+    {
+        s32 dx = sDeltas[order[j]][0], dy = sDeltas[order[j]][1];
+
+        if (j > 0 && order[j] == first)
+            continue;
+        for (k = 1; k <= JENNY_LEAVE_MAX_STEPS; k++)
+        {
+            if (!JennyOpenLand(x + dx * k, y + dy * k, OBJECT_EVENTS_COUNT))
+                break;
+            // Done once she's off screen and so is the pet, which ends k - petApproach
+            // tiles along her path (a step or two behind her).
+            if (k >= JENNY_LEAVE_MIN_STEPS && JennyOffScreen(x + dx * k, y + dy * k)
+             && (pet == NULL || JennyOffScreen(x + dx * (s32)(k - petApproach), y + dy * (s32)(k - petApproach))))
+            {
+                dir = order[j];
+                steps = k;
+                break;
+            }
+        }
+    }
+    if (dir == DIR_NONE)
+        return FALSE;
+
+    for (k = 0; k < steps; k++)
+        sJennyLeaveMoves[k] = GetWalkNormalMovementAction(dir);
+    sJennyLeaveMoves[k] = MOVEMENT_ACTION_STEP_END;
+    JennyStartMoves(jenny, sJennyLeaveMoves);
+
+    // The pet takes the way to her tile, then her steps, so it ends a step or two behind her.
+    if (pet != NULL)
+    {
+        k = petApproach;
+        while (k < steps)
+            sJennyPetMoves[k++] = GetWalkNormalMovementAction(dir);
+        sJennyPetMoves[k] = MOVEMENT_ACTION_STEP_END;
         JennyStartMoves(pet, sJennyPetMoves);
     }
     return TRUE;

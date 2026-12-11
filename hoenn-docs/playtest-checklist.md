@@ -1121,7 +1121,7 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 
 ## 2.3 P11b: OFFICER JENNY's KANTO cases (Dec 5)
 - [ ] VERMILION: the main-street officer is JENNY; before her brief and while you're on the SQUIRTLE case she still gives the SQUAD hints, and the SQUAD done before she asks gets her "already" line.
-- [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON on ROUTE 25's cape (100,14) battles with 6 and is gone after her report.
+- [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON in the tall grass west of NUGGET BRIDGE (ROUTE 24 (9,13), since Dec 11) battles with 6 and is gone after her report.
 - [ ] CELADON (35,25): PETREL's "janitor" is in the GAME CORNER alley only at night (41,16), not by day; 5 Pokémon.
 - [ ] LAVENDER (27,8): the GENGAR chase done before or after her brief.
 - [ ] VIRIDIAN (45,17): NO lets you leave; YES runs all four fights back to back from the GYM's side door (grunt pair, lone grunt with 6, PROTON + PETREL, ARCHER with 6 while JENNY's ARCANINE fights ARIANA's ARBOK beside you). Lose in the middle, come back, and it starts again from the grunt pair with nobody left standing in the street.
@@ -1213,3 +1213,14 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] CHANSEY, TAUROS and KANGASKHAN never appear outside the Kanto Safari (Routes 12–15, 38, 39, 47, 48, Rock Tunnel 1F, Union Cave B2F, Poni Island); CHANSEY turns up in the BRUSH, TAUROS on the BEACH.
 - [ ] GIRAFARIG, GLIGAR, PHANPY and STANTLER only in the Johto Safari (not on Routes 37, 42, 43, 45, 46, 48, 49, 50 or the Sinjoh Ruins).
 - [ ] Johto Safari: no ENGINEERS; LOW_MID's west exit needs ROCK SMASH, its east exit and TOP_MID's south path need CUT (emulator-tested). Rare Johto species (ELEKID, MAGBY, TYROGUE, SMOOCHUM, MISDREAVUS, WOBBUFFET, SKARMORY, MANTINE) show up; no CHANSEY/SCYTHER/DRATINI there.
+
+## CERULEAN rework (Dec 11, Aidan; `2.3-jenny.md`)
+- [ ] After VERMILION's SQUIRTLE report, JENNY walks north and is gone only once she's off screen.
+- [ ] CERULEAN GYM's statue and the GYM sign have MISTY's note while she's away; the fisher says where she went.
+- [ ] ROUTE 9 POKéMON CENTER engineers point you down the river to the POWER PLANT.
+- [ ] POWER PLANT: JENNY is there (not the officer) if you reported VERMILION's case first; her scene after the MANAGER, from either side of the aisle; she walks out. Visiting before VERMILION's case gives the officer's version.
+- [ ] JENNY's CERULEAN wait line changes at each step (GYM empty, grunt went north, search the pool, take it back, check on MISTY).
+- [ ] ROUTE 25's cape: MISTY and the man are there before the part is found; after, the man runs and MISTY's new lines play, then her GYM opens as before.
+- [ ] Journal: POWER PLANT entry appears after JENNY mentions it and tracks each step.
+- [ ] ROUTE 24: PROTON stands in the clearing west of NUGGET BRIDGE (9,13); reach him by walking down from ROUTE 25 through the tall grass and by SURF from the bridge.
+- [ ] VERMILION: with the part back and MISTY home before you report the SQUIRTLE case, JENNY's move line says you did it all without her.

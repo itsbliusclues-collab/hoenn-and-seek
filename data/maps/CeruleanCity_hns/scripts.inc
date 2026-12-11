@@ -95,6 +95,7 @@ CeruleanCity_Text_CooltrainerF3:
 	.string "…$"
 
 CeruleanCity_EventScript_Fisher::
+	goto_if_set FLAG_HIDE_CERULEAN_GYM_TRAINERS, HoennSeek_EventScript_CeruleanFisherMisty @ Hoenn & Seek
 	goto_if_eq VAR_CERULEAN_CITY_STATE, 2, CeruleanCity_EventScript_FisherDuringRocket
 	msgbox CeruleanCity_Text_Fisher, MSGBOX_NPC
 	end
@@ -128,6 +129,7 @@ CeruleanCity_EventScript_Sign::
 	end
 
 CeruleanCity_EventScript_GymSign::
+	goto_if_set FLAG_HIDE_CERULEAN_GYM_TRAINERS, HoennSeek_EventScript_CeruleanGymSignNote @ Hoenn & Seek: MISTY's note
 	msgbox CeruleanCity_Text_GymSign, MSGBOX_SIGN
 	end
 

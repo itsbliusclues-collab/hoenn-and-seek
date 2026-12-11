@@ -121,6 +121,7 @@ CeruleanCity_Gym_Movement_GruntLeave:
 
 CeruleanCity_Gym_EventScript_Statue::
 	lockall
+	goto_if_set FLAG_HIDE_CERULEAN_GYM_TRAINERS, HoennSeek_EventScript_CeruleanGymNote @ Hoenn & Seek: MISTY's note
 	goto_if_set FLAG_BADGE10_GET, CeruleanCity_Gym_EventScript_GymStatuePostVictory
 	msgbox CeruleanCity_Gym_Text_GymStatue
 	releaseall
@@ -239,13 +240,22 @@ CeruleanGym_Text_Note1:
 	.string "too. GYM TRAINERS$"
 
 CeruleanGym_Text_MistyIntro:
-	.string "MISTY: I was expecting you, you\n"
-	.string "pest!\p"
-	.string "You may have a lot of JOHTO GYM\n"
-	.string "BADGES, but you'd better not\l"
-	.string "take me too lightly.\p"
-	.string "My WATER-type POKéMON are\n"
-	.string "tough!$"
+	@ Hoenn & Seek (Dec 11, Aidan): she owns being duped and thanks you, still a LEADER
+	.string "MISTY: So you're the TRAINER who\n"
+	.string "found the POWER PLANT's part in\l"
+	.string "my GYM's pool.\p"
+	.string "I'll admit it. That man made a\n"
+	.string "fool of me. A hurt LAPRAS that\l"
+	.string "never existed… and I believed\l"
+	.string "every word.\p"
+	.string "While I was out chasing shadows,\n"
+	.string "you set things right. CERULEAN\l"
+	.string "is in your debt, and so am I.\p"
+	.string "But gratitude won't win you a\n"
+	.string "BADGE. This is my GYM, and I'm\l"
+	.string "its LEADER.\p"
+	.string "Show me what you've got against\n"
+	.string "my WATER-type POKéMON!$"
 
 CeruleanGym_Text_MistyWinLoss:
 	.string "MISTY: You really are good…\p"

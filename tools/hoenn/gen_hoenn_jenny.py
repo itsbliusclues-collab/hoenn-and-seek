@@ -22,6 +22,9 @@ text), so she can say the city she's off to was already cleared of TEAM ROCKET. 
 call from a city rings only near it: on the city or a map connected to it (from
 map.json), or the maps in the case's "call_near" (a city indoors, like GOLDENROD's
 UNDERGROUND entrance, has no connections of its own).
+Dec 11 (Aidan): a city may name "leave" (north/south/east/west): the way she walks
+off after her report (VERMILION: north, toward CERULEAN). Without it she walks away
+from you. Either way she walks until she's off screen (src/hoenn_jenny.c).
 Deterministic; regen_all.sh runs it. Re-run after editing the JSON, then rebuild.
 """
 import glob, json, os, re, sys
@@ -229,8 +232,12 @@ def main():
             # brief: HoennJennyBriefed re-runs HoennUpdateJenny, and the object spawns
             # once you move. Put it out of her sight so it doesn't pop in on screen.
             reward = c.get("reward") or ["ITEM_NONE", 0]
-            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %d, %s, {%s}},  // %s %d: %s"
-                        % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0],
+            leave = city.get("leave")
+            if leave not in (None, "north", "south", "east", "west"):
+                sys.exit(f"{key}: leave must be north, south, east or west")
+            leave = "DIR_" + leave.upper() if leave else "DIR_NONE"
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %s, %d, %s, {%s}},  // %s %d: %s"
+                        % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0], leave,
                            conds_c(c.get("appears", [])), conds_c(c["gate"]), conds_c(lead.get("done", [])),
                            conds_c(lead.get("appears", [])),
                            "sJennyVariants_%s" % key if vrows else "NULL", len(vrows), near,
