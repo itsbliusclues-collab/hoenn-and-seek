@@ -240,29 +240,42 @@ CeruleanGym_Text_Note1:
 	.string "too. GYM TRAINERS$"
 
 CeruleanGym_Text_MistyIntro:
-	.string "MISTY: I was expecting you, you\n"
-	.string "pest!\p"
-	.string "You may have a lot of JOHTO GYM\n"
-	.string "BADGES, but you'd better not\l"
-	.string "take me too lightly.\p"
-	.string "My WATER-type POKéMON are\n"
-	.string "tough!$"
+	@ Hoenn & Seek (Dec 11, Aidan): she owns being duped and thanks you, still a LEADER
+	.string "MISTY: So you're the TRAINER who\n"
+	.string "found the POWER PLANT's part in\l"
+	.string "my GYM's pool.\p"
+	.string "I'll admit it. That man made a\n"
+	.string "fool of me. A hurt LAPRAS that\l"
+	.string "never existed… and I believed\l"
+	.string "every word.\p"
+	.string "While I was out chasing shadows,\n"
+	.string "you set things right. CERULEAN\l"
+	.string "is in your debt, and so am I.\p"
+	.string "But gratitude won't win you a\n"
+	.string "BADGE. This is my GYM, and I'm\l"
+	.string "its LEADER.\p"
+	.string "Show me what you've got against\n"
+	.string "my WATER-type POKéMON!$"
 
 CeruleanGym_Text_MistyWinLoss:
 	.string "MISTY: You really are good…\p"
-	.string "I'll admit that you are skilled…\p"
+	.string "I'll admit that you are skilled.\n"
+	.string "You've earned this fair and square.\p"
 	.string "Here you go. It's CASCADEBADGE.$"
 
 CeruleanGym_Text_ReceivedBadge:
 	.string "{PLAYER} received CASCADEBADGE.$"
 
 CeruleanGym_Text_MistyFightDone:
-	.string "MISTY: Are there many strong\n"
-	.string "trainers in JOHTO? Like you, I\l"
-	.string "mean.\p"
-	.string "I'm going to travel one day, so\n"
-	.string "I can battle some skilled\l"
-	.string "trainers.$"
+	.string "MISTY: That ROCKET won't fool me\n"
+	.string "twice. The next time someone\l"
+	.string "calls about a hurt POKéMON, I'm\l"
+	.string "bringing OFFICER JENNY along.\p"
+	.string "Thank you again, {PLAYER}. A GYM\n"
+	.string "LEADER doesn't forget a favor.\p"
+	.string "Are there many strong TRAINERS in\n"
+	.string "JOHTO? I'm going to travel one\l"
+	.string "day and battle them all.$"
 
 CeruleanGym_Text_MistyRematch:
 	.string "MISTY: Wow, you're the KANTO\n"

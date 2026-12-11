@@ -2,7 +2,7 @@
 Run from ~/emu after tools/hoenn/emu/setup.sh:
     python3 .../playtest23/cerulean_rocket_run.py ROM ELF BASE.ss OUTDIR [step ...]
 ROM/ELF/BASE pick the build (run it on a build from before the change too, for
-before/after pictures). Steps: vermilion, gym, plant, cape, lookout, engineers, all.
+before/after pictures). Steps: vermilion, gym, plant, cape, lookout, engineers, misty, all.
 Writes screenshots and texts to ~/emu/OUTDIR/."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -141,4 +141,14 @@ if __name__ == "__main__":
         talk(w, "UP", "e1_engineer", ["A"] * 5)
         w = at(s0, "Route9_PokemonCenter_hns", 1, 7, "e2")
         talk(w, "UP", "e2_engineer", ["A"] * 4)
+    if do("misty"):
+        # MISTY back in her GYM (after the cape): the intro before her battle, then her line once beaten.
+        m = state(s0, "m_s", rocket=7, cerulean=3, on=["FLAG_RETURNED_MACHINE_PART"],
+                  off=["FLAG_HIDE_CERULEAN_GYM_TRAINERS"])
+        w = at(m, "CeruleanCity_Gym_hns", 7, 7, "m1")
+        talk(w, "UP", "m1_intro", ["A"] * 8)
+        m = E.set_weekday(m, f"{OUT}/m2_wed.ss", "WED")  # beaten = away on weekends
+        d = E.poke(m, f"{OUT}/m2_s.ss", flags_on=[resolve("FLAG_DEFEATED_CERULEAN_GYM")["FLAG_DEFEATED_CERULEAN_GYM"]])
+        w = at(d, "CeruleanCity_Gym_hns", 7, 7, "m2")
+        talk(w, "UP", "m2_after", ["A"] * 6)
     json.dump(LOG, open(os.path.join(os.path.expanduser("~/emu"), OUT, "log.json"), "w"), indent=1, ensure_ascii=False)
