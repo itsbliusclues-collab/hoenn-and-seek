@@ -237,36 +237,36 @@
     },
     "ROUTE29": {
       "bin": "data/layouts/Route29_hns/map.bin",
-      "x": 43,
+      "x": 51,
       "y": 19,
       "cells": [
         [
-          43,
+          51,
           18,
           1050
         ],
         [
-          44,
+          52,
           18,
           1051
         ],
         [
-          43,
+          51,
           19,
           1060
         ],
         [
-          44,
+          52,
           19,
           1061
         ],
         [
-          43,
+          51,
           17,
           12299
         ],
         [
-          44,
+          52,
           17,
           12300
         ]
@@ -434,13 +434,13 @@
     },
     "ROUTE42_EAST": {
       "bin": "data/layouts/Route42_hns/map.bin",
-      "x": 92,
+      "x": 84,
       "y": 9,
       "orig": 1145
     },
     "ROUTE42_WEST": {
       "bin": "data/layouts/Route42_hns/map.bin",
-      "x": 41,
+      "x": 37,
       "y": 14,
       "orig": 1145
     },

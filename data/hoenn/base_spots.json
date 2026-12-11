@@ -292,7 +292,7 @@
     {
       "name": "ROUTE29",
       "map": "Route29_hns",
-      "x": 43,
+      "x": 51,
       "y": 19,
       "grounds": ["0x08", "0x09", "0x08", "0x09"],
       "entrance": "NBT_TREE",
@@ -360,7 +360,7 @@
     {
       "name": "ROUTE42_EAST",
       "map": "Route42_hns",
-      "x": 92,
+      "x": 84,
       "y": 9,
       "entrance": "MAHOGANY_ROCK",
       "group": "BROWN_CAVE4",
@@ -369,7 +369,7 @@
     {
       "name": "ROUTE42_WEST",
       "map": "Route42_hns",
-      "x": 41,
+      "x": 37,
       "y": 14,
       "entrance": "MAHOGANY_ROCK",
       "group": "YELLOW_CAVE1",
