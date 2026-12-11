@@ -17,10 +17,10 @@
     {
       "local_id": "LOCALID_CELADON_CITY_STAFF_DORM_HOENN_0",
       "graphics_id": "OBJ_EVENT_GFX_MAN_HNS",
-      "x": 4,
-      "y": 6,
+      "x": 3,
+      "y": 8,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",

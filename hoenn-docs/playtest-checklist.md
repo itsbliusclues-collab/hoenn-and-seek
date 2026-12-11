@@ -1187,3 +1187,11 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Party and all BOXES full when you beat him: the "it'll wait at the CENTER" line, then make room and walk into the Center.
 - [ ] Save and reload while he has claimed it (he's still at the GYM, the nurse still has it).
 - [ ] A save from before this change that already has CHARMANDER (old state 2, not yet beaten DAMIAN): he's still at the GYM as before, and beating him gives no second CHARMANDER.
+
+## Kanto interiors review (Dec 10, Aidan; `2.3-doorless-buildings.md` "Kanto review")
+- [ ] Every Kanto staircase stands against the right wall; stairs still go up (stand on the mat, press RIGHT) and down (LEFT) in the SILPH annex, the psychic school and the MAGNET TRAIN staff house. Before/afters: `hoenn-2.3/kanto-interiors-review/` in project files.
+- [ ] Nothing sits on the floor that belongs on a desk or a wall: SILPH annex terminals, CERULEAN field station PCs, CELADON dorm desks, SAFFRON doll bookcases. Tick each building off on its sheet.
+- [ ] You can't walk onto the new desks, tables, terminals, the reception counter or the bookcases; the round cushions and yellow stools are walkable, as in HnS's own SILPH rooms. Does that feel OK?
+- [ ] MAGNET TRAIN staff 1F: talk to the clerk across the counter (from the right of the PC).
+- [ ] Follow-up: VIRIDIAN herbalist, walk round both sides of the table to her; MAGNET TRAIN 2F kitchen and the berry farmer's plants look whole.
+
