@@ -129,6 +129,7 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprites.py` converts them).
 - OFFICER JENNY's trainer sprite: [ginzhio](https://www.deviantart.com/ginzhio)
 - OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
+- ATHLETE BROCK's, HYPE BEAST BRIDGETTE's and SKYDIVER AIDAN's trainer sprites: Pixels by Ejay (@ejayfernandez), commissioned for Hoenn & Seek (`tools/hoenn/import_friend_pics.py` converts them; the overworld sprites are drawn from them by `tools/hoenn/draw_friend_overworlds.py`)
 
 ### Hoenn & Seek Battle Background Credits:
 Free to use with credit. `tools/hoenn/gen_hoenn_battle_art.py` converts them; the files as received are in `graphics/hoenn/battle_bg_src/`.
