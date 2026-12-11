@@ -542,6 +542,21 @@
             "if": [
               {
                 "flag": "FLAG_RETURNED_MACHINE_PART"
+              },
+              {
+                "var": "VAR_CERULEAN_CITY_STATE",
+                "min": 3
+              }
+            ],
+            "text": [
+              "Next, CERULEAN. I was going to ask for your help at the POWER PLANT, but CERULEAN's officers say you already beat the thief, brought the part back and found MISTY. All without me!",
+              "Still, someone sent MISTY off on a goose chase, and he's not in a cell yet. I'm heading north to CERULEAN to find him. Come and find me there?"
+            ]
+          },
+          {
+            "if": [
+              {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
               }
             ],
             "text": [
@@ -597,9 +612,9 @@
       ],
       "lead": {
         "kind": "trainer",
-        "map": "Route25_hns",
-        "x": 100,
-        "y": 14,
+        "map": "Route24_hns",
+        "x": 9,
+        "y": 13,
         "facing": "up",
         "gfx": "OBJ_EVENT_GFX_PROTON_HNS",
         "trainer": "TRAINER_LUCAS_2"
@@ -724,12 +739,12 @@
           "You got the part back, and MISTY's home. CERULEAN owes you, {PLAYER}.",
           "MISTY told me about the man on the cape. He found her the moment she got there and kept her searching all day.",
           "There never was a hurt LAPRAS. He made that call to get her out of the GYM, so his friend could hide the part in it.",
-          "My officers saw him head back to the cape past NUGGET BRIDGE. He laughed at them, and he talks like an executive.",
+          "My officers saw him slip into the tall grass west of NUGGET BRIDGE, on the far bank. He laughed at them, and he talks like an executive.",
           "Would you help me corner him? I'll watch the road here, so he can't slip past into town."
         ],
-        "remind": "The man who kept MISTY busy is back on the cape past NUGGET BRIDGE. I think he's a ROCKET executive. Please be careful!",
+        "remind": "The man who kept MISTY busy is hiding in the tall grass west of NUGGET BRIDGE. SURF across to the far bank. I think he's a ROCKET executive. Please be careful!",
         "lead": [
-          "You again! The SLOWPOKE WELL, the RADIO TOWER… and now you spoil my day at the beach?",
+          "You again! The SLOWPOKE WELL, the RADIO TOWER… and now you find me in the weeds?",
           "I kept that GYM LEADER hunting a LAPRAS that doesn't exist from sunrise to sunset. Nice work, if I say so myself.",
           "Disbanded or not, I'm still the scariest guy in ROCKET!"
         ],

@@ -259,23 +259,19 @@ CeruleanGym_Text_MistyIntro:
 
 CeruleanGym_Text_MistyWinLoss:
 	.string "MISTY: You really are good…\p"
-	.string "I'll admit that you are skilled.\n"
-	.string "You've earned this fair and square.\p"
+	.string "I'll admit that you are skilled…\p"
 	.string "Here you go. It's CASCADEBADGE.$"
 
 CeruleanGym_Text_ReceivedBadge:
 	.string "{PLAYER} received CASCADEBADGE.$"
 
 CeruleanGym_Text_MistyFightDone:
-	.string "MISTY: That ROCKET won't fool me\n"
-	.string "twice. The next time someone\l"
-	.string "calls about a hurt POKéMON, I'm\l"
-	.string "bringing OFFICER JENNY along.\p"
-	.string "Thank you again, {PLAYER}. A GYM\n"
-	.string "LEADER doesn't forget a favor.\p"
-	.string "Are there many strong TRAINERS in\n"
-	.string "JOHTO? I'm going to travel one\l"
-	.string "day and battle them all.$"
+	.string "MISTY: Are there many strong\n"
+	.string "trainers in JOHTO? Like you, I\l"
+	.string "mean.\p"
+	.string "I'm going to travel one day, so\n"
+	.string "I can battle some skilled\l"
+	.string "trainers.$"
 
 CeruleanGym_Text_MistyRematch:
 	.string "MISTY: Wow, you're the KANTO\n"

@@ -2,7 +2,7 @@
 Run from ~/emu after tools/hoenn/emu/setup.sh:
     python3 .../playtest23/cerulean_rocket_run.py ROM ELF BASE.ss OUTDIR [step ...]
 ROM/ELF/BASE pick the build (run it on a build from before the change too, for
-before/after pictures). Steps: vermilion, gym, plant, cape, lookout, engineers, misty, all.
+before/after pictures). Steps: vermilion, gym, plant, cape, lookout, engineers, misty, solo, exec, all.
 Writes screenshots and texts to ~/emu/OUTDIR/."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -151,4 +151,16 @@ if __name__ == "__main__":
         d = E.poke(m, f"{OUT}/m2_s.ss", flags_on=[resolve("FLAG_DEFEATED_CERULEAN_GYM")["FLAG_DEFEATED_CERULEAN_GYM"]])
         w = at(d, "CeruleanCity_Gym_hns", 7, 7, "m2")
         talk(w, "UP", "m2_after", ["A"] * 6)
+    if do("solo"):
+        # Everything in CERULEAN already done before VERMILION's report: her move line says so.
+        b = state(s0, "so_s", rocket=7, cerulean=3, jenny=1, on=["FLAG_RETURNED_MACHINE_PART", "FLAG_HOENN_SQUIRTLE_DONE"],
+                  off=["FLAG_HIDE_CERULEAN_GYM_TRAINERS"])
+        w = at(b, "VermilionCity_hns", 31, 18, "so1")
+        talk(w, "UP", "so1_report", ["A"] * 14, wait=90)
+    if do("exec"):
+        # The executive (PROTON) in the tall grass west of NUGGET BRIDGE, once JENNY has briefed you.
+        e = state(s0, "x_s", rocket=7, cerulean=3, jenny=5, on=["FLAG_RETURNED_MACHINE_PART"],
+                  off=["FLAG_HIDE_CERULEAN_GYM_TRAINERS"])
+        w = at(e, "Route24_hns", 9, 12, "x1")
+        talk(w, "DOWN", "x1_proton", ["A"] * 6, wait=110)
     json.dump(LOG, open(os.path.join(os.path.expanduser("~/emu"), OUT, "log.json"), "w"), indent=1, ensure_ascii=False)

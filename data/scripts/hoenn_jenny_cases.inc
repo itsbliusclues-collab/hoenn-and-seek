@@ -447,9 +447,12 @@ HoennSeek_Text_Jenny_SQUAD_Move::
 	.string "Next, the POWER PLANT. Its MANAGER\nis beside himself, and CERULEAN's\lofficers could use a hand.\pIt's on ROUTE 10. Go east from\nCERULEAN on ROUTE 9 to the POKéMON\lCENTER by ROCK TUNNEL, then SURF\ldown the river that runs past it.\pI'm heading north now. If you can\nspare the time, I'd be glad of the\lhelp. I'll see you there!$"
 
 HoennSeek_Text_Jenny_SQUAD_Move1::
-	.string "Next, CERULEAN. A ROCKET stole a\npart from the POWER PLANT, and a\lTRAINER beat him and brought it\lback. You, I'd guess!\pBut a thief like that rarely works\nalone. I'm heading north to\lCERULEAN to find out who helped\lhim. Come and find me there?$"
+	.string "Next, CERULEAN. I was going to ask\nfor your help at the POWER PLANT,\lbut CERULEAN's officers say you\lalready beat the thief, brought\lthe part back and found MISTY. All\lwithout me!\pStill, someone sent MISTY off on a\ngoose chase, and he's not in a\lcell yet. I'm heading north to\lCERULEAN to find him. Come and\lfind me there?$"
 
 HoennSeek_Text_Jenny_SQUAD_Move2::
+	.string "Next, CERULEAN. A ROCKET stole a\npart from the POWER PLANT, and a\lTRAINER beat him and brought it\lback. You, I'd guess!\pBut a thief like that rarely works\nalone. I'm heading north to\lCERULEAN to find out who helped\lhim. Come and find me there?$"
+
+HoennSeek_Text_Jenny_SQUAD_Move3::
 	.string "Next, CERULEAN. The officers there\nsay a man in black was seen at\lMISTY's GYM, and you're already\lhelping. Thank you!\pI'm heading north to CERULEAN now.\nI'll be by the road north of town,\ltoward NUGGET BRIDGE. Come and\lfind me there!$"
 
 HoennSeek_Text_JennyMention_SQUAD_0::
@@ -486,13 +489,13 @@ HoennSeek_Text_Jenny_LOOKOUT_Wait4::
 	.string "A ROCKET ran out of MISTY's GYM?\nHe came past me heading north,\lover NUGGET BRIDGE.\pI have to stay and watch the town.\nCould you go after him? ROUTE 24\lis just north of here.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Brief::
-	.string "You got the part back, and MISTY's\nhome. CERULEAN owes you, {PLAYER}.\pMISTY told me about the man on the\ncape. He found her the moment she\lgot there and kept her searching\lall day.\pThere never was a hurt LAPRAS. He\nmade that call to get her out of\lthe GYM, so his friend could hide\lthe part in it.\pMy officers saw him head back to\nthe cape past NUGGET BRIDGE. He\llaughed at them, and he talks like\lan executive.\pWould you help me corner him? I'll\nwatch the road here, so he can't\lslip past into town.$"
+	.string "You got the part back, and MISTY's\nhome. CERULEAN owes you, {PLAYER}.\pMISTY told me about the man on the\ncape. He found her the moment she\lgot there and kept her searching\lall day.\pThere never was a hurt LAPRAS. He\nmade that call to get her out of\lthe GYM, so his friend could hide\lthe part in it.\pMy officers saw him slip into the\ntall grass west of NUGGET BRIDGE,\lon the far bank. He laughed at\lthem, and he talks like\lan executive.\pWould you help me corner him? I'll\nwatch the road here, so he can't\lslip past into town.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Remind::
-	.string "The man who kept MISTY busy is\nback on the cape past NUGGET\lBRIDGE. I think he's a ROCKET\lexecutive. Please be careful!$"
+	.string "The man who kept MISTY busy is\nhiding in the tall grass west of\lNUGGET BRIDGE. SURF across to the\lfar bank. I think he's a ROCKET\lexecutive. Please be careful!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Lead::
-	.string "You again! The SLOWPOKE WELL, the\nRADIO TOWER… and now you spoil my\lday at the beach?\pI kept that GYM LEADER hunting a\nLAPRAS that doesn't exist from\lsunrise to sunset. Nice work, if I\lsay so myself.\pDisbanded or not, I'm still the\nscariest guy in ROCKET!$"
+	.string "You again! The SLOWPOKE WELL, the\nRADIO TOWER… and now you find me\lin the weeds?\pI kept that GYM LEADER hunting a\nLAPRAS that doesn't exist from\lsunrise to sunset. Nice work, if I\lsay so myself.\pDisbanded or not, I'm still the\nscariest guy in ROCKET!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_LeadWon::
 	.string "Again?! You again?!$"
