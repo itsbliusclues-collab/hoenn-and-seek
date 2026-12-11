@@ -48,4 +48,8 @@ extern const u8 HoennSeek_Text_LyraPhone8[];
 extern const u8 HoennSeek_Text_LyraPhone9[];
 extern const u8 HoennSeek_Text_LyraPhone10[];
 extern const u8 HoennSeek_Text_LyraPhone11[];
+// Dec 11: OFFICER JENNY's contact (src/hoenn_jenny.c, data/scripts/hoenn_jenny.inc).
+extern const u8 HoennSeek_Text_JennyPhoneFallback[];
+u8 HoennJennyPhoneMapSec(void);
+void HoennJennyPhoneMessage(u8 *dest);
 #endif // GUARD_HOENN_PHONE_TEXT_H

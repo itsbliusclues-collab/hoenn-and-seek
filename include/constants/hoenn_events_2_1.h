@@ -373,7 +373,7 @@
 #define FLAG_HOENN_JENNY_TOLD_UNDERGROUND (HOENN_23_JENNY_FLAGS + 12) // the RADIO TOWER DIRECTOR
 #define FLAG_HOENN_JENNY_TOLD_ICE_THIEF   (HOENN_23_JENNY_FLAGS + 13) // CLAIR
 #define FLAG_HOENN_JENNY_HIDE_STANDOFF    (HOENN_23_JENNY_FLAGS + 14) // clear while ROCKET holds GOLDENROD: JENNY + ARCANINE vs a grunt
-// (+0x0F spare)
+#define FLAG_HOENN_JENNY_PHONE            (HOENN_23_JENNY_FLAGS + 15) // Dec 11: her POKéGEAR contact (set once any case is solved)
 // P11c: HOENN's story NPCs' lines (the JENNY block above is full). 2.1 lane A flags +0x50-0x5F,
 // free on hoenn and hoenn-2.2 (which starts at +0x80); +0x55-0x5F are KANTO's (P11b, below).
 #define HOENN_23_JENNY_MENTION_FLAGS      (HOENN_21_LANE_A_FLAGS + 0x50) // 5 flags: +0x50-0x54
