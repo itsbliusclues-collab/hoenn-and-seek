@@ -177,6 +177,9 @@ enum {
     HOENN_WALLPAPER_MENU_ENUM // 2.1-33: MENU_FOREST + wallpaper ID, FRIENDS (16) first
 #endif
     MENU_SELECT,
+#if IS_HNS
+    MENU_TAKE_HELD_ITEM, // Hoenn & Seek: put a held item in the BAG without switching to MOVE ITEMS
+#endif
 };
 #define MENU_WALLPAPER_SETS_START MENU_SCENERY_1
 #define MENU_WALLPAPERS_START MENU_FOREST
@@ -591,6 +594,10 @@ static void Task_ShowPartyPokemon(u8);
 static void Task_ShowItemInfo(u8);
 static void Task_GiveItemFromBag(u8);
 static void Task_ItemToBag(u8);
+#if IS_HNS
+static void Task_TakeHeldItemToBag(u8);
+static bool8 CanTakeHeldItemFromMenu(void);
+#endif
 static void Task_TakeItemForMoving(u8);
 static void Task_ShowMarkMenu(u8);
 static void Task_ShowMonSummary(u8);
@@ -2751,6 +2758,11 @@ static void Task_OnSelectedMon(u8 taskId)
         case MENU_BAG:
             SetPokeStorageTask(Task_ItemToBag);
             break;
+#if IS_HNS
+        case MENU_TAKE_HELD_ITEM:
+            SetPokeStorageTask(Task_TakeHeldItemToBag);
+            break;
+#endif
         case MENU_SWITCH:
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_SwitchSelectedItem);
@@ -3282,6 +3294,89 @@ static void Task_ItemToBag(u8 taskId)
         break;
     }
 }
+
+#if IS_HNS
+// Hoenn & Seek: "TAKE ITEM" in the normal Pokémon menu (MOVE POKéMON,
+// DEPOSIT and WITHDRAW). Upstream Emerald only lets you take a held item in
+// the separate MOVE ITEMS mode, which players don't find (Aidan, Dec 10:
+// "Can we remove items from pokemon inside the storage box?"). This is the
+// Gen 5+ shortcut: one press puts the item straight into the BAG.
+//
+// Only offered when it can't go wrong: a real Pokémon (not an Egg), not one
+// you're carrying on the cursor, holding an item that isn't MAIL (MAIL keeps
+// its own rules in upstream: take it off from the party menu).
+static bool8 CanTakeHeldItemFromMenu(void)
+{
+    if (sStorage->boxOption == OPTION_MOVE_ITEMS || sStorage->boxOption == OPTION_SELECT_MON)
+        return FALSE;
+    if (sIsMonBeingMoved)
+        return FALSE;
+    if (sStorage->displayMonSpecies == SPECIES_NONE || sStorage->displayMonIsEgg)
+        return FALSE;
+    if (sStorage->displayMonItemId == ITEM_NONE || ItemIsMail(sStorage->displayMonItemId))
+        return FALSE;
+    return TRUE;
+}
+
+// Same flow and messages as Task_ItemToBag (the MOVE ITEMS "BAG" option), but
+// without the item-icon animation, which only exists in MOVE ITEMS mode.
+static void Task_TakeHeldItemToBag(u8 taskId)
+{
+    enum Item noItem = ITEM_NONE;
+    struct BoxPokemon *boxMon;
+
+    switch (sStorage->state)
+    {
+    case 0:
+        ClearBottomWindow();
+        if (!AddBagItem(sStorage->displayMonItemId, 1))
+        {
+            PlaySE(SE_FAILURE);
+            PrintMessage(MSG_BAG_FULL);
+            sStorage->state = 2;
+            break;
+        }
+        PlaySE(SE_SELECT);
+        // Upstream's own line: the bottom window is too narrow to name
+        // long items ("Put the BRIGHTPOWDER in the BAG." was cut off).
+        PrintMessage(MSG_PLACED_IN_BAG);
+        if (sInPartyMenu)
+        {
+            SetMonData(&gPlayerParty[sCursorPosition], MON_DATA_HELD_ITEM, &noItem);
+            boxMon = &gPlayerParty[sCursorPosition].box;
+        }
+        else
+        {
+            SetCurrentBoxMonData(sCursorPosition, MON_DATA_HELD_ITEM, &noItem);
+            boxMon = GetBoxedMonPtr(StorageGetCurrentBox(), sCursorPosition);
+        }
+        // Held-item forms (Arceus plates, Giratina's orb...) change back here.
+        SetMonFormPSS_ItemHold(boxMon);
+        sStorage->state = 1;
+        break;
+    case 1:
+        if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
+        {
+            ClearBottomWindow();
+            RefreshDisplayMon();
+            PrintDisplayMonInfo();
+            sStorage->state = 3;
+        }
+        break;
+    case 2:
+        if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
+        {
+            ClearBottomWindow();
+            SetPokeStorageTask(Task_PokeStorageMain);
+        }
+        break;
+    case 3:
+        if (!IsDma3ManagerBusyWithBgCopy())
+            SetPokeStorageTask(Task_PokeStorageMain);
+        break;
+    }
+}
+#endif
 
 static void Task_SwitchSelectedItem(u8 taskId)
 {
@@ -7969,6 +8064,10 @@ static bool8 SetMenuTexts_Mon(void)
     }
 
     SetMenuText(MENU_SUMMARY);
+#if IS_HNS
+    if (CanTakeHeldItemFromMenu())
+        SetMenuText(MENU_TAKE_HELD_ITEM);
+#endif
     if (sStorage->boxOption == OPTION_MOVE_MONS)
     {
         if (sCursorArea == CURSOR_AREA_IN_BOX)
@@ -8283,6 +8382,9 @@ static const u8 *const sMenuTexts[] =
     HOENN_WALLPAPER_MENU_TEXTS
 #endif
     [MENU_SELECT]     = COMPOUND_STRING("SELECT"),
+#if IS_HNS
+    [MENU_TAKE_HELD_ITEM] = COMPOUND_STRING("TAKE ITEM"),
+#endif
 };
 
 static void SetMenuText(u8 textId)

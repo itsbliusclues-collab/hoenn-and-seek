@@ -1168,3 +1168,10 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## PC TAKE ITEM and the bag limit (Dec 11, Aidan)
+- [ ] In the PC (MOVE POKéMON, DEPOSIT and WITHDRAW), a Pokémon holding an item shows TAKE ITEM; it puts the item in the BAG and the Pokémon's data panel stops showing it (emulator: a boxed and a party MACHAMP's LEFTOVERS).
+- [ ] TAKE ITEM doesn't show for an Egg, a Pokémon holding MAIL, or while you're carrying a Pokémon on the cursor.
+- [ ] With that item already at ×999, TAKE ITEM says "The BAG is full." and the Pokémon keeps it (emulator-tested).
+- [ ] A held-item form (ARCEUS with a plate, GIRATINA with the GRISEOUS ORB) changes back when TAKE ITEM removes the item, in the box icon and the data panel.
+- [ ] Buy more than 99 of something at a mart (the "How many?" counter goes to 999 if you can pay) and the bag shows the stack as ×100+.
