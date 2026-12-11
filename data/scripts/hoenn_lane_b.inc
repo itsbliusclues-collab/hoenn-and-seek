@@ -1347,10 +1347,10 @@ HoennSeek_EventScript_Route21OnTransition::
 	call_if_set FLAG_HOENN_DAILY_TANGELA_GONE, HoennSeek_EventScript_IsletTangelaAway
 	gettimeofday
 	goto_if_ne VAR_0x8000, HOENN_TIME_MORNING, HoennSeek_EventScript_LaneBReturn
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_1, 6, 27
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_2, 4, 29
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_3, 9, 30
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_4, 5, 31
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_1, 6, 31
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_2, 4, 33
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_3, 9, 34
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_4, 5, 35
 	setobjectmovementtype LOCALID_HOENN_ISLET_VINE_1, MOVEMENT_TYPE_FACE_DOWN
 	setobjectmovementtype LOCALID_HOENN_ISLET_VINE_2, MOVEMENT_TYPE_FACE_RIGHT
 	setobjectmovementtype LOCALID_HOENN_ISLET_VINE_3, MOVEMENT_TYPE_FACE_LEFT
@@ -1523,7 +1523,7 @@ HoennSeek_Text_CallTunnels:
 @ ==========================================================================
 @ Part 30a: the lost Kangaskhan baby (Fuchsia Safari Zone)
 @ ==========================================================================
-@ Evenings (once the BRUSH is open to you, SAFARI LEVEL 2), a Kangaskhan baby
+@ Evenings (once the BRUSH is open: always since 2.3, see hoenn_safari_classic.inc), a Kangaskhan baby
 @ cries on the BEACH's sand at (39,36). Say YES and it follows you like your
 @ follower Pokémon, drawn with its own sprite (src/hoenn_lane_b.c,
 @ HoennFollowerOverride). Its mother paces in a nook of the BRUSH's woods (4,15),
@@ -1790,7 +1790,7 @@ HoennSeek_Text_CallKangaskhan:
 @ ==========================================================================
 @ Part 30b: the Tauros stampede (Fuchsia Safari Zone)
 @ ==========================================================================
-@ The MOUNTAIN's east canyon (SAFARI LEVEL 3) climbs to a new highland,
+@ The MOUNTAIN's east canyon (open to all since 2.3) climbs to a new highland,
 @ FuchsiaCity_SafariZoneHighland_hoenn (a map connection). On Monday mornings
 @ six Tauros charge back and forth across it, one per lane (rows 7, 9, 10, 12,
 @ 14, 15); src/hoenn_lane_b.c's stampede task moves them and knocks you back

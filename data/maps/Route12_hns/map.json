@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_ROUTE11_HNS",
-      "offset": 27,
+      "offset": 43,
       "direction": "left"
     },
     {
@@ -59,7 +59,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN_HNS",
       "x": 23,
-      "y": 14,
+      "y": 22,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -72,7 +72,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN_HNS",
       "x": 23,
-      "y": 43,
+      "y": 59,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -85,7 +85,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN_HNS",
       "x": 21,
-      "y": 66,
+      "y": 82,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -98,7 +98,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_HNS",
       "x": 7,
-      "y": 72,
+      "y": 88,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -111,7 +111,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL_HNS",
       "x": 22,
-      "y": 41,
+      "y": 57,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -124,7 +124,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_HNS",
       "x": 7,
-      "y": 73,
+      "y": 89,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -137,7 +137,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL_HNS",
       "x": 4,
-      "y": 74,
+      "y": 90,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -163,7 +163,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_TENTACRUEL",
       "x": 20,
-      "y": 29,
+      "y": 45,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
       "movement_range_x": 3,
@@ -189,7 +189,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_TENTACRUEL",
       "x": 9,
-      "y": 76,
+      "y": 92,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_LEFT_UP",
       "movement_range_x": 3,
@@ -202,7 +202,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MAGIKARP",
       "x": 25,
-      "y": 80,
+      "y": 96,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
       "movement_range_x": 3,
@@ -216,7 +216,7 @@
   "warp_events": [
     {
       "x": 18,
-      "y": 55,
+      "y": 71,
       "elevation": 0,
       "dest_map": "MAP_ROUTE12_HOUSE_HNS",
       "dest_warp_id": "0"
@@ -227,7 +227,7 @@
     {
       "type": "hidden_item",
       "x": 20,
-      "y": 26,
+      "y": 34,
       "elevation": 0,
       "item": "ITEM_YELLOW_FLUTE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE12_YELLOW_FLUTE"
@@ -235,7 +235,7 @@
     {
       "type": "hidden_item",
       "x": 9,
-      "y": 13,
+      "y": 21,
       "elevation": 0,
       "item": "ITEM_CALCIUM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE12_CALCIUM"
@@ -243,7 +243,7 @@
     {
       "type": "sign",
       "x": 6,
-      "y": 43,
+      "y": 59,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route12_EventScript_Sign"

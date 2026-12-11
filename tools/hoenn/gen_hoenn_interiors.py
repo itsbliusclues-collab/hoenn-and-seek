@@ -54,6 +54,12 @@ WALKABLE_PIECES = {UP_MAT_BELOW, 228} # primary pieces that stay walkable when s
 SOLID_PIECES = {
     'gTileset_EcruteakTheater_Hns': {802, 803, 804, 805, 959, 778, 759, 780, 726, 734},
 }
+# Whole pieces whose tileset gives them a warp behaviour that HnS never uses as a warp: the Power
+# Plant office's wall terminal (SilphCo_Hns 892, a south arrow on the wall's face row; no warp event
+# sits there in HnS). They stay blocked wall pieces, never an exit (Kanto review, Dec 10).
+NOT_WARP_PIECES = {
+    'gTileset_SilphCo_Hns': {892},
+}
 TWO_LAYER_PIECES = {235, 236, 243, 244, 251, 252, 242, 250, 218, 219, 220, 226, 227, 228}
 
 
@@ -348,7 +354,8 @@ def main():
                     lay = (look(k0, m0)[1] if not tops else entries)
                     mt = composite(sec, lay, attr)
                     beh = MB_SOUTH_ARROW_WARP
-                if beh in (MB_SOUTH_ARROW_WARP, MB_EAST_ARROW_WARP, MB_WEST_ARROW_WARP):
+                quirk = any(m in NOT_WARP_PIECES.get(sec, ()) for (_, m, _) in cell)
+                if beh in (MB_SOUTH_ARROW_WARP, MB_EAST_ARROW_WARP, MB_WEST_ARROW_WARP) and not quirk:
                     cv = (0, FLOOR_ELEVATION)
                     warp_tiles.append((beh, x, y))
                 if cv is None:

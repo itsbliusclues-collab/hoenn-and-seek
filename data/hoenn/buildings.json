@@ -1539,8 +1539,8 @@
         {
           "type": "mon",
           "species": "BELLSPROUT",
-          "x": 2,
-          "y": 7,
+          "x": 8,
+          "y": 6,
           "facing": "look"
         },
         {
@@ -1637,9 +1637,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_MAN_HNS",
-          "x": 4,
-          "y": 6,
-          "facing": "left",
+          "x": 3,
+          "y": 8,
+          "facing": "up",
           "text": [
             "I deal cards at the GAME CORNER all night and sleep all day.",
             "The house always wins. I just work for the house."
@@ -1702,8 +1702,8 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_SCIENTIST_M_HNS",
           "x": 2,
-          "y": 7,
-          "facing": "right",
+          "y": 8,
+          "facing": "up",
           "text": [
             "This is SILPH's research annex. The main tower is for selling things. We invent them.",
             "Half the POKé BALLS in your bag were drawn on a desk in this room."
@@ -1712,16 +1712,16 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_SCIENTIST_F_HNS",
-          "x": 6,
-          "y": 7,
-          "facing": "left",
+          "x": 7,
+          "y": 8,
+          "facing": "up",
           "text": "The lab upstairs builds PORYGON. Well, rebuilds. They keep updating themselves."
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_SUPER_NERD_HNS",
-          "x": 4,
-          "y": 9,
+          "x": 2,
+          "y": 3,
           "facing": "up",
           "text": "We picked up a signal from space last month. It repeats, like it's looking for someone.",
           "hints": [
@@ -1744,7 +1744,7 @@
         {
           "type": "mon",
           "species": "PORYGON",
-          "x": 4,
+          "x": 3,
           "y": 4,
           "facing": "look"
         },
@@ -1770,8 +1770,8 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_3_HNS",
-          "x": 7,
-          "y": 4,
+          "x": 5,
+          "y": 3,
           "facing": "down",
           "text": [
             "Children who can bend spoons come here to learn not to.",
@@ -1781,8 +1781,8 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_LITTLE_GIRL_HNS",
-          "x": 4,
-          "y": 7,
+          "x": 3,
+          "y": 8,
           "facing": "up",
           "text": "I moved a pencil with my mind today! Then it fell on the floor."
         },
@@ -1790,7 +1790,7 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
           "x": 7,
-          "y": 9,
+          "y": 8,
           "facing": "up",
           "text": "I knew you were going to talk to me. I'm psychic. Also I saw you walk in."
         }
@@ -1810,24 +1810,24 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_CHANNELER_HNS",
-          "x": 4,
-          "y": 5,
+          "x": 5,
+          "y": 4,
           "facing": "down",
           "text": "Breathe in... breathe out... Shh. The ABRA is asleep. Again."
         },
         {
           "type": "mon",
           "species": "ABRA",
-          "x": 6,
+          "x": 5,
           "y": 6,
           "facing": "look"
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_PSYCHIC_M_HNS",
-          "x": 3,
+          "x": 2,
           "y": 7,
-          "facing": "up",
+          "facing": "right",
           "text": "In my dreams a pink POKéMON plays in the morning mist. Every time I wake, it's gone.",
           "hints": [
             "RUMOR_MEW_BLUR"
@@ -1844,9 +1844,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
-          "x": 3,
+          "x": 5,
           "y": 4,
-          "facing": "down",
+          "facing": "right",
           "text": [
             "The MAGNET TRAIN crew rooms here. First train leaves before sunrise.",
             "GOLDENROD to SAFFRON in no time at all. It still feels like magic to me."
@@ -1876,9 +1876,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
-          "x": 3,
+          "x": 5,
           "y": 6,
-          "facing": "right",
+          "facing": "left",
           "text": [
             "My husband drives the MAGNET TRAIN. He fixes everything in this flat with a magnet.",
             "The fridge, the clock, the door... It all hums a little."
@@ -1895,8 +1895,8 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
-          "x": 7,
-          "y": 9,
+          "x": 8,
+          "y": 7,
           "facing": "left",
           "text": [
             "I collect POKéMON DOLLS from every DEPT. STORE there is.",
@@ -1907,7 +1907,7 @@
       ],
       "signs": [
         {
-          "x": 1,
+          "x": 7,
           "y": 1,
           "text": "A shelf full of POKéMON DOLLS, every one facing the door."
         }

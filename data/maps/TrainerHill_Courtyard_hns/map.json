@@ -12,13 +12,7 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [
-    {
-      "map": "MAP_ROUTE40_HNS",
-      "offset": 2,
-      "direction": "down"
-    }
-  ],
+  "connections": null,
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
@@ -426,9 +420,62 @@
       "elevation": 0,
       "dest_map": "MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_GATE_ROUTE40_TRAINER_HILL_COURTYARD_HNS",
+      "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 45,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TrainerHill_Courtyard_EventScript_ToRoute40Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 45,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TrainerHill_Courtyard_EventScript_ToRoute40Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 45,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TrainerHill_Courtyard_EventScript_ToRoute40Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 45,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TrainerHill_Courtyard_EventScript_ToRoute40Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 45,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "TrainerHill_Courtyard_EventScript_ToRoute40Gate"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

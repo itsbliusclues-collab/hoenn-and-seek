@@ -176,7 +176,7 @@ HoennSeek_EventScript_CallKantoStarter::
 HoennSeek_EventScript_BufferCharmander:
 	bufferspeciesname STR_VAR_1, SPECIES_CHARMANDER
 	return
-@ Part 17: the Squirtle Squad's leader, if it's with you when the call rings.
+@ Part 17 (2.3): the Squirtle Squad's healed SQUIRTLE, if it's with you when the call rings.
 HoennSeek_EventScript_CallSquirtle:
 	setspeaker HoennSeek_Text_NameMay
 	pokenavcall HoennSeek_Text_CallSquirtle
@@ -362,11 +362,10 @@ HoennSeek_Text_CallSquirtle::
 	.string "PROF. BIRCH's aide just got\n"
 	.string "off the ferry from VERMILION.\p"
 	.string "The whole port was talking about\n"
-	.string "a SQUIRTLE gang that put out a\l"
-	.string "fire, and the TRAINER who left\l"
-	.string "with their leader!\p"
-	.string "That was you, wasn't it?\n"
-	.string "I knew it!$"
+	.string "a SQUIRTLE gang that got sick,\l"
+	.string "got better, and planted a garden!\p"
+	.string "And a TRAINER who left with one\n"
+	.string "of them. That was you, wasn't it?$"
 
 HoennSeek_Text_CallKantoStarter::
 	.string "Hi, {PLAYER}! It's MAY.\p"

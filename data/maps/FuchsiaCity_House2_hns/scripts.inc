@@ -16,18 +16,16 @@ FuchsiaCity_House2_EventScript_Photo::
 	end
 
 FuchsiaCity_House2_Text_WardensGranddaughter1:
-	.string "My grandpa is the SAFARI ZONE\n"
-	.string "WARDEN.\p"
-	.string "At least he was…\p"
-	.string "He decided to go on a vacation and\n"
-	.string "took off overseas all by himself.\p"
-	.string "He quit running SAFARI ZONE just\n"
-	.string "like that.$"
+	.string "My grandpa used to be the\n"
+	.string "SAFARI ZONE WARDEN.\p"
+	.string "He runs a new one in JOHTO now, but\n"
+	.string "he phones every night to ask about\l"
+	.string "his old SAFARI ZONE.$"
 
 FuchsiaCity_House2_Text_WardensGranddaughter2:
-	.string "Many people were disappointed that\n"
-	.string "SAFARI ZONE closed down, but Grandpa\l"
-	.string "is so stubborn…$"
+	.string "When the SAFARI ZONE reopened the\n"
+	.string "old way, Grandpa cried on the phone.\p"
+	.string "He'll say it was allergies.$"
 
 FuchsiaCity_House2_Text_WardenPhoto:
 	.string "It's a photo of a grinning old man\n"

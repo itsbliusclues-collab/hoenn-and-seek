@@ -23,18 +23,18 @@ FuchsiaCity_Text_BaobaName:
 FuchsiaCity_Text_Baoba:
 	.string "WARDEN BAOBA: {PLAYER}!\p"
 	.string "This is WARDEN BAOBA.\p"
-	.string "Something awful has happened!\n"
-	.string "My old SAFARI ZONE in FUCHSIA CITY\l"
-	.string "was bought out and reopened!\p"
-	.string "And apparently it has exotic new\n"
-	.string "POKéMON!\p"
-	.string "It's hurting my business!\p"
-	.string "{PLAYER}, you must venture into the\n"
-	.string "new SAFARI ZONE and catch a POKéMON\l"
-	.string "to show me. I must know about these\l"
-	.string "'exotic' POKéMON.\p"
-	.string "Please {PLAYER}, my business depends\n"
-	.string "on you!$"
+	.string "Wonderful news! My old SAFARI ZONE\n"
+	.string "in FUCHSIA CITY has reopened!\p"
+	.string "DEVON's lease is over, and they\n"
+	.string "sent their HOENN POKéMON home.\p"
+	.string "It's KANTO's own POKéMON again,\n"
+	.string "just as I left it!\p"
+	.string "{PLAYER}, would you go and catch\n"
+	.string "me a POKéMON in each of its four\l"
+	.string "areas? Then come and show me!\p"
+	.string "Start with the BEACH, please.\n"
+	.string "I want to know how the old place\l"
+	.string "is doing!$"
 
 FuchsiaCity_EventScript_Dratini::
 	lock
@@ -106,9 +106,10 @@ FuchsiaCity_Text_PokefanM:
 	.string "ELITE FOUR.$"
 
 FuchsiaCity_Text_Teacher:
-	.string "The SAFARI ZONE is under new\n"
-	.string "management.\p"
-	.string "And it has tons of new POKéMON!$"
+	.string "The SAFARI ZONE is back the way it\n"
+	.string "used to be.\p"
+	.string "All KANTO POKéMON, and you can go\n"
+	.string "anywhere inside!$"
 
 FuchsiaCity_Text_Sign:
 	.string "FUCHSIA CITY\p"
@@ -126,8 +127,8 @@ FuchsiaCity_Text_SafariZoneOfficeSign:
 
 FuchsiaCity_Text_SafariZone:
 	.string "SAFARI ZONE\n"
-	.string "NOW OWNED BY\l"
-	.string "DEVON CORP.$"
+	.string "REOPENED! KANTO's POKéMON\l"
+	.string "in all four areas$"
 
 FuchsiaCity_Text_SafariZoneClosedSign:
 	.string "The WARDEN is traveling abroad.\p"

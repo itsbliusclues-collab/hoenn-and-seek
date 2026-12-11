@@ -74,6 +74,37 @@ u16 HoennBufferFollower(void)
     return TRUE;
 }
 
+// 2.3 (Aidan, Dec 10): specialvar VAR_RESULT, HoennSquadFollowerKind. The
+// Squirtle Squad on Route 6 react to a SQUIRTLE, WARTORTLE or BLASTOISE that's
+// following you, each in its own way: HOENN_SQUAD_FOLLOWER_NONE (no follower, or
+// another species), _SQUIRTLE, _WARTORTLE, _BLASTOISE, or _OURS when it's the
+// squad's own (the SQUIRTLE you healed, or what it evolved into: met on ROUTE 6
+// at Lv 5, where the squad's gift is the only one). The follower's nickname is
+// in STR_VAR_1 either way.
+u16 HoennSquadFollowerKind(void)
+{
+    struct Pokemon *mon;
+    u32 species;
+
+    if (GetFollowerObject() == NULL || (mon = GetFirstLiveMon()) == NULL)
+        return HOENN_SQUAD_FOLLOWER_NONE;
+    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    if (species != SPECIES_SQUIRTLE && species != SPECIES_WARTORTLE && species != SPECIES_BLASTOISE)
+        return HOENN_SQUAD_FOLLOWER_NONE;
+    if (FlagGet(FLAG_HOENN_SQUIRTLE_DONE)
+     && GetMonData(mon, MON_DATA_MET_LOCATION) == MAPSEC_ROUTE_6
+     && GetMonData(mon, MON_DATA_MET_LEVEL) == 5
+     && GetMonData(mon, MON_DATA_OT_ID) == T1_READ_32(gSaveBlock2Ptr->playerTrainerId))
+        return HOENN_SQUAD_FOLLOWER_OURS;
+    if (species == SPECIES_SQUIRTLE)
+        return HOENN_SQUAD_FOLLOWER_SQUIRTLE;
+    if (species == SPECIES_WARTORTLE)
+        return HOENN_SQUAD_FOLLOWER_WARTORTLE;
+    return HOENN_SQUAD_FOLLOWER_BLASTOISE;
+}
+
 // Steven's stone collection (Mossdeep): every non-key stone except Mega Stones
 // (Hoenn & Seek has no Megas), in two menus. VAR_0x8004 picks the menu.
 enum { STONES_EVOLUTION, STONES_OTHER };

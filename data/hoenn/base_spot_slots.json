@@ -243,38 +243,28 @@
     },
     "ROUTE29": {
       "bin": "data/layouts/Route29_hns/map.bin",
-      "x": 43,
+      "x": 51,
       "y": 19,
       "cells": [
         [
-          43,
+          51,
           18,
-          1050
+          1815
         ],
         [
-          44,
+          52,
           18,
-          1051
+          1816
         ],
         [
-          43,
+          51,
           19,
-          1060
+          1819
         ],
         [
-          44,
+          52,
           19,
-          1061
-        ],
-        [
-          43,
-          17,
-          12299
-        ],
-        [
-          44,
-          17,
-          12300
+          1817
         ]
       ]
     },
@@ -440,13 +430,13 @@
     },
     "ROUTE42_EAST": {
       "bin": "data/layouts/Route42_hns/map.bin",
-      "x": 92,
+      "x": 86,
       "y": 9,
       "orig": 1145
     },
     "ROUTE42_WEST": {
       "bin": "data/layouts/Route42_hns/map.bin",
-      "x": 41,
+      "x": 37,
       "y": 14,
       "orig": 1145
     },
@@ -967,13 +957,13 @@
     },
     "ROUTE8": {
       "bin": "data/layouts/Route8_hns/map.bin",
-      "x": 59,
-      "y": 11,
+      "x": 58,
+      "y": 1,
       "orig": 1145
     },
     "ROUTE9_EAST": {
       "bin": "data/layouts/Route9_hns/map.bin",
-      "x": 60,
+      "x": 54,
       "y": 36,
       "orig": 1145
     },
@@ -985,14 +975,14 @@
     },
     "ROUTE9_MIDDLE": {
       "bin": "data/layouts/Route9_hns/map.bin",
-      "x": 35,
+      "x": 33,
       "y": 41,
       "orig": 1145
     },
     "ROUTE10_SOUTH": {
       "bin": "data/layouts/Route10_hns/map.bin",
       "x": 24,
-      "y": 81,
+      "y": 80,
       "orig": 1145
     },
     "ROUTE10_NORTH": {

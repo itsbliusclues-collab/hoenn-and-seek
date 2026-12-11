@@ -32,6 +32,7 @@ GENERATORS=(
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
+    gen_hoenn_squad_tiles    # the Squirtle Squad's leaves, pit and flower bed (Vermilion secondary, after the base entrances)
     gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_interiors      # 2.3 P4 rooms from the P3 mockups (layouts + tileset metatiles; before buildings)
@@ -116,6 +117,11 @@ python3 tools/hoenn/check_screens.py --report hoenn-docs/screens.md
 # sign or person (Bryan found one in front of Violet's PC). Stops the run.
 echo "== check_blockers"
 python3 tools/hoenn/check_blockers.py
+
+# 2.3 map fit: Johto's and Kanto's connections add up around every loop and
+# no two maps overlap. Stops the run.
+echo "== check_map_loops"
+python3 tools/hoenn/check_map_loops.py
 
 # And the key-item pocket (2.1-04): fails when the key items a player can hold
 # come within 5 slots of the pocket's size. Rewrites hoenn-docs/key-items.md.

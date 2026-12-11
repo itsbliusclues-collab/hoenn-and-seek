@@ -16,7 +16,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_HOENN_HIDEOUT_LEADER",
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SQUIRTLE",
+      "graphics_id": "OBJ_EVENT_GFX_SQUAD_LEADER",
       "x": 5,
       "y": 8,
       "elevation": 3,
@@ -39,7 +39,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_HideoutSquirtle",
+      "script": "HoennSeek_EventScript_HideoutSquad1",
       "flag": "0"
     },
     {
@@ -53,7 +53,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_HideoutSquirtle",
+      "script": "HoennSeek_EventScript_HideoutSquad2",
       "flag": "0"
     },
     {
@@ -67,7 +67,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_HideoutSquirtle",
+      "script": "HoennSeek_EventScript_HideoutSick",
       "flag": "0"
     }
   ],
@@ -75,6 +75,13 @@
     {
       "x": 3,
       "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE6_HNS",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 8,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_ROUTE6_HNS",
       "dest_warp_id": "5"
