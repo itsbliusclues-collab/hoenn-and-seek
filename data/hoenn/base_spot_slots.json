@@ -961,13 +961,13 @@
     },
     "ROUTE8": {
       "bin": "data/layouts/Route8_hns/map.bin",
-      "x": 59,
-      "y": 11,
+      "x": 58,
+      "y": 1,
       "orig": 1145
     },
     "ROUTE9_EAST": {
       "bin": "data/layouts/Route9_hns/map.bin",
-      "x": 60,
+      "x": 54,
       "y": 36,
       "orig": 1145
     },
@@ -979,14 +979,14 @@
     },
     "ROUTE9_MIDDLE": {
       "bin": "data/layouts/Route9_hns/map.bin",
-      "x": 35,
+      "x": 33,
       "y": 41,
       "orig": 1145
     },
     "ROUTE10_SOUTH": {
       "bin": "data/layouts/Route10_hns/map.bin",
       "x": 24,
-      "y": 81,
+      "y": 80,
       "orig": 1145
     },
     "ROUTE10_NORTH": {

@@ -331,7 +331,7 @@
     {
       "type": "hidden_item",
       "x": 16,
-      "y": 156,
+      "y": 161,
       "elevation": 0,
       "item": "ITEM_MAX_ETHER",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE17_MAX_ETHER_HNS"
@@ -339,7 +339,7 @@
     {
       "type": "hidden_item",
       "x": 22,
-      "y": 157,
+      "y": 162,
       "elevation": 0,
       "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE17_MAX_ELIXIR_HNS"

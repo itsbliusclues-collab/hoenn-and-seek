@@ -650,8 +650,8 @@
     {
       "name": "ROUTE8",
       "map": "Route8_hns",
-      "x": 59,
-      "y": 11,
+      "x": 58,
+      "y": 1,
       "entrance": "LAVENDER_ROCK",
       "group": "YELLOW_CAVE1",
       "variant": 6
@@ -659,7 +659,7 @@
     {
       "name": "ROUTE9_EAST",
       "map": "Route9_hns",
-      "x": 60,
+      "x": 54,
       "y": 36,
       "entrance": "LAVENDER_ROCK",
       "group": "YELLOW_CAVE2",
@@ -677,7 +677,7 @@
     {
       "name": "ROUTE9_MIDDLE",
       "map": "Route9_hns",
-      "x": 35,
+      "x": 33,
       "y": 41,
       "entrance": "LAVENDER_ROCK",
       "group": "YELLOW_CAVE4",
@@ -687,7 +687,7 @@
       "name": "ROUTE10_SOUTH",
       "map": "Route10_hns",
       "x": 24,
-      "y": 81,
+      "y": 80,
       "entrance": "LAVENDER_ROCK",
       "group": "YELLOW_CAVE1",
       "variant": 7

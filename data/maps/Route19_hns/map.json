@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_ROUTE20_HNS",
-      "offset": 41,
+      "offset": 29,
       "direction": "left"
     },
     {
@@ -54,7 +54,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_HNS",
       "x": 15,
-      "y": 20,
+      "y": 16,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 7,
@@ -67,7 +67,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_HNS",
       "x": 4,
-      "y": 31,
+      "y": 23,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 7,
@@ -80,7 +80,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_HNS",
       "x": 5,
-      "y": 31,
+      "y": 23,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 7,
@@ -93,7 +93,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_HNS",
       "x": 16,
-      "y": 45,
+      "y": 33,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 7,
@@ -210,7 +210,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_WINGULL",
       "x": 17,
-      "y": 59,
+      "y": 47,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_UP_DOWN_LEFT",
       "movement_range_x": 6,
@@ -262,7 +262,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SAGE_HNS",
       "x": 15,
-      "y": 55,
+      "y": 43,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -275,7 +275,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 8,
-      "y": 27,
+      "y": 19,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -289,7 +289,7 @@
   "warp_events": [
     {
       "x": 15,
-      "y": 54,
+      "y": 42,
       "elevation": 0,
       "dest_map": "MAP_ROUTE19_CAVE_HNS",
       "dest_warp_id": "0"
