@@ -8,7 +8,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "..", "playtest21"))
-from pt import Emu, map_of, resolve
+from pt import Emu, map_of, resolve, talk_to
 from p21lib import script_status
 
 ROM, ELF, BASE, OUT = sys.argv[1:5]
@@ -45,11 +45,14 @@ def talk(s, face, name, keys, wait=100):
     return out
 
 
-def film(s, name, frames=24, every=10):
-    """Screenshots every `every` frames (a walk-off)."""
+def film(s, name, frames=24, every=10, press_a=0):
+    """Screenshots every `every` frames (a walk-off). The first `press_a` frames
+    press A first, to close the last boxes before the walk."""
     out = f"{OUT}/{name}.ss"
     keys = []
     for i in range(frames):
+        if i < press_a:
+            keys += [("A", 2)]
         keys += [("wait", every), ("shot", f"{OUT}/{name}_{i:02d}.png")]
     E.steps(s, out, keys)
     return out
@@ -85,15 +88,17 @@ if __name__ == "__main__":
         b = state(b, "v1_done", on=["FLAG_HOENN_SQUIRTLE_DONE"])
         w = at(b, "VermilionCity_hns", 31, 18, "v2")
         # The report: A until the move line's last box, then film the walk-off.
-        r = talk(w, "UP", "v2_report", ["A"] * 13, wait=90)
-        film(r, "v2_walk", frames=30, every=8)
+        r = talk(w, "UP", "v2_report", ["A"] * 8, wait=90)
+        film(r, "v2_walk", frames=60, every=12, press_a=30)
     if do("gym"):
         w = at(s0, "CeruleanCity_Gym_hns", 4, 17, "g1")
         talk(w, "UP", "g1_statue", ["A"] * 5)
         w = at(s0, "CeruleanCity_hns", 36, 32, "g2")
         talk(w, "UP", "g2_sign", ["A"] * 5)
-        w = at(s0, "CeruleanCity_hns", 30, 36, "g3")
-        talk(w, "UP", "g3_fisher", ["A"] * 4)
+        # The fisher wanders: try each side until he answers.
+        t = talk_to(E, s0, "CeruleanCity_hns", "Fisher", f"{OUT}/g3_fisher.ss", presses=4,
+                    shots=f"{OUT}/g3_fisher")
+        rec("g3_fisher", t, f"{OUT}/g3_fisher.ss")
     if do("plant"):
         j = state(s0, "p_jenny", jenny=4)
         w = at(j, "Route10_PowerPlantEntrance_hns", 3, 19, "p1")
@@ -105,17 +110,17 @@ if __name__ == "__main__":
             j1 = state(j, f"{tag}_s1", rocket=1)
             w = at(j1, "Route10_PowerPlantEntrance_hns", x, 14, tag)
             w = E.steps(w, f"{OUT}/{tag}_step.ss", ["DOWN", ("wait", 10)])
-            t = talk(w, None, f"{tag}_scene", ["A"] * 12, wait=110)
-            film(t, f"{tag}_leave", frames=16, every=10)
+            t = talk(w, None, f"{tag}_scene", ["A"] * 6, wait=110)
+            film(t, f"{tag}_leave", frames=50, every=12, press_a=30)
         # The officer's version (JENNY still in VERMILION).
         c1 = state(s0, "p4_s1", rocket=1)
         w = at(c1, "Route10_PowerPlantEntrance_hns", 6, 14, "p4")
         w = E.steps(w, f"{OUT}/p4_step.ss", ["DOWN", ("wait", 10)])
         talk(w, None, "p4_cop_scene", ["A"] * 10, wait=110)
     if do("cape"):
-        w = at(s0, "Route25_hns", 99, 19, "c1")
+        w = at(s0, "Route25_hns", 100, 19, "c1")
         talk(w, "UP", "c1_man", ["A"] * 4)
-        w = at(s0, "Route25_hns", 101, 17, "c2")
+        w = at(s0, "Route25_hns", 101, 17, "c2")  # MISTY is at (100,17)
         talk(w, "LEFT", "c2_misty", ["A"] * 6)
         c = state(s0, "c3_s", rocket=7, cerulean=2, on=["FLAG_RETURNED_MACHINE_PART"])
         w = at(c, "Route25_hns", 99, 23, "c3")

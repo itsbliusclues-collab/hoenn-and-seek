@@ -1168,3 +1168,13 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## CERULEAN rework (Dec 11, Aidan; `2.3-jenny.md`)
+- [ ] After VERMILION's SQUIRTLE report, JENNY walks north and is gone only once she's off screen.
+- [ ] CERULEAN GYM's statue and the GYM sign have MISTY's note while she's away; the fisher says where she went.
+- [ ] ROUTE 9 POKéMON CENTER engineers point you down the river to the POWER PLANT.
+- [ ] POWER PLANT: JENNY is there (not the officer) if you reported VERMILION's case first; her scene after the MANAGER, from either side of the aisle; she walks out. Visiting before VERMILION's case gives the officer's version.
+- [ ] JENNY's CERULEAN wait line changes at each step (GYM empty, grunt went north, search the pool, take it back, check on MISTY).
+- [ ] ROUTE 25's cape: MISTY and the man are there before the part is found; after, the man runs and MISTY's new lines play, then her GYM opens as before.
+- [ ] Journal: POWER PLANT entry appears after JENNY mentions it and tracks each step.
+
