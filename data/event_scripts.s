@@ -36,6 +36,7 @@
 #include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/hoenn_phone.h"
+#include "constants/hoenn_squad_tiles.h"
 #include "constants/follower_npc.h"
 #include "constants/frontier_util.h"
 #include "constants/game_stat.h"

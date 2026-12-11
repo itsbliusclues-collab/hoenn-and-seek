@@ -494,8 +494,8 @@
           "by": "LT. SURGE (VermilionCity_Gym_hns)",
           "flag": "FLAG_HOENN_JENNY_TOLD_SQUIRTLE",
           "text": [
-            "Hey, kid! The OFFICER says a gang of SQUIRTLE out-hosed my whole fire drill!",
-            "Those little guys are TOUGH! I'd take 'em in my platoon any day!"
+            "Hey, kid! The OFFICER says that SQUIRTLE gang on ROUTE 6 is growing flowers now!",
+            "No more pitfalls? Shame! Digging under the enemy's feet is solid tactics!"
           ]
         }
       ],
@@ -503,16 +503,16 @@
         "brief": [
           "Hi, I'm OFFICER JENNY! ...Oh? No, we haven't met before. You probably met one of my sisters!",
           "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
-          "Something odd here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses seen around the docks at night.",
+          "Something odd here. People soaked on ROUTE 6, TRAINERS falling into holes, and a SQUIRTLE in sunglasses seen every time.",
           "Pranks, maybe. Or a gang. I want to know who's leading them."
         ],
-        "remind": "The SQUIRTLE gang. ROUTE 6 by day, the docks at night. Find out who's in charge.",
+        "remind": "The SQUIRTLE gang. ROUTE 6, by the pond, by day. Find out who's in charge.",
         "already": [
           "The SQUIRTLE gang? You found them before I did?",
-          "And their leader joined you. The fire brigade's going to be jealous."
+          "And the whole town helped one of them get well. No more pitfalls? Then that's the end of it."
         ],
         "report": [
-          "Not ROCKET. Just a gang of SQUIRTLE with good hearts. ...Good. I've had enough of ROCKET for one lifetime.",
+          "Not ROCKET. Just a gang of SQUIRTLE who needed to learn the town cares about them. ...Good. I've had enough of ROCKET for one lifetime.",
           "Here. I confiscated this from a smuggler. It's better in a TRAINER's hands than in my evidence locker."
         ],
         "move": [

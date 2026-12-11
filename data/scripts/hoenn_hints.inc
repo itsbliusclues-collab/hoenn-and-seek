@@ -1718,7 +1718,7 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 	.string "On weekends the S.S. TIDAL sails a\ncruise between LILYCOVE and\lOLIVINE. You need a CRUISE TICKET,\land they say SOOTOPOLIS's GYM\lLEADER, JUAN, hands them out!$"
 
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
-	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses!\nWatch your step around\lthem, though.$"
+	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
 
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"

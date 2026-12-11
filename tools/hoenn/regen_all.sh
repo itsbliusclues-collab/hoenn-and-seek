@@ -32,6 +32,7 @@ GENERATORS=(
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
+    gen_hoenn_squad_tiles    # the Squirtle Squad's leaves, pit and flower bed (Vermilion secondary, after the base entrances)
     gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_interiors      # 2.3 P4 rooms from the P3 mockups (layouts + tileset metatiles; before buildings)

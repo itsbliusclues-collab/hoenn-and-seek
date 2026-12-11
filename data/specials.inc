@@ -717,6 +717,7 @@ gSpecials::
 	def_special HoennMaxFriendshipOfGift
 	def_special HoennOWMonCry
 	def_special HoennBufferFollower
+	def_special HoennSquadFollowerKind
 	def_special HoennPushStoneList
 	def_special HoennStoneFromIndex
 	def_special HoennPushIVList

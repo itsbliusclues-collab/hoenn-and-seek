@@ -378,35 +378,134 @@ HoennSeek_Text_CharmanderTrainerAfter::
 	.string "It picked the right TRAINER.\n"
 	.string "Take good care of it.$"
 
-@ ---- Squirtle: the Squirtle Squad (part 17) ----------------------------------
-@ Day, then night. Mornings and days, four Squirtle play on the grass south of
-@ Route 6's pond; the leader wears sunglasses. Walk up the path beside them
-@ (trigger tiles, VAR_TEMP_1) and they lure you onto one of their pitfalls,
-@ which drops you into their hideout under the pond bank (Route6_Hideout_hoenn,
-@ its frame script plays the meeting; its ladder leads back up). They don't
-@ trust trainers. That night they put out a house fire in Vermilion (trigger
-@ tiles on the main street, VAR_TEMP_3), and the leader joins you at Lv 5,
-@ holding its sunglasses (Black Glasses). Afterwards the other three are back
-@ at the pond by day. Hint: Vermilion's police officer.
-@ VAR_HOENN_SQUIRTLE_STATE: 0 not met, 1 fell in, 2 met, 3 the leader joined.
+@ ---- Squirtle: the Squirtle Squad (part 17, reworked in 2.3) ----------------
+@ Aidan, Dec 10: the fire scene is gone. By day four SQUIRTLE play south of
+@ Route 6's pond; the leader wears sunglasses (OBJ_EVENT_GFX_SQUAD_LEADER). A pile
+@ of leaves at (39,26) hides their pit: walk up the path beside them (trigger
+@ tiles, VAR_TEMP_1) and they wave you onto it, and you drop into their hideout
+@ (Route6_Hideout_hoenn). From then on the pit is an open hole (MB_MT_PYRE_HOLE,
+@ warp 6), drawn by ON_LOAD. The second time you fall in, one of the SQUIRTLE is
+@ sick. VERMILION's NURSE JOY needs BELLOSSOM petals for its medicine, and the
+@ lady with the BELLOSSOM (House 2) gives them even though the squad soaks her
+@ flowers. Healed, the squad climbs out to find the townspeople waiting; they
+@ promise to stop pranking VERMILION, the lady gives them seeds, the pit becomes
+@ a flower bed (row 26, x 32-39) and the SQUIRTLE you healed joins you (Lv 5,
+@ MYSTIC WATER). Afterwards the other three tend the garden by day. Each of them
+@ reacts in its own way to a SQUIRTLE, WARTORTLE or BLASTOISE following you
+@ (specialvar HoennSquadFollowerKind).
+@ VAR_HOENN_SQUIRTLE_STATE: HOENN_SQUAD_* in include/constants/hoenn_events.h.
+@ Blocks: include/constants/hoenn_squad_tiles.h (tools/hoenn/gen_hoenn_squad_tiles.py).
 
-HoennSeek_EventScript_Route6OnTransition::
-	setflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
-	setflag FLAG_HOENN_HIDE_SQUAD_LEADER
-	gettimeofday
-	goto_if_gt VAR_0x8000, HOENN_TIME_DAY, HoennSeek_EventScript_KantoStarterReturn
-	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, 3, HoennSeek_EventScript_Route6ShowSquad
-	goto_if_ne VAR_HOENN_SQUIRTLE_STATE, 0, HoennSeek_EventScript_KantoStarterReturn
-	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
-	setvar VAR_TEMP_1, 1
-HoennSeek_EventScript_Route6ShowSquad:
-	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
+@ Saves from before 2.3 have state 3 once the leader joined: the flag decides.
+HoennSeek_EventScript_SquadNormalizeState:
+	goto_if_unset FLAG_HOENN_SQUIRTLE_DONE, HoennSeek_EventScript_KantoStarterReturn
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_DONE
 	return
 
-@ Trigger tiles on the path east of the pond (x 40-41, rows 25-27).
+HoennSeek_EventScript_Route6OnTransition::
+	call HoennSeek_EventScript_SquadNormalizeState
+	setflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
+	setflag FLAG_HOENN_HIDE_SQUAD_LEADER
+	setflag FLAG_HOENN_HIDE_SQUAD_SICK
+	setflag FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK
+	setflag FLAG_HOENN_HIDE_SQUAD_JENNY
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_HEALED, HoennSeek_EventScript_Route6Homecoming
+	gettimeofday
+	goto_if_gt VAR_0x8000, HOENN_TIME_DAY, HoennSeek_EventScript_KantoStarterReturn
+	switch VAR_HOENN_SQUIRTLE_STATE
+	case HOENN_SQUAD_NOT_MET, HoennSeek_EventScript_Route6ShowPranksters
+	case HOENN_SQUAD_MET, HoennSeek_EventScript_Route6ShowAll
+	case HOENN_SQUAD_PROMISED, HoennSeek_EventScript_Route6ShowGardenWaiting
+	case HOENN_SQUAD_DONE, HoennSeek_EventScript_Route6ShowGarden
+	@ Sick or carrying its medicine: they're all down in the hideout.
+	return
+HoennSeek_EventScript_Route6ShowPranksters:
+	setvar VAR_TEMP_1, 1
+HoennSeek_EventScript_Route6ShowAll:
+	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
+	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
+	clearflag FLAG_HOENN_HIDE_SQUAD_SICK
+	return
+HoennSeek_EventScript_Route6ShowGardenWaiting:
+	clearflag FLAG_HOENN_HIDE_SQUAD_SICK
+	setobjectxyperm LOCALID_HOENN_SQUAD_3, 35, 25
+HoennSeek_EventScript_Route6ShowGarden:
+	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
+	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
+	@ Its old spot (35,26) is in the flower bed now.
+	setobjectxyperm LOCALID_HOENN_SQUAD_2, 37, 25
+	return
+
+@ Just healed (any hour): the squad climbs out with you, and the people of
+@ VERMILION who helped are waiting on the path (ON_FRAME plays the scene).
+@ OFFICER JENNY comes too while the SQUIRTLE case is hers (KANTO's first case:
+@ tracker 1-3).
+HoennSeek_EventScript_Route6Homecoming:
+	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
+	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
+	clearflag FLAG_HOENN_HIDE_SQUAD_SICK
+	clearflag FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK
+	setobjectxyperm LOCALID_HOENN_SQUAD_LEADER, 36, 25
+	setobjectxyperm LOCALID_HOENN_SQUAD_1, 35, 26
+	setobjectxyperm LOCALID_HOENN_SQUAD_2, 36, 26
+	setobjectxyperm LOCALID_HOENN_SQUAD_3, 37, 25
+	setobjectmovementtype LOCALID_HOENN_SQUAD_LEADER, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_HOENN_SQUAD_1, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_HOENN_SQUAD_2, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_HOENN_SQUAD_3, MOVEMENT_TYPE_FACE_RIGHT
+	goto_if_lt VAR_HOENN_JENNY_KANTO, 1, HoennSeek_EventScript_KantoStarterReturn
+	goto_if_gt VAR_HOENN_JENNY_KANTO, 3, HoennSeek_EventScript_KantoStarterReturn
+	clearflag FLAG_HOENN_HIDE_SQUAD_JENNY
+	return
+
+@ The pit: a pile of leaves until you've fallen in, then an open hole, then a
+@ flower bed (sprouts on the day it's planted, flowers from the next day on).
+HoennSeek_EventScript_Route6OnLoad::
+	goto_if_set FLAG_HOENN_SQUIRTLE_DONE, HoennSeek_EventScript_Route6DrawGarden
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_Route6DrawGarden
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET, HoennSeek_EventScript_Route6DrawHole
+	setmetatile 39, 26, METATILE_HOENN_SQUAD_LEAVES, FALSE
+	end
+HoennSeek_EventScript_Route6DrawHole:
+	setmetatile 39, 26, METATILE_HOENN_SQUAD_HOLE, FALSE
+	end
+HoennSeek_EventScript_Route6DrawGarden:
+	call HoennSeek_EventScript_SquadDrawGarden
+	end
+
+HoennSeek_EventScript_SquadDrawGarden:
+	goto_if_set FLAG_HOENN_DAILY_SQUAD_PLANTED, HoennSeek_EventScript_SquadDrawSprouts
+	setmetatile 32, 26, METATILE_HOENN_SQUAD_BED_RED_LEFT, TRUE
+	setmetatile 33, 26, METATILE_HOENN_SQUAD_BED_WHITE_MIDDLE, TRUE
+	setmetatile 34, 26, METATILE_HOENN_SQUAD_BED_RED_MIDDLE, TRUE
+	setmetatile 35, 26, METATILE_HOENN_SQUAD_BED_WHITE_MIDDLE, TRUE
+	setmetatile 36, 26, METATILE_HOENN_SQUAD_BED_RED_MIDDLE, TRUE
+	setmetatile 37, 26, METATILE_HOENN_SQUAD_BED_WHITE_MIDDLE, TRUE
+	setmetatile 38, 26, METATILE_HOENN_SQUAD_BED_RED_MIDDLE, TRUE
+	setmetatile 39, 26, METATILE_HOENN_SQUAD_BED_RED_RIGHT, TRUE
+	return
+HoennSeek_EventScript_SquadDrawSprouts:
+	setmetatile 32, 26, METATILE_HOENN_SQUAD_BED_SPROUT_LEFT, TRUE
+	setmetatile 33, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
+	setmetatile 34, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
+	setmetatile 35, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
+	setmetatile 36, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
+	setmetatile 37, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
+	setmetatile 38, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
+	setmetatile 39, 26, METATILE_HOENN_SQUAD_BED_SPROUT_RIGHT, TRUE
+	return
+
+HoennSeek_Route6OnFrame::
+	map_script_2 VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_HEALED, HoennSeek_EventScript_SquadHomecomingScene
+	.2byte 0
+
+@ Trigger tiles on the path east of the pond (x 40-41, rows 25-27) and the
+@ leaves themselves (39,26): the squad waves you onto the leaves.
 HoennSeek_EventScript_Route6Pitfall::
 	lockall
 	setvar VAR_TEMP_1, 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_0x8004, 39, HoennSeek_EventScript_SquadLeavesGiveWay
 	playse SE_PIN
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
@@ -418,22 +517,30 @@ HoennSeek_EventScript_Route6Pitfall::
 	waitmoncry
 	msgbox HoennSeek_Text_SquadByThePond, MSGBOX_DEFAULT
 	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_SquadPlayerLeft2
+HoennSeek_EventScript_SquadWalkY:
+	goto_if_eq VAR_0x8005, 26, HoennSeek_EventScript_SquadWalkX
+	goto_if_lt VAR_0x8005, 26, HoennSeek_EventScript_SquadWalkDown
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp1
 	waitmovement 0
-	goto HoennSeek_EventScript_SquadPitfall
-
-@ Talking to the leader before the trigger tiles: same trap, where you stand.
-HoennSeek_EventScript_Route6Leader::
-	lockall
-	setvar VAR_TEMP_1, 0
-	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	msgbox HoennSeek_Text_SquadLeaderWaves, MSGBOX_DEFAULT
-	waitmoncry
-	closemessage
-HoennSeek_EventScript_SquadPitfall:
+	subvar VAR_0x8005, 1
+	goto HoennSeek_EventScript_SquadWalkY
+HoennSeek_EventScript_SquadWalkDown:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown1
+	waitmovement 0
+	addvar VAR_0x8005, 1
+	goto HoennSeek_EventScript_SquadWalkY
+HoennSeek_EventScript_SquadWalkX:
+	goto_if_le VAR_0x8004, 39, HoennSeek_EventScript_SquadLeavesGiveWay
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkLeft1
+	waitmovement 0
+	subvar VAR_0x8004, 1
+	goto HoennSeek_EventScript_SquadWalkX
+HoennSeek_EventScript_SquadLeavesGiveWay:
 	msgbox HoennSeek_Text_SquadPitfall, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_HOENN_SQUIRTLE_STATE, 1
+	setmetatile 39, 26, METATILE_HOENN_SQUAD_HOLE, FALSE
+	special DrawWholeMapView
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_FALLING
 	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_SquadInvisible
 	waitmovement 0
 	playse SE_FALL
@@ -443,33 +550,236 @@ HoennSeek_EventScript_SquadPitfall:
 	waitstate
 	end
 
-HoennSeek_EventScript_Route6Squirtle::
+@ ---- Talking to them on Route 6 ----
+@ Each one reacts in its own way when a SQUIRTLE, WARTORTLE or BLASTOISE is
+@ following you; otherwise it says its line for the current state.
+@ HoennSeek_EventScript_SquadReact: VAR_0x8008 = which one (0 leader, 1-3),
+@ answers VAR_RESULT TRUE if it reacted (and the talk is over).
+HoennSeek_EventScript_SquadReact:
+	specialvar VAR_RESULT, HoennSquadFollowerKind
+	goto_if_eq VAR_RESULT, HOENN_SQUAD_FOLLOWER_NONE, HoennSeek_EventScript_SquadNoReaction
+	copyvar VAR_0x8009, VAR_RESULT
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	switch VAR_0x8008
+	case 0, HoennSeek_EventScript_SquadReactLeader
+	case 1, HoennSeek_EventScript_SquadReact1
+	case 2, HoennSeek_EventScript_SquadReact2
+	goto HoennSeek_EventScript_SquadReact3
+HoennSeek_EventScript_SquadReactLeader:
+	msgbox HoennSeek_Text_SquadLeaderSound, MSGBOX_DEFAULT
+	switch VAR_0x8009
+	case HOENN_SQUAD_FOLLOWER_SQUIRTLE, HoennSeek_EventScript_SquadReactLeaderSquirtle
+	case HOENN_SQUAD_FOLLOWER_WARTORTLE, HoennSeek_EventScript_SquadReactLeaderWartortle
+	case HOENN_SQUAD_FOLLOWER_BLASTOISE, HoennSeek_EventScript_SquadReactLeaderBlastoise
+	msgbox HoennSeek_Text_SquadReactLeaderOurs, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReactLeaderSquirtle:
+	msgbox HoennSeek_Text_SquadReactLeaderSquirtle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReactLeaderWartortle:
+	msgbox HoennSeek_Text_SquadReactLeaderWartortle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReactLeaderBlastoise:
+	msgbox HoennSeek_Text_SquadReactLeaderBlastoise, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact1:
+	msgbox HoennSeek_Text_SquadSound1, MSGBOX_DEFAULT
+	switch VAR_0x8009
+	case HOENN_SQUAD_FOLLOWER_SQUIRTLE, HoennSeek_EventScript_SquadReact1Squirtle
+	case HOENN_SQUAD_FOLLOWER_WARTORTLE, HoennSeek_EventScript_SquadReact1Wartortle
+	case HOENN_SQUAD_FOLLOWER_BLASTOISE, HoennSeek_EventScript_SquadReact1Blastoise
+	msgbox HoennSeek_Text_SquadReact1Ours, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact1Squirtle:
+	msgbox HoennSeek_Text_SquadReact1Squirtle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact1Wartortle:
+	msgbox HoennSeek_Text_SquadReact1Wartortle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact1Blastoise:
+	msgbox HoennSeek_Text_SquadReact1Blastoise, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact2:
+	msgbox HoennSeek_Text_SquadSound2, MSGBOX_DEFAULT
+	switch VAR_0x8009
+	case HOENN_SQUAD_FOLLOWER_SQUIRTLE, HoennSeek_EventScript_SquadReact2Squirtle
+	case HOENN_SQUAD_FOLLOWER_WARTORTLE, HoennSeek_EventScript_SquadReact2Wartortle
+	case HOENN_SQUAD_FOLLOWER_BLASTOISE, HoennSeek_EventScript_SquadReact2Blastoise
+	msgbox HoennSeek_Text_SquadReact2Ours, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact2Squirtle:
+	msgbox HoennSeek_Text_SquadReact2Squirtle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact2Wartortle:
+	msgbox HoennSeek_Text_SquadReact2Wartortle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact2Blastoise:
+	msgbox HoennSeek_Text_SquadReact2Blastoise, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+@ The one that gets sick is shy: it hides from bigger relatives. (It's never
+@ "ours" here: once it joins you it's gone from the garden.)
+HoennSeek_EventScript_SquadReact3:
+	msgbox HoennSeek_Text_SquadSound3, MSGBOX_DEFAULT
+	switch VAR_0x8009
+	case HOENN_SQUAD_FOLLOWER_WARTORTLE, HoennSeek_EventScript_SquadReact3Wartortle
+	case HOENN_SQUAD_FOLLOWER_BLASTOISE, HoennSeek_EventScript_SquadReact3Blastoise
+	msgbox HoennSeek_Text_SquadReact3Squirtle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact3Wartortle:
+	msgbox HoennSeek_Text_SquadReact3Wartortle, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadReacted
+HoennSeek_EventScript_SquadReact3Blastoise:
+	msgbox HoennSeek_Text_SquadReact3Blastoise, MSGBOX_DEFAULT
+HoennSeek_EventScript_SquadReacted:
+	waitmoncry
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SquadNoReaction:
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_EventScript_Route6Leader::
 	lock
 	faceplayer
+	setvar VAR_0x8008, 0
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, 3, HoennSeek_EventScript_Route6SquirtleAfter
-	msgbox HoennSeek_Text_SquadDiggingSound, MSGBOX_DEFAULT
-	msgbox HoennSeek_Text_SquadDigging, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-HoennSeek_EventScript_Route6SquirtleAfter:
-	msgbox HoennSeek_Text_SquadBackAtPond, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SquadLeaderSound, MSGBOX_DEFAULT
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_Route6LeaderGarden
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET, HoennSeek_EventScript_Route6LeaderMet
+	msgbox HoennSeek_Text_SquadLeaderWaves, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6LeaderMet:
+	msgbox HoennSeek_Text_SquadLeaderMet, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6LeaderGarden:
+	msgbox HoennSeek_Text_SquadLeaderGarden, MSGBOX_DEFAULT
+HoennSeek_EventScript_SquadTalkEnd:
 	waitmoncry
 	release
 	end
 
-@ The hideout: you land among them (frame script, state 1).
+HoennSeek_EventScript_Route6Squad1::
+	lock
+	faceplayer
+	setvar VAR_0x8008, 1
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadSound1, MSGBOX_DEFAULT
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_Route6Squad1Garden
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET, HoennSeek_EventScript_Route6Squad1Met
+	msgbox HoennSeek_Text_Squad1Pranking, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6Squad1Met:
+	msgbox HoennSeek_Text_Squad1Met, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6Squad1Garden:
+	msgbox HoennSeek_Text_Squad1Garden, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+
+HoennSeek_EventScript_Route6Squad2::
+	lock
+	faceplayer
+	setvar VAR_0x8008, 2
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadSound2, MSGBOX_DEFAULT
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_Route6Squad2Garden
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET, HoennSeek_EventScript_Route6Squad2Met
+	msgbox HoennSeek_Text_Squad2Pranking, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6Squad2Met:
+	msgbox HoennSeek_Text_Squad2Met, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6Squad2Garden:
+	msgbox HoennSeek_Text_Squad2Garden, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+
+@ The one that gets sick. In the garden (PROMISED) it's waiting to join you.
+HoennSeek_EventScript_Route6Squad3::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_SquadJoinAgain
+	setvar VAR_0x8008, 3
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadSound3, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Squad3Sneezy, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+
+HoennSeek_EventScript_SquadJoinAgain:
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadSound3, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SquadStillWaiting, MSGBOX_DEFAULT
+	waitmoncry
+	call HoennSeek_EventScript_SquadGiveHealed
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_SquadTalkEndNoCry
+	removeobject LOCALID_HOENN_SQUAD_3
+	msgbox HoennSeek_Text_SquadSeeOff, MSGBOX_DEFAULT
+HoennSeek_EventScript_SquadTalkEndNoCry:
+	release
+	end
+
+@ Gives the healed SQUIRTLE: VAR_RESULT is MON_CANT_GIVE if your party and
+@ boxes are full (state PROMISED then: it waits in the garden).
+HoennSeek_EventScript_SquadGiveHealed:
+	bufferspeciesname STR_VAR_1, SPECIES_SQUIRTLE
+	givemon SPECIES_SQUIRTLE, 5, ITEM_MYSTIC_WATER
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_SquadNoRoom
+	setflag FLAG_HOENN_SQUIRTLE_DONE
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_DONE
+	setflag FLAG_HOENN_HIDE_SQUAD_SICK
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SQUIRTLE
+	call Common_EventScript_GiftMon
+	setvar VAR_RESULT, 0
+	return
+HoennSeek_EventScript_SquadNoRoom:
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED
+	msgbox HoennSeek_Text_SquadNoRoom, MSGBOX_DEFAULT
+	setvar VAR_RESULT, MON_CANT_GIVE
+	return
+
+@ The people of VERMILION, if you somehow talk to them before they leave.
+HoennSeek_EventScript_Route6Townsfolk::
+	msgbox HoennSeek_Text_SquadTownsfolk, MSGBOX_NPC
+	end
+
+@ ---- The hideout ----
+@ State 1: the first visit (map.json places). State 2 (you fell in again): the
+@ others crowd round the sick one. States 3-4: the leader stays by its side.
+HoennSeek_EventScript_HideoutOnTransition::
+	call HoennSeek_EventScript_SquadNormalizeState
+	goto_if_lt VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET, HoennSeek_EventScript_KantoStarterReturn
+	setobjectxyperm LOCALID_HOENN_HIDEOUT_SQUAD_1, 11, 10
+	setobjectxyperm LOCALID_HOENN_HIDEOUT_SQUAD_2, 11, 12
+	setobjectmovementtype LOCALID_HOENN_HIDEOUT_SQUAD_1, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype LOCALID_HOENN_HIDEOUT_SQUAD_2, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype LOCALID_HOENN_HIDEOUT_SQUAD_3, MOVEMENT_TYPE_FACE_DOWN
+	goto_if_lt VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, HoennSeek_EventScript_KantoStarterReturn
+	setobjectxyperm LOCALID_HOENN_HIDEOUT_LEADER, 9, 9
+	return
+
 HoennSeek_HideoutOnFrame::
-	map_script_2 VAR_HOENN_SQUIRTLE_STATE, 1, HoennSeek_EventScript_HideoutScene
+	map_script_2 VAR_TEMP_1, 0, HoennSeek_EventScript_HideoutArrive
 	.2byte 0
 
+HoennSeek_EventScript_HideoutArrive::
+	setvar VAR_TEMP_1, 1
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_FALLING, HoennSeek_EventScript_HideoutScene
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET, HoennSeek_EventScript_HideoutSickScene
+	end
+
+@ The first fall: they laugh, the leader sizes you up. The shy one sneezes.
 HoennSeek_EventScript_HideoutScene::
 	lockall
-	setvar VAR_HOENN_SQUIRTLE_STATE, 2
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MET
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
 	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_2, HoennSeek_Movement_SquadHopRight
-	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_3, HoennSeek_Movement_SquadHopLeft
+	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_1, HoennSeek_Movement_SquadHopLeft
 	waitmovement 0
 	waitmoncry
 	msgbox HoennSeek_Text_HideoutLaugh, MSGBOX_DEFAULT
@@ -480,223 +790,325 @@ HoennSeek_EventScript_HideoutScene::
 	closemessage
 	applymovement LOCALID_HOENN_HIDEOUT_LEADER, HoennSeek_Movement_HideoutLeaderOut
 	waitmovement 0
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_WEAK
+	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_3, HoennSeek_Movement_SquadHopUp
+	waitmovement 0
+	waitmoncry
+	msgbox HoennSeek_Text_HideoutSneezeSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HideoutSneeze, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_HideoutLadder, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The second fall: nobody laughs. The leader blocks your way, then steps aside
+@ and lets you see the sick one.
+HoennSeek_EventScript_HideoutSickScene::
+	lockall
+	msgbox HoennSeek_Text_HideoutQuiet, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_HIDEOUT_LEADER, HoennSeek_Movement_HideoutLeaderBlock
+	waitmovement 0
+	msgbox HoennSeek_Text_HideoutLeaderBlocks, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_WEAK
+	waitmoncry
+	msgbox HoennSeek_Text_HideoutCoughSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HideoutCough, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_HIDEOUT_LEADER, Common_Movement_FaceDown
+	waitmovement 0
+	delay 30
+	applymovement LOCALID_HOENN_HIDEOUT_LEADER, HoennSeek_Movement_HideoutLeaderAside
+	waitmovement 0
+	msgbox HoennSeek_Text_HideoutSick, MSGBOX_DEFAULT
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK
 	releaseall
 	end
 
 HoennSeek_EventScript_HideoutLeader::
 	lock
+	setvar VAR_0x8008, 0
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadLeaderSound, MSGBOX_DEFAULT
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, HoennSeek_EventScript_HideoutLeaderSick
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MEDICINE, HoennSeek_EventScript_HideoutLeaderMedicine
 	msgbox HoennSeek_Text_HideoutLeaderTalk, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_HideoutLeaderSick:
+	msgbox HoennSeek_Text_HideoutLeaderSick, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_HideoutLeaderMedicine:
+	msgbox HoennSeek_Text_HideoutLeaderMedicine, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
 
-HoennSeek_EventScript_HideoutSquirtle::
+HoennSeek_EventScript_HideoutSquad1::
 	lock
 	faceplayer
+	setvar VAR_0x8008, 1
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	msgbox HoennSeek_Text_HideoutSquirtleTalkSound, MSGBOX_DEFAULT
-	msgbox HoennSeek_Text_HideoutSquirtleTalk, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SquadSound1, MSGBOX_DEFAULT
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, HoennSeek_EventScript_HideoutSquadWorried
+	msgbox HoennSeek_Text_HideoutSquad1Talk, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+
+HoennSeek_EventScript_HideoutSquad2::
+	lock
+	faceplayer
+	setvar VAR_0x8008, 2
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadSound2, MSGBOX_DEFAULT
+	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, HoennSeek_EventScript_HideoutSquadWorried
+	msgbox HoennSeek_Text_HideoutSquad2Talk, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_HideoutSquadWorried:
+	msgbox HoennSeek_Text_HideoutSquadWorried, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+
+@ The sick one: shy before, too sick to move at state 3, and at state 4 you can
+@ give it the medicine. Healed, the squad takes you up the ladder (state HEALED;
+@ Route 6's frame script plays the rest).
+HoennSeek_EventScript_HideoutSick::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, HoennSeek_EventScript_HideoutSickNoMedicine
+	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MEDICINE, HoennSeek_EventScript_HideoutGiveMedicine
+	setvar VAR_0x8008, 3
+	call HoennSeek_EventScript_SquadReact
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_SquadTalkEnd
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SquadSound3, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Squad3Sneezy, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_HideoutSickNoMedicine:
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_WEAK
+	msgbox HoennSeek_Text_HideoutSickSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HideoutSickTalk, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_HideoutGiveMedicine:
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_WEAK
+	msgbox HoennSeek_Text_HideoutSickSound, MSGBOX_DEFAULT
 	waitmoncry
+	msgbox HoennSeek_Text_HideoutGiveMedicine, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_HideoutMedicineLater
+	closemessage
+	lockall
+	delay 30
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_3, HoennSeek_Movement_SquadHopTwice
+	waitmovement 0
+	waitmoncry
+	msgbox HoennSeek_Text_HideoutHealed, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	applymovement LOCALID_HOENN_HIDEOUT_LEADER, HoennSeek_Movement_SquadHopTwice
+	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_1, HoennSeek_Movement_SquadHopTwice
+	applymovement LOCALID_HOENN_HIDEOUT_SQUAD_2, HoennSeek_Movement_SquadHopTwice
+	waitmovement 0
+	waitmoncry
+	msgbox HoennSeek_Text_HideoutCheer, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_HIDEOUT_LEADER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_HideoutLeaderLadder, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_HEALED
+	warp MAP_ROUTE6_HNS, 38, 25
+	waitstate
+	end
+HoennSeek_EventScript_HideoutMedicineLater:
 	release
 	end
 
-@ Vermilion, at night once you've met them (state 2). Until the fire scene has
-@ played the Squad is hidden and the street's trigger tiles are armed; after
-@ it (if the leader couldn't join), they're at the house every night.
-HoennSeek_EventScript_VermilionOnTransition::
-	setflag FLAG_HOENN_HIDE_SQUAD_VERMILION
-	goto_if_ne VAR_HOENN_SQUIRTLE_STATE, 2, HoennSeek_EventScript_KantoStarterReturn
-	gettimeofday
-	goto_if_ne VAR_0x8000, HOENN_TIME_NIGHT, HoennSeek_EventScript_KantoStarterReturn
-	goto_if_set FLAG_HOENN_SQUIRTLE_FIRE_OUT, HoennSeek_EventScript_VermilionShowSquad
-	setvar VAR_TEMP_3, 1
-	return
-HoennSeek_EventScript_VermilionShowSquad:
-	clearflag FLAG_HOENN_HIDE_SQUAD_VERMILION
-	return
+@ ---- The medicine: NURSE JOY and the BELLOSSOM lady in VERMILION ----
+@ VERMILION's Pokémon Center nurse (map.json script swap). While the squad has a
+@ sick one: first she asks for BELLOSSOM petals, then, with them, she makes the
+@ medicine. Either way she then offers to heal your team as usual.
+HoennSeek_EventScript_SquadNurse::
+	goto_if_ne VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, HoennSeek_EventScript_SquadNurseUsual
+	goto_if_set FLAG_HOENN_SQUIRTLE_DONE, HoennSeek_EventScript_SquadNurseUsual
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_SQUAD_PETALS, HoennSeek_EventScript_SquadNurseBrews
+	goto_if_set FLAG_HOENN_SQUAD_NURSE_ASKED, HoennSeek_EventScript_SquadNurseRemind
+	msgbox HoennSeek_Text_SquadNurseAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SQUAD_NURSE_ASKED
+	closemessage
+	goto HoennSeek_EventScript_SquadNurseUsual
+HoennSeek_EventScript_SquadNurseRemind:
+	msgbox HoennSeek_Text_SquadNurseRemind, MSGBOX_DEFAULT
+	closemessage
+	goto HoennSeek_EventScript_SquadNurseUsual
+HoennSeek_EventScript_SquadNurseBrews:
+	msgbox HoennSeek_Text_SquadNurseBrews, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_BOO
+	delay 40
+	fadescreenswapbuffers FADE_FROM_BLACK
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_SquadGotMedicine
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	setvar VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_MEDICINE
+	msgbox HoennSeek_Text_SquadNurseGo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SquadNurseUsual:
+	goto OldaleTown_PokemonCenter_1F_EventScript_Nurse
 
-@ Trigger tiles on the main street (x 30-37, rows 17-18). The camera pans to
-@ the house and the Squad below it (36,22) one tile at a time from wherever you are.
-HoennSeek_EventScript_VermilionFire::
+@ VERMILION House 2's lady (map.json script swap): the squad soaks her BELLOSSOM
+@ every week, but once NURSE JOY needs petals she gives them anyway.
+HoennSeek_EventScript_SquadPetalLady::
+	goto_if_ne VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_SICK, VermilionCity_House2_EventScript_PokefanF
+	goto_if_unset FLAG_HOENN_SQUAD_NURSE_ASKED, HoennSeek_EventScript_SquadLadyGrumbles
+	goto_if_set FLAG_HOENN_SQUAD_PETALS, HoennSeek_EventScript_SquadLadyGiven
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_SquadLadyAsked, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_BELLOSSOM, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_SquadLadyBellossom, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_SquadGotPetals
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_HOENN_SQUAD_PETALS
+	msgbox HoennSeek_Text_SquadLadyGo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SquadLadyGrumbles:
+	msgbox HoennSeek_Text_SquadLadyGrumbles, MSGBOX_NPC
+	end
+HoennSeek_EventScript_SquadLadyGiven:
+	msgbox HoennSeek_Text_SquadLadyGo, MSGBOX_NPC
+	end
+
+@ ---- Healed: the promise and the garden (Route 6, ON_FRAME at HEALED) ----
+HoennSeek_EventScript_SquadHomecomingScene::
 	lockall
-	setvar VAR_TEMP_3, 0
-	playse SE_PIN
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
-	getplayerxy VAR_0x8004, VAR_0x8005
-	@ Keep the player's tile for the pan back: once the camera object moves,
-	@ getplayerxy reports the camera's tile instead (part 17r).
-	copyvar VAR_0x8008, VAR_0x8004
-	copyvar VAR_0x8009, VAR_0x8005
-	special SpawnCameraObject
-HoennSeek_EventScript_FirePanX:
-	goto_if_eq VAR_0x8004, 36, HoennSeek_EventScript_FirePanY
-	goto_if_gt VAR_0x8004, 36, HoennSeek_EventScript_FirePanLeft
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkRight1
-	waitmovement 0
-	addvar VAR_0x8004, 1
-	goto HoennSeek_EventScript_FirePanX
-HoennSeek_EventScript_FirePanLeft:
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkLeft1
-	waitmovement 0
-	subvar VAR_0x8004, 1
-	goto HoennSeek_EventScript_FirePanX
-HoennSeek_EventScript_FirePanY:
-	goto_if_ge VAR_0x8005, 22, HoennSeek_EventScript_FireStarts
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkDown1
-	waitmovement 0
-	addvar VAR_0x8005, 1
-	goto HoennSeek_EventScript_FirePanY
-HoennSeek_EventScript_FireStarts:
-	playse SE_M_FLAMETHROWER
-	call HoennSeek_EventScript_FireSmoke
-	waitse
-	msgbox HoennSeek_Text_FireSmoke, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HomecomingArrive, MSGBOX_DEFAULT
 	closemessage
-	call HoennSeek_EventScript_FireSmoke
-	clearflag FLAG_HOENN_HIDE_SQUAD_VERMILION
-	addobject LOCALID_HOENN_FIRE_LEADER
-	addobject LOCALID_HOENN_FIRE_SQUAD_1
-	addobject LOCALID_HOENN_FIRE_SQUAD_2
-	addobject LOCALID_HOENN_FIRE_SQUAD_3
-	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	applymovement LOCALID_HOENN_FIRE_LEADER, HoennSeek_Movement_SquadHopUp
+	applymovement LOCALID_HOENN_SQUAD_NURSE, HoennSeek_Movement_SquadHopLeftOnce
+	waitmovement 0
+	setspeaker HoennSeek_Text_NameNurseJoy
+	msgbox HoennSeek_Text_HomecomingNurse, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_SQUAD_LADY, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_HomecomingLady, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_BELLOSSOM, CRY_MODE_NORMAL
+	applymovement LOCALID_HOENN_SQUAD_BELLOSSOM, HoennSeek_Movement_SquadHopTwice
 	waitmovement 0
 	waitmoncry
-	msgbox HoennSeek_Text_FireSquadArrivesSound, MSGBOX_DEFAULT
-	msgbox HoennSeek_Text_FireSquadArrives, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HomecomingBellossom, MSGBOX_DEFAULT
 	closemessage
-	call HoennSeek_EventScript_FireSpray
-	call HoennSeek_EventScript_FireSmoke
-	call HoennSeek_EventScript_FireSpray
-	call HoennSeek_EventScript_FireSmoke
-	call HoennSeek_EventScript_FireSpray
-	msgbox HoennSeek_Text_FireOut, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_HIDE_SQUAD_JENNY, HoennSeek_EventScript_HomecomingPromise
+	applymovement LOCALID_HOENN_SQUAD_JENNY, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	setspeaker HoennSeek_Text_NameJenny
+	msgbox HoennSeek_Text_HomecomingJenny, MSGBOX_DEFAULT
 	closemessage
-	setflag FLAG_HOENN_SQUIRTLE_FIRE_OUT
+HoennSeek_EventScript_HomecomingPromise:
+	msgbox HoennSeek_Text_HomecomingLook, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_SQUAD_LEADER, HoennSeek_Movement_SquadBow
+	waitmovement 0
+	msgbox HoennSeek_Text_HomecomingBow, MSGBOX_DEFAULT
+	closemessage
 	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	applymovement LOCALID_HOENN_FIRE_LEADER, Common_Movement_FaceUp
+	applymovement LOCALID_HOENN_SQUAD_LEADER, HoennSeek_Movement_SquadHopTwice
+	applymovement LOCALID_HOENN_SQUAD_1, HoennSeek_Movement_SquadHopTwice
+	applymovement LOCALID_HOENN_SQUAD_2, HoennSeek_Movement_SquadHopTwice
+	applymovement LOCALID_HOENN_SQUAD_3, HoennSeek_Movement_SquadHopTwice
 	waitmovement 0
 	waitmoncry
-	msgbox HoennSeek_Text_FireLeaderLooks, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HomecomingPromise, MSGBOX_DEFAULT
 	closemessage
-	call HoennSeek_EventScript_FirePanBack
-	special RemoveCameraObject
+	applymovement LOCALID_HOENN_SQUAD_LADY, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_HomecomingSeeds, MSGBOX_DEFAULT
+	closemessage
+	@ The pit becomes a flower bed, and the squad steps off it.
+	fadescreenswapbuffers FADE_TO_BLACK
+	setflag FLAG_HOENN_DAILY_SQUAD_PLANTED
+	call HoennSeek_EventScript_SquadDrawGarden
+	special DrawWholeMapView
+	setobjectxy LOCALID_HOENN_SQUAD_LEADER, 31, 26
+	setobjectxy LOCALID_HOENN_SQUAD_1, 33, 25
+	setobjectxy LOCALID_HOENN_SQUAD_2, 35, 25
+	setobjectxy LOCALID_HOENN_SQUAD_3, 37, 25
+	turnobject LOCALID_HOENN_SQUAD_LEADER, DIR_SOUTH
+	turnobject LOCALID_HOENN_SQUAD_1, DIR_SOUTH
+	turnobject LOCALID_HOENN_SQUAD_2, DIR_SOUTH
+	turnobject LOCALID_HOENN_SQUAD_3, DIR_EAST
+	playse SE_M_WATERFALL
+	delay 60
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_HomecomingPlanted, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
+	applymovement LOCALID_HOENN_SQUAD_3, HoennSeek_Movement_SquadHopTwiceRight
+	waitmovement 0
+	waitmoncry
+	msgbox HoennSeek_Text_SquadSound3, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_HomecomingJoin, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_SquadGiveHealed
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_HomecomingTownLeaves
+	removeobject LOCALID_HOENN_SQUAD_3
+	msgbox HoennSeek_Text_SquadSeeOff, MSGBOX_DEFAULT
+	closemessage
+HoennSeek_EventScript_HomecomingTownLeaves:
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	goto_if_set FLAG_HOENN_HIDE_SQUAD_JENNY, HoennSeek_EventScript_HomecomingWalkOff
+	setspeaker HoennSeek_Text_NameJenny
+	msgbox HoennSeek_Text_HomecomingJennyBye, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_SQUAD_JENNY, HoennSeek_Movement_SquadTownWalkOff
+HoennSeek_EventScript_HomecomingWalkOff:
+	applymovement LOCALID_HOENN_SQUAD_NURSE, HoennSeek_Movement_SquadTownWalkOffLate
+	applymovement LOCALID_HOENN_SQUAD_LADY, HoennSeek_Movement_SquadTownWalkOffLate
+	applymovement LOCALID_HOENN_SQUAD_BELLOSSOM, HoennSeek_Movement_SquadTownWalkOffLate
+	waitmovement 0
+	removeobject LOCALID_HOENN_SQUAD_JENNY
+	removeobject LOCALID_HOENN_SQUAD_NURSE
+	removeobject LOCALID_HOENN_SQUAD_LADY
+	removeobject LOCALID_HOENN_SQUAD_BELLOSSOM
+	setflag FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK
+	setflag FLAG_HOENN_HIDE_SQUAD_JENNY
 	releaseall
 	end
 
-@ Walk the camera back from the house (36,22) to the player's tile (saved in
-@ VAR_0x8008/0x8009 before the pan), one tile at a time, before removing it.
-@ RemoveCameraObject alone leaves the view offset from the player, and the
-@ map then draws in the wrong places (part 17r).
-HoennSeek_EventScript_FirePanBack:
-	setvar VAR_0x8004, 36
-	setvar VAR_0x8005, 22
-HoennSeek_EventScript_FirePanBackY:
-	goto_if_eq VAR_0x8005, VAR_0x8009, HoennSeek_EventScript_FirePanBackX
-	goto_if_lt VAR_0x8005, VAR_0x8009, HoennSeek_EventScript_FirePanBackDown
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkUp1
-	waitmovement 0
-	subvar VAR_0x8005, 1
-	goto HoennSeek_EventScript_FirePanBackY
-HoennSeek_EventScript_FirePanBackDown:
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkDown1
-	waitmovement 0
-	addvar VAR_0x8005, 1
-	goto HoennSeek_EventScript_FirePanBackY
-HoennSeek_EventScript_FirePanBackX:
-	goto_if_eq VAR_0x8004, VAR_0x8008, HoennSeek_EventScript_KantoStarterReturn
-	goto_if_lt VAR_0x8004, VAR_0x8008, HoennSeek_EventScript_FirePanBackRight
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkLeft1
-	waitmovement 0
-	subvar VAR_0x8004, 1
-	goto HoennSeek_EventScript_FirePanBackX
-HoennSeek_EventScript_FirePanBackRight:
-	applymovement OBJ_EVENT_ID_CAMERA, Common_Movement_WalkRight1
-	waitmovement 0
-	addvar VAR_0x8004, 1
-	goto HoennSeek_EventScript_FirePanBackX
-
-@ Smoke puffs over the roof: Lavaridge Gym's ash puff (map coordinates + 7;
-@ argument 2 is the subpriority, 3 the priority, above the roof). Five puffs
-@ across the roof per round, four rounds (review item 15: two rounds of three
-@ were too faint to read as a fire).
-HoennSeek_EventScript_FireSmoke:
-	setvar VAR_0x8006, 0
-	setfieldeffectargument 2, 0
-	setfieldeffectargument 3, 1
-HoennSeek_EventScript_FireSmokeLoop:
-	setfieldeffectargument 0, 43
-	setfieldeffectargument 1, 25
-	dofieldeffect FLDEFF_ASH_PUFF
-	delay 6
-	setfieldeffectargument 0, 45
-	setfieldeffectargument 1, 26
-	dofieldeffect FLDEFF_ASH_PUFF
-	delay 6
-	setfieldeffectargument 0, 42
-	setfieldeffectargument 1, 26
-	dofieldeffect FLDEFF_ASH_PUFF
-	delay 6
-	setfieldeffectargument 0, 44
-	setfieldeffectargument 1, 25
-	dofieldeffect FLDEFF_ASH_PUFF
-	delay 6
-	setfieldeffectargument 0, 46
-	setfieldeffectargument 1, 25
-	dofieldeffect FLDEFF_ASH_PUFF
-	delay 6
-	addvar VAR_0x8006, 1
-	goto_if_lt VAR_0x8006, 4, HoennSeek_EventScript_FireSmokeLoop
-	return
-
-HoennSeek_EventScript_FireSpray:
-	playse SE_M_HYDRO_PUMP
-	applymovement LOCALID_HOENN_FIRE_SQUAD_1, HoennSeek_Movement_SquadHopUp
-	applymovement LOCALID_HOENN_FIRE_SQUAD_2, HoennSeek_Movement_SquadHopUp
-	applymovement LOCALID_HOENN_FIRE_SQUAD_3, HoennSeek_Movement_SquadHopUp
-	waitmovement 0
-	waitse
-	return
-
-@ The leader joins you, holding its sunglasses.
-HoennSeek_EventScript_FireLeader::
-	lock
-	faceplayer
-	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	msgbox HoennSeek_Text_SquirtleJoins, MSGBOX_DEFAULT
-	waitmoncry
-	bufferspeciesname STR_VAR_1, SPECIES_SQUIRTLE
-	givemon SPECIES_SQUIRTLE, 5, ITEM_BLACK_GLASSES
-	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_KantoStarterNoRoom
-	setvar VAR_HOENN_SQUIRTLE_STATE, 3
-	setflag FLAG_HOENN_SQUIRTLE_DONE
-	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SQUIRTLE
-	call Common_EventScript_GiftMon
-	removeobject VAR_LAST_TALKED
-	msgbox HoennSeek_Text_SquadSalutes, MSGBOX_DEFAULT
-	release
-	end
-
-HoennSeek_EventScript_FireSquirtle::
-	lock
-	faceplayer
-	playmoncry SPECIES_SQUIRTLE, CRY_MODE_NORMAL
-	msgbox HoennSeek_Text_FireSquirtleTalkSound, MSGBOX_DEFAULT
-	msgbox HoennSeek_Text_FireSquirtleTalk, MSGBOX_DEFAULT
-	waitmoncry
-	release
-	end
-
-@ The hint: Vermilion's police officer, on the main street.
+@ ---- OFFICER JENNY's lines in VERMILION while the case is open ----
+@ (HoennSeek_EventScript_JennyVermilion sends her REMIND state here.)
 HoennSeek_EventScript_VermilionOfficer::
 	lock
 	faceplayer
-	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, 3, HoennSeek_EventScript_OfficerAfter
-	goto_if_set FLAG_HOENN_SQUIRTLE_FIRE_OUT, HoennSeek_EventScript_OfficerFireOut
-	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, 2, HoennSeek_EventScript_OfficerMet
+	call HoennSeek_EventScript_SquadNormalizeState
+	switch VAR_HOENN_SQUIRTLE_STATE
+	case HOENN_SQUAD_NOT_MET, HoennSeek_EventScript_OfficerPitfalls
+	case HOENN_SQUAD_FALLING, HoennSeek_EventScript_OfficerPitfalls
+	case HOENN_SQUAD_MET, HoennSeek_EventScript_OfficerMet
+	case HOENN_SQUAD_SICK, HoennSeek_EventScript_OfficerSick
+	case HOENN_SQUAD_MEDICINE, HoennSeek_EventScript_OfficerMedicine
+	msgbox HoennSeek_Text_OfficerAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_OfficerPitfalls:
 	msgbox HoennSeek_Text_OfficerPitfalls, MSGBOX_DEFAULT
 	release
 	end
@@ -704,12 +1116,12 @@ HoennSeek_EventScript_OfficerMet:
 	msgbox HoennSeek_Text_OfficerMet, MSGBOX_DEFAULT
 	release
 	end
-HoennSeek_EventScript_OfficerFireOut:
-	msgbox HoennSeek_Text_OfficerFireOut, MSGBOX_DEFAULT
+HoennSeek_EventScript_OfficerSick:
+	msgbox HoennSeek_Text_OfficerSick, MSGBOX_DEFAULT
 	release
 	end
-HoennSeek_EventScript_OfficerAfter:
-	msgbox HoennSeek_Text_OfficerAfter, MSGBOX_DEFAULT
+HoennSeek_EventScript_OfficerMedicine:
+	msgbox HoennSeek_Text_OfficerMedicine, MSGBOX_DEFAULT
 	release
 	end
 
@@ -721,12 +1133,25 @@ HoennSeek_Movement_SquadHopLeft:
 	jump_in_place_left
 	jump_in_place_left
 	step_end
+HoennSeek_Movement_SquadHopLeftOnce:
+	jump_in_place_left
+	step_end
 HoennSeek_Movement_SquadHopUp:
 	jump_in_place_up
 	step_end
-HoennSeek_Movement_SquadPlayerLeft2:
-	walk_left
-	walk_left
+HoennSeek_Movement_SquadHopTwice:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+HoennSeek_Movement_SquadHopTwiceRight:
+	jump_in_place_right
+	jump_in_place_right
+	step_end
+HoennSeek_Movement_SquadBow:
+	face_down
+	delay_16
+	delay_16
+	face_right
 	step_end
 HoennSeek_Movement_SquadInvisible:
 	set_invisible
@@ -745,34 +1170,227 @@ HoennSeek_Movement_HideoutLeaderOut:
 	walk_up
 	face_down
 	step_end
+@ From (5,8) to (9,10), between you (8,10) and the sick one (10,11).
+HoennSeek_Movement_HideoutLeaderBlock:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	face_left
+	step_end
+HoennSeek_Movement_HideoutLeaderAside:
+	walk_up
+	face_down
+	step_end
+HoennSeek_Movement_SquadTownWalkOff:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+HoennSeek_Movement_SquadTownWalkOffLate:
+	delay_16
+	delay_16
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
+HoennSeek_Text_NameNurseJoy:
+	.string "NURSE JOY$"
+
+@ ---- Texts: Route 6 ----
 HoennSeek_Text_SquadByThePond::
 	.string "Four SQUIRTLE are playing by\n"
 	.string "the pond.\p"
 	.string "The one in front is\n"
 	.string "wearing sunglasses!\p"
 	.string "It's waving at you to come\n"
-	.string "over and play…$"
-
-HoennSeek_Text_SquadLeaderWaves::
-	.string "The SQUIRTLE in sunglasses is\n"
-	.string "waving at you to come closer…$"
+	.string "over to that pile of leaves…$"
 
 HoennSeek_Text_SquadPitfall::
-	.string "Whoa! The ground gave way!\n"
-	.string "It's a pitfall!$"
+	.string "Crunch! The leaves give way!\n"
+	.string "There was a pit under them!$"
 
-HoennSeek_Text_SquadDiggingSound::
-	.string "Squirt!$"
+HoennSeek_Text_SquadLeaderSound::
+	.string "Squirtle!$"
 
-HoennSeek_Text_SquadDigging::
-	.string "The SQUIRTLE is scraping at the\n"
-	.string "soft ground by the pond.$"
+HoennSeek_Text_SquadSound1::
+	.string "Squirt squirt!$"
 
-HoennSeek_Text_SquadBackAtPond::
-	.string "Squirt! It's back to playing\n"
-	.string "by the pond. It salutes you!$"
+HoennSeek_Text_SquadSound2::
+	.string "Squi-hihi!$"
 
+HoennSeek_Text_SquadSound3::
+	.string "Squirt…?$"
+
+HoennSeek_Text_SquadLeaderWaves::
+	.string "The SQUIRTLE in sunglasses keeps\n"
+	.string "pointing at a pile of leaves.\p"
+	.string "It's trying very hard to look\n"
+	.string "like it isn't up to something.$"
+
+HoennSeek_Text_SquadLeaderMet::
+	.string "The SQUIRTLE in sunglasses nods\n"
+	.string "toward the open pit.\p"
+	.string "Its hideout's down there. It\n"
+	.string "doesn't seem to mind visitors now.$"
+
+HoennSeek_Text_SquadLeaderGarden::
+	.string "The SQUIRTLE in sunglasses is\n"
+	.string "keeping watch over the garden.\p"
+	.string "It gives you a cool nod from\n"
+	.string "behind its sunglasses.$"
+
+HoennSeek_Text_Squad1Pranking::
+	.string "The SQUIRTLE keeps glancing at\n"
+	.string "the pile of leaves and giggling.$"
+
+HoennSeek_Text_Squad1Met::
+	.string "The SQUIRTLE is practicing WATER\n"
+	.string "GUN on the pond's lily pads.$"
+
+HoennSeek_Text_Squad1Garden::
+	.string "The SQUIRTLE is watering the\n"
+	.string "flowers with a gentle WATER GUN.\p"
+	.string "It's very proud of the garden.$"
+
+HoennSeek_Text_Squad2Pranking::
+	.string "The SQUIRTLE is pretending to\n"
+	.string "nap… but it's peeking at you!$"
+
+HoennSeek_Text_Squad2Met::
+	.string "The SQUIRTLE squirts water at\n"
+	.string "your feet and rolls over laughing.$"
+
+HoennSeek_Text_Squad2Garden::
+	.string "The SQUIRTLE is supposed to be\n"
+	.string "watering the flowers.\p"
+	.string "It waters you instead, then\n"
+	.string "rolls over laughing.$"
+
+HoennSeek_Text_Squad3Sneezy::
+	.string "The SQUIRTLE peeks out of its\n"
+	.string "shell… and sneezes.\p"
+	.string "It ducks back in, embarrassed.$"
+
+HoennSeek_Text_SquadStillWaiting::
+	.string "The SQUIRTLE you healed hops up\n"
+	.string "to you. Is there room now?$"
+
+HoennSeek_Text_SquadNoRoom::
+	.string "There's no room for it in your\n"
+	.string "party or your BOXES.\p"
+	.string "The SQUIRTLE says it'll wait for\n"
+	.string "you in the garden.$"
+
+HoennSeek_Text_SquadSeeOff::
+	.string "The SQUIRTLE SQUAD salutes\n"
+	.string "their friend goodbye!$"
+
+HoennSeek_Text_SquadTownsfolk::
+	.string "Look at them! Who'd have thought\n"
+	.string "those rascals had a garden in them?$"
+
+@ Reactions to a SQUIRTLE, WARTORTLE or BLASTOISE following you. STR_VAR_1 is
+@ its nickname.
+HoennSeek_Text_SquadReactLeaderSquirtle::
+	.string "The SQUIRTLE in sunglasses looks\n"
+	.string "{STR_VAR_1} up and down…\p"
+	.string "…then gives it a slow nod.\n"
+	.string "One cool SQUIRTLE to another.$"
+
+HoennSeek_Text_SquadReactLeaderWartortle::
+	.string "The SQUIRTLE in sunglasses lowers\n"
+	.string "them to stare at {STR_VAR_1}.\p"
+	.string "Then it pushes them back up, as if\n"
+	.string "it wasn't impressed at all.$"
+
+HoennSeek_Text_SquadReactLeaderBlastoise::
+	.string "The SQUIRTLE in sunglasses stands\n"
+	.string "as tall as it can in front of\l"
+	.string "{STR_VAR_1}.\p"
+	.string "It isn't very tall.$"
+
+HoennSeek_Text_SquadReactLeaderOurs::
+	.string "The SQUIRTLE in sunglasses puts\n"
+	.string "them on {STR_VAR_1} for a moment.\p"
+	.string "Then it takes them back. It looks\n"
+	.string "proud of its old squad mate.$"
+
+HoennSeek_Text_SquadReact1Squirtle::
+	.string "The SQUIRTLE and {STR_VAR_1} bump\n"
+	.string "shells, then squirt water into\l"
+	.string "the air together!$"
+
+HoennSeek_Text_SquadReact1Wartortle::
+	.string "The SQUIRTLE stares at\n"
+	.string "{STR_VAR_1}'s fluffy tail.\p"
+	.string "Then it looks at its own tail\n"
+	.string "and sighs.$"
+
+HoennSeek_Text_SquadReact1Blastoise::
+	.string "The SQUIRTLE begs {STR_VAR_1} to\n"
+	.string "show it its cannons.\p"
+	.string "It's completely starstruck!$"
+
+HoennSeek_Text_SquadReact1Ours::
+	.string "The SQUIRTLE runs circles around\n"
+	.string "{STR_VAR_1}, squirting happily.\p"
+	.string "It hasn't forgotten its friend!$"
+
+HoennSeek_Text_SquadReact2Squirtle::
+	.string "The SQUIRTLE squirts {STR_VAR_1}\n"
+	.string "right in the face!\p"
+	.string "{STR_VAR_1} squirts it right back.\n"
+	.string "They're both laughing.$"
+
+HoennSeek_Text_SquadReact2Wartortle::
+	.string "The SQUIRTLE tries to squirt\n"
+	.string "{STR_VAR_1}…\p"
+	.string "…but the WARTORTLE flicks the\n"
+	.string "water away with its ears!$"
+
+HoennSeek_Text_SquadReact2Blastoise::
+	.string "The SQUIRTLE winds up a WATER\n"
+	.string "GUN… then sees {STR_VAR_1}'s cannons.\p"
+	.string "It pretends it was only yawning.$"
+
+HoennSeek_Text_SquadReact2Ours::
+	.string "The SQUIRTLE tugs {STR_VAR_1}'s\n"
+	.string "tail and hides behind you.\p"
+	.string "{STR_VAR_1} doesn't mind one bit.$"
+
+HoennSeek_Text_SquadReact3Squirtle::
+	.string "The shy SQUIRTLE peeks out at\n"
+	.string "{STR_VAR_1}… and sneezes.\p"
+	.string "{STR_VAR_1} says bless you.$"
+
+HoennSeek_Text_SquadReact3Wartortle::
+	.string "The shy SQUIRTLE pulls into its\n"
+	.string "shell when it sees {STR_VAR_1}.\p"
+	.string "The WARTORTLE taps on the shell\n"
+	.string "gently until it peeks back out.$"
+
+HoennSeek_Text_SquadReact3Blastoise::
+	.string "The shy SQUIRTLE hides behind\n"
+	.string "its friends.\p"
+	.string "{STR_VAR_1} is just so BIG!$"
+
+@ ---- Texts: the hideout ----
 HoennSeek_Text_HideoutLaugh::
 	.string "Squirt squirt squirt!\p"
 	.string "The SQUIRTLE are rolling around\n"
@@ -788,60 +1406,224 @@ HoennSeek_Text_HideoutLeader::
 	.string "These SQUIRTLE don't seem to\n"
 	.string "trust TRAINERS.$"
 
+HoennSeek_Text_HideoutSneezeSound::
+	.string "Achoo!$"
+
+HoennSeek_Text_HideoutSneeze::
+	.string "One of the SQUIRTLE sneezed.\n"
+	.string "It looks a little pale…$"
+
 HoennSeek_Text_HideoutLadder::
 	.string "There's a ladder back up to\n"
 	.string "ROUTE 6.$"
+
+HoennSeek_Text_HideoutQuiet::
+	.string "You fell into the hideout again!\p"
+	.string "…But nobody's laughing\n"
+	.string "this time.$"
+
+HoennSeek_Text_HideoutLeaderBlocks::
+	.string "The SQUIRTLE in sunglasses\n"
+	.string "steps in front of you.\p"
+	.string "It doesn't want you any closer.$"
+
+HoennSeek_Text_HideoutCoughSound::
+	.string "Kff… kff…$"
+
+HoennSeek_Text_HideoutCough::
+	.string "Behind the leader, a SQUIRTLE\n"
+	.string "is coughing weakly.$"
+
+HoennSeek_Text_HideoutSick::
+	.string "The leader steps aside.\p"
+	.string "The SQUIRTLE that sneezed is\n"
+	.string "curled up in its shell, burning\l"
+	.string "up with a fever!\p"
+	.string "The others are trying to cool it\n"
+	.string "with WATER GUN. It isn't helping.\p"
+	.string "The leader looks at you.\n"
+	.string "It won't ask for help…\p"
+	.string "…but it isn't sending you\n"
+	.string "away, either.\p"
+	.string "Someone in VERMILION CITY might\n"
+	.string "know what to do.$"
 
 HoennSeek_Text_HideoutLeaderTalk::
 	.string "The leader is ignoring you.\p"
 	.string "Its sunglasses are scratched,\n"
 	.string "like it's had them a long time.$"
 
-HoennSeek_Text_HideoutSquirtleTalkSound::
-	.string "Squirt!$"
+HoennSeek_Text_HideoutLeaderSick::
+	.string "The leader won't leave its\n"
+	.string "friend's side.\p"
+	.string "It's still wearing its\n"
+	.string "sunglasses, but it looks worried.$"
 
-HoennSeek_Text_HideoutSquirtleTalk::
+HoennSeek_Text_HideoutLeaderMedicine::
+	.string "The leader sees the medicine\n"
+	.string "you're carrying.\p"
+	.string "It nods toward its sick friend.$"
+
+HoennSeek_Text_HideoutSquad1Talk::
 	.string "The SQUIRTLE is practicing WATER\n"
 	.string "GUN on the wall of the hideout.$"
 
-HoennSeek_Text_FireSmoke::
-	.string "Smoke is pouring out of that\n"
-	.string "house! It's on fire!$"
+HoennSeek_Text_HideoutSquad2Talk::
+	.string "The SQUIRTLE is still giggling\n"
+	.string "about how you fell in.$"
 
-HoennSeek_Text_FireSquadArrivesSound::
-	.string "Squirt! Squirt!$"
+HoennSeek_Text_HideoutSquadWorried::
+	.string "The SQUIRTLE keeps looking over\n"
+	.string "at its sick friend. It's worried.$"
 
-HoennSeek_Text_FireSquadArrives::
-	.string "It's the SQUIRTLE SQUAD! The\n"
-	.string "leader is giving the orders!$"
+HoennSeek_Text_HideoutSickSound::
+	.string "Squi… kff…$"
 
-HoennSeek_Text_FireOut::
-	.string "The SQUIRTLE SQUAD put the\n"
-	.string "fire out with WATER GUN!\p"
-	.string "Everyone inside got out safely.$"
+HoennSeek_Text_HideoutSickTalk::
+	.string "The SQUIRTLE is shivering in its\n"
+	.string "shell. It's too sick to move.$"
 
-HoennSeek_Text_FireLeaderLooks::
-	.string "The leader in sunglasses is\n"
-	.string "looking your way.$"
+HoennSeek_Text_HideoutGiveMedicine::
+	.string "The SQUIRTLE is shivering\n"
+	.string "in its shell.\p"
+	.string "Give it NURSE JOY's medicine?$"
 
-HoennSeek_Text_SquirtleJoins::
+HoennSeek_Text_HideoutHealed::
+	.string "{PLAYER} gave the SQUIRTLE\n"
+	.string "the medicine.\p"
+	.string "…The SQUIRTLE's fever broke!\n"
+	.string "It's back on its feet!$"
+
+HoennSeek_Text_HideoutCheer::
+	.string "The SQUIRTLE SQUAD is cheering!$"
+
+HoennSeek_Text_HideoutLeaderLadder::
+	.string "The SQUIRTLE in sunglasses looks\n"
+	.string "at you for a long moment.\p"
+	.string "Then it points up the ladder.\n"
+	.string "The whole SQUAD heads up.$"
+
+@ ---- Texts: VERMILION ----
+HoennSeek_Text_SquadNurseAsk::
+	.string "A sick SQUIRTLE with a fever?\n"
+	.string "Under ROUTE 6?\p"
+	.string "Oh dear. A fever like that needs\n"
+	.string "proper medicine.\p"
+	.string "I can make it, but I need fresh\n"
+	.string "BELLOSSOM petals.\p"
+	.string "There's a lady near the harbor\n"
+	.string "with a BELLOSSOM. Ask her nicely!$"
+
+HoennSeek_Text_SquadNurseRemind::
+	.string "For the SQUIRTLE's medicine I need\n"
+	.string "fresh BELLOSSOM petals.\p"
+	.string "The lady near the harbor\n"
+	.string "has a BELLOSSOM.$"
+
+HoennSeek_Text_SquadNurseBrews::
+	.string "Those are BELLOSSOM petals!\n"
+	.string "Wonderful. Just a moment…$"
+
+HoennSeek_Text_SquadGotMedicine::
+	.string "{PLAYER} received\n"
+	.string "the SQUIRTLE's medicine!$"
+
+HoennSeek_Text_SquadNurseGo::
+	.string "Take it straight to\n"
+	.string "that SQUIRTLE.\p"
+	.string "And tell those rascals the whole\n"
+	.string "town is rooting for them!$"
+
+HoennSeek_Text_SquadLadyGrumbles::
+	.string "Those SQUIRTLE on ROUTE 6 soak\n"
+	.string "my BELLOSSOM every single week!\p"
+	.string "Its petals are its pride and joy,\n"
+	.string "you know. Hmph!$"
+
+HoennSeek_Text_SquadLadyAsked::
+	.string "Petals? For one of those SQUIRTLE?\n"
+	.string "The ones that soak my BELLOSSOM?\p"
+	.string "Hmph…\p"
+	.string "…A fever, you say?\n"
+	.string "Well. That's different.$"
+
+HoennSeek_Text_SquadLadyBellossom::
+	.string "The BELLOSSOM shakes off a few\n"
+	.string "of its petals for you.$"
+
+HoennSeek_Text_SquadGotPetals::
+	.string "{PLAYER} received\n"
+	.string "BELLOSSOM petals!$"
+
+HoennSeek_Text_SquadLadyGo::
+	.string "Take those to NURSE JOY.\n"
+	.string "Don't tell those rascals I helped.$"
+
+@ ---- Texts: the promise ----
+HoennSeek_Text_HomecomingArrive::
+	.string "People from VERMILION are\n"
+	.string "waiting on ROUTE 6!\p"
+	.string "They came to see how the sick\n"
+	.string "SQUIRTLE was doing.$"
+
+HoennSeek_Text_HomecomingNurse::
+	.string "Oh, thank goodness!\n"
+	.string "Its fever's gone!\p"
+	.string "The medicine was made from this\n"
+	.string "lady's BELLOSSOM petals, you know.$"
+
+HoennSeek_Text_HomecomingLady::
+	.string "Hmph. You rascals soak my\n"
+	.string "BELLOSSOM every single week…\p"
+	.string "But I wasn't going to let a\n"
+	.string "little one suffer.$"
+
+HoennSeek_Text_HomecomingBellossom::
+	.string "The BELLOSSOM does a happy\n"
+	.string "little dance.$"
+
+HoennSeek_Text_HomecomingJenny::
+	.string "So this is the SQUIRTLE gang.\p"
+	.string "The whole town chipped in for\n"
+	.string "you, little ones. Remember that.$"
+
+HoennSeek_Text_HomecomingLook::
+	.string "The SQUIRTLE SQUAD looks at each\n"
+	.string "other… then at the people they've\l"
+	.string "been pranking.$"
+
+HoennSeek_Text_HomecomingBow::
 	.string "The leader takes off its\n"
-	.string "sunglasses and looks at you.\p"
-	.string "Then it puts them back on and\n"
-	.string "hops to your side.\p"
+	.string "sunglasses and bows to the\l"
+	.string "people of VERMILION.$"
+
+HoennSeek_Text_HomecomingPromise::
+	.string "The SQUIRTLE SQUAD promises to\n"
+	.string "stop pranking the town!\p"
+	.string "No more pitfalls on ROUTE 6!$"
+
+HoennSeek_Text_HomecomingSeeds::
+	.string "Well then. If you've got that\n"
+	.string "much energy, use it for something.\p"
+	.string "Here. Flower seeds. Fill in that\n"
+	.string "pit and grow something nice!$"
+
+HoennSeek_Text_HomecomingPlanted::
+	.string "The SQUIRTLE SQUAD filled in the\n"
+	.string "pit and planted the seeds!\p"
+	.string "They're watering them with\n"
+	.string "WATER GUN.$"
+
+HoennSeek_Text_HomecomingJoin::
+	.string "The SQUIRTLE you healed hops up\n"
+	.string "to you.\p"
 	.string "It wants to come with you!$"
 
-HoennSeek_Text_SquadSalutes::
-	.string "The rest of the SQUIRTLE SQUAD\n"
-	.string "salutes their leader goodbye!$"
+HoennSeek_Text_HomecomingJennyBye::
+	.string "I'll write this up. Come see me\n"
+	.string "in VERMILION, {PLAYER}.$"
 
-HoennSeek_Text_FireSquirtleTalkSound::
-	.string "Squirt!$"
-
-HoennSeek_Text_FireSquirtleTalk::
-	.string "The SQUIRTLE is soaking wet and\n"
-	.string "very proud of itself.$"
-
+@ ---- Texts: OFFICER JENNY's hints ----
 HoennSeek_Text_OfficerPitfalls::
 	.string "People keep falling into holes\n"
 	.string "on ROUTE 6, right by the pond.\p"
@@ -851,21 +1633,24 @@ HoennSeek_Text_OfficerPitfalls::
 	.string "sunglasses, if you can believe it!$"
 
 HoennSeek_Text_OfficerMet::
-	.string "You found that SQUIRTLE SQUAD's\n"
+	.string "You found that SQUIRTLE gang's\n"
 	.string "hideout? Ha! You fell in too?\p"
-	.string "They've been seen sneaking\n"
-	.string "around town after dark.\p"
-	.string "I'll be keeping an eye\n"
-	.string "out tonight.$"
+	.string "Keep an eye on them for me.\n"
+	.string "One of them looked a bit\l"
+	.string "under the weather.$"
 
-HoennSeek_Text_OfficerFireOut::
-	.string "That SQUIRTLE SQUAD put out\n"
-	.string "the fire before the engines came!\p"
-	.string "Their leader keeps looking\n"
-	.string "for you at night, you know.$"
+HoennSeek_Text_OfficerSick::
+	.string "One of the SQUIRTLE is sick?\p"
+	.string "NURSE JOY at the POKéMON CENTER\n"
+	.string "will know what to do. Hurry!$"
+
+HoennSeek_Text_OfficerMedicine::
+	.string "You've got medicine for that\n"
+	.string "SQUIRTLE? Then what are you doing\l"
+	.string "here? Go!$"
 
 HoennSeek_Text_OfficerAfter::
-	.string "I made the rest of that SQUAD\n"
-	.string "honorary firefighters.\p"
-	.string "Don't tell the chief, all right?\n"
-	.string "They still dig pitfalls.$"
+	.string "No pitfalls on ROUTE 6 for days.\n"
+	.string "Just flowers.\p"
+	.string "Best case I've ever closed with\n"
+	.string "a bag of seeds.$"

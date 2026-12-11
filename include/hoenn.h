@@ -47,6 +47,7 @@ void HoennSetupScaledWildBattle(void);
 u16 HoennGetStampCount(void);
 bool32 HoennIsPetalburgGymDoor(u8 metatileBehavior); // 1.1 fix: Petalburg Gym's room doors (src/hoenn_specials.c)
 u16 HoennBufferFollower(void);
+u16 HoennSquadFollowerKind(void);
 void HoennPushStoneList(void);
 u16 HoennStoneFromIndex(void);
 void HoennPushIVList(void);

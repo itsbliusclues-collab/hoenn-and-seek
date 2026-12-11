@@ -677,13 +677,13 @@ HoennSeek_Text_JournalJennySquadTitle::
 	.string "Case: SQUIRTLES$"
 
 HoennSeek_Text_JournalJennySquadRumor::
-	.string "OFFICER JENNY in VERMILION wants\nto know who leads the SQUIRTLE\lsoaking people on ROUTE 6.$"
+	.string "OFFICER JENNY in VERMILION wants\nto know who's behind the pitfalls\land soakings on ROUTE 6.$"
 
 HoennSeek_Text_JournalJennySquadFoundText::
-	.string "Not ROCKET: the SQUIRTLE SQUAD.\nTheir leader joined you,\lsunglasses and all.$"
+	.string "Not ROCKET: the SQUIRTLE SQUAD.\nThe town helped heal one of them,\land they've traded pranks for\la garden.$"
 
 HoennSeek_Text_JournalJennySquadStep1::
-	.string "The SQUIRTLE SQUAD's leader joined\nyou after the VERMILION fire. Tell\lOFFICER JENNY in VERMILION who\lit was.$"
+	.string "The SQUIRTLE SQUAD promised to\nstop pranking VERMILION. Tell\lOFFICER JENNY in VERMILION.$"
 
 HoennSeek_Text_JournalJennyLookoutHint::
 	.string "Who kept watch?$"
@@ -785,16 +785,28 @@ HoennSeek_Text_JournalSquirtleSquadRumor::
 	.string "A gang of SQUIRTLE plays by ROUTE\n6's pond, mornings and days. Their\lleader wears sunglasses!$"
 
 HoennSeek_Text_JournalSquirtleSquadFoundText::
-	.string "The SQUIRTLE SQUAD's pitfall,\ntheir hideout, and a night fire in\lVERMILION that they put out.$"
+	.string "The SQUIRTLE SQUAD's pitfall, a\nsick friend, VERMILION's medicine,\land the garden where their pit\lused to be.$"
 
 HoennSeek_Text_JournalSquirtleSquadWhen::
-	.string "In the morning, by day or\nat night.$"
+	.string "In the morning or by day.$"
 
 HoennSeek_Text_JournalSquirtleSquadStep1::
-	.string "You met the SQUIRTLE SQUAD in\ntheir hideout under ROUTE 6. At\lnight, they turn up in VERMILION.$"
+	.string "You fell into the SQUIRTLE SQUAD's\nhideout under ROUTE 6. Their pit\lis still open by the pond.$"
 
 HoennSeek_Text_JournalSquirtleSquadStep2::
-	.string "The SQUAD put out a fire in\nVERMILION! Their leader is still\lthere. Go talk to it.$"
+	.string "One of the SQUAD is sick in the\nhideout. Someone in VERMILION\lmight know what to do.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep3::
+	.string "NURSE JOY in VERMILION can make\nmedicine from BELLOSSOM petals.\lThe lady near the harbor has\la BELLOSSOM.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep4::
+	.string "You have BELLOSSOM petals. Take\nthem to NURSE JOY in VERMILION.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep5::
+	.string "You have the sick SQUIRTLE's\nmedicine. Take it down the pit on\lROUTE 6.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep6::
+	.string "The SQUIRTLE you healed is waiting\nfor you in the SQUAD's garden on\lROUTE 6.$"
 
 HoennSeek_Text_JournalGengarShadowHint::
 	.string "A grinning shadow?$"
