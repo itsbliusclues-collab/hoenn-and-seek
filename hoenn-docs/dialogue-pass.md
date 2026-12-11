@@ -651,3 +651,4 @@ Ten PRs landed on `hoenn` before this pass. Where both changed the same text:
 - **BULBASAUR's garden:** the journal and BILL's grandpa both say "above the cape's overlook" (they had drifted to "the cape" and "the overlook").
 - **CHARMANDER's hint line** stays hour-free ("one evening, at dusk").
 - Every other change of the pass auto-merged unchanged; a line-by-line check found nothing of it reverted.
+- **#284 and #285 (LYRA's KANTO calls, JENNY's contact, Bryan's Dec 9 fixes)** landed after that. Only one line overlapped: the mediums' call keeps #284's "was coming" with the pass's CHAMPION.
