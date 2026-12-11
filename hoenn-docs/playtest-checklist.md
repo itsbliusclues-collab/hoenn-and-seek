@@ -1168,3 +1168,11 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## Map fit: Johto and Kanto routes resized (Dec 11, Brock; CLAUDE.md "Map fit")
+- [ ] Walk or surf the resized routes end to end and look for anything that looks copied or stretched: Cherrygrove, Routes 5, 6, 8, 10, 11, 12, 17, 18, 19, 20, 21, 29, 33, 36, 42, 44 and Vermilion's port (every edge was crossed in the emulator, the middles only seen in renders).
+- [ ] Route 29's catching demo with ETHAN or LYRA (the route is 8 tiles wider; the triggers and the grass didn't move).
+- [ ] TRAINER HILL: go through the ROUTE 40 gate both ways (the courtyard is reached through the gate now, not a map edge).
+- [ ] Route 21's TANGELA vines move aside in the morning (Route 21 is 26 rows longer; they moved 4 rows down).
+- [ ] The base spots on Routes 29 and 42 (both moved with their routes) still open with SECRET POWER.
+

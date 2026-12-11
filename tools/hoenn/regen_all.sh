@@ -117,6 +117,11 @@ python3 tools/hoenn/check_screens.py --report hoenn-docs/screens.md
 echo "== check_blockers"
 python3 tools/hoenn/check_blockers.py
 
+# 2.3 map fit: Johto's and Kanto's connections add up around every loop and
+# no two maps overlap. Stops the run.
+echo "== check_map_loops"
+python3 tools/hoenn/check_map_loops.py
+
 # And the key-item pocket (2.1-04): fails when the key items a player can hold
 # come within 5 slots of the pocket's size. Rewrites hoenn-docs/key-items.md.
 echo "== key_item_audit"
