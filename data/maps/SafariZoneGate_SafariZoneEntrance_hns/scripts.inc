@@ -385,12 +385,11 @@ SafariZoneGate_SafariZoneEntrance_Text_BaobaWelcome:
 	.string "What do you think?\p"
 	.string "This is a brand new SAFARI ZONE\n"
 	.string "by the way...\p"
-	.string "And it's still expanding!\p"
-	.string "So far, we have two zones open\n"
-	.string "and 4 more on the way!\p"
-	.string "Enjoy the SAFARI ZONE! I'll\n"
-	.string "call you when the other zones\l"
-	.string "are ready!$"
+	.string "All six areas are open, so go\n"
+	.string "wherever you like!\p"
+	.string "Some corners need a POKéMON's\n"
+	.string "help to reach, mind you. That's\l"
+	.string "where the shy ones live!$"
 
 SafariZoneGate_SafariZoneEntrance_Text_BaobaPokeblocks:
 	.string "Oh! I almost forgot.\p"
@@ -400,8 +399,8 @@ SafariZoneGate_SafariZoneEntrance_Text_BaobaPokeblocks:
 
 SafariZoneGate_SafariZoneEntrance_Text_Baoba:
 	.string "Hi {PLAYER}!\p"
-	.string "How are you enjoying the SAFARI\n"
-	.string "ZONE?$"
+	.string "How are you enjoying my\n"
+	.string "SAFARI ZONE?$"
 
 SafariZoneGate_SafariZoneEntrance_Text_Boy:
 	.string "Do you know about POKéBLOCK\n"

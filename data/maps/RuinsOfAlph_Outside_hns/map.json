@@ -15,12 +15,12 @@
   "connections": [
     {
       "map": "MAP_ROUTE36_HNS",
-      "offset": -36,
+      "offset": -40,
       "direction": "up"
     },
     {
       "map": "MAP_ROUTE32_HNS",
-      "offset": 24,
+      "offset": 25,
       "direction": "right"
     }
   ],

@@ -12,3 +12,8 @@ const u16 gObjectEventPal_AthleteBrock[] = INCBIN_U16("graphics/hoenn/friends/br
 // written by tools/hoenn/install_jenny_sprites.py.
 const u32 gObjectEventPic_OfficerJenny[] = INCBIN_U32("graphics/hoenn/jenny/jenny_overworld.4bpp");
 const u16 gObjectEventPal_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenny_overworld.gbapal");
+// Hoenn & Seek 2.3: the Squirtle Squad's leader, SQUIRTLE's own overworld sheet with
+// sunglasses drawn on (tools/hoenn/draw_squad_leader.py): six 32x32 frames (down,
+// down, up, up, side, side) stacked in one column, SQUIRTLE's normal palette.
+const u32 gObjectEventPic_SquadLeader[] = INCBIN_U32("graphics/hoenn/squad/leader_overworld.4bpp");
+const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leader_overworld.gbapal");

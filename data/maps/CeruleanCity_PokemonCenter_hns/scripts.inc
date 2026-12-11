@@ -5,6 +5,7 @@ CeruleanCity_PokemonCenter_hns_MapScripts::
 
 CeruleanCity_PokemonCenter_OnTransition::
 	setrespawn HEAL_LOCATION_CERULEAN_CITY_HNS
+	call HoennSeek_EventScript_CeruleanPCOnTransition @ Hoenn & Seek: hides the walk-in DAMIAN
 	end
 
 CeruleanCity_PokemonCenter_EventScript_Nerd::

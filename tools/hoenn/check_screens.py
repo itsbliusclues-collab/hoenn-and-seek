@@ -39,6 +39,8 @@ What can't be on screen together counts once:
     variants' palettes is already on screen;
   - flag groups that the story never shows together (EXCLUSIVE below, e.g.
     GOLDENROD's townspeople vs. ROCKET's takeover): the worse side is reported.
+  - objects in SCENE_ONLY below, which a scene shows while it holds the player
+    on one tile: they count on that tile's screen only.
 Anything else with a flag is assumed visible (the worst case).
 
 Not counted: reflections of map objects in water (each reflected object needs
@@ -157,6 +159,16 @@ EXCLUSIVE = [
     # shows only during state 6-9 (HoennUpdateJenny), when ROCKETS is clear.
     ({"FLAG_HIDE_GOLDENROD_NPCS"}, {"FLAG_HIDE_GOLDENROD_ROCKETS", "FLAG_HOENN_JENNY_HIDE_STANDOFF"}),
 ]
+# Objects only shown while a scene holds the player on one tile (shown on
+# arrival, removed before the scene ends): flag -> (map folder, (x, y)). They
+# count only on that tile's screen, not wherever the player could walk.
+SCENE_ONLY = {
+    # 2.3 Squirtle Squad: the townspeople waiting on ROUTE 6 after the sick
+    # SQUIRTLE is healed. You arrive at (38,25) and the frame script runs at once;
+    # they walk off and are removed before it ends.
+    "FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK": ("Route6_hns", (38, 25)),
+    "FLAG_HOENN_HIDE_SQUAD_JENNY": ("Route6_hns", (38, 25)),
+}
 BASELINE = P("data/hoenn/screen_baseline.json")
 
 
@@ -282,6 +294,13 @@ def count_map(m, scenario):
     multi = []       # (coverage, palettes, members) of tiles shared by several objects
     for tile, members in groups.items():
         cov = coverage(h, w, max(members, key=lambda o: int(o.get("movement_range_x", 0) or 0)))
+        scene = [SCENE_ONLY[o.get("flag")][1] for o in members if o.get("flag") in SCENE_ONLY]
+        if scene:
+            only = np.zeros_like(cov)
+            sx, sy = scene[0]
+            if 0 <= sy < h and 0 <= sx < w:
+                only[sy, sx] = cov[sy, sx]
+            cov = only
         objects += cov
         tags = {palette_of(o["graphics_id"]) for o in members}
         if len(members) == 1:

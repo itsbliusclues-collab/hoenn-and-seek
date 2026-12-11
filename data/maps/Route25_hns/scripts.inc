@@ -5,6 +5,7 @@ Route25_hns_MapScripts::
 
 Route25_MapScript_OnTransition::
 	callnative SetTimeBasedEncounters
+	call HoennSeek_EventScript_Route25MistyArm @ Hoenn & Seek: MISTY's on the cape while her GYM's shut
 	goto_if_eq VAR_SUICUNE_ENCOUNTERS, 7, Route25_EventScript_SetSuicuneSceneMid
 	end
 
@@ -99,6 +100,7 @@ Route25_Trigger_MistyRight::
 	applymovement2 LOCALID_ROUTE25_MAN, Common_Movement_ExclamationMark
 	delay 55
 	waitmovement LOCALID_ROUTE25_MAN
+	call HoennSeek_EventScript_Route25ManFlees @ Hoenn & Seek
 	applymovement2 LOCALID_ROUTE25_MAN, Route25_Movement_ManLeaveRight
 	waitmovement 0
 	applymovement2 LOCALID_ROUTE25_MISTY, Route25_Movement_MistyWalkToPlayerRight
@@ -114,6 +116,7 @@ Route25_Trigger_MistyLeft::
 	applymovement2 LOCALID_ROUTE25_MAN, Common_Movement_ExclamationMark
 	delay 55
 	waitmovement LOCALID_ROUTE25_MAN
+	call HoennSeek_EventScript_Route25ManFlees @ Hoenn & Seek
 	applymovement2 LOCALID_ROUTE25_MAN, Route25_Movement_ManLeaveLeft
 	waitmovement 0
 	applymovement2 LOCALID_ROUTE25_MISTY, Route25_Movement_MistyWalkToPlayerLeft
@@ -121,7 +124,7 @@ Route25_Trigger_MistyLeft::
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	goto Route25_EventScript_Misty
 Route25_EventScript_Misty::
-	msgbox Route25_Text_MistyDate, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Route25MistyScene, MSGBOX_DEFAULT @ Hoenn & Seek (was Route25_Text_MistyDate)
 	closemessage
 	applymovement2 LOCALID_ROUTE25_MISTY, Route25_Movement_MistyLeave
 	waitmovement 0

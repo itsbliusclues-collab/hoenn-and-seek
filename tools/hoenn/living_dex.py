@@ -62,6 +62,13 @@ def load_species():
                 evos = set(re.findall(r'\{\s*EVO_[A-Z_]+\s*,[^,{}]*,\s*(SPECIES_[A-Z0-9_]+)', em.group(1)))
             gm = re.search(r'\.eggGroups\s*=\s*MON_EGG_GROUPS\(([^)]*)\)', body)
             groups = set(re.findall(r'EGG_GROUP_[A-Z_]+', gm.group(1))) if gm else set()
+            # A family macro (TRAPINCH_FAMILY_EGG_GROUPS, defined twice under a
+            # config #if): any of its definitions counts, since every one is
+            # a real egg group. Without this, Trapinch had no breeding source.
+            mm = re.search(r'\.eggGroups\s*=\s*([A-Z0-9_]+_EGG_GROUPS)\b', body)
+            if mm:
+                for d in re.findall(r'#define\s+' + mm.group(1) + r'\s+MON_EGG_GROUPS\(([^)]*)\)', text):
+                    groups |= set(re.findall(r'EGG_GROUP_[A-Z_]+', d))
             rm = re.search(r'\.genderRatio\s*=\s*([^,\n]+)', body)
             info[name] = dict(dex_name=m.group(1) if m else None, evos=evos,
                               groups=groups, gender=rm.group(1).strip() if rm else '')

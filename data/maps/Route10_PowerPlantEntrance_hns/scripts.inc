@@ -1,4 +1,5 @@
 Route10_PowerPlantEntrance_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_PowerPlantOnTransition @ Hoenn & Seek: OFFICER JENNY
 	.byte 0
 
 Route10_PowerPlantEntrance_EventScript_Cop::
@@ -10,15 +11,13 @@ Route10_PowerPlantEntrance_EventScript_Cop::
 	goto_if_eq VAR_KANTO_ROCKET_STORY_STATE, 5, Route10_PowerPlantEntrance_EventScript_CopDuringRocket
 	goto_if_eq VAR_KANTO_ROCKET_STORY_STATE, 6, Route10_PowerPlantEntrance_EventScript_CopDuringRocket
 	goto_if_ge VAR_KANTO_ROCKET_STORY_STATE, 3, Route10_PowerPlantEntrance_EventScript_CopAfterDone
-	msgbox Route10_PowerPlantEntrance_Text_Officer1AThiefBrokeIn, MSGBOX_DEFAULT
-	closemessage
-	end
+	goto HoennSeek_EventScript_PowerPlantCopAway @ Hoenn & Seek (was Route10_PowerPlantEntrance_Text_Officer1AThiefBrokeIn)
 
 Route10_PowerPlantEntrance_EventScript_CopDuringRocket::
 	lock
 	faceplayer
-	msgbox Route10_PowerPlantEntrance_Text_Officer1CeruleanShadyCharacter, MSGBOX_DEFAULT
-	msgbox Route10_PowerPlantEntrance_Text_Officer1CouldIAskForYourCooperation, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_PowerPlantCopReport, MSGBOX_DEFAULT @ Hoenn & Seek
+	msgbox HoennSeek_Text_PowerPlantCopAsk, MSGBOX_DEFAULT @ Hoenn & Seek
 	closemessage
 	end
 
@@ -66,18 +65,19 @@ Route10_PowerPlantEntrance_EventScript_Engineer3Done::
 
 Route10_PowerPlantEntrance_Trigger_Cop::
 	lock
+	goto_if_unset FLAG_TEMP_1, HoennSeek_EventScript_PowerPlantJennyScene @ Hoenn & Seek: OFFICER JENNY's here
 	playse SE_POKENAV_CALL
 	applymovement2 LOCALID_POWERPLANT_COP, Common_Movement_ExclamationMark
 	waitse
 	applymovement2 LOCALID_POWERPLANT_COP, Route10_PowerPlantEntrance_Movement_WalkToPlayer
 	waitmovement 0
 	turnobject LOCALID_POWERPLANT_ENGINEER, DIR_SOUTH
-	msgbox Route10_PowerPlantEntrance_Text_Officer1CeruleanShadyCharacter, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_PowerPlantCopReport, MSGBOX_DEFAULT @ Hoenn & Seek
 	closemessage
 	turnobject LOCALID_POWERPLANT_COP, DIR_WEST
 	turnobject OBJ_EVENT_ID_PLAYER, DIR_EAST
 	delay 30
-	msgbox Route10_PowerPlantEntrance_Text_Officer1CouldIAskForYourCooperation, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_PowerPlantCopAsk, MSGBOX_DEFAULT @ Hoenn & Seek
 	closemessage
 	applymovement2 LOCALID_POWERPLANT_COP, Route10_PowerPlantEntrance_Movement_WalkBack
 	waitmovement 0

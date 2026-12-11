@@ -256,7 +256,7 @@
       "flag": "FLAG_NIGHT_POKEMON"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_STANTLER",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_URSARING",
       "x": 1,
       "y": 44,
       "elevation": 0,
@@ -269,7 +269,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_STANTLER",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_URSARING",
       "x": 3,
       "y": 50,
       "elevation": 0,

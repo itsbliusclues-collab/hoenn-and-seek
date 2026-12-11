@@ -52,3 +52,28 @@ static const struct SpriteFrameImage sPicTable_OfficerJenny[] = {
     overworld_frame(gObjectEventPic_OfficerJenny, 2, 4, 8),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OfficerJenny = {TAG_NONE, OBJ_EVENT_PAL_TAG_OFFICER_JENNY, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_OfficerJenny, gDummySpriteAffineAnimTable};
+
+// Hoenn & Seek 2.3: the Squirtle Squad's leader. Laid out like a follower Pokemon
+// (32x32, sAnimTable_Following), but with a palette of its own instead of the
+// dynamic follower palette, so it never depends on which species is out.
+static const struct SpriteFrameImage sPicTable_SquadLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_SquadLeader, 4, 4),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SquadLeader = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SQUAD_LEADER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Following,
+    .images = sPicTable_SquadLeader,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

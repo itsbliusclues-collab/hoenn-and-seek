@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_ROUTE8_HNS",
-      "offset": 6,
+      "offset": 16,
       "direction": "right"
     },
     {
@@ -405,19 +405,6 @@
       "y": 39,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_PeoplesPet",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_VULPIX",
-      "x": 19,
-      "y": 33,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",

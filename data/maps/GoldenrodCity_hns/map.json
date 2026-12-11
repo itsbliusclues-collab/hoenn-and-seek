@@ -628,7 +628,7 @@
       "flag": "FLAG_HOENN_JENNY_HIDE_STANDOFF"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_PHANPY",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MACHOP",
       "x": 19,
       "y": 30,
       "elevation": 0,
