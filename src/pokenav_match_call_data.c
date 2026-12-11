@@ -14,6 +14,7 @@
 #include "constants/flags_hns.h"
 #include "constants/hoenn_custom.h"
 #include "hoenn_phone_text.h" // Hoenn & Seek (part 16d)
+#include "constants/hoenn_events_2_1.h"
 #endif
 
 
@@ -646,6 +647,25 @@ static const struct MatchCallStructNPC sLyraMatchCallHeader =
     .textData = sLyraTextScripts
 };
 
+// Hoenn & Seek (Dec 11, Bryan: "need to be able to call officer jenny"): one contact for the three
+// sisters. Her location and what she says come from src/hoenn_jenny.c (HoennJennyPhoneMapSec,
+// HoennJennyPhoneMessage: the sister for the region you're in, where she is and what to do next),
+// so this text is only a fallback.
+static const match_call_text_data_t sJennyTextScripts[] = {
+    { HoennSeek_Text_JennyPhoneFallback, ALWAYS_AVAILABLE, NO_FLAG_TO_SET },
+    MATCH_CALL_TEXT_END
+};
+
+static const struct MatchCallStructNPC sJennyMatchCallHeader =
+{
+    .type = MC_TYPE_NPC,
+    .mapSec = MAPSEC_CHERRYGROVE_CITY,
+    .flag = FLAG_HOENN_JENNY_PHONE,
+    .desc = COMPOUND_STRING("OFFICER"),
+    .name = COMPOUND_STRING("JENNY"),
+    .textData = sJennyTextScripts
+};
+
 static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_MR_STONE]   = {.npc    = &sMrStoneMatchCallHeader},
     [MC_HEADER_PROF_BIRCH] = {.birch  = &sProfBirchMatchCallHeader},
@@ -670,7 +690,8 @@ static const match_call_t sMatchCallHeaders[] = {
     [MC_HEADER_DRAKE]      = {.leader = &sDrakeMatchCallHeader},
     [MC_HEADER_WALLACE]    = {.leader = &sWallaceMatchCallHeader},
     [MC_HEADER_ETHAN]      = {.npc    = &sEthanMatchCallHeader}, // 2.1-15
-    [MC_HEADER_LYRA]       = {.npc    = &sLyraMatchCallHeader}
+    [MC_HEADER_LYRA]       = {.npc    = &sLyraMatchCallHeader},
+    [MC_HEADER_JENNY]      = {.npc    = &sJennyMatchCallHeader}  // Dec 11
 };
 
 #else // Emerald
@@ -1370,6 +1391,10 @@ mapsec_u8_t MatchCall_GetMapSec(u32 idx)
 
 static mapsec_u8_t MatchCall_GetMapSec_NPC(match_call_t matchCall)
 {
+#if IS_HNS
+    if (matchCall.npc == &sJennyMatchCallHeader)
+        return HoennJennyPhoneMapSec(); // the city she's posted in
+#endif
     return matchCall.npc->mapSec;
 }
 
@@ -1544,6 +1569,13 @@ void MatchCall_GetMessage(u32 idx, u8 *dest)
 
 static void MatchCall_GetMessage_NPC(match_call_t matchCall, u8 *dest)
 {
+#if IS_HNS
+    if (matchCall.npc == &sJennyMatchCallHeader)
+    {
+        HoennJennyPhoneMessage(dest);
+        return;
+    }
+#endif
     MatchCall_BufferCallMessageText(matchCall.npc->textData, dest);
 }
 
