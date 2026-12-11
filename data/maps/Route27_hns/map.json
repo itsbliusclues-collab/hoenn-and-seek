@@ -382,8 +382,8 @@
     },
     {
       "type": "secret_base",
-      "x": 156,
-      "y": 25,
+      "x": 147,
+      "y": 22,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE27_STAIRS"
     },

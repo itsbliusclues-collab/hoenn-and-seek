@@ -30,7 +30,7 @@
 #define METATILE_HOENN_BASE_CIANWOOD_ROCK_OPEN   0x371
 #define METATILE_HOENN_BASE_CIANWOOD_CLIFF       0x372  // cianwood_city_hns: rock over 0x2D2
 #define METATILE_HOENN_BASE_CIANWOOD_CLIFF_OPEN  0x373
-#define METATILE_HOENN_TREE_CIANWOOD_TREE_0      0x378  // cianwood_city_hns: Hoenn tree, entrance over 0x001
+#define METATILE_HOENN_TREE_CIANWOOD_TREE_0      0x378  // cianwood_city_hns: Hoenn tree, entrance over 0x000
 #define METATILE_HOENN_TREE_CIANWOOD_TREE_0_OPEN 0x379
 #define METATILE_HOENN_BASE_MAHOGANY_ROCK        0x3BE  // mahogany_town_hns: rock over 0x079
 #define METATILE_HOENN_BASE_MAHOGANY_ROCK_OPEN   0x3BF

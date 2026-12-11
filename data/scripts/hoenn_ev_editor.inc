@@ -321,8 +321,8 @@ HoennSeek_Text_MediumCleared:
 	.string "Train it however you like.$"
 
 HoennSeek_Text_CallMediums:
-	.string "A KANTO BADGE already! PROF. OAK\n"
-	.string "read me the LEAGUE's note.\p"
+	.string "You're winning KANTO BADGES! PROF.\n"
+	.string "OAK reads me the LEAGUE's notes.\p"
 	.string "Listen, I met a CHANNELER named\n"
 	.string "SERA in MR. PSYCHIC's house in\l"
 	.string "SAFFRON CITY.\p"
@@ -332,7 +332,7 @@ HoennSeek_Text_CallMediums:
 	.string "It only works once a POKéMON is\n"
 	.string "fully trained, though.\p"
 	.string "And the KANTO GYM LEADERS heard a\n"
-	.string "JOHTO CHAMPION is coming.\p"
+	.string "JOHTO CHAMPION was coming.\p"
 	.string "They've trained their teams hard\n"
 	.string "and given them held items.\l"
 	.string "Be ready!$"

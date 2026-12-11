@@ -1234,6 +1234,19 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Route 21's TANGELA vines move aside in the morning (Route 21 is 26 rows longer; they moved 4 rows down).
 - [ ] The base spots on Routes 29 and 42 (both moved with their routes) still open with SECRET POWER.
 
+## LYRA's KANTO calls and calling JENNY (Dec 11)
+- [ ] Earn two KANTO BADGES before LYRA (or ETHAN) has called about your CHAMPION title: the CHAMPION call rings first, then the two-badge one.
+- [ ] Her VERMILION, CERULEAN and PEWTER walk-ups only appear after that CHAMPION call.
+- [ ] Get all eight KANTO BADGES quickly and see OAK's lab scene: no "he asked me to stay on" call afterwards.
+- [ ] Call JENNY from the POKéGEAR at each stage of a case (waiting, new case, on the lead, lead done): the contact list shows her city, and she says what to do next.
+- [ ] Call her from KANTO and HOENN before meeting those sisters: she says where her sister is posted.
+- [ ] An older save that already solved a case gets JENNY's contact after one map change.
+
+## Dec 9 playtest fixes
+- [ ] Walk from MAHOGANY onto ROUTE 44 with a base on ROUTE 44: no black squares in the tree line.
+- [ ] Make a base at ROUTE 27's stairs spot (147,22) and walk out of it: you land at its door.
+- [ ] Your own starter's scene (meadow, BURNED TOWER or the LAKE OF RAGE cove) is ticked in the journal once you've seen it.
+
 ## Dialogue pass (Dec 7, `dialogue-pass.md`)
 - [ ] Read a few PANGEA vignettes in each biome: each line should fit the Pokémon in front of you (202 were rewritten).
 - [ ] Talk to a few scenery Pokémon twice: the second box names the species (256 descriptions changed).

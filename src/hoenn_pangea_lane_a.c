@@ -305,7 +305,7 @@ u16 HoennPangeaHeartGate(void)
 static EWRAM_DATA bool8 sRollingFromHeart = FALSE;
 
 // src/overworld.c defines it without a header declaration (GameClear uses the heal-location one).
-void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y);
+void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y);
 
 u8 HoennCreditsPageCount(void)
 {
