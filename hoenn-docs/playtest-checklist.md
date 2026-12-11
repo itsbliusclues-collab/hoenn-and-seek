@@ -1168,3 +1168,7 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## Doubled pets (Dec 11, Aidan)
+- [ ] CELADON's man with POLIWRATH, CERULEAN's beauty with SLOWBRO, SAFFRON's woman with VULPIX, OLIVINE's sailor with MACHOKE and FALLARBOR's girl with AZURILL each have one Pokémon now (emulator-checked by day). Any other person in a town with two Pokémon next to them?
+- [ ] OFFICER JENNY in CELADON (her KANTO case there) and OLIVINE (her JOHTO case) now has her GROWLITHE beside her; when she reports and walks off, it follows her (not seen in the emulator: her case progress hides her).
