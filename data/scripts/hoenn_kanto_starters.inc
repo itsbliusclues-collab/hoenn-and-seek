@@ -411,7 +411,7 @@ HoennSeek_EventScript_Route6OnTransition::
 	setflag FLAG_HOENN_HIDE_SQUAD_JENNY
 	goto_if_eq VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_HEALED, HoennSeek_EventScript_Route6Homecoming
 	gettimeofday
-	goto_if_gt VAR_0x8000, HOENN_TIME_DAY, HoennSeek_EventScript_KantoStarterReturn
+	goto_if_gt VAR_0x8000, HOENN_TIME_DAY, HoennSeek_EventScript_Route6Bedtime
 	switch VAR_HOENN_SQUIRTLE_STATE
 	case HOENN_SQUAD_NOT_MET, HoennSeek_EventScript_Route6ShowPranksters
 	case HOENN_SQUAD_MET, HoennSeek_EventScript_Route6ShowAll
@@ -433,6 +433,49 @@ HoennSeek_EventScript_Route6ShowGarden:
 	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
 	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
 	return
+
+@ Evening and night (Aidan, Dec 11): once the garden is theirs, the squad
+@ sleeps in a huddle in the flowers. Before that they're off in the hideout.
+@ The healed one waiting for you (PROMISED) sleeps with them and still wakes
+@ up to join you.
+HoennSeek_EventScript_Route6Bedtime:
+	goto_if_lt VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_KantoStarterReturn
+	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
+	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
+	setobjectxyperm LOCALID_HOENN_SQUAD_LEADER, 34, 25
+	setobjectxyperm LOCALID_HOENN_SQUAD_1, 33, 26
+	setobjectxyperm LOCALID_HOENN_SQUAD_2, 35, 26
+	setobjectmovementtype LOCALID_HOENN_SQUAD_LEADER, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_HOENN_SQUAD_1, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_HOENN_SQUAD_2, MOVEMENT_TYPE_FACE_LEFT
+	goto_if_ne VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_KantoStarterReturn
+	clearflag FLAG_HOENN_HIDE_SQUAD_SICK
+	setobjectxyperm LOCALID_HOENN_SQUAD_3, 36, 25
+	setobjectmovementtype LOCALID_HOENN_SQUAD_3, MOVEMENT_TYPE_FACE_LEFT
+	return
+
+@ VAR_RESULT TRUE while the squad is asleep in the garden (the talk scripts
+@ don't turn a sleeper to face you).
+HoennSeek_EventScript_SquadAsleep:
+	setvar VAR_RESULT, FALSE
+	goto_if_lt VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_KantoStarterReturn
+	gettimeofday
+	goto_if_le VAR_0x8000, HOENN_TIME_DAY, HoennSeek_EventScript_KantoStarterReturn
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_Route6LeaderAsleep:
+	msgbox HoennSeek_Text_SquadSnoreSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SquadLeaderAsleep, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6Squad1Asleep:
+	msgbox HoennSeek_Text_SquadBubbleSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Squad1Asleep, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
+HoennSeek_EventScript_Route6Squad2Asleep:
+	msgbox HoennSeek_Text_SquadGiggleSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Squad2Asleep, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquadTalkEnd
 
 @ Just healed (any hour): the squad climbs out with you, and the people of
 @ VERMILION who helped are waiting on the path (ON_FRAME plays the scene).
@@ -644,6 +687,8 @@ HoennSeek_EventScript_SquadNoReaction:
 
 HoennSeek_EventScript_Route6Leader::
 	lock
+	call HoennSeek_EventScript_SquadAsleep
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Route6LeaderAsleep
 	faceplayer
 	setvar VAR_0x8008, 0
 	call HoennSeek_EventScript_SquadReact
@@ -666,6 +711,8 @@ HoennSeek_EventScript_SquadTalkEnd:
 
 HoennSeek_EventScript_Route6Squad1::
 	lock
+	call HoennSeek_EventScript_SquadAsleep
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Route6Squad1Asleep
 	faceplayer
 	setvar VAR_0x8008, 1
 	call HoennSeek_EventScript_SquadReact
@@ -685,6 +732,8 @@ HoennSeek_EventScript_Route6Squad1Garden:
 
 HoennSeek_EventScript_Route6Squad2::
 	lock
+	call HoennSeek_EventScript_SquadAsleep
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Route6Squad2Asleep
 	faceplayer
 	setvar VAR_0x8008, 2
 	call HoennSeek_EventScript_SquadReact
@@ -1227,6 +1276,30 @@ HoennSeek_Text_SquadByThePond::
 HoennSeek_Text_SquadPitfall::
 	.string "Crunch! The leaves give way!\n"
 	.string "There was a pit under them!$"
+
+HoennSeek_Text_SquadSnoreSound:
+	.string "Zzz… zzz…$"
+
+HoennSeek_Text_SquadLeaderAsleep:
+	.string "The SQUIRTLE SQUAD's leader is fast\n"
+	.string "asleep in the flowers, sunglasses\l"
+	.string "and all.$"
+
+HoennSeek_Text_SquadBubbleSound:
+	.string "Puu… zzz… puu…$"
+
+HoennSeek_Text_Squad1Asleep:
+	.string "This SQUIRTLE is curled up in the\n"
+	.string "flowers. It blows a little bubble\l"
+	.string "with every snore.$"
+
+HoennSeek_Text_SquadGiggleSound:
+	.string "Zzz… hee hee… zzz…$"
+
+HoennSeek_Text_Squad2Asleep:
+	.string "This SQUIRTLE is giggling in its\n"
+	.string "sleep. It must be dreaming\l"
+	.string "up a prank.$"
 
 HoennSeek_Text_SquadLeaderSound::
 	.string "Squirtle!$"
