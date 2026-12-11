@@ -36830,12 +36830,12 @@
               {
                 "min_level": 2,
                 "max_level": 3,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_GEODUDE"
               },
               {
                 "min_level": 2,
                 "max_level": 3,
-                "species": "SPECIES_PHANPY"
+                "species": "SPECIES_SPEAROW"
               },
               {
                 "min_level": 2,
@@ -41500,7 +41500,7 @@
               {
                 "min_level": 18,
                 "max_level": 18,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_PIDGEY"
               },
               {
                 "min_level": 16,
@@ -41540,12 +41540,12 @@
               {
                 "min_level": 16,
                 "max_level": 18,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_VULPIX"
               },
               {
                 "min_level": 16,
                 "max_level": 18,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_LEDIAN"
               }
             ]
           },
@@ -41589,7 +41589,7 @@
               {
                 "min_level": 18,
                 "max_level": 18,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_HOOTHOOT"
               },
               {
                 "min_level": 16,
@@ -41614,7 +41614,7 @@
               {
                 "min_level": 18,
                 "max_level": 18,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_SPINARAK"
               },
               {
                 "min_level": 18,
@@ -43997,12 +43997,12 @@
               {
                 "min_level": 22,
                 "max_level": 26,
-                "species": "SPECIES_GIRAFARIG"
+                "species": "SPECIES_SKIPLOOM"
               },
               {
                 "min_level": 22,
                 "max_level": 26,
-                "species": "SPECIES_GIRAFARIG"
+                "species": "SPECIES_GLOOM"
               }
             ]
           },
@@ -44155,7 +44155,7 @@
               {
                 "min_level": 21,
                 "max_level": 21,
-                "species": "SPECIES_GLIGAR"
+                "species": "SPECIES_EKANS"
               },
               {
                 "min_level": 21,
@@ -44175,7 +44175,7 @@
               {
                 "min_level": 21,
                 "max_level": 21,
-                "species": "SPECIES_GLIGAR"
+                "species": "SPECIES_ARBOK"
               },
               {
                 "min_level": 22,
@@ -44339,7 +44339,7 @@
               {
                 "min_level": 21,
                 "max_level": 21,
-                "species": "SPECIES_GLIGAR"
+                "species": "SPECIES_ZUBAT"
               },
               {
                 "min_level": 22,
@@ -44354,7 +44354,7 @@
               {
                 "min_level": 21,
                 "max_level": 21,
-                "species": "SPECIES_GLIGAR"
+                "species": "SPECIES_GOLBAT"
               },
               {
                 "min_level": 22,
@@ -45750,7 +45750,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_GIRAFARIG"
+                "species": "SPECIES_FURRET"
               },
               {
                 "min_level": 22,
@@ -45770,7 +45770,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_GIRAFARIG"
+                "species": "SPECIES_FLAAFFY"
               },
               {
                 "min_level": 22,
@@ -45934,7 +45934,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_GIRAFARIG"
+                "species": "SPECIES_VENONAT"
               },
               {
                 "min_level": 22,
@@ -45954,7 +45954,7 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_GIRAFARIG"
+                "species": "SPECIES_VENOMOTH"
               },
               {
                 "min_level": 22,
@@ -47513,7 +47513,7 @@
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_GLIGAR"
+                "species": "SPECIES_GRAVELER"
               },
               {
                 "min_level": 35,
@@ -47533,7 +47533,7 @@
               {
                 "min_level": 31,
                 "max_level": 31,
-                "species": "SPECIES_GLIGAR"
+                "species": "SPECIES_DONPHAN"
               },
               {
                 "min_level": 37,
@@ -72472,7 +72472,7 @@
               {
                 "min_level": 45,
                 "max_level": 60,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_PILOSWINE"
               },
               {
                 "min_level": 45,
@@ -72482,7 +72482,7 @@
               {
                 "min_level": 45,
                 "max_level": 60,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_URSARING"
               },
               {
                 "min_level": 45,
@@ -72646,12 +72646,12 @@
               {
                 "min_level": 45,
                 "max_level": 60,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_URSARING"
               },
               {
                 "min_level": 45,
                 "max_level": 60,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_SNORUNT"
               },
               {
                 "min_level": 45,
@@ -72937,7 +72937,7 @@
               {
                 "min_level": 45,
                 "max_level": 60,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_VOLTORB_HISUI"
               },
               {
                 "min_level": 45,
@@ -73036,7 +73036,7 @@
               {
                 "min_level": 45,
                 "max_level": 60,
-                "species": "SPECIES_STANTLER"
+                "species": "SPECIES_MISDREAVUS"
               },
               {
                 "min_level": 45,

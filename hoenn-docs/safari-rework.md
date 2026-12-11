@@ -87,3 +87,11 @@ TAUROS 5 % on the BEACH and 11 % on the MOUNTAIN, KANGASKHAN 4 % in the BRUSH an
 `one_of_a_kind` now lists the three with the Safari tables as their only wild source, so `living_dex.py` fails if a
 route gets one back. Not wild: the ROUTE 34 DAY-CARE's HAPPINY egg (2.2.1) still grows into a CHANSEY. Full rates per
 area: `/mnt/project-files/hoenn-2.3/safari-rework/encounter-rates.md` (thread deliverable).
+
+## Safari-only Johto species (Aidan, Dec 10: card pick "GIRAFARIG, GLIGAR, PHANPY, STANTLER")
+GIRAFARIG left Routes 43 and 48, GLIGAR Routes 42 and 45, PHANPY Route 46, STANTLER Routes 37, 49, 50 and the
+Sinjoh Ruins; route scenery Pokémon swapped the same way. Johto Safari: GIRAFARIG 10 % in TOP_MID and TOP_LEFT,
+GLIGAR 10 % and PHANPY 5 % in LOW_LEFT, STANTLER 10 % in TOP_LEFT. Their evolutions stay wild (DONPHAN Route 45,
+WYRDEER Route 49). Left as they are: Bellchime Trail's STANTLER herd and Blackthorn's GLIGAR (scenery on maps with
+no wild table) and New Sinjoh's pet STANTLER. **People's pets skip `one_of_a_kind` species** (the generator stops),
+so CHANSEY, PHANPY, STANTLER and GIRAFARIG left `peoples_pokemon.json` (JIGGLYPUFF, MACHOP instead; four pets moved).

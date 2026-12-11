@@ -1177,4 +1177,5 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] STEVEN's house in MOSSDEEP: once Kanto champion, the letter gives the EON TICKET; the Southern Island trip still works.
 - [ ] BELDUM is wild in METEOR FALLS' STEVEN's CAVE (8 %).
 - [ ] CHANSEY, TAUROS and KANGASKHAN never appear outside the Kanto Safari (Routes 12–15, 38, 39, 47, 48, Rock Tunnel 1F, Union Cave B2F, Poni Island); CHANSEY turns up in the BRUSH, TAUROS on the BEACH.
+- [ ] GIRAFARIG, GLIGAR, PHANPY and STANTLER only in the Johto Safari (not on Routes 37, 42, 43, 45, 46, 48, 49, 50 or the Sinjoh Ruins).
 - [ ] Johto Safari: no ENGINEERS; LOW_MID's west exit needs ROCK SMASH, its east exit and TOP_MID's south path need CUT (emulator-tested). Rare Johto species (ELEKID, MAGBY, TYROGUE, SMOOCHUM, MISDREAVUS, WOBBUFFET, SKARMORY, MANTINE) show up; no CHANSEY/SCYTHER/DRATINI there.
