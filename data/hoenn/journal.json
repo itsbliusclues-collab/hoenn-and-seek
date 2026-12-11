@@ -360,7 +360,7 @@
      "progress": [
        {"if": [{"var": "VAR_HOENN_JENNY_KANTO", "min": 17}, {"flag": "FLAG_HOENN_JENNY_GAUNTLET_WON"}], "text": "ROCKET's last stand at the VIRIDIAN GYM is over. Tell OFFICER JENNY in VIRIDIAN."}]},
     {"key": "BULBASAUR_GARDEN", "page": "kanto", "hint": "A secret garden?", "title": "BULBASAUR's garden",
-     "rumor": "BILL's grandpa says BULBASAUR meet in a garden behind his house. In the morning, slip through the trees above the cape.",
+     "rumor": "BILL's grandpa says BULBASAUR meet in a garden behind his house. In the morning, slip through the trees above the cape's overlook.",
      "found_text": "The runt of the garden's BULBASAUR. A BERRY, a PROTEIN and a MIRACLE SEED later, it came along with you.",
      "found": [{"flag": "FLAG_HOENN_BULBASAUR_DONE"}],
      "heard": {"lines": ["STORY_BILL_GARDEN"]},

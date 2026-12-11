@@ -1508,7 +1508,7 @@ HoennSeek_Text_Hint_LineStoryAideTotodile::
 	.string "The PROF. is writing about a\nFERALIGATR in the LAKE OF RAGE.\pIt raises its TOTODILE in the\nsouth cove. Have you seen them?$"
 
 HoennSeek_Text_Hint_LineStoryBillGarden::
-	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the overlook!$"
+	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the cape's overlook!$"
 
 HoennSeek_Text_Hint_LineStoryBillRunt::
 	.string "BILL says one little BULBASAUR in\nthe garden couldn't evolve with\lthe rest.\pA good meal, some strength, a seed\nof its own… That's all it needs,\lif you ask me!$"

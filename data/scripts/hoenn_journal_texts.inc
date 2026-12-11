@@ -779,7 +779,7 @@ HoennSeek_Text_JournalBulbasaurGardenTitle::
 	.string "BULBASAUR's garden$"
 
 HoennSeek_Text_JournalBulbasaurGardenRumor::
-	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape.$"
+	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape's overlook.$"
 
 HoennSeek_Text_JournalBulbasaurGardenFoundText::
 	.string "The runt of the garden's\nBULBASAUR. A BERRY, a PROTEIN and\la MIRACLE SEED later, it came\lalong with you.$"
