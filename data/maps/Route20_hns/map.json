@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_ROUTE19_HNS",
-      "offset": -41,
+      "offset": -31,
       "direction": "right"
     },
     {
@@ -27,7 +27,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_HNS",
-      "x": 96,
+      "x": 60,
       "y": 13,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
@@ -40,7 +40,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SEEL",
-      "x": 57,
+      "x": 29,
       "y": 3,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -53,7 +53,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SEEL",
-      "x": 48,
+      "x": 24,
       "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -66,7 +66,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SEEL",
-      "x": 71,
+      "x": 43,
       "y": 12,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -79,7 +79,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_DEWGONG",
-      "x": 72,
+      "x": 44,
       "y": 9,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -92,7 +92,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SEEL",
-      "x": 83,
+      "x": 55,
       "y": 3,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -105,7 +105,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SEEL",
-      "x": 42,
+      "x": 20,
       "y": 9,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -118,7 +118,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_DEWGONG",
-      "x": 44,
+      "x": 22,
       "y": 10,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -131,7 +131,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_DEWGONG",
-      "x": 34,
+      "x": 16,
       "y": 5,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -144,7 +144,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_DEWGONG",
-      "x": 12,
+      "x": 6,
       "y": 14,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -157,7 +157,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_DEWGONG",
-      "x": 116,
+      "x": 68,
       "y": 5,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -170,7 +170,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SHELLDER",
-      "x": 88,
+      "x": 56,
       "y": 19,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
@@ -183,7 +183,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_HNS",
-      "x": 85,
+      "x": 57,
       "y": 6,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
@@ -196,7 +196,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SWIMMER_F_HNS",
-      "x": 34,
+      "x": 16,
       "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
@@ -209,7 +209,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL_HNS",
-      "x": 69,
+      "x": 41,
       "y": 3,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -223,7 +223,7 @@
     {
       "local_id": "LOCALID_ROUTE20_HEADLOCKER",
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN_HNS",
-      "x": 23,
+      "x": 9,
       "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -237,7 +237,7 @@
     {
       "local_id": "LOCALID_ROUTE20_DENNIS",
       "graphics_id": "OBJ_EVENT_MON+SPECIES_MAGIKARP+OBJ_EVENT_MON_SHINY",
-      "x": 24,
+      "x": 10,
       "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
@@ -250,7 +250,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MISTY_HNS",
-      "x": 60,
+      "x": 32,
       "y": 10,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -263,8 +263,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_STARMIE",
-      "x": 59,
-      "y": 10,
+      "x": 32,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -277,14 +277,14 @@
   ],
   "warp_events": [
     {
-      "x": 60,
+      "x": 32,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_SEAFOAM_ISLANDS_1F_HNS",
       "dest_warp_id": "0"
     },
     {
-      "x": 72,
+      "x": 44,
       "y": 14,
       "elevation": 0,
       "dest_map": "MAP_SEAFOAM_ISLANDS_1F_HNS",
@@ -295,7 +295,7 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 25,
+      "x": 11,
       "y": 6,
       "elevation": 0,
       "item": "ITEM_DEEP_SEA_TOOTH",
@@ -303,7 +303,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 23,
+      "x": 9,
       "y": 6,
       "elevation": 0,
       "item": "ITEM_DEEP_SEA_SCALE",
@@ -311,7 +311,7 @@
     },
     {
       "type": "sign",
-      "x": 68,
+      "x": 40,
       "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -319,7 +319,7 @@
     },
     {
       "type": "sign",
-      "x": 64,
+      "x": 36,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

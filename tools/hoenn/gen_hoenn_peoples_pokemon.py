@@ -22,7 +22,9 @@ idempotent. Placement is deterministic per map (a seed from the map's name).
 Who can be an owner: listed graphics, not a trainer, standing still (no wander or walk
 movement), and never moved by a script (their local ID or VAR_LAST_TALKED in an
 applymovement / removeobject / setobjectxy line of their own script or their map's), since
-a person who walks off in a scene would leave the pet standing there.
+a person who walks off in a scene would leave the pet standing there. Nor anyone who
+already has a Pokémon beside them (any of the 8 tiles around: HnS's own pairs, such as
+CELADON's POLIWRATH man), so nobody stands with two (Aidan, Dec 11 2026).
 
 Where a pet can stand (all of these):
   - plain floor, not on the map's edge (the trainer followers' rules: collision 0, a floor behavior, the owner's
@@ -332,6 +334,16 @@ class Placer:
             out.append(o)
         return out
 
+    def has_pokemon(self, owner):
+        """Dec 11 2026 (Aidan): a person who already stands next to a Pokémon (one of
+        HnS's own, such as CELADON's man with his POLIWRATH, CERULEAN's beauty with her
+        SLOWBRO, SAFFRON's woman with her VULPIX) already has one, so they get no second.
+        Next to means any of the 8 tiles around them, whatever the other object's flag."""
+        x, y = int(owner["x"]), int(owner["y"])
+        return any(is_pokemon(o) and o.get("script") != SCRIPT
+                   and max(abs(int(o["x"]) - x), abs(int(o["y"]) - y)) <= 1
+                   for o in self.room.objs)
+
     def species_for(self, choices):
         """Species to try for one owner, best first: theirs not used yet on this map (in a
         random order), theirs already used, then (towns only) the species the map already
@@ -406,6 +418,10 @@ class Placer:
                 # 2.3 P11: OFFICER JENNY's partner is a GROWLITHE (her lines say so), or none
                 # where it doesn't fit; never the town's own species.
                 choices = [c for c in choices if c in self.cfg["owners"][owner["graphics_id"]]]
+            if self.has_pokemon(owner):
+                # Skipped here, after the shuffle and species_for(), so the random
+                # picks for every other owner on the map stay as they were.
+                continue
             self.with_owner(owner, choices)
 
     def interior(self):
@@ -413,6 +429,8 @@ class Placer:
         owners = self.owners()
         self.rng.shuffle(owners)
         for owner in owners:
+            if self.has_pokemon(owner):
+                continue
             if self.with_owner(owner, [rs] if rs else self.species_for(self.cfg["owners"][owner["graphics_id"]])):
                 return
         # Nobody to sit beside: anywhere free in the room, facing down or looking around.

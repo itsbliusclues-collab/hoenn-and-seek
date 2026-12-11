@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_ROUTE12_HNS",
-      "offset": -27,
+      "offset": -43,
       "direction": "right"
     },
     {

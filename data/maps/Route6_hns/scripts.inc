@@ -1,10 +1,12 @@
 Route6_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route6_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SetTimeEncounters
+	map_script MAP_SCRIPT_ON_LOAD, HoennSeek_EventScript_Route6OnLoad @ Hoenn & Seek 2.3: the Squirtle Squad's pit and garden
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, HoennSeek_Route6OnFrame
 	.byte 0
 
 Route6_OnTransition:
-	call HoennSeek_EventScript_Route6OnTransition @ Hoenn & Seek 2.0 part 17: the Squirtle Squad
+	call HoennSeek_EventScript_Route6OnTransition @ Hoenn & Seek 2.0 part 17 (reworked in 2.3): the Squirtle Squad
 	callnative SetTimeBasedEncounters
 	end
 

@@ -172,7 +172,13 @@
 #define FLAG_HOENN_HIDE_GARDEN_FAMILY   (HOENN_FLAGS_D_STARTERS + 0x0F) // the Venusaur and three Bulbasaur
 #define FLAG_HOENN_HIDE_GARDEN_YOUNG    (HOENN_FLAGS_D_STARTERS + 0x10) // the three that evolve in the ceremony
 #define FLAG_HOENN_HIDE_GARDEN_IVYSAUR  (HOENN_FLAGS_D_STARTERS + 0x11) // ...and the Ivysaur they became
-#define FLAG_HOENN_HIDE_GARDEN_BULBASAUR (HOENN_FLAGS_D_STARTERS + 0x12) // the one that hid
+#define FLAG_HOENN_HIDE_GARDEN_BULBASAUR (HOENN_FLAGS_D_STARTERS + 0x12) // the runt
+// The runt (2.3, Aidan Dec 10): it glowed in the ceremony and didn't evolve,
+// so you bring it one thing a morning to make it stronger. 0 = ceremony not
+// played, 1 = wants a BERRY (ORAN or SITRUS), 2 = a PROTEIN, 3 = a MIRACLE
+// SEED, 4 = it trusts you (joins on the next talk if your party was full).
+// Taken from the top of block D so the parts 17-19 slots below stay free.
+#define VAR_HOENN_RUNT_STATE            (HOENN_VARS_D_EVENTS + 0x0F)
 // Charmander: waiting in the rain at the foot of Nugget Bridge (Route 24), evenings and nights.
 #define FLAG_HOENN_CHARMANDER_DONE      (HOENN_FLAGS_D_STARTERS + 0x13) // it joined you
 #define FLAG_HOENN_HIDE_CHARMANDER      (HOENN_FLAGS_D_STARTERS + 0x14)
@@ -185,17 +191,38 @@
 #define VAR_HOENN_CHARMANDER_STATE      (HOENN_VARS_D_EVENTS + 0x00)
 
 // ---- Part 17: Kanto starters B (data/scripts/hoenn_kanto_starters.inc) ------
-// Squirtle: the Squirtle Squad. By day they play by Route 6's pond and dig
-// pitfalls; one drops you into their hideout (Route6_Hideout_hoenn). At night
-// they put out a house fire in Vermilion, and the leader (sunglasses) joins you.
-#define FLAG_HOENN_SQUIRTLE_DONE        (HOENN_FLAGS_D_STARTERS + 0x18) // the leader joined you
-#define FLAG_HOENN_HIDE_SQUAD_ROUTE6    (HOENN_FLAGS_D_STARTERS + 0x19) // three Squirtle by the pond
-#define FLAG_HOENN_HIDE_SQUAD_LEADER    (HOENN_FLAGS_D_STARTERS + 0x1A) // ...and their leader, until the hideout
-#define FLAG_HOENN_HIDE_SQUAD_VERMILION (HOENN_FLAGS_D_STARTERS + 0x1B) // the Squad at the burning house
-#define FLAG_HOENN_SQUIRTLE_FIRE_OUT    (HOENN_FLAGS_D_STARTERS + 0x1C) // the fire scene played
-// 0 = not met, 1 = you fell into the hideout (its frame script plays the
-// scene), 2 = met them (Vermilion's fire waits for night), 3 = the leader joined.
+// Squirtle: the Squirtle Squad (reworked in 2.3, Aidan Dec 10). By day they play
+// by Route 6's pond; a pile of leaves hides their pit, which drops you into their
+// hideout (Route6_Hideout_hoenn). The second time you fall in, one of them is sick;
+// VERMILION's NURSE JOY and the lady with the BELLOSSOM make it medicine, the squad
+// promises to stop pranking the town and plants a garden, and the one you healed
+// joins you.
+#define FLAG_HOENN_SQUIRTLE_DONE        (HOENN_FLAGS_D_STARTERS + 0x18) // the healed one joined you
+#define FLAG_HOENN_HIDE_SQUAD_ROUTE6    (HOENN_FLAGS_D_STARTERS + 0x19) // two Squirtle by the pond
+#define FLAG_HOENN_HIDE_SQUAD_LEADER    (HOENN_FLAGS_D_STARTERS + 0x1A) // ...their leader (sunglasses)
+#define FLAG_HOENN_HIDE_SQUAD_SICK      (HOENN_FLAGS_D_STARTERS + 0x1B) // ...and the one that gets sick (2.3; was the Vermilion fire's squad)
+#define FLAG_HOENN_SQUAD_NURSE_ASKED    (HOENN_FLAGS_D_STARTERS + 0x1C) // NURSE JOY asked for BELLOSSOM petals (2.3; was the fire flag)
+// 0 = not met, 1 = falling into the hideout the first time (its frame script
+// plays the scene), 2 = met them (the pit is open), 3 = found the sick one,
+// 4 = you have its medicine, 5 = healed (the scene on Route 6 is next),
+// 6 = promised (the scene played, but your party was full: the healed one waits
+// in the garden), 7 = done (FLAG_HOENN_SQUIRTLE_DONE; scripts check the flag
+// first, since saves from before 2.3 have 3 there).
 #define VAR_HOENN_SQUIRTLE_STATE        (HOENN_VARS_D_EVENTS + 0x01)
+#define HOENN_SQUAD_NOT_MET             0
+#define HOENN_SQUAD_FALLING             1
+#define HOENN_SQUAD_MET                 2
+#define HOENN_SQUAD_SICK                3
+#define HOENN_SQUAD_MEDICINE            4
+#define HOENN_SQUAD_HEALED              5
+#define HOENN_SQUAD_PROMISED            6
+#define HOENN_SQUAD_DONE                7
+// specialvar HoennSquadFollowerKind (src/hoenn_specials.c): who's following you.
+#define HOENN_SQUAD_FOLLOWER_NONE       0
+#define HOENN_SQUAD_FOLLOWER_SQUIRTLE   1
+#define HOENN_SQUAD_FOLLOWER_WARTORTLE  2
+#define HOENN_SQUAD_FOLLOWER_BLASTOISE  3
+#define HOENN_SQUAD_FOLLOWER_OURS       4 // the one you healed, or what it evolved into
 
 // ---- Part 18: species events A (data/scripts/hoenn_species.inc) ------------
 // Route 102, mornings: a Swampert watches two Mudkip practice in the pond, then
@@ -881,6 +908,7 @@
 #define FLAG_HOENN_FUJI_JOURNAL         (HOENN_LANE_B_FLAGS_F + 0x33) // MR. FUJI told the journal's story
 #define FLAG_HOENN_MEW_BLUR_SEEN        (HOENN_LANE_B_FLAGS_F + 0x34) // a blur dashed off once (rumor)
 #define FLAG_HOENN_DAILY_MEWTWO_GONE    (HOENN_LANE_B_DAILY + 0x0D)   // knocked out today
+#define FLAG_HOENN_DAILY_RUNT_GIFT      (HOENN_LANE_B_DAILY + 0x13)   // 2.3: the garden runt (part 16) got today's gift; from the top of the block
 #define HOENN_JOURNAL_PAGES      6
 #define HOENN_JOURNAL_CAMEO_PAGES 4
 #define HOENN_MEW_ROUTE1     0 // VAR_0x8009 for the blur's specials
@@ -938,5 +966,19 @@
 #define FLAG_HOENN_GOT_PRIZE_UPGRADE     (HOENN_FLAGS_SPARE + 0x20) // Goldenrod Game Corner, with the PORYGON prize
 #define FLAG_HOENN_GOT_DIRECTOR_DISC     (HOENN_FLAGS_SPARE + 0x21) // Radio Tower director, after Team Rocket leaves
 #define FLAG_HOENN_GOT_HAPPINY_EGG       (HOENN_FLAGS_SPARE + 0x22) // Route 34 DAY-CARE lady, after your first hatched egg
+
+// Classic Safari rework (Dec 10): the item balls in the Fuchsia Safari's two
+// HM pockets (data/scripts/hoenn_safari_classic.inc). HOENN_FLAGS_SPARE
+// + 0x23-0x24; 75 spare flags left after these.
+#define FLAG_HOENN_ITEM_SAFARI_CLEARING  (HOENN_FLAGS_SPARE + 0x23) // BEACH's rocky clearing, behind the CUT tree
+#define FLAG_HOENN_ITEM_SAFARI_POOL      (HOENN_FLAGS_SPARE + 0x24) // CAVE's hidden pool, behind the ROCK SMASH rock + SURF
+// 2.3 (Aidan, Dec 10): the Squirtle Squad rework (part 17's section has the
+// story). HOENN_FLAGS_SPARE + 0x25-0x27 (built as 0x23-0x25; moved up two in
+// the Dec 11 merge, where the Safari took 0x23-0x24) and the first daily flag
+// after lane B's block; 72 spare flags left after these.
+#define FLAG_HOENN_SQUAD_PETALS          (HOENN_FLAGS_SPARE + 0x25) // the BELLOSSOM lady gave you petals
+#define FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK  (HOENN_FLAGS_SPARE + 0x26) // NURSE JOY, the lady and her BELLOSSOM on Route 6
+#define FLAG_HOENN_HIDE_SQUAD_JENNY      (HOENN_FLAGS_SPARE + 0x27) // ...and OFFICER JENNY, if she's on the case
+#define FLAG_HOENN_DAILY_SQUAD_PLANTED   (HOENN_DAILY_FLAGS_START + 0x3C) // unused since Dec 11 (the garden has no sprout day); free
 #define HOENN_RESPAWN_FLAGS_COUNT        0x20
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H

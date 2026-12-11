@@ -188,7 +188,7 @@
       "key": "MISTY", "slot": 9, "part": "2.1-19",
       "gym": "CeruleanCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_MISTY_HNS", "story_flag": "FLAG_HIDE_CERULEAN_GYM_TRAINERS",
       "beaten": "FLAG_DEFEATED_CERULEAN_GYM", "guide": "CeruleanCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_MISTY", "cameo": "FLAG_HIDE_CAPE_MISTY", "chain": "HoennSeek_EventScript_ChainSpot_MISTY", "leader_script": "CeruleanCity_Gym_EventScript_Misty",
-      "spot": {"map": "Route20_hns", "x": 60, "y": 10, "facing": "DOWN", "elevation": 3},
+      "spot": {"map": "Route20_hns", "x": 32, "y": 10, "facing": "DOWN", "elevation": 3},
       "line": [
         "Oh, it's you! Don't stare, I'm on my day off!",
         "Every weekend I swim out to the SEAFOAM ISLANDS. It's the best training there is.",

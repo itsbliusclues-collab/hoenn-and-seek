@@ -10,6 +10,7 @@ FuchsiaCity_SafariZoneEntrance_OnFrame::
 
 FuchsiaCity_SafariZoneEntrance_OnTransition::
 	clearflag FLAG_HOENN_KANGA_BABY_FOLLOWING @ Hoenn & Seek (2.0 part 30a): the lost Kangaskhan baby stays in the Safari Zone
+	call HoennSeek_EventScript_SafariKantoOpen @ Hoenn & Seek 2.3: no SAFARI LEVELS, every area open (hoenn_safari_classic.inc)
 	call_if_eq VAR_KANTO_SAFARI_ZONE_PROGRESS, 0, FuchsiaCity_SafariZoneEntrance_FirstTime
 	end
 
@@ -59,7 +60,7 @@ FuchsiaCity_SafariZoneEntrance_EventScript_MeetSteven::
 
 	applymovement LOCALID_SAFARIZONEFUCHSIA_STEVEN, FuchsiaCity_SafariZoneEntrance_Movement_ReturnToTable
 	waitmovement 0
-	setvar VAR_KANTO_SAFARI_ZONE_PROGRESS, 1
+	setvar VAR_KANTO_SAFARI_ZONE_PROGRESS, 4 @ Hoenn & Seek 2.3: every area open from the start (was 1, SAFARI LEVEL 1)
 	release
 	end
 
@@ -70,7 +71,7 @@ FuchsiaCity_SafariZoneEntrance_EventScript_StevenGiveCase::
 	return
 
 FuchsiaCity_SafariZoneEntrance_Text_StevenGiveCase:
-	.string "Oh and you might need this.$"
+	.string "Oh, and you'll need one of these.$"
 
 FuchsiaCity_SafariZoneEntrance_Steven::
 	lock
@@ -218,21 +219,15 @@ FuchsiaCity_SafariZoneEntrance_Movement_ReturnToTable:
 	step_end
 
 FuchsiaCity_SafariZoneEntrance_Text_StevenWelcome:
-	.string "Hello again, {PLAYER}!\p"
-	.string "Welcome to the DEVON SAFARI ZONE!\p"
-	.string "This specially designed safari\n"
-	.string "has 4 different habitats that\l"
-	.string "attract and house different invasive\l"
-	.string "species from the HOENN region.\p"
-	.string "We encourage trainers to capture\n"
-	.string "as many as they can to safely\l"
-	.string "remove them from the environment.\p"
-	.string "You'll find very rare POKéMON\n"
-	.string "here. Especially if you increase\l"
-	.string "your SAFARI LEVEL.\p"
-	.string "Just speak to the attendant here\n"
-	.string "any time to increase your SAFARI\l"
-	.string "LEVEL.$"
+	@ Hoenn & Seek 2.3: the WARDEN of the reopened Safari greets you (it was STEVEN
+	@ welcoming you to DEVON's Safari of HOENN Pokémon).
+	.string "Welcome! You're one of our first\n"
+	.string "visitors since we reopened!\p"
+	.string "DEVON's lease is over, and its\n"
+	.string "HOENN POKéMON have gone home.\p"
+	.string "So this is the FUCHSIA SAFARI ZONE\n"
+	.string "again, the way BAOBA ran it: KANTO's\l"
+	.string "own POKéMON, and every area open.$"
 
 FuchsiaCity_SafariZoneEntrance_UpgradeGuy::
 	goto_if_eq VAR_KANTO_SAFARI_ZONE_PROGRESS, 1, FuchsiaCity_SafariZoneEntrance_UpgradeGuy1

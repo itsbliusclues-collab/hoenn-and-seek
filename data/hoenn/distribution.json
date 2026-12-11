@@ -16,7 +16,14 @@
     "SPECIES_TROPIUS": {"sources": ["script:data/scripts/hoenn_hidden.inc"], "family": [], "event": "2.0 part 21 (orchard)"},
     "SPECIES_FEEBAS": {"sources": ["script:data/scripts/hoenn_hidden.inc"], "family": ["SPECIES_MILOTIC"], "event": "2.0 part 21 (mirror pool)"},
     "SPECIES_RALTS": {"sources": ["script:data/scripts/hoenn_species.inc"], "family": ["SPECIES_KIRLIA", "SPECIES_GARDEVOIR", "SPECIES_GALLADE"], "event": "2.0 part 18 (Ralts mornings); Rustboro's trade only asks for one"},
-    "SPECIES_SNEASEL": {"sources": ["extra:Ice Path Sneasel thief", "script:data/scripts/hoenn_lane_a.inc"], "family": ["SPECIES_WEAVILE"], "event": "2.0 part 31a; Hisuian Sneasel (Route 49, Snowswept Cavern) is a different species and stays"}
+    "SPECIES_SNEASEL": {"sources": ["extra:Ice Path Sneasel thief", "script:data/scripts/hoenn_lane_a.inc"], "family": ["SPECIES_WEAVILE"], "event": "2.0 part 31a; Hisuian Sneasel (Route 49, Snowswept Cavern) is a different species and stays"},
+    "SPECIES_CHANSEY": {"sources": ["wild:gFuchsiaCitySafariZoneBeach_hns", "wild:gFuchsiaCity_SafariZone", "script:data/scripts/hoenn_221.inc"], "family": ["SPECIES_HAPPINY", "SPECIES_BLISSEY"], "event": "Kanto Safari only (Dec 10, Aidan); the ROUTE 34 DAY-CARE's HAPPINY egg (2.2.1) also grows into one"},
+    "SPECIES_TAUROS": {"sources": ["wild:gFuchsiaCitySafariZoneBeach_hns", "wild:gFuchsiaCity_SafariZone"], "family": [], "event": "Kanto Safari only (Dec 10, Aidan); the stampede's Paldean bulls are other species"},
+    "SPECIES_KANGASKHAN": {"sources": ["wild:gFuchsiaCitySafariZoneBeach_hns", "wild:gFuchsiaCity_SafariZone"], "family": [], "event": "Kanto Safari only (Dec 10, Aidan)"},
+    "SPECIES_GIRAFARIG": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); no evolution in scope"},
+    "SPECIES_GLIGAR": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); GLISCOR comes from it"},
+    "SPECIES_PHANPY": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); DONPHAN stays wild on Route 45"},
+    "SPECIES_STANTLER": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); WYRDEER stays wild on Route 49"}
   },
   "unreachable_script_files": []
 }

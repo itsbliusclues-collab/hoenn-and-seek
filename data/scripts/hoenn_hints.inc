@@ -1508,7 +1508,10 @@ HoennSeek_Text_Hint_LineStoryAideTotodile::
 	.string "The PROF. is writing about a\nFERALIGATR in the LAKE OF RAGE.\pIt raises its TOTODILE in the\nsouth cove. Have you seen them?$"
 
 HoennSeek_Text_Hint_LineStoryBillGarden::
-	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the cape's overlook!$"
+	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the overlook!$"
+
+HoennSeek_Text_Hint_LineStoryBillRunt::
+	.string "BILL says one little BULBASAUR in\nthe garden couldn't evolve with\lthe rest.\pA good meal, some strength, a seed\nof its own… That's all it needs,\lif you ask me!$"
 
 HoennSeek_Text_Hint_LineStoryCeruleanCharmander::
 	.string "The NURSE keeps looking out at\nthe rain.\pShe saw a CHARMANDER by NUGGET\nBRIDGE one evening, at dusk.\pIt was waiting in the rain. Its\nflame was so small…$"
@@ -1721,7 +1724,7 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 	.string "On weekends the S.S. TIDAL sails a\ncruise between LILYCOVE and\lOLIVINE. You need a CRUISE TICKET,\land they say SOOTOPOLIS's GYM\lLEADER, JUAN, hands them out!$"
 
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
-	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses!\nWatch your step around\lthem, though.$"
+	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
 
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"

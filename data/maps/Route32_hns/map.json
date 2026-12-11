@@ -20,12 +20,12 @@
     },
     {
       "map": "MAP_ROUTE33_HNS",
-      "offset": -1,
+      "offset": 7,
       "direction": "down"
     },
     {
       "map": "MAP_RUINS_OF_ALPH_OUTSIDE_HNS",
-      "offset": -24,
+      "offset": -25,
       "direction": "left"
     }
   ],

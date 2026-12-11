@@ -241,3 +241,11 @@ TrainerHill_Courtyard_ExchangeServiceCorner_Text_MoreBattlePointsForRecord:
 	.string "If you stretch your record at any of\n"
 	.string "the BATTLE facilities, they start\l"
 	.string "giving you more and more Battle Points.$"
+
+@ Hoenn & Seek 2.3 map fit: the courtyard is no longer a map connection above
+@ ROUTE 40 (it overlapped OLIVINE and ROUTE 39 on the world map). The gate's
+@ north door warps here, and the bottom row of the path warps back into it.
+TrainerHill_Courtyard_EventScript_ToRoute40Gate::
+	warp MAP_GATE_ROUTE40_TRAINER_HILL_COURTYARD_HNS, 1
+	waitstate
+	end

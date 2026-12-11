@@ -25,7 +25,7 @@
     },
     {
       "map": "MAP_ROUTE8_HNS",
-      "offset": -68,
+      "offset": -63,
       "direction": "down"
     }
   ],
@@ -191,7 +191,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GENGAR",
       "x": 26,
-      "y": 91,
+      "y": 90,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -445,7 +445,7 @@
     {
       "type": "secret_base",
       "x": 24,
-      "y": 81,
+      "y": 80,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE10_SOUTH"
     },

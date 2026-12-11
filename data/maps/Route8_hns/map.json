@@ -15,17 +15,17 @@
   "connections": [
     {
       "map": "MAP_LAVENDER_TOWN_HNS",
-      "offset": 10,
+      "offset": 0,
       "direction": "right"
     },
     {
       "map": "MAP_ROUTE10_HNS",
-      "offset": 68,
+      "offset": 63,
       "direction": "up"
     },
     {
       "map": "MAP_SAFFRON_CITY_HNS",
-      "offset": -6,
+      "offset": -16,
       "direction": "left"
     }
   ],
@@ -33,7 +33,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD_HNS",
       "x": 46,
-      "y": 13,
+      "y": 3,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 7,
@@ -45,8 +45,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD_HNS",
-      "x": 54,
-      "y": 24,
+      "x": 53,
+      "y": 14,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
       "movement_range_x": 7,
@@ -59,7 +59,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_HNS",
       "x": 44,
-      "y": 22,
+      "y": 12,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -72,7 +72,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_HNS",
       "x": 33,
-      "y": 25,
+      "y": 15,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -85,7 +85,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BIKER_HNS",
       "x": 18,
-      "y": 27,
+      "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT",
       "movement_range_x": 10,
@@ -98,7 +98,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BIKER_HNS",
       "x": 28,
-      "y": 15,
+      "y": 5,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
       "movement_range_x": 4,
@@ -111,7 +111,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BIKER_HNS",
       "x": 30,
-      "y": 26,
+      "y": 16,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
       "movement_range_x": 4,
@@ -124,7 +124,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_KADABRA",
       "x": 41,
-      "y": 29,
+      "y": 19,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_UP",
       "movement_range_x": 0,
@@ -137,7 +137,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GROWLITHE",
       "x": 34,
-      "y": 9,
+      "y": 33,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
@@ -150,7 +150,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_VULPIX",
       "x": 35,
-      "y": 9,
+      "y": 33,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_LEFT",
       "movement_range_x": 0,
@@ -162,8 +162,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
-      "x": 56,
-      "y": 13,
+      "x": 55,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -175,8 +175,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GASTLY",
-      "x": 57,
-      "y": 8,
+      "x": 56,
+      "y": 34,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -188,21 +188,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SMALL_LIGHT_HNS",
-      "x": 75,
-      "y": 27,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "3",
-      "script": "NULL",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SMALL_LIGHT_HNS",
-      "x": 73,
-      "y": 33,
+      "x": 74,
+      "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -215,7 +202,20 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SMALL_LIGHT_HNS",
       "x": 72,
-      "y": 22,
+      "y": 23,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SMALL_LIGHT_HNS",
+      "x": 71,
+      "y": 12,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -229,14 +229,14 @@
   "warp_events": [
     {
       "x": 3,
-      "y": 21,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE8_HNS",
       "dest_warp_id": "1"
     },
     {
       "x": 12,
-      "y": 17,
+      "y": 7,
       "elevation": 0,
       "dest_map": "MAP_ROUTE8_TUNNEL_ENTRANCE_HNS",
       "dest_warp_id": "0"
@@ -246,7 +246,7 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 19,
+      "y": 9,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -255,7 +255,7 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 20,
+      "y": 10,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -264,7 +264,7 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 21,
+      "y": 11,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -273,7 +273,7 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 22,
+      "y": 12,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -282,7 +282,7 @@
     {
       "type": "trigger",
       "x": 10,
-      "y": 23,
+      "y": 13,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -291,7 +291,7 @@
     {
       "type": "trigger",
       "x": 14,
-      "y": 19,
+      "y": 9,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -300,7 +300,7 @@
     {
       "type": "trigger",
       "x": 14,
-      "y": 20,
+      "y": 10,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -309,7 +309,7 @@
     {
       "type": "trigger",
       "x": 14,
-      "y": 21,
+      "y": 11,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -318,7 +318,7 @@
     {
       "type": "trigger",
       "x": 14,
-      "y": 22,
+      "y": 12,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -327,7 +327,7 @@
     {
       "type": "trigger",
       "x": 14,
-      "y": 23,
+      "y": 13,
       "elevation": 0,
       "var": "VAR_TEMP_4",
       "var_value": "1",
@@ -338,7 +338,7 @@
     {
       "type": "sign",
       "x": 14,
-      "y": 19,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route7_EventScript_Sign"
@@ -346,7 +346,7 @@
     {
       "type": "sign",
       "x": 12,
-      "y": 18,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route7_EventScript_Door"
@@ -362,15 +362,15 @@
     {
       "type": "hidden_item",
       "x": 18,
-      "y": 12,
+      "y": 2,
       "elevation": 0,
       "item": "ITEM_TM_TORMENT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE8_TM_TORMENT"
     },
     {
       "type": "secret_base",
-      "x": 59,
-      "y": 11,
+      "x": 58,
+      "y": 1,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE8"
     }

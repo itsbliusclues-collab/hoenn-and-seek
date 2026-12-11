@@ -248,7 +248,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_SQUAD_LEADER",
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SQUIRTLE",
+      "graphics_id": "OBJ_EVENT_GFX_SQUAD_LEADER",
       "x": 31,
       "y": 26,
       "elevation": 0,
@@ -271,7 +271,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_Route6Squirtle",
+      "script": "HoennSeek_EventScript_Route6Squad1",
       "flag": "FLAG_HOENN_HIDE_SQUAD_ROUTE6"
     },
     {
@@ -285,7 +285,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_Route6Squirtle",
+      "script": "HoennSeek_EventScript_Route6Squad2",
       "flag": "FLAG_HOENN_HIDE_SQUAD_ROUTE6"
     },
     {
@@ -299,8 +299,64 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_Route6Squirtle",
-      "flag": "FLAG_HOENN_HIDE_SQUAD_ROUTE6"
+      "script": "HoennSeek_EventScript_Route6Squad3",
+      "flag": "FLAG_HOENN_HIDE_SQUAD_SICK"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SQUAD_NURSE",
+      "graphics_id": "OBJ_EVENT_GFX_NURSE_HNS",
+      "x": 40,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Route6Townsfolk",
+      "flag": "FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SQUAD_LADY",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3_HNS",
+      "x": 41,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Route6Townsfolk",
+      "flag": "FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SQUAD_BELLOSSOM",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_BELLOSSOM",
+      "x": 42,
+      "y": 26,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Route6Townsfolk",
+      "flag": "FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SQUAD_JENNY",
+      "graphics_id": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "x": 40,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Route6Townsfolk",
+      "flag": "FLAG_HOENN_HIDE_SQUAD_JENNY"
     }
   ],
   "warp_events": [
@@ -345,6 +401,13 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE6_HIDEOUT_HOENN",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE6_HIDEOUT_HOENN",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
@@ -397,6 +460,15 @@
       "type": "trigger",
       "x": 41,
       "y": 27,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_Route6Pitfall"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 26,
       "elevation": 0,
       "var": "VAR_TEMP_1",
       "var_value": "1",

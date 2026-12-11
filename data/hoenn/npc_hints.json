@@ -75,7 +75,8 @@
     "STORY_AIDE_CYNDAQUIL": {"kind": "story", "if": [{"var": "VAR_STARTER_MON", "min": 1}, {"var": "VAR_STARTER_MON", "below": 2}, {"not_flag": "FLAG_HOENN_CYNDAQUIL_SCENE"}], "text": ["The PROF. is writing about TYPHLOSION in the BURNED TOWER.", "They bring their young there at night. Have you seen them?"]},
     "STORY_AIDE_TOTODILE": {"kind": "story", "if": [{"var": "VAR_STARTER_MON", "min": 2}, {"var": "VAR_STARTER_MON", "below": 3}, {"not_flag": "FLAG_HOENN_TOTODILE_SCENE"}], "text": ["The PROF. is writing about a FERALIGATR in the LAKE OF RAGE.", "It raises its TOTODILE in the south cove. Have you seen them?"]},
 
-    "STORY_BILL_GARDEN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BULBASAUR_SCENE"}], "text": ["My grandson BILL says BULBASAUR meet in a garden behind our house.", "In the morning, slip through the trees above the cape's overlook!"]},
+    "STORY_BILL_GARDEN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BULBASAUR_SCENE"}], "text": ["My grandson BILL says BULBASAUR meet in a garden behind our house.", "In the morning, slip through the trees above the overlook!"]},
+    "STORY_BILL_RUNT": {"kind": "story", "if": [{"flag": "FLAG_HOENN_BULBASAUR_SCENE"}, {"not_flag": "FLAG_HOENN_BULBASAUR_DONE"}], "text": ["BILL says one little BULBASAUR in the garden couldn't evolve with the rest.", "A good meal, some strength, a seed of its own… That's all it needs, if you ask me!"]},
     "STORY_CERULEAN_CHARMANDER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHARMANDER_DONE"}], "text": ["The NURSE keeps looking out at the rain.", "She saw a CHARMANDER by NUGGET BRIDGE one evening, at dusk.", "It was waiting in the rain. Its flame was so small…"]},
     "STORY_FERRY":    {"kind": "story", "if": [{"badges_min": 16}, {"stamps_below": 1}], "text": ["PROF. OAK is said to give TRAINERS with all 16 BADGES a ticket for the ship to HOENN.", "Ships leave from VERMILION's port."]},
     "STORY_RYAN_J":   {"kind": "story", "if": [{"badges_min": 16}, {"not_flag": "FLAG_HOENN_RYAN_MET"}], "text": ["I once sailed a man out to the BATTLE FRONTIER who only spoke Mandarin. Every time, he started by asking if he could say something.", "Then he talked the whole way there! They say he's in a different building every day."]},
@@ -201,7 +202,7 @@
     "RUMOR_FOREST_OFFERINGS": {"kind": "rumor", "rumor": "FOREST_OFFERINGS"},
     "RUMOR_SKY_PILLAR_MURAL": {"kind": "rumor", "rumor": "SKY_PILLAR_MURAL"},
     "STORY_SQUIRTLE_SQUAD": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SQUIRTLE_DONE"}],
-      "text": ["Have you been down ROUTE 6? A gang of SQUIRTLE plays south of the pond, mornings and days.", "Their leader wears sunglasses! Watch your step around them, though."]},
+      "text": ["Have you been down ROUTE 6? A gang of SQUIRTLE plays south of the pond, mornings and days.", "Their leader wears sunglasses! And watch out for piles of leaves around there."]},
 
     "FORECAST":       {"kind": "forecast"}
   },
@@ -534,7 +535,7 @@
     {"map": "IndigoPlateau_PokemonCenter_hns",   "script": "HoennSeek_EventScript_IndigoSilver", "first": "HoennSeek_EventScript_SilverCelebiLine", "lines": ["STORY_SILVER_CYNDAQUIL", "STORY_SILVER_TOTODILE", "STORY_SILVER_CHIKORITA"]},
     {"map": "NewBarkTown_PlayersHouse_1F_hns",   "script": "NewBarkTown_PlayersHouse_1F_EventScript_Mom",          "lines": ["STORY_MOM_CHIKORITA", "STORY_MOM_CYNDAQUIL", "STORY_MOM_TOTODILE"]},
     {"map": "NewBarkTown_Lab_hns",               "script": "NewBarkTown_EventScript_Aide2", "first": "HoennSeek_EventScript_ElmAideJournal",                        "lines": ["STORY_AIDE_RUNAWAY_TOTODILE", "STORY_AIDE_RUNAWAY_CHIKORITA", "STORY_AIDE_RUNAWAY_CYNDAQUIL", "STORY_AIDE_CHIKORITA", "STORY_AIDE_CYNDAQUIL", "STORY_AIDE_TOTODILE"]},
-    {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps",                "lines": ["STORY_BILL_GARDEN"]},
+    {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps",                "lines": ["STORY_BILL_GARDEN", "STORY_BILL_RUNT"]},
     {"map": "Route102",                          "script": "Route102_EventScript_LittleBoy",                       "lines": ["STORY_RALTS"]},
     {"map": "Route102",                          "script": "Route102_EventScript_Boy",                             "lines": ["STORY_POND"]},
     {"map": "PetalburgCity_PokemonCenter_1F",    "script": "PetalburgCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["TIP_TIMES", "RUMOR_SLAKING", "RUMOR_RALTS"]},

@@ -32,7 +32,7 @@ Decision (2.1-04): the pocket grows from 60 to 80 slots (`HOENN_KEY_ITEMS_EXTRA`
 | COIN_CASE | data/maps/GoldenrodCity_UndergroundTunnel_hns/scripts.inc, data/maps/MauvilleCity_House2/scripts.inc |  |
 | POWDER_JAR | data/maps/SlateportCity/scripts.inc |  |
 | WAILMER_PAIL | data/maps/Route104_PrettyPetalFlowerShop/scripts.inc |  |
-| POKEBLOCK_CASE | data/maps/FuchsiaCity_SafariZoneEntrance_hns/scripts.inc, data/maps/SafariZoneGate_SafariZoneEntrance_hns/scripts.inc, data/scripts/contest_hall.inc |  |
+| POKEBLOCK_CASE | data/maps/FuchsiaCity_SafariZoneEntrance_hns/scripts.inc, data/maps/SafariZoneGate_SafariZoneEntrance_hns/scripts.inc, data/scripts/contest_hall.inc, data/scripts/hoenn_safari_classic.inc |  |
 | SOOT_SACK | data/maps/Route113_GlassWorkshop/scripts.inc |  |
 | SS_TICKET | data/maps/NewBarkTown_Lab_hns/scripts.inc, data/scripts/players_house.inc |  |
 | TIDAL_TICKET | data/scripts/hoenn_ferry.inc |  |
@@ -45,7 +45,7 @@ Decision (2.1-04): the pocket grows from 60 to 80 slots (`HOENN_KEY_ITEMS_EXTRA`
 | JADE_ORB | data/scripts/hoenn_lane_b.inc |  |
 | ENIGMA_STONE | data/scripts/hoenn_lane_b.inc |  |
 | CRUISE_TICKET | data/scripts/hoenn_cruise.inc |  |
-| EON_TICKET | data/maps/FuchsiaCity_SafariZoneEntrance_hns/scripts.inc, data/scripts/cable_club.inc |  |
+| EON_TICKET | data/maps/FuchsiaCity_SafariZoneEntrance_hns/scripts.inc, data/scripts/cable_club.inc, data/scripts/hoenn_safari_classic.inc |  |
 | MYSTIC_TICKET | data/scripts/gift_mystic_ticket.inc |  |
 | AURORA_TICKET | data/maps/OlivineCity_hns/scripts.inc, data/scripts/gift_aurora_ticket.inc, data/scripts/hoenn_lane_a.inc |  |
 | OLD_SEA_MAP | data/maps/VermilionCity_hns/scripts.inc, data/scripts/gift_old_sea_map.inc, data/scripts/hoenn_lane_b.inc |  |

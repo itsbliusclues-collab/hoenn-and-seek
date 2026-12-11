@@ -1,0 +1,14 @@
+{
+  "_comment": "Written by tools/hoenn/gen_hoenn_squad_tiles.py: what it added to gTileset_Vermilion_Hns, so a re-run takes it back out first.",
+  "metatiles_before": 259,
+  "tiles": [
+    16,
+    38,
+    46,
+    47,
+    48,
+    54,
+    78,
+    89
+  ]
+}

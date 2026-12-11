@@ -677,13 +677,40 @@ HoennSeek_Text_JournalJennySquadTitle::
 	.string "Case: SQUIRTLES$"
 
 HoennSeek_Text_JournalJennySquadRumor::
-	.string "OFFICER JENNY in VERMILION wants\nto know who leads the SQUIRTLE\lsoaking people on ROUTE 6.$"
+	.string "OFFICER JENNY in VERMILION wants\nto know who's behind the pitfalls\land soakings on ROUTE 6.$"
 
 HoennSeek_Text_JournalJennySquadFoundText::
-	.string "Not ROCKET: the SQUIRTLE SQUAD.\nTheir leader joined you,\lsunglasses and all.$"
+	.string "Not ROCKET: the SQUIRTLE SQUAD.\nThe town helped heal one of them,\land they've traded pranks for\la garden.$"
 
 HoennSeek_Text_JournalJennySquadStep1::
-	.string "The SQUIRTLE SQUAD's leader joined\nyou after the VERMILION fire. Tell\lOFFICER JENNY in VERMILION who\lit was.$"
+	.string "The SQUIRTLE SQUAD promised to\nstop pranking VERMILION. Tell\lOFFICER JENNY in VERMILION.$"
+
+HoennSeek_Text_JournalPowerPlantHint::
+	.string "A stolen part?$"
+
+HoennSeek_Text_JournalPowerPlantTitle::
+	.string "The POWER PLANT$"
+
+HoennSeek_Text_JournalPowerPlantRumor::
+	.string "Someone stole a part from the\nPOWER PLANT's generator on ROUTE\l10. Go east from CERULEAN on ROUTE\l9 to the POKéMON CENTER by ROCK\lTUNNEL, then SURF down the river.$"
+
+HoennSeek_Text_JournalPowerPlantFoundText::
+	.string "A ROCKET hid the POWER PLANT's\npart in MISTY's GYM. You brought\lit back, and the MAGNET TRAIN\lruns again.$"
+
+HoennSeek_Text_JournalPowerPlantStep1::
+	.string "The POWER PLANT's MANAGER wants\nhis part back. Without it, the\lMAGNET TRAIN can't run. The police\lat the plant may know more.$"
+
+HoennSeek_Text_JournalPowerPlantStep2::
+	.string "A man in black was seen at MISTY's\nGYM in CERULEAN, and MISTY's away.\lTake a look inside.$"
+
+HoennSeek_Text_JournalPowerPlantStep3::
+	.string "A ROCKET ran out of MISTY's GYM\nand headed north, over NUGGET\lBRIDGE to ROUTE 24.$"
+
+HoennSeek_Text_JournalPowerPlantStep4::
+	.string "The ROCKET on ROUTE 24 says he hid\nthe part in the water in the\lmiddle of MISTY's GYM.$"
+
+HoennSeek_Text_JournalPowerPlantStep5::
+	.string "You found the MACHINE PART in\nMISTY's GYM. Take it back to the\lMANAGER at the POWER PLANT.$"
 
 HoennSeek_Text_JournalJennyLookoutHint::
 	.string "Who kept watch?$"
@@ -692,13 +719,13 @@ HoennSeek_Text_JournalJennyLookoutTitle::
 	.string "Case: lookout$"
 
 HoennSeek_Text_JournalJennyLookoutRumor::
-	.string "OFFICER JENNY in CERULEAN says the\nPOWER PLANT thief had a lookout on\lROUTE 25's cape. An executive, by\lthe sound of it.$"
+	.string "OFFICER JENNY in CERULEAN says\nsomeone kept MISTY away from her\lGYM so the part could be hidden\lthere. He's back on ROUTE\l25's cape.$"
 
 HoennSeek_Text_JournalJennyLookoutFoundText::
-	.string "PROTON, posted on ROUTE 25's cape.\nThe part was a job for cash, and\lhe got away in smoke.$"
+	.string "PROTON, out of uniform, kept MISTY\nhunting a LAPRAS that never was.\lARCHER wanted the MAGNET\lTRAIN stopped.$"
 
 HoennSeek_Text_JournalJennyLookoutStep1::
-	.string "You beat the lookout on ROUTE 25's\ncape. He says PETREL thinks the\lboss will be back. Tell OFFICER\lJENNY in CERULEAN.$"
+	.string "You beat PROTON on ROUTE 25's\ncape. ARCHER wanted the MAGNET\lTRAIN stopped. Tell OFFICER JENNY\lin CERULEAN.$"
 
 HoennSeek_Text_JournalJennyBackRoomHint::
 	.string "Who's the janitor?$"
@@ -752,13 +779,25 @@ HoennSeek_Text_JournalBulbasaurGardenTitle::
 	.string "BULBASAUR's garden$"
 
 HoennSeek_Text_JournalBulbasaurGardenRumor::
-	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape's overlook.$"
+	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape.$"
 
 HoennSeek_Text_JournalBulbasaurGardenFoundText::
-	.string "A whole garden of BULBASAUR, and\nthree of them blooming into\lIVYSAUR at once.$"
+	.string "The runt of the garden's\nBULBASAUR. A BERRY, a PROTEIN and\la MIRACLE SEED later, it came\lalong with you.$"
 
 HoennSeek_Text_JournalBulbasaurGardenWhen::
 	.string "In the morning.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep1::
+	.string "The runt BULBASAUR couldn't evolve\nwith the others. Bring it an ORAN\lor SITRUS BERRY some morning.\lCERULEAN's berry farmer\lgrows them.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep2::
+	.string "The runt ate your BERRY. Next it\nneeds strength: a PROTEIN, sold at\lGOLDENROD's DEPT. STORE. One gift\la morning.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep3::
+	.string "The runt is getting strong! Last,\nit wants a MIRACLE SEED.\lVIRIDIAN's herbalist gives one\laway on SATURDAYS.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep4::
+	.string "The runt trusts you now. Make room\nin your party and talk to it in\lthe garden.$"
 
 HoennSeek_Text_JournalCharmanderRainHint::
 	.string "A flame in rain?$"
@@ -785,16 +824,28 @@ HoennSeek_Text_JournalSquirtleSquadRumor::
 	.string "A gang of SQUIRTLE plays by ROUTE\n6's pond, mornings and days. Their\lleader wears sunglasses!$"
 
 HoennSeek_Text_JournalSquirtleSquadFoundText::
-	.string "The SQUIRTLE SQUAD's pitfall,\ntheir hideout, and a night fire in\lVERMILION that they put out.$"
+	.string "The SQUIRTLE SQUAD's pitfall, a\nsick friend, VERMILION's medicine,\land the garden where their pit\lused to be.$"
 
 HoennSeek_Text_JournalSquirtleSquadWhen::
-	.string "In the morning, by day or\nat night.$"
+	.string "In the morning or by day.$"
 
 HoennSeek_Text_JournalSquirtleSquadStep1::
-	.string "You met the SQUIRTLE SQUAD in\ntheir hideout under ROUTE 6. At\lnight, they turn up in VERMILION.$"
+	.string "You fell into the SQUIRTLE SQUAD's\nhideout under ROUTE 6. Their pit\lis still open by the pond.$"
 
 HoennSeek_Text_JournalSquirtleSquadStep2::
-	.string "The SQUAD put out a fire in\nVERMILION! Their leader is still\lthere. Go talk to it.$"
+	.string "One of the SQUAD is sick in the\nhideout. Someone in VERMILION\lmight know what to do.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep3::
+	.string "NURSE JOY in VERMILION can make\nmedicine from BELLOSSOM petals.\lThe lady near the harbor has\la BELLOSSOM.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep4::
+	.string "You have BELLOSSOM petals. Take\nthem to NURSE JOY in VERMILION.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep5::
+	.string "You have the sick SQUIRTLE's\nmedicine. Take it down the pit on\lROUTE 6.$"
+
+HoennSeek_Text_JournalSquirtleSquadStep6::
+	.string "The SQUIRTLE you healed is waiting\nfor you in the SQUAD's garden on\lROUTE 6.$"
 
 HoennSeek_Text_JournalGengarShadowHint::
 	.string "A grinning shadow?$"

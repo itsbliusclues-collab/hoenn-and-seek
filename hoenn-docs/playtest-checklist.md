@@ -246,19 +246,21 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 - [ ] The garden in the morning: the ceremony (three Ivysaur), the hider joins you holding an Everstone. Later mornings: no ceremony, Ivysaur there. Day, evening, night: empty.
 - [ ] Charmander at Nugget Bridge in the evening and at night (raining), not by day. Saying NO leaves it there; YES takes you to the Cerulean Pokémon Center.
 - [ ] Charmander in a real party slot: Lv 5, max friendship (check with the friendship rater in Olivine).
-- [ ] DAMIAN (was RYDER) outside the Cerulean Gym on your next visit; win, then he's gone. Lose: he's still there.
+- [ ] DAMIAN (was RYDER) outside the Cerulean Gym after he claims Charmander at the Center; win, then he's gone. Lose: he's still there. (Since Dec 11: see the section at the end.)
 - [ ] May's call after either one joins (needs her number from Birch).
 - [ ] Save and reload mid-chain (after shielding Charmander, before the nurse scene).
 
-## 2.0 part 17 — Kanto starters B (Squirtle Squad)
-- [ ] Route 6 by day (mornings and days): four Squirtle on the grass south of the pond; walking up the path east of the pond (or talking to the one in sunglasses) drops you through a pitfall into their hideout. Evenings and nights: nobody there, no pitfall.
-- [ ] The hideout: the meeting plays once; the ladder takes you back to Route 6 by the pond.
-- [ ] Vermilion at night after the hideout: the fire scene on the main street (smoke, the Squad, water), then the leader joins you. By day, or before the hideout, nothing happens.
-- [ ] The leader in a real party slot: Lv 5 Squirtle holding Black Glasses.
-- [ ] With party and boxes full: the leader stays at the house, and the Squad is back there on later nights until it can join.
-- [ ] After it joins: three Squirtle back by the pond by day; the officer's last line.
-- [ ] May's call if the Squirtle is your first Kanto starter from these events (needs her number from Birch).
-- [ ] Save and reload in the hideout and right after the fire.
+## 2.0 part 17 — Kanto starters B (Squirtle Squad), reworked Dec 11 2026 (Aidan)
+- [ ] Route 6 by day: the squad by the pond (the leader in sunglasses) and a pile of leaves on the path at (39,26). Walking onto it drops you into the hideout (emulator-tested). Evenings and nights: nobody there.
+- [ ] After the first fall the pile is an open hole; stepping on it drops you again (emulator-tested). The second fall: the leader shows you the sick SQUIRTLE.
+- [ ] VERMILION: NURSE JOY asks for BELLOSSOM petals, the lady in House 2 gives them, NURSE JOY makes the medicine (each then her usual heal). Emulator-tested.
+- [ ] The medicine in the hideout: the fever breaks, everyone climbs out, the townspeople are waiting on Route 6, the promise, the seeds, the healed one joins (Lv 5, MYSTIC WATER). Emulator-tested with a full party (it went to the PC).
+- [ ] With OFFICER JENNY's KANTO case open (tracker 1–3), she stands with the townspeople. Not emulator-tested.
+- [ ] Party and boxes full: the healed one waits by the bed and joins when you talk to it later. Not emulator-tested.
+- [ ] The garden (Route 6's own blue flowers over the whole strip south of the pond) appears as the homecoming ends and is walkable, including the old hole tile (emulator-tested); the squad tends it by day and sleeps in a huddle in the flowers in the evening and at night (emulator-tested: snore lines, the waiting healed one still joins).
+- [ ] With a SQUIRTLE, WARTORTLE or BLASTOISE following, each squirtle has its own line (emulator-tested all three, with a rewritten lead). With the healed one itself following: its friends greet it (not emulator-tested).
+- [ ] A save from before the rework that already had the leader: Route 6 shows the garden (emulator-tested with the flag poked).
+- [ ] May's call text, the journal's two entries and JENNY's SQUIRTLE case texts read right.
 
 ## 2.0 part 18 — Species events A (Route 102, Kiyo, Scizor)
 - [ ] Route 102 mornings: the Swampert and two Mudkip in the pond; walking toward the bank plays the practice, the dive and a rain shower. Not twice in a morning, nobody there after 10 AM.
@@ -332,7 +334,7 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 ## 2.0 part 17r-a (review fixes)
 - Cross the Tidal Strait before getting Mudkip and May's number: May's strait call should never ring afterwards.
 - Get Mudkip through the strait, then walk into Slateport harbor: no greeting, and the aide isn't there.
-- Talk to the Squirtle leader after the fire, now that the camera comes back (it should join).
+- (Obsolete since the Dec 11 2026 rework: no fire scene.) Talk to the Squirtle leader after the fire, now that the camera comes back (it should join).
 
 ## 2.0 part 17r-c (starter changes)
 - Early Johto (no badges): the Route 46 meadow, the Burned Tower at night and Lake of Rage by day all play.
@@ -665,8 +667,8 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Long texts:** read the longest rumors and found texts (the SEAFOAM titans, the Unown sanctum) and check none run past the box.
 - [ ] **Old saves:** a save made with the 2.1-05/06 build that has the JOURNAL key item still shows the button (same flag); the item just sits in the bag doing nothing. Fine for testers only.
 
-### 2.1-13 (friend trainers' sprites, still placeholders)
-- [ ] **Look:** Bridgette (Route 111), Aidan (Route 119) and Brock (Route 115) walk and turn with their own sprites, and their battle pics slide in. These are 2.1-01's repaints; swap in Bryan's real designs before 2.1 ships (`tools/hoenn/install_friend_sprites.py`).
+### 2.1-13 (friend trainers' sprites; real art since Dec 9)
+- [ ] **Look (Dec 9):** Bridgette (Lilycove (28,7)), Aidan (Route 119) and Brock (Route 115) now use Pixels by Ejay's commissioned trainer pics and overworlds drawn from them. Checked in the emulator standing still and in each battle intro; on a real playthrough, watch them walk and turn (the cruise moves one aboard on weekends) and look for stray pixels in the walking frames. Bridgette's beanie was redrawn the same day (Aidan: a round mustard beanie flush with her head, ribbed cuff); check it reads as a beanie in every direction. AIDAN's trainer pic was replaced on Dec 10 with the artist's updated file (his hair shows under the helmet); his overworld is unchanged (Aidan).
 - [ ] **Colours by night:** each sprite has its own palette; check none looks off under the day/night tint.
 
 ### 2.1-16 (ETHAN or LYRA in person)
@@ -1121,7 +1123,7 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 
 ## 2.3 P11b: OFFICER JENNY's KANTO cases (Dec 5)
 - [ ] VERMILION: the main-street officer is JENNY; before her brief and while you're on the SQUIRTLE case she still gives the SQUAD hints, and the SQUAD done before she asks gets her "already" line.
-- [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON on ROUTE 25's cape (100,14) battles with 6 and is gone after her report.
+- [ ] CERULEAN (35,8): the wait line until the MACHINE PART is back; PROTON in the tall grass west of NUGGET BRIDGE (ROUTE 24 (9,13), since Dec 11) battles with 6 and is gone after her report.
 - [ ] CELADON (35,25): PETREL's "janitor" is in the GAME CORNER alley only at night (41,16), not by day; 5 Pokémon.
 - [ ] LAVENDER (27,8): the GENGAR chase done before or after her brief.
 - [ ] VIRIDIAN (45,17): NO lets you leave; YES runs all four fights back to back from the GYM's side door (grunt pair, lone grunt with 6, PROTON + PETREL, ARCHER with 6 while JENNY's ARCANINE fights ARIANA's ARBOK beside you). Lose in the middle, come back, and it starts again from the grunt pair with nobody left standing in the street.
@@ -1168,6 +1170,69 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## PC TAKE ITEM and the bag limit (Dec 11, Aidan)
+- [ ] In the PC (MOVE POKéMON, DEPOSIT and WITHDRAW), a Pokémon holding an item shows TAKE ITEM; it puts the item in the BAG and the Pokémon's data panel stops showing it (emulator: a boxed and a party MACHAMP's LEFTOVERS).
+- [ ] TAKE ITEM doesn't show for an Egg, a Pokémon holding MAIL, or while you're carrying a Pokémon on the cursor.
+- [ ] With that item already at ×999, TAKE ITEM says "The BAG is full." and the Pokémon keeps it (emulator-tested).
+- [ ] A held-item form (ARCEUS with a plate, GIRATINA with the GRISEOUS ORB) changes back when TAKE ITEM removes the item, in the box icon and the data panel.
+- [ ] Buy more than 99 of something at a mart (the "How many?" counter goes to 999 if you can pay) and the bag shows the stack as ×100+.
+
+## Doubled pets (Dec 11, Aidan)
+- [ ] CELADON's man with POLIWRATH, CERULEAN's beauty with SLOWBRO, SAFFRON's woman with VULPIX, OLIVINE's sailor with MACHOKE and FALLARBOR's girl with AZURILL each have one Pokémon now (emulator-checked by day). Any other person in a town with two Pokémon next to them?
+- [ ] OFFICER JENNY in CELADON (her KANTO case there) and OLIVINE (her JOHTO case) now has her GROWLITHE beside her; when she reports and walks off, it follows her (not seen in the emulator: her case progress hides her).
+
+## CHARMANDER has to be won from DAMIAN (Dec 11, Aidan)
+Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and leaving, the Center quiet on the next visit, losing (white out, no CHARMANDER, he's still at the GYM), the rematch win (it runs out of the Center and joins, to the PC with a full party), and a win with no room (the nurse hands it over on your next visit). Pictures: `hoenn-2.3/charmander-damian/`.
+- [ ] Does DAMIAN's walk-in read well? He stops right behind you and you turn to face him.
+- [ ] A real loss (not a forfeit): with a weak team, lose to him and check you can come back and win.
+- [ ] Party and all BOXES full when you beat him: the "it'll wait at the CENTER" line, then make room and walk into the Center.
+- [ ] Save and reload while he has claimed it (he's still at the GYM, the nurse still has it).
+- [ ] A save from before this change that already has CHARMANDER (old state 2, not yet beaten DAMIAN): he's still at the GYM as before, and beating him gives no second CHARMANDER.
+
+## Kanto interiors review (Dec 10, Aidan; `2.3-doorless-buildings.md` "Kanto review")
+- [ ] Every Kanto staircase stands against the right wall; stairs still go up (stand on the mat, press RIGHT) and down (LEFT) in the SILPH annex, the psychic school and the MAGNET TRAIN staff house. Before/afters: `hoenn-2.3/kanto-interiors-review/` in project files.
+- [ ] Nothing sits on the floor that belongs on a desk or a wall: SILPH annex terminals, CERULEAN field station PCs, CELADON dorm desks, SAFFRON doll bookcases. Tick each building off on its sheet.
+- [ ] You can't walk onto the new desks, tables, terminals, the reception counter or the bookcases; the round cushions and yellow stools are walkable, as in HnS's own SILPH rooms. Does that feel OK?
+- [ ] MAGNET TRAIN staff 1F: talk to the clerk across the counter (from the right of the PC).
+- [ ] Follow-up: VIRIDIAN herbalist, walk round both sides of the table to her; MAGNET TRAIN 2F kitchen and the berry farmer's plants look whole.
+
+## BULBASAUR's garden, the runt (Dec 11, Aidan; PR into `hoenn`)
+- [ ] The garden's ring of trees has whole trees with pointed tops all round, and the forest keeps going past the screen edge (emulator-checked at five spots).
+- [ ] First morning: three BULBASAUR evolve, the smallest one in the middle glows and fizzles, then walks off to the east edge (16,11).
+- [ ] Bring it an ORAN or SITRUS BERRY, then a PROTEIN (GOLDENROD DEPT. STORE 4F), then a MIRACLE SEED (ROUTE 32's gift, VIRIDIAN's herbalist on Saturdays, ROUTE 21's islet), one a morning; the same morning it says to come back tomorrow (emulator-tested with poked items).
+- [ ] After the seed the VENUSAUR nods (it's off screen from the runt's spot) and the runt joins at Lv 5 holding the MIRACLE SEED with full friendship; it can evolve.
+- [ ] A save that saw the old ceremony: the runt wants its BERRY (emulator-tested).
+- [ ] The journal's BULBASAUR entry follows each step; BILL's grandpa has a line about the runt.
+
+## Classic Safari Zones (Dec 10, Aidan; `safari-rework.md`)
+- [ ] FUCHSIA's Safari gate: the WARDEN welcomes you once (POKéBLOCK CASE if you have none), every area is open with no fee; an old save with SAFARI LEVELS 1–3 opens fully on the next entry.
+- [ ] Each area has only Kanto species; CHANSEY, KANGASKHAN, SCYTHER, PINSIR and TAUROS turn up, the KANGASKHAN baby and the TAUROS stampede still work.
+- [ ] MOUNTAIN's two cave mouths need ROCK SMASH; the BEACH clearing's CUT tree leads to a MOON STONE; the CAVE pool's steps up onto the rim, two ROCK SMASH rocks on the ledge, then SURF to a KING'S ROCK (emulator-tested). Check the steps read as steps.
+- [ ] BAOBA (Johto gate): show him a Pokémon from each Kanto area; each report gives a keepsake, the last one ends the quest.
+- [ ] STEVEN's house in MOSSDEEP: once Kanto champion, the letter gives the EON TICKET; the Southern Island trip still works.
+- [ ] BELDUM is wild in METEOR FALLS' STEVEN's CAVE (8 %).
+- [ ] CHANSEY, TAUROS and KANGASKHAN never appear outside the Kanto Safari (Routes 12–15, 38, 39, 47, 48, Rock Tunnel 1F, Union Cave B2F, Poni Island); CHANSEY turns up in the BRUSH, TAUROS on the BEACH.
+- [ ] GIRAFARIG, GLIGAR, PHANPY and STANTLER only in the Johto Safari (not on Routes 37, 42, 43, 45, 46, 48, 49, 50 or the Sinjoh Ruins).
+- [ ] Johto Safari: no ENGINEERS; LOW_MID's west exit needs ROCK SMASH, its east exit and TOP_MID's south path need CUT (emulator-tested). Rare Johto species (ELEKID, MAGBY, TYROGUE, SMOOCHUM, MISDREAVUS, WOBBUFFET, SKARMORY, MANTINE) show up; no CHANSEY/SCYTHER/DRATINI there.
+
+## CERULEAN rework (Dec 11, Aidan; `2.3-jenny.md`)
+- [ ] After VERMILION's SQUIRTLE report, JENNY walks north and is gone only once she's off screen.
+- [ ] CERULEAN GYM's statue and the GYM sign have MISTY's note while she's away; the fisher says where she went.
+- [ ] ROUTE 9 POKéMON CENTER engineers point you down the river to the POWER PLANT.
+- [ ] POWER PLANT: JENNY is there (not the officer) if you reported VERMILION's case first; her scene after the MANAGER, from either side of the aisle; she walks out. Visiting before VERMILION's case gives the officer's version.
+- [ ] JENNY's CERULEAN wait line changes at each step (GYM empty, grunt went north, search the pool, take it back, check on MISTY).
+- [ ] ROUTE 25's cape: MISTY and the man are there before the part is found; after, the man runs and MISTY's new lines play, then her GYM opens as before.
+- [ ] Journal: POWER PLANT entry appears after JENNY mentions it and tracks each step.
+- [ ] ROUTE 24: PROTON stands in the clearing west of NUGGET BRIDGE (9,13); reach him by walking down from ROUTE 25 through the tall grass and by SURF from the bridge.
+- [ ] VERMILION: with the part back and MISTY home before you report the SQUIRTLE case, JENNY's move line says you did it all without her.
+
+## Map fit: Johto and Kanto routes resized (Dec 11, Brock; CLAUDE.md "Map fit")
+- [ ] Walk or surf the resized routes end to end and look for anything that looks copied or stretched: Cherrygrove, Routes 5, 6, 8, 10, 11, 12, 17, 18, 19, 20, 21, 29, 33, 36, 42, 44 and Vermilion's port (every edge was crossed in the emulator, the middles only seen in renders).
+- [ ] Route 29's catching demo with ETHAN or LYRA (the route is 8 tiles wider; the triggers and the grass didn't move).
+- [ ] TRAINER HILL: go through the ROUTE 40 gate both ways (the courtyard is reached through the gate now, not a map edge).
+- [ ] Route 21's TANGELA vines move aside in the morning (Route 21 is 26 rows longer; they moved 4 rows down).
+- [ ] The base spots on Routes 29 and 42 (both moved with their routes) still open with SECRET POWER.
 
 ## Dialogue pass (Dec 7, `dialogue-pass.md`)
 - [ ] Read a few PANGEA vignettes in each biome: each line should fit the Pokémon in front of you (202 were rewritten).

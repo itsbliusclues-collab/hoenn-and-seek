@@ -26,7 +26,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route10_PowerPlantEntrance_EventScript_Cop",
-      "flag": "0"
+      "flag": "FLAG_TEMP_2"
     },
     {
       "local_id": "LOCALID_POWERPLANT_ENGINEER",
@@ -93,6 +93,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route10_PowerPlantEntrance_EventScript_Lorenzo",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOENN_POWERPLANT_JENNY",
+      "graphics_id": "OBJ_EVENT_GFX_OFFICER_JENNY",
+      "x": 3,
+      "y": 18,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PowerPlantJenny",
+      "flag": "FLAG_TEMP_1"
     }
   ],
   "warp_events": [
@@ -120,6 +134,15 @@
       "var": "VAR_KANTO_ROCKET_STORY_STATE",
       "var_value": "1",
       "script": "Route10_PowerPlantEntrance_Trigger_Cop"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_KANTO_ROCKET_STORY_STATE",
+      "var_value": "1",
+      "script": "HoennSeek_EventScript_PowerPlantTriggerEast"
     }
   ],
   "bg_events": [],

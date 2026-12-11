@@ -36,6 +36,7 @@
 #include "constants/field_weather.h"
 #include "constants/flags.h"
 #include "constants/hoenn_phone.h"
+#include "constants/hoenn_squad_tiles.h"
 #include "constants/follower_npc.h"
 #include "constants/frontier_util.h"
 #include "constants/game_stat.h"
@@ -1176,8 +1177,10 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_chains_23.inc" @ Hoenn & Seek 2.3 P9: more weekend chains
 	.include "data/scripts/hoenn_bases_23.inc" @ Hoenn & Seek 2.3 P2a: secret bases start in GOLDENROD
 	.include "data/scripts/hoenn_221.inc" @ Hoenn & Seek 2.2.1: Brock's v2.2 playtest fixes (trade-evolution rewards)
+	.include "data/scripts/hoenn_safari_classic.inc" @ Hoenn & Seek 2.3: the classic Safari Zones (Dec 10)
 	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
+	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 

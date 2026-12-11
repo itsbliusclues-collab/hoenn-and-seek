@@ -16,11 +16,17 @@ a = hl_room(10, 10, door=4, style='wood', wall_items=[(0, 'shelf'), (2, 'picture
 npc(a, 3, 7, "swim coach"); npc(a, 8, 6, "Psyduck", PET); npc(a, 1, 1, "trophies", ITEM)
 CA = building('CeruleanCity_hns', (46, 17, 4, 4), "Cerulean A  Swim coach (house by the east trees)", "Misty's old swim coach; tips about Water types and Seafoam. Cerulean houses keep the town's existing look.", [("1F", a)])
 a = hl_room(12, 10, door=4, wall_items=[(0, 'shelf'), (2, 'fridge'), (3, 'picture'), (6, 'window'), (9, 'drawers')], table=(3, 3))
-P(a, 1, 3, 87); P(a, 10, 3, 87); P(a, 10, 4, 87)            # berry plants in pots
+# Kanto review (Dec 10): the berry pots were scattered over the floor; now planters along the
+# right wall, above the corner plant. Review 2 (Aidan: cut off): whole potted plants (pot + leaves).
+for y in (3, 5): S(a, 11, y, 'HL', [[245], [253]])
 npc(a, 2, 7, "berry farmer"); npc(a, 10, 7, "Oddish", PET); npc(a, 1, 1, "berry jars", ITEM)
 CB = building('CeruleanCity_hns', (28, 37, 5, 4), "Cerulean B  Berry farmer (south pair, left)", "Grows berries on Route 24/25; gives one a day.", [("1F", a)])
 a = hl_room(17, 10, door=8, style='wood', wall_items=[(0, 'shelf'), (2, 'cabinet'), (3, 'picture'), (6, 'window'), (13, 'shelf'), (15, 'desk'), (16, 'cabinet')], table=(1, 3))
-P(a, 9, 2, 117, 118); P(a, 11, 2, 117, 118)                # monitoring desks against the wall
+# Kanto review (Dec 10): the monitors were only the middle row of Elm's lab PC desk, so they
+# stood on the floor. Now the whole desk (monitor top, PC, desk legs) against the back wall, as
+# in Elm's lab, and the lab's green table for the charts.
+LAB_PC = [[None, 110], [117, 118], [645, 646]]   # 105 above the monitor is only Elm's lab wall
+S(a, 9, 0, 'HL', LAB_PC, 't'); S(a, 11, 0, 'HL', LAB_PC, 't'); S(a, 9, 5, 'HL', [[680, 681, 682], [688, 689, 690]], 't')
 npc(a, 4, 7, "researcher"); npc(a, 10, 3, "assistant"); npc(a, 14, 5, "hint")
 CC = building('CeruleanCity_hns', (33, 37, 7, 4), "Cerulean C  Cerulean Cave field station (south pair, right)", "Wide house, 7 tiles across -> 17 wide. Researchers watching the cave: rumors about what lives at the bottom.", [("1F", a)])
 
@@ -39,8 +45,9 @@ VE = building('VermilionCity_hns', (36, 1, 4, 4), "Vermilion  Sailors' bunkhouse
 # flower boxes along the walls, potted plants, the shop's counter table.
 a = flower_room(10, 10, door=5)
 S(a, 3, 4, 'DAY', [[669, 670, 671], [677, 678, 679]])          # the herbalist's work table
-S(a, 6, 6, 'DAY', [[828, 830, 831], [822, 823, 822]])          # herb boxes
-npc(a, 4, 3, "herbalist"); npc(a, 2, 6, "Bellsprout", PET); npc(a, 1, 1, "herbs", ITEM)
+S(a, 1, 6, 'DAY', [[814, 815, 815], [828, 830, 831], [822, 823, 822]])          # herb boxes; review 2 (Aidan): a row lower, so row 6 is a path to the table's left side; their
+# flowers' tops (814/815, walkable, as in Goldenrod's shop) on the row above
+npc(a, 4, 3, "herbalist"); npc(a, 8, 6, "Bellsprout", PET); npc(a, 1, 1, "herbs", ITEM)
 VI = building('ViridianCity_hns', (31, 6, 4, 4), "Viridian  Herbalist (green roof, north)", "Flower boxes outside, so the Fan Club's soft tiles and lots of plants. Sells/gives healing herbs; Viridian Forest hints.", [("1F", a)])
 
 # ---------------- Celadon: four blocks -> Celadon Mansion look ----------------
@@ -52,11 +59,11 @@ def cel(purpose_npcs, wall_items, props):
     props(r); return r
 def p1(r): S(r, 3, 4, 'CELA', CEL_TABLE)                                       # perfumer: tasting table
 def p2(r): [P(r, x, y, 153, 154) for x in (2, 6) for y in (5, 6)]; P(r, 4, 8, 153, 154)   # stock: crates
-def p3(r): S(r, 1, 5, 'CELA', CEL_DESK[1:]); S(r, 6, 5, 'CELA', CEL_DESK[1:])        # dorm: two desks
+def p3(r): S(r, 0, 5, 'CELA', CEL_DESK); S(r, 4, 5, 'CELA', CEL_DESK)   # dorm: two whole desks, as in the mansion's 2F office (Kanto review: their monitors were cut off)
 def p4(r): S(r, 3, 4, 'CELA', CEL_TABLE)                                       # art student: work table
 C1 = building('CeladonCity_hns', (44, 15, 4, 5), "Celadon 1  Perfume maker", "Celadon Mansion tiles (white walls, blue carpet). 4 x 5 outside -> 10 x 12. Gives a sample that's a hint about Erika's gym.", [("1F", cel([(7, 6, "perfumer"), (2, 9, "hint")], [(1, 'glass'), (3, 'glass'), (6, 'window'), (7, 'picture')], p1))])
 C2 = building('CeladonCity_hns', (48, 15, 4, 5), "Celadon 2  Department Store stock house", "Boxes and shelves overflowing from the store; a worker swaps a rare item weekly.", [("1F", cel([(5, 4, "stock clerk"), (7, 9, "hint")], [(1, 'shelf'), (3, 'shelf'), (6, 'shelf'), (8, 'tv')], p2))])
-C3 = building('CeladonCity_hns', (44, 25, 4, 5), "Celadon 3  Game Corner staff dorm", "Off-shift Game Corner workers; one talks about the old Rocket hideout.", [("1F", cel([(4, 6, "dealer"), (7, 9, "hint")], [(1, 'window'), (3, 'sofa'), (7, 'tv'), (8, 'window')], p3))])
+C3 = building('CeladonCity_hns', (44, 25, 4, 5), "Celadon 3  Game Corner staff dorm", "Off-shift Game Corner workers; one talks about the old Rocket hideout.", [("1F", cel([(3, 8, "dealer"), (7, 9, "hint")], [(1, 'window'), (3, 'sofa'), (7, 'tv'), (8, 'window')], p3))])
 C4 = building('CeladonCity_hns', (48, 25, 4, 5), "Celadon 4  Art student's flat", "Paintings on the wall; the student wants to see a certain Pokémon (Smeargle tie-in).", [("1F", cel([(7, 5, "artist"), (2, 6, "Smeargle", PET)], [(1, 'picture'), (4, 'picture'), (7, 'picture')], p4))])
 
 for nm, ims, hdr in [("kanto", [CA, CB, CC, VE, VI, C1, C2, C3, C4], ("Kanto: Cerulean, Vermilion, Viridian, Celadon (2.3 P3 mockup, batch 3a)",

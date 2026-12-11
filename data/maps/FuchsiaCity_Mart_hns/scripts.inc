@@ -10,8 +10,8 @@ FuchsiaCity_Mart_EventScript_Woman::
 	end
 
 FuchsiaMart_Text_Fisher:
-	.string "The old SAFARI ZONE had way better\n"
-	.string "souvenirs...$"
+	.string "The SAFARI ZONE's souvenirs are\n"
+	.string "back to the old ones. Much better!$"
 
 FuchsiaMart_Text_CooltrainerF:
 	.string "The old SAFARI ZONE WARDEN's \n"
