@@ -274,8 +274,8 @@
     {
       "name": "ROUTE27_STAIRS",
       "map": "Route27_hns",
-      "x": 156,
-      "y": 25,
+      "x": 147,
+      "y": 22,
       "entrance": "NBT_ROCK",
       "group": "BROWN_CAVE1",
       "variant": 5
@@ -388,9 +388,9 @@
     {
       "name": "ROUTE44",
       "map": "Route44_hns",
-      "x": 2,
-      "y": 12,
-      "grounds": ["0x01", "0x00", "0x01", "0x00"],
+      "x": 9,
+      "y": 15,
+      "grounds": ["0x00", "0x01", "0x00", "0x01"],
       "entrance": "CIANWOOD_TREE",
       "group": "SHRUB1",
       "variant": 7

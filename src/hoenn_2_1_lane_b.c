@@ -98,6 +98,7 @@ void HoennUpdateLeaderWeekends(void)
     HoennUpdateFestivals(); // 2.3 P6: today's festivals are out
     HoennUpdateCruise(); // 2.3 P17: the S.S. TIDAL is in on weekends (src/hoenn_cruise.c)
     HoennUpdateJenny();     // 2.3 P11: OFFICER JENNY is in her current city
+    HoennStarterWatchedFixup(); // Dec 9: your own starter's scene ticks its journal entry
 }
 
 // TRUE while any leader is at their weekend spot (May's call).

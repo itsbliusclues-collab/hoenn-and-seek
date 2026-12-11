@@ -64,3 +64,17 @@ u16 HoennSpeciesDueCall(void)
 }
 
 #endif // IS_HNS
+
+// Dec 9 (Bryan): the Johto starter scene for the species you picked is
+// watch-only, so it never set its DONE flag and its journal entry stayed
+// unticked. Once you've watched it (the SCENE flag), the DONE flag goes on.
+// Runs on every map load, so saves that already watched it catch up too.
+void HoennStarterWatchedFixup(void)
+{
+    static const u16 sScene[] = {FLAG_HOENN_CHIKORITA_SCENE, FLAG_HOENN_CYNDAQUIL_SCENE, FLAG_HOENN_TOTODILE_SCENE};
+    static const u16 sDone[] = {FLAG_HOENN_CHIKORITA_DONE, FLAG_HOENN_CYNDAQUIL_DONE, FLAG_HOENN_TOTODILE_DONE};
+    u32 starter = VarGet(VAR_STARTER_MON);
+
+    if (starter < ARRAY_COUNT(sScene) && FlagGet(sScene[starter]) && !FlagGet(sDone[starter]))
+        FlagSet(sDone[starter]);
+}

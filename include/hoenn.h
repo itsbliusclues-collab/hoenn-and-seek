@@ -131,6 +131,7 @@ void HoennRespawnRoamerBattleEnded(u32 roamerIndex);
 void HoennRespawnNewDay(void);
 // 2.3 P11: OFFICER JENNY's city cases (src/hoenn_jenny.c)
 void HoennUpdateJenny(void);
+void HoennStarterWatchedFixup(void);
 bool32 HoennJennyCallDue(void);
 void HoennSeek_JennyText(struct ScriptContext *ctx); // callnative
 void HoennRyanMet(void); // special
