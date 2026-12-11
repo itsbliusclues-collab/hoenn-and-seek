@@ -10,8 +10,11 @@ state (data/scripts/hoenn_kanto_starters.inc):
   LEAVES       a suspicious pile of leaves over the pit (before your first fall)
   HOLE         the open pit (MB_MT_PYRE_HOLE: step on it and you fall, like
                DUNSPARCE's burrow holes; a warp event shares the tile)
-  BED_*        the garden's flower bed, a row of soil with a left end, middles
-               and a right end, in SPROUT (the day it's planted), RED and WHITE
+
+The garden itself (Aidan, Dec 11) is Route 6's own blue flowers, the primary
+metatile by the north gate (FLOWERS, 0x004, animated, walkable), over the whole
+grass strip south of the pond; the header names it so scripts don't use a bare
+number. Dec 11's first garden (a row of drawn soil beds) is gone.
 
 Every block is a new metatile appended to Vermilion's secondary tileset
 (gTileset_Vermilion_Hns, which Route 6 uses): the bottom layer is Route 6's
@@ -97,87 +100,16 @@ LEAVES = [
     "................",
 ]
 
-# Beds, palette 2: S 197 172 139 soil lip, s 156 123 98 soil, k 65 74 106 shadow,
-# g 115 205 164 leaf, y 255 205 139 centre, r/R 222 106 98 / 205 82 74 petals,
-# w/W 246 246 255 / 205 222 238 petals.
-BED_LEFT_END = [
-    "................",
-    "....SSSSSSSSSSSS",
-    "..SSssssssssssss",
-    ".Sssssssssssssss",
-    ".sssssssssssssss",
-    "Ssssssssssssssss",
-    "ssssssssssssssss",
-    "ssssssssssssssss",
-    "ssssssssssssssss",
-    "ssssssssssssssss",
-    "ssssssssssssssss",
-    ".sssssssssssssss",
-    ".ksssssssssssss",
-    "..kkssssssssssss",
-    "....kkkkkkkkkkkk",
-    "................",
-]
-BED_MIDDLE = ["................", "SSSSSSSSSSSSSSSS"] + ["ssssssssssssssss"] * 12 + [
-    "kkkkkkkkkkkkkkkk", "................"]
-
-
-def pad16(rows):
-    return [(r + "s" * 16)[:16] if r.startswith(("S", "s", ".", "k")) and len(r) < 16 else r for r in rows]
-
-
-def mirror(rows):
-    return [r[::-1] for r in rows]
-
-
-def stamp(rows, x, y, pattern):
-    """Draws a small pattern (rows of chars, ' ' = leave) with its top-left at x,y."""
-    rows = [list(r) for r in rows]
-    for dy, line in enumerate(pattern):
-        for dx, ch in enumerate(line):
-            if ch != " " and 0 <= y + dy < 16 and 0 <= x + dx < 16:
-                rows[y + dy][x + dx] = ch
-    return ["".join(r) for r in rows]
-
-
-FLOWER = {
-    "R": [" r r ", "rrYrr", " rRr ", " g g ", "  g  "],
-    "W": [" w w ", "wwYww", " wWw ", " g g ", "  g  "],
-}
-SPROUT = ["     ", "     ", " g g ", "  g  ", "  g  "]
-
-# Flower spots inside a bed block (top-left of the 5x5 pattern), two a block,
-# staggered, so neighbouring blocks line up into one long bed.
-MIDDLE_SPOTS = [(1, 2), (9, 7)]
-LEFT_SPOTS = [(9, 2), (5, 7)]
-
-
-def bed(base, spots, pattern):
-    rows = pad16(base)
-    for x, y in spots:
-        rows = stamp(rows, x, y, pattern)
-    return rows
-
-
-LEFT = pad16(BED_LEFT_END)
-RIGHT = mirror(LEFT)
-RIGHT_SPOTS = [(16 - 3 - x, y) for x, y in LEFT_SPOTS]
-
 PAL0 = {"1": 1, "2": 2, "3": 3, "6": 6, "7": 7}
 PAL1 = {"b": 11, "c": 12, "d": 13, "e": 14, "f": 5}
-PAL2 = {"S": 9, "s": 8, "k": 7, "g": 15, "Y": 10, "r": 12, "R": 13, "w": 1, "W": 2}
+
+FLOWERS = 0x004           # Kanto_General's flower (Route 6's north gate, Pallet...)
+GARDEN = [(x, y) for y in (25, 26) for x in range(29, 40)]   # the squad's garden
 
 # name, palette, legend, art, behavior. Append only: the IDs are used by scripts.
 BLOCKS = [
     ("LEAVES", 0, PAL0, LEAVES, MB_NORMAL),
     ("HOLE", 1, PAL1, HOLE, MB_MT_PYRE_HOLE),
-    ("BED_SPROUT_LEFT", 2, PAL2, bed(LEFT, LEFT_SPOTS, SPROUT), MB_NORMAL),
-    ("BED_SPROUT_MIDDLE", 2, PAL2, bed(BED_MIDDLE, MIDDLE_SPOTS, SPROUT), MB_NORMAL),
-    ("BED_SPROUT_RIGHT", 2, PAL2, bed(RIGHT, RIGHT_SPOTS, SPROUT), MB_NORMAL),
-    ("BED_RED_LEFT", 2, PAL2, bed(LEFT, LEFT_SPOTS, FLOWER["R"]), MB_NORMAL),
-    ("BED_RED_MIDDLE", 2, PAL2, bed(BED_MIDDLE, MIDDLE_SPOTS, FLOWER["R"]), MB_NORMAL),
-    ("BED_WHITE_MIDDLE", 2, PAL2, bed(BED_MIDDLE, MIDDLE_SPOTS, FLOWER["W"]), MB_NORMAL),
-    ("BED_RED_RIGHT", 2, PAL2, bed(RIGHT, RIGHT_SPOTS, FLOWER["R"]), MB_NORMAL),
 ]
 
 # ---- tileset I/O --------------------------------------------------------------
@@ -283,6 +215,7 @@ def generate():
         f.write("#ifndef GUARD_CONSTANTS_HOENN_SQUAD_TILES_H\n#define GUARD_CONSTANTS_HOENN_SQUAD_TILES_H\n\n")
         for name, *_ in BLOCKS:
             f.write("#define METATILE_HOENN_SQUAD_%-18s 0x%03X\n" % (name, ids[name]))
+        f.write("#define METATILE_HOENN_SQUAD_%-18s 0x%03X // Kanto_General's own flower\n" % ("FLOWERS", FLOWERS))
         f.write("\n#endif // GUARD_CONSTANTS_HOENN_SQUAD_TILES_H\n")
     return ids
 
@@ -313,17 +246,13 @@ def mockups(ids, out_dir):
         return sheet.crop((f * 32, 0, f * 32 + 32, 32))
 
     G = ids
-    garden_row = [G["BED_RED_LEFT"]] + [G["BED_RED_MIDDLE"], G["BED_WHITE_MIDDLE"]] * 3 + [G["BED_RED_RIGHT"]]
-    sprout_row = [G["BED_SPROUT_LEFT"]] + [G["BED_SPROUT_MIDDLE"]] * 6 + [G["BED_SPROUT_RIGHT"]]
     # (title, {(x,y): metatile}, [(x, y, sheet, frame)])
     squad_before = [(31, 26, "lead", 0), (33, 25, "sq", 0), (35, 26, "sq", 0), (37, 25, "sq", 0)]
-    squad_garden = [(30, 25, "lead", 0), (34, 25, "sq", 0), (37, 25, "sq", 4), (32, 25, "sq", 0)]
     states = [
         ("1_now", {}, [(31, 26, "sq", 0), (33, 25, "sq", 0), (35, 26, "sq", 0), (37, 25, "sq", 0)]),
         ("2_leaf_pile", {(39, 26): G["LEAVES"]}, squad_before),
         ("3_open_hole", {(39, 26): G["HOLE"]}, []),
-        ("4_garden_planted", {(32 + i, 26): m for i, m in enumerate(sprout_row)}, squad_garden),
-        ("5_garden_in_bloom", {(32 + i, 26): m for i, m in enumerate(garden_row)}, squad_garden),
+        ("4_garden", {xy: FLOWERS for xy in GARDEN}, squad_before),
     ]
     X0, Y0, X1, Y1 = 25, 20, 46, 31
     tmp = os.path.join(out_dir, "_route6.bin")
@@ -345,7 +274,7 @@ def mockups(ids, out_dir):
     # one sheet with every state, labelled
     from PIL import ImageDraw
     w, h = shots[0][1].size
-    sheet = Image.new("RGB", (w * 2 + 30, (h + 40) * 3 + 10), "white")
+    sheet = Image.new("RGB", (w * 2 + 30, (h + 40) * 2 + 10), "white")
     d = ImageDraw.Draw(sheet)
     for i, (title, im) in enumerate(shots):
         x, y = 10 + (i % 2) * (w + 10), 10 + (i // 2) * (h + 40)

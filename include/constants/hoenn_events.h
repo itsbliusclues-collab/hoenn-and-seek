@@ -966,6 +966,6 @@
 #define FLAG_HOENN_SQUAD_PETALS          (HOENN_FLAGS_SPARE + 0x23) // the BELLOSSOM lady gave you petals
 #define FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK  (HOENN_FLAGS_SPARE + 0x24) // NURSE JOY, the lady and her BELLOSSOM on Route 6
 #define FLAG_HOENN_HIDE_SQUAD_JENNY      (HOENN_FLAGS_SPARE + 0x25) // ...and OFFICER JENNY, if she's on the case
-#define FLAG_HOENN_DAILY_SQUAD_PLANTED   (HOENN_DAILY_FLAGS_START + 0x3C) // the garden was planted today: sprouts until midnight
+#define FLAG_HOENN_DAILY_SQUAD_PLANTED   (HOENN_DAILY_FLAGS_START + 0x3C) // unused since Dec 11 (the garden has no sprout day); free
 #define HOENN_RESPAWN_FLAGS_COUNT        0x20
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H

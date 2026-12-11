@@ -257,7 +257,7 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 - [ ] The medicine in the hideout: the fever breaks, everyone climbs out, the townspeople are waiting on Route 6, the promise, the seeds, the healed one joins (Lv 5, MYSTIC WATER). Emulator-tested with a full party (it went to the PC).
 - [ ] With OFFICER JENNY's KANTO case open (tracker 1–3), she stands with the townspeople. Not emulator-tested.
 - [ ] Party and boxes full: the healed one waits by the bed and joins when you talk to it later. Not emulator-tested.
-- [ ] The bed is sprouts the day it's planted and flowers from the next day (emulator-tested); the squad tends it by day and is gone at night.
+- [ ] The garden (Route 6's own blue flowers over the whole strip south of the pond) appears as the homecoming ends and is walkable, including the old hole tile (emulator-tested); the squad tends it by day and is gone at night.
 - [ ] With a SQUIRTLE, WARTORTLE or BLASTOISE following, each squirtle has its own line (emulator-tested all three, with a rewritten lead). With the healed one itself following: its friends greet it (not emulator-tested).
 - [ ] A save from before the rework that already had the leader: Route 6 shows the garden (emulator-tested with the flag poked).
 - [ ] May's call text, the journal's two entries and JENNY's SQUIRTLE case texts read right.

@@ -389,7 +389,7 @@ HoennSeek_Text_CharmanderTrainerAfter::
 @ lady with the BELLOSSOM (House 2) gives them even though the squad soaks her
 @ flowers. Healed, the squad climbs out to find the townspeople waiting; they
 @ promise to stop pranking VERMILION, the lady gives them seeds, the pit becomes
-@ a flower bed (row 26, x 32-39) and the SQUIRTLE you healed joins you (Lv 5,
+@ a flower garden (rows 25-26, x 29-39) and the SQUIRTLE you healed joins you (Lv 5,
 @ MYSTIC WATER). Afterwards the other three tend the garden by day. Each of them
 @ reacts in its own way to a SQUIRTLE, WARTORTLE or BLASTOISE following you
 @ (specialvar HoennSquadFollowerKind).
@@ -432,8 +432,6 @@ HoennSeek_EventScript_Route6ShowGardenWaiting:
 HoennSeek_EventScript_Route6ShowGarden:
 	clearflag FLAG_HOENN_HIDE_SQUAD_ROUTE6
 	clearflag FLAG_HOENN_HIDE_SQUAD_LEADER
-	@ Its old spot (35,26) is in the flower bed now.
-	setobjectxyperm LOCALID_HOENN_SQUAD_2, 37, 25
 	return
 
 @ Just healed (any hour): the squad climbs out with you, and the people of
@@ -458,8 +456,8 @@ HoennSeek_EventScript_Route6Homecoming:
 	clearflag FLAG_HOENN_HIDE_SQUAD_JENNY
 	return
 
-@ The pit: a pile of leaves until you've fallen in, then an open hole, then a
-@ flower bed (sprouts on the day it's planted, flowers from the next day on).
+@ The pit: a pile of leaves until you've fallen in, then an open hole, then
+@ the squad's flower garden.
 HoennSeek_EventScript_Route6OnLoad::
 	goto_if_set FLAG_HOENN_SQUIRTLE_DONE, HoennSeek_EventScript_Route6DrawGarden
 	goto_if_ge VAR_HOENN_SQUIRTLE_STATE, HOENN_SQUAD_PROMISED, HoennSeek_EventScript_Route6DrawGarden
@@ -473,26 +471,32 @@ HoennSeek_EventScript_Route6DrawGarden:
 	call HoennSeek_EventScript_SquadDrawGarden
 	end
 
+@ The whole grass strip between the pond and the tall grass (x 29-39, rows
+@ 25-26) becomes Route 6's own blue flowers (Kanto_General metatile 0x004,
+@ the ones by the north gate), walkable like every Kanto flower.
 HoennSeek_EventScript_SquadDrawGarden:
-	goto_if_set FLAG_HOENN_DAILY_SQUAD_PLANTED, HoennSeek_EventScript_SquadDrawSprouts
-	setmetatile 32, 26, METATILE_HOENN_SQUAD_BED_RED_LEFT, TRUE
-	setmetatile 33, 26, METATILE_HOENN_SQUAD_BED_WHITE_MIDDLE, TRUE
-	setmetatile 34, 26, METATILE_HOENN_SQUAD_BED_RED_MIDDLE, TRUE
-	setmetatile 35, 26, METATILE_HOENN_SQUAD_BED_WHITE_MIDDLE, TRUE
-	setmetatile 36, 26, METATILE_HOENN_SQUAD_BED_RED_MIDDLE, TRUE
-	setmetatile 37, 26, METATILE_HOENN_SQUAD_BED_WHITE_MIDDLE, TRUE
-	setmetatile 38, 26, METATILE_HOENN_SQUAD_BED_RED_MIDDLE, TRUE
-	setmetatile 39, 26, METATILE_HOENN_SQUAD_BED_RED_RIGHT, TRUE
-	return
-HoennSeek_EventScript_SquadDrawSprouts:
-	setmetatile 32, 26, METATILE_HOENN_SQUAD_BED_SPROUT_LEFT, TRUE
-	setmetatile 33, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
-	setmetatile 34, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
-	setmetatile 35, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
-	setmetatile 36, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
-	setmetatile 37, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
-	setmetatile 38, 26, METATILE_HOENN_SQUAD_BED_SPROUT_MIDDLE, TRUE
-	setmetatile 39, 26, METATILE_HOENN_SQUAD_BED_SPROUT_RIGHT, TRUE
+	setmetatile 29, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 30, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 31, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 32, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 33, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 34, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 35, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 36, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 37, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 38, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 39, 25, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 29, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 30, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 31, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 32, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 33, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 34, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 35, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 36, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 37, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 38, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
+	setmetatile 39, 26, METATILE_HOENN_SQUAD_FLOWERS, FALSE
 	return
 
 HoennSeek_Route6OnFrame::
@@ -1040,9 +1044,8 @@ HoennSeek_EventScript_HomecomingPromise:
 	waitmovement 0
 	msgbox HoennSeek_Text_HomecomingSeeds, MSGBOX_DEFAULT
 	closemessage
-	@ The pit becomes a flower bed, and the squad steps off it.
+	@ The pit and the grass around it become the squad's flower garden.
 	fadescreenswapbuffers FADE_TO_BLACK
-	setflag FLAG_HOENN_DAILY_SQUAD_PLANTED
 	call HoennSeek_EventScript_SquadDrawGarden
 	special DrawWholeMapView
 	setobjectxy LOCALID_HOENN_SQUAD_LEADER, 31, 26
