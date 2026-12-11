@@ -434,7 +434,7 @@
     },
     "ROUTE42_EAST": {
       "bin": "data/layouts/Route42_hns/map.bin",
-      "x": 84,
+      "x": 86,
       "y": 9,
       "orig": 1145
     },

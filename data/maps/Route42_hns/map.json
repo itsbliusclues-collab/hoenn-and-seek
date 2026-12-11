@@ -324,7 +324,7 @@
     },
     {
       "type": "trigger",
-      "x": 85,
+      "x": 87,
       "y": 10,
       "elevation": 0,
       "var": "VAR_MAHOGANY_TOWN_STATE",
@@ -333,7 +333,7 @@
     },
     {
       "type": "trigger",
-      "x": 85,
+      "x": 87,
       "y": 11,
       "elevation": 0,
       "var": "VAR_MAHOGANY_TOWN_STATE",
@@ -342,7 +342,7 @@
     },
     {
       "type": "trigger",
-      "x": 85,
+      "x": 87,
       "y": 12,
       "elevation": 0,
       "var": "VAR_MAHOGANY_TOWN_STATE",
@@ -351,7 +351,7 @@
     },
     {
       "type": "trigger",
-      "x": 85,
+      "x": 87,
       "y": 13,
       "elevation": 0,
       "var": "VAR_MAHOGANY_TOWN_STATE",
@@ -418,7 +418,7 @@
     },
     {
       "type": "secret_base",
-      "x": 84,
+      "x": 86,
       "y": 9,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE42_EAST"

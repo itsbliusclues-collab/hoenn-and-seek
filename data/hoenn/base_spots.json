@@ -360,7 +360,7 @@
     {
       "name": "ROUTE42_EAST",
       "map": "Route42_hns",
-      "x": 84,
+      "x": 86,
       "y": 9,
       "entrance": "MAHOGANY_ROCK",
       "group": "BROWN_CAVE4",
