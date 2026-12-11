@@ -429,20 +429,13 @@ HoennSeek_Text_Jenny_KANTO_Done::
 	.string "KANTO's quiet, {PLAYER}. Quieter\nthan it's been in three years.\pMy sisters owe me a dinner for\nevery case you closed.\lI'm collecting.$"
 
 HoennSeek_Text_Jenny_SQUAD_Brief::
-<<<<<<< HEAD
-	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd's going on here.\nPeople soaked on ROUTE 6, TRAINERS\lfalling into holes, and SQUIRTLE\lin sunglasses around the docks\lat night.\pPranks, maybe. Or a gang. Could\nyou help me find out who's\lleading them?$"
+	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd's going on here.\nPeople soaked on ROUTE 6, TRAINERS\lfalling into holes, and a SQUIRTLE\lin sunglasses seen every time.\pPranks, maybe. Or a gang. Could\nyou help me find out who's\lleading them?$"
 
 HoennSeek_Text_Jenny_SQUAD_Brief1::
-	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pKANTO's had a rough week. Someone\nbroke into the POWER PLANT and\lstole a part from its generator.\lNo power, no MAGNET TRAIN.\pIt's on ROUTE 10. Go east from\nCERULEAN on ROUTE 9 to the POKéMON\lCENTER by ROCK TUNNEL, then SURF\ldown the river that runs past it.\lCERULEAN's officers are on it\lfor now.\pAnd here, something odd. People\nsoaked on ROUTE 6, TRAINERS\lfalling into holes, and SQUIRTLE\lin sunglasses around the docks\lat night.\pCould you help me find out who's\nleading them? Once that's settled,\lI'm going to the POWER\lPLANT myself.$"
+	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pKANTO's had a rough week. Someone\nbroke into the POWER PLANT and\lstole a part from its generator.\lNo power, no MAGNET TRAIN.\pIt's on ROUTE 10. Go east from\nCERULEAN on ROUTE 9 to the POKéMON\lCENTER by ROCK TUNNEL, then SURF\ldown the river that runs past it.\lCERULEAN's officers are on it\lfor now.\pAnd here, something odd. People\nsoaked on ROUTE 6, TRAINERS\lfalling into holes, and a SQUIRTLE\lin sunglasses seen every time.\pCould you help me find out who's\nleading them? Once that's settled,\lI'm going to the POWER\lPLANT myself.$"
 
 HoennSeek_Text_Jenny_SQUAD_Remind::
-	.string "The SQUIRTLE gang: ROUTE 6 by day,\nthe docks at night. If you find\lout who's in charge, let me know!$"
-=======
-	.string "Hi, I'm OFFICER JENNY! ...Oh? No,\nwe haven't met before. You\lprobably met one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd here. People soaked\non ROUTE 6, TRAINERS falling into\lholes, and a SQUIRTLE in\lsunglasses seen every time.\pPranks, maybe. Or a gang. I want\nto know who's leading them.$"
-
-HoennSeek_Text_Jenny_SQUAD_Remind::
-	.string "The SQUIRTLE gang. ROUTE 6, by the\npond, by day. Find out who's\lin charge.$"
->>>>>>> pr/281
+	.string "The SQUIRTLE gang: ROUTE 6, by the\npond, by day. If you find out\lwho's in charge, let me know!$"
 
 HoennSeek_Text_Jenny_SQUAD_Already::
 	.string "The SQUIRTLE gang? You found them\nbefore I did?\pAnd the whole town helped one of\nthem get well. No more pitfalls?\lThen that's the end of it.$"

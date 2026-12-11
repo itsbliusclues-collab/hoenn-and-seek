@@ -3340,7 +3340,8 @@ static void Task_TakeHeldItemToBag(u8 taskId)
         // Upstream's own line: the bottom window is too narrow to name
         // long items ("Put the BRIGHTPOWDER in the BAG." was cut off).
         PrintMessage(MSG_PLACED_IN_BAG);
-        if (sInPartyMenu)
+        // Which slot: the cursor's area, as upstream's MoveItemFromMonToBag does.
+        if (sCursorArea == CURSOR_AREA_IN_PARTY)
         {
             SetMonData(&gPlayerParty[sCursorPosition], MON_DATA_HELD_ITEM, &noItem);
             boxMon = &gPlayerParty[sCursorPosition].box;

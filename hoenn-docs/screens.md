@@ -78,7 +78,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | SaffronCity_FightingDojoVIP_hns | 16 ⚠ | 14 ⚠ | 928 ⚠ | (31, 11), (29, 11) |
 | SecretBase_Tree3 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |
 | SecretBase_YellowCave2 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |
-| VermilionCity_hns | 18 ⚠ | 9 | 440 | (51, 7), (34, 14) |
+| VermilionCity_hns | 18 ⚠ | 9 | 456 | (51, 7), (36, 8) |
 | BurnedTower_B1F_hns | 13 | 11 ⚠ | 936 ⚠ | (15, 6), (15, 6) |
 | PoniIsle_hns | 7 | 7 | 928 ⚠ | (18, 12), (18, 12) |
 | NationalPark_BugContest_hns | 12 | 9 | 924 ⚠ | (6, 6), (6, 6) |
@@ -121,6 +121,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
 | NationalPark_Normal_hns | 12 | 9 | 620 | (32, 8), (16, 42) |
+| Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
 | CeladonCity_hns | 11 | 9 | 520 | (16, 18), (33, 15) |
@@ -135,7 +136,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route15_hns | 9 | 9 | 432 | (38, 5), (38, 5) |
 | UnionRoom_hns | 9 | 9 | 144 | (2, 2), (2, 2) |
 | CeruleanCity_hns | 13 | 8 | 408 | (20, 26), (27, 32) |
-| LavenderTown_hns | 13 | 8 | 504 | (17, 9), (19, 4) |
 | CinnabarIsland_hns | 6 | 6 | 640 | (49, 16), (49, 16) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
 | PalletTown_hns | 8 | 8 | 608 | (9, 12), (9, 12) |
