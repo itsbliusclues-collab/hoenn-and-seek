@@ -139,25 +139,29 @@ Route24_Text_RocketBeaten:
 	.string "I am not to you!$"
 
 Route24_Text_RocketAfter:
-	.string "OK. Tell you mine secret will I?\n"
+	.string "Okay. Tell you mine secret will I?\n"
 	.string "MACHINE PART steal by me, hide it\l"
 	.string "I did in GYM of the CERULEAN.\p"
 	.string "Inside water put it I did. Look\n"
 	.string "for in water center of GYM at.\p"
-	.string "But you forget me not!\p"
-	.string "Beat you for sure will TEAM\n"
-	.string "ROCKET.\p"
-	.string "Come from JOHTO will they, mine\n"
-	.string "friends, yes. Will revenge they\l"
-	.string "are.$"
+	.string "Why GYM? Police everywhere are!\n"
+	.string "But empty the GYM is. MISTY away.\l"
+	.string "Mine friend on the cape, busy he\l"
+	.string "keeps her, ho ho!\p"
+	.string "Why steal? ARCHER boss says: stop\n"
+	.string "the POWER PLANT, stop the MAGNET\l"
+	.string "TRAIN. Then to KANTO come the\l"
+	.string "JOHTO police cannot!\p"
+	.string "But you forget me not! Beat you\n"
+	.string "for sure will TEAM ROCKET.$"
 
 Route24_Text_RocketDisappears:
 	.string "…\p"
-	.string "You say what? TEAM ROCKET bye-\n"
-	.string "bye a go-go? Broken it is says\l"
-	.string "you?\p"
-	.string "Oh, no! Should I do what now on\n"
-	.string "from, me?$"
+	.string "You say what? From the RADIO TOWER\n"
+	.string "you are? ARCHER boss you beat?\p"
+	.string "Oh, no! Angry very much ARCHER\n"
+	.string "boss will be! Should I do what now\l"
+	.string "on from, me?$"
 
 
 

@@ -9,10 +9,12 @@ Route9_PokemonCenter_OnTransition::
 	end
 
 Route9_PokemonCenter_EventScript_Engineer1::
+	goto_if_lt VAR_KANTO_ROCKET_STORY_STATE, 7, HoennSeek_EventScript_Route10EngineerBreak @ Hoenn & Seek: the way to the POWER PLANT
 	msgbox Route9_PokemonCenter_Text_Engineer1, MSGBOX_NPC
 	end
 
 Route9_PokemonCenter_EventScript_Engineer2::
+	goto_if_lt VAR_KANTO_ROCKET_STORY_STATE, 7, HoennSeek_EventScript_Route10EngineerRemote @ Hoenn & Seek
 	msgbox Route9_PokemonCenter_Text_Engineer2, MSGBOX_NPC
 	end
 

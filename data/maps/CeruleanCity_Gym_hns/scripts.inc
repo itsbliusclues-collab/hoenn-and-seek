@@ -121,6 +121,7 @@ CeruleanCity_Gym_Movement_GruntLeave:
 
 CeruleanCity_Gym_EventScript_Statue::
 	lockall
+	goto_if_set FLAG_HIDE_CERULEAN_GYM_TRAINERS, HoennSeek_EventScript_CeruleanGymNote @ Hoenn & Seek: MISTY's note
 	goto_if_set FLAG_BADGE10_GET, CeruleanCity_Gym_EventScript_GymStatuePostVictory
 	msgbox CeruleanCity_Gym_Text_GymStatue
 	releaseall

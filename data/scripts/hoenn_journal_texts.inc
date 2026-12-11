@@ -685,6 +685,33 @@ HoennSeek_Text_JournalJennySquadFoundText::
 HoennSeek_Text_JournalJennySquadStep1::
 	.string "The SQUIRTLE SQUAD's leader joined\nyou after the VERMILION fire. Tell\lOFFICER JENNY in VERMILION who\lit was.$"
 
+HoennSeek_Text_JournalPowerPlantHint::
+	.string "A stolen part?$"
+
+HoennSeek_Text_JournalPowerPlantTitle::
+	.string "The POWER PLANT$"
+
+HoennSeek_Text_JournalPowerPlantRumor::
+	.string "Someone stole a part from the\nPOWER PLANT's generator on ROUTE\l10. Go east from CERULEAN on ROUTE\l9 to the POKéMON CENTER by ROCK\lTUNNEL, then SURF down the river.$"
+
+HoennSeek_Text_JournalPowerPlantFoundText::
+	.string "A ROCKET hid the POWER PLANT's\npart in MISTY's GYM. You brought\lit back, and the MAGNET TRAIN\lruns again.$"
+
+HoennSeek_Text_JournalPowerPlantStep1::
+	.string "The POWER PLANT's MANAGER wants\nhis part back. Without it, the\lMAGNET TRAIN can't run. The police\lat the plant may know more.$"
+
+HoennSeek_Text_JournalPowerPlantStep2::
+	.string "A man in black was seen at MISTY's\nGYM in CERULEAN, and MISTY's away.\lTake a look inside.$"
+
+HoennSeek_Text_JournalPowerPlantStep3::
+	.string "A ROCKET ran out of MISTY's GYM\nand headed north, over NUGGET\lBRIDGE to ROUTE 24.$"
+
+HoennSeek_Text_JournalPowerPlantStep4::
+	.string "The ROCKET on ROUTE 24 says he hid\nthe part in the water in the\lmiddle of MISTY's GYM.$"
+
+HoennSeek_Text_JournalPowerPlantStep5::
+	.string "You found the MACHINE PART in\nMISTY's GYM. Take it back to the\lMANAGER at the POWER PLANT.$"
+
 HoennSeek_Text_JournalJennyLookoutHint::
 	.string "Who kept watch?$"
 
@@ -692,13 +719,13 @@ HoennSeek_Text_JournalJennyLookoutTitle::
 	.string "Case: lookout$"
 
 HoennSeek_Text_JournalJennyLookoutRumor::
-	.string "OFFICER JENNY in CERULEAN says the\nPOWER PLANT thief had a lookout on\lROUTE 25's cape. An executive, by\lthe sound of it.$"
+	.string "OFFICER JENNY in CERULEAN says\nsomeone kept MISTY away from her\lGYM so the part could be hidden\lthere. He's back on ROUTE\l25's cape.$"
 
 HoennSeek_Text_JournalJennyLookoutFoundText::
-	.string "PROTON, posted on ROUTE 25's cape.\nThe part was a job for cash, and\lhe got away in smoke.$"
+	.string "PROTON, out of uniform, kept MISTY\nhunting a LAPRAS that never was.\lARCHER wanted the MAGNET\lTRAIN stopped.$"
 
 HoennSeek_Text_JournalJennyLookoutStep1::
-	.string "You beat the lookout on ROUTE 25's\ncape. He says PETREL thinks the\lboss will be back. Tell OFFICER\lJENNY in CERULEAN.$"
+	.string "You beat PROTON on ROUTE 25's\ncape. ARCHER wanted the MAGNET\lTRAIN stopped. Tell OFFICER JENNY\lin CERULEAN.$"
 
 HoennSeek_Text_JournalJennyBackRoomHint::
 	.string "Who's the janitor?$"

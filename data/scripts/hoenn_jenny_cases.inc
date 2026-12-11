@@ -429,10 +429,13 @@ HoennSeek_Text_Jenny_KANTO_Done::
 	.string "KANTO's quiet, {PLAYER}. Quieter\nthan it's been in three years.\pMy sisters owe me a dinner for\nevery case you closed.\lI'm collecting.$"
 
 HoennSeek_Text_Jenny_SQUAD_Brief::
-	.string "Hi, I'm OFFICER JENNY! ...Oh? No,\nwe haven't met before. You\lprobably met one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd here. People soaked\non ROUTE 6, TRAINERS falling into\lholes, and SQUIRTLE in sunglasses\lseen around the docks at night.\pPranks, maybe. Or a gang. I want\nto know who's leading them.$"
+	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd's going on here.\nPeople soaked on ROUTE 6, TRAINERS\lfalling into holes, and SQUIRTLE\lin sunglasses around the docks\lat night.\pPranks, maybe. Or a gang. Could\nyou help me find out who's\lleading them?$"
+
+HoennSeek_Text_Jenny_SQUAD_Brief1::
+	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pKANTO's had a rough week. Someone\nbroke into the POWER PLANT and\lstole a part from its generator.\lNo power, no MAGNET TRAIN.\pIt's on ROUTE 10. Go east from\nCERULEAN on ROUTE 9 to the POKéMON\lCENTER by ROCK TUNNEL, then SURF\ldown the river that runs past it.\lCERULEAN's officers are on it\lfor now.\pAnd here, something odd. People\nsoaked on ROUTE 6, TRAINERS\lfalling into holes, and SQUIRTLE\lin sunglasses around the docks\lat night.\pCould you help me find out who's\nleading them? Once that's settled,\lI'm going to the POWER\lPLANT myself.$"
 
 HoennSeek_Text_Jenny_SQUAD_Remind::
-	.string "The SQUIRTLE gang. ROUTE 6 by day,\nthe docks at night. Find out who's\lin charge.$"
+	.string "The SQUIRTLE gang: ROUTE 6 by day,\nthe docks at night. If you find\lout who's in charge, let me know!$"
 
 HoennSeek_Text_Jenny_SQUAD_Already::
 	.string "The SQUIRTLE gang? You found them\nbefore I did?\pAnd their leader joined you. The\nfire brigade's going to\lbe jealous.$"
@@ -441,58 +444,73 @@ HoennSeek_Text_Jenny_SQUAD_Report::
 	.string "Not ROCKET. Just a gang of\nSQUIRTLE with good hearts.\l...Good. I've had enough of ROCKET\lfor one lifetime.\pHere. I confiscated this from a\nsmuggler. It's better in a\lTRAINER's hands than in my\levidence locker.$"
 
 HoennSeek_Text_Jenny_SQUAD_Move::
-	.string "Something's off in CERULEAN. The\nPOWER PLANT, a stolen part, people\lin black on the cape. I'm\lheading there.$"
+	.string "Next, the POWER PLANT. Its MANAGER\nis beside himself, and CERULEAN's\lofficers could use a hand.\pIt's on ROUTE 10. Go east from\nCERULEAN on ROUTE 9 to the POKéMON\lCENTER by ROCK TUNNEL, then SURF\ldown the river that runs past it.\pI'm heading north now. If you can\nspare the time, I'd be glad of the\lhelp. I'll see you there!$"
 
 HoennSeek_Text_Jenny_SQUAD_Move1::
-	.string "Something's off in CERULEAN. A\nROCKET stole a part from the POWER\lPLANT, and a TRAINER beat him and\lbrought it back. You, I'd guess.\pBut a thief like that never works\nalone. I'm heading there to find\lout who was watching his back.$"
+	.string "Next, CERULEAN. A ROCKET stole a\npart from the POWER PLANT, and a\lTRAINER beat him and brought it\lback. You, I'd guess!\pBut a thief like that rarely works\nalone. I'm heading north to\lCERULEAN to find out who helped\lhim. Come and find me there?$"
 
 HoennSeek_Text_Jenny_SQUAD_Move2::
-	.string "Something's off in CERULEAN. A\nROCKET stole a part from the POWER\lPLANT. ...You already beat him on\lROUTE 24?\pThen the part's somewhere in town.\nGet it back to the plant. I'm\lheading there to find out who he\lwas working with.$"
+	.string "Next, CERULEAN. The officers there\nsay a man in black was seen at\lMISTY's GYM, and you're already\lhelping. Thank you!\pI'm heading north to CERULEAN now.\nI'll be by the road north of town,\ltoward NUGGET BRIDGE. Come and\lfind me there!$"
 
 HoennSeek_Text_JennyMention_SQUAD_0::
 	.string "Hey, kid! The OFFICER says a gang\nof SQUIRTLE out-hosed my whole\lfire drill!\pThose little guys are TOUGH! I'd\ntake 'em in my platoon any day!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Call::
-	.string "It's OFFICER JENNY, in CERULEAN.\nSomeone stole a part from the\lPOWER PLANT. Come by once you're\lup this way.$"
+	.string "It's OFFICER JENNY, in CERULEAN. A\nman in black was seen at MISTY's\lGYM. I'm by the road north of\ltown. Come and find me when\lyou can!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Call1::
-	.string "It's OFFICER JENNY, in CERULEAN.\nThe POWER PLANT is humming again,\lthanks to you. But the thief had a\lfriend. Come by once you're up\lthis way.$"
+	.string "It's OFFICER JENNY. I'm at the\nPOWER PLANT on ROUTE 10. Go east\lon ROUTE 9 to the POKéMON CENTER,\lthen SURF down the river. See\lyou there!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Call2::
-	.string "It's OFFICER JENNY, in CERULEAN.\nYou beat the part thief already?\lThen get that part back to the\lPOWER PLANT and come see me.$"
+	.string "It's OFFICER JENNY, in CERULEAN.\nThe POWER PLANT's humming, and\lMISTY's home. But the man who kept\lher busy is still out there. Come\land see me?$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Call3::
+	.string "It's OFFICER JENNY, in CERULEAN.\nThe POWER PLANT's humming again,\lthanks to you! MISTY still isn't\lback, though. Could you check the\lcape past NUGGET BRIDGE?$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Call4::
+	.string "It's OFFICER JENNY, in CERULEAN.\nYou beat the part thief? If he hid\lit in MISTY's GYM, please take it\lback to the POWER PLANT.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Wait::
-	.string "The POWER PLANT's down because\nsomeone stole a part. That's your\lfirst job in this town, not mine.\pFind the part and get it back to\nthe plant. Then come and see me.$"
+	.string "Thanks for coming, {PLAYER}! The\nofficers here saw a man in black\lhanging around MISTY's GYM.\pMISTY's away, so the GYM's been\nempty all day. I can't search it\lwithout her, but you could take a\llook inside. The GYM's in the\lmiddle of town.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Wait1::
-	.string "You beat the ROCKET who stole the\npart? Nice. Now get the part\litself back to the POWER PLANT.\pThen come and see me.$"
+	.string "The POWER PLANT's running again!\nThank you, {PLAYER}.\pBut MISTY's GYM is still shut. Her\nnote says she went to the cape\lpast NUGGET BRIDGE, after a\lhurt LAPRAS.\pCould you check on her? Just keep\ngoing north, over the bridge. I'll\lwait here.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Wait2::
+	.string "You found the part in MISTY's GYM?\nThat's wonderful, {PLAYER}!\pThe MANAGER will want it back\nright away. The POWER PLANT's down\lROUTE 10's river, past the POKéMON\lCENTER by ROCK TUNNEL.$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Wait3::
+	.string "He hid the part in the water in\nMISTY's GYM? Of course. With MISTY\laway, nobody was there to see.\pI can't search a GYM without its\nLEADER's say-so, but a TRAINER can\lwalk right in. Would you look\lfor it?$"
+
+HoennSeek_Text_Jenny_LOOKOUT_Wait4::
+	.string "A ROCKET ran out of MISTY's GYM?\nHe came past me heading north,\lover NUGGET BRIDGE.\pI have to stay and watch the town.\nCould you go after him? ROUTE 24\lis just north of here.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Brief::
-	.string "You got the part back. The plant's\nhumming again. Nice work.\pBut the thief didn't work alone.\nSomeone was posted on the cape\lpast NUGGET BRIDGE, watching\lthe road.\pBlack uniform, and a man who\nlaughed at the guards. That's an\lexecutive, not a grunt. Go\land see.$"
+	.string "You got the part back, and MISTY's\nhome. CERULEAN owes you, {PLAYER}.\pMISTY told me about the man on the\ncape. He found her the moment she\lgot there and kept her searching\lall day.\pThere never was a hurt LAPRAS. He\nmade that call to get her out of\lthe GYM, so his friend could hide\lthe part in it.\pMy officers saw him head back to\nthe cape past NUGGET BRIDGE. He\llaughed at them, and he talks like\lan executive.\pWould you help me corner him? I'll\nwatch the road here, so he can't\lslip past into town.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Remind::
-	.string "The lookout's on ROUTE 25, out by\nthe cape past NUGGET BRIDGE. He's\lan executive. Be ready.$"
+	.string "The man who kept MISTY busy is\nback on the cape past NUGGET\lBRIDGE. I think he's a ROCKET\lexecutive. Please be careful!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Lead::
-	.string "You! The SLOWPOKE WELL, the RADIO\nTOWER... and now my cape?\pI'm still the scariest guy in\nROCKET, kid. Disbanded or not!$"
+	.string "You again! The SLOWPOKE WELL, the\nRADIO TOWER… and now you spoil my\lday at the beach?\pI kept that GYM LEADER hunting a\nLAPRAS that doesn't exist from\lsunrise to sunset. Nice work, if I\lsay so myself.\pDisbanded or not, I'm still the\nscariest guy in ROCKET!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_LeadWon::
 	.string "Again?! You again?!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_LeadAfter::
-	.string "Fine! The part was a job for cash.\nROCKET's gone...\pBut PETREL says the boss will come\nback, and ARIANA believes him.\l...See you, kid!$"
+	.string "Fine! ARCHER wanted the POWER\nPLANT down. No power, no MAGNET\lTRAIN, and no JOHTO cops riding it\lover to KANTO.\pMy job was keeping MISTY busy so\nthe grunt could stash the part in\lher GYM.\pPETREL says the boss will come\nback, and ARIANA believes him.\l…See you, kid!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Report::
-	.string "He threw a smoke bomb and was gone\nbefore I got there? That's PROTON.\lMy sister in JOHTO had his file.\pHe'll turn up again. They always\ndo. Take this. A SCARF that fast\lshould be on someone who can\lkeep up.$"
+	.string "He threw a smoke bomb and was gone\nbefore I got there? That's PROTON.\lMy sister in JOHTO had his file.\pSo ARCHER wanted the MAGNET TRAIN\nstopped, to keep JOHTO's police\lout of KANTO. ROCKET's\lregrouping here.\pHe'll turn up again. They always\ndo. Take this. A SCARF that fast\lshould be on someone who can\lkeep up.$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Move::
-	.string "PETREL's next. He loves a\ndisguise, and ROCKET always liked\lCELADON. I'll meet you there.$"
+	.string "PETREL's next. He loves a\ndisguise, and ROCKET always liked\lCELADON. I'll see you there.$"
 
 HoennSeek_Text_JennyMention_LOOKOUT_0::
-	.string "OFFICER JENNY collared the lookout\ntoo! The whole crew's behind bars\lnow. The generator's never run\lso well!$"
+	.string "OFFICER JENNY says the lookout who\nkept MISTY busy got away in a puff\lof smoke. So long as he stays away\lfrom my generator!$"
 
 HoennSeek_Text_JennyMention_LOOKOUT_1::
-	.string "A ROCKET on MY cape, watching MY\nGYM? Good thing JENNY's on it. And\lyou, I guess.$"
+	.string "A ROCKET kept me hunting a LAPRAS\nthat never existed, all day, so\lhis friend could hide things in MY\lGYM? Next time he calls, my\lSTARMIE answers.$"
 
 HoennSeek_Text_Jenny_BACK_ROOM_Call::
 	.string "OFFICER JENNY, in CELADON.\nSomebody's trying the GAME\lCORNER's back door at night. Come\lby when you've a few KANTO BADGES.$"

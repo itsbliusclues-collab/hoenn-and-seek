@@ -11,7 +11,8 @@
     "  (a placeholder until her own). done: her line once every case is solved (she stays in the last city).",
     "cases: in each region's order (never reorder a region's cases once shipped: the tracker counts them).",
     "  key: letters, digits, _ (its journal row is JENNY_<KEY> in data/hoenn/journal.json). city: where she stands",
-    "  {map, x, y, facing}. appears (optional): hint-engine conditions for her to be in the city at all (until",
+    "  {map, x, y, facing; optional leave: north/south/east/west, the way she walks off after her report (else away",
+    "  from you); she walks until she's off screen}. appears (optional): hint-engine conditions for her to be in the city at all (until",
     "  then she isn't there; JOHTO's first case waits for ELM's lab, where she asks you SILVER's name). gate:",
     "  hint-engine conditions (data/hoenn/npc_hints.json's comment) for the case to open;",
     "  until then she says wait. lead: kind talk / trainer / wild / event. talk, trainer and wild put an object at",
@@ -474,7 +475,8 @@
       "city": {
         "map": "VermilionCity_hns",
         "local_id": "LOCALID_HOENN_VERMILION_OFFICER",
-        "script": "HoennSeek_EventScript_JennyVermilion"
+        "script": "HoennSeek_EventScript_JennyVermilion",
+        "leave": "north"
       },
       "gate": [],
       "lead": {
@@ -501,12 +503,32 @@
       ],
       "texts": {
         "brief": [
-          "Hi, I'm OFFICER JENNY! ...Oh? No, we haven't met before. You probably met one of my sisters!",
-          "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
-          "Something odd here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses seen around the docks at night.",
-          "Pranks, maybe. Or a gang. I want to know who's leading them."
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "below": 7
+              }
+            ],
+            "text": [
+              "Hi, I'm OFFICER JENNY! …Oh? No, we haven't met before. You probably met one of my sisters!",
+              "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
+              "KANTO's had a rough week. Someone broke into the POWER PLANT and stole a part from its generator. No power, no MAGNET TRAIN.",
+              "It's on ROUTE 10. Go east from CERULEAN on ROUTE 9 to the POKéMON CENTER by ROCK TUNNEL, then SURF down the river that runs past it. CERULEAN's officers are on it for now.",
+              "And here, something odd. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses around the docks at night.",
+              "Could you help me find out who's leading them? Once that's settled, I'm going to the POWER PLANT myself."
+            ]
+          },
+          {
+            "text": [
+              "Hi, I'm OFFICER JENNY! …Oh? No, we haven't met before. You probably met one of my sisters!",
+              "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
+              "Something odd's going on here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses around the docks at night.",
+              "Pranks, maybe. Or a gang. Could you help me find out who's leading them?"
+            ]
+          }
         ],
-        "remind": "The SQUIRTLE gang. ROUTE 6 by day, the docks at night. Find out who's in charge.",
+        "remind": "The SQUIRTLE gang: ROUTE 6 by day, the docks at night. If you find out who's in charge, let me know!",
         "already": [
           "The SQUIRTLE gang? You found them before I did?",
           "And their leader joined you. The fire brigade's going to be jealous."
@@ -523,24 +545,28 @@
               }
             ],
             "text": [
-              "Something's off in CERULEAN. A ROCKET stole a part from the POWER PLANT, and a TRAINER beat him and brought it back. You, I'd guess.",
-              "But a thief like that never works alone. I'm heading there to find out who was watching his back."
+              "Next, CERULEAN. A ROCKET stole a part from the POWER PLANT, and a TRAINER beat him and brought it back. You, I'd guess!",
+              "But a thief like that rarely works alone. I'm heading north to CERULEAN to find out who helped him. Come and find me there?"
             ]
           },
           {
             "if": [
               {
                 "var": "VAR_KANTO_ROCKET_STORY_STATE",
-                "min": 5
+                "min": 2
               }
             ],
             "text": [
-              "Something's off in CERULEAN. A ROCKET stole a part from the POWER PLANT. ...You already beat him on ROUTE 24?",
-              "Then the part's somewhere in town. Get it back to the plant. I'm heading there to find out who he was working with."
+              "Next, CERULEAN. The officers there say a man in black was seen at MISTY's GYM, and you're already helping. Thank you!",
+              "I'm heading north to CERULEAN now. I'll be by the road north of town, toward NUGGET BRIDGE. Come and find me there!"
             ]
           },
           {
-            "text": "Something's off in CERULEAN. The POWER PLANT, a stolen part, people in black on the cape. I'm heading there."
+            "text": [
+              "Next, the POWER PLANT. Its MANAGER is beside himself, and CERULEAN's officers could use a hand.",
+              "It's on ROUTE 10. Go east from CERULEAN on ROUTE 9 to the POKéMON CENTER by ROCK TUNNEL, then SURF down the river that runs past it.",
+              "I'm heading north now. If you can spare the time, I'd be glad of the help. I'll see you there!"
+            ]
           }
         ]
       }
@@ -554,9 +580,19 @@
         "y": 8,
         "facing": "down"
       },
+      "appears": [
+        {
+          "var": "VAR_KANTO_ROCKET_STORY_STATE",
+          "min": 2
+        }
+      ],
       "gate": [
         {
           "flag": "FLAG_RETURNED_MACHINE_PART"
+        },
+        {
+          "var": "VAR_CERULEAN_CITY_STATE",
+          "min": 3
         }
       ],
       "lead": {
@@ -576,12 +612,12 @@
         {
           "by": "the POWER PLANT manager (HoennSeek_EventScript_PowerPlantManager)",
           "flag": "FLAG_HOENN_JENNY_TOLD_LOOKOUT",
-          "text": "OFFICER JENNY collared the lookout too! The whole crew's behind bars now. The generator's never run so well!"
+          "text": "OFFICER JENNY says the lookout who kept MISTY busy got away in a puff of smoke. So long as he stays away from my generator!"
         },
         {
           "by": "MISTY (CeruleanCity_Gym_EventScript_Misty)",
           "flag": "FLAG_HOENN_JENNY_TOLD_LOOKOUT_2",
-          "text": "A ROCKET on MY cape, watching MY GYM? Good thing JENNY's on it. And you, I guess."
+          "text": "A ROCKET kept me hunting a LAPRAS that never existed, all day, so his friend could hide things in MY GYM? Next time he calls, my STARMIE answers."
         }
       ],
       "texts": {
@@ -589,10 +625,31 @@
           {
             "if": [
               {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "below": 2
+              }
+            ],
+            "text": "It's OFFICER JENNY. I'm at the POWER PLANT on ROUTE 10. Go east on ROUTE 9 to the POKéMON CENTER, then SURF down the river. See you there!"
+          },
+          {
+            "if": [
+              {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
+              },
+              {
+                "var": "VAR_CERULEAN_CITY_STATE",
+                "min": 3
+              }
+            ],
+            "text": "It's OFFICER JENNY, in CERULEAN. The POWER PLANT's humming, and MISTY's home. But the man who kept her busy is still out there. Come and see me?"
+          },
+          {
+            "if": [
+              {
                 "flag": "FLAG_RETURNED_MACHINE_PART"
               }
             ],
-            "text": "It's OFFICER JENNY, in CERULEAN. The POWER PLANT is humming again, thanks to you. But the thief had a friend. Come by once you're up this way."
+            "text": "It's OFFICER JENNY, in CERULEAN. The POWER PLANT's humming again, thanks to you! MISTY still isn't back, though. Could you check the cape past NUGGET BRIDGE?"
           },
           {
             "if": [
@@ -601,52 +658,93 @@
                 "min": 5
               }
             ],
-            "text": "It's OFFICER JENNY, in CERULEAN. You beat the part thief already? Then get that part back to the POWER PLANT and come see me."
+            "text": "It's OFFICER JENNY, in CERULEAN. You beat the part thief? If he hid it in MISTY's GYM, please take it back to the POWER PLANT."
           },
           {
-            "text": "It's OFFICER JENNY, in CERULEAN. Someone stole a part from the POWER PLANT. Come by once you're up this way."
+            "text": "It's OFFICER JENNY, in CERULEAN. A man in black was seen at MISTY's GYM. I'm by the road north of town. Come and find me when you can!"
           }
         ],
         "wait": [
           {
             "if": [
               {
+                "flag": "FLAG_RETURNED_MACHINE_PART"
+              }
+            ],
+            "text": [
+              "The POWER PLANT's running again! Thank you, {PLAYER}.",
+              "But MISTY's GYM is still shut. Her note says she went to the cape past NUGGET BRIDGE, after a hurt LAPRAS.",
+              "Could you check on her? Just keep going north, over the bridge. I'll wait here."
+            ]
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 6
+              }
+            ],
+            "text": [
+              "You found the part in MISTY's GYM? That's wonderful, {PLAYER}!",
+              "The MANAGER will want it back right away. The POWER PLANT's down ROUTE 10's river, past the POKéMON CENTER by ROCK TUNNEL."
+            ]
+          },
+          {
+            "if": [
+              {
                 "var": "VAR_KANTO_ROCKET_STORY_STATE",
                 "min": 5
               }
             ],
             "text": [
-              "You beat the ROCKET who stole the part? Nice. Now get the part itself back to the POWER PLANT.",
-              "Then come and see me."
+              "He hid the part in the water in MISTY's GYM? Of course. With MISTY away, nobody was there to see.",
+              "I can't search a GYM without its LEADER's say-so, but a TRAINER can walk right in. Would you look for it?"
+            ]
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_KANTO_ROCKET_STORY_STATE",
+                "min": 3
+              }
+            ],
+            "text": [
+              "A ROCKET ran out of MISTY's GYM? He came past me heading north, over NUGGET BRIDGE.",
+              "I have to stay and watch the town. Could you go after him? ROUTE 24 is just north of here."
             ]
           },
           {
             "text": [
-              "The POWER PLANT's down because someone stole a part. That's your first job in this town, not mine.",
-              "Find the part and get it back to the plant. Then come and see me."
+              "Thanks for coming, {PLAYER}! The officers here saw a man in black hanging around MISTY's GYM.",
+              "MISTY's away, so the GYM's been empty all day. I can't search it without her, but you could take a look inside. The GYM's in the middle of town."
             ]
           }
         ],
         "brief": [
-          "You got the part back. The plant's humming again. Nice work.",
-          "But the thief didn't work alone. Someone was posted on the cape past NUGGET BRIDGE, watching the road.",
-          "Black uniform, and a man who laughed at the guards. That's an executive, not a grunt. Go and see."
+          "You got the part back, and MISTY's home. CERULEAN owes you, {PLAYER}.",
+          "MISTY told me about the man on the cape. He found her the moment she got there and kept her searching all day.",
+          "There never was a hurt LAPRAS. He made that call to get her out of the GYM, so his friend could hide the part in it.",
+          "My officers saw him head back to the cape past NUGGET BRIDGE. He laughed at them, and he talks like an executive.",
+          "Would you help me corner him? I'll watch the road here, so he can't slip past into town."
         ],
-        "remind": "The lookout's on ROUTE 25, out by the cape past NUGGET BRIDGE. He's an executive. Be ready.",
+        "remind": "The man who kept MISTY busy is back on the cape past NUGGET BRIDGE. I think he's a ROCKET executive. Please be careful!",
         "lead": [
-          "You! The SLOWPOKE WELL, the RADIO TOWER... and now my cape?",
-          "I'm still the scariest guy in ROCKET, kid. Disbanded or not!"
+          "You again! The SLOWPOKE WELL, the RADIO TOWER… and now you spoil my day at the beach?",
+          "I kept that GYM LEADER hunting a LAPRAS that doesn't exist from sunrise to sunset. Nice work, if I say so myself.",
+          "Disbanded or not, I'm still the scariest guy in ROCKET!"
         ],
         "lead_won": "Again?! You again?!",
         "lead_after": [
-          "Fine! The part was a job for cash. ROCKET's gone...",
-          "But PETREL says the boss will come back, and ARIANA believes him. ...See you, kid!"
+          "Fine! ARCHER wanted the POWER PLANT down. No power, no MAGNET TRAIN, and no JOHTO cops riding it over to KANTO.",
+          "My job was keeping MISTY busy so the grunt could stash the part in her GYM.",
+          "PETREL says the boss will come back, and ARIANA believes him. …See you, kid!"
         ],
         "report": [
           "He threw a smoke bomb and was gone before I got there? That's PROTON. My sister in JOHTO had his file.",
+          "So ARCHER wanted the MAGNET TRAIN stopped, to keep JOHTO's police out of KANTO. ROCKET's regrouping here.",
           "He'll turn up again. They always do. Take this. A SCARF that fast should be on someone who can keep up."
         ],
-        "move": "PETREL's next. He loves a disguise, and ROCKET always liked CELADON. I'll meet you there."
+        "move": "PETREL's next. He loves a disguise, and ROCKET always liked CELADON. I'll see you there."
       }
     },
     {
