@@ -531,7 +531,12 @@ def report_scripts(users, consts):
             for i, ln in enumerate(open(own), 1):
                 if COORD_CMDS.search(ln):
                     hits.append("%s:%d: %s" % (os.path.relpath(own, ROOT), i, ln.strip()))
-    pat = re.compile("|".join(re.escape(c) for c in consts if c.startswith("MAP_")))
+    # The map's constant, and the local IDs of its objects: scripts in other
+    # files move those objects by name (setobjectxyperm LOCALID_..., 6, 27).
+    names = [c for c in consts if c.startswith("MAP_")]
+    for u in users:
+        names += [o["local_id"] for o in read_map(u).get("object_events") or [] if o.get("local_id")]
+    pat = re.compile(r"\b(%s)\b" % "|".join(re.escape(c) for c in names))
     for f in files:
         for i, ln in enumerate(open(f), 1):
             if pat.search(ln) and re.search(r"\d", ln.split(";")[0].split("@")[0]):
