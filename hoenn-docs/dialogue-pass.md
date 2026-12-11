@@ -642,3 +642,12 @@ Only the rules above (`…`, weekday capitals, okay, CHAMPION, WEEKDAY FAMILY) c
 - These lines now say "in the evening", "in the morning", "until evening" or "from evening until dawn".
 - The journal keeps the hours (Aidan, Dec 11): its when-lines and rumors still say "6 to 7 PM", "from 6 PM until dawn", "6 to 10 AM" and so on.
 - A new tip, `TIP_TIMES`, gives the starting hours ("Morning starts at 6 AM and the day at 10 AM. Evening starts at 6 PM, but it's short: night falls at 7 PM."). Ten POKéMON CENTER hint NPCs across the three regions say it.
+
+## Re-merged after the Dec 11 merge (#283)
+
+Ten PRs landed on `hoenn` before this pass. Where both changed the same text:
+
+- **Squirtle Squad, CERULEAN rework, BULBASAUR's runt:** the merged PRs rewrote these scenes, so their text was kept and the pass's rules applied on top (`…Good`, SATURDAYS).
+- **BULBASAUR's garden:** the journal and BILL's grandpa both say "above the cape's overlook" (they had drifted to "the cape" and "the overlook").
+- **CHARMANDER's hint line** stays hour-free ("one evening, at dusk").
+- Every other change of the pass auto-merged unchanged; a line-by-line check found nothing of it reverted.
