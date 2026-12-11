@@ -246,7 +246,7 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 - [ ] The garden in the morning: the ceremony (three Ivysaur), the hider joins you holding an Everstone. Later mornings: no ceremony, Ivysaur there. Day, evening, night: empty.
 - [ ] Charmander at Nugget Bridge in the evening and at night (raining), not by day. Saying NO leaves it there; YES takes you to the Cerulean Pokémon Center.
 - [ ] Charmander in a real party slot: Lv 5, max friendship (check with the friendship rater in Olivine).
-- [ ] DAMIAN (was RYDER) outside the Cerulean Gym on your next visit; win, then he's gone. Lose: he's still there.
+- [ ] DAMIAN (was RYDER) outside the Cerulean Gym after he claims Charmander at the Center; win, then he's gone. Lose: he's still there. (Since Dec 11: see the section at the end.)
 - [ ] May's call after either one joins (needs her number from Birch).
 - [ ] Save and reload mid-chain (after shielding Charmander, before the nurse scene).
 
@@ -1168,3 +1168,11 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## CHARMANDER has to be won from DAMIAN (Dec 11, Aidan)
+Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and leaving, the Center quiet on the next visit, losing (white out, no CHARMANDER, he's still at the GYM), the rematch win (it runs out of the Center and joins, to the PC with a full party), and a win with no room (the nurse hands it over on your next visit). Pictures: `hoenn-2.3/charmander-damian/`.
+- [ ] Does DAMIAN's walk-in read well? He stops right behind you and you turn to face him.
+- [ ] A real loss (not a forfeit): with a weak team, lose to him and check you can come back and win.
+- [ ] Party and all BOXES full when you beat him: the "it'll wait at the CENTER" line, then make room and walk into the Center.
+- [ ] Save and reload while he has claimed it (he's still at the GYM, the nurse still has it).
+- [ ] A save from before this change that already has CHARMANDER (old state 2, not yet beaten DAMIAN): he's still at the GYM as before, and beating him gives no second CHARMANDER.

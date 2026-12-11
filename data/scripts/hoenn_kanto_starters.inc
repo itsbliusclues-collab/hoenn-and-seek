@@ -5,8 +5,9 @@
 @ Each joins you at Lv 5, like the other gift starters:
 @   Bulbasaur   holds an Everstone (it refused to evolve)
 @   Charmander  max friendship (it waited for someone)
-@ Charmander's old trainer waits outside the Cerulean Gym once it's with you,
-@ for one battle (TRAINER_LEROY, renamed in data/hoenn/trainer_parties.party).
+@ Charmander isn't yours until you beat its old trainer, DAMIAN, who claims
+@ it at the Pokémon Center and waits outside the Cerulean Gym (TRAINER_LEROY,
+@ renamed in data/hoenn/trainer_parties.party).
 
 @ ---- Bulbasaur: the hidden garden behind Bill's house, mornings ------------
 @ Route25_Garden_hoenn. Its way in is a gap in the trees at the top of Route
@@ -152,9 +153,20 @@ HoennSeek_EventScript_GardenBulbasaur::
 @ ---- Charmander: waiting in the rain at the foot of Nugget Bridge ----------
 @ Route 24, evenings only (HnS's evening is 6-7 PM; Bryan, 17r). Its trainer
 @ told it to wait there and never came back. While it waits, Route 24 rains.
-@ Shield it and you rush it to the Cerulean Pokémon Center, where it chooses
-@ you (VAR_HOENN_CHARMANDER_STATE 1 plays that scene from the Center's frame
-@ table, one hook line in HnS's map script).
+@ Shield it and you rush it to the Cerulean Pokémon Center (VAR_HOENN_
+@ CHARMANDER_STATE 1 plays that scene from the Center's frame table, one hook
+@ line in HnS's map script). The nurse heals it, and then its old trainer,
+@ DAMIAN, walks in and claims it. It's only yours once you beat him outside
+@ the Cerulean Gym (Aidan, Dec 11 2026); lose and he's still there to retry.
+@ The nurse keeps it safe meanwhile.
+@ VAR_HOENN_CHARMANDER_STATE:
+@   0 not met (or no room the first time: back at the bridge)
+@   1 you shielded it; the Center's frame table plays the healing
+@   2 healed; DAMIAN claimed it and waits outside the Gym
+@   3 DAMIAN beaten but no room: it waits at the Center (frame table again)
+@   4 it joined you (FLAG_HOENN_CHARMANDER_DONE is set with it)
+@ FLAG_TEMP_1 hides the walk-in DAMIAN in the Center (local id
+@ LOCALID_HOENN_CHARMANDER_TRAINER_PC); the Center's OnTransition sets it.
 
 HoennSeek_EventScript_Route24OnTransition::
 	setflag FLAG_HOENN_HIDE_CHARMANDER
@@ -189,7 +201,14 @@ HoennSeek_EventScript_CharmanderKeepsWaiting:
 
 HoennSeek_CeruleanPC_OnFrame::
 	map_script_2 VAR_HOENN_CHARMANDER_STATE, 1, HoennSeek_EventScript_CharmanderHealed
+	map_script_2 VAR_HOENN_CHARMANDER_STATE, 3, HoennSeek_EventScript_CharmanderAtCenter
 	.2byte 0
+
+@ Called from the Center's OnTransition: the walk-in DAMIAN stays hidden
+@ until the healing scene shows him.
+HoennSeek_EventScript_CeruleanPCOnTransition::
+	setflag FLAG_TEMP_1
+	return
 
 HoennSeek_EventScript_CharmanderHealed::
 	lockall
@@ -202,28 +221,61 @@ HoennSeek_EventScript_CharmanderHealed::
 	playmoncry SPECIES_CHARMANDER, CRY_MODE_NORMAL
 	waitmoncry
 	msgbox HoennSeek_Text_NurseCharmanderHealed, MSGBOX_DEFAULT
+	closemessage
+	@ DAMIAN comes in through the door and stops behind you.
+	playse SE_EXIT
+	clearflag FLAG_TEMP_1
+	addobject LOCALID_HOENN_CHARMANDER_TRAINER_PC
+	applymovement LOCALID_HOENN_CHARMANDER_TRAINER_PC, HoennSeek_Movement_DamianWalkIn
+	waitmovement 0
+	msgbox HoennSeek_Text_DamianHoldIt, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox HoennSeek_Text_DamianClaims, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_CHARMANDER_TRAINER_PC, HoennSeek_Movement_DamianWalkOut
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_HOENN_CHARMANDER_TRAINER_PC
+	setflag FLAG_TEMP_1
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox HoennSeek_Text_NurseKeepsCharmander, MSGBOX_DEFAULT
+	setvar VAR_HOENN_CHARMANDER_STATE, 2
+	releaseall
+	end
+
+@ You beat DAMIAN with no room for it; it waited here. Try again on each visit.
+HoennSeek_EventScript_CharmanderAtCenter::
+	lockall
+	msgbox HoennSeek_Text_NurseCharmanderWaited, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_CharmanderJoins
+	releaseall
+	end
+
+@ Shared by the Gym-side win and the Center: give it, or keep it at the Center.
+HoennSeek_EventScript_CharmanderJoins:
 	bufferspeciesname STR_VAR_1, SPECIES_CHARMANDER
 	givemon SPECIES_CHARMANDER, 5
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_CharmanderNoRoom
 	special HoennMaxFriendshipOfGift
-	setvar VAR_HOENN_CHARMANDER_STATE, 2
+	setvar VAR_HOENN_CHARMANDER_STATE, 4
 	setflag FLAG_HOENN_CHARMANDER_DONE
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHARMANDER
 	call Common_EventScript_GiftMon
-	releaseall
-	end
-@ Nowhere to put it: it goes back to the bridge to wait (there next evening).
+	return
+@ Nowhere to put it: it waits at the Center (state 3) until you make room.
 HoennSeek_EventScript_CharmanderNoRoom:
-	setvar VAR_HOENN_CHARMANDER_STATE, 0
+	setvar VAR_HOENN_CHARMANDER_STATE, 3
 	msgbox HoennSeek_Text_CharmanderNoRoom, MSGBOX_DEFAULT
-	releaseall
-	end
+	return
 
-@ Its old trainer, outside the Cerulean Gym from the first visit after it
-@ joined you, until you beat him.
+@ DAMIAN, outside the Cerulean Gym while he has claimed it (state 2), until
+@ you beat him. Lose and you white out; he's still here for a rematch.
 HoennSeek_EventScript_CeruleanOnTransition::
 	setflag FLAG_HOENN_HIDE_CHARMANDER_TRAINER
-	goto_if_unset FLAG_HOENN_CHARMANDER_DONE, HoennSeek_EventScript_KantoStarterReturn
+	goto_if_ne VAR_HOENN_CHARMANDER_STATE, 2, HoennSeek_EventScript_KantoStarterReturn
 	goto_if_set FLAG_HOENN_CHARMANDER_TRAINER_BEATEN, HoennSeek_EventScript_KantoStarterReturn
 	clearflag FLAG_HOENN_HIDE_CHARMANDER_TRAINER
 	return
@@ -239,8 +291,32 @@ HoennSeek_EventScript_CharmanderTrainer::
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
+	@ A save from before Dec 11 already has it (old state 2 = joined).
+	goto_if_set FLAG_HOENN_CHARMANDER_DONE, HoennSeek_EventScript_CharmanderOldSave
+	@ The nurse lets it go, and it runs straight to you.
+	playmoncry SPECIES_CHARMANDER, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_CharmanderRunsToYou, MSGBOX_DEFAULT
+	waitmoncry
+	call HoennSeek_EventScript_CharmanderJoins
 	release
 	end
+
+HoennSeek_EventScript_CharmanderOldSave:
+	setvar VAR_HOENN_CHARMANDER_STATE, 4
+	release
+	end
+
+HoennSeek_Movement_DamianWalkIn:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+HoennSeek_Movement_DamianWalkOut:
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
 @ ---- Shared ------------------------------------------------------------------
 
@@ -346,27 +422,46 @@ HoennSeek_Text_NurseCharmanderHealed::
 	.string "NURSE: There! Its flame is\n"
 	.string "burning brightly again.\p"
 	.string "It must have waited out there\n"
-	.string "for a trainer who never came.\p"
+	.string "for a TRAINER who never came.\p"
 	.string "But look at it now. It hasn't\n"
-	.string "taken its eyes off you!\p"
-	.string "The CHARMANDER hopped into\n"
-	.string "{PLAYER}'s arms. It chose you!$"
+	.string "taken its eyes off you!$"
+
+HoennSeek_Text_DamianHoldIt::
+	.string "???: Hold it.\n"
+	.string "That CHARMANDER is mine.$"
+
+HoennSeek_Text_DamianClaims::
+	.string "DAMIAN: I told it to wait at\n"
+	.string "NUGGET BRIDGE while I went off\l"
+	.string "after stronger POKéMON.\p"
+	.string "So what if I never went back?\n"
+	.string "It's still my CHARMANDER.\p"
+	.string "You want it? Then beat me for\n"
+	.string "it. I'll be outside the GYM.$"
+
+HoennSeek_Text_NurseKeepsCharmander::
+	.string "NURSE: Oh dear…\p"
+	.string "Don't worry. The CHARMANDER\n"
+	.string "can stay here with me.\p"
+	.string "It isn't going anywhere until\n"
+	.string "you two have settled this!$"
+
+HoennSeek_Text_NurseCharmanderWaited::
+	.string "NURSE: Welcome back! Your\n"
+	.string "CHARMANDER has been waiting.$"
 
 HoennSeek_Text_CharmanderNoRoom::
 	.string "…but there's no room for it in\n"
 	.string "your party or BOXES.\p"
-	.string "NURSE: It ran back toward the\n"
-	.string "bridge. It's still waiting…$"
+	.string "It'll wait for you at the\n"
+	.string "CERULEAN POKéMON CENTER.$"
 
 HoennSeek_Text_CharmanderTrainerIntro::
-	.string "That CHARMANDER… Is that the one\n"
-	.string "I left at NUGGET BRIDGE?\p"
-	.string "I told it to wait while I went\n"
-	.string "after stronger POKéMON.\p"
-	.string "I never went back for it.\n"
-	.string "And it picked you instead, huh?\p"
-	.string "Fine. Show me what kind of\n"
-	.string "TRAINER it chose over me!$"
+	.string "DAMIAN: So you came.\p"
+	.string "That CHARMANDER waited for me.\n"
+	.string "It'll wait for me again.\p"
+	.string "Show me what kind of TRAINER\n"
+	.string "it chose over me!$"
 
 HoennSeek_Text_CharmanderTrainerDefeat::
 	.string "…It never gave up on me.\n"
@@ -377,6 +472,12 @@ HoennSeek_Text_CharmanderTrainerAfter::
 	.string "and I never even came back.\p"
 	.string "It picked the right TRAINER.\n"
 	.string "Take good care of it.$"
+
+HoennSeek_Text_CharmanderRunsToYou::
+	.string "The CHARMANDER came running out\n"
+	.string "of the POKéMON CENTER!\p"
+	.string "It hopped into {PLAYER}'s arms.\n"
+	.string "It chose you!$"
 
 @ ---- Squirtle: the Squirtle Squad (part 17) ----------------------------------
 @ Day, then night. Mornings and days, four Squirtle play on the grass south of
