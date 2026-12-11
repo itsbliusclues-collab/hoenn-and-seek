@@ -172,7 +172,13 @@
 #define FLAG_HOENN_HIDE_GARDEN_FAMILY   (HOENN_FLAGS_D_STARTERS + 0x0F) // the Venusaur and three Bulbasaur
 #define FLAG_HOENN_HIDE_GARDEN_YOUNG    (HOENN_FLAGS_D_STARTERS + 0x10) // the three that evolve in the ceremony
 #define FLAG_HOENN_HIDE_GARDEN_IVYSAUR  (HOENN_FLAGS_D_STARTERS + 0x11) // ...and the Ivysaur they became
-#define FLAG_HOENN_HIDE_GARDEN_BULBASAUR (HOENN_FLAGS_D_STARTERS + 0x12) // the one that hid
+#define FLAG_HOENN_HIDE_GARDEN_BULBASAUR (HOENN_FLAGS_D_STARTERS + 0x12) // the runt
+// The runt (2.3, Aidan Dec 10): it glowed in the ceremony and didn't evolve,
+// so you bring it one thing a morning to make it stronger. 0 = ceremony not
+// played, 1 = wants a BERRY (ORAN or SITRUS), 2 = a PROTEIN, 3 = a MIRACLE
+// SEED, 4 = it trusts you (joins on the next talk if your party was full).
+// Taken from the top of block D so the parts 17-19 slots below stay free.
+#define VAR_HOENN_RUNT_STATE            (HOENN_VARS_D_EVENTS + 0x0F)
 // Charmander: waiting in the rain at the foot of Nugget Bridge (Route 24), evenings and nights.
 #define FLAG_HOENN_CHARMANDER_DONE      (HOENN_FLAGS_D_STARTERS + 0x13) // it joined you
 #define FLAG_HOENN_HIDE_CHARMANDER      (HOENN_FLAGS_D_STARTERS + 0x14)
@@ -881,6 +887,7 @@
 #define FLAG_HOENN_FUJI_JOURNAL         (HOENN_LANE_B_FLAGS_F + 0x33) // MR. FUJI told the journal's story
 #define FLAG_HOENN_MEW_BLUR_SEEN        (HOENN_LANE_B_FLAGS_F + 0x34) // a blur dashed off once (rumor)
 #define FLAG_HOENN_DAILY_MEWTWO_GONE    (HOENN_LANE_B_DAILY + 0x0D)   // knocked out today
+#define FLAG_HOENN_DAILY_RUNT_GIFT      (HOENN_LANE_B_DAILY + 0x13)   // 2.3: the garden runt (part 16) got today's gift; from the top of the block
 #define HOENN_JOURNAL_PAGES      6
 #define HOENN_JOURNAL_CAMEO_PAGES 4
 #define HOENN_MEW_ROUTE1     0 // VAR_0x8009 for the blur's specials

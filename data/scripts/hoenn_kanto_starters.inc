@@ -3,7 +3,7 @@
 @ Bulbasaur and Charmander each have an event of their own (Squirtle's Squad
 @ is part 17). No gate: they're there as soon as you can reach Cerulean.
 @ Each joins you at Lv 5, like the other gift starters:
-@   Bulbasaur   holds an Everstone (it refused to evolve)
+@   Bulbasaur   the runt: holds a MIRACLE SEED, max friendship (2.3)
 @   Charmander  max friendship (it waited for someone)
 @ Charmander's old trainer waits outside the Cerulean Gym once it's with you,
 @ for one battle (TRAINER_LEROY, renamed in data/hoenn/trainer_parties.party).
@@ -13,8 +13,15 @@
 @ 25's fenced cape overlook (98-99, 9): stepping there warps you in.
 @ The garden's family: a Venusaur and three Bulbasaur (FAMILY), three more
 @ Bulbasaur that evolve in the first ceremony (YOUNG), the Ivysaur they
-@ became (IVYSAUR), and the one that hid (BULBASAUR), which joins you. The
-@ hide flags are decided on every arrival.
+@ became (IVYSAUR), and the runt (BULBASAUR). The hide flags are decided on
+@ every arrival.
+@ The runt (2.3, Aidan Dec 10): it sits in the ring for the ceremony, glows
+@ with the others and fizzles, then sulks at the edge (16,11). It wants to
+@ grow strong, so you bring it one thing a morning (FLAG_HOENN_DAILY_RUNT_GIFT):
+@ a BERRY (ORAN or SITRUS), then a PROTEIN, then a MIRACLE SEED
+@ (VAR_HOENN_RUNT_STATE 1-3). After the seed it trusts you (4) and joins at
+@ Lv 5 holding the seed, with full friendship. No Everstone: it's yours to
+@ evolve.
 
 HoennSeek_EventScript_Route25ToGarden::
 	getplayerxy VAR_0x8004, VAR_0x8005
@@ -37,15 +44,19 @@ HoennSeek_EventScript_GardenOnTransition::
 	setflag FLAG_HOENN_HIDE_GARDEN_YOUNG
 	setflag FLAG_HOENN_HIDE_GARDEN_IVYSAUR
 	setflag FLAG_HOENN_HIDE_GARDEN_BULBASAUR
+	call_if_set FLAG_HOENN_BULBASAUR_SCENE, HoennSeek_EventScript_GardenOldSave
 	gettimeofday
 	goto_if_ne VAR_0x8000, HOENN_TIME_MORNING, HoennSeek_EventScript_KantoStarterEnd
 	clearflag FLAG_HOENN_HIDE_GARDEN_FAMILY
-	call_if_unset FLAG_HOENN_BULBASAUR_DONE, HoennSeek_EventScript_GardenShowHider
+	call_if_unset FLAG_HOENN_BULBASAUR_DONE, HoennSeek_EventScript_GardenShowRunt
 	goto_if_set FLAG_HOENN_BULBASAUR_SCENE, HoennSeek_EventScript_GardenShowIvysaur
 	clearflag FLAG_HOENN_HIDE_GARDEN_YOUNG
+	@ Before the ceremony the runt sits in the ring, under the Venusaur.
+	setobjectxyperm LOCALID_HOENN_GARDEN_BULBASAUR, 10, 9
+	setobjectmovementtype LOCALID_HOENN_GARDEN_BULBASAUR, MOVEMENT_TYPE_FACE_UP
 	setvar VAR_TEMP_1, 1
 	end
-HoennSeek_EventScript_GardenShowHider:
+HoennSeek_EventScript_GardenShowRunt:
 	clearflag FLAG_HOENN_HIDE_GARDEN_BULBASAUR
 	return
 HoennSeek_EventScript_GardenShowIvysaur:
@@ -53,12 +64,20 @@ HoennSeek_EventScript_GardenShowIvysaur:
 HoennSeek_EventScript_KantoStarterEnd::
 	end
 
+@ A save from before the runt: the ceremony was seen, so it wants its berry.
+HoennSeek_EventScript_GardenOldSave:
+	goto_if_ne VAR_HOENN_RUNT_STATE, 0, HoennSeek_EventScript_GardenReturn
+	setvar VAR_HOENN_RUNT_STATE, 1
+HoennSeek_EventScript_GardenReturn:
+	return
+
 @ Trigger tiles (row 13, armed by VAR_TEMP_1): the ceremony, once. Three of
-@ the young evolve in the Venusaur's pollen; the one at the edge hides from it.
+@ the young evolve in the Venusaur's pollen; the runt glows and fizzles.
 HoennSeek_EventScript_GardenCeremony::
 	lockall
 	setvar VAR_TEMP_1, 0
 	setflag FLAG_HOENN_BULBASAUR_SCENE
+	setvar VAR_HOENN_RUNT_STATE, 1
 	special SpawnCameraObject
 	applymovement OBJ_EVENT_ID_CAMERA, HoennSeek_Movement_CameraUp4
 	waitmovement 0
@@ -84,9 +103,23 @@ HoennSeek_EventScript_GardenCeremony::
 	waitmoncry
 	msgbox HoennSeek_Text_GardenEvolved, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_HOENN_GARDEN_BULBASAUR, HoennSeek_Movement_KantoStarterHop
+	@ The runt tries.
+	applymovement LOCALID_HOENN_GARDEN_BULBASAUR, HoennSeek_Movement_GardenRuntStrain
 	waitmovement 0
-	msgbox HoennSeek_Text_GardenHider, MSGBOX_DEFAULT
+	playse SE_M_MORNING_SUN
+	msgbox HoennSeek_Text_GardenRuntGlow, MSGBOX_DEFAULT
+	waitse
+	playse SE_FAILURE
+	msgbox HoennSeek_Text_GardenRuntFizzle, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_BULBASAUR, CRY_MODE_FAINT
+	msgbox HoennSeek_Text_GardenRuntSadSound, MSGBOX_DEFAULT
+	closemessage
+	waitmoncry
+	applymovement LOCALID_HOENN_GARDEN_BULBASAUR, HoennSeek_Movement_GardenRuntSlink
+	waitmovement 0
+	msgbox HoennSeek_Text_GardenRuntSulks, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_CAMERA, HoennSeek_Movement_CameraDown4
 	waitmovement 0
@@ -104,20 +137,50 @@ HoennSeek_EventScript_GardenEvolve:
 	waitse
 	return
 
+@ With a Bulbasaur, Ivysaur or Venusaur leading, the Venusaur greets it.
 HoennSeek_EventScript_GardenVenusaur::
 	lock
 	faceplayer
 	playmoncry SPECIES_VENUSAUR, CRY_MODE_NORMAL
 	msgbox HoennSeek_Text_GardenVenusaurTalkSound, MSGBOX_DEFAULT
+	setvar VAR_0x8006, SPECIES_BULBASAUR
+	call HoennSeek_EventScript_GardenLeadIs
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenVenusaurKin
+	setvar VAR_0x8006, SPECIES_IVYSAUR
+	call HoennSeek_EventScript_GardenLeadIs
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenVenusaurKin
+	setvar VAR_0x8006, SPECIES_VENUSAUR
+	call HoennSeek_EventScript_GardenLeadIs
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenVenusaurKin
+	goto_if_set FLAG_HOENN_BULBASAUR_DONE, HoennSeek_EventScript_GardenVenusaurPlain
+	goto_if_unset FLAG_HOENN_BULBASAUR_SCENE, HoennSeek_EventScript_GardenVenusaurPlain
+	msgbox HoennSeek_Text_GardenVenusaurWatches, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_GardenVenusaurPlain:
 	msgbox HoennSeek_Text_GardenVenusaurTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
+HoennSeek_EventScript_GardenVenusaurKin:
+	bufferspeciesname STR_VAR_1, VAR_0x8006
+	msgbox HoennSeek_Text_GardenVenusaurKin, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+@ VAR_RESULT = TRUE if the lead (the Pokémon following you) is VAR_0x8006.
+HoennSeek_EventScript_GardenLeadIs:
+	copyvar VAR_0x8004, VAR_0x8006
+	specialvar VAR_RESULT, HoennLeadIsSpecies
+	return
 
 HoennSeek_EventScript_GardenBulbasaurFamily::
 	lock
 	faceplayer
 	playmoncry SPECIES_BULBASAUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GardenBulbasaurTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_GardenBulbasaurTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -127,27 +190,124 @@ HoennSeek_EventScript_GardenIvysaur::
 	lock
 	faceplayer
 	playmoncry SPECIES_IVYSAUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GardenIvysaurTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_GardenIvysaurTalk, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
 
-@ The one that hid joins you, holding an Everstone.
+@ The runt: one gift a morning, then it joins you.
 HoennSeek_EventScript_GardenBulbasaur::
 	lock
 	faceplayer
+	goto_if_ge VAR_HOENN_RUNT_STATE, 4, HoennSeek_EventScript_GardenRuntJoin
 	playmoncry SPECIES_BULBASAUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GardenRuntSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_set FLAG_HOENN_DAILY_RUNT_GIFT, HoennSeek_EventScript_GardenRuntFed
+	goto_if_eq VAR_HOENN_RUNT_STATE, 3, HoennSeek_EventScript_GardenRuntWantsSeed
+	goto_if_eq VAR_HOENN_RUNT_STATE, 2, HoennSeek_EventScript_GardenRuntWantsProtein
+	@ 1 (or 0, talked to before the ceremony played)
+	msgbox HoennSeek_Text_GardenRuntWantsBerry, MSGBOX_DEFAULT
+	setvar VAR_0x8006, ITEM_SITRUS_BERRY
+	checkitem ITEM_SITRUS_BERRY
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenRuntOffer
+	setvar VAR_0x8006, ITEM_ORAN_BERRY
+	checkitem ITEM_ORAN_BERRY
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenRuntOffer
+	release
+	end
+HoennSeek_EventScript_GardenRuntWantsProtein:
+	msgbox HoennSeek_Text_GardenRuntWantsProtein, MSGBOX_DEFAULT
+	setvar VAR_0x8006, ITEM_PROTEIN
+	checkitem ITEM_PROTEIN
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenRuntOffer
+	release
+	end
+HoennSeek_EventScript_GardenRuntWantsSeed:
+	msgbox HoennSeek_Text_GardenRuntWantsSeed, MSGBOX_DEFAULT
+	setvar VAR_0x8006, ITEM_MIRACLE_SEED
+	checkitem ITEM_MIRACLE_SEED
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_GardenRuntOffer
+	release
+	end
+HoennSeek_EventScript_GardenRuntFed:
+	msgbox HoennSeek_Text_GardenRuntFed, MSGBOX_DEFAULT
+	release
+	end
+
+@ VAR_0x8006 = the item you have for it.
+HoennSeek_EventScript_GardenRuntOffer:
+	bufferitemname STR_VAR_1, VAR_0x8006
+	msgbox HoennSeek_Text_GardenRuntGiveIt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_GardenRuntNotNow
+	removeitem VAR_0x8006
+	setflag FLAG_HOENN_DAILY_RUNT_GIFT
+	addvar VAR_HOENN_RUNT_STATE, 1
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_GardenRuntHops
+	waitmovement 0
+	goto_if_eq VAR_HOENN_RUNT_STATE, 4, HoennSeek_EventScript_GardenRuntTrusts
+	goto_if_eq VAR_HOENN_RUNT_STATE, 3, HoennSeek_EventScript_GardenRuntAteProtein
+	msgbox HoennSeek_Text_GardenRuntAteBerry, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GardenRuntAteProtein:
+	msgbox HoennSeek_Text_GardenRuntAteProtein, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GardenRuntNotNow:
+	msgbox HoennSeek_Text_GardenRuntNotNow, MSGBOX_DEFAULT
+	release
+	end
+
+@ The MIRACLE SEED: its bulb swells, the Venusaur nods, and it comes along.
+HoennSeek_EventScript_GardenRuntTrusts:
+	playse SE_M_MORNING_SUN
+	msgbox HoennSeek_Text_GardenRuntAteSeed, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_VENUSAUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GardenVenusaurTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GardenVenusaurNods, MSGBOX_DEFAULT
+	closemessage
+	waitmoncry
+HoennSeek_EventScript_GardenRuntJoin:
+	playmoncry SPECIES_BULBASAUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GardenRuntJoinSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_BulbasaurJoins, MSGBOX_DEFAULT
 	waitmoncry
 	bufferspeciesname STR_VAR_1, SPECIES_BULBASAUR
-	givemon SPECIES_BULBASAUR, 5, ITEM_EVERSTONE
+	givemon SPECIES_BULBASAUR, 5, ITEM_MIRACLE_SEED
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_KantoStarterNoRoom
+	special HoennMaxFriendshipOfGift
 	setflag FLAG_HOENN_BULBASAUR_DONE
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_BULBASAUR
 	call Common_EventScript_GiftMon
 	removeobject VAR_LAST_TALKED
 	release
 	end
+
+HoennSeek_Movement_GardenRuntStrain:
+	jump_in_place_up
+	jump_in_place_up
+	step_end
+
+HoennSeek_Movement_GardenRuntSlink:
+	walk_slow_down
+	walk_slow_down
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	walk_slow_right
+	face_left
+	step_end
+
+HoennSeek_Movement_GardenRuntHops:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
 
 @ ---- Charmander: waiting in the rain at the foot of Nugget Bridge ----------
 @ Route 24, evenings only (HnS's evening is 6-7 PM; Bryan, 17r). Its trainer
@@ -283,11 +443,23 @@ HoennSeek_Text_GardenEvolved::
 	.string "Three of the BULBASAUR evolved\n"
 	.string "into IVYSAUR!$"
 
-HoennSeek_Text_GardenHider::
-	.string "One BULBASAUR kept to the edge\n"
-	.string "of the garden, out of the pollen.\p"
-	.string "It doesn't want to evolve. It's\n"
-	.string "peeking over at you…$"
+HoennSeek_Text_GardenRuntGlow::
+	.string "The smallest BULBASAUR is\n"
+	.string "straining with all its might.\p"
+	.string "Its bulb starts to glow too…$"
+
+HoennSeek_Text_GardenRuntFizzle::
+	.string "…and the glow fades away.\n"
+	.string "Nothing happened.$"
+
+HoennSeek_Text_GardenRuntSadSound::
+	.string "Bulba…$"
+
+HoennSeek_Text_GardenRuntSulks::
+	.string "The little BULBASAUR slinks off\n"
+	.string "to the edge of the garden.\p"
+	.string "It's the runt of the bunch. It\n"
+	.string "wants to grow strong so badly…$"
 
 HoennSeek_Text_GardenVenusaurTalkSound::
 	.string "Saaaur…$"
@@ -296,21 +468,105 @@ HoennSeek_Text_GardenVenusaurTalk::
 	.string "The sweet smell of VENUSAUR's\n"
 	.string "flower fills the whole garden.$"
 
+HoennSeek_Text_GardenVenusaurWatches::
+	.string "The VENUSAUR keeps one eye on\n"
+	.string "the little BULBASAUR at the edge\l"
+	.string "of the garden.$"
+
+HoennSeek_Text_GardenVenusaurKin::
+	.string "The VENUSAUR looks your\n"
+	.string "{STR_VAR_1} over and rumbles warmly.\p"
+	.string "It knows one of its own when it\n"
+	.string "sees one.$"
+
+HoennSeek_Text_GardenVenusaurNods::
+	.string "The VENUSAUR looks over at the\n"
+	.string "little BULBASAUR and gives it a\l"
+	.string "slow, proud nod.$"
+
+HoennSeek_Text_GardenBulbasaurTalkSound::
+	.string "Bulba!$"
+
 HoennSeek_Text_GardenBulbasaurTalk::
 	.string "The BULBASAUR is soaking up the\n"
 	.string "morning sun with its bulb.$"
+
+HoennSeek_Text_GardenIvysaurTalkSound::
+	.string "Ivy! Ivysaur!$"
 
 HoennSeek_Text_GardenIvysaurTalk::
 	.string "The IVYSAUR is proudly showing\n"
 	.string "off its new bud.$"
 
+HoennSeek_Text_GardenRuntSound::
+	.string "Bulba…$"
+
+HoennSeek_Text_GardenRuntWantsBerry::
+	.string "The runt BULBASAUR's bulb is\n"
+	.string "small and pale.\p"
+	.string "It keeps sniffing at the bushes,\n"
+	.string "but nothing sweet grows here.\p"
+	.string "A BERRY might perk it up. An\n"
+	.string "ORAN BERRY or a SITRUS BERRY…$"
+
+HoennSeek_Text_GardenRuntWantsProtein::
+	.string "The runt BULBASAUR keeps trying\n"
+	.string "to wrestle the IVYSAUR.\p"
+	.string "It loses every time.\p"
+	.string "Something to build up its\n"
+	.string "strength would help. A PROTEIN…$"
+
+HoennSeek_Text_GardenRuntWantsSeed::
+	.string "The runt BULBASAUR is gazing up\n"
+	.string "at the VENUSAUR's flower.\p"
+	.string "Its own bulb looks ready to\n"
+	.string "bloom, but it's missing something.\p"
+	.string "Maybe the power of a seed…\n"
+	.string "A MIRACLE SEED, perhaps?$"
+
+HoennSeek_Text_GardenRuntGiveIt::
+	.string "Give the BULBASAUR your\n"
+	.string "{STR_VAR_1}?$"
+
+HoennSeek_Text_GardenRuntNotNow::
+	.string "The BULBASAUR looks at you, then\n"
+	.string "at the ground.$"
+
+HoennSeek_Text_GardenRuntAteBerry::
+	.string "The BULBASAUR gobbled up\n"
+	.string "the BERRY!\p"
+	.string "Its bulb looks a little greener.\n"
+	.string "It isn't hiding from you anymore.\p"
+	.string "That's enough for one morning.\n"
+	.string "Come back tomorrow morning.$"
+
+HoennSeek_Text_GardenRuntAteProtein::
+	.string "The BULBASAUR crunched the\n"
+	.string "PROTEIN and puffed itself up!\p"
+	.string "It marched off and pushed an\n"
+	.string "IVYSAUR clean over!\p"
+	.string "That's enough for one morning.\n"
+	.string "Come back tomorrow morning.$"
+
+HoennSeek_Text_GardenRuntFed::
+	.string "The BULBASAUR is still worn out\n"
+	.string "from this morning's treat.\p"
+	.string "Come back tomorrow morning.$"
+
+HoennSeek_Text_GardenRuntAteSeed::
+	.string "The BULBASAUR tucked the MIRACLE\n"
+	.string "SEED into its bulb.\p"
+	.string "Its bulb swells and glows a deep,\n"
+	.string "healthy green!$"
+
+HoennSeek_Text_GardenRuntJoinSound::
+	.string "Bulba! Bulbasaur!$"
+
 HoennSeek_Text_BulbasaurJoins::
-	.string "The BULBASAUR is happy just the\n"
-	.string "way it is.\p"
-	.string "It trots right up to you, ready\n"
-	.string "to come along!\p"
-	.string "It's holding a smooth round stone\n"
-	.string "in its vines…$"
+	.string "It doesn't need to evolve today.\n"
+	.string "It wants to grow strong with you!\p"
+	.string "The BULBASAUR trots right up to\n"
+	.string "you, ready to come along!$"
 
 HoennSeek_Text_CharmanderWaiting::
 	.string "A CHARMANDER is huddled at the\n"

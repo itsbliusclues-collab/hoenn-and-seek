@@ -1168,3 +1168,12 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 ## OFFICER JENNY follow-ups (Dec 7, Brock; `2.3-jenny.md`)
 - [ ] OLIVINE's SECRETPOTION seller is on ROUTE 40's beach by the gate (10,16). A save already on ROUTE 40 keeps the old spot until you leave the route once (a save restores the objects it had). Tested on Brock's save.
 - [ ] After each report JENNY walks off; in AZALEA, BLACKTHORN and CERULEAN her GROWLITHE follows her (emulator: AZALEA). Does it look right where she has to walk sideways or toward you?
+
+## BULBASAUR's garden, the runt (Dec 11, Aidan; PR into `hoenn`)
+- [ ] The garden's ring of trees has whole trees with pointed tops all round, and the forest keeps going past the screen edge (emulator-checked at five spots).
+- [ ] First morning: three BULBASAUR evolve, the smallest one in the middle glows and fizzles, then walks off to the east edge (16,11).
+- [ ] Bring it an ORAN or SITRUS BERRY, then a PROTEIN (GOLDENROD DEPT. STORE 4F), then a MIRACLE SEED (ROUTE 32's gift, VIRIDIAN's herbalist on Saturdays, ROUTE 21's islet), one a morning; the same morning it says to come back tomorrow (emulator-tested with poked items).
+- [ ] After the seed the VENUSAUR nods (it's off screen from the runt's spot) and the runt joins at Lv 5 holding the MIRACLE SEED with full friendship; it can evolve.
+- [ ] A save that saw the old ceremony: the runt wants its BERRY (emulator-tested).
+- [ ] The journal's BULBASAUR entry follows each step; BILL's grandpa has a line about the runt.
+
