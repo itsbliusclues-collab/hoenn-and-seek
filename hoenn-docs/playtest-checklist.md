@@ -1175,3 +1175,7 @@ Tested in the emulator on a Saturday: both voyages watched end to end (LILYCOVE 
 - [ ] With that item already at ×999, TAKE ITEM says "The BAG is full." and the Pokémon keeps it (emulator-tested).
 - [ ] A held-item form (ARCEUS with a plate, GIRATINA with the GRISEOUS ORB) changes back when TAKE ITEM removes the item, in the box icon and the data panel.
 - [ ] Buy more than 99 of something at a mart (the "How many?" counter goes to 999 if you can pay) and the bag shows the stack as ×100+.
+
+## Doubled pets (Dec 11, Aidan)
+- [ ] CELADON's man with POLIWRATH, CERULEAN's beauty with SLOWBRO, SAFFRON's woman with VULPIX, OLIVINE's sailor with MACHOKE and FALLARBOR's girl with AZURILL each have one Pokémon now (emulator-checked by day). Any other person in a town with two Pokémon next to them?
+- [ ] OFFICER JENNY in CELADON (her KANTO case there) and OLIVINE (her JOHTO case) now has her GROWLITHE beside her; when she reports and walks off, it follows her (not seen in the emulator: her case progress hides her).
