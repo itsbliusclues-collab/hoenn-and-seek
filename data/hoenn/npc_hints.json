@@ -201,7 +201,7 @@
     "RUMOR_FOREST_OFFERINGS": {"kind": "rumor", "rumor": "FOREST_OFFERINGS"},
     "RUMOR_SKY_PILLAR_MURAL": {"kind": "rumor", "rumor": "SKY_PILLAR_MURAL"},
     "STORY_SQUIRTLE_SQUAD": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SQUIRTLE_DONE"}],
-      "text": ["Have you been down ROUTE 6? A gang of SQUIRTLE plays south of the pond, mornings and days.", "Their leader wears sunglasses! Watch your step around them, though."]},
+      "text": ["Have you been down ROUTE 6? A gang of SQUIRTLE plays south of the pond, mornings and days.", "Their leader wears sunglasses! And watch out for piles of leaves around there."]},
 
     "FORECAST":       {"kind": "forecast"}
   },

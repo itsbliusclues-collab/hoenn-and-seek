@@ -250,15 +250,17 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 - [ ] May's call after either one joins (needs her number from Birch).
 - [ ] Save and reload mid-chain (after shielding Charmander, before the nurse scene).
 
-## 2.0 part 17 — Kanto starters B (Squirtle Squad)
-- [ ] Route 6 by day (mornings and days): four Squirtle on the grass south of the pond; walking up the path east of the pond (or talking to the one in sunglasses) drops you through a pitfall into their hideout. Evenings and nights: nobody there, no pitfall.
-- [ ] The hideout: the meeting plays once; the ladder takes you back to Route 6 by the pond.
-- [ ] Vermilion at night after the hideout: the fire scene on the main street (smoke, the Squad, water), then the leader joins you. By day, or before the hideout, nothing happens.
-- [ ] The leader in a real party slot: Lv 5 Squirtle holding Black Glasses.
-- [ ] With party and boxes full: the leader stays at the house, and the Squad is back there on later nights until it can join.
-- [ ] After it joins: three Squirtle back by the pond by day; the officer's last line.
-- [ ] May's call if the Squirtle is your first Kanto starter from these events (needs her number from Birch).
-- [ ] Save and reload in the hideout and right after the fire.
+## 2.0 part 17 — Kanto starters B (Squirtle Squad), reworked Dec 11 2026 (Aidan)
+- [ ] Route 6 by day: the squad by the pond (the leader in sunglasses) and a pile of leaves on the path at (39,26). Walking onto it drops you into the hideout (emulator-tested). Evenings and nights: nobody there.
+- [ ] After the first fall the pile is an open hole; stepping on it drops you again (emulator-tested). The second fall: the leader shows you the sick SQUIRTLE.
+- [ ] VERMILION: NURSE JOY asks for BELLOSSOM petals, the lady in House 2 gives them, NURSE JOY makes the medicine (each then her usual heal). Emulator-tested.
+- [ ] The medicine in the hideout: the fever breaks, everyone climbs out, the townspeople are waiting on Route 6, the promise, the seeds, the healed one joins (Lv 5, MYSTIC WATER). Emulator-tested with a full party (it went to the PC).
+- [ ] With OFFICER JENNY's KANTO case open (tracker 1–3), she stands with the townspeople. Not emulator-tested.
+- [ ] Party and boxes full: the healed one waits by the bed and joins when you talk to it later. Not emulator-tested.
+- [ ] The garden (Route 6's own blue flowers over the whole strip south of the pond) appears as the homecoming ends and is walkable, including the old hole tile (emulator-tested); the squad tends it by day and sleeps in a huddle in the flowers in the evening and at night (emulator-tested: snore lines, the waiting healed one still joins).
+- [ ] With a SQUIRTLE, WARTORTLE or BLASTOISE following, each squirtle has its own line (emulator-tested all three, with a rewritten lead). With the healed one itself following: its friends greet it (not emulator-tested).
+- [ ] A save from before the rework that already had the leader: Route 6 shows the garden (emulator-tested with the flag poked).
+- [ ] May's call text, the journal's two entries and JENNY's SQUIRTLE case texts read right.
 
 ## 2.0 part 18 — Species events A (Route 102, Kiyo, Scizor)
 - [ ] Route 102 mornings: the Swampert and two Mudkip in the pond; walking toward the bank plays the practice, the dive and a rain shower. Not twice in a morning, nobody there after 10 AM.
@@ -332,7 +334,7 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 ## 2.0 part 17r-a (review fixes)
 - Cross the Tidal Strait before getting Mudkip and May's number: May's strait call should never ring afterwards.
 - Get Mudkip through the strait, then walk into Slateport harbor: no greeting, and the aide isn't there.
-- Talk to the Squirtle leader after the fire, now that the camera comes back (it should join).
+- (Obsolete since the Dec 11 2026 rework: no fire scene.) Talk to the Squirtle leader after the fire, now that the camera comes back (it should join).
 
 ## 2.0 part 17r-c (starter changes)
 - Early Johto (no badges): the Route 46 meadow, the Burned Tower at night and Lake of Rage by day all play.

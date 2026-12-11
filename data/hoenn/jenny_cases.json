@@ -496,8 +496,8 @@
           "by": "LT. SURGE (VermilionCity_Gym_hns)",
           "flag": "FLAG_HOENN_JENNY_TOLD_SQUIRTLE",
           "text": [
-            "Hey, kid! The OFFICER says a gang of SQUIRTLE out-hosed my whole fire drill!",
-            "Those little guys are TOUGH! I'd take 'em in my platoon any day!"
+            "Hey, kid! The OFFICER says that SQUIRTLE gang on ROUTE 6 is growing flowers now!",
+            "No more pitfalls? Shame! Digging under the enemy's feet is solid tactics!"
           ]
         }
       ],
@@ -515,7 +515,7 @@
               "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
               "KANTO's had a rough week. Someone broke into the POWER PLANT and stole a part from its generator. No power, no MAGNET TRAIN.",
               "It's on ROUTE 10. Go east from CERULEAN on ROUTE 9 to the POKéMON CENTER by ROCK TUNNEL, then SURF down the river that runs past it. CERULEAN's officers are on it for now.",
-              "And here, something odd. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses around the docks at night.",
+              "And here, something odd. People soaked on ROUTE 6, TRAINERS falling into holes, and a SQUIRTLE in sunglasses seen every time.",
               "Could you help me find out who's leading them? Once that's settled, I'm going to the POWER PLANT myself."
             ]
           },
@@ -523,18 +523,18 @@
             "text": [
               "Hi, I'm OFFICER JENNY! …Oh? No, we haven't met before. You probably met one of my sisters!",
               "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
-              "Something odd's going on here. People soaked on ROUTE 6, TRAINERS falling into holes, and SQUIRTLE in sunglasses around the docks at night.",
+              "Something odd's going on here. People soaked on ROUTE 6, TRAINERS falling into holes, and a SQUIRTLE in sunglasses seen every time.",
               "Pranks, maybe. Or a gang. Could you help me find out who's leading them?"
             ]
           }
         ],
-        "remind": "The SQUIRTLE gang: ROUTE 6 by day, the docks at night. If you find out who's in charge, let me know!",
+        "remind": "The SQUIRTLE gang: ROUTE 6, by the pond, by day. If you find out who's in charge, let me know!",
         "already": [
           "The SQUIRTLE gang? You found them before I did?",
-          "And their leader joined you. The fire brigade's going to be jealous."
+          "And the whole town helped one of them get well. No more pitfalls? Then that's the end of it."
         ],
         "report": [
-          "Not ROCKET. Just a gang of SQUIRTLE with good hearts. ...Good. I've had enough of ROCKET for one lifetime.",
+          "Not ROCKET. Just a gang of SQUIRTLE who needed to learn the town cares about them. ...Good. I've had enough of ROCKET for one lifetime.",
           "Here. I confiscated this from a smuggler. It's better in a TRAINER's hands than in my evidence locker."
         ],
         "move": [

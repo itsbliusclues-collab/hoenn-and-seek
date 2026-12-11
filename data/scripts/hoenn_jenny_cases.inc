@@ -429,6 +429,7 @@ HoennSeek_Text_Jenny_KANTO_Done::
 	.string "KANTO's quiet, {PLAYER}. Quieter\nthan it's been in three years.\pMy sisters owe me a dinner for\nevery case you closed.\lI'm collecting.$"
 
 HoennSeek_Text_Jenny_SQUAD_Brief::
+<<<<<<< HEAD
 	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd's going on here.\nPeople soaked on ROUTE 6, TRAINERS\lfalling into holes, and SQUIRTLE\lin sunglasses around the docks\lat night.\pPranks, maybe. Or a gang. Could\nyou help me find out who's\lleading them?$"
 
 HoennSeek_Text_Jenny_SQUAD_Brief1::
@@ -436,12 +437,18 @@ HoennSeek_Text_Jenny_SQUAD_Brief1::
 
 HoennSeek_Text_Jenny_SQUAD_Remind::
 	.string "The SQUIRTLE gang: ROUTE 6 by day,\nthe docks at night. If you find\lout who's in charge, let me know!$"
+=======
+	.string "Hi, I'm OFFICER JENNY! ...Oh? No,\nwe haven't met before. You\lprobably met one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pSomething odd here. People soaked\non ROUTE 6, TRAINERS falling into\lholes, and a SQUIRTLE in\lsunglasses seen every time.\pPranks, maybe. Or a gang. I want\nto know who's leading them.$"
+
+HoennSeek_Text_Jenny_SQUAD_Remind::
+	.string "The SQUIRTLE gang. ROUTE 6, by the\npond, by day. Find out who's\lin charge.$"
+>>>>>>> pr/281
 
 HoennSeek_Text_Jenny_SQUAD_Already::
-	.string "The SQUIRTLE gang? You found them\nbefore I did?\pAnd their leader joined you. The\nfire brigade's going to\lbe jealous.$"
+	.string "The SQUIRTLE gang? You found them\nbefore I did?\pAnd the whole town helped one of\nthem get well. No more pitfalls?\lThen that's the end of it.$"
 
 HoennSeek_Text_Jenny_SQUAD_Report::
-	.string "Not ROCKET. Just a gang of\nSQUIRTLE with good hearts.\l...Good. I've had enough of ROCKET\lfor one lifetime.\pHere. I confiscated this from a\nsmuggler. It's better in a\lTRAINER's hands than in my\levidence locker.$"
+	.string "Not ROCKET. Just a gang of\nSQUIRTLE who needed to learn the\ltown cares about them. ...Good.\lI've had enough of ROCKET for\lone lifetime.\pHere. I confiscated this from a\nsmuggler. It's better in a\lTRAINER's hands than in my\levidence locker.$"
 
 HoennSeek_Text_Jenny_SQUAD_Move::
 	.string "Next, the POWER PLANT. Its MANAGER\nis beside himself, and CERULEAN's\lofficers could use a hand.\pIt's on ROUTE 10. Go east from\nCERULEAN on ROUTE 9 to the POKéMON\lCENTER by ROCK TUNNEL, then SURF\ldown the river that runs past it.\pI'm heading north now. If you can\nspare the time, I'd be glad of the\lhelp. I'll see you there!$"
@@ -456,7 +463,7 @@ HoennSeek_Text_Jenny_SQUAD_Move3::
 	.string "Next, CERULEAN. The officers there\nsay a man in black was seen at\lMISTY's GYM, and you're already\lhelping. Thank you!\pI'm heading north to CERULEAN now.\nI'll be by the road north of town,\ltoward NUGGET BRIDGE. Come and\lfind me there!$"
 
 HoennSeek_Text_JennyMention_SQUAD_0::
-	.string "Hey, kid! The OFFICER says a gang\nof SQUIRTLE out-hosed my whole\lfire drill!\pThose little guys are TOUGH! I'd\ntake 'em in my platoon any day!$"
+	.string "Hey, kid! The OFFICER says that\nSQUIRTLE gang on ROUTE 6 is\lgrowing flowers now!\pNo more pitfalls? Shame! Digging\nunder the enemy's feet is\lsolid tactics!$"
 
 HoennSeek_Text_Jenny_LOOKOUT_Call::
 	.string "It's OFFICER JENNY, in CERULEAN. A\nman in black was seen at MISTY's\lGYM. I'm by the road north of\ltown. Come and find me when\lyou can!$"
