@@ -321,3 +321,42 @@ HoennSeek_Text_JennyThanksBagFull:
 
 	.include "data/scripts/hoenn_jenny_kanto.inc"
 	.include "data/scripts/hoenn_jenny_cases.inc"
+
+@ ---------------------------------------------------------------- her POKéGEAR contact
+@ Dec 11 (Bryan): calling her from the contact list. src/hoenn_jenny.c
+@ (HoennJennyPhoneMessage) puts these together with her case texts; STR_VAR_1 is
+@ the city she's in. Her own case texts are written for a 216-pixel box, so they
+@ come after a greeting page; the texts below start after "JENNY: ".
+HoennSeek_Text_JennyPhoneName::
+	.string "JENNY: $"
+
+HoennSeek_Text_JennyPhoneHello::
+	.string "JENNY: Hello, {PLAYER}!\p$"
+
+HoennSeek_Text_JennyPhoneFallback::
+	.string "JENNY: It's OFFICER JENNY.\n"
+	.string "Call me any time!$"
+
+HoennSeek_Text_JennyPhoneTakeover::
+	.string "ROCKET took the RADIO\n"
+	.string "TOWER! I'm in GOLDENROD's street\l"
+	.string "with ARCANINE, holding a grunt.\p"
+	.string "I can't talk! Get to the TOWER!$"
+
+HoennSeek_Text_JennyPhoneSister::
+	.string "Hi, {PLAYER}! One of my\n"
+	.string "sisters is posted in {STR_VAR_1}.\p"
+	.string "Go say hi! She could use a hand.$"
+
+HoennSeek_Text_JennyPhoneCome::
+	.string "It's OFFICER JENNY, in\n"
+	.string "{STR_VAR_1}. I have a case for you.\l"
+	.string "Come see me!$"
+
+HoennSeek_Text_JennyPhoneRemind::
+	.string "Any luck? I'm in {STR_VAR_1}.\p$"
+
+HoennSeek_Text_JennyPhoneReport::
+	.string "You found something?\n"
+	.string "Good work! Come and tell me.\l"
+	.string "I'm in {STR_VAR_1}.$"

@@ -110,6 +110,23 @@ static u16 NeighborDueCall(void)
     if (!NeighborHasPhone())
         return HOENN_CALL_NONE;
     stage = NeighborStage();
+    // Dec 11 (Bryan: "some of her calls are out of order"): in KANTO, the CHAMPION
+    // call ("PROF. ELM is sending me to KANTO") always comes first. It used to be
+    // skipped when two KANTO BADGES came before it could ring.
+    if (stage >= 6 && stage <= 8 && !FlagGet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + 4)
+     && !FlagGet(FLAG_HOENN_NEIGHBOR_STAYED)) // (after the lab scene it's old news: passed below)
+    {
+        for (i = 0; i < 4; i++)
+            FlagSet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + i);
+        return HOENN_CALL_NEIGHBOR_BADGE2 + 4;
+    }
+    // ...and the six-badge call ("he asked me to stay on") is old news once you've
+    // seen them decide to stay, in PROF. OAK's lab.
+    if (stage == 8 && FlagGet(FLAG_HOENN_NEIGHBOR_STAYED))
+    {
+        for (i = 0; i < 8; i++)
+            FlagSet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + i);
+    }
     if (stage != 0 && !FlagGet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + stage - 1))
     {
         for (i = 0; i + 1 < stage; i++)
@@ -293,7 +310,9 @@ static bool32 NeighborTownOut(u32 town)
         return CountFlags(FLAG_BADGE01_GET, 8) == 8 && !FlagGet(FLAG_SYS_GAME_CLEAR);
     if (town == HOENN_NEIGHBOR_TOWN_OLIVINE)
         return CountFlags(FLAG_BADGE01_GET, 8) < 6;
-    return FlagGet(FLAG_SYS_GAME_CLEAR) && kanto < 8;
+    // KANTO: only once their CHAMPION call has rung, so you hear they're coming to
+    // KANTO before you meet them there (Dec 11).
+    return FlagGet(FLAG_SYS_GAME_CLEAR) && kanto < 8 && FlagGet(FLAG_HOENN_CALL_NEIGHBOR_FIRST + 4);
 }
 
 // specialvar VAR_RESULT, HoennNeighborTownArm (VAR_0x8004 = town): shows or

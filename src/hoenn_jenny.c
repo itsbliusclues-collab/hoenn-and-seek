@@ -76,6 +76,11 @@
 #include "constants/opponents.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_1.h"
+#include "constants/region_map_sections.h"
+#include "string_util.h"
+#include "regions.h"
+#include "region_map.h"
+#include "overworld.h"
 
 #if IS_HNS
 
@@ -210,6 +215,16 @@ void HoennUpdateJenny(void)
          && HoennHintConditionsHold(c->leadAppears, c->leadAppearsCount))
             FlagClear(r->leadFlag);
     }
+    // Dec 11: her POKéGEAR contact. She takes your number with the first case's
+    // report (SENTRET's says so); a save from before gets it on its next map load.
+    if (!FlagGet(FLAG_HOENN_JENNY_PHONE))
+    {
+        for (i = 0; i < HOENN_JENNY_REGIONS; i++)
+        {
+            if (Solved(&sJennyRegions[i]) != 0)
+                FlagSet(FLAG_HOENN_JENNY_PHONE);
+        }
+    }
     // P11b: VIRIDIAN's gauntlet objects only come out during its scene (hoenn_jenny.inc).
     FlagSet(FLAG_HOENN_JENNY_HIDE_GAUNTLET_1);
     FlagSet(FLAG_HOENN_JENNY_HIDE_GAUNTLET_2);
@@ -265,6 +280,21 @@ u16 HoennJennyState(void)
     }
 }
 
+// A case's HOENN_JENNY_TEXT_* text: the first variant of it whose conditions hold,
+// else the plain one (NULL if the case has none).
+static const u8 *CaseText(const struct HoennJennyCase *c, u32 kind)
+{
+    u32 i;
+
+    for (i = 0; i < c->variantCount; i++)
+    {
+        if (c->variants[i].slot == kind
+         && HoennHintConditionsHold(c->variants[i].conds, c->variants[i].condCount))
+            return c->variants[i].text;
+    }
+    return kind < HOENN_JENNY_TEXT_COUNT ? c->texts[kind] : NULL;
+}
+
 // callnative HoennSeek_JennyText, .byte HOENN_JENNY_TEXT_* (VAR_0x8004 = region):
 // that text of her current case in data[0], for `callstd MSGBOX_DEFAULT` or
 // `pokenavcall 0`.
@@ -274,7 +304,6 @@ void HoennSeek_JennyText(struct ScriptContext *ctx)
     const struct HoennJennyRegion *r = &sJennyRegions[GetRegionId()];
     const struct HoennJennyCase *c;
     const u8 *text = NULL;
-    u32 i;
 
     if (r->caseCount == 0)
     {
@@ -288,15 +317,7 @@ void HoennSeek_JennyText(struct ScriptContext *ctx)
     }
     else if (kind < HOENN_JENNY_TEXT_COUNT)
     {
-        // The first variant of this text whose conditions hold, else the plain one.
-        for (i = 0; i < c->variantCount && text == NULL; i++)
-        {
-            if (c->variants[i].slot == kind
-             && HoennHintConditionsHold(c->variants[i].conds, c->variants[i].condCount))
-                text = c->variants[i].text;
-        }
-        if (text == NULL)
-            text = c->texts[kind];
+        text = CaseText(c, kind);
     }
     ctx->data[0] = (u32)(text != NULL ? text : r->doneText); // the generator fills every text a case can reach
 }
@@ -342,6 +363,7 @@ bool16 HoennJennySolve(void)
 
     if (solved < r->caseCount)
         VarSet(r->var, (solved + 1) * HOENN_JENNY_STEPS);
+    FlagSet(FLAG_HOENN_JENNY_PHONE); // Dec 11: she has your number now
     return Solved(r) >= r->caseCount;
 }
 
@@ -647,6 +669,149 @@ bool16 HoennJennyLeave(void)
         JennyStartMoves(pet, sJennyPetMoves);
     }
     return TRUE;
+}
+
+// ---------------------------------------------------------------------------
+// Dec 11 (Bryan: "need to be able to call officer jenny, so we can see where she
+// is at and what to do"): her POKéGEAR contact (MC_HEADER_JENNY,
+// src/pokenav_match_call_data.c, FLAG_HOENN_JENNY_PHONE). One contact for the
+// three sisters: the one for the region you're in answers if she still has cases
+// (if you haven't met her yet, the sister you know says where she's posted);
+// otherwise a sister you've met with a case still open; otherwise one who's done.
+// The contact list shows the city she's in, and the call says what to do next,
+// from the same texts she uses in person.
+
+extern const u8 HoennSeek_Text_JennyPhoneName[];
+extern const u8 HoennSeek_Text_JennyPhoneHello[];
+extern const u8 HoennSeek_Text_JennyPhoneTakeover[];
+extern const u8 HoennSeek_Text_JennyPhoneSister[];
+extern const u8 HoennSeek_Text_JennyPhoneCome[];
+extern const u8 HoennSeek_Text_JennyPhoneRemind[];
+extern const u8 HoennSeek_Text_JennyPhoneReport[];
+
+static u32 RegionOfMap(void)
+{
+    u32 sec = gMapHeader.regionMapSectionId;
+
+    if (IsHoennMapSec(sec))
+        return HOENN_JENNY_HOENN;
+    switch (GetRegionForSectionId(sec))
+    {
+    case REGION_KANTO:
+        return HOENN_JENNY_KANTO;
+    case REGION_JOHTO:
+        return HOENN_JENNY_JOHTO;
+    default:
+        return HOENN_JENNY_REGIONS;
+    }
+}
+
+static bool32 RegionOpen(u32 i)
+{
+    return sJennyRegions[i].caseCount != 0 && Solved(&sJennyRegions[i]) < sJennyRegions[i].caseCount;
+}
+
+static bool32 RegionMet(u32 i)
+{
+    return VarGet(sJennyRegions[i].var) != 0;
+}
+
+static u32 PhoneRegion(void)
+{
+    u32 i, here = RegionOfMap();
+
+    if (here < HOENN_JENNY_REGIONS && RegionOpen(here))
+        return here;
+    for (i = 0; i < HOENN_JENNY_REGIONS; i++)
+        if (RegionMet(i) && RegionOpen(i))
+            return i;
+    if (here < HOENN_JENNY_REGIONS && RegionMet(here))
+        return here;
+    for (i = 0; i < HOENN_JENNY_REGIONS; i++)
+        if (RegionMet(i))
+            return i;
+    return HOENN_JENNY_JOHTO;
+}
+
+static bool32 PhoneTakeover(u32 region)
+{
+    return region == HOENN_JENNY_JOHTO && RocketTakeover() && RegionOpen(region);
+}
+
+// The contact list's location: the city the answering sister is in.
+u8 HoennJennyPhoneMapSec(void)
+{
+    u32 region = PhoneRegion();
+    const struct HoennJennyCase *c;
+
+    if (sJennyRegions[region].caseCount == 0)
+        return MAPSEC_CHERRYGROVE_CITY;
+    if (PhoneTakeover(region))
+        return MAPSEC_GOLDENROD_CITY;
+    c = CurrentCase(&sJennyRegions[region]);
+    return Overworld_GetMapHeaderByGroupAndId(c->cityMap >> 8, c->cityMap & 0xFF)->regionMapSectionId;
+}
+
+void HoennJennyPhoneMessage(u8 *dest)
+{
+    u32 region = PhoneRegion();
+    const struct HoennJennyRegion *r = &sJennyRegions[region];
+    const struct HoennJennyCase *c;
+    const u8 *text = NULL;
+    u8 *end;
+    u16 saved, state;
+
+    GetMapName(gStringVar1, HoennJennyPhoneMapSec(), 0);
+    if (r->caseCount == 0 || !RegionOpen(region))
+    {
+        end = StringExpandPlaceholders(dest, HoennSeek_Text_JennyPhoneHello);
+        StringExpandPlaceholders(end, r->doneText);
+        return;
+    }
+    // Her own case texts (wait, call) fill the box's lines, so "JENNY: " gets a
+    // greeting page of its own before them; the phone texts start after it.
+    end = StringExpandPlaceholders(dest, HoennSeek_Text_JennyPhoneName);
+    if (PhoneTakeover(region))
+    {
+        StringExpandPlaceholders(end, HoennSeek_Text_JennyPhoneTakeover);
+        return;
+    }
+    if (!RegionMet(region))
+    {
+        // You haven't met this region's sister: the one you know says where she is.
+        StringExpandPlaceholders(end, HoennSeek_Text_JennyPhoneSister);
+        return;
+    }
+    c = CurrentCase(r);
+    saved = gSpecialVar_0x8004;
+    gSpecialVar_0x8004 = region; // HoennJennyState reads the region from it
+    state = HoennJennyState();
+    gSpecialVar_0x8004 = saved;
+    switch (state)
+    {
+    case HOENN_JENNY_WAIT:
+        text = CaseText(c, HOENN_JENNY_TEXT_WAIT);
+        break;
+    case HOENN_JENNY_BRIEF:
+    case HOENN_JENNY_BRIEF_DONE:
+        text = CaseText(c, HOENN_JENNY_TEXT_CALL); // "I'm in X now, come by"
+        if (text == NULL)
+            text = HoennSeek_Text_JennyPhoneCome;
+        break;
+    case HOENN_JENNY_REMIND:
+        end = StringExpandPlaceholders(end, HoennSeek_Text_JennyPhoneRemind); // "Any luck? I'm in X."
+        text = CaseText(c, HOENN_JENNY_TEXT_REMIND);
+        break;
+    case HOENN_JENNY_REPORT:
+        text = HoennSeek_Text_JennyPhoneReport;
+        break;
+    }
+    if (text == NULL)
+        text = HoennSeek_Text_JennyPhoneCome;
+    if (text != HoennSeek_Text_JennyPhoneCome && text != HoennSeek_Text_JennyPhoneReport
+     && state != HOENN_JENNY_REMIND)
+        end = StringExpandPlaceholders(dest, HoennSeek_Text_JennyPhoneHello);
+    StringExpandPlaceholders(end, text);
 }
 
 #endif // IS_HNS
