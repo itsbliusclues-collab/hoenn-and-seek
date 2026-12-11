@@ -1203,3 +1203,13 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] A save that saw the old ceremony: the runt wants its BERRY (emulator-tested).
 - [ ] The journal's BULBASAUR entry follows each step; BILL's grandpa has a line about the runt.
 
+## Classic Safari Zones (Dec 10, Aidan; `safari-rework.md`)
+- [ ] FUCHSIA's Safari gate: the WARDEN welcomes you once (POKéBLOCK CASE if you have none), every area is open with no fee; an old save with SAFARI LEVELS 1–3 opens fully on the next entry.
+- [ ] Each area has only Kanto species; CHANSEY, KANGASKHAN, SCYTHER, PINSIR and TAUROS turn up, the KANGASKHAN baby and the TAUROS stampede still work.
+- [ ] MOUNTAIN's two cave mouths need ROCK SMASH; the BEACH clearing's CUT tree leads to a MOON STONE; the CAVE pool's steps up onto the rim, two ROCK SMASH rocks on the ledge, then SURF to a KING'S ROCK (emulator-tested). Check the steps read as steps.
+- [ ] BAOBA (Johto gate): show him a Pokémon from each Kanto area; each report gives a keepsake, the last one ends the quest.
+- [ ] STEVEN's house in MOSSDEEP: once Kanto champion, the letter gives the EON TICKET; the Southern Island trip still works.
+- [ ] BELDUM is wild in METEOR FALLS' STEVEN's CAVE (8 %).
+- [ ] CHANSEY, TAUROS and KANGASKHAN never appear outside the Kanto Safari (Routes 12–15, 38, 39, 47, 48, Rock Tunnel 1F, Union Cave B2F, Poni Island); CHANSEY turns up in the BRUSH, TAUROS on the BEACH.
+- [ ] GIRAFARIG, GLIGAR, PHANPY and STANTLER only in the Johto Safari (not on Routes 37, 42, 43, 45, 46, 48, 49, 50 or the Sinjoh Ruins).
+- [ ] Johto Safari: no ENGINEERS; LOW_MID's west exit needs ROCK SMASH, its east exit and TOP_MID's south path need CUT (emulator-tested). Rare Johto species (ELEKID, MAGBY, TYROGUE, SMOOCHUM, MISDREAVUS, WOBBUFFET, SKARMORY, MANTINE) show up; no CHANSEY/SCYTHER/DRATINI there.

@@ -42,9 +42,13 @@ BlackthornCity_Text_ElmName:
 BlackthornCity_Text_BaobaCall:
 	.string "WARDEN BAOBA: {PLAYER}!\p"
 	.string "This is WARDEN BAOBA.\p"
-	.string "I'm calling to tell you that\n"
-	.string "the SAFARI ZONE has expanded!\p"
-	.string "Please come visit!$"
+	.string "Have you been all over my SAFARI\n"
+	.string "ZONE yet?\p"
+	.string "Every area is open, but some of its\n"
+	.string "corners can only be reached with a\l"
+	.string "POKéMON's help.\p"
+	.string "The rarest POKéMON hide where the\n"
+	.string "fewest people go!$"
 
 BlackthornCity_Text_ElmCall:
 	.string "PROF.ELM: Hello, {PLAYER}?\p"
