@@ -262,6 +262,37 @@ def compose(world, cache, placed, title, labels=True, names=None):
     return plain, lab
 
 
+def super_layout(world, jk, hoenn, gap=24):
+    """Johto & Kanto with Hoenn below them, Hoenn's half of the Tidal Strait right under
+    Johto's half (the strait's two halves meet through a warp, so the regions can't touch:
+    drawn as they are, Hoenn would sit on top of Johto). Returns {map id: (x, y)}."""
+    west, east = "MAP_TIDAL_STRAIT_WEST_HOENN", "MAP_TIDAL_STRAIT_EAST_HOENN"
+    bottom = max(y + world[k]["lay"]["height"] for k, (x, y) in jk.items())
+    top = min(y for x, y in hoenn.values())
+    dx = jk[west][0] - hoenn[east][0]
+    dy = bottom + gap - top
+    placed = dict(jk)
+    placed.update({k: (x + dx, y + dy) for k, (x, y) in hoenn.items()})
+    return placed
+
+
+def draw_strait_link(world, placed, img, pad=2):
+    """A dashed line on the super map from Johto's half of the strait down to Hoenn's."""
+    west, east = "MAP_TIDAL_STRAIT_WEST_HOENN", "MAP_TIDAL_STRAIT_EAST_HOENN"
+    x0 = min(x for x, _ in placed.values())
+    y0 = min(y for _, y in placed.values())
+    wx, wy = placed[west]
+    ex, ey = placed[east]
+    cx = (wx - x0 + pad + world[west]["lay"]["width"] / 2) * 16
+    ya = (wy - y0 + pad + world[west]["lay"]["height"]) * 16
+    yb = (ey - y0 + pad) * 16
+    d = ImageDraw.Draw(img)
+    for y in range(int(ya), int(yb), 48):
+        d.line([cx, y, cx, min(y + 28, yb)], fill=(255, 220, 60), width=10)
+    f = load_font(40)
+    d.text((cx + 24, (ya + yb) / 2 - 24), "Tidal Strait (warp)", fill=(255, 220, 60), font=f)
+
+
 # ---------------------------------------------------------------- regions
 
 def total_overlap(world, pos):
@@ -354,6 +385,18 @@ def main():
         lab.save(os.path.join(a.out_dir, slug + "-labeled.png"), optimize=True)
         print("%s: %d maps, %dx%d px" % (title, len(placed), plain.width, plain.height))
         thumbs.append((title, lab, len(placed)))
+
+    # Super map: Johto & Kanto and Hoenn on one canvas at full size, plus a smaller copy.
+    sp = super_layout(world, jk, hoenn)
+    plain, lab = compose(world, cache, sp, "Johto, Kanto and Hoenn")
+    for img in (plain, lab):
+        draw_strait_link(world, sp, img)
+    plain.save(os.path.join(a.out_dir, "super-map.png"), optimize=True)
+    lab.save(os.path.join(a.out_dir, "super-map-labeled.png"), optimize=True)
+    small = lab.resize((lab.width // 3, lab.height // 3), Image.LANCZOS)
+    small.save(os.path.join(a.out_dir, "super-map-small.png"), optimize=True)
+    print("super map: %d maps, %dx%d px" % (len(sp), plain.width, plain.height))
+    del plain, lab, small
 
     # Overview: Johto & Kanto across the top, Hoenn and Pangea side by side below.
     # The other outdoor areas stay in extras.png (too many small pieces to read here).
