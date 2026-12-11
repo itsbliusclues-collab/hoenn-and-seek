@@ -1347,10 +1347,10 @@ HoennSeek_EventScript_Route21OnTransition::
 	call_if_set FLAG_HOENN_DAILY_TANGELA_GONE, HoennSeek_EventScript_IsletTangelaAway
 	gettimeofday
 	goto_if_ne VAR_0x8000, HOENN_TIME_MORNING, HoennSeek_EventScript_LaneBReturn
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_1, 6, 27
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_2, 4, 29
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_3, 9, 30
-	setobjectxyperm LOCALID_HOENN_ISLET_VINE_4, 5, 31
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_1, 6, 31
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_2, 4, 33
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_3, 9, 34
+	setobjectxyperm LOCALID_HOENN_ISLET_VINE_4, 5, 35
 	setobjectmovementtype LOCALID_HOENN_ISLET_VINE_1, MOVEMENT_TYPE_FACE_DOWN
 	setobjectmovementtype LOCALID_HOENN_ISLET_VINE_2, MOVEMENT_TYPE_FACE_RIGHT
 	setobjectmovementtype LOCALID_HOENN_ISLET_VINE_3, MOVEMENT_TYPE_FACE_LEFT

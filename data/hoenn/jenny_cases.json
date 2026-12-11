@@ -157,8 +157,8 @@
       "lead": {
         "kind": "trainer",
         "map": "Route33_hns",
-        "x": 14,
-        "y": 24,
+        "x": 10,
+        "y": 26,
         "facing": "right",
         "gfx": "OBJ_EVENT_GFX_ROCKET_M_HNS",
         "trainer": "TRAINER_GRUNT_HNS"

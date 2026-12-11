@@ -27,7 +27,7 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_CAMPER_HNS",
-      "x": 36,
+      "x": 34,
       "y": 47,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
@@ -40,7 +40,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER_HNS",
-      "x": 19,
+      "x": 18,
       "y": 49,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
@@ -53,7 +53,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PICNICKER_HNS",
-      "x": 31,
+      "x": 30,
       "y": 42,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_LEFT",
@@ -66,7 +66,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CAMPER_HNS",
-      "x": 25,
+      "x": 24,
       "y": 41,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
@@ -79,7 +79,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER_HNS",
-      "x": 51,
+      "x": 46,
       "y": 51,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
@@ -92,7 +92,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER_HNS",
-      "x": 48,
+      "x": 43,
       "y": 37,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
@@ -131,7 +131,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_VENONAT",
-      "x": 45,
+      "x": 41,
       "y": 46,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -144,7 +144,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_VENOMOTH",
-      "x": 28,
+      "x": 27,
       "y": 43,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
@@ -157,7 +157,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SANDSHREW",
-      "x": 63,
+      "x": 57,
       "y": 33,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
@@ -170,7 +170,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL_HNS",
-      "x": 32,
+      "x": 31,
       "y": 43,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
@@ -187,7 +187,7 @@
   "bg_events": [
     {
       "type": "hidden_item",
-      "x": 44,
+      "x": 40,
       "y": 54,
       "elevation": 0,
       "item": "ITEM_LIGHT_CLAY",
@@ -195,7 +195,7 @@
     },
     {
       "type": "secret_base",
-      "x": 60,
+      "x": 54,
       "y": 36,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE9_EAST"
@@ -209,7 +209,7 @@
     },
     {
       "type": "secret_base",
-      "x": 35,
+      "x": 33,
       "y": 41,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_HOENN_ROUTE9_MIDDLE"

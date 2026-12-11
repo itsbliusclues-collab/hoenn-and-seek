@@ -15,20 +15,20 @@
   "connections": [
     {
       "map": "MAP_ROUTE32_HNS",
-      "offset": 1,
+      "offset": -7,
       "direction": "up"
     },
     {
       "map": "MAP_AZALEA_TOWN_HNS",
-      "offset": -1,
+      "offset": 1,
       "direction": "left"
     }
   ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER_HNS",
-      "x": 17,
-      "y": 20,
+      "x": 11,
+      "y": 22,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 5,
@@ -40,8 +40,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_HNS",
-      "x": 25,
-      "y": 27,
+      "x": 17,
+      "y": 29,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -53,8 +53,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MACHOP",
-      "x": 33,
-      "y": 24,
+      "x": 25,
+      "y": 26,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_DOWN_AND_UP",
       "movement_range_x": 0,
@@ -66,8 +66,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MACHOP",
-      "x": 33,
-      "y": 27,
+      "x": 25,
+      "y": 29,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
       "movement_range_x": 0,
@@ -79,8 +79,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EKANS",
-      "x": 18,
-      "y": 15,
+      "x": 12,
+      "y": 17,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -92,7 +92,20 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EKANS",
-      "x": 21,
+      "x": 13,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EKANS",
+      "x": 3,
       "y": 31,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
@@ -105,21 +118,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EKANS",
-      "x": 5,
-      "y": 29,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EKANS",
-      "x": 10,
-      "y": 33,
+      "x": 6,
+      "y": 35,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -131,8 +131,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_RATTATA",
-      "x": 5,
-      "y": 14,
+      "x": 3,
+      "y": 16,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -144,8 +144,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_LAPRAS",
-      "x": 37,
-      "y": 23,
+      "x": 29,
+      "y": 25,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_UP_AND_LEFT",
       "movement_range_x": 0,
@@ -157,8 +157,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
-      "x": 30,
-      "y": 26,
+      "x": 22,
+      "y": 28,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -171,8 +171,8 @@
     {
       "local_id": "LOCALID_HOENN_JENNY_LEAD_TAILS",
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M_HNS",
-      "x": 14,
-      "y": 24,
+      "x": 10,
+      "y": 26,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -185,8 +185,8 @@
   ],
   "warp_events": [
     {
-      "x": 27,
-      "y": 17,
+      "x": 19,
+      "y": 19,
       "elevation": 0,
       "dest_map": "MAP_UNION_CAVE_1F_HNS",
       "dest_warp_id": "2"
@@ -196,16 +196,7 @@
     {
       "type": "trigger",
       "x": 0,
-      "y": 23,
-      "elevation": 0,
-      "var": "VAR_AZALEA_TOWN_STATE",
-      "var_value": "0",
-      "script": "AzaleaTown_EventScript_Trigger"
-    },
-    {
-      "type": "trigger",
-      "x": 0,
-      "y": 22,
+      "y": 25,
       "elevation": 0,
       "var": "VAR_AZALEA_TOWN_STATE",
       "var_value": "0",
@@ -223,7 +214,16 @@
     {
       "type": "trigger",
       "x": 0,
-      "y": 25,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_AZALEA_TOWN_STATE",
+      "var_value": "0",
+      "script": "AzaleaTown_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 27,
       "elevation": 0,
       "var": "VAR_AZALEA_TOWN_STATE",
       "var_value": "0",
