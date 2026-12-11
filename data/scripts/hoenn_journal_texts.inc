@@ -755,10 +755,22 @@ HoennSeek_Text_JournalBulbasaurGardenRumor::
 	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape.$"
 
 HoennSeek_Text_JournalBulbasaurGardenFoundText::
-	.string "A whole garden of BULBASAUR, and\nthree of them blooming into\lIVYSAUR at once.$"
+	.string "The runt of the garden's\nBULBASAUR. A BERRY, a PROTEIN and\la MIRACLE SEED later, it came\lalong with you.$"
 
 HoennSeek_Text_JournalBulbasaurGardenWhen::
 	.string "In the morning.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep1::
+	.string "The runt BULBASAUR couldn't evolve\nwith the others. Bring it an ORAN\lor SITRUS BERRY some morning.\lCERULEAN's berry farmer\lgrows them.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep2::
+	.string "The runt ate your BERRY. Next it\nneeds strength: a PROTEIN, sold at\lGOLDENROD's DEPT. STORE. One gift\la morning.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep3::
+	.string "The runt is getting strong! Last,\nit wants a MIRACLE SEED.\lVIRIDIAN's herbalist gives one\laway on Saturdays.$"
+
+HoennSeek_Text_JournalBulbasaurGardenStep4::
+	.string "The runt trusts you now. Make room\nin your party and talk to it in\lthe garden.$"
 
 HoennSeek_Text_JournalCharmanderRainHint::
 	.string "A flame in rain?$"

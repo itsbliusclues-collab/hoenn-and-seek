@@ -1195,3 +1195,11 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] MAGNET TRAIN staff 1F: talk to the clerk across the counter (from the right of the PC).
 - [ ] Follow-up: VIRIDIAN herbalist, walk round both sides of the table to her; MAGNET TRAIN 2F kitchen and the berry farmer's plants look whole.
 
+## BULBASAUR's garden, the runt (Dec 11, Aidan; PR into `hoenn`)
+- [ ] The garden's ring of trees has whole trees with pointed tops all round, and the forest keeps going past the screen edge (emulator-checked at five spots).
+- [ ] First morning: three BULBASAUR evolve, the smallest one in the middle glows and fizzles, then walks off to the east edge (16,11).
+- [ ] Bring it an ORAN or SITRUS BERRY, then a PROTEIN (GOLDENROD DEPT. STORE 4F), then a MIRACLE SEED (ROUTE 32's gift, VIRIDIAN's herbalist on Saturdays, ROUTE 21's islet), one a morning; the same morning it says to come back tomorrow (emulator-tested with poked items).
+- [ ] After the seed the VENUSAUR nods (it's off screen from the runt's spot) and the runt joins at Lv 5 holding the MIRACLE SEED with full friendship; it can evolve.
+- [ ] A save that saw the old ceremony: the runt wants its BERRY (emulator-tested).
+- [ ] The journal's BULBASAUR entry follows each step; BILL's grandpa has a line about the runt.
+

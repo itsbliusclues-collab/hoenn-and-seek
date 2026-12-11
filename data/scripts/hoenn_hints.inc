@@ -1507,6 +1507,9 @@ HoennSeek_Text_Hint_LineStoryAideTotodile::
 HoennSeek_Text_Hint_LineStoryBillGarden::
 	.string "My grandson BILL says BULBASAUR\nmeet in a garden behind our house.\pIn the morning, slip through the\ntrees above the overlook!$"
 
+HoennSeek_Text_Hint_LineStoryBillRunt::
+	.string "BILL says one little BULBASAUR in\nthe garden couldn't evolve with\lthe rest.\pA good meal, some strength, a seed\nof its own… That's all it needs,\lif you ask me!$"
+
 HoennSeek_Text_Hint_LineStoryCeruleanCharmander::
 	.string "The NURSE keeps looking out at\nthe rain.\pShe saw a CHARMANDER by NUGGET\nBRIDGE at dusk, around six.\pIt was waiting in the rain. Its\nflame was so small…$"
 
