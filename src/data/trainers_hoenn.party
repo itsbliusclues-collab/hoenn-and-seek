@@ -7173,3 +7173,203 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Tomb
 - Scary Face
 
+=== TRAINER_ROSE_2 ===
+Name: CALE
+Class: Bug Catcher Hns
+Pic: Bug Catcher
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Beedrill @ Poison Barb
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poison Jab
+- X-Scissor
+- Drill Run
+- Agility
+
+Butterfree @ Silver Powder
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Air Slash
+- Sleep Powder
+- Quiver Dance
+
+Scyther
+Level: 58
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- X-Scissor
+- Aerial Ace
+- Night Slash
+- Swords Dance
+
+=== TRAINER_ROSE_3 ===
+Name: ALI
+Class: Picnicker Hns
+Pic: Picnicker
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Clefable
+Level: 56
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Soft-Boiled
+- Thunder Wave
+- Flamethrower
+
+Wigglytuff
+Level: 56
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Dazzling Gleam
+- Sing
+- Fire Blast
+
+Pidgeot
+Level: 58
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Return
+- U-turn
+- Roost
+
+=== TRAINER_DUSTY_2 ===
+Name: TIMMY
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Raticate
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Crunch
+- Sucker Punch
+- U-turn
+
+Nidoking
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
+
+Sandslash
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Knock Off
+- Rapid Spin
+
+=== TRAINER_DUSTY_3 ===
+Name: RELI
+Class: Beauty Hns
+Pic: Beauty
+Gender: Female
+Music: Hg Girl 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Nidoqueen
+Level: 56
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Bomb
+- Ice Beam
+- Toxic Spikes
+
+Jynx
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Psychic
+- Lovely Kiss
+- Nasty Plot
+
+Vileplume
+Level: 58
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Sludge Bomb
+- Moonblast
+- Sleep Powder
+
+=== TRAINER_LOLA_2 ===
+Name: SHANE
+Class: Hiker Hns
+Pic: Hiker
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Primeape
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- U-turn
+- Stone Edge
+- Bulk Up
+
+Arcanine
+Level: 57
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Close Combat
+
+Poliwrath
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Close Combat
+- Ice Punch
+- Bulk Up
+

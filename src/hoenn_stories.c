@@ -20,7 +20,7 @@
 // Kanto line 2 (LAVENDER): K8 a home for everyone, K9 the CUBONE who waited,
 // K10 the ghost of the waiting maiden.
 // Kanto line 4 (routes and side towns): K14 lost in DIGLETT'S CAVE, K13 off the
-// rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger.
+// rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -55,6 +55,11 @@
 #define HOENN_STORY_TRAINER_GORDON_2      TRAINER_BROOKE_4
 #define HOENN_STORY_TRAINER_GORDON_3      TRAINER_CALVIN_2
 #define HOENN_STORY_TRAINER_GORDON_LAST   TRAINER_CALVIN_3   // K12: his last battle
+#define HOENN_STORY_TRAINER_NUGGET_1      TRAINER_ROSE_2     // K31: the NUGGET BRIDGE five
+#define HOENN_STORY_TRAINER_NUGGET_2      TRAINER_ROSE_3
+#define HOENN_STORY_TRAINER_NUGGET_3      TRAINER_DUSTY_2
+#define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
+#define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 
 // Story trainers follow the progress ladder (the cap you'd have with LEVEL CAP
@@ -71,6 +76,11 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_GORDON_2,
     HOENN_STORY_TRAINER_GORDON_3,
     HOENN_STORY_TRAINER_GORDON_LAST,
+    HOENN_STORY_TRAINER_NUGGET_1,        // K31
+    HOENN_STORY_TRAINER_NUGGET_2,
+    HOENN_STORY_TRAINER_NUGGET_3,
+    HOENN_STORY_TRAINER_NUGGET_4,
+    HOENN_STORY_TRAINER_NUGGET_5,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -171,6 +181,30 @@ static void UpdateGordon(void)
     FlagSetTo(FLAG_HOENN_HIDE_GORDON_HOME, gordon < HOENN_GORDON_RETIRED);
 }
 
+// K31: the five NUGGET BRIDGE trainers line up again every SATURDAY, morning
+// and day (they've gone home by evening, when the CHARMANDER waits on ROUTE 24's
+// cape: tools/hoenn/check_screens.py counts them as never on screen together).
+// The first map load of a SATURDAY clears their trainer flags, so each week is
+// a fresh run.
+static const u16 sNuggetFive[] = {
+    HOENN_STORY_TRAINER_NUGGET_1, HOENN_STORY_TRAINER_NUGGET_2, HOENN_STORY_TRAINER_NUGGET_3,
+    HOENN_STORY_TRAINER_NUGGET_4, HOENN_STORY_TRAINER_NUGGET_5,
+};
+
+static void UpdateNuggetBridge(void)
+{
+    u32 i;
+    bool32 saturday = GetDayOfWeek() == WEEKDAY_SAT;
+
+    if (saturday && !FlagGet(FLAG_HOENN_WEEKLY_NUGGET_RESET))
+    {
+        for (i = 0; i < ARRAY_COUNT(sNuggetFive); i++)
+            ClearTrainerFlag(sNuggetFive[i]);
+        FlagSet(FLAG_HOENN_WEEKLY_NUGGET_RESET);
+    }
+    FlagSetTo(FLAG_HOENN_HIDE_NUGGET_FIVE, !saturday || GetTimeOfDay() == TIME_EVENING || IsNight());
+}
+
 void HoennUpdateStories(void)
 {
     u16 eevee = VarGet(VAR_HOENN_STORY_EEVEE);
@@ -209,6 +243,7 @@ void HoennUpdateStories(void)
     FlagSetTo(FLAG_HOENN_HIDE_MAIDEN, !IsNight() || FlagGet(FLAG_HOENN_MAIDEN_DONE));
 
     UpdateGordon();
+    UpdateNuggetBridge();
 }
 
 // TRUE once all four K22 students have lost to you.

@@ -2364,6 +2364,140 @@ HoennSeek_Text_NellAfter:
 	.string "My TAUROS charges at everything.\n"
 	.string "Grandpa says it's a family thing.$"
 
+@ ---------------------------------------------------------------- K31
+@ K31 The NUGGET BRIDGE reunion: every SATURDAY the old NUGGET BRIDGE five line
+@ up on ROUTE 24 again (FLAG_HOENN_HIDE_NUGGET_FIVE; HoennUpdateStories clears
+@ their trainer flags on the first map load of each SATURDAY). The man at the
+@ end recruits for VERMILION's POKéMON FAN CLUB and gives a NUGGET once a week
+@ to whoever beats all five.
+HoennSeek_EventScript_Nugget1::
+	trainerbattle_single TRAINER_ROSE_2, HoennSeek_Text_Nugget1Seen, HoennSeek_Text_Nugget1Beaten, HoennSeek_EventScript_NuggetBeaten
+	msgbox HoennSeek_Text_Nugget1After, MSGBOX_AUTOCLOSE
+	end
+HoennSeek_EventScript_Nugget2::
+	trainerbattle_single TRAINER_ROSE_3, HoennSeek_Text_Nugget2Seen, HoennSeek_Text_Nugget2Beaten, HoennSeek_EventScript_NuggetBeaten
+	msgbox HoennSeek_Text_Nugget2After, MSGBOX_AUTOCLOSE
+	end
+HoennSeek_EventScript_Nugget3::
+	trainerbattle_single TRAINER_DUSTY_2, HoennSeek_Text_Nugget3Seen, HoennSeek_Text_Nugget3Beaten, HoennSeek_EventScript_NuggetBeaten
+	msgbox HoennSeek_Text_Nugget3After, MSGBOX_AUTOCLOSE
+	end
+HoennSeek_EventScript_Nugget4::
+	trainerbattle_single TRAINER_DUSTY_3, HoennSeek_Text_Nugget4Seen, HoennSeek_Text_Nugget4Beaten, HoennSeek_EventScript_NuggetBeaten
+	msgbox HoennSeek_Text_Nugget4After, MSGBOX_AUTOCLOSE
+	end
+HoennSeek_EventScript_Nugget5::
+	trainerbattle_single TRAINER_LOLA_2, HoennSeek_Text_Nugget5Seen, HoennSeek_Text_Nugget5Beaten, HoennSeek_EventScript_NuggetBeaten
+	msgbox HoennSeek_Text_Nugget5After, MSGBOX_AUTOCLOSE
+	end
+HoennSeek_EventScript_NuggetBeaten::
+	setflag FLAG_HOENN_NUGGET_TOLD
+	release
+	end
+
+HoennSeek_EventScript_NuggetRecruiter::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_NUGGET_TOLD
+	goto_if_set FLAG_HOENN_WEEKLY_NUGGET_PRIZE, HoennSeek_EventScript_NuggetRecruiterDone
+	goto_if_not_defeated TRAINER_ROSE_2, HoennSeek_EventScript_NuggetRecruiterNotYet
+	goto_if_not_defeated TRAINER_ROSE_3, HoennSeek_EventScript_NuggetRecruiterNotYet
+	goto_if_not_defeated TRAINER_DUSTY_2, HoennSeek_EventScript_NuggetRecruiterNotYet
+	goto_if_not_defeated TRAINER_DUSTY_3, HoennSeek_EventScript_NuggetRecruiterNotYet
+	goto_if_not_defeated TRAINER_LOLA_2, HoennSeek_EventScript_NuggetRecruiterNotYet
+	msgbox HoennSeek_Text_NuggetRecruiterPrize, MSGBOX_DEFAULT
+	giveitem ITEM_NUGGET
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	setflag FLAG_HOENN_WEEKLY_NUGGET_PRIZE
+	setflag FLAG_HOENN_NUGGET_WON
+	msgbox HoennSeek_Text_NuggetRecruiterPitch, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NuggetRecruiterNotYet:
+	msgbox HoennSeek_Text_NuggetRecruiterNotYet, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NuggetRecruiterDone:
+	msgbox HoennSeek_Text_NuggetRecruiterDone, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_Nugget1Seen:
+	.string "We were the NUGGET BRIDGE five,\n"
+	.string "years ago. Every SATURDAY we\l"
+	.string "line up again. I'm first!$"
+
+HoennSeek_Text_Nugget1Beaten:
+	.string "Still the first to fall.$"
+
+HoennSeek_Text_Nugget1After:
+	.string "Same time next SATURDAY? We'll\n"
+	.string "all be here.$"
+
+HoennSeek_Text_Nugget2Seen:
+	.string "Remember us? No? We remember\n"
+	.string "everyone who got past us!$"
+
+HoennSeek_Text_Nugget2Beaten:
+	.string "Okay, we remember you now.$"
+
+HoennSeek_Text_Nugget2After:
+	.string "We used to battle for a NUGGET.\n"
+	.string "Now we do it for fun.$"
+
+HoennSeek_Text_Nugget3Seen:
+	.string "I was in shorts back then.\n"
+	.string "Still am, on SATURDAYS!$"
+
+HoennSeek_Text_Nugget3Beaten:
+	.string "Shorts don't help, it turns out.$"
+
+HoennSeek_Text_Nugget3After:
+	.string "Next week I'm bringing a\n"
+	.string "different team. Probably.$"
+
+HoennSeek_Text_Nugget4Seen:
+	.string "Four down is where most people\n"
+	.string "gave up. Will you?$"
+
+HoennSeek_Text_Nugget4Beaten:
+	.string "You didn't give up.$"
+
+HoennSeek_Text_Nugget4After:
+	.string "We're the same five every week.\n"
+	.string "Funny how that works.$"
+
+HoennSeek_Text_Nugget5Seen:
+	.string "Last one! Beat me and the man\n"
+	.string "at the end has something for you.$"
+
+HoennSeek_Text_Nugget5Beaten:
+	.string "Go on, he's waiting!$"
+
+HoennSeek_Text_Nugget5After:
+	.string "The man at the end recruits for\n"
+	.string "VERMILION's FAN CLUB now.$"
+
+HoennSeek_Text_NuggetRecruiterNotYet:
+	.string "Every SATURDAY the NUGGET BRIDGE\n"
+	.string "five line up again, just like old times.\p"
+	.string "Beat all five and I'll give you\n"
+	.string "a NUGGET. Once a week, mind!$"
+
+HoennSeek_Text_NuggetRecruiterPrize:
+	.string "All five! Congratulations!\n"
+	.string "Here's your prize.$"
+
+HoennSeek_Text_NuggetRecruiterPitch:
+	.string "I used to recruit for something\n"
+	.string "else up here. Never mind what.\p"
+	.string "These days it's VERMILION's POKéMON\n"
+	.string "FAN CLUB. Much nicer people!$"
+
+HoennSeek_Text_NuggetRecruiterDone:
+	.string "That's this week's NUGGET.\n"
+	.string "See you next SATURDAY!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

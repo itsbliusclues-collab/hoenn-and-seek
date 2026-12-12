@@ -170,6 +170,13 @@
 #define HOENN_GORDON_HEARD   5 // INDIGO's CENTER says he reached AGATHA; he's back at camp on SATURDAY
 #define HOENN_GORDON_RETIRED 6 // the last battle; he lives on ROUTE 2 now
 
+// K31: the NUGGET BRIDGE reunion (ROUTE 24, SATURDAYS)
+#define FLAG_HOENN_HIDE_NUGGET_FIVE     (HOENN_23_KANTO_FLAGS + 0x4E) // the five trainers and the FAN CLUB man (shown on SATURDAYS)
+#define FLAG_HOENN_NUGGET_TOLD          (HOENN_23_KANTO_FLAGS + 0x4F) // a bridge trainer or the man told you about the reunion
+#define FLAG_HOENN_NUGGET_WON           (HOENN_23_KANTO_FLAGS + 0x50) // you've won the NUGGET at least once
+#define FLAG_HOENN_WEEKLY_NUGGET_RESET  (HOENN_23_KANTO_WEEKLY + 0x02) // this SATURDAY's line-up is back (their trainer flags cleared)
+#define FLAG_HOENN_WEEKLY_NUGGET_PRIZE  (HOENN_23_KANTO_WEEKLY + 0x03) // this week's NUGGET is given
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

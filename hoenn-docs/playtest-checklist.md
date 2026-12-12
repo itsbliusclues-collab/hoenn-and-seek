@@ -1285,3 +1285,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **The CLEFAIRY's ship (K24):** on a MONDAY night, a CLEFAIRY stands in the sand south of MT. MOON's square, beside a pile of rocks. Talk to it, then check the pile: without a MOON STONE it says what's missing; with one, STARDUST ×3 and a CLEFAIRY DOLL (to the PC).
 - [ ] **The old challenger (K12):** with 8 KANTO BADGES, GORDON and his TAUROS camp by the small cave east of VICTORY ROAD's entrance on ROUTE 23. He battles on SATURDAYS only, once a week, three times (teams of 4, 5, 6). The week after the third, INDIGO's POKéMON CENTER COOLTRAINER says he reached AGATHA; that SATURDAY he's back at camp: one last battle, TM122 DOUBLE-EDGE. He then lives in ROUTE 2's house with his TAUROS; his granddaughter NELL battles you once.
 - [ ] Do GORDON's levels feel right? He follows the progress ladder like the other story trainers (his teams are written at 58–66 and never go below that).
+
+## 2.3 stories, Kanto line 4c: routes, third batch (Dec 12; `2.3-stories/kanto.md` K31)
+
+- [ ] **The NUGGET BRIDGE reunion (K31):** on SATURDAY mornings and days, five trainers stand on ROUTE 24's bridge (CALE, ALI, TIMMY, RELI, SHANE). Beat all five, then talk to the man at the north end: a NUGGET, once a week. Next SATURDAY they're all back for a rematch; they've gone home by evening.

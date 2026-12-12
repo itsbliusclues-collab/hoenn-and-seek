@@ -1603,6 +1603,24 @@ HoennSeek_Text_JournalOldChallengerStep4::
 HoennSeek_Text_JournalOldChallengerStep5::
 	.string "GORDON got as far as AGATHA. He's\nback at his camp on SATURDAY,\lpacking up.$"
 
+HoennSeek_Text_JournalNuggetReunionHint::
+	.string "SATURDAY bridge?$"
+
+HoennSeek_Text_JournalNuggetReunionTitle::
+	.string "NUGGET BRIDGE$"
+
+HoennSeek_Text_JournalNuggetReunionRumor::
+	.string "On SATURDAYS, the old NUGGET\nBRIDGE five line up on ROUTE 24\lagain, just like old times.$"
+
+HoennSeek_Text_JournalNuggetReunionFoundText::
+	.string "Every SATURDAY the NUGGET BRIDGE\nfive line up on ROUTE 24. Beat all\lfive for a NUGGET.$"
+
+HoennSeek_Text_JournalNuggetReunionWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalNuggetReunionStep1::
+	.string "On SATURDAYS the NUGGET BRIDGE\nfive line up on ROUTE 24. Beat all\lfive, then see the man at the end.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

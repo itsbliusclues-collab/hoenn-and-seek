@@ -89,6 +89,11 @@ LATE_TRAINERS = [
     "TRAINER_CALVIN_2",
     "TRAINER_CALVIN_3",             # K12: GORDON's last battle
     "TRAINER_CALVIN_4",             # K12: his granddaughter NELL
+    "TRAINER_ROSE_2",               # K31: the NUGGET BRIDGE five
+    "TRAINER_ROSE_3",
+    "TRAINER_DUSTY_2",
+    "TRAINER_DUSTY_3",
+    "TRAINER_LOLA_2",
 ]
 
 def rd(p):

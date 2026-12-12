@@ -24,6 +24,7 @@ Part of the v4 set: `v4-overview.md` (how stories work, rewards, every decision 
 - **K10:** the maiden is there all night (not only evenings).
 - **Built (line 2, Dec 12):** K8's 12 picks: the OLD MAN (SLOWPOKE, CHANSEY, PSYDUCK), a MOTHER for her daughter (CLEFAIRY, JIGGLYPUFF, PIKACHU), a RUNNER (GROWLITHE, PONYTA, DODUO), a BOY with no POKéMON yet (ODDISH, POLIWAG, ABRA); hosted by FUJI's granddaughter, since FUJI is at the SOUL HOUSE in HnS. K9 follows FUJI's MAROWAK (in HnS the CUBONE has grown up), text as in the scene draft Brock got. K10's maiden uses the KIMONO sprite with its own palette (no faded recolour yet).
 - **Built (line 4b, Dec 12):** K24's CLEFAIRY and pile are in the sand south of MT. MOON's square (the dancers' map), not the cave. K12's GORDON camps by the side cave east of VICTORY ROAD's entrance; his granddaughter is NELL (LASS), his daughter is mentioned but not shown; the son-in-law keeps his SWINUB.
+- **Built (line 4c, Dec 12):** HnS's ROUTE 24 has no bridge trainers (HGSS dropped them), so K31's five are new: CALE, ALI, TIMMY, RELI, SHANE, grown up now; they're out on SATURDAY mornings and days.
 - **K11:** opposite gender to the player. **Afterwards they're in the overworld with a PIDGEOT** (their PIDGEY grown up), in PALLET by OAK's lab.
 - **K12:** he doesn't win the LEAGUE. After reaching AGATHA he battles you one last time, then retires: Claude decides his home and family (below).
 - **K13:** free MAGNET TRAIN rides ("more symbolic").
