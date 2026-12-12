@@ -20,7 +20,7 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 
 | Step | What | Status |
 |---|---|---|
-| Groundwork | 2.3 save range (flags 0x2700–0x2AFF, vars 0x7140–0x717F, save version 10), the journal's second heard-flag block, TM100–TM123 | PR open |
+| Groundwork | 2.3 save range (flags 0x2700–0x2AFF, vars 0x7140–0x717F, save version 10), the journal's second heard-flag block, TM100–TM123 | PR #286 |
 | Kanto 1 | CELADON/SAFFRON: K6, K16, K17, K19, K22 | next |
 | Kanto 2 | LAVENDER: K8, K9, K10 | |
 | Kanto 3 | ROCKET's leftovers: K1, K2, K7 | |
