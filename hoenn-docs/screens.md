@@ -120,6 +120,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | EcruteakCity_Theater_hns | 13 | 9 | 304 | (7, 3), (7, 3) |
 | LavenderTown_hns | 13 | 9 | 560 | (11, 12), (11, 12) |
 | OlivineCity_hns | 13 | 9 | 624 | (16, 25), (16, 25) |
+| Route22_hns | 13 | 9 | 636 | (21, 10), (24, 10) |
 | Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
 | CeladonCity_hns | 12 | 9 | 520 | (46, 21), (33, 15) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
@@ -135,11 +136,10 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | 144 | (7, 4), (7, 4) |
 | GoldenrodCity_TrainStation_hns | 9 | 9 | 240 | (11, 17), (11, 17) |
 | LakeOfRage_hns | 9 | 9 | 432 | (37, 29), (37, 29) |
-| NewSinjoh_HotSprings_hns | 9 | 9 | 592 | (25, 18), (38, 14) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (9, 12), (9, 12) |
-| Route22_hns | 11 | 8 | 620 | (21, 10), (24, 10) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
+| NewSinjoh_HotSprings_hns | 9 | 9 | 592 | (25, 18), (38, 14) |
 | SafariZone_Low_Left_hns | 5 | 5 | 592 | (24, 23), (24, 23) |
 | IcePath_1F_hns | 6 | 4 | 576 | (37, 20), (37, 20) |
 | TinTower_2F_hns | 6 | 2 | 576 | (6, 8), (6, 8) |
