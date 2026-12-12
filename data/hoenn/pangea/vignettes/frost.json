@@ -172,7 +172,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "DEWGONG pads about, curious about everything."
+      "line": "SEEL and DEWGONG lounge on the ice, not bothered by the cold."
     },
     {
       "key": "SEEL_SPHEAL_SPHEAL",
@@ -204,7 +204,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "WALREIN sniffs the air, then goes back to exploring."
+      "line": "The SPHEAL roll across the ice. SEALEO and WALREIN keep an eye on them."
     },
     {
       "key": "SMOOCHUM_SNORUNT_JYNX",
@@ -231,7 +231,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "Wherever JYNX goes, the little ones go too."
+      "line": "JYNX glides over the snow. A SMOOCHUM copies her walk."
     },
     {
       "key": "SMOOCHUM_SNORUNT_GLALIE",
@@ -267,7 +267,7 @@
           "count": 2
         }
       ],
-      "line": "GLALIE keeps looking back to check nobody's been left behind."
+      "line": "A SNORUNT follows GLALIE. The FROSLASS drift close behind."
     },
     {
       "key": "ARTICUNO",
@@ -307,7 +307,7 @@
           30
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "ARTICUNO glides from peak to peak. Snow falls wherever it goes."
     },
     {
       "key": "SNEASEL",
@@ -339,7 +339,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with WEAVILE in front."
+      "line": "The SNEASEL follow WEAVILE through the night, claws flashing."
     },
     {
       "key": "SWINUB_DELIBIRD_GLACEON_PILOSWINE",
@@ -370,7 +370,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MAMOSWINE leads the way. The little ones do their best to keep up."
+      "line": "SWINUB follows PILOSWINE, snout to the snow. MAMOSWINE stomps nearby."
     },
     {
       "key": "SWINUB_DELIBIRD_GLACEON_DELIBIRD",
@@ -411,7 +411,7 @@
           13
         ]
       ],
-      "line": "DELIBIRD watches from up high, ready to take off."
+      "line": "The DELIBIRD hop from rock to rock with their sacks."
     },
     {
       "key": "SWINUB_DELIBIRD_GLACEON_GLACEON",
@@ -434,7 +434,7 @@
           "count": 2
         }
       ],
-      "line": "GLACEON is in no hurry to be anywhere."
+      "line": "The GLACEON stroll over the snow. It sparkles where they step."
     }
   ]
 }

@@ -217,7 +217,7 @@ HoennSeek_Text_TVNewsStrait:
 
 HoennSeek_Text_TVNewsAutograph:
 	.string "HOENN TV NEWS FLASH!\p"
-	.string "The champion from JOHTO has been\n"
+	.string "The CHAMPION from JOHTO has been\n"
 	.string "spotted on HOENN's routes, signing\l"
 	.string "autographs for excited fans!\p"
 	.string "Where will {PLAYER} turn up next?\n"
@@ -225,7 +225,7 @@ HoennSeek_Text_TVNewsAutograph:
 
 HoennSeek_Text_TVNewsSong:
 	.string "HOENN TV MUSIC CORNER!\p"
-	.string "A new song about the JOHTO champion\n"
+	.string "A new song about the JOHTO CHAMPION\n"
 	.string "is climbing the charts!\p"
 	.string "It's called “{PLAYER}'s THEME.”\n"
 	.string "Our phones haven't stopped ringing!$"

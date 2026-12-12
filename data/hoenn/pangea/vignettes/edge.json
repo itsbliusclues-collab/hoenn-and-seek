@@ -279,7 +279,7 @@
           63
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "PIDGEY, PIDGEOTTO and PIDGEOT flit from perch to perch, keeping an eye on you."
     },
     {
       "key": "PIDGEY_RATTATA_RATICATE",
@@ -311,7 +311,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "Wherever RATICATE goes, the little ones go too."
+      "line": "The RATTATA follow RATICATE, gnawing at anything they can find."
     },
     {
       "key": "VOLTORB_PICHU_ELECTRODE",
@@ -338,7 +338,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "ELECTRODE keeps looking back to check nobody's been left behind."
+      "line": "ELECTRODE rolls along with a VOLTORB behind it. Careful where you step."
     },
     {
       "key": "VOLTORB_PICHU_PIKACHU",
@@ -374,7 +374,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with RAICHU in front."
+      "line": "PICHU scamper after PIKACHU. RAICHU is keeping an eye on everyone."
     },
     {
       "key": "NIDORAN_F_RANCH_NIDORINA",
@@ -405,7 +405,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "NIDOQUEEN leads the way. The little ones do their best to keep up."
+      "line": "NIDORINA leads a little NIDORAN♀ around while NIDOQUEEN watches."
     },
     {
       "key": "NIDORAN_F_RANCH_TAUROS",
@@ -428,7 +428,7 @@
           "count": 2
         }
       ],
-      "line": "TAUROS is nibbling at the grass, quite at ease."
+      "line": "The TAUROS graze in the dark, tails swishing."
     },
     {
       "key": "NIDORAN_F_RANCH_MILTANK",
@@ -451,7 +451,7 @@
           "count": 2
         }
       ],
-      "line": "MILTANK doesn't seem to mind you at all."
+      "line": "The MILTANK graze calmly. They don't seem to mind you at all."
     },
     {
       "key": "NIDORAN_M_MIME_JR_NIDORINO",
@@ -482,7 +482,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever NIDOKING goes, the little ones go too."
+      "line": "NIDORINO shows a NIDORAN♂ the way. NIDOKING patrols nearby."
     },
     {
       "key": "NIDORAN_M_MIME_JR_MR_MIME",
@@ -514,7 +514,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MR. MIME keeps looking back to check nobody's been left behind."
+      "line": "The MIME JR. copy every move MR. MIME makes, a step behind."
     },
     {
       "key": "LICKITUNG_IGGLYBUFF_LICKILICKY",
@@ -541,7 +541,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "A family out for a walk, with LICKILICKY in front."
+      "line": "LICKILICKY grazes with LICKITUNG, licking every leaf first."
     },
     {
       "key": "LICKITUNG_IGGLYBUFF_JIGGLYPUFF",
@@ -577,7 +577,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "WIGGLYTUFF leads the way. The little ones do their best to keep up."
+      "line": "The IGGLYBUFF bounce after JIGGLYPUFF. WIGGLYTUFF hums them a song."
     },
     {
       "key": "MEOWTH_MAREEP_PERSIAN",
@@ -604,7 +604,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "Wherever PERSIAN goes, the little ones go too."
+      "line": "PERSIAN lounges in the grass. A MEOWTH copies its every stretch."
     },
     {
       "key": "MEOWTH_MAREEP_FLAAFFY",
@@ -640,7 +640,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "AMPHAROS keeps looking back to check nobody's been left behind."
+      "line": "FLAAFFY herd the MAREEP along while AMPHAROS lights the way."
     },
     {
       "key": "DODUO_EEVEE_DODUO",
@@ -666,7 +666,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "DODRIO pads about, curious about everything."
+      "line": "DODUO and DODRIO run about, every head looking a different way."
     },
     {
       "key": "DODUO_EEVEE_ESPEON",
@@ -702,7 +702,7 @@
           "count": 2
         }
       ],
-      "line": "A family out for a walk, with ESPEON in front."
+      "line": "An EEVEE trots after ESPEON. The UMBREON glow softly in the dark."
     },
     {
       "key": "KANGASKHAN_TAILLOW_SKITTY_KANGASKHAN",
@@ -768,7 +768,7 @@
           41
         ]
       ],
-      "line": "SWELLOW watches from up high, ready to take off."
+      "line": "TAILLOW and SWELLOW swoop from perch to perch, never still for long."
     },
     {
       "key": "KANGASKHAN_TAILLOW_SKITTY_DELCATTY",
@@ -800,7 +800,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "DELCATTY leads the way. The little ones do their best to keep up."
+      "line": "The SKITTY chase their tails behind DELCATTY, who pretends not to notice."
     },
     {
       "key": "DITTO_SENTRET_MUNCHLAX_DITTO",
@@ -822,7 +822,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "DITTO is fast asleep. Best not to wake it."
+      "line": "DITTO is fast asleep, a little puddle in the grass. Best not to wake it."
     },
     {
       "key": "DITTO_SENTRET_MUNCHLAX_FURRET",
@@ -854,7 +854,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "Wherever FURRET goes, the little ones go too."
+      "line": "The SENTRET stand up tall behind FURRET, keeping watch."
     },
     {
       "key": "DITTO_SENTRET_MUNCHLAX_MUNCHLAX",
@@ -880,7 +880,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "SNORLAX is snoring softly."
+      "line": "SNORLAX is snoring softly. MUNCHLAX is asleep on its belly."
     },
     {
       "key": "HOOTHOOT_AIPOM_HOOTHOOT",
@@ -929,7 +929,7 @@
           36
         ]
       ],
-      "line": "The flock never stays in one place for long."
+      "line": "HOOTHOOT and NOCTOWL glide between the branches, hooting in time."
     },
     {
       "key": "HOOTHOOT_AIPOM_AMBIPOM",
@@ -961,7 +961,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "AMBIPOM keeps looking back to check nobody's been left behind."
+      "line": "The AIPOM swing along behind AMBIPOM, tails first."
     },
     {
       "key": "GIRAFARIG_SNUBBULL_ZIGZAGOON_GIRAFARIG",
@@ -983,7 +983,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "GIRAFARIG is nibbling at the grass, quite at ease."
+      "line": "GIRAFARIG nibbles at the grass. Its tail keeps an eye on you."
     },
     {
       "key": "GIRAFARIG_SNUBBULL_ZIGZAGOON_GRANBULL",
@@ -1010,7 +1010,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "A family out for a walk, with GRANBULL in front."
+      "line": "GRANBULL stomps about with a SNUBBULL at its heels. Neither looks friendly."
     },
     {
       "key": "GIRAFARIG_SNUBBULL_ZIGZAGOON_LINOONE",
@@ -1042,7 +1042,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "LINOONE leads the way. The little ones do their best to keep up."
+      "line": "LINOONE dashes in a straight line. The ZIGZAGOON zigzag after it."
     },
     {
       "key": "RALTS",
@@ -1082,7 +1082,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever GARDEVOIR goes, the little ones go too."
+      "line": "The RALTS follow KIRLIA. GARDEVOIR and GALLADE keep the family safe."
     },
     {
       "key": "ELECTRIKE_PLUSLE_AND_MINUN_KECLEON_MANECTRIC",
@@ -1114,7 +1114,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MANECTRIC keeps looking back to check nobody's been left behind."
+      "line": "The ELECTRIKE run after MANECTRIC, sparks crackling in their fur."
     },
     {
       "key": "ELECTRIKE_PLUSLE_AND_MINUN_KECLEON_KECLEON",
@@ -1136,7 +1136,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "KECLEON doesn't seem to mind you at all."
+      "line": "KECLEON is grazing in plain sight. Or it thinks it's invisible."
     },
     {
       "key": "ELECTRIKE_PLUSLE_AND_MINUN_KECLEON_PLUSLE",
@@ -1162,7 +1162,7 @@
           "behaviour": "play"
         }
       ],
-      "line": "These two never stop playing."
+      "line": "PLUSLE and MINUN never stop playing."
     },
     {
       "key": "VOLBEAT_AND_ILLUMISE_VOLBEAT",
@@ -1185,7 +1185,7 @@
           "count": 3
         }
       ],
-      "line": "VOLBEAT sniffs the air, then goes back to exploring."
+      "line": "The VOLBEAT draw shapes in the night air with their tails."
     },
     {
       "key": "VOLBEAT_AND_ILLUMISE_ILLUMISE",
@@ -1208,7 +1208,7 @@
           "count": 3
         }
       ],
-      "line": "ILLUMISE is in no hurry to be anywhere."
+      "line": "The ILLUMISE drift about, following a sweet scent."
     }
   ]
 }
