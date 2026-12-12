@@ -75,7 +75,7 @@ void FillPartnerParty(u16 trainerId)
             ModifyPersonalityForNature(&personality, partyData[i].nature);
             #if IS_HNS
             // 2.3 stories: a story partner's Pokémon follow your progress (src/hoenn_stories.c)
-            CreateMon(&gPlayerParty[i + 3], partyData[i].species, HoennScalePartnerMonLevel(trainerId - TRAINER_PARTNER(PARTNER_NONE), partyData[i].lvl), personality, OTID_STRUCT_PRESET(otID));
+            CreateMon(&gPlayerParty[i + 3], HoennPartnerMonSpecies(trainerId - TRAINER_PARTNER(PARTNER_NONE), partyData[i].species), HoennScalePartnerMonLevel(trainerId - TRAINER_PARTNER(PARTNER_NONE), partyData[i].lvl), personality, OTID_STRUCT_PRESET(otID));
 #else
             CreateMon(&gPlayerParty[i + 3], partyData[i].species, partyData[i].lvl, personality, OTID_STRUCT_PRESET(otID));
 #endif

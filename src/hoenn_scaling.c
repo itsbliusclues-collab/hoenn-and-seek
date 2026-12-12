@@ -113,6 +113,8 @@ u8 HoennScaleTrainerMonLevel(const struct Trainer *trainer, u8 level)
 
     if (role == GYM_ROLE_PROGRESS)
         ace = HoennScaledAce(HOENN_LADDER_PROGRESS);
+    else if (role == GYM_ROLE_JENNY && HoennRobinSparAce(trainer) != 0) // 2.3 K11: ROBIN's sparring partners, at ROBIN's level
+        ace = HoennRobinSparAce(trainer);
     else if (role == GYM_ROLE_SILVER) // the top-90 ladder, never below HnS's own levels
         ace = max((s32)HoennScaledAce(HOENN_LADDER_TOP_90), (s32)maxLevel);
     else if (role == GYM_ROLE_JENNY) // the progress ladder, never below their own levels

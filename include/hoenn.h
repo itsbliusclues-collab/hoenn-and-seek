@@ -265,6 +265,8 @@ bool32 HoennIsJennyTrainer(const struct Trainer *trainer); // 2.3 P11b: JENNY's 
 // 2.3 stories (src/hoenn_stories.c; hoenn-docs/2.3-stories/)
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer);
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
+u16 HoennPartnerMonSpecies(u16 partnerId, u16 species);
+s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennDittoShowFace(void);

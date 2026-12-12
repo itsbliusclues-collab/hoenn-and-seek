@@ -195,6 +195,13 @@
 #define HOENN_ROBIN_CERULEAN 5 // battled in CERULEAN (3, a BADGE); POWER ANKLET, their number
 #define HOENN_ROBIN_CALLED   6 // they called from INDIGO PLATEAU; they're back on ROUTE 1
 #define HOENN_ROBIN_DONE     7 // the RARE CANDY on ROUTE 1
+// ROBIN's training (Bryan, Dec 12: keep them weak, team up to train them): after
+// CERULEAN they train by the LEAGUE gate on ROUTE 22, once a day, in tag battles
+// with you against two LEAGUE hopefuls; three sessions, then the INDIGO call.
+#define FLAG_HOENN_HIDE_ROBIN_ROUTE22   (HOENN_23_KANTO_FLAGS + 0x5B) // ROBIN and the two hopefuls in front of the LEAGUE gate
+#define FLAG_HOENN_DAILY_ROBIN_TRAIN    (HOENN_23_KANTO_DAILY + 0x01) // you trained with ROBIN today
+#define VAR_HOENN_ROBIN_TRAINED         (HOENN_23_KANTO_VARS + 0x06)  // training sessions won (0-3)
+#define HOENN_ROBIN_SESSIONS 3
 
 // K2: a letter never sent (ROUTE 22 at night, after K1's safe; then VIRIDIAN's GYM some nights)
 #define FLAG_HOENN_HIDE_SILVER_LETTER   (HOENN_23_KANTO_FLAGS + 0x57) // SILVER on ROUTE 22 (nights, safe open, letter not settled)

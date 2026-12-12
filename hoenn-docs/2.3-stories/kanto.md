@@ -204,6 +204,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Needs from you:** nothing.
 - **Built (line 4d, Dec 12):** the kid is **ROBIN** (a name for either gender). ROUTE 1's catch is a watched scene (three throws, the third works). Teams: PIDGEY 30; PIDGEOTTO 34 + RATTATA 32; PIDGEOTTO 38, RATICATE 36 and a NIDORINO/NIDORINA 36. The call comes the day after CERULEAN; the PIDGEOT ending (and the RARE CANDY) is on ROUTE 1, "where it all began", since PALLET's screen has no palette for it.
 
+- **Training (Dec 12, Bryan: "the kid should be weak... double battles with him to help train him"):** after CERULEAN, ROBIN trains in the yard by ROUTE 22's LEAGUE gate. Once a day, you and ROBIN take on two LEAGUE hopefuls (CAMPER DREW, PICNICKER ELLE) in a tag battle; they're at ROBIN's level, not yours. Each win adds 3 levels to ROBIN's team (38 → 41 → 44); their PIDGEOTTO evolves after the second. Rewards: 2 PP UP, SHARP BEAK, MACHO BRACE. After the third, ROBIN heads for VICTORY ROAD and the INDIGO call comes the next day.
+
 ### K12. The perennial challenger (M)
 - **Where / who:** a VETERAN-type trainer camping by `Route23_hns` (VICTORY ROAD's gate side); `IndigoPlateau_PokemonCenter_hns`'s guard.
 - **Starts:** he's there once you have 8 Kanto BADGES. "Eleven times I've walked into that LEAGUE. Eleven times I've walked out."

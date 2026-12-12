@@ -119,13 +119,14 @@ s5 = f"{OUT}/ceruleanc.ss" if len(sys.argv) > 1 and sys.argv[1] == "call" else s
 # The next day (the daily flag cleared), away from CERULEAN: the call.
 # (the base save has no POKéGEAR phone yet: FLAG_HAS_MATCH_CALL is poked on)
 # Every other event call's done flag is poked on too, so the calls the base save
-# still owes (ELM's, the badge calls...) don't ring first.
+# still owes (ELM's, the badge calls...) don't ring first. The call waits for the three
+# training sessions on ROUTE 22 (robin_training_run.py plays those): poked done here.
 import re, glob
 OTHER_CALLS = sorted({m for f in glob.glob(os.path.join(pt.ROOT, "include/constants/*.h"))
                       for m in re.findall(r"define (FLAG_HOENN_CALL_\w+)", open(f).read())})
 OC = resolve(*OTHER_CALLS)
 s6 = E.poke(s5, f"{OUT}/s6.ss", flags_on=[C["FLAG_HAS_MATCH_CALL"]] + [OC[k] for k in OTHER_CALLS],
-            flags_off=[C["FLAG_HOENN_DAILY_ROBIN"]])
+            flags_off=[C["FLAG_HOENN_DAILY_ROBIN"]], vars_={resolve("VAR_HOENN_ROBIN_TRAINED")["VAR_HOENN_ROBIN_TRAINED"]: 3})
 s7, t = pace(s6, "Route4_hns", "call", (20, 10))
 check("ROBIN calls from INDIGO", any("INDIGO PLATEAU" in x for x in t))
 check("called", E.getvar(s7, V) == 6)

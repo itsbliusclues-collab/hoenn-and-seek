@@ -213,3 +213,71 @@ EVs: 252 HP / 252 Atk / 0 Def / 0 SpA / 6 SpD / 0 Spe
 - Bite
 - Helping Hand
 - Protect
+
+
+=== PARTNER_ROBIN_BOY ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Male
+Back Pic: Wally
+AI: Basic Trainer
+
+Pidgeotto
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Feather Dance
+
+Raticate
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Focus Energy
+
+Nidorino
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Kick
+- Poison Sting
+- Horn Attack
+- Fury Attack
+
+
+=== PARTNER_ROBIN_GIRL ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Female
+Back Pic: Leaf
+AI: Basic Trainer
+
+Pidgeotto
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Feather Dance
+
+Raticate
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Focus Energy
+
+Nidorina
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Kick
+- Poison Sting
+- Bite
+- Fury Swipes

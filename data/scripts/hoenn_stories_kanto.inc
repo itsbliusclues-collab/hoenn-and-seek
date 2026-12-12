@@ -2651,8 +2651,9 @@ HoennSeek_Text_NuggetRecruiterDone:
 @ use VAR_OBJ_GFX_ID_D, set by HoennUpdateStories) wants to be a trainer but
 @ PROF. OAK has no POKéMON left. You watch them catch a PIDGEY on ROUTE 1,
 @ then they're a step ahead of you: VIRIDIAN (a battle, 1 POKéMON), PEWTER's
-@ GYM door (2), CERULEAN (3, a BADGE: POWER ANKLET and their number). The day
-@ after, they call from INDIGO PLATEAU (HoennStoriesDueCall); then they're home
+@ GYM door (2), CERULEAN (3, a BADGE: POWER ANKLET and their number). Then they
+@ train with you on ROUTE 22 (three tag battles, below). The day after the third,
+@ they call from INDIGO PLATEAU (HoennStoriesDueCall); then they're home
 @ on ROUTE 1 with a PIDGEOT and a RARE CANDY for you. VAR_HOENN_STORY_ROBIN is
 @ HOENN_ROBIN_*. Their teams stay low on purpose: soft battles (Brock, Dec 11).
 HoennSeek_EventScript_RobinPallet::
@@ -2790,7 +2791,122 @@ HoennSeek_EventScript_RobinCeruleanAfter:
 	release
 	end
 
-@ The POKéGEAR call (HOENN_CALL_ROBIN), the day after CERULEAN.
+@ ROUTE 22, after CERULEAN (Bryan, Dec 12: keep ROBIN weak, team up to train
+@ them): ROBIN trains in the yard by the LEAGUE gate. Once a day you and ROBIN
+@ take on DREW and ELLE, two LEAGUE hopefuls, in a tag battle (you pick three).
+@ The hopefuls are at ROBIN's level (HoennRobinSparAce), and every session won
+@ adds 3 levels to ROBIN's team (HoennScalePartnerMonLevel); the PIDGEOTTO
+@ evolves after the second. After the third, ROBIN heads for INDIGO PLATEAU and
+@ the call comes the next day. VAR_HOENN_ROBIN_TRAINED counts the sessions.
+HoennSeek_EventScript_RobinRoute22::
+	lock
+	faceplayer
+	goto_if_ge VAR_HOENN_ROBIN_TRAINED, HOENN_ROBIN_SESSIONS, HoennSeek_EventScript_RobinTrainReady
+	goto_if_set FLAG_HOENN_DAILY_ROBIN_TRAIN, HoennSeek_EventScript_RobinTrainTired
+	goto_if_ne VAR_HOENN_ROBIN_TRAINED, 0, HoennSeek_EventScript_RobinTrainAgain
+	msgbox HoennSeek_Text_RobinTrainIntro, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_RobinTrainAsk
+HoennSeek_EventScript_RobinTrainAgain:
+	msgbox HoennSeek_Text_RobinTrainAgain, MSGBOX_DEFAULT
+HoennSeek_EventScript_RobinTrainAsk:
+	msgbox HoennSeek_Text_RobinTrainAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_RobinTrainLater
+	msgbox HoennSeek_Text_RobinTrainChoose, MSGBOX_DEFAULT
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	waitstate
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_RobinTrainBattle
+	special LoadPlayerParty
+HoennSeek_EventScript_RobinTrainLater:
+	msgbox HoennSeek_Text_RobinTrainLater, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinTrainBattle:
+	cleartrainerflag TRAINER_JESSICA_2
+	cleartrainerflag TRAINER_WINSTON_2
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, HoennSeek_EventScript_RobinTrainBattleGirl
+	multi_2_vs_2 TRAINER_JESSICA_2, HoennSeek_Text_SparDrewDefeat, TRAINER_WINSTON_2, HoennSeek_Text_SparElleDefeat, PARTNER_ROBIN_BOY
+	goto HoennSeek_EventScript_RobinTrainResult
+HoennSeek_EventScript_RobinTrainBattleGirl:
+	multi_2_vs_2 TRAINER_JESSICA_2, HoennSeek_Text_SparDrewDefeat, TRAINER_WINSTON_2, HoennSeek_Text_SparElleDefeat, PARTNER_ROBIN_GIRL
+HoennSeek_EventScript_RobinTrainResult:
+	switch VAR_RESULT
+	case B_OUTCOME_WON, HoennSeek_EventScript_RobinTrainWon
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+
+HoennSeek_EventScript_RobinTrainWon:
+	setflag FLAG_HOENN_DAILY_ROBIN_TRAIN
+	addvar VAR_HOENN_ROBIN_TRAINED, 1
+	switch VAR_HOENN_ROBIN_TRAINED
+	case 1, HoennSeek_EventScript_RobinTrainWon1
+	case 2, HoennSeek_EventScript_RobinTrainWon2
+	goto HoennSeek_EventScript_RobinTrainWon3
+
+HoennSeek_EventScript_RobinTrainWon1:
+	msgbox HoennSeek_Text_RobinTrainWon1, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP, 2
+	msgbox HoennSeek_Text_RobinTrainTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinTrainWon2:
+	msgbox HoennSeek_Text_RobinTrainWon2, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_PIDGEOT, CRY_MODE_NORMAL
+	playfanfare MUS_EVOLVED
+	msgbox HoennSeek_Text_RobinTrainEvolved, MSGBOX_DEFAULT
+	waitfanfare
+	waitmoncry
+	msgbox HoennSeek_Text_RobinTrainWon2After, MSGBOX_DEFAULT
+	giveitem ITEM_SHARP_BEAK
+	msgbox HoennSeek_Text_RobinTrainTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinTrainWon3:
+	msgbox HoennSeek_Text_RobinTrainWon3, MSGBOX_DEFAULT
+	giveitem ITEM_MACHO_BRACE
+	setflag FLAG_HOENN_DAILY_ROBIN @ the INDIGO call waits a day
+	msgbox HoennSeek_Text_RobinTrainBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_ROBIN_R22
+	removeobject LOCALID_HOENN_SPAR_DREW
+	removeobject LOCALID_HOENN_SPAR_ELLE
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_EventScript_RobinTrainTired:
+	msgbox HoennSeek_Text_RobinTrainTired, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinTrainReady:
+	msgbox HoennSeek_Text_RobinTrainBye, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_SparDrew::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_SparDrew, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_SparElle::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_SparElle, MSGBOX_DEFAULT
+	release
+	end
+
+@ The POKéGEAR call (HOENN_CALL_ROBIN), the day after the third training session.
 HoennSeek_EventScript_CallRobin::
 	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_CALLED
 	setspeaker HoennSeek_Text_NameRobin
@@ -2891,19 +3007,98 @@ HoennSeek_Text_RobinCeruleanGift:
 HoennSeek_Text_RobinCeruleanNumber:
 	.string "Let's swap POKéGEAR numbers!\n"
 	.string "I'll call when I get to the LEAGUE.\p"
-	.string "That's going to take a while,\n"
-	.string "isn't it? Bye!$"
+	.string "First I'm going to train by the\n"
+	.string "LEAGUE gate on ROUTE 22.\p"
+	.string "Come and help me if you can.\n"
+	.string "See you there!$"
 
 HoennSeek_Text_RobinCeruleanAfter:
-	.string "MISTY next! Then the LEAGUE,\n"
-	.string "someday. I'll call you!$"
+	.string "I'm off to ROUTE 22 to train.\n"
+	.string "Come and find me there!$"
+
+HoennSeek_Text_RobinTrainIntro:
+	.string "You came! DREW and ELLE train here\n"
+	.string "every day. They want the LEAGUE too.\p"
+	.string "They beat me every time. My\n"
+	.string "POKéMON just can't keep up yet.\p"
+	.string "But with you on my side, they'd get\n"
+	.string "to really battle. And learn!$"
+
+HoennSeek_Text_RobinTrainAgain:
+	.string "Hi! DREW and ELLE are here.\n"
+	.string "My team's ready this time!$"
+
+HoennSeek_Text_RobinTrainAsk:
+	.string "Will you team up with me against\n"
+	.string "DREW and ELLE?$"
+
+HoennSeek_Text_RobinTrainChoose:
+	.string "Pick three of your POKéMON!\n"
+	.string "I'll bring my three.$"
+
+HoennSeek_Text_RobinTrainLater:
+	.string "Okay. I'll be right here, training\n"
+	.string "on my own!$"
+
+HoennSeek_Text_RobinTrainWon1:
+	.string "We won! Did you see my PIDGEOTTO?\n"
+	.string "It hung on the whole time!\p"
+	.string "Here, my mom packed these. Your\n"
+	.string "POKéMON earned them.$"
+
+HoennSeek_Text_RobinTrainTomorrow:
+	.string "My POKéMON need a rest now.\n"
+	.string "Same time tomorrow?$"
+
+HoennSeek_Text_RobinTrainWon2:
+	.string "We won again! Hey, PIDGEOTTO?\n"
+	.string "What's happening?$"
+
+HoennSeek_Text_RobinTrainEvolved:
+	.string "ROBIN's PIDGEOTTO evolved\n"
+	.string "into PIDGEOT!$"
+
+HoennSeek_Text_RobinTrainWon2After:
+	.string "PIDGEOT! It's huge! It was that\n"
+	.string "tiny PIDGEY on ROUTE 1!\p"
+	.string "PIDGEOTTO used to hold this.\n"
+	.string "I want you to have it.$"
+
+HoennSeek_Text_RobinTrainWon3:
+	.string "Three in a row! DREW and ELLE said\n"
+	.string "I'm ready for VICTORY ROAD.\p"
+	.string "This was my training gear.\n"
+	.string "It's heavy, but it works!$"
+
+HoennSeek_Text_RobinTrainBye:
+	.string "I'm going to INDIGO PLATEAU!\n"
+	.string "I'll call you when I get there!$"
+
+HoennSeek_Text_RobinTrainTired:
+	.string "My POKéMON are worn out from\n"
+	.string "today. Same time tomorrow?$"
+
+HoennSeek_Text_SparDrew:
+	.string "DREW: ROBIN shows up every day,\n"
+	.string "win or lose. I respect that.$"
+
+HoennSeek_Text_SparElle:
+	.string "ELLE: We're LEAGUE hopefuls too.\n"
+	.string "Training's more fun with company!$"
+
+HoennSeek_Text_SparDrewDefeat:
+	.string "That kid's getting good. So are\n"
+	.string "you, obviously.$"
+
+HoennSeek_Text_SparElleDefeat:
+	.string "Again tomorrow, okay?$"
 
 HoennSeek_Text_CallRobin:
 	.string "Hi! It's ROBIN, from PALLET!\p"
 	.string "Guess where I am? INDIGO PLATEAU!\n"
 	.string "I didn't get in. Not yet!\p"
-	.string "But I got here. My PIDGEY's a\n"
-	.string "PIDGEOT now!\p"
+	.string "But I got here! All that training\n"
+	.string "on ROUTE 22 paid off.\p"
 	.string "I'm going home to train. Come see\n"
 	.string "us on ROUTE 1, where it started.\l"
 	.string "I've got something for you!$"
