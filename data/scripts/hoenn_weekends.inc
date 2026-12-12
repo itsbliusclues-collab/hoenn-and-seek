@@ -572,7 +572,7 @@ HoennSeek_Text_WeekendGuide_BROCK_0:
 	.string "BROCK's not at the MUSEUM this\nweekend. He went up to MT. MOON,\lby the fossil dig.\pSomething about CLEFAIRY. He'll be\nback on MONDAY.$"
 
 HoennSeek_Text_WeekendGuide_BROCK_1:
-	.string "BROCK went all the way to the DAY\nCARE on ROUTE 34 this weekend.\lIn JOHTO!\pHe wants to learn breeding from\nthe experts. He'll be back\lon MONDAY.$"
+	.string "BROCK went all the way to the\nDAY-CARE on ROUTE 34 this weekend.\lIn JOHTO!\pHe wants to learn breeding from\nthe experts. He'll be back\lon MONDAY.$"
 
 HoennSeek_Text_Weekend_MISTY:
 	.string "Oh, it's you! Don't stare, I'm on\nmy day off!\pEvery weekend I swim out to the\nSEAFOAM ISLANDS. It's the best\ltraining there is.\pA GYM pool is nice, but nothing\nbeats the real ocean!$"

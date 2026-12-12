@@ -28,7 +28,7 @@ MAX_FAKES = 0x100
 INTRO = {
     "hopeful": [
         "I know who you are. The champion\\nfrom JOHTO.\\pI'll probably lose. But I'd never\\nforgive myself if I didn't try!",
-        "They say you beat RED himself.\\nI don't care! Battle me anyway!",
+        "They say you beat LANCE himself.\\nI don't care! Battle me anyway!",
         "I've trained for a day like this.\\nEven if I lose, I'll learn something!",
         "Everyone told me not to challenge\\nyou. That only makes me want to more!",
         "Win or lose, I want to feel a\\nchampion's strength up close!",

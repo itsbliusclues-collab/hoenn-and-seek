@@ -185,7 +185,7 @@ HoennSeek_Text_PangeaClaudeGreeting:
 	.string "A small, warm light is hovering\n"
 	.string "over the flowers.\p"
 	.string "It brightens as you come closer.\p"
-	.string "...Oh! Hello, {PLAYER}.\n"
+	.string "…Oh! Hello, {PLAYER}.\n"
 	.string "You made it all the way to the\l"
 	.string "heart. I've been hoping you would.$"
 
@@ -235,7 +235,7 @@ HoennSeek_Text_PangeaNeighborFinds:
 	.string "glowing, so I ran all the way here.\p"
 	.string "And you were just lying here,\n"
 	.string "smiling in your sleep!\p"
-	.string "...CELEBI took you somewhere?\n"
+	.string "…CELEBI took you somewhere?\n"
 	.string "To a time when it was all one land?\p"
-	.string "OK, you're telling me everything\n"
+	.string "Okay, you're telling me everything\n"
 	.string "on the way back. Every single bit!$"

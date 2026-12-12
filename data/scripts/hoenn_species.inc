@@ -1345,7 +1345,7 @@ HoennSeek_Text_Prophecy7:
 
 HoennSeek_Text_CallGengar:
 	.string "{PLAYER}! It's BRENDAN!\p"
-	.string "May and I stopped by the SOUL HOUSE\n"
+	.string "MAY and I stopped by the SOUL HOUSE\n"
 	.string "in LAVENDER, and MR. FUJI told us\l"
 	.string "the strangest story.\p"
 	.string "A TRAINER's shadow laughed all\n"
