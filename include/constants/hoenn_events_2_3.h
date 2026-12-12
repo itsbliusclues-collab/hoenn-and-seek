@@ -203,6 +203,41 @@
 #define FLAG_HOENN_LETTER_DONE          (HOENN_23_KANTO_FLAGS + 0x5A) // the letter is settled; 2 STAR PIECES
 
 // ==== Hoenn stories ======================================================
-// (each story line's PR adds its flags here)
+// (each story line's PR adds its flags here; src/hoenn_stories_hoenn.c,
+// data/scripts/hoenn_stories_hoenn.inc. The Kanto thread and the Hoenn thread
+// split the spares: flags 0x2980-0x29BF Kanto, 0x29C0-0x29FF Hoenn; vars
+// 0x7168-0x716F Kanto, 0x7170-0x717F Hoenn.)
+#define HOENN_23_HOENN_FLAGS_SPARE    (HOENN_23_FLAGS_SPARE + 0x40) // 0x29C0, 64
+#define HOENN_23_HOENN_VARS_SPARE     (HOENN_23_VARS_SPARE + 0x08)  // 0x7170, 16
+
+// ---- Line H-1: LITTLEROOT and PETALBURG WOODS
+
+// H24: BIRCH's lost pages (BIRCH's lab; six pages on ROUTES 101-103)
+#define FLAG_HOENN_PAGES_TOLD           (HOENN_23_HOENN_FLAGS + 0x00) // BIRCH asked you to find them
+#define FLAG_HOENN_PAGE_1               (HOENN_23_HOENN_FLAGS + 0x01) // +0..+5: the pages you've picked up (in the journal's order)
+#define FLAG_HOENN_PAGES_DONE           (HOENN_23_HOENN_FLAGS + 0x07) // all six back: MACHO BRACE
+#define HOENN_PAGES_COUNT               6
+
+// H25: the twins' race (ROUTE 103's beach, mornings)
+#define FLAG_HOENN_HIDE_TWINS_RACE      (HOENN_23_HOENN_FLAGS + 0x08) // the twins and their WINGULL (mornings, until the double)
+#define FLAG_HOENN_TWINS_JUDGED_1       (HOENN_23_HOENN_FLAGS + 0x09) // judged a first race
+#define FLAG_HOENN_TWINS_JUDGED_2       (HOENN_23_HOENN_FLAGS + 0x0A) // judged a second race
+#define FLAG_HOENN_TWINS_DONE           (HOENN_23_HOENN_FLAGS + 0x0B) // the third morning: they raced you (a double): SOFT SAND
+#define FLAG_HOENN_DAILY_TWINS          (HOENN_23_HOENN_DAILY + 0x00) // judged a race this morning
+
+// H26: MAY's mother's recipe (MAY's house in LITTLEROOT)
+#define FLAG_HOENN_RECIPE_TOLD          (HOENN_23_HOENN_FLAGS + 0x0C) // she asked for PECHA, CHERI and LEPPA BERRIES
+#define FLAG_HOENN_RECIPE_DONE          (HOENN_23_HOENN_FLAGS + 0x0D) // you brought them: POKéBLOCKS
+
+// H28: the DEVON researcher, lost again (PETALBURG WOODS, after you've met him once)
+#define FLAG_HOENN_HIDE_RESEARCHER      (HOENN_23_HOENN_FLAGS + 0x0E) // he's lost in the woods' east side
+#define FLAG_HOENN_RESEARCHER_FOLLOWING (HOENN_23_HOENN_FLAGS + 0x0F) // he's walking behind you to the way out
+#define FLAG_HOENN_RESEARCHER_DONE      (HOENN_23_HOENN_FLAGS + 0x10) // out at the north gate: QUICK CLAW
+#define FLAG_HOENN_HIDE_RESEARCHER_EXIT (HOENN_23_HOENN_FLAGS + 0x11) // him at the north exit, for the thank-you scene
+
+// H29: the SHROOMISH ring (PETALBURG WOODS' east clearing, ROUTE 104's rain days)
+#define FLAG_HOENN_HIDE_SHROOMISH_RING  (HOENN_23_HOENN_FLAGS + 0x12) // the four SHROOMISH (rain days, until today's mushroom)
+#define FLAG_HOENN_SHROOMISH_FOUND      (HOENN_23_HOENN_FLAGS + 0x13) // you've stood in the ring once
+#define FLAG_HOENN_DAILY_SHROOMISH      (HOENN_23_HOENN_DAILY + 0x01) // today's mushroom is picked
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

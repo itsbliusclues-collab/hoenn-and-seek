@@ -101,6 +101,8 @@ LATE_TRAINERS = [
     "TRAINER_RICKY_2",              # K11: ROBIN as a girl: VIRIDIAN, PEWTER, CERULEAN
     "TRAINER_RICKY_3",
     "TRAINER_RICKY_4",
+    # 2.3 stories, Hoenn line H-1 (src/hoenn_stories_hoenn.c; Hoenn lines take M-Z names)
+    "TRAINER_MADELINE_2",           # H25: the twins MIA & PIA (a double)
 ]
 
 def rd(p):

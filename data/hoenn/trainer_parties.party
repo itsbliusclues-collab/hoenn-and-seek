@@ -4107,3 +4107,33 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Poison Sting
 - Bite
 - Fury Swipes
+
+=== TRAINER_MADELINE_2 ===
+Name: MIA & PIA
+Class: Twins
+Pic: Twins
+Gender: Female
+Music: Twins
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Pelipper @ Damp Rock
+Level: 50
+Nature: Modest
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hurricane
+- Scald
+- Tailwind
+- Protect
+
+Pelipper @ Wacan Berry
+Level: 50
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Air Slash
+- Roost
+- Wide Guard

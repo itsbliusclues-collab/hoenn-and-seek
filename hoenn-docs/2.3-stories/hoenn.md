@@ -1,6 +1,6 @@
 # Hoenn stories, in depth (v4)
 
-Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas only; nothing is built. Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
 
 **Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
 
@@ -160,12 +160,15 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 
 ### H24. BIRCH's lost pages (S)
 BIRCH was chased up a tree again by a ZIGZAGOON, and his notebook blew all over ROUTES 101–103. Six pages (hidden items that are notes). Each page is a short note about a Pokémon there, which goes into the journal's found text. **Reward:** MACHO BRACE.
+**Built (Hoenn 1):** the pages are search spots (press A), two on each route; BIRCH counts them. The notes' text isn't in the journal (the entry tracks how many).
 
 ### H25. The twins' race (S)
 The twins on ROUTE 103 race their WINGULL along the beach every morning and argue about who won. Be the judge three mornings; they never agree, and on the third they decide to race you instead (a double). **Reward:** SOFT SAND.
+**Built (Hoenn 1):** MIA and PIA on the open grass at ROUTE 103 (12–13,8–9), by the route sign (the beach east of the bridge was over the screen budget); WINGULL races are a short movement, the judge's pick never counts.
 
 ### H26. May's mother's recipe (S)
 May's mother (NORMAN's house in LITTLEROOT) is making POKéBLOCKS for MAY's return and needs three berries LITTLEROOT doesn't grow. **Reward:** a stack of POKéBLOCKS; MAY mentions it on the phone.
+**Built (Hoenn 1):** PECHA, CHERI, LEPPA; five POKéBLOCKS (2 pink, 2 red, 1 gold) and MAY's old case if you have none. MAY's phone line is left for a later call line.
 
 ---
 
@@ -180,9 +183,11 @@ May's mother (NORMAN's house in LITTLEROOT) is making POKéBLOCKS for MAY's retu
 
 ### H28. The DEVON researcher, lost again (S)
 The researcher from Emerald's opening is back in PETALBURG WOODS studying SLAKOTH, and lost. Walk him out (follow code). **Reward:** QUICK CLAW; he goes back to DEVON and mentions you there.
+**Built (Hoenn 1):** NPC followers are off in this save layout, so he follows unseen and catches up at the north exit; another exit loses him. The DEVON mention is left for RUSTBORO's line.
 
 ### H29. The SHROOMISH ring (S)
 After rain, SHROOMISH stand in a ring in a clearing. Step into the middle at the right moment (when they're facing in) and they bounce away, leaving a BIG MUSHROOM (sometimes a BALM MUSHROOM). Repeats on rain days.
+**Built (Hoenn 1):** three SHROOMISH (open to the south) on ROUTE 104's special weather day; two of the three must face in. BALM one time in four; once a rain day.
 
 ---
 

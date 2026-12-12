@@ -117,6 +117,9 @@
     "STORY_SAGE":     {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLOWKING_PROPHECY"}, {"flag": "FLAG_ITEM_SLOWPOKE_WELL_RAIN_DANCE"}], "text": ["That SLOWKING down the well asks a riddle every day, a different one for each day of the week.", "Solve them all and it tells you a whole prophecy. Grandpa KURT says it's about the sea."]},
     "STORY_MUNCHLAX": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MUNCHLAX_DONE"}], "text": ["There's a MUNCHLAX asleep in the trees by the first ash fields. It's been there for weeks!", "The glassblower says he's working on something that could wake it."]},
     "STORY_SPINDA":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SPINDA_MET"}], "text": ["Some mornings a SPINDA dances in the ash, up by the sign past the twins.", "Only once a week, mind you. It's a shy one."]},
+    "STORY_TWINS_RACE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_TWINS_DONE"}], "text": ["Every morning two little girls race their WINGULL along the shore, over by the grass.", "Then they argue about who won until lunch."]},
+    "STORY_LOST_RESEARCHER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_RESEARCHER_DONE"}], "text": ["There's a man in a DEVON coat walking in circles on the east side of the woods.", "He says he's studying SLAKOTH. I think he's lost."]},
+    "STORY_SHROOMISH_RING": {"kind": "story", "text": ["When it rains on ROUTE 104, SHROOMISH stand in a ring in the east clearing.", "My grandma says if you step in the middle while they face you, they leave a present!"]},
     "STORY_SLAKING":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLAKING_DONE"}], "text": ["A SLAKING sleeps in the gap in the trees up north. NORMAN used to train back there.", "It only ever gets up at noon. Then it's grumpy!"]},
     "STORY_TROPIUS":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_TROPIUS_MET"}], "text": ["TROPIUS shakes fruit off its neck when the sun comes up.", "I saw one fly into the trees under the FORTREE sign on ROUTE 119. Right into a tree!"]},
     "STORY_FEEBAS":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FEEBAS_PRISM_GIVEN"}], "text": ["Nobody looks twice at the fish in that little pond up the route.", "Grandpa says it only bites after dark, and only on an OLD ROD."]},
@@ -614,6 +617,10 @@
     {"map": "MossdeepCity", "script": "MossdeepCity_EventScript_Girl", "key": "React_MossdeepGirl", "lines": [], "react": true},
     {"map": "FortreeCity", "script": "FortreeCity_EventScript_Girl", "key": "React_FortreeGirl", "lines": [], "react": true},
     {"map": "LavaridgeTown", "script": "LavaridgeTown_EventScript_Twin", "key": "React_LavaridgeTwin", "lines": [], "react": true}
+,
+    {"map": "Route103", "script": "Route103_EventScript_Man", "key": "H25_Route103Man", "lines": ["STORY_TWINS_RACE"]},
+    {"map": "PetalburgWoods", "script": "PetalburgWoods_EventScript_Boy2", "key": "H28_WoodsBoy", "lines": ["STORY_LOST_RESEARCHER"]},
+    {"map": "PetalburgWoods", "script": "PetalburgWoods_EventScript_Girl", "key": "H29_WoodsGirl", "lines": ["STORY_SHROOMISH_RING"]}
   ],
 
   "reactions": {
