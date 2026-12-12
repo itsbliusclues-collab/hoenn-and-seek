@@ -88,7 +88,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewBarkTown_PlayersHouse_2F_hns | 12 | 12 ⚠ | 192 | (0, 0), (0, 0) |
 | NewSinjoh_hns | 15 ⚠ | 12 ⚠ | 536 | (20, 23), (20, 20) |
 | Route123 | 16 ⚠ | 7 | 496 | (17, 9), (56, 10) |
-| SlateportCity | 16 ⚠ | 5 | 248 | (23, 28), (30, 42) |
+| SlateportCity | 16 ⚠ | 5 | 312 | (23, 28), (10, 42) |
 | SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | 776 ⚠ | (13, 7), (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
 | EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |

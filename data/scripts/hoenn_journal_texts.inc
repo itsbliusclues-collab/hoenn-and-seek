@@ -2599,3 +2599,54 @@ HoennSeek_Text_JournalSeashoreDrinkStep1::
 HoennSeek_Text_JournalSeashoreDrinkStep2::
 	.string "The drink is made. His three\ntasters want a battle first.$"
 
+HoennSeek_Text_JournalTrendyPhraseHint::
+	.string "A trendy phrase?$"
+
+HoennSeek_Text_JournalTrendyPhraseTitle::
+	.string "DEWFORD's trend$"
+
+HoennSeek_Text_JournalTrendyPhraseRumor::
+	.string "Every week a new phrase catches on\nin DEWFORD and spreads all over\lHOENN. The boy outside DEWFORD\lHALL starts them.$"
+
+HoennSeek_Text_JournalTrendyPhraseFoundText::
+	.string "I started a trend at DEWFORD\nHALL's door. For a week, people\lall over HOENN were saying it!$"
+
+HoennSeek_Text_JournalNameMixupHint::
+	.string "Two mixed names?$"
+
+HoennSeek_Text_JournalNameMixupTitle::
+	.string "Mixed-up names$"
+
+HoennSeek_Text_JournalNameMixupRumor::
+	.string "SLATEPORT's NAME RATER looked\nflustered. Something about two\lfiles getting mixed up.$"
+
+HoennSeek_Text_JournalNameMixupFoundText::
+	.string "The NAME RATER mixed up two\nnicknames. The sailor's WINGULL is\lBREEZE and the gentleman's\lZIGZAGOON is SCRUFFY. He gave me a\lRARE CANDY.$"
+
+HoennSeek_Text_JournalNameMixupStep1::
+	.string "The NAME RATER swapped BREEZE and\nSCRUFFY. I should ask the sailor\lat the POKéMON CENTER and the\lgentleman by the shipyard.$"
+
+HoennSeek_Text_JournalNameMixupStep2::
+	.string "I've heard from both owners. Now\nto tell the NAME RATER which one\lis BREEZE.$"
+
+HoennSeek_Text_JournalMarketSkittyHint::
+	.string "A yarn thief?$"
+
+HoennSeek_Text_JournalMarketSkittyTitle::
+	.string "The yarn thief$"
+
+HoennSeek_Text_JournalMarketSkittyRumor::
+	.string "The doll stall in SLATEPORT's\nmarket keeps losing its yarn. The\lmarket's SKITTY looks far\ltoo innocent.$"
+
+HoennSeek_Text_JournalMarketSkittyFoundText::
+	.string "The market's SKITTY hid the doll\nstall's yarn in a crate on the\lbeach. I found a SILK SCARF in\lthere too, and now the SKITTY gets\lthe scraps.$"
+
+HoennSeek_Text_JournalMarketSkittyStep1::
+	.string "The doll stall's yarn keeps\nvanishing, and the market's SKITTY\llooks guilty.$"
+
+HoennSeek_Text_JournalMarketSkittyStep2::
+	.string "The SKITTY ran off with the yarn,\nsouth toward the beach.$"
+
+HoennSeek_Text_JournalMarketSkittyStep3::
+	.string "I found the yarn in a crate on the\nbeach. I should tell the\ldoll stall.$"
+

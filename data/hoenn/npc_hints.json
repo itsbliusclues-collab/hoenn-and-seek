@@ -126,6 +126,9 @@
     "STORY_WANDA_RING": {"kind": "story", "if": [{"flag": "FLAG_RUSTURF_TUNNEL_OPENED"}, {"not_flag": "FLAG_HOENN_RING_DONE"}], "text": ["WANDA's boyfriend dug the whole tunnel to see her. Isn't that romantic?", "He keeps going back in there and coming out looking worried, though."]},
     "STORY_CAVE_TOUR": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CAVE_DONE"}], "text": ["The kid up north gives tours of GRANITE CAVE. He's been looking worried all week.", "He says one of his tourists went down to the dark floor and never came back up."]},
     "STORY_SURF_SCHOOL": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_2"}, {"not_flag": "FLAG_HOENN_SURF_DONE"}], "text": ["On weekends BRAWLY teaches surfing right here on the beach!", "Last week one of his students drifted way out past the point. BRAWLY was frantic."]},
+    "STORY_TRENDY": {"kind": "story", "text": ["In DEWFORD, a new phrase catches on every week. By the weekend all of HOENN is saying it!", "Most of them start with the boy outside DEWFORD HALL."]},
+    "STORY_NAME_MIXUP": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_NAMES_DONE"}], "text": ["The NAME RATER came by earlier, looking very flustered.", "Something about two nicknames on the wrong files. Poor man!"]},
+    "STORY_MARKET_SKITTY": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SKITTY_DONE"}], "text": ["The doll stall at the market keeps losing its yarn.", "And I keep seeing that SKITTY sneak off toward the beach. Funny, isn't it?"]},
     "STORY_SEASHORE_DRINK": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DRINK_DONE"}], "text": ["The SEASHORE HOUSE man wants to make a new summer drink.", "His regulars are tough critics, though. They want a battle with every glass!"]},
     "STORY_RESEARCHER_BACK": {"kind": "story", "if": [{"flag": "FLAG_HOENN_RESEARCHER_DONE"}], "text": ["One of our researchers got lost in PETALBURG WOODS again. A TRAINER led him out.", "Now he writes up his SLAKOTH notes at his desk. Indoors."]},
     "STORY_SLAKING":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLAKING_DONE"}], "text": ["A SLAKING sleeps in the gap in the trees up north. NORMAN used to train back there.", "It only ever gets up at noon. Then it's grumpy!"]},
@@ -535,7 +538,7 @@
     {"map": "SaffronCity_PokemonCenter_hns",     "script": "SaffronCity_PokemonCenter_EventScript_Teacher",        "lines": ["STORY_SQUIRTLE_SQUAD", "TIP_NAMERATER_JK"]},
     {"map": "CeladonCity_PokemonCenter_hns",     "script": "CeladonCity_PokemonCenter_EventScript_Pharmacist",     "lines": ["STORY_FERRY", "TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES"]},
     {"map": "OldaleTown_PokemonCenter_1F",       "script": "OldaleTown_PokemonCenter_1F_EventScript_Gentleman",    "lines": ["TIP_TIMES", "RUMOR_MASQUERAIN", "RUMOR_METAGROSS"]},
-    {"map": "SlateportCity_PokemonCenter_1F",    "script": "SlateportCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["STORY_NORMAN", "TIP_NAMERATER_H", "RUMOR_CHIMECHO", "STORY_RYAN_H", "STORY_FESTIVAL_FISH"]},
+    {"map": "SlateportCity_PokemonCenter_1F",    "script": "SlateportCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["STORY_NORMAN", "TIP_NAMERATER_H", "RUMOR_CHIMECHO", "STORY_RYAN_H", "STORY_FESTIVAL_FISH", "STORY_NAME_MIXUP"]},
     {"map": "MauvilleCity_PokemonCenter_1F",     "script": "MauvilleCity_PokemonCenter_1F_EventScript_Woman1",     "lines": ["STORY_WATTSON", "RUMOR_CASTFORM", "RUMOR_BAGON"]},
     {"map": "FallarborTown_PokemonCenter_1F",    "script": "FallarborTown_PokemonCenter_1F_EventScript_Girl",      "lines": ["STORY_METEORITE", "RUMOR_MUNCHLAX", "RUMOR_SPINDA", "RUMOR_FEUD", "TIP_REMINDER_H", "TIP_SITES"]},
     {"map": "FortreeCity_PokemonCenter_1F",      "script": "FortreeCity_PokemonCenter_1F_EventScript_Man",         "lines": ["STORY_WINONA", "RUMOR_FEEBAS", "RUMOR_TROPIUS", "RUMOR_CHORUS"]},
@@ -544,7 +547,7 @@
     {"map": "Route119_WeatherInstitute_1F",      "script": "Route119_WeatherInstitute_1F_EventScript_InstituteWorker1", "always": true, "lines": ["FORECAST"]},
     {"map": "CianwoodCity_hns",                  "script": "CianwoodCity_EventScript_Youngster",                   "lines": ["STORY_STRAIT_CLOSED", "STORY_STRAIT_OPEN", "STORY_STRAIT_DONE_J"]},
     {"map": "OlivineCity_hns",                   "script": "OlivineCity_EventScript_Sailor1",                      "lines": ["STORY_STRAIT_CLOSED", "STORY_STRAIT_OPEN", "STORY_STRAIT_DONE_J", "STORY_SS_TIDAL_CRUISE"]},
-    {"map": "DewfordTown",                       "script": "DewfordTown_EventScript_Woman",                        "lines": ["STORY_STRAIT_H"]},
+    {"map": "DewfordTown",                       "script": "DewfordTown_EventScript_Woman",                        "lines": ["STORY_STRAIT_H", "STORY_TRENDY"]},
     {"map": "IndigoPlateau_PokemonCenter_hns",   "script": "HoennSeek_EventScript_IndigoSilver", "first": "HoennSeek_EventScript_SilverCelebiLine", "lines": ["STORY_SILVER_CYNDAQUIL", "STORY_SILVER_TOTODILE", "STORY_SILVER_CHIKORITA"]},
     {"map": "NewBarkTown_PlayersHouse_1F_hns",   "script": "NewBarkTown_PlayersHouse_1F_EventScript_Mom",          "lines": ["STORY_MOM_CHIKORITA", "STORY_MOM_CYNDAQUIL", "STORY_MOM_TOTODILE"]},
     {"map": "NewBarkTown_Lab_hns",               "script": "NewBarkTown_EventScript_Aide2", "first": "HoennSeek_EventScript_ElmAideJournal",                        "lines": ["STORY_AIDE_RUNAWAY_TOTODILE", "STORY_AIDE_RUNAWAY_CHIKORITA", "STORY_AIDE_RUNAWAY_CYNDAQUIL", "STORY_AIDE_CHIKORITA", "STORY_AIDE_CYNDAQUIL", "STORY_AIDE_TOTODILE"]},
@@ -636,7 +639,8 @@
     {"map": "RustboroCity_DevonCorp_1F", "script": "RustboroCity_DevonCorp_1F_EventScript_Greeter", "key": "H28_DevonGreeter", "lines": ["STORY_RESEARCHER_BACK"]},
     {"map": "DewfordTown_House2", "script": "DewfordTown_House2_EventScript_Man", "key": "H33_DewfordMan", "lines": ["STORY_CAVE_TOUR"]},
     {"map": "Route109", "script": "Route109_EventScript_Woman", "key": "H34_BeachWoman", "lines": ["STORY_SURF_SCHOOL"]},
-    {"map": "Route109", "script": "Route109_EventScript_SeashoreHouseGirl", "key": "H36_SeashoreGirl", "lines": ["STORY_SEASHORE_DRINK"]}
+    {"map": "Route109", "script": "Route109_EventScript_SeashoreHouseGirl", "key": "H36_SeashoreGirl", "lines": ["STORY_SEASHORE_DRINK"]},
+    {"map": "SlateportCity", "script": "SlateportCity_EventScript_OldWoman", "key": "H38_SlateportOldWoman", "lines": ["STORY_MARKET_SKITTY"]}
   ],
 
   "reactions": {

@@ -1336,3 +1336,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **The cave tour (H33):** the kid on DEWFORD's north path asks you to find a lost tourist. She's on GRANITE CAVE B1F only once he's asked; without FLASH she can't see you. With FLASH she's led out; back at DEWFORD: EVERSTONE. Talk to him again: no second gift.
 - [ ] **BRAWLY's surf school (H34):** on a weekend after BRAWLY's BADGE, talk to him on ROUTE 109's beach: a student drifted to ROUTE 108. SURF out (west), talk to him in the water, go back to BRAWLY: MUSCLE BAND. The student isn't there on weekdays. BRAWLY's usual weekend line plays afterwards.
 - [ ] **The summer drink (H36):** the SEASHORE HOUSE owner asks for an ORAN, a PECHA and a SITRUS BERRY. Bring them; three tasters (DWAYNE, JOHANNA, SIMON) battle you back to back. Win all three: TM116 and 6 SODA POP; after that he sells SODA POP as in Emerald. Lose one: you start over from DWAYNE.
+
+## 2.3 stories, Hoenn line 4: DEWFORD's trend and SLATEPORT (Dec 12; `2.3-stories/hoenn.md` H35, H37, H38)
+
+- [ ] **The trendy phrase (H35):** DEWFORD's trend boy (above the POKéMON CENTER) says this week's phrase. YES opens EASY CHAT; set your own. Then in SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE one person says it on every other talk. Next week a new phrase rolls and he asks again. Check DEWFORD's HALL board and the TV still behave.
+- [ ] **The name mix-up (H37):** the NAME RATER asks; the sailor in the POKéMON CENTER and the gentleman in the house by the shipyard give clues; pick WINGULL for BREEZE: RARE CANDY. A wrong pick just asks again. The NAME RATER rates names as usual afterwards.
+- [ ] **The yarn thief (H38):** the market's doll clerk asks; look at the SKITTY by the stalls and it bolts south. It waits on the beach by the steps; search the crate beside it: SILK SCARF. Tell the clerk; the SKITTY is back at the market. Does the bolt look right on real hardware timing?

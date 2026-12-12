@@ -20,11 +20,20 @@
 // Line H-2 (PETALBURG, RUSTBORO, ROUTE 116, VERDANTURF): H27 the GYM trainer
 // who wanted to breed, H30 the lost DEVON courier, H31 the class that wouldn't
 // listen, H32 WANDA's tunnel.
+//
+// Line H-3 (DEWFORD, GRANITE CAVE, ROUTES 108-109): H33 the cave tour, H34
+// BRAWLY's surf school, H36 the SEASHORE HOUSE's summer drink.
+//
+// Line H-4 (DEWFORD and SLATEPORT): H35 DEWFORD's trendy phrase, H37 the name
+// rater's mix-up, H38 a SKITTY in the market.
 #include "global.h"
 #include "battle_util.h"
 #include "field_specials.h"
 #include "battle_setup.h"
 #include "data.h"
+#include "dewford_trend.h"
+#include "easy_chat.h"
+#include "overworld.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "hoenn.h"
@@ -72,6 +81,102 @@ bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)
         if (GetTrainerStructFromId(sHoennStoryTrainers[i]) == trainer)
             return TRUE;
     return FALSE;
+}
+
+
+// ---- H35: DEWFORD's trendy phrase -------------------------------------------
+//
+// Emerald's trend engine (src/dewford_trend.c) keeps five phrases and sorts
+// them by "trendiness" every day, so the phrase people repeat could change any
+// morning, or never. Here the phrase is the week's: VAR_HOENN_TREND_WORD_1/2
+// hold it and VAR_HOENN_TREND_WEEK the week it belongs to. On the first map
+// load of a new week a new one is rolled (the same word groups Emerald's new
+// game uses), unless you started one at DEWFORD HALL's door this week; every
+// load puts the week's phrase first in Emerald's list, so DEWFORD HALL and the
+// five towns' people all say the same thing.
+
+#define HOENN_SKITTY_BEACH_X 29 // H38: by the crate under the pier
+#define HOENN_SKITTY_BEACH_Y 58
+
+static void RollTrend(void)
+{
+    VarSet(VAR_HOENN_TREND_WORD_1, GetRandomEasyChatWordFromGroup(EC_GROUP_CONDITIONS));
+    if (Random() & 1)
+        VarSet(VAR_HOENN_TREND_WORD_2, GetRandomEasyChatWordFromGroup(EC_GROUP_LIFESTYLE));
+    else
+        VarSet(VAR_HOENN_TREND_WORD_2, GetRandomEasyChatWordFromGroup(EC_GROUP_HOBBIES));
+}
+
+static void PutTrendFirst(void)
+{
+    struct DewfordTrend *trends = gSaveBlock1Ptr->dewfordTrends;
+    u16 w1 = VarGet(VAR_HOENN_TREND_WORD_1), w2 = VarGet(VAR_HOENN_TREND_WORD_2);
+    u32 i;
+
+    for (i = 0; i < SAVED_TRENDS_COUNT; i++)
+    {
+        if (trends[i].words[0] == w1 && trends[i].words[1] == w2)
+        {
+            if (i != 0)
+            {
+                struct DewfordTrend temp;
+                SWAP(trends[0], trends[i], temp);
+            }
+            return;
+        }
+    }
+    trends[0].words[0] = w1;
+    trends[0].words[1] = w2;
+}
+
+// Also from one hook line at the end of UpdateDewfordTrendPerDay
+// (src/dewford_trend.c): Emerald's daily sort mustn't move the week's phrase.
+void HoennTrendUpdate(void)
+{
+    u16 week = VarGet(VAR_HOENN_WEEK_SEEN);
+
+    if (week == 0) // the clock was never set: no weeks yet
+        return;
+    if (VarGet(VAR_HOENN_TREND_WEEK) != week)
+    {
+        RollTrend();
+        VarSet(VAR_HOENN_TREND_WEEK, week);
+    }
+    PutTrendFirst();
+}
+
+// One hook line in easy_chat.c's SetSpecialEasyChatResult: the two words you
+// just gave DEWFORD HALL's door boy, for HoennTrendStart.
+void HoennTrendSubmitted(const u16 *phrase)
+{
+    gSpecialVar_0x8005 = phrase[0];
+    gSpecialVar_0x8006 = phrase[1];
+}
+
+// special HoennTrendStart: after the EASY CHAT screen (VAR_RESULT TRUE), your
+// phrase is the week's, whatever Emerald's trendiness rules thought of it.
+void HoennTrendStart(void)
+{
+    VarSet(VAR_HOENN_TREND_WORD_1, gSpecialVar_0x8005);
+    VarSet(VAR_HOENN_TREND_WORD_2, gSpecialVar_0x8006);
+    if (VarGet(VAR_HOENN_WEEK_SEEN) != 0)
+        VarSet(VAR_HOENN_TREND_WEEK, VarGet(VAR_HOENN_WEEK_SEEN));
+    FlagSet(FLAG_HOENN_TREND_SET);
+    FlagSet(FLAG_HOENN_WEEKLY_TREND_SET);
+    PutTrendFirst();
+}
+
+// specialvar VAR_RESULT, HoennTrendTurn: the five towns' people take turns
+// between their own line and the phrase (TRUE = say the phrase this time).
+// One toggle for all of them, not saved.
+static EWRAM_DATA u8 sTrendTurn = 0;
+
+u16 HoennTrendTurn(void)
+{
+    if (VarGet(VAR_HOENN_TREND_WEEK) == 0)
+        return FALSE;
+    sTrendTurn ^= 1;
+    return sTrendTurn;
 }
 
 // ---- Map loads ------------------------------------------------------------
@@ -145,6 +250,18 @@ void HoennUpdateStoriesHoenn(void)
     // weekend spot (so on weekends only), once BRAWLY has asked you.
     FlagSetTo(FLAG_HOENN_HIDE_SURF_STUDENT, !FlagGet(FLAG_HOENN_SURF_TOLD) || FlagGet(FLAG_HOENN_SURF_RESCUED)
                                             || FlagGet(FLAG_HOENN_WEEKEND_SPOT_BRAWLY));
+
+    // H35: DEWFORD's trendy phrase is the week's phrase (see HoennTrendUpdate).
+    HoennTrendUpdate();
+
+    // H38: the market's SKITTY is the doll stall's pet. Once you've caught it
+    // with the yarn it waits on the beach under the pier until you've found
+    // its box (the template moves; its object is never a new one).
+    FlagClear(FLAG_HOENN_HIDE_MARKET_SKITTY);
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SLATEPORT_CITY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SLATEPORT_CITY)
+     && FlagGet(FLAG_HOENN_SKITTY_RAN) && !FlagGet(FLAG_HOENN_SKITTY_FOUND))
+        SetObjEventTemplateCoords(LOCALID_HOENN_MARKET_SKITTY, HOENN_SKITTY_BEACH_X, HOENN_SKITTY_BEACH_Y);
 }
 
 // ---- Specials ---------------------------------------------------------------

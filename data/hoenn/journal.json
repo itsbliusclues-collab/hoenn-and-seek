@@ -1125,6 +1125,28 @@
      "heard": {"lines": ["STORY_SEASHORE_DRINK"], "if": [{"flag": "FLAG_HOENN_DRINK_TOLD"}]},
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_DRINK_TOLD"}], "text": "The SEASHORE HOUSE owner needs an ORAN, a PECHA and a SITRUS BERRY for his new drink."},
-       {"if": [{"flag": "FLAG_HOENN_DRINK_MADE"}], "text": "The drink is made. His three tasters want a battle first."}]}
+       {"if": [{"flag": "FLAG_HOENN_DRINK_MADE"}], "text": "The drink is made. His three tasters want a battle first."}]},
+    {"key": "TRENDY_PHRASE", "page": "hoenn", "hint": "A trendy phrase?", "title": "DEWFORD's trend",
+     "rumor": "Every week a new phrase catches on in DEWFORD and spreads all over HOENN. The boy outside DEWFORD HALL starts them.",
+     "found_text": "I started a trend at DEWFORD HALL's door. For a week, people all over HOENN were saying it!",
+     "found": [{"flag": "FLAG_HOENN_TREND_SET"}],
+     "heard": {"lines": ["STORY_TRENDY"]}},
+    {"key": "NAME_MIXUP", "page": "hoenn", "hint": "Two mixed names?", "title": "Mixed-up names",
+     "rumor": "SLATEPORT's NAME RATER looked flustered. Something about two files getting mixed up.",
+     "found_text": "The NAME RATER mixed up two nicknames. The sailor's WINGULL is BREEZE and the gentleman's ZIGZAGOON is SCRUFFY. He gave me a RARE CANDY.",
+     "found": [{"flag": "FLAG_HOENN_NAMES_DONE"}],
+     "heard": {"lines": ["STORY_NAME_MIXUP"], "if": [{"flag": "FLAG_HOENN_NAMES_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_NAMES_TOLD"}], "text": "The NAME RATER swapped BREEZE and SCRUFFY. I should ask the sailor at the POKéMON CENTER and the gentleman by the shipyard."},
+       {"if": [{"flag": "FLAG_HOENN_NAMES_SAILOR"}, {"flag": "FLAG_HOENN_NAMES_FAN"}], "text": "I've heard from both owners. Now to tell the NAME RATER which one is BREEZE."}]},
+    {"key": "MARKET_SKITTY", "page": "hoenn", "hint": "A yarn thief?", "title": "The yarn thief",
+     "rumor": "The doll stall in SLATEPORT's market keeps losing its yarn. The market's SKITTY looks far too innocent.",
+     "found_text": "The market's SKITTY hid the doll stall's yarn in a crate on the beach. I found a SILK SCARF in there too, and now the SKITTY gets the scraps.",
+     "found": [{"flag": "FLAG_HOENN_SKITTY_DONE"}],
+     "heard": {"lines": ["STORY_MARKET_SKITTY"], "if": [{"flag": "FLAG_HOENN_SKITTY_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_SKITTY_TOLD"}], "text": "The doll stall's yarn keeps vanishing, and the market's SKITTY looks guilty."},
+       {"if": [{"flag": "FLAG_HOENN_SKITTY_RAN"}], "text": "The SKITTY ran off with the yarn, south toward the beach."},
+       {"if": [{"flag": "FLAG_HOENN_SKITTY_FOUND"}], "text": "I found the yarn in a crate on the beach. I should tell the doll stall."}]}
   ]
 }
