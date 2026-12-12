@@ -1268,3 +1268,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **MAROWAK's stone (K9), after one family:** FUJI at the SOUL HOUSE asks you to follow his MAROWAK at night. At night it's by his house; talk to it and it walks off. At night in the SOUL HOUSE it sits at a stone with no name; the caretaker (the man in the back) sends you to the RADIO TOWER's shelf; then FUJI tells the rest. YES: MAROWAK joins (THICK CLUB) + TM104 HEAL BELL; NO: it stays home, TM104. Afterwards the stone has her name.
 - [ ] **The waiting maiden (K10):** ROUTE 12's pier end at night only: a woman in a kimono. The SOUL HOUSE caretaker knows her story; VERMILION port's woman finds the sailor's letter; bring it back at night: she fades, DUSK STONE + TM112 PAIN SPLIT, then a GASTLY battle (catchable).
 - [ ] By day: no maiden, MAROWAK at FUJI's house.
+
+## 2.3 stories, Kanto line 3: ROCKET's leftovers (Dec 12; `2.3-stories/kanto.md` K1)
+
+- [ ] **The unopened safe (K1):** after all of JENNY's KANTO cases and the EARTH BADGE, JENNY in VIRIDIAN tells you about a safe in BLUE's GYM. The loose panel left of the leader's platform is locked until you have three numbers: the GYM's statue, SILPH CO.'s receptionist, the glass of the GAME CORNER's prize counter. Then it opens: AMULET COIN + TM115 NASTY PLOT, a letter to GIOVANNI's son and the PROJECT: ARMOR page. JENNY's line changes. Before the badge, JENNY says nothing about it.

@@ -23,8 +23,8 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Groundwork | 2.3 save range (flags 0x2700–0x2AFF, vars 0x7140–0x717F, save version 10), the journal's second heard-flag block, TM100–TM123 | PR #286 |
 | Kanto 1 | CELADON/SAFFRON: K17, K19, K20, K22 | built (PR after #286) |
 | Kanto 2 | LAVENDER: K8, K9, K10 | built (PR after Kanto 1) |
-| Kanto 3 | ROCKET's leftovers: K1, K2, K7 | |
-| Kanto 4 | Routes and side towns: K6, K11–K16, K18, K21, K23–K25, K31–K34 | |
+| Kanto 3 | ROCKET's leftovers: K1, K2 (K7 moved to Kanto 4: it needs K6 first) | K1 built; K2 waits on Brock's read of the letter |
+| Kanto 4 | Routes and side towns: K6, K7, K11–K16, K18, K21, K23–K25, K31–K34 | |
 | Kanto 5 | CINNABAR: K3, K4, K5 | |
 | Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
 
