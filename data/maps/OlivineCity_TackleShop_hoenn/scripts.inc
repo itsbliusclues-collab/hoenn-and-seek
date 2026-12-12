@@ -20,7 +20,7 @@ OlivineCity_TackleShop_hoenn_EventScript_Sign1::
 	end
 
 OlivineCity_TackleShop_hoenn_Text_Npc1:
-	.string "A LURE BALL for anything you hook,\na NET BALL for WATER and\lBUG types...\pAnd a DIVE BALL for anything you\nmeet under the waves. This shop\lhas all three!$"
+	.string "A LURE BALL for anything you hook,\na NET BALL for WATER and\lBUG types…\pAnd a DIVE BALL for anything you\nmeet under the waves. This shop\lhas all three!$"
 
 OlivineCity_TackleShop_hoenn_Text_Sign0:
 	.string "Fishing line, hooks and lures,\nsorted by size.$"

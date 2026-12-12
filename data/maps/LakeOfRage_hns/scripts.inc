@@ -403,7 +403,7 @@ LakeOfRage_EventScript_WesleyCompleted::
 
 LakeOfRage_Text_MeetWesley:
     .string "WESLEY: Well, how do you do?\p"
-    .string "I'm a member of the WEEKDAY family!\n"
+    .string "I'm a member of the WEEKDAY FAMILY!\n"
 	.string "My favorite day is {STR_VAR_1}!$"
 
 LakeOfRage_Text_WesleyGivesGift:

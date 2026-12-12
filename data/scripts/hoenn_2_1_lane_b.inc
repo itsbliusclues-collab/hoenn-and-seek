@@ -75,13 +75,13 @@ HoennSeek_EventScript_CallWeekends::
 
 HoennSeek_Text_CallWeekends:
 	.string "{PLAYER}! It's MAY! Guess what?\p"
-	.string "DAD got a memo from the LEAGUE.\n"
+	.string "Dad got a memo from the LEAGUE.\n"
 	.string "LEADERS can take weekends off\l"
 	.string "once you've earned their BADGE!\p"
 	.string "So the LEADERS you've beaten are\n"
-	.string "out and about on weekends! DAD\l"
+	.string "out and about on weekends! Dad\l"
 	.string "says to ask their GYM GUIDES.\p"
-	.string "I wonder where DAD would go on\n"
+	.string "I wonder where Dad would go on\n"
 	.string "a weekend off. Fishing, I bet!$"
 
 	.include "data/scripts/hoenn_weekends.inc"
@@ -90,7 +90,7 @@ HoennSeek_Text_CallWeekends:
 @ ---------------------------------------------------------------- 2.1-21: BROCK's weekend chain
 @ Design: src/hoenn_fan_chains.c (the weekend rule, where BROCK is, the pool).
 @ Four steps, one per weekend: the MUSEUM (his breeder dream), MT. MOON (CLEFAIRY
-@ egg shells, a MOON STONE), the ROUTE 34 DAY CARE (the lady's story, a breeding
+@ egg shells, a MOON STONE), the ROUTE 34 DAY-CARE (the lady's story, a breeding
 @ question, an EVERSTONE), the MUSEUM again (the ONIX DOLL). Then his pool lines.
 @ BROCK's weekend spot calls ChainSpot_BROCK first (gen_hoenn_weekends.py):
 @ VAR_RESULT TRUE = it spoke, so the spot skips its fixed line.
@@ -179,7 +179,7 @@ HoennSeek_EventScript_ChainBrockMtMoonAfter:
 	release
 	end
 
-@ The ROUTE 34 DAY CARE: step 3 (stage 2), then the rest of that weekend (stage 3).
+@ The ROUTE 34 DAY-CARE: step 3 (stage 2), then the rest of that weekend (stage 3).
 HoennSeek_EventScript_ChainBrockDayCare::
 	lock
 	faceplayer
@@ -247,14 +247,14 @@ HoennSeek_Text_ChainBrockMtMoon2:
 	.string "believed it. Here, you keep it.$"
 
 HoennSeek_Text_ChainBrockMtMoon3:
-	.string "The DAY CARE lady on ROUTE 34 has\n"
+	.string "The DAY-CARE lady on ROUTE 34 has\n"
 	.string "raised every kind of POKéMON there\l"
 	.string "is. She'll know about this.\p"
-	.string "Meet me at her DAY CARE next\n"
+	.string "Meet me at her DAY-CARE next\n"
 	.string "weekend, all right?$"
 
 HoennSeek_Text_ChainBrockWaitDayCare:
-	.string "Next weekend, the DAY CARE on\n"
+	.string "Next weekend, the DAY-CARE on\n"
 	.string "ROUTE 34. I'll bring the shells!$"
 
 HoennSeek_Text_ChainBrockDayCare1:

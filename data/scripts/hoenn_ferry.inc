@@ -163,7 +163,7 @@ HoennSeek_Text_OakTicket:
 	.string "in KANTO. Well done!\p"
 	.string "I was right in my assessment\n"
 	.string "of you.\p"
-	.string "MT.SILVER is off limits to all but\n"
+	.string "MT. SILVER is off limits to all but\n"
 	.string "the very strongest trainers.\p"
 	.string "Before I make an exception, I'd\n"
 	.string "like you to see more of the world.\p"
@@ -180,7 +180,7 @@ HoennSeek_Text_OakTicketExplain:
 	.string "HOENN has a LEAGUE of its own, and\n"
 	.string "its CHAMPION is a man named WALLACE.\p"
 	.string "Prove yourself in HOENN, and I'll\n"
-	.string "see that MT.SILVER is opened for you.$"
+	.string "see that MT. SILVER is opened for you.$"
 
 @ 2.0 part 14: the Tidal Strait opens with the ticket.
 HoennSeek_Text_OakStrait:
@@ -196,7 +196,7 @@ HoennSeek_Text_OakGoToHoenn:
 	.string "VERMILION CITY port, and the S.S.\l"
 	.string "TIDAL will take you to HOENN.\p"
 	.string "Prove yourself in HOENN, and\n"
-	.string "MT.SILVER will be open.\p"
+	.string "MT. SILVER will be open.\p"
 	.string "BIRCH and I talk every week, so\n"
 	.string "I'll hear how you're doing!$"
 
@@ -209,7 +209,7 @@ HoennSeek_Text_OakRedBeaten:
 HoennSeek_Text_OakSilverOpen:
 	.string "OAK: You beat BRENDAN and MAY, the\n"
 	.string "pair who took on RED himself!\p"
-	.string "As promised, MT.SILVER is open to\n"
+	.string "As promised, MT. SILVER is open to\n"
 	.string "you. Go up to INDIGO PLATEAU, and\l"
 	.string "you can reach it from there.$"
 
@@ -233,7 +233,7 @@ HoennSeek_Text_DestCancel:
 	.string "CANCEL$"
 
 HoennSeek_Text_SilverGuardClosed:
-	.string "This way leads to MT.SILVER, but\n"
+	.string "This way leads to MT. SILVER, but\n"
 	.string "it's off limits.\p"
 	.string "PROF. OAK says only a trainer who\n"
 	.string "has beaten HOENN's strongest pair\l"

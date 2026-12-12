@@ -108,7 +108,7 @@
         "brief": [
           "{PLAYER}! Thanks again for that name at PROF. ELM's lab. {RIVAL}'s gone to ground, but I'll find him.",
           "Meanwhile, a little girl's SENTRET bolted this morning. Some men in black came through town, and it panicked.",
-          "Men in black... I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
+          "Men in black… I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
         ],
         "remind": "The SENTRET ran north, toward ROUTE 30's berry trees. It's small and brown with a big striped tail.",
         "lead": "The SENTRET stands up on its tail, stares at you, then scampers off toward CHERRYGROVE!",
@@ -125,14 +125,14 @@
               }
             ],
             "text": [
-              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
-              "I'm being sent south, to AZALEA TOWN. ROCKET was in the SLOWPOKE WELL, but a TRAINER already chased them out. ...That was you, wasn't it?",
+              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago… didn't it?",
+              "I'm being sent south, to AZALEA TOWN. ROCKET was in the SLOWPOKE WELL, but a TRAINER already chased them out. …That was you, wasn't it?",
               "Then I'll go and round up whatever they left behind."
             ]
           },
           {
             "text": [
-              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago... didn't it?",
+              "Now, about those men in black. People say they're TEAM ROCKET. ROCKET broke up three years ago… didn't it?",
               "I'm being sent south, to AZALEA TOWN. Something's going on at the SLOWPOKE WELL."
             ]
           }
@@ -214,13 +214,13 @@
         ],
         "brief": [
           "You cleared out the WELL! And beat BUGSY, too. AZALEA owes you.",
-          "But one grunt got away. Travellers say a man in black on ROUTE 33 is still selling SLOWPOKETAILS.",
+          "But one grunt got away. Travelers say a man in black on ROUTE 33 is still selling SLOWPOKETAILS.",
           "I can't leave the WELL unguarded. Would you go and stop him?"
         ],
         "remind": "The tail seller is on ROUTE 33, between here and UNION CAVE. Careful, he's still a ROCKET.",
         "lead": [
           "Psst! Kid! Want a SLOWPOKETAIL? Fresh today! Real cheap!",
-          "...Hey, you're the brat from the WELL! You're not taking my last stock!"
+          "…Hey, you're the brat from the WELL! You're not taking my last stock!"
         ],
         "lead_won": "No way! I'm a disgrace!",
         "lead_after": "Fine, fine! Take the tails! Tell that OFFICER I'm done with ROCKET. I'm going home to my mom!",
@@ -282,10 +282,10 @@
         "remind": "The fake SECRETPOTION seller is on ROUTE 40's beach, by the gate at its west end.",
         "lead": [
           "SECRETPOTION! Cures anything! Only 5,000 a bottle!",
-          "No refunds! ...Wait, why are you looking at me like that?"
+          "No refunds! …Wait, why are you looking at me like that?"
         ],
         "lead_won": "You can't prove it's sugar water!",
-        "lead_after": "OK, it's sugar water. The boss wanted cash for some radio thing in GOLDENROD. Don't tell him I told you!",
+        "lead_after": "Okay, it's sugar water. The boss wanted cash for some radio thing in GOLDENROD. Don't tell him I told you!",
         "report": [
           "Sugar water and a confession. Nice work, {PLAYER}. Now go get AMPHAROS the real medicine.",
           "This is for you. The real stuff, from my own kit."
@@ -305,7 +305,7 @@
           },
           {
             "text": [
-              "“A radio thing in GOLDENROD”... I don't like the sound of that.",
+              "“A radio thing in GOLDENROD”… I don't like the sound of that.",
               "I'm being moved to GOLDENROD to watch the RADIO TOWER. I'll set up in the UNDERGROUND's entrance, where I can see both ways."
             ]
           }
@@ -393,7 +393,7 @@
         ],
         "remind": "The last grunt is somewhere in the UNDERGROUND tunnel, in one of the dead ends past the shops.",
         "lead": [
-          "Huh? Is it over? Did we win? ...We lost, didn't we.",
+          "Huh? Is it over? Did we win? …We lost, didn't we.",
           "Then I'm not going down without a fight!"
         ],
         "lead_won": "That's it. I'm done. I'm really done.",
@@ -445,7 +445,7 @@
           "flag": "FLAG_HOENN_JENNY_TOLD_ICE_THIEF",
           "text": [
             "OFFICER JENNY told me about her ICE PATH thief. A SNEASEL, just as I said.",
-            "Claws, not boots. A dragon TAMER learns to read tracks long before she learns to battle."
+            "Claws, not boots. A dragon tamer learns to read tracks long before she learns to battle."
           ]
         }
       ],
@@ -459,7 +459,7 @@
         ],
         "already": [
           "{PLAYER}! I came about the ICE PATH thief. Things keep vanishing off the ice at night.",
-          "...You found the hoard already? A SNEASEL? So it was never ROCKET at all. Ha!"
+          "…You found the hoard already? A SNEASEL? So it was never ROCKET at all. Ha!"
         ],
         "remind": "The ICE PATH thief only comes out at night. CLAIR says to look for where it hides its haul.",
         "report": [
@@ -534,7 +534,7 @@
           "And the whole town helped one of them get well. No more pitfalls? Then that's the end of it."
         ],
         "report": [
-          "Not ROCKET. Just a gang of SQUIRTLE who needed to learn the town cares about them. ...Good. I've had enough of ROCKET for one lifetime.",
+          "Not ROCKET. Just a gang of SQUIRTLE who needed to learn the town cares about them. …Good. I've had enough of ROCKET for one lifetime.",
           "Here. I confiscated this from a smuggler. It's better in a TRAINER's hands than in my evidence locker."
         ],
         "move": [
@@ -799,7 +799,7 @@
           "by": "ERIKA (CeladonCity_Gym_EventScript_Erika)",
           "flag": "FLAG_HOENN_JENNY_TOLD_BACK_ROOM",
           "text": [
-            "OFFICER JENNY told me she caught someone outside the GAME CORNER...",
+            "OFFICER JENNY told me she caught someone outside the GAME CORNER…",
             "I do wish they'd tear that place down and plant a garden instead."
           ]
         }
@@ -817,15 +817,15 @@
         ],
         "remind": "The alley beside the GAME CORNER, after dark. Whoever's in it, he isn't the janitor.",
         "lead": [
-          "...Evening. Just the janitor. Nothing to see.",
-          "...Bah. You saw through me as the DIRECTOR, too. Fine, no costume this time!",
+          "…Evening. Just the janitor. Nothing to see.",
+          "…Bah. You saw through me as the DIRECTOR, too. Fine, no costume this time!",
           "This was OUR building. GIOVANNI's office was right under your feet!"
         ],
-        "lead_won": "Unmasked twice by the same kid...",
+        "lead_won": "Unmasked twice by the same kid…",
         "lead_after": "ARIANA and ARCHER are waiting where it all started. Not that you'll get past them!",
         "report": [
           "PETREL slipped off in his mop and overalls while I radioed it in. Of course he did.",
-          "Where it all started... VIRIDIAN. Not yet. They'll keep. Take this ORB. It hits hard, like you."
+          "Where it all started… VIRIDIAN. Not yet. They'll keep. Take this ORB. It hits hard, like you."
         ],
         "move": "LAVENDER's had reports too, and those are stranger. Meet me there."
       }
@@ -880,10 +880,10 @@
         "remind": "The grinning shadows. At night, here and along ROUTE 8. Follow them.",
         "already": [
           "The grinning shadows? You caught the culprit already?",
-          "...A GENGAR. Of course it was."
+          "…A GENGAR. Of course it was."
         ],
         "report": [
-          "A GENGAR. Not ROCKET, a GENGAR with a sense of humour. MR. FUJI laughed for a full minute.",
+          "A GENGAR. Not ROCKET, a GENGAR with a sense of humor. MR. FUJI laughed for a full minute.",
           "Here. Two PP MAX, for keeping a straight face better than he did."
         ],
         "move": [
@@ -944,11 +944,11 @@
         "report": [
           "Their boss had a son. Red hair, a temper. Left home young.",
           "My sister in JOHTO asked you a boy's name at PROF. ELM's lab. {RIVAL}, wasn't it?",
-          "...Same boy. Funny how things come around. He's not his father. I hope he knows that.",
+          "…Same boy. Funny how things come around. He's not his father. I hope he knows that.",
           "This is for you. I won't need it. I'm a police officer, not a TRAINER."
         ],
         "move": "KANTO's yours to enjoy now, {PLAYER}. Thank you. I mean it.",
-        "already": "They're all beaten already? ...Then you've done my job for me."
+        "already": "They're all beaten already? …Then you've done my job for me."
       }
     },
     {
@@ -987,7 +987,7 @@
       "texts": {
         "brief": [
           "Hi there! I'm OFFICER JENNY!",
-          "...Oh? You look like you know me. No, we've never met! You probably met one of my sisters.",
+          "…Oh? You look like you know me. No, we've never met! You probably met one of my sisters.",
           "This is my very first posting, and I've already got a case!",
           "Every morning, someone leaves little gifts on OLDALE's doorsteps. A pebble. An ORAN BERRY. A shiny bottle cap.",
           "Nobody's hurt and nothing's missing. But a mystery is a mystery! The tracks lead to ROUTE 101. Would you take a look?"
@@ -1102,11 +1102,11 @@
         "call": "OFFICER JENNY, in MAUVILLE! Things vanish off the MART's shelves with nobody in the shop. I stayed up all night and saw nothing!",
         "wait": "It's OFFICER JENNY. I'm staking out the MART, but it's slow going. Come back once you've earned three HOENN BADGES!",
         "brief": [
-          "{PLAYER}! POKéBLOCKS, BERRIES, a whole box of LAVA COOKIES... all gone from the MART, and nobody was inside!",
+          "{PLAYER}! POKéBLOCKS, BERRIES, a whole box of LAVA COOKIES… all gone from the MART, and nobody was inside!",
           "But there's a trail of crumbs heading east, toward ROUTE 118. Would you follow it? I'll keep an eye on the shelves."
         ],
         "remind": "Follow the crumbs east to ROUTE 118's grass. Look for anything that doesn't quite blend in.",
-        "lead": "A patch of grass has a red zigzag on it... The grass blinks! A KECLEON, cheeks stuffed with LAVA COOKIES!",
+        "lead": "A patch of grass has a red zigzag on it… The grass blinks! A KECLEON, cheeks stuffed with LAVA COOKIES!",
         "lead_after": "The KECLEON drops the rest of the snacks. Its cheeks are still full.",
         "lead_fled": "The KECLEON fades into the grass. Its red stripe still shows, though. It's around here somewhere.",
         "report": [
@@ -1215,10 +1215,10 @@
         }
       ],
       "texts": {
-        "call": "OFFICER JENNY, in PACIFIDLOG! The rafts rock all night, and there's a low rumble from the west. Like... snoring?",
+        "call": "OFFICER JENNY, in PACIFIDLOG! The rafts rock all night, and there's a low rumble from the west. Is that… snoring?",
         "wait": "OFFICER JENNY! PACIFIDLOG floats, did you know? The rocking keeps everyone up. Come back with seven HOENN BADGES and help me listen.",
         "brief": [
-          "{PLAYER}! Every night the rafts rock, and there's a deep rumble from the west. Brrrrr... Brrrrr...",
+          "{PLAYER}! Every night the rafts rock, and there's a deep rumble from the west. Brrrrr… Brrrrr…",
           "The old folks say the sea is snoring. The sea doesn't snore. Something IN the sea does.",
           "It's coming from the rocks off ROUTE 131. Would you go and find it? Bring something that knows big POKéMON."
         ],

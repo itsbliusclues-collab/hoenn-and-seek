@@ -2464,7 +2464,7 @@ HoennSeek_Text_GordonLastRule:
 	.string "Just the two of us. Let's go!$"
 
 HoennSeek_Text_GordonDefeatLast:
-	.string "...Thank you, kid. That's how I\n"
+	.string "…Thank you, kid. That's how I\n"
 	.string "wanted to finish.$"
 
 HoennSeek_Text_GordonLastAfter:
@@ -2502,7 +2502,7 @@ HoennSeek_Text_NellIntro:
 	.string "Battle me!$"
 
 HoennSeek_Text_NellDefeat:
-	.string "Aw... Grandpa said you'd be tough.$"
+	.string "Aw… Grandpa said you'd be tough.$"
 
 HoennSeek_Text_NellAfterBattle:
 	.string "I'll train every day. Not just on\n"

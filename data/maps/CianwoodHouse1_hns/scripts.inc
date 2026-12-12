@@ -5,9 +5,13 @@ CianwoodHouse1_EventScript_Hermit::
 	lock
 	faceplayer
 	msgbox CianwoodCity_Text_OldManIntro, MSGBOX_DEFAULT
-	goto_if_eq VAR_LUGIA_OR_HOOH, 2, CianwoodHouse1_EventScript_HermitHooh
+	@ Hoenn & Seek: either bell gets its reaction, whichever path you're on
+	@ (the TIN TOWER sage gives the CLEAR BELL on LUGIA's path too, part 35b).
+	checkitem ITEM_CLEAR_BELL
+	goto_if_eq VAR_RESULT, TRUE, CianwoodHouse1_EventScript_HermitClearBell
 	checkitem ITEM_TIDAL_BELL
 	goto_if_eq VAR_RESULT, TRUE, CianwoodHouse1_EventScript_HermitTidalBell
+	goto_if_eq VAR_LUGIA_OR_HOOH, 2, CianwoodHouse1_EventScript_HermitHooh
 	msgbox CianwoodCity_Text_WhirlIslandsStory, MSGBOX_DEFAULT
 	closemessage
 	release
@@ -20,8 +24,6 @@ CianwoodHouse1_EventScript_HermitTidalBell::
 	end
 
 CianwoodHouse1_EventScript_HermitHooh::
-	checkitem ITEM_CLEAR_BELL
-	goto_if_eq VAR_RESULT, TRUE, CianwoodHouse1_EventScript_HermitClearBell
 	msgbox CianwoodCity_Text_BellTowerStory, MSGBOX_DEFAULT
 	closemessage
 	release
@@ -34,67 +36,51 @@ CianwoodHouse1_EventScript_HermitClearBell::
 	end
 
 CianwoodCity_Text_OldManIntro:
-	.string "I don't remember the last time\n"
-	.string "someone came to visit me.\p"
-	.string "When I was young, I was a\n"
-	.string "POKéMON Trainer, too.\l"
-	.string "I tried to reach the tower and\l"
-	.string "dive into the ocean.\p"
-	.string "I put a lot of effort into many\n"
-	.string "things.\p"
-	.string "Well, I take things easy now,\n"
-	.string "listening to the waves and winds\l"
-	.string "on this beach.$"
+	.string "Oh, a visitor! I can't remember\n"
+	.string "the last time someone came by.\p"
+	.string "I was a TRAINER too, once.\n"
+	.string "I climbed for the TIN TOWER's\l"
+	.string "bells and dove for the WHIRL\l"
+	.string "ISLANDS' bells, and found neither.\p"
+	.string "Now I take it easy up here,\n"
+	.string "listening to the waves and wind.$"
 
 CianwoodCity_Text_BellTowerStory:
 	.string "Have you heard of the TIN TOWER\n"
 	.string "in ECRUTEAK?\p"
-	.string "There are what they call Clear Bells\n"
-	.string "on top of the tower.\p"
-	.string "They don't make a single noise\n"
-	.string "in strong winds.\p"
-	.string "There is only one way to make them\n"
-	.string "ring.\p"
-	.string "It is to obtain another CLEAR BELL\n"
-	.string "just like the ones at the top of the\l"
-	.string "tower.\p"
-	.string "I went after it when I was young.\n"
-	.string "But I never got one...$"
+	.string "There are bells at the top of it,\n"
+	.string "but even a strong wind can't\l"
+	.string "make them ring.\p"
+	.string "Only a CLEAR BELL, one just like\n"
+	.string "them, can wake them.\p"
+	.string "I went looking for one when I was\n"
+	.string "young, but I never found it…$"
 
 CianwoodCity_Text_WhirlIslandsStory:
-	.string "Have you heard of WHIRL ISLANDS?\p"
-	.string "There are what they call Tidal Bells\n"
-	.string "at its waterfall basin.\p"
-	.string "They don't make a single noise\n"
-	.string "in crashing waves.\p"
-	.string "There is only one way to make them\n"
-	.string "ring.\p"
-	.string "It is to obtain another Tidal Bell\n"
-	.string "just like the ones at the waterfall\l"
-	.string "basin.\p"
-	.string "I went after it when I was young.\n"
-	.string "But I never got one...$"
+	.string "Have you heard of\n"
+	.string "the WHIRL ISLANDS?\p"
+	.string "There are bells in the basin under\n"
+	.string "their waterfall, but even crashing\l"
+	.string "waves can't make them ring.\p"
+	.string "Only a TIDAL BELL, one just like\n"
+	.string "them, can wake them.\p"
+	.string "I went looking for one when I was\n"
+	.string "young, but I never found it…$"
 
 CianwoodCity_Text_ClearBellReaction:
-	.string "Oh! You've managed to get a\n"
-	.string "CLEAR BELL?\p"
-	.string "The old-time dream of mine...\n"
-	.string "I see...\p"
-	.string "You've done it...\n"
-	.string "...\l"
-	.string "...I can hear it!\p"
-	.string "The chime of the bells on the wind\n"
-	.string "coming from the direction of the\l"
-	.string "TIN TOWER...$"
+	.string "Oh! You have a CLEAR BELL?\p"
+	.string "The dream I had when I was young…\n"
+	.string "So you did it…\p"
+	.string "…\n"
+	.string "…I can hear it!\p"
+	.string "Bells on the wind, from the\n"
+	.string "direction of the TIN TOWER…$"
 
 CianwoodCity_Text_TidalBellReaction:
-	.string "Oh! You've managed to get a\n"
-	.string "Tidal Bell?\p"
-	.string "The old-time dream of mine...\n"
-	.string "I see...\p"
-	.string "You've done it...\n"
-	.string "...\l"
-	.string "...I can hear it!\p"
-	.string "The chime of the bells on the sea\n"
-	.string "breeze coming from the direction of\l"
-	.string "the WHIRL ISLANDS...$"
+	.string "Oh! You have a TIDAL BELL?\p"
+	.string "The dream I had when I was young…\n"
+	.string "So you did it…\p"
+	.string "…\n"
+	.string "…I can hear it!\p"
+	.string "Bells on the sea breeze, from the\n"
+	.string "direction of the WHIRL ISLANDS…$"

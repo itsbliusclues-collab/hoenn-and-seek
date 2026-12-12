@@ -975,10 +975,20 @@
 // 2.3 (Aidan, Dec 10): the Squirtle Squad rework (part 17's section has the
 // story). HOENN_FLAGS_SPARE + 0x25-0x27 (built as 0x23-0x25; moved up two in
 // the Dec 11 merge, where the Safari took 0x23-0x24) and the first daily flag
-// after lane B's block; 72 spare flags left after these.
+// after lane B's block; 72 spare flags left after these (65 after the fossils).
 #define FLAG_HOENN_SQUAD_PETALS          (HOENN_FLAGS_SPARE + 0x25) // the BELLOSSOM lady gave you petals
 #define FLAG_HOENN_HIDE_SQUAD_TOWNSFOLK  (HOENN_FLAGS_SPARE + 0x26) // NURSE JOY, the lady and her BELLOSSOM on Route 6
 #define FLAG_HOENN_HIDE_SQUAD_JENNY      (HOENN_FLAGS_SPARE + 0x27) // ...and OFFICER JENNY, if she's on the case
 #define FLAG_HOENN_DAILY_SQUAD_PLANTED   (HOENN_DAILY_FLAGS_START + 0x3C) // unused since Dec 11 (the garden has no sprout day); free
+// Dec 11 (Bryan): the fossils (data/scripts/hoenn_fossils.inc). HOENN_FLAGS_SPARE
+// + 0x28-0x2E and the daily flag after the squad's.
+#define FLAG_HOENN_DIG_GEODUDE_1         (HOENN_FLAGS_SPARE + 0x28) // MT. MOON's dig: the GEODUDE west of the scientist is gone
+#define FLAG_HOENN_DIG_GEODUDE_2         (HOENN_FLAGS_SPARE + 0x29) // ...the one below him
+#define FLAG_HOENN_DIG_GEODUDE_3         (HOENN_FLAGS_SPARE + 0x2A) // ...the one above him
+#define FLAG_HOENN_DIG_FIRST             (HOENN_FLAGS_SPARE + 0x2B) // the scientist gave you your pick
+#define FLAG_HOENN_DIG_CHOSE_HELIX       (HOENN_FLAGS_SPARE + 0x2C) // ...and it was the HELIX FOSSIL
+#define FLAG_HOENN_DIG_SECOND            (HOENN_FLAGS_SPARE + 0x2D) // ...and the other one, a day later
+#define FLAG_HOENN_GOT_OLD_AMBER         (HOENN_FLAGS_SPARE + 0x2E) // the PEWTER MUSEUM's scientist gave you the OLD AMBER
+#define FLAG_HOENN_DAILY_DIG             (HOENN_DAILY_FLAGS_START + 0x3D) // set the day of the first pick: the other one is out tomorrow
 #define HOENN_RESPAWN_FLAGS_COUNT        0x20
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H
