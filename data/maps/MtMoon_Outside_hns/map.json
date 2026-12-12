@@ -254,6 +254,19 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_GlyphRing",
       "flag": "FLAG_HOENN_CIPHER_HIDE_RING"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_CLEFAIRY",
+      "x": 13,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_ShipClefairy",
+      "flag": "FLAG_HOENN_HIDE_CLEFAIRY_DANCE"
     }
   ],
   "warp_events": [
@@ -296,6 +309,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HoennSeek_EventScript_WhiteRock"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HoennSeek_EventScript_ShipPile"
     },
     {
       "type": "secret_base",

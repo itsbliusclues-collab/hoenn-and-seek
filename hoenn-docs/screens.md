@@ -109,7 +109,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | BattleFrontier_BattlePalaceCorridor_hns | 7 | 7 | 688 ⚠ | (6, 3), (6, 3) |
 | MtSilver_MountainSide_hns | 10 | 7 | 688 ⚠ | (21, 35), (23, 34) |
 | SeafoamIslands_1F_hns | 7 | 4 | 688 ⚠ | (17, 9), (17, 9) |
-| MtMoon_Outside_hns | 10 | 5 | 676 ⚠ | (15, 17), (30, 17) |
+| MtMoon_Outside_hns | 11 | 5 | 676 ⚠ | (15, 17), (30, 17) |
 | SafariZone_Top_Mid_hns | 7 | 6 | 672 ⚠ | (10, 17), (10, 7) |
 
 ## Busiest screens within budget (top 20 by palettes, then top 20 by tiles)

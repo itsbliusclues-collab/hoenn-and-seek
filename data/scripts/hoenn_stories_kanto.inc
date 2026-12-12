@@ -2000,7 +2000,7 @@ HoennSeek_Text_DiglettMuseum:
 @ ---------------------------------------------------------------- K24
 @ K24 The CLEFAIRY's ship (the anime's "Clefairy Tales"): on a dance night
 @ (Monday, FLAG_HOENN_HIDE_CLEFAIRY_DANCE clear), a CLEFAIRY in MT. MOON's
-@ square tugs at you and shows you the pile of rocks and scrap they've stacked
+@ square (MtMoon_Outside_hns, in the sand south of the ring) tugs at you and shows you the pile of rocks and scrap they've stacked
 @ for years: their ship home. It needs something that shines like the moon: a
 @ MOON STONE on top. STARDUST and a CLEFAIRY DOLL.
 HoennSeek_EventScript_ShipClefairy::
@@ -2065,8 +2065,8 @@ HoennSeek_EventScript_StoryReleaseAll::
 HoennSeek_Text_ShipClefairy:
 	.string "CLEFAIRY tugged at your sleeve and\n"
 	.string "pointed at a pile of rocks and scrap\l"
-	.string "by the wall.\p"
-	.string "It waved its arms at the ceiling.\n"
+	.string "in the sand.\p"
+	.string "It waved its arms at the night sky.\n"
 	.string "Up! Up, toward the moon!$"
 
 HoennSeek_Text_ShipClefairyWaiting:

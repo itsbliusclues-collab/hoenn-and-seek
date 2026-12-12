@@ -7,7 +7,9 @@ K13 off the rails: SAFFRON engineer -> SAFFRON gate -> GOLDENROD gate -> SAFFRON
     -> PORYGON battle (UP-GRADE).
 K15 DIGLETT: ROUTE 11 foreman -> tunnel DIGLETT -> museum receptionist -> foreman:
     ROCKY HELMET + SOFT SAND.
-ROUTE 12: the two fishermen are back on the pier. Screenshots + log in ~/emu/k4/."""
+ROUTE 12: the two fishermen are back on the pier.
+K24 CLEFAIRY's ship (line 4b): MONDAY night CLEFAIRY -> the pile without a MOON STONE
+    (needs line) -> with one: STARDUST x3 + CLEFAIRY DOLL. Screenshots + log in ~/emu/k4/."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
@@ -19,8 +21,10 @@ E = Emu("pt.gba", "pt.elf")
 C = resolve("FLAG_HOENN_LOST_TOLD", "FLAG_HOENN_LOST_FOUND", "FLAG_HOENN_LOST_DONE", "FLAG_HOENN_HIDE_LOST_CAVE",
             "FLAG_HOENN_HIDE_LOST_PC", "FLAG_HOENN_HIDE_LOST_HOME", "FLAG_HOENN_RAILS_TOLD", "FLAG_HOENN_RAILS_CHASE_1",
             "FLAG_HOENN_RAILS_CHASE_2", "FLAG_HOENN_RAILS_DONE", "FLAG_RETURNED_MACHINE_PART",
-            "FLAG_HOENN_DIGLETT_TOLD", "FLAG_HOENN_DIGLETT_SEEN", "FLAG_HOENN_DIGLETT_MAP", "FLAG_HOENN_DIGLETT_DONE")
+            "FLAG_HOENN_DIGLETT_TOLD", "FLAG_HOENN_DIGLETT_SEEN", "FLAG_HOENN_DIGLETT_MAP", "FLAG_HOENN_DIGLETT_DONE",
+            "FLAG_HOENN_SHIP_TOLD", "FLAG_HOENN_SHIP_DONE")
 FAIL = []
+ITEM_MOON_STONE = 217  # include/constants/items.h
 
 
 def check(what, ok):
@@ -111,8 +115,24 @@ def route12():
     check("fisherman reachable", bool(t))
 
 
+def ship():
+    s = E.set_weekday(base(), f"{OUT}/s0.ss", 1)  # MONDAY
+    s = E.set_hour(s, f"{OUT}/s0b.ss", 22)
+    t = at("MtMoon_Outside_hns", 14, 22, s, f"{OUT}/s1.ss", "LEFT", 8, f"{OUT}/ship_clefairy")
+    show("CLEFAIRY", t)
+    t = at("MtMoon_Outside_hns", 14, 22, f"{OUT}/s1.ss", f"{OUT}/s2.ss", "DOWN", 6, f"{OUT}/ship_needs")
+    show("pile, no stone", t)
+    check("told", E.getflag(f"{OUT}/s2.ss", C["FLAG_HOENN_SHIP_TOLD"]))
+    check("not done without a stone", not E.getflag(f"{OUT}/s2.ss", C["FLAG_HOENN_SHIP_DONE"]))
+    s = E.give_item(f"{OUT}/s2.ss", f"{OUT}/s3.ss", ITEM_MOON_STONE)
+    t = at("MtMoon_Outside_hns", 14, 22, s, f"{OUT}/s4.ss", "DOWN", 14, f"{OUT}/ship_done")
+    show("pile, stone", t)
+    check("done", E.getflag(f"{OUT}/s4.ss", C["FLAG_HOENN_SHIP_DONE"]))
+    check("STARDUST", any("STARDUST" in x for x in t))
+
+
 which = sys.argv[1] if len(sys.argv) > 1 else "all"
-for name, fn in (("lost", lost), ("rails", rails), ("diglett", diglett), ("route12", route12)):
+for name, fn in (("lost", lost), ("rails", rails), ("diglett", diglett), ("route12", route12), ("ship", ship)):
     if which in (name, "all"):
         fn()
 print("FAILURES:", FAIL or "none")

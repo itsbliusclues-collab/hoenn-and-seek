@@ -136,6 +136,21 @@ class Emu:
         self.run(cmds + ["wait 2", f"savestate {state_out}"])
         return state_out
 
+    def give_item(self, state_in, state_out, item, qty=1, pocket=0):
+        """Put `qty` of item id `item` in the first empty slot of a bag pocket
+        (0 = POCKET_ITEMS; gBagPockets[pocket].itemSlots). Quantities are stored
+        XOR the low half of gSaveBlock2Ptr->encryptionKey (src/item.c)."""
+        sb2 = self.read_words(state_in, self.s("gSaveBlock2Ptr"), 1)[0]
+        key = self.read_words(state_in, sb2 + 0xAC, 1)[0] & 0xFFFF
+        bp = self.s("gBagPockets") + 8 * pocket
+        slots, cap = self.read_words(state_in, bp, 2)
+        cap &= 0x3FF  # capacity:10 bitfield
+        words = self.read_words(state_in, slots, cap)
+        k = next(i for i, w in enumerate(words) if w & 0xFFFF == 0)
+        self.run([f"loadstate {state_in}", f"w16 {slots + 4 * k:x} {item}",
+                  f"w16 {slots + 4 * k + 2:x} {qty ^ key}", "wait 2", f"savestate {state_out}"])
+        return state_out
+
     def callback2(self, state):
         a = self.read_words(state, self.s("gMain") + 4, 1)[0] & ~1
         return self.addr2sym.get(a, hex(a))
