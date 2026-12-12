@@ -49,11 +49,10 @@ PewterCity_Museum_1F_Text_Recptionist:
 
 PewterCity_Museum_1F_Text_FossilWoman:
 	.string "You must be a strong trainer.\p"
-	.string "We don't have much use for the\n"
-	.string "fossils on the counter over there.\p"
 	.string "A strange man with silver hair\n"
-	.string "dropped a ton of them off here.\p"
-	.string "Go ahead and take them if you like.$"
+	.string "lent us the fossils over there.\p"
+	.string "They're from HOENN. He said its\n"
+	.string "desert hides more, if you look!$"
 
 PewterCity_Museum_1F_Text_FossilWomanAfter:
 	.string "We often share research with the\n"

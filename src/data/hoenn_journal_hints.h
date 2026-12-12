@@ -8,6 +8,8 @@ static const u16 sHintLineHeard[] = {
     0, // TIP_BUG_CONTEST
     0, // TIP_CLOCK
     FLAG_HOENN_HEARD_DAN_SHOW, // STORY_DAN
+    FLAG_HOENN_HEARD_FOSSIL_DIG, // STORY_FOSSIL_DIG
+    0, // STORY_ALPH_FOSSILS
     0, // STORY_ANAMARIA
     0, // TIP_LEVEL_CAP
     0, // TIP_WEATHER

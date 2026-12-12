@@ -1426,6 +1426,12 @@ HoennSeek_Text_Hint_LineTipClock::
 HoennSeek_Text_Hint_LineStoryDan::
 	.string "There's a man up on the MUSEUM's\nsecond floor who talks about\lhistory like he was there.\pHe has a show on the radio, too.\nOnce he starts a story, you'll\lwant to hear how it ends!$"
 
+HoennSeek_Text_Hint_LineStoryFossilDig::
+	.string "The MUSEUM's dig team at MT. MOON\nhas gone quiet. Hikers say a pack\lof GEODUDE has their\lscientist cornered!\pSomebody strong should go help\nhim. I bet he'd share whatever he\ldigs up.$"
+
+HoennSeek_Text_Hint_LineStoryAlphFossils::
+	.string "Our lab is the only place left\nthat brings FOSSILS back to life.\lPEWTER and even DEVON send theirs\lhere now.\pThe RUINS only hold worn-out\nbones. Real FOSSILS turn up at MT.\lMOON, in PEWTER, and in\lHOENN's desert.$"
+
 HoennSeek_Text_Hint_LineStoryAnamaria::
 	.string "Somebody new moved into the house\nby the sea. She labeled every last\lthing in it!\pThey say she's a professional\norganizer. Maybe she'd sort your\lPC boxes, too.$"
 

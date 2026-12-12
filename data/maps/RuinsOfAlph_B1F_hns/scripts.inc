@@ -37,15 +37,15 @@ RuinsOfAlph_B1F_EventScript_Gramps::
 	end
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_HelixFossil::
-	finditem ITEM_HELIX_FOSSIL
+	finditem ITEM_RARE_BONE @ Hoenn & Seek (Dec 11): KANTO's fossils come from MT. MOON and PEWTER now
 	end
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_DomeFossil::
-	finditem ITEM_DOME_FOSSIL
+	finditem ITEM_RARE_BONE @ Hoenn & Seek (Dec 11): KANTO's fossils come from MT. MOON and PEWTER now
 	end
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_OldAmber::
-	finditem ITEM_OLD_AMBER
+	finditem ITEM_RARE_BONE @ Hoenn & Seek (Dec 11): KANTO's fossils come from MT. MOON and PEWTER now
 	end
 
 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_GSBALL::
