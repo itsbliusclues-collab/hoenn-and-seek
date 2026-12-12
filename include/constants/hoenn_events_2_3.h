@@ -121,6 +121,15 @@
 #define FLAG_HOENN_MAIDEN_DONE          (HOENN_23_KANTO_FLAGS + 0x35) // she read it and faded; rewards given
 #define FLAG_HOENN_HIDE_MAIDEN          (HOENN_23_KANTO_FLAGS + 0x36) // she's on the pier at night until it's over
 
+// ---- Line 3: ROCKET's leftovers (data/scripts/hoenn_stories_kanto.inc)
+
+// K1: the unopened safe (VIRIDIAN GYM's wall; after JENNY's KANTO cases and the EARTH BADGE)
+#define FLAG_HOENN_SAFE_TOLD            (HOENN_23_KANTO_FLAGS + 0x37) // JENNY asked you to find the code
+#define FLAG_HOENN_SAFE_NUM_1           (HOENN_23_KANTO_FLAGS + 0x38) // under the GYM's statue
+#define FLAG_HOENN_SAFE_NUM_2           (HOENN_23_KANTO_FLAGS + 0x39) // SILPH CO.'s lost-and-found
+#define FLAG_HOENN_SAFE_NUM_3           (HOENN_23_KANTO_FLAGS + 0x3A) // the GAME CORNER's back counter
+#define FLAG_HOENN_SAFE_OPEN            (HOENN_23_KANTO_FLAGS + 0x3B) // opened: AMULET COIN, TM115, the letter (K2), the lab page (K5)
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

@@ -1472,6 +1472,169 @@ HoennSeek_Text_MaidenGastly:
 	.string "A GASTLY was floating right\n"
 	.string "where she'd stood!$"
 
+@ ================================================================ ROCKET's leftovers (line 3)
+@ K1 The unopened safe: once JENNY's KANTO cases are done and you have the
+@ EARTH BADGE, she tells you about a safe found in BLUE's GYM wall. Its three
+@ numbers are where only GIOVANNI's people would look: under the GYM's statue,
+@ SILPH CO.'s lost-and-found, the GAME CORNER's back counter. Inside: an AMULET
+@ COIN, a TM case (TM115 NASTY PLOT), a sealed letter "to my son" (K2) and a lab
+@ page, PROJECT: ARMOR, CINNABAR (the rumor for K5).
+
+@ JENNY in VIRIDIAN once her cases are done (from HoennSeek_EventScript_JennyViridian).
+HoennSeek_EventScript_JennySafe::
+	goto_if_unset FLAG_BADGE16_GET, HoennSeek_EventScript_Jenny
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_SAFE_OPEN, HoennSeek_EventScript_JennySafeAfter
+	goto_if_set FLAG_HOENN_SAFE_TOLD, HoennSeek_EventScript_JennySafeWaiting
+	msgbox HoennSeek_Text_JennySafe, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SAFE_TOLD
+	release
+	end
+HoennSeek_EventScript_JennySafeWaiting:
+	msgbox HoennSeek_Text_JennySafeWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JennySafeAfter:
+	msgbox HoennSeek_Text_JennySafeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ The GYM's statues (called first from ViridianCity_Gym_EventScript_GymStatue).
+HoennSeek_EventScript_SafeStatue::
+	goto_if_unset FLAG_HOENN_SAFE_TOLD, HoennSeek_EventScript_SafeReturn
+	goto_if_set FLAG_HOENN_SAFE_NUM_1, HoennSeek_EventScript_SafeReturn
+	msgbox HoennSeek_Text_SafeStatue, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SAFE_NUM_1
+	releaseall
+	end
+HoennSeek_EventScript_SafeReturn:
+	return
+
+@ SILPH CO.'s receptionist keeps the lost-and-found.
+HoennSeek_EventScript_SafeSilph::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_SAFE_TOLD, SaffronCity_SilphCo_EventScript_ReceptionistPlain
+	goto_if_set FLAG_HOENN_SAFE_NUM_2, SaffronCity_SilphCo_EventScript_ReceptionistPlain
+	msgbox HoennSeek_Text_SafeSilph, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SAFE_NUM_2
+	release
+	end
+
+@ The GAME CORNER's back counter (a bg event on the prize counter's glass).
+HoennSeek_EventScript_SafeCounter::
+	lockall
+	goto_if_unset FLAG_HOENN_SAFE_TOLD, HoennSeek_EventScript_SafeCounterPlain
+	goto_if_set FLAG_HOENN_SAFE_NUM_3, HoennSeek_EventScript_SafeCounterPlain
+	msgbox HoennSeek_Text_SafeCounter, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SAFE_NUM_3
+	releaseall
+	end
+HoennSeek_EventScript_SafeCounterPlain:
+	msgbox HoennSeek_Text_SafeCounterPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The safe, behind a loose panel in the GYM's back wall.
+HoennSeek_EventScript_SafeWall::
+	lockall
+	goto_if_set FLAG_HOENN_SAFE_OPEN, HoennSeek_EventScript_SafeWallEmpty
+	goto_if_unset FLAG_HOENN_SAFE_TOLD, HoennSeek_EventScript_SafeWallPlain
+	goto_if_unset FLAG_HOENN_SAFE_NUM_1, HoennSeek_EventScript_SafeWallLocked
+	goto_if_unset FLAG_HOENN_SAFE_NUM_2, HoennSeek_EventScript_SafeWallLocked
+	goto_if_unset FLAG_HOENN_SAFE_NUM_3, HoennSeek_EventScript_SafeWallLocked
+	checkitemspace ITEM_TM115
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_SafeOpens, MSGBOX_DEFAULT
+	giveitem ITEM_AMULET_COIN
+	giveitem ITEM_TM115
+	setflag FLAG_HOENN_SAFE_OPEN
+	msgbox HoennSeek_Text_SafeLetter, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SafeWallLocked:
+	msgbox HoennSeek_Text_SafeWallLocked, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SafeWallPlain:
+	msgbox HoennSeek_Text_SafeWallPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SafeWallEmpty:
+	msgbox HoennSeek_Text_SafeWallEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_JennySafe:
+	.string "JENNY: One more thing, {PLAYER}.\p"
+	.string "BLUE's builders found a safe in his\n"
+	.string "GYM's back wall. GIOVANNI's.\p"
+	.string "BLUE wants it gone. I want it open.\n"
+	.string "It's evidence.\p"
+	.string "It takes three numbers. GIOVANNI\n"
+	.string "hid them where only his people\l"
+	.string "would look: his GYM, SILPH CO.,\l"
+	.string "and the GAME CORNER.\p"
+	.string "Find them, and we'll see what\n"
+	.string "he left behind.$"
+
+HoennSeek_Text_JennySafeWaiting:
+	.string "JENNY: Three numbers: his GYM,\n"
+	.string "SILPH CO. and the GAME CORNER.\l"
+	.string "The safe's in BLUE's back wall.$"
+
+HoennSeek_Text_JennySafeAfter:
+	.string "JENNY: That lab page is filed.\n"
+	.string "PROJECT: ARMOR, CINNABAR…\p"
+	.string "I don't like the sound of it.$"
+
+HoennSeek_Text_SafeStatue:
+	.string "There's something scratched under\n"
+	.string "the statue's base, almost hidden.\p"
+	.string "“1st: 17”$"
+
+HoennSeek_Text_SafeSilph:
+	.string "A ROCKET visitor's pass? Oh, the\n"
+	.string "lost-and-found is full of them.\p"
+	.string "… … …\p"
+	.string "Here's one with a number written\n"
+	.string "on the back. “2nd: 04.”$"
+
+HoennSeek_Text_SafeCounter:
+	.string "Under the counter's glass, someone\n"
+	.string "taped a slip of paper long ago.\p"
+	.string "“3rd: 33. Never forget it.”$"
+
+HoennSeek_Text_SafeCounterPlain:
+	.string "The prize counter's glass. It's\n"
+	.string "spotless.$"
+
+HoennSeek_Text_SafeWallLocked:
+	.string "A safe behind a loose panel. It\n"
+	.string "takes three numbers. You don't\l"
+	.string "have them all yet.$"
+
+HoennSeek_Text_SafeWallPlain:
+	.string "One panel of the wall is loose.$"
+
+HoennSeek_Text_SafeWallEmpty:
+	.string "The safe is empty now.$"
+
+HoennSeek_Text_SafeOpens:
+	.string "17… 04… 33…\p"
+	.string "Click. The safe swung open!\p"
+	.string "Inside: an AMULET COIN, a TM case\n"
+	.string "that was never opened, a sealed\l"
+	.string "letter and a page from a lab file.$"
+
+HoennSeek_Text_SafeLetter:
+	.string "The page says PROJECT: ARMOR,\n"
+	.string "CINNABAR. JENNY will want it as\l"
+	.string "evidence.\p"
+	.string "The letter is addressed “To my\n"
+	.string "son.” It was never sent.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py
