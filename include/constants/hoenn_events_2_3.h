@@ -140,6 +140,12 @@
 #define FLAG_HOENN_HIDE_LOST_PC         (HOENN_23_KANTO_FLAGS + 0x40) // the girl in VERMILION's POKéMON CENTER
 #define FLAG_HOENN_HIDE_LOST_HOME       (HOENN_23_KANTO_FLAGS + 0x41) // the girl back home in PEWTER
 
+// K13: off the rails (the MAGNET TRAIN stations' ticket-gate computers; once the train runs)
+#define FLAG_HOENN_RAILS_TOLD           (HOENN_23_KANTO_FLAGS + 0x42) // SAFFRON station's engineer told you about the stops
+#define FLAG_HOENN_RAILS_CHASE_1        (HOENN_23_KANTO_FLAGS + 0x43) // PORYGON jumped from SAFFRON's gate to GOLDENROD's
+#define FLAG_HOENN_RAILS_CHASE_2        (HOENN_23_KANTO_FLAGS + 0x44) // ... and back to SAFFRON's
+#define FLAG_HOENN_RAILS_DONE           (HOENN_23_KANTO_FLAGS + 0x45) // the line was cut and you battled it
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

@@ -671,6 +671,15 @@
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_LOST_TOLD"}], "text": "A PEWTER mother's daughter went into DIGLETT'S CAVE alone, heading for VERMILION. Find her in the tunnel."},
        {"if": [{"flag": "FLAG_HOENN_LOST_FOUND"}], "text": "You got her past the DUGTRIO. She's waiting for you at VERMILION's POKéMON CENTER."}]},
+    {"key": "OFF_THE_RAILS", "page": "kanto", "hint": "A stalled train?", "title": "Off the rails",
+     "rumor": "The MAGNET TRAIN keeps stopping between stations. SILPH CO. calls it a software issue.",
+     "found_text": "A SILPH CO. test PORYGON was hiding in the MAGNET TRAIN's ticket gates. The trains run on time again.",
+     "found": [{"flag": "FLAG_HOENN_RAILS_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_RAILS_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_RAILS_TOLD"}], "text": "SAFFRON station's engineer thinks something lives in the ticket gate's computer. Check the gate."},
+       {"if": [{"flag": "FLAG_HOENN_RAILS_CHASE_1"}], "text": "A PORYGON zipped out of SAFFRON's gate and down the line. Last seen: GOLDENROD's station."},
+       {"if": [{"flag": "FLAG_HOENN_RAILS_CHASE_2"}], "text": "PORYGON shot back down the line from GOLDENROD. Last seen: SAFFRON's station."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",

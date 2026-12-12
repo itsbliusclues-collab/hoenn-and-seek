@@ -1751,6 +1751,130 @@ HoennSeek_Text_LostHome:
 	.string "I'm not allowed in the cave anymore.\n"
 	.string "But I saw the ships!$"
 
+@ ---------------------------------------------------------------- K13
+@ K13 Off the rails: once the MAGNET TRAIN runs, SAFFRON station's engineer
+@ says it keeps stopping between stations. A SILPH test PORYGON got into the
+@ ticket gates' computers: it jumps from SAFFRON's gate to GOLDENROD's and back,
+@ until the engineer cuts the line and it's stuck (a scaled wild battle, holding
+@ an UP-GRADE). The station master's thanks: free rides for life (Brock: the
+@ train takes a PASS, so it's symbolic).
+HoennSeek_EventScript_RailsEngineer::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_RAILS_DONE, HoennSeek_EventScript_RailsEngineerAfter
+	goto_if_set FLAG_HOENN_RAILS_TOLD, HoennSeek_EventScript_RailsEngineerWaiting
+	msgbox HoennSeek_Text_RailsEngineer, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RAILS_TOLD
+	release
+	end
+HoennSeek_EventScript_RailsEngineerWaiting:
+	msgbox HoennSeek_Text_RailsEngineerWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RailsEngineerAfter:
+	msgbox HoennSeek_Text_RailsEngineerAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RailsGateSaffron::
+	lockall
+	goto_if_set FLAG_HOENN_RAILS_DONE, HoennSeek_EventScript_RailsGatePlain
+	goto_if_unset FLAG_HOENN_RAILS_TOLD, HoennSeek_EventScript_RailsGatePlain
+	goto_if_set FLAG_HOENN_RAILS_CHASE_2, HoennSeek_EventScript_RailsCaught
+	goto_if_set FLAG_HOENN_RAILS_CHASE_1, HoennSeek_EventScript_RailsGateEmpty
+	msgbox HoennSeek_Text_RailsJumpWest, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RAILS_CHASE_1
+	releaseall
+	end
+
+HoennSeek_EventScript_RailsGateGoldenrod::
+	lockall
+	goto_if_set FLAG_HOENN_RAILS_DONE, HoennSeek_EventScript_RailsGatePlain
+	goto_if_unset FLAG_HOENN_RAILS_CHASE_1, HoennSeek_EventScript_RailsGatePlain
+	goto_if_set FLAG_HOENN_RAILS_CHASE_2, HoennSeek_EventScript_RailsGateEmpty
+	msgbox HoennSeek_Text_RailsJumpEast, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RAILS_CHASE_2
+	releaseall
+	end
+
+HoennSeek_EventScript_RailsCaught:
+	msgbox HoennSeek_Text_RailsCaught, MSGBOX_DEFAULT
+	playmoncry SPECIES_PORYGON, CRY_MODE_ENCOUNTER
+	waitmoncry
+	closemessage
+	setflag FLAG_HOENN_RAILS_DONE
+	setvar VAR_0x8004, SPECIES_PORYGON
+	special HoennSetupScaledWildBattle
+	setvar VAR_0x8005, MOVE_NONE
+	setvar VAR_0x8006, FALSE
+	setvar VAR_0x8007, ITEM_UP_GRADE
+	special HoennTuneWildMon
+	dowildbattle
+	msgbox HoennSeek_Text_RailsThanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_RailsGateEmpty:
+	msgbox HoennSeek_Text_RailsGateEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_RailsGatePlain:
+	msgbox HoennSeek_Text_RailsGatePlain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_RailsEngineer:
+	.string "The MAGNET TRAIN keeps stopping\n"
+	.string "dead between stations.\p"
+	.string "SILPH CO. says it's a “software\n"
+	.string "issue.” I say something's living\l"
+	.string "in the ticket gate's computer.\p"
+	.string "Go on, take a look at the gate.$"
+
+HoennSeek_Text_RailsEngineerWaiting:
+	.string "Check the ticket gates' computers.\n"
+	.string "Here, and in GOLDENROD.$"
+
+HoennSeek_Text_RailsEngineerAfter:
+	.string "A PORYGON in the gates! SILPH CO.\n"
+	.string "owes me a new keyboard.\p"
+	.string "The station master says you ride\n"
+	.string "free, for life. You've earned it.$"
+
+HoennSeek_Text_RailsJumpWest:
+	.string "The gate's screen is full of\n"
+	.string "pink and blue blocks…\p"
+	.string "A PORYGON's face flashed up, and\n"
+	.string "it zipped down the line!\p"
+	.string "The screen says: NOW ARRIVING,\n"
+	.string "GOLDENROD.$"
+
+HoennSeek_Text_RailsJumpEast:
+	.string "There it is, in GOLDENROD's gate!\p"
+	.string "PORYGON blinked at you and shot\n"
+	.string "back down the line.\p"
+	.string "The screen says: NOW ARRIVING,\n"
+	.string "SAFFRON.$"
+
+HoennSeek_Text_RailsCaught:
+	.string "PORYGON is back in SAFFRON's gate!\p"
+	.string "The engineer yanked the cable out\n"
+	.string "of the wall. PORYGON is stuck!\p"
+	.string "It popped out of the screen!$"
+
+HoennSeek_Text_RailsThanks:
+	.string "The trains are running on time\n"
+	.string "again.\p"
+	.string "The station master stamped your\n"
+	.string "PASS: FREE RIDES, FOR LIFE.$"
+
+HoennSeek_Text_RailsGateEmpty:
+	.string "The screen just says: CHECKING…$"
+
+HoennSeek_Text_RailsGatePlain:
+	.string "The ticket gate's computer.\n"
+	.string "It's humming quietly.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py
