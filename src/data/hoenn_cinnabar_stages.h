@@ -47,7 +47,9 @@ static const struct HoennStageBlock sCinnabarStage3[] = {
 };
 
 static const struct HoennStageBlock sCinnabarStage4[] = {
+    {39, 20, 0x0697},
     {40, 20, 0x30A9},
+    {41, 20, 0x0696},
     {39, 27, 0x317C},
     {40, 27, 0x317D},
     {41, 27, 0x317E},
@@ -70,5 +72,5 @@ static const struct HoennStage sCinnabarStages[] = {
     {sCinnabarStage1, 15},
     {sCinnabarStage2, 6},
     {sCinnabarStage3, 15},
-    {sCinnabarStage4, 17},
+    {sCinnabarStage4, 19},
 };

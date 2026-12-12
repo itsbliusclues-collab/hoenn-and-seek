@@ -110,7 +110,10 @@ CAVE_MOUTH = 0xA9 | 3 << 12  # Kanto_General's cave mouth (SEAFOAM's on ROUTE 20
 def stage4(b, W):
     put(b, W, 39, 27, raw("LAYOUT_VIRIDIAN_CITY_HNS", 38, 24, 4, 4))
     # K5: the crew's dig opened the crater's pond into stairs down to ROCKET's lab.
+    # The pond's edge pieces beside it become plain rock face (no water at the sides).
     b[20 * W + 40] = CAVE_MOUTH
+    b[20 * W + 39] = 0x0697
+    b[20 * W + 41] = 0x0696
 
 
 STAGES = [stage1, stage2, stage3, stage4]
