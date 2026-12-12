@@ -271,7 +271,7 @@
           36
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "SPEAROW and FEAROW flap from perch to perch, squawking at you."
     },
     {
       "key": "SPEAROW_BAGON_SHELGON",
@@ -325,7 +325,7 @@
           35
         ]
       ],
-      "line": "Wherever SALAMENCE goes, the little ones go too."
+      "line": "The BAGON follow SHELGON. SALAMENCE circles the cliffs above."
     },
     {
       "key": "MANKEY_MACHOP_PRIMEAPE",
@@ -352,7 +352,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "PRIMEAPE keeps looking back to check nobody's been left behind."
+      "line": "PRIMEAPE stomps about. MANKEY copies its every stomp."
     },
     {
       "key": "MANKEY_MACHOP_MACHOKE",
@@ -388,7 +388,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with MACHAMP in front."
+      "line": "The MACHOP march after MACHOKE. MACHAMP leads the training."
     },
     {
       "key": "MAGNEMITE_SPOINK_MAGNETON",
@@ -419,7 +419,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MAGNEZONE leads the way. The little ones do their best to keep up."
+      "line": "MAGNEMITE follows MAGNETON. MAGNEZONE hums along beside them."
     },
     {
       "key": "MAGNEMITE_SPOINK_SPOINK",
@@ -447,7 +447,7 @@
           "count": 2
         }
       ],
-      "line": "GRUMPIG just can't keep still."
+      "line": "The SPOINK and GRUMPIG bounce in place. They just can't keep still."
     },
     {
       "key": "TYROGUE_JOLTEON_HITMONLEE",
@@ -483,7 +483,7 @@
           "count": 2
         }
       ],
-      "line": "Wherever HITMONLEE goes, the little ones go too."
+      "line": "TYROGUE follows HITMONLEE. HITMONCHAN and HITMONTOP spar nearby."
     },
     {
       "key": "TYROGUE_JOLTEON_JOLTEON",
@@ -506,7 +506,7 @@
           "count": 2
         }
       ],
-      "line": "JOLTEON pads about, curious about everything."
+      "line": "The JOLTEON dart about, sparks crackling in their fur."
     },
     {
       "key": "ELEKID_MEDITITE_ELECTABUZZ",
@@ -537,7 +537,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "ELECTIVIRE keeps looking back to check nobody's been left behind."
+      "line": "ELEKID follows ELECTABUZZ around. ELECTIVIRE crackles nearby."
     },
     {
       "key": "ELEKID_MEDITITE_MEDICHAM",
@@ -569,7 +569,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with MEDICHAM in front."
+      "line": "The MEDITITE follow MEDICHAM, practicing their breathing."
     },
     {
       "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_AERODACTYL",
@@ -610,7 +610,7 @@
           47
         ]
       ],
-      "line": "AERODACTYL watches from up high, ready to take off."
+      "line": "The AERODACTYL swoop between the peaks, screeching."
     },
     {
       "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_SHUCKLE",
@@ -633,7 +633,7 @@
           "count": 2
         }
       ],
-      "line": "SHUCKLE is fast asleep. Best not to wake it."
+      "line": "The SHUCKLE are fast asleep in their shells. Best not to wake them."
     },
     {
       "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_SKARMORY",
@@ -674,7 +674,7 @@
           46
         ]
       ],
-      "line": "The flock never stays in one place for long."
+      "line": "The SKARMORY flap from cliff to cliff, steel wings clanging."
     },
     {
       "key": "AERODACTYL_SHUCKLE_SKARMORY_CASTFORM_NORMAL_CASTFORM_NORMAL",
@@ -714,7 +714,7 @@
           47
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "CASTFORM floats from perch to perch, waiting for the weather to change."
     },
     {
       "key": "ZAPDOS",
@@ -754,7 +754,7 @@
           13
         ]
       ],
-      "line": "ZAPDOS watches from up high, ready to take off."
+      "line": "ZAPDOS flies from peak to peak. Thunder follows it."
     },
     {
       "key": "RAIKOU",
@@ -776,7 +776,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "RAIKOU sniffs the air, then goes back to exploring."
+      "line": "RAIKOU roams the highlands. Thunder rolls wherever it walks."
     },
     {
       "key": "LARVITAR_MAKUHITA_PUPITAR",
@@ -807,7 +807,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "TYRANITAR leads the way. The little ones do their best to keep up."
+      "line": "LARVITAR follows PUPITAR. TYRANITAR shakes the ground nearby."
     },
     {
       "key": "LARVITAR_MAKUHITA_HARIYAMA",
@@ -839,7 +839,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever HARIYAMA goes, the little ones go too."
+      "line": "The MAKUHITA follow HARIYAMA, slapping at anything in reach."
     },
     {
       "key": "HO_OH",
@@ -879,7 +879,7 @@
           34
         ]
       ],
-      "line": "The flock never stays in one place for long."
+      "line": "HO-OH flies from peak to peak. Rainbow light follows it."
     },
     {
       "key": "SWABLU_ZANGOOSE_AND_SEVIPER_SWABLU",
@@ -937,7 +937,7 @@
           60
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "SWABLU and ALTARIA flutter from perch to perch, humming."
     },
     {
       "key": "SWABLU_ZANGOOSE_AND_SEVIPER_ZANGOOSE",
@@ -963,7 +963,7 @@
           "behaviour": "faceoff"
         }
       ],
-      "line": "These two aren't about to back down."
+      "line": "ZANGOOSE and SEVIPER aren't about to back down."
     },
     {
       "key": "ABSOL",
@@ -985,7 +985,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "ABSOL is in no hurry to be anywhere."
+      "line": "ABSOL walks the highlands alone, watching the sky."
     },
     {
       "key": "RAYQUAZA",
@@ -1025,7 +1025,7 @@
           24
         ]
       ],
-      "line": "RAYQUAZA watches from up high, ready to take off."
+      "line": "RAYQUAZA flies from peak to peak, high above the clouds."
     }
   ]
 }

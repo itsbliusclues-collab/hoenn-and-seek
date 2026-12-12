@@ -43,8 +43,9 @@
 
   "lines": {
     "TIP_DAYCARE":    {"kind": "tip", "text": ["The DAY-CARE couple on ROUTE 34 will raise two POKéMON for you.", "Leave two that get along, and one day they may find an EGG!"]},
-    "TIP_BUG_CONTEST": {"kind": "tip", "text": ["The BUG-CATCHING CONTEST in JOHTO's NATIONAL PARK runs every day.", "Catch the best BUG POKéMON you can find and you might win a prize!"]},
+    "TIP_BUG_CONTEST": {"kind": "tip", "text": ["The BUG-CATCHING CONTEST in JOHTO's NATIONAL PARK runs on TUESDAYS, THURSDAYS and SATURDAYS.", "Catch the best BUG POKéMON you can find and you might win a prize!"]},
     "TIP_CLOCK":      {"kind": "tip", "text": "Did you know? The clock on the wall in any POKéMON CENTER lets you set the day and the time."},
+    "TIP_TIMES":      {"kind": "tip", "text": ["Morning starts at 6 AM and the day at 10 AM.", "Evening starts at 6 PM, but it's short: night falls at 7 PM. Plenty of POKéMON only come out at one of those times!"]},
     "STORY_DAN":      {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_DAN"}], "text": ["There's a man up on the MUSEUM's second floor who talks about history like he was there.", "He has a show on the radio, too. Once he starts a story, you'll want to hear how it ends!"]},
     "STORY_FOSSIL_DIG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DIG_FIRST"}], "text": ["The MUSEUM's dig team at MT. MOON has gone quiet. Hikers say a pack of GEODUDE has their scientist cornered!", "Somebody strong should go help him. I bet he'd share whatever he digs up."]},
     "STORY_ALPH_FOSSILS": {"kind": "story", "text": ["Our lab is the only place left that brings FOSSILS back to life. PEWTER and even DEVON send theirs here now.", "The RUINS only hold worn-out bones. Real FOSSILS turn up at MT. MOON, in PEWTER, and in HOENN's desert."]},
@@ -76,9 +77,9 @@
     "STORY_AIDE_CYNDAQUIL": {"kind": "story", "if": [{"var": "VAR_STARTER_MON", "min": 1}, {"var": "VAR_STARTER_MON", "below": 2}, {"not_flag": "FLAG_HOENN_CYNDAQUIL_SCENE"}], "text": ["The PROF. is writing about TYPHLOSION in the BURNED TOWER.", "They bring their young there at night. Have you seen them?"]},
     "STORY_AIDE_TOTODILE": {"kind": "story", "if": [{"var": "VAR_STARTER_MON", "min": 2}, {"var": "VAR_STARTER_MON", "below": 3}, {"not_flag": "FLAG_HOENN_TOTODILE_SCENE"}], "text": ["The PROF. is writing about a FERALIGATR in the LAKE OF RAGE.", "It raises its TOTODILE in the south cove. Have you seen them?"]},
 
-    "STORY_BILL_GARDEN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BULBASAUR_SCENE"}], "text": ["My grandson BILL says BULBASAUR meet in a garden behind our house.", "In the morning, slip through the trees above the overlook!"]},
+    "STORY_BILL_GARDEN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BULBASAUR_SCENE"}], "text": ["My grandson BILL says BULBASAUR meet in a garden behind our house.", "In the morning, slip through the trees above the cape's overlook!"]},
     "STORY_BILL_RUNT": {"kind": "story", "if": [{"flag": "FLAG_HOENN_BULBASAUR_SCENE"}, {"not_flag": "FLAG_HOENN_BULBASAUR_DONE"}], "text": ["BILL says one little BULBASAUR in the garden couldn't evolve with the rest.", "A good meal, some strength, a seed of its own… That's all it needs, if you ask me!"]},
-    "STORY_CERULEAN_CHARMANDER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHARMANDER_DONE"}], "text": ["The NURSE keeps looking out at the rain.", "She saw a CHARMANDER by NUGGET BRIDGE at dusk, around six.", "It was waiting in the rain. Its flame was so small…"]},
+    "STORY_CERULEAN_CHARMANDER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHARMANDER_DONE"}], "text": ["The NURSE keeps looking out at the rain.", "She saw a CHARMANDER by NUGGET BRIDGE one evening, at dusk.", "It was waiting in the rain. Its flame was so small…"]},
     "STORY_FERRY":    {"kind": "story", "if": [{"badges_min": 16}, {"stamps_below": 1}], "text": ["PROF. OAK is said to give TRAINERS with all 16 BADGES a ticket for the ship to HOENN.", "Ships leave from VERMILION's port."]},
     "STORY_RYAN_J":   {"kind": "story", "if": [{"badges_min": 16}, {"not_flag": "FLAG_HOENN_RYAN_MET"}], "text": ["I once sailed a man out to the BATTLE FRONTIER who only spoke Mandarin. Every time, he started by asking if he could say something.", "Then he talked the whole way there! They say he's in a different building every day."]},
     "STORY_RYAN_H":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_RYAN_MET"}], "text": ["The ferry to the BATTLE FRONTIER leaves from the harbor. There's a man out there who only speaks Mandarin.", "He asks if he can say one thing. Then he says about a hundred! I think one was about PIZZA."]},
@@ -110,7 +111,7 @@
 
     "STORY_POND":     {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_POND_SEEN"}], "text": ["Every morning a SWAMPERT brings two MUDKIP to this pond to practice.", "When they all dive, you'd better find some shelter!"]},
     "STORY_RALTS":    {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_RALTS_DONE"}], "text": ["Every morning, a GARDEVOIR guards a RALTS by the tall grass near PETALBURG.", "Run up to them and they vanish! Walk slowly, with a POKéMON that really loves you."]},
-    "STORY_SCIZOR":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SCIZOR_QUICK_CLAW"}], "text": ["Some evenings, around six, you can hear blades clashing behind the trees in the north-east corner.", "TUESDAYS, THURSDAYS, SATURDAYS… the old contest days. Watch from the little path at the top of the park!"]},
+    "STORY_SCIZOR":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SCIZOR_QUICK_CLAW"}], "text": ["Some evenings you can hear blades clashing behind the trees in the north-east corner.", "TUESDAYS, THURSDAYS, SATURDAYS… the old contest days. Watch from the little path at the top of the park!"]},
 
     "STORY_GENGAR":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_GENGAR_DONE"}], "text": ["On some nights, folks here swear their own shadows grin at them.", "If yours does, follow where it points. It only plays at night."]},
     "STORY_SAGE":     {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLOWKING_PROPHECY"}, {"flag": "FLAG_ITEM_SLOWPOKE_WELL_RAIN_DANCE"}], "text": ["That SLOWKING down the well asks a riddle every day, a different one for each day of the week.", "Solve them all and it tells you a whole prophecy. Grandpa KURT says it's about the sea."]},
@@ -119,20 +120,20 @@
     "STORY_SLAKING":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLAKING_DONE"}], "text": ["A SLAKING sleeps in the gap in the trees up north. NORMAN used to train back there.", "It only ever gets up at noon. Then it's grumpy!"]},
     "STORY_TROPIUS":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_TROPIUS_MET"}], "text": ["TROPIUS shakes fruit off its neck when the sun comes up.", "I saw one fly into the trees under the FORTREE sign on ROUTE 119. Right into a tree!"]},
     "STORY_FEEBAS":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FEEBAS_PRISM_GIVEN"}], "text": ["Nobody looks twice at the fish in that little pond up the route.", "Grandpa says it only bites after dark, and only on an OLD ROD."]},
-    "STORY_FEUD":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FEUD_MET"}], "text": ["Every Sunday night, same island on ROUTE 114's lake, same fight.", "ZANGOOSE and SEVIPER. Surf out there if you dare!"]},
+    "STORY_FEUD":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FEUD_MET"}], "text": ["Every SUNDAY night, same island on ROUTE 114's lake, same fight.", "ZANGOOSE and SEVIPER. Surf out there if you dare!"]},
     "STORY_ABSOL":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ABSOL_WOKEN"}], "text": ["The white one stands on the cliff when the storm rolls in.", "On ROUTE 120, up on the ridge between the paths. Only on the stormy nights, mind you."]},
-    "STORY_WAILORD":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_WAILORD_MOVED"}], "text": ["There's a WAILORD asleep in the rocks off ROUTE 131. Been there since spring.", "It's always listening for its little ones. Saturday mornings, it nearly wakes up."]},
+    "STORY_WAILORD":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_WAILORD_MOVED"}], "text": ["There's a WAILORD asleep in the rocks off ROUTE 131. Been there since spring.", "It's always listening for its little ones. SATURDAY mornings, it nearly wakes up."]},
     "STORY_CHIMECHO": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHIMECHO_CAUGHT"}], "text": ["On still nights, the chimes up here ring by themselves.", "Follow the sound between the graves, if you're brave enough."]},
-    "STORY_CHORUS":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHORUS_WATCHED"}], "text": ["Saturday mornings, you can hear singing from the top of METEOR FALLS. ALTARIA, I'd bet.", "There's a way up past the first waterfall. Keep your head down behind the rocks!"]},
-    "STORY_BAGON":    {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BAGON_CAUGHT"}], "text": ["A BAGON lives deep in METEOR FALLS. Every morning it jumps off a ledge, trying to fly.", "It's been doing it since sunrise for weeks. It never gives up!"]},
+    "STORY_CHORUS":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHORUS_WATCHED"}], "text": ["SATURDAY mornings, you can hear singing from the top of METEOR FALLS. ALTARIA, I'd bet.", "There's a way up past the first waterfall. Keep your head down behind the rocks!"]},
+    "STORY_BAGON":    {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BAGON_CAUGHT"}], "text": ["A BAGON lives deep in METEOR FALLS. Every morning it jumps off a ledge, trying to fly.", "It's been at it every morning for weeks. It never gives up!"]},
     "STORY_METAGROSS": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_METAGROSS_SEEN"}], "text": ["My husband stays at METEOR FALLS overnight. He says the meteorite pieces glow in STEVEN's cave.", "Once a week, METANG gather around the glow. He's sure something happens then!"]},
 
-    "STORY_DESERT_SONG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["The desert sings at sunset. Honest! A low hum rolls right over the dunes.", "I only ever hear it from six to seven in the evening. The TRAPINCH come up out of the sand to listen."]},
+    "STORY_DESERT_SONG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["The desert sings at sunset. Honest! A low hum rolls right over the dunes.", "I only ever hear it in the evening, while the sun goes down. The TRAPINCH come up out of the sand to listen."]},
     "STORY_DESERT_TRACKS": {"kind": "story", "if": [{"flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["Tracks that run into a hollow? Sand drains away there, all day long.", "The old folks in FALLARBOR know every desert story. Go ask them!"]},
     "STORY_DESERT_ELDER": {"kind": "story", "if": [{"flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["The desert sand drains into a hollow, you say? It did that when I was a boy, too.", "My father said it runs down under ROUTE 114, where the FOSSIL MANIAC digs. PROF. COZMO has studied it."]},
     "STORY_DESERT_COZMO": {"kind": "story", "if": [{"flag": "FLAG_HOENN_DESERT_SONG_HEARD"}, {"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}], "text": ["Desert sand that hums? It's so fine it sings when it slides. And it slides underground!", "The FOSSIL MANIAC's tunnel on ROUTE 114 runs under the desert: the DESERT UNDERPASS. Try its sandy far end."]},
     "RUMOR_DESERT_SONG": {"kind": "rumor", "rumor": "DESERT_SONG", "if": [{"not_flag": "FLAG_HOENN_GOT_SINGING_SAND"}]},
-    "STORY_SAND_CHIME": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GOT_SAND_CHIME"}, {"not_flag": "FLAG_HOENN_MIRAGE_RAISED"}], "text": ["Oh my, a chime of desert sand! I haven't heard that song since I was a girl.", "Ring it in the desert at sunset, dearie, from six to seven, and the mirage shows the way."]},
+    "STORY_SAND_CHIME": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GOT_SAND_CHIME"}, {"not_flag": "FLAG_HOENN_MIRAGE_RAISED"}], "text": ["Oh my, a chime of desert sand! I haven't heard that song since I was a girl.", "Ring it in the desert in the evening, dearie, while the sun sets, and the mirage shows the way."]},
     "STORY_MIRAGE_FLYGON": {"kind": "story", "if": [{"flag": "FLAG_HOENN_MIRAGE_RAISED"}, {"not_flag": "FLAG_HOENN_CAUGHT_FLYGON"}], "text": ["You saw the mirage tower? In my day, a FLYGON sang at the very top.", "Its floors are cracked and crumbling. Only fast wheels get across them!"]},
     "RUMOR_MIRAGE_TOWER": {"kind": "rumor", "rumor": "MIRAGE_TOWER", "if": [{"flag": "FLAG_HOENN_GOT_SINGING_SAND"}]},
     "STORY_NIGHT_DIVE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_TRENCH_FOUND"}], "text": ["I dive off ROUTE 124 every night. After dark, the deep water there glows!", "A CHINCHOU's light waits on the seabed. Swim close and it drifts away, as if it wants you to follow."]},
@@ -175,7 +176,7 @@
     "STORY_LANTURN_LAGOON": {"kind": "story", "if": [{"flag": "FLAG_HOENN_LAGOON_FOUND"}], "text": ["You followed that light at night? Then you've seen where it goes.", "Some places the sea keeps for itself. Don't worry, I won't tell a soul."]},
     "STORY_AMPHY_NIGHT": {"kind": "story", "if": [{"var": "VAR_OLIVINE_CITY_STATE", "min": 5}, {"not_flag": "FLAG_HOENN_RESCUED_AMPHAROS"}], "text": ["AMPHY's well again, but JASMINE says it won't settle at night.", "It just stands at the top of the LIGHTHOUSE, staring out to sea."]},
     "STORY_LUGIA_SURFACED": {"kind": "story", "if": [{"flag": "FLAG_HOENN_LUGIA_CAMEO_SEEN"}, {"not_flag": "FLAG_HOENN_LUGIA_SHRINE_OPEN"}], "text": ["You saw it too? Something huge and silver, singing off the ridge on ROUTE 41!", "It dove for the WHIRL ISLANDS. They say the islands keep a chamber nobody can find until the sea lets them."]},
-    "STORY_WISH_MONDAY": {"kind": "story", "if": [{"flag": "FLAG_HOENN_WISH_METEOR_FALLS"}, {"flag": "FLAG_HOENN_WISH_SPACE_CENTER"}, {"flag": "FLAG_HOENN_WISH_MOON_HOLLOW"}, {"not_caught": "JIRACHI"}], "text": ["Three wishes on three falling stars? Then the old story says the white rock at MT. MOON will answer.", "But only on the night the CLEFAIRY dance there. That's Monday night, in my day."]},
+    "STORY_WISH_MONDAY": {"kind": "story", "if": [{"flag": "FLAG_HOENN_WISH_METEOR_FALLS"}, {"flag": "FLAG_HOENN_WISH_SPACE_CENTER"}, {"flag": "FLAG_HOENN_WISH_MOON_HOLLOW"}, {"not_caught": "JIRACHI"}], "text": ["Three wishes on three falling stars? Then the old story says the white rock at MT. MOON will answer.", "But only on the night the CLEFAIRY dance there. That's MONDAY night, in my day."]},
     "STORY_WISHES": {"kind": "story", "if": [{"not_caught": "JIRACHI"}], "text": ["When I was a boy, we wished on falling stars in three places: where the stars fell, where people watch them, and where the moon comes closest.", "METEOR FALLS, this very SPACE CENTER at night… and the third is a hollow somewhere in JOHTO that only the bears know."]},
     "RUMOR_JIRACHI": {"kind": "rumor", "rumor": "JIRACHI"},
     "STORY_SIGNAL": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DEOXYS_TICKET"}], "text": ["Our scientist upstairs hasn't slept in days. He says a signal comes down from space, but only at night.", "He needs readings from three different nights. Maybe keep him company?"]},
@@ -184,12 +185,12 @@
     "STORY_REGI_SEA": {"kind": "story", "if": [{"var": "VAR_PLATECOUNTER", "min": 3}, {"flag": "FLAG_HOENN_CIPHER_INSCRIPTION"}, {"not_flag": "FLAG_HOENN_REGI_OPEN_STEEL"}], "text": ["The oldest of the deep and the greatest of the sea… RELICANTH and WAILORD, surely. Both live in HOENN's seas.", "Bring them both to the boulders. The stones were made to answer them."]},
     "STORY_ARCEUS_WAITS": {"kind": "story", "if": [{"var": "VAR_SINJOH_STORYLINE", "min": 12}, {"not_flag": "FLAG_HOENN_CIPHER_INSCRIPTION"}, {"not_caught": "ARCEUS"}], "text": ["ARCEUS is still up in its chamber, watching. It won't come with anyone yet.", "The UNOWN wrote about SINJOH, long ago. Their words are somewhere under the RUINS OF ALPH."]},
     "STORY_P10_AQUA_ARCHIE": {"kind": "story", "if": [{"flag": "FLAG_HOENN_AQUA_DONE"}], "text": ["ARCHIE told us about you. He said you battle like a tidal wave.", "Coming from him, that's the nicest thing anyone's ever been called."]},
-    "STORY_P10_AQUA_KYOGRE": {"kind": "story", "if": [{"caught": "KYOGRE"}], "text": ["You caught KYOGRE? The one we tried to wake?", "...Take good care of it. And keep it away from ARCHIE. He gets emotional."]},
+    "STORY_P10_AQUA_KYOGRE": {"kind": "story", "if": [{"caught": "KYOGRE"}], "text": ["You caught KYOGRE? The one we tried to wake?", "…Take good care of it. And keep it away from ARCHIE. He gets emotional."]},
     "STORY_P10_MAGMA_MAXIE": {"kind": "story", "if": [{"flag": "FLAG_HOENN_MAGMA_DONE"}], "text": ["MAXIE came up last week with your name in his notebook.", "He underlined it twice. He only does that for eruptions."]},
     "STORY_P10_MAGMA_GROUDON": {"kind": "story", "if": [{"caught": "GROUDON"}], "text": ["You have GROUDON? The readings went quiet the day you caught it.", "The mountain feels calmer. Maybe it was waiting for GROUDON to be safe too."]},
     "STORY_P10_SOOTO_JUAN": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_8"}], "text": ["JUAN pays for the stone himself. He says a GYM LEADER looks after the city before the GYM.", "You've got his BADGE? Then you know how stubborn he is."]},
     "STORY_P10_SOOTO_RAYQUAZA": {"kind": "story", "if": [{"caught": "RAYQUAZA"}], "text": ["They say RAYQUAZA came down and stopped the giants. And that you went up and met it.", "Tell it the city's nearly fixed. It might want to know."]},
-    "STORY_FESTIVAL_MARKET": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_MARKET"}], "text": "On weekends a travelling merchant sets up outside the DEPT. STORE. Lenses, bells, snacks from KALOS... I always spend too much!"},
+    "STORY_FESTIVAL_MARKET": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_MARKET"}], "text": "On weekends a traveling merchant sets up outside the DEPT. STORE. Lenses, bells, snacks from KALOS… I always spend too much!"},
     "STORY_FESTIVAL_DANCE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_DANCE"}], "text": "On FRIDAY evenings the KIMONO GIRLS dance outside the theater. My POKéMON love watching them."},
     "STORY_FESTIVAL_LANTERNS": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_LANTERNS"}], "text": "On MONDAY nights you can see lanterns glowing all over MT. PYRE from here. People climb up to remember their POKéMON."},
     "STORY_FESTIVAL_FISH": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FESTIVAL_SEEN_FISH"}], "text": "SLATEPORT's fish market opens at dawn on TUESDAYS, THURSDAYS and SATURDAYS. It's gone by ten!"},
@@ -229,8 +230,8 @@
     },
     "LAPRAS": {
       "found": [{"caught": "LAPRAS"}],
-      "before": "Every Friday, a LAPRAS is said to sing deep down in UNION CAVE.",
-      "after": "Somebody met UNION CAVE's Friday LAPRAS! Its song is real after all.",
+      "before": "Every FRIDAY, a LAPRAS is said to sing deep down in UNION CAVE.",
+      "after": "Somebody met UNION CAVE's FRIDAY LAPRAS! Its song is real after all.",
       "notes": "Deep in a JOHTO cave, a song can be heard once a week. Which day was it…?"
     },
     "RALTS": {
@@ -247,7 +248,7 @@
     },
     "SCIZOR": {
       "found": [{"flag": "FLAG_HOENN_SCIZOR_QUICK_CLAW"}],
-      "before": ["On TUESDAY, THURSDAY and SATURDAY evenings at six, the SCYTHER behind the NATIONAL PARK's trees duel.", "They say a SCIZOR breaks it up!"],
+      "before": ["On TUESDAY, THURSDAY and SATURDAY evenings, the SCYTHER behind the NATIONAL PARK's trees duel.", "They say a SCIZOR breaks it up!"],
       "after": "Somebody saw the NATIONAL PARK's SCIZOR! It's so fast, nobody had ever seen it properly.",
       "notes": "In a JOHTO park, blades clash at dusk on the bug contest's old days."
     },
@@ -289,9 +290,9 @@
     },
     "FEUD": {
       "found": [{"flag": "FLAG_HOENN_FEUD_MET"}],
-      "before": ["They say a ZANGOOSE and a SEVIPER fight on the lake island on ROUTE 114, every Sunday night."],
-      "after": "Somebody broke up the Sunday fight on ROUTE 114's island! They'll be back next week, though.",
-      "notes": "Two old enemies meet on ROUTE 114's lake island on Sunday nights."
+      "before": ["They say a ZANGOOSE and a SEVIPER fight on the lake island on ROUTE 114, every SUNDAY night."],
+      "after": "Somebody broke up the SUNDAY fight on ROUTE 114's island! They'll be back next week, though.",
+      "notes": "Two old enemies meet on ROUTE 114's lake island on SUNDAY nights."
     },
     "ABSOL": {
       "found": [{"flag": "FLAG_HOENN_ABSOL_WOKEN"}],
@@ -303,7 +304,7 @@
       "found": [{"flag": "FLAG_HOENN_WAILORD_MOVED"}],
       "before": ["They say a WAILORD sleeps in a gap in the rocks on ROUTE 131, and nothing will wake it."],
       "after": "The sleeping WAILORD on ROUTE 131 woke up! There's an atoll past the rocks where it was.",
-      "notes": "A WAILORD blocks a strait on ROUTE 131. It's waiting for its young on Saturday mornings."
+      "notes": "A WAILORD blocks a strait on ROUTE 131. It's waiting for its young on SATURDAY mornings."
     },
     "CHIMECHO": {
       "found": [{"flag": "FLAG_HOENN_CHIMECHO_MET"}],
@@ -313,7 +314,7 @@
     },
     "CHORUS": {
       "found": [{"flag": "FLAG_HOENN_CHORUS_WATCHED"}],
-      "before": ["They say a flock sings on a hidden cliff above METEOR FALLS, but only on SATURDAYS."],
+      "before": ["They say a flock sings on a hidden cliff above METEOR FALLS, but only on SATURDAY mornings."],
       "after": "Somebody watched the ALTARIA chorus above METEOR FALLS without scaring the flock!",
       "notes": "An ALTARIA chorus sings above METEOR FALLS on SATURDAY mornings. Watch from behind the boulders."
     },
@@ -331,13 +332,13 @@
     },
     "DESERT_SONG": {
       "found": [{"flag": "FLAG_HOENN_GOT_SINGING_SAND"}],
-      "before": ["They say the ROUTE 111 desert hums like a song, but only from six to seven in the evening."],
+      "before": ["They say the ROUTE 111 desert hums like a song, but only in the evening."],
       "after": "Somebody found what was humming under the desert: a VIBRAVA!",
       "notes": "The ROUTE 111 desert hums in the evening. Follow the TRAPINCH that come up to listen."
     },
     "MIRAGE_TOWER": {
       "found": [{"flag": "FLAG_HOENN_CAUGHT_FLYGON"}],
-      "before": ["They say a tower rises out of the ROUTE 111 sand at sunset, around six, then fades away like a mirage."],
+      "before": ["They say a tower rises out of the ROUTE 111 sand at sunset, then fades away like a mirage."],
       "after": "Somebody climbed the mirage tower in the desert and caught a FLYGON at the top!",
       "notes": "A chime made from singing sand, rung in the ROUTE 111 desert at sunset, raises the MIRAGE TOWER. Something hums at the top."
     },
@@ -397,14 +398,14 @@
     },
     "KANGA_BABY": {
       "found": [{"flag": "FLAG_HOENN_KANGA_REUNITED"}],
-      "before": ["Evenings around six, we hear crying down on the BEACH. Something small and lost, I'd guess.", "And a KANGASKHAN mother keeps pacing where the woods bend in, west of here. Her pouch is empty."],
+      "before": ["In the evenings we hear crying down on the BEACH. Something small and lost, I'd guess.", "And a KANGASKHAN mother keeps pacing where the woods bend in, west of here. Her pouch is empty."],
       "after": "Somebody brought a lost KANGASKHAN baby home to its mother! Now the pair nest in the woods out west.",
       "notes": "Evenings in the FUCHSIA SAFARI ZONE, a KANGASKHAN baby cries on the BEACH. Its mother waits in a nook of the BRUSH's woods."
     },
     "TAUROS_STAMPEDE": {
       "found": [{"flag": "FLAG_HOENN_STAMPEDE_LEADER_CAUGHT"}],
       "before": ["Hear that rumbling? MONDAY mornings, a TAUROS herd stampedes across the highland above the MOUNTAIN.", "Each bull keeps to its own lane. The wardens say the herd's leader is no KANTO TAUROS at all!"],
-      "after": "Somebody caught the TAUROS herd's lead bull! Funny thing is, there's a new one leading them every few weeks.",
+      "after": "Somebody caught the TAUROS herd's lead bull! Funny thing is, there's a new one leading them every week.",
       "notes": "MONDAY mornings, a TAUROS herd charges across the highland above the SAFARI ZONE's MOUNTAIN, up its east canyon. Its lead bull waits beyond the herd."
     },
     "SEAFOAM_TITANS": {
@@ -433,7 +434,7 @@
     },
     "CELEBI_MEMORY": {
       "found": [{"var": "VAR_ROUTE22_GIOVANNI_STATE", "min": 2}],
-      "before": ["You caught the forest's time traveller? Take it down ROUTE 22 with it following you, healthy and happy.", "They say it remembers that road, and a boy who stood on it with his father."],
+      "before": ["You caught the forest's time traveler? Take it down ROUTE 22 with it following you, healthy and happy.", "They say it remembers that road, and a boy who stood on it with his father."],
       "after": "Someone saw a white flash on ROUTE 22 and a man in a black suit, standing where nobody was a second later."
     },
     "LUGIA_SONG": {
@@ -507,22 +508,22 @@
   "field_notes": {"map": "LittlerootTown_ProfessorBirchsLab", "script": "LittlerootTown_ProfessorBirchsLab_EventScript_Aide"},
 
   "npcs": [
-    {"map": "CherrygroveCity_PokemonCenter_hns", "script": "CherryGrove_Pokecenter_EventScript_Gentleman", "lines": ["TIP_CLOCK", "STORY_ANAMARIA"]},
-    {"map": "VioletCity_PokemonCenter_hns",      "script": "VioletCity_PokemonCenter_EventScript_Man",             "lines": ["TIP_LEVEL_CAP", "TIP_CLOCK", "RUMOR_UNOWN_CIPHER"]},
+    {"map": "CherrygroveCity_PokemonCenter_hns", "script": "CherryGrove_Pokecenter_EventScript_Gentleman", "lines": ["TIP_CLOCK", "TIP_TIMES", "STORY_ANAMARIA"]},
+    {"map": "VioletCity_PokemonCenter_hns",      "script": "VioletCity_PokemonCenter_EventScript_Man",             "lines": ["TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES", "RUMOR_UNOWN_CIPHER"]},
     {"map": "AzaleaTown_PokemonCenter_hns",      "script": "AzaleaPokeCenter_EventScript_Gentleman",       "lines": ["TIP_JK_BASES", "RUMOR_SAGE", "RUMOR_LAPRAS"]},
     {"map": "GoldenrodCity_PokemonCenter_hns",   "script": "GoldenrodCity_PokemonCenter_EventScript_Granny",       "lines": ["TIP_NAMERATER_JK", "RUMOR_SCIZOR", "RUMOR_FOREST_OFFERINGS", "STORY_FESTIVAL_MARKET"]},
-    {"map": "EcruteakCity_PokemonCenter_hns",    "script": "EcruteakCity_PokemonCenter_EventScript_Hiker",         "lines": ["TIP_WEATHER", "RUMOR_HOOH_DAWN", "STORY_FESTIVAL_DANCE"]},
+    {"map": "EcruteakCity_PokemonCenter_hns",    "script": "EcruteakCity_PokemonCenter_EventScript_Hiker",         "lines": ["TIP_TIMES", "TIP_WEATHER", "RUMOR_HOOH_DAWN", "STORY_FESTIVAL_DANCE"]},
     {"map": "OlivineCity_PokemonCenter_hns",     "script": "OlivineCity_EventScript_Teacher",        "lines": ["STORY_FERRY", "TIP_REMINDER_JK", "RUMOR_AMPHAROS_RESCUE"]},
     {"map": "CianwoodPokecenter_hns",            "script": "CianwoodPokecenter_EventScript_Nerd",                  "lines": ["TIP_LEVEL_CAP", "TIP_WEATHER", "RUMOR_MACHAMP", "RUMOR_LANTURN_LIGHTS"]},
     {"map": "MahoganyTown_PokemonCenter_hns",    "script": "MahoganyTown_PokemonCenter_EventScript_Hiker",         "lines": ["RUMOR_LAPRAS", "RUMOR_MACHAMP", "RUMOR_ICE_THIEF"]},
     {"map": "BlackthornCity_PokemonCenter_hns",  "script": "BlackthornCity_PokemonCenter_EventScript_Gent",        "lines": ["TIP_JK_BASES", "TIP_REMINDER_JK"]},
-    {"map": "PewterCity_PokemonCenter_hns",      "script": "PewterCity_PokemonCenter_EventScript_Teacher",         "lines": ["TIP_JK_BASES", "TIP_LEVEL_CAP", "TIP_CLOCK", "STORY_DAN", "STORY_FOSSIL_DIG"]},
-    {"map": "CeruleanCity_PokemonCenter_hns",    "script": "CeruleanCity_PokemonCenter_EventScript_Guy",           "lines": ["STORY_CERULEAN_CHARMANDER", "TIP_WEATHER"]},
-    {"map": "VermilionCity_PokemonCenter_hns",   "script": "VermilionPokeCenter_EventScript_Sailor",       "lines": ["STORY_FERRY", "TIP_CLOCK", "STORY_RYAN_J"]},
+    {"map": "PewterCity_PokemonCenter_hns",      "script": "PewterCity_PokemonCenter_EventScript_Teacher",         "lines": ["TIP_JK_BASES", "TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES", "STORY_DAN", "STORY_FOSSIL_DIG"]},
+    {"map": "CeruleanCity_PokemonCenter_hns",    "script": "CeruleanCity_PokemonCenter_EventScript_Guy",           "lines": ["TIP_TIMES", "STORY_CERULEAN_CHARMANDER", "TIP_WEATHER"]},
+    {"map": "VermilionCity_PokemonCenter_hns",   "script": "VermilionPokeCenter_EventScript_Sailor",       "lines": ["STORY_FERRY", "TIP_CLOCK", "TIP_TIMES", "STORY_RYAN_J"]},
     {"map": "LavenderTown_PokemonCenter_hns",    "script": "LavenderTown_PokemonCenter_EventScript_Gent",          "lines": ["RUMOR_GENGAR", "TIP_REMINDER_JK"]},
     {"map": "SaffronCity_PokemonCenter_hns",     "script": "SaffronCity_PokemonCenter_EventScript_Teacher",        "lines": ["STORY_SQUIRTLE_SQUAD", "TIP_NAMERATER_JK"]},
-    {"map": "CeladonCity_PokemonCenter_hns",     "script": "CeladonCity_PokemonCenter_EventScript_Pharmacist",     "lines": ["STORY_FERRY", "TIP_LEVEL_CAP", "TIP_CLOCK"]},
-    {"map": "OldaleTown_PokemonCenter_1F",       "script": "OldaleTown_PokemonCenter_1F_EventScript_Gentleman",    "lines": ["RUMOR_MASQUERAIN", "RUMOR_METAGROSS"]},
+    {"map": "CeladonCity_PokemonCenter_hns",     "script": "CeladonCity_PokemonCenter_EventScript_Pharmacist",     "lines": ["STORY_FERRY", "TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES"]},
+    {"map": "OldaleTown_PokemonCenter_1F",       "script": "OldaleTown_PokemonCenter_1F_EventScript_Gentleman",    "lines": ["TIP_TIMES", "RUMOR_MASQUERAIN", "RUMOR_METAGROSS"]},
     {"map": "SlateportCity_PokemonCenter_1F",    "script": "SlateportCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["STORY_NORMAN", "TIP_NAMERATER_H", "RUMOR_CHIMECHO", "STORY_RYAN_H", "STORY_FESTIVAL_FISH"]},
     {"map": "MauvilleCity_PokemonCenter_1F",     "script": "MauvilleCity_PokemonCenter_1F_EventScript_Woman1",     "lines": ["STORY_WATTSON", "RUMOR_CASTFORM", "RUMOR_BAGON"]},
     {"map": "FallarborTown_PokemonCenter_1F",    "script": "FallarborTown_PokemonCenter_1F_EventScript_Girl",      "lines": ["STORY_METEORITE", "RUMOR_MUNCHLAX", "RUMOR_SPINDA", "RUMOR_FEUD", "TIP_REMINDER_H", "TIP_SITES"]},
@@ -539,7 +540,7 @@
     {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps",                "lines": ["STORY_BILL_GARDEN", "STORY_BILL_RUNT"]},
     {"map": "Route102",                          "script": "Route102_EventScript_LittleBoy",                       "lines": ["STORY_RALTS"]},
     {"map": "Route102",                          "script": "Route102_EventScript_Boy",                             "lines": ["STORY_POND"]},
-    {"map": "PetalburgCity_PokemonCenter_1F",    "script": "PetalburgCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["RUMOR_SLAKING", "RUMOR_RALTS"]},
+    {"map": "PetalburgCity_PokemonCenter_1F",    "script": "PetalburgCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["TIP_TIMES", "RUMOR_SLAKING", "RUMOR_RALTS"]},
     {"map": "NationalPark_Normal_hns",           "script": "NationalPark_Normal_EventScript_Lass",                 "lines": ["STORY_SCIZOR"]},
     {"map": "LavenderTown_hns",                  "script": "LavenderTown_EventScript_Gramps",                      "lines": ["STORY_GENGAR"]},
     {"map": "AzaleaTown_hns",                    "script": "AzaleaTown_EventScript_Lass",                          "lines": ["STORY_SAGE"]},
@@ -557,7 +558,7 @@
     {"map": "FallarborTown_CozmosHouse",         "script": "FallarborTown_CozmosHouse_EventScript_CozmosWife",     "lines": ["STORY_METAGROSS"]},
     {"map": "Route111",                          "script": "Route111_EventScript_Hiker",                           "lines": ["STORY_DESERT_SONG", "STORY_DESERT_TRACKS"]},
     {"map": "FallarborTown_CozmosHouse",         "script": "HoennSeek_EventScript_Cozmo",                          "lines": ["STORY_DESERT_COZMO"]},
-    {"map": "VerdanturfTown_PokemonCenter_1F",   "script": "VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman", "lines": ["RUMOR_DESERT_SONG", "RUMOR_MIRAGE_TOWER"]},
+    {"map": "VerdanturfTown_PokemonCenter_1F",   "script": "VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman", "lines": ["TIP_TIMES", "RUMOR_DESERT_SONG", "RUMOR_MIRAGE_TOWER"]},
     {"map": "LavaridgeTown",                     "script": "LavaridgeTown_EventScript_HotSpringsOldWoman1",       "lines": ["STORY_SAND_CHIME", "STORY_MIRAGE_FLYGON"]},
     {"map": "MossdeepCity",                      "script": "MossdeepCity_EventScript_Sailor",                      "lines": ["STORY_NIGHT_DIVE", "STORY_TRENCH_DARK", "STORY_TRENCH_GUARDIANS"]},
     {"map": "ShoalCave_LowTideEntranceRoom",     "script": "ShoalCave_LowTideEntranceRoom_EventScript_ShellBellExpert", "lines": ["STORY_ICE_HOLE", "STORY_ICE_FEATHER", "STORY_ICE_FROSLASS", "STORY_ICE_GLALIE"]},

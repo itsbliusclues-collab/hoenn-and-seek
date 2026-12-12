@@ -38,12 +38,12 @@ Absol! | ABSOL shakes its horn. Nothing bad is coming today.
 …… | ABSOL watches you quietly. It doesn't seem worried.
 Sol… | ABSOL sniffs the wind and settles down again.
 Absol. | ABSOL is guarding this spot, but it lets you stay.
-rain: …Sol. | The rain doesn't bother it. It's waiting for something.
+rain: …Sol. | The rain doesn't bother ABSOL. It's waiting for something.
 storm: ABSOL!! | ABSOL stands tall in the storm, horn to the wind.
 fog: …Sol. | ABSOL's white fur almost vanishes into the fog.
 
 AGGRON
-GRRROOOH! | The ground shakes a little.
+GRRROOOH! | AGGRON stomps. The ground shakes a little.
 Aggron… | AGGRON is eyeing its territory, every rock of it.
 Grrah. | AGGRON taps its iron plates. Clank, clank.
 Gron… | AGGRON decides you're not a threat. Probably.
@@ -60,14 +60,14 @@ ALAKAZAM
 …Kazam. | ALAKAZAM's spoons hum faintly.
 Alakazam. | ALAKAZAM already knew you were coming.
 …… | ALAKAZAM is thinking very hard. Better not interrupt.
-Kazam! | One spoon bends, then bends back.
+Kazam! | One of ALAKAZAM's spoons bends, then bends back.
 Ala… | ALAKAZAM looks at you as if it's solving a puzzle.
 
 ALTARIA
 Taaa-ri-aaa… {NOTE} | ALTARIA is humming a soft tune.
 Altaria! | ALTARIA fluffs its cloud wings at you.
 Ri-a… | ALTARIA looks so soft. It lets you pat it.
-Altaaa… {NOTE} | The song drifts up and away.
+Altaaa… {NOTE} | ALTARIA's song drifts up and away.
 Altaria? | ALTARIA tilts its head, waiting for you to sing back.
 rain: Taaa… | ALTARIA's fluffy wings are soggy. It's still humming.
 storm: Ri-AA! | ALTARIA tucks its head into its cloud wings.
@@ -83,7 +83,7 @@ Pom! | AMBIPOM pokes you with a tail, then looks away.
 AMPHAROS
 Pharos! | AMPHAROS's tail light blinks hello.
 Amphaaa… | AMPHAROS is warm and glowing softly.
-Ampha! | The orb on its tail lights up the way.
+Ampha! | The orb on AMPHAROS's tail lights up the way.
 Pha… pha… | AMPHAROS sways happily from side to side.
 Ampharos! | AMPHAROS's wool crackles when you get close.
 rain: Pharos! | AMPHAROS's tail light shines through the rain.
@@ -94,7 +94,7 @@ Annihil… | ANNIHILAPE is sitting perfectly still, glaring at nothing.
 …Ape. | ANNIHILAPE is calm. For now.
 HRRNN. | ANNIHILAPE clenches a fist. You take a step back.
 ………… | ANNIHILAPE is meditating on everything that ever annoyed it.
-snow: …… | The snow on its head doesn't help its mood.
+snow: …… | The snow on ANNIHILAPE's head doesn't help its mood.
 
 ARBOK
 Chaaarbok! | ARBOK rears up and shows its pattern.
@@ -108,18 +108,18 @@ storm: CHARBOK! | ARBOK hisses at the thunder.
 sand: Kshhh… | ARBOK narrows its eyes against the blowing sand.
 
 ARCANINE_HISUI
-Grrooaarh! | Embers fall from its mane.
+Grrooaarh! | Embers fall from ARCANINE-H's mane.
 Arca… | ARCANINE-H stands as still as a stone on watch.
 Nine! | ARCANINE-H's rocky crest glows warm.
 Grrr… | ARCANINE-H sniffs you, then nods its great head.
 Arcanine! | ARCANINE-H's howl echoes off the rocks.
-snow: Arca… | The snow melts before it touches its mane.
+snow: Arca… | The snow melts before it touches ARCANINE-H's mane.
 
 ARCEUS
-…………. | You feel very small.
+…………. | ARCEUS looks down at you. You feel very small.
 …Arceus. | ARCEUS is looking at you. Only at you.
 …………. | ARCEUS's golden ring turns without a sound.
-…Ar. | The air hums like a struck bell.
+…Ar. | The air around ARCEUS hums like a struck bell.
 …………. | ARCEUS seems to know your name.
 
 ARIADOS
@@ -128,7 +128,7 @@ Ariados… | ARIADOS hangs upside down, perfectly still.
 Kii-kii! | ARIADOS wiggles its front legs at you.
 …Dos. | ARIADOS is waiting for something to land in its web.
 Ariados! | ARIADOS drops down on a thread, then back up.
-rain: Kiii… | Raindrops sparkle on its web.
+rain: Kiii… | Raindrops sparkle on ARIADOS's web.
 storm: Ki! | ARIADOS is holding on to its web for dear life.
 
 ARON
@@ -139,12 +139,12 @@ Ron… | ARON is polishing its steel plates on the grass.
 Aron! | ARON trots in a circle, clanking.
 
 ARTICUNO
-Ar-ti-cuuuu… | The air around it turns cold.
+Ar-ti-cuuuu… | The air around ARTICUNO turns cold.
 …Cuno. | ARTICUNO looks down at you, calm and distant.
-Articuno! | Snowflakes drift from its wings.
+Articuno! | Snowflakes drift from ARTICUNO's wings.
 ………. | ARTICUNO's long tail ripples like a flag.
-Cuuu… | Your breath fogs up.
-snow: Cuuu… | The snow swirls around it like it's dancing.
+Cuuu… | ARTICUNO breathes out. Your breath fogs up.
+snow: Cuuu… | The snow swirls around ARTICUNO like it's dancing.
 
 AZUMARILL
 Azu! Azu! | AZUMARILL bounces on its round tail.
@@ -188,19 +188,19 @@ rain: Nette… | BANETTE doesn't like getting wet. Its stuffing gets heavy.
 fog: Kekeke… | BANETTE vanishes into the fog and pops back out.
 
 BAYLEEF
-Bay-leef! | The leaves on its neck smell spicy.
+Bay-leef! | The leaves on BAYLEEF's neck smell spicy.
 Bayleef! | BAYLEEF nuzzles your hand.
 Leef… | BAYLEEF is soaking up the sun with its eyes closed.
 Bay! | BAYLEEF waves its big leaf at you.
 Bayleef? | BAYLEEF sniffs you. It smells the forest on you.
-rain: Bay! | The leaves around its neck are dripping. It looks happy.
+rain: Bay! | The leaves around BAYLEEF's neck are dripping. It looks happy.
 
 BEEDRILL
 Bzzzzz! | BEEDRILL hovers in place, stingers raised.
 Beedrill! | BEEDRILL buzzes a warning. Keep your distance.
 Bzz… bzzz… | BEEDRILL is patrolling the trees.
 Drill! | BEEDRILL zips around you once, then leaves you be.
-BZZZ! | Something rustled. It's on guard.
+BZZZ! | Something rustled. BEEDRILL is on guard.
 rain: Bzzz… | BEEDRILL is sheltering under a leaf, buzzing crossly.
 
 BELDUM
@@ -232,7 +232,7 @@ Toise… | BLASTOISE is resting its heavy shell on the ground.
 Blastoise! | BLASTOISE sprays a jet of water into the air.
 Toise… | BLASTOISE looks at you calmly. It's seen a lot.
 Blast! | BLASTOISE flexes. The shell creaks.
-snow: Toise… | Snow is piling up on its shell. It doesn't mind.
+snow: Toise… | Snow is piling up on BLASTOISE's shell. It doesn't mind.
 
 BLISSEY
 Blissey! | BLISSEY is holding its egg out to you.
@@ -244,14 +244,14 @@ Blissey? | BLISSEY checks you over. You seem healthy.
 BRELOOM
 Bre-loom! | BRELOOM throws a quick one-two at the air.
 Loom… | BRELOOM is practicing footwork.
-Breloom! | Spores puff from its cap.
+Breloom! | Spores puff from BRELOOM's cap.
 Brel… | BRELOOM bows, then raises its fists.
 Loom! | BRELOOM's tail seeds bounce as it hops.
 rain: Breloom! | BRELOOM loves the damp. Its cap is shining.
 storm: Loom… | BRELOOM ducks under a tree and keeps boxing.
 
 BULBASAUR
-Bulba! | The bulb on its back puffs a sweet smell.
+Bulba! | The bulb on BULBASAUR's back puffs a sweet smell.
 Bulbasaur! | BULBASAUR waves a vine at you.
 Saur… | BULBASAUR is napping in the sun, bulb first.
 Bul-ba! | BULBASAUR sniffs at your shoes.
@@ -260,7 +260,7 @@ rain: Bulba! Saur! | BULBASAUR's bulb soaks up the rain.
 
 BUTTERFREE
 Free! Free! | BUTTERFREE flutters around your head.
-Butterfree… | Fine dust sparkles from its wings.
+Butterfree… | Fine dust sparkles from BUTTERFREE's wings.
 Freee! | BUTTERFREE lands on a flower, then lifts off again.
 Butter… | BUTTERFREE is looking for the sweetest flower.
 Free? | BUTTERFREE flaps a little closer, curious.
@@ -277,14 +277,14 @@ sand: Cac! | CACNEA doesn't mind the sand one bit.
 CAMERUPT
 GROOOAAAH! | CAMERUPT's humps puff smoke.
 Came… rupt. | CAMERUPT is very slow and very hot.
-Camerupt! | The ground under it is warm.
+Camerupt! | The ground under CAMERUPT is warm.
 Rupt… | CAMERUPT is dozing. Its humps rumble softly.
-Grooah! | A little lava bubbles out. It doesn't care.
-ash: Rupt… | Ash settles on its humps. It looks at home.
+Grooah! | A little lava bubbles out. CAMERUPT doesn't care.
+ash: Rupt… | Ash settles on CAMERUPT's humps. It looks at home.
 
 CASTFORM_SNOWY
 Cast-cast! | CASTFORM is a little snow cloud with a face.
-Form! | Ice crystals swirl around it.
+Form! | Ice crystals swirl around CASTFORM.
 Castform… | CASTFORM shivers happily.
 Cast? | CASTFORM drifts up, then floats back down.
 Formmm! | CASTFORM is made of the weather itself.
@@ -314,12 +314,12 @@ Chan-chan! | CHANSEY is happy to see you.
 rain: Chansey! | CHANSEY holds its egg out of the rain.
 
 CHARIZARD
-GROOOAR! | A flame spurts from its mouth.
+GROOOAR! | A flame spurts from CHARIZARD's mouth.
 Char… | CHARIZARD looks at you sideways, unimpressed.
 Charizard! | CHARIZARD's tail flame flares bright.
 Zard… | CHARIZARD stretches its wings and folds them again.
 Grrr. | CHARIZARD sniffs the air for a challenge.
-snow: Char… | The snow hisses into steam around its tail.
+snow: Char… | The snow hisses into steam around CHARIZARD's tail.
 ash: Grooar! | CHARIZARD blows the ash off its wings with a flap.
 
 CHARMANDER
@@ -333,7 +333,7 @@ ash: Char! | CHARMANDER sneezes out a puff of ash. Its tail flame flickers.
 
 CHIKORITA
 Chiko! Chiko! | CHIKORITA swings its leaf at you.
-Chikorita! | A sweet scent drifts from its leaf.
+Chikorita! | A sweet scent drifts from CHIKORITA's leaf.
 Rita… | CHIKORITA is sunbathing, leaf held high.
 Chiko? | CHIKORITA sniffs you and smiles.
 Chikorita! | CHIKORITA does a little hop.
@@ -360,7 +360,7 @@ storm: CHOU! | CHINCHOU's antennae spark with every thunderclap.
 CLAMPERL
 …Perl. | CLAMPERL opens its shell a crack.
 Clam! | CLAMPERL snaps shut. Then opens again.
-Clamperl… | The pearl inside glimmers.
+Clamperl… | The pearl inside CLAMPERL glimmers.
 Perl? | CLAMPERL peeks out at you.
 Clam-clam! | CLAMPERL is proud of its pearl.
 
@@ -370,7 +370,7 @@ Clay… dol… | CLAYDOL hums in a low, odd voice.
 Claydol. | CLAYDOL floats in place, spinning slowly.
 Dolll… | CLAYDOL is listening to something deep underground.
 …Clay. | CLAYDOL's arms drift around it.
-sand: Clay… dol… | The sandstorm doesn't touch it at all.
+sand: Clay… dol… | The sandstorm doesn't touch CLAYDOL at all.
 
 CLEFAIRY
 Clefairy! | CLEFAIRY wiggles its little wings.
@@ -380,11 +380,11 @@ Cle? | CLEFAIRY puts a finger on its lips. A secret?
 Clefairy! | CLEFAIRY waves its tiny hand at you.
 
 COMBEE
-Bzz-bee! | The three faces argue among themselves.
-Combee! Bee? Bee! | They finally agree to say hi.
+Bzz-bee! | COMBEE's three faces argue among themselves.
+Combee! Bee? Bee! | COMBEE's three faces finally agree to say hi.
 Bzz… | COMBEE is collecting honey for the queen.
-Bee-bee-bee! | All three faces buzz at once.
-Combee… | The bottom one looks tired.
+Bee-bee-bee! | All three of COMBEE's faces buzz at once.
+Combee… | COMBEE's bottom face looks tired.
 
 CORSOLA
 Corsola! | CORSOLA's branches sparkle.
@@ -411,12 +411,12 @@ Cu-cu… | CUBONE hugs its bone close.
 sand: …Bone. | CUBONE tips its skull helmet down against the sand.
 
 CYNDAQUIL
-Cynda! | The flames on its back puff up.
+Cynda! | The flames on CYNDAQUIL's back puff up.
 Quil! | CYNDAQUIL is curled up, flames low and sleepy.
 Cyndaquil! | CYNDAQUIL sneezes a little spark.
 Cyn? | CYNDAQUIL peeks at you, then hides behind its paws.
 Cynda-quil! | CYNDAQUIL is running in circles, flames on.
-ash: Cynda! | The flames on its back puff out the ash.
+ash: Cynda! | The flames on CYNDAQUIL's back puff out the ash.
 
 DELIBIRD
 Deli! | DELIBIRD rummages in its tail sack for a gift.
@@ -437,7 +437,7 @@ snow: Gong! | DEWGONG rolls in the fresh snow, very pleased.
 
 DIGLETT
 Dig dig! | DIGLETT pops up, then ducks back down.
-Diglett! | Just its head. Always just its head.
+Diglett! | Just DIGLETT's head. Always just its head.
 Dig? | DIGLETT looks around and sinks halfway.
 Diglett-dig! | DIGLETT made a little molehill.
 …Dig. | DIGLETT is not coming out any farther than this.
@@ -451,21 +451,21 @@ Ditto-ditto! | DITTO made a lumpy copy of your shoe.
 rain: Ditto! | DITTO has turned into a puddle. It fits right in.
 
 DODRIO
-Do! Dri! O! | All three heads talk at once.
+Do! Dri! O! | All three of DODRIO's heads talk at once.
 Dodrio! | DODRIO stamps the ground, eager to run.
-Dri… | One head is asleep. The other two are arguing.
+Dri… | One of DODRIO's heads is asleep. The other two are arguing.
 Do-dodrio! | DODRIO is looking three ways at once.
-Rio! | The left head pecks the middle one.
-rain: Do! Dri! O! | All three heads shake the rain off.
-snow: Dodrio… | Three heads, three runny beaks.
+Rio! | DODRIO's left head pecks the middle one.
+rain: Do! Dri! O! | All three of DODRIO's heads shake the rain off.
+snow: Dodrio… | DODRIO: three heads, three runny beaks.
 
 DODUO
-Do-do! | Both heads chirp at once.
-Duo! | One head looks at you, the other looks away.
+Do-do! | Both of DODUO's heads chirp at once.
+Duo! | One of DODUO's heads looks at you, the other looks away.
 Doduo! | DODUO runs in a quick circle.
-Do? Duo? | They can't decide who talks first.
-Doduo… | They take turns napping.
-snow: Do-do! | Both heads are tucked into its feathers.
+Do? Duo? | DODUO's heads can't decide who talks first.
+Doduo… | DODUO's two heads take turns napping.
+snow: Do-do! | Both heads are tucked into DODUO's feathers.
 
 DONPHAN
 PHAAAN! | DONPHAN trumpets through its trunk.
@@ -479,11 +479,11 @@ sand: Phaaan! | DONPHAN curls into a ball to keep the sand out.
 
 DRAGONAIR
 Draaa… | DRAGONAIR's crystals shimmer.
-Dragonair! | The air around it feels clean and calm.
+Dragonair! | The air around DRAGONAIR feels clean and calm.
 Nair… | DRAGONAIR glides in a slow, graceful loop.
 Draa-gon… | DRAGONAIR looks at you with gentle eyes.
 Dragonair! | DRAGONAIR's tail fins catch the light.
-rain: Nairrr… | The orbs on its tail glow softly in the rain.
+rain: Nairrr… | The orbs on DRAGONAIR's tail glow softly in the rain.
 
 DRAGONITE
 Draaagonite! | DRAGONITE waves a big, friendly paw.
@@ -511,18 +511,18 @@ Drow? | DROWZEE yawns, and you yawn too.
 rain: Zee… | DROWZEE likes rainy days. Everyone sleeps more.
 
 DUDUNSPARCE
-Dudun! Dudunsparce! | All three segments wiggle.
+Dudun! Dudunsparce! | All three of DUDUNSPARCE's segments wiggle.
 Sparce… | DUDUNSPARCE is burrowing. Badly.
 Dudun? | DUDUNSPARCE looks around for the other half of its tail.
 Dun-dun-dun! | DUDUNSPARCE is very proud of its length.
 Dudunsparce… | DUDUNSPARCE yawns a big yawn.
 
 DUGTRIO
-Trio-trio-trio! | Three heads pop up and down.
-Dug! Dug! Dug! | They take turns saying it.
-Dugtrio! | They pop up in a row.
-Trio… | Two are asleep. One is keeping watch.
-Dug-trio! | They dig a ring around themselves.
+Trio-trio-trio! | DUGTRIO's three heads pop up and down.
+Dug! Dug! Dug! | DUGTRIO's heads take turns saying it.
+Dugtrio! | DUGTRIO pops up in a row.
+Trio… | Two of DUGTRIO's heads are asleep. One is keeping watch.
+Dug-trio! | DUGTRIO digs a ring around itself.
 
 DUNSPARCE
 Dunsparce! | DUNSPARCE's little wings buzz.
@@ -537,13 +537,13 @@ Dusclops… | DUSCLOPS is listening to something nobody else hears.
 ……. | DUSCLOPS is beckoning to you. You stay put.
 Dus… | DUSCLOPS floats without a sound.
 Clops? | DUSCLOPS tilts its head, slowly.
-rain: …Clops. | The rain falls right through its hands.
+rain: …Clops. | The rain falls right through DUSCLOPS's hands.
 fog: …Dus. | DUSCLOPS drifts in the fog. Only its eye shows.
 
 DUSKNOIR
 …Noir. | DUSKNOIR's antenna twitches.
 Dusknoir… | DUSKNOIR is waiting. For what, it won't say.
-………. | The mouth on its belly smiles.
+………. | The mouth on DUSKNOIR's belly smiles.
 Dusk… | DUSKNOIR looks at you. You feel cold.
 Noir. | DUSKNOIR bows a little, politely.
 
@@ -553,7 +553,7 @@ Kull! | DUSKULL peeks through its skull.
 Duskull… | DUSKULL is searching for naughty children.
 …Kull. | DUSKULL's eye drifts back and forth.
 Dusk? | DUSKULL is a little curious about you.
-snow: Kull… | The snow falls right through it.
+snow: Kull… | The snow falls right through DUSKULL.
 
 EEVEE
 Vee! Eevee! | EEVEE wags its fluffy tail.
@@ -572,7 +572,7 @@ rain: Ssss… | EKANS is slipping through the wet grass.
 sand: Kssh… | EKANS slides along, half buried in the sand.
 
 ELECTABUZZ
-Buzz! Buzz! | Sparks jump between its antennae.
+Buzz! Buzz! | Sparks jump between ELECTABUZZ's antennae.
 Electabuzz! | ELECTABUZZ windmills its arms.
 Zzt… | ELECTABUZZ is charging up. Your hair stands on end.
 Elect! | ELECTABUZZ throws a quick punch at the air.
@@ -581,7 +581,7 @@ fog: Bzzt… | ELECTABUZZ's sparks glow in the fog.
 storm: BUZZ! | ELECTABUZZ is grinning up at the lightning.
 
 ELECTRIKE
-Rike! | Little sparks crackle in its fur.
+Rike! | Little sparks crackle in ELECTRIKE's fur.
 Electrike! | ELECTRIKE dashes in a quick circle.
 Rike-rike! | ELECTRIKE wants to race.
 Elec… | ELECTRIKE's mane bristles with static.
@@ -597,37 +597,37 @@ Ode? | ELECTRODE looks like a Poké Ball. It is not.
 ELECTRODE_HISUI
 Electrode… | ELECTRODE-H smells like old wood and pine.
 Trode! | ELECTRODE-H rolls slowly, crackling.
-Zzzt… | The grass on its head stands up.
+Zzzt… | The grass on ELECTRODE-H's head stands up.
 Electrode! | ELECTRODE-H's seed pods rattle.
-Hmm… | Is it a Poké Ball? An old one, maybe.
+Hmm… | Is ELECTRODE-H a POKé BALL? An old one, maybe.
 snow: Trode… | ELECTRODE-H is crackling to keep itself warm.
 
 ENTEI
-GRAAAOOH! | The air turns hot.
+GRAAAOOH! | ENTEI roars. The air turns hot.
 Entei… | ENTEI looks at you with fire in its eyes.
 ……. | ENTEI's mane flickers like a bonfire.
 Entei! | ENTEI stamps, and the ground rumbles.
 …Tei. | ENTEI seems to be testing you.
-ash: ……. | The falling ash glows as it drifts past its mane.
+ash: ……. | The falling ash glows as it drifts past ENTEI's mane.
 
 ESPEON
 Espeon! | ESPEON's forked tail swishes.
-Pe-on… | The jewel on its forehead glows.
+Pe-on… | The jewel on ESPEON's forehead glows.
 Espi? | ESPEON already knows what you're about to say.
 Espeon… | ESPEON is soaking up the sun.
 Pe! | ESPEON purrs and rubs against your leg.
 
 EXEGGCUTE
-Egg! Egg! Egg! | They all talk at once.
-Exeggcute! | They roll around in a heap.
-Cute… | One of them has a crack. It's fine.
-Egg? Eggcute? | They're arguing about something.
-Exegg! | They line up for you. Six of them.
+Egg! Egg! Egg! | Every EXEGGCUTE talks at once.
+Exeggcute! | EXEGGCUTE rolls around in a heap.
+Cute… | One of EXEGGCUTE's eggs has a crack. It's fine.
+Egg? Eggcute? | EXEGGCUTE's eggs are arguing about something.
+Exegg! | EXEGGCUTE lines up for you. All six of them.
 
 EXPLOUD
-EXPLOOOUD!! | Your ears ring.
+EXPLOOOUD!! | EXPLOUD lets loose. Your ears ring.
 Ploud… | EXPLOUD is being quiet. For it.
-Exploud! | The tubes on its body whistle.
+Exploud! | The tubes on EXPLOUD's body whistle.
 LOUD! | EXPLOUD cleared its throat. That's all.
 Ex… | EXPLOUD is trying to whisper. It can't.
 
@@ -641,10 +641,10 @@ rain: Fetch… | FARFETCH'D is using its leek as an umbrella.
 storm: Far! | FARFETCH'D holds its leek up against the storm.
 
 FARIGIRAF
-Fari-giraf! | Both heads nod at you.
-Giraf… | The tail head is chewing something.
+Fari-giraf! | Both of FARIGIRAF's heads nod at you.
+Giraf… | FARIGIRAF's tail head is chewing something.
 Farigiraf! | FARIGIRAF stretches its long neck.
-Rafff… | Both heads yawn at once.
+Rafff… | Both of FARIGIRAF's heads yawn at once.
 Fari? | FARIGIRAF lowers its head to look at you.
 
 FEAROW
@@ -680,19 +680,19 @@ Flygon! | FLYGON hovers, red lenses glinting.
 Gon… | FLYGON is watching the dunes.
 Fly-gon! | FLYGON flies a loop and lands next to you.
 Flygon… | FLYGON hums a quiet desert song. {NOTE}
-sand: Flyyy… | The sandstorm is its home. It's happy here.
+sand: Flyyy… | The sandstorm is FLYGON's home. It's happy here.
 
 FORRETRESS
 …Tress. | FORRETRESS is shut tight.
 Forretress! | FORRETRESS's shell opens a crack. Click.
 Forre… | FORRETRESS is not moving. At all.
-Tress! | Something clanks inside.
+Tress! | Something clanks inside FORRETRESS.
 …Forretress. | FORRETRESS is guarding its tree.
-snow: …Tress. | Frost has formed on its shell.
-rain: …Tress. | The rain drums on its shell. Tink, tink.
+snow: …Tress. | Frost has formed on FORRETRESS's shell.
+rain: …Tress. | The rain drums on FORRETRESS's shell. Tink, tink.
 
 FROSLASS
-Fro… slass… | A cold breath brushes your neck.
+Fro… slass… | FROSLASS drifts by. A cold breath brushes your neck.
 Hehehe… | FROSLASS giggles and turns its back.
 Froslass! | FROSLASS's sleeves sway in an icy breeze.
 Slass… | FROSLASS is watching you through the frost.
@@ -721,7 +721,7 @@ Gastly! | GASTLY grins with its big mouth.
 Kekeke! | GASTLY is trying to scare you.
 Gas… | GASTLY thins out and reforms.
 Gastly? | GASTLY is surprised you aren't scared.
-snow: Gas… | The snow blows right through it.
+snow: Gas… | The snow blows right through GASTLY.
 
 GENGAR
 Gengar! | GENGAR's grin is wide as a moon.
@@ -741,12 +741,12 @@ rain: Geo… | GEODUDE looks extra shiny in the rain.
 
 GIRAFARIG
 Girafarig! | GIRAFARIG's tail chomps at nothing.
-Riga… | The tail head is watching you too.
+Riga… | GIRAFARIG's tail head is watching you too.
 Gira! | GIRAFARIG nods, and the tail nods back.
 Farig… | GIRAFARIG's tail is sniffing your bag.
 Girafarig! | GIRAFARIG stamps its hooves.
-rain: Gira… | Both heads are trying to stay dry.
-storm: Rig! | The tail head bites at the lightning.
+rain: Gira… | Both of GIRAFARIG's heads are trying to stay dry.
+storm: Rig! | GIRAFARIG's tail head bites at the lightning.
 
 GLALIE
 Glaaa… lie. | GLALIE's icy face doesn't move.
@@ -767,12 +767,12 @@ storm: Gar! | GLIGAR is clinging hard against the wind.
 sand: Gli! | GLIGAR glides over the sand, low and quick.
 
 GLOOM
-Glooo… | A very strong smell. Oof.
+Glooo… | A very strong smell comes off GLOOM. Oof.
 Gloom… | GLOOM is drooling a little.
 Gloo! | GLOOM is proud of its smell. You hold your breath.
 Gloom… | GLOOM is waddling around in a daze.
 Glo? | GLOOM sniffs you. You smell strange, to it.
-rain: Glooom… | The rain made its smell even stronger.
+rain: Glooom… | The rain made GLOOM's smell even stronger.
 storm: Gloo… | GLOOM is sheltering under its own petals.
 
 GOLBAT
@@ -791,10 +791,10 @@ Deen! | GOLDEEN is swimming in circles.
 Gold… | GOLDEEN's horn glints.
 Goldeen? | GOLDEEN swishes its veil-like fins.
 Deen-deen! | GOLDEEN is showing off.
-rain: Goldeen! | The rain makes the water dance. It loves it.
+rain: Goldeen! | The rain makes the water dance. GOLDEEN loves it.
 
 GOLDUCK
-Golduck… | The gem on its head shines.
+Golduck… | The gem on GOLDUCK's head shines.
 Duck! | GOLDUCK paddles smoothly.
 Golduck! | GOLDUCK stretches its webbed hands.
 Gol… | GOLDUCK is thinking. It's smarter than it looks.
@@ -807,7 +807,7 @@ Gole… | GOLEM is lying on its shell, sunbathing.
 Golem! | GOLEM rolls back and forth.
 Gol… | GOLEM's rocky shell creaks.
 Lem! | GOLEM nods, slowly.
-snow: Golem… | Snow is piling up on its shell.
+snow: Golem… | Snow is piling up on GOLEM's shell.
 
 GOREBYSS
 Gorebyss… | GOREBYSS swims in a slow, pretty spiral.
@@ -833,20 +833,20 @@ fog: Grave… | GRAVELER is hard to tell it from the boulders in this fog.
 
 GRIMER
 Grimer! Splort. | GRIMER oozes a little closer.
-Grim… | A smell rises. Oof.
+Grim… | A smell rises off GRIMER. Oof.
 Grimer? | GRIMER oozes a little closer.
 Mer… | GRIMER is happy here. It's dirty here.
 Grimer! | GRIMER waves a gooey hand.
-rain: Grim… | The rain is washing it away a bit. It doesn't like that.
+rain: Grim… | The rain is washing GRIMER away a bit. It doesn't like that.
 
 GROUDON
-GROOOOOOH! | The ground under it is warm.
+GROOOOOOH! | The ground under GROUDON is warm.
 …Groudon. | GROUDON looks at you with ancient eyes.
 ……. | GROUDON's markings glow like hot coals.
 Grooh. | GROUDON breathes out, and the air shimmers.
 …Don. | GROUDON is resting. For now.
-fog: Grooh… | Steam rolls off its body into the fog.
-ash: GROOH. | The ash melts into its back like snow on a stove.
+fog: Grooh… | Steam rolls off GROUDON's body into the fog.
+ash: GROOH. | The ash melts into GROUDON's back like snow on a stove.
 
 GROWLITHE
 Growlithe! | GROWLITHE barks and wags its tail.
@@ -858,7 +858,7 @@ rain: Grow… | GROWLITHE shakes off the rain all over you.
 ash: Ruff! | GROWLITHE shakes the ash out of its fluffy fur.
 
 GROWLITHE_HISUI
-Growlithe! | A hard little rock helmet. A big bark.
+Growlithe! | GROWLITHE-H: a hard little rock helmet. A big bark.
 Grrr! | GROWLITHE-H stands guard, bravely.
 Lithe… | GROWLITHE-H's fluffy fur hides a warm glow.
 Growlithe! | GROWLITHE-H hops in place, ready to go.
@@ -871,8 +871,8 @@ Grum… | GRUMPIG is dancing slowly to a rhythm only it hears.
 Pig! | GRUMPIG snorts at you.
 Grumpig… | GRUMPIG strikes a pose, arms out.
 Grum? | GRUMPIG is trying to read your mind.
-ash: Grum… | Ash keeps landing on its pearls. It keeps wiping them.
-fog: Grum… | The pearls on its head glow through the fog.
+ash: Grum… | Ash keeps landing on GRUMPIG's pearls. It keeps wiping them.
+fog: Grum… | The pearls on GRUMPIG's head glow through the fog.
 
 HARIYAMA
 HARIYAMA! | HARIYAMA slaps its palms together. Boom!
@@ -924,7 +924,7 @@ Hoothoot… | HOOTHOOT's eyes are wide open.
 
 HOPPIP
 Hoppip! | HOPPIP floats up, then drifts back down.
-Pip! | A gust almost carries it away.
+Pip! | A gust almost carries HOPPIP away.
 Hop… | HOPPIP holds on to a blade of grass.
 Hoppip! | HOPPIP's leaves spin like propellers.
 Pip-pip! | HOPPIP bounces on the breeze.
@@ -941,27 +941,27 @@ storm: Horsea! | HORSEA hides behind a rock from the waves.
 HOUNDOOM
 Hoooundoom! | HOUNDOOM's howl sends a shiver up your back.
 Doom… | HOUNDOOM's tail flicks like a whip.
-Grrr… | Embers glow in its mouth.
+Grrr… | Embers glow in HOUNDOOM's mouth.
 Houndoom. | HOUNDOOM watches you. It decides you're fine.
 Doom! | HOUNDOOM barks once. The echo lasts a long time.
 snow: Doom… | HOUNDOOM's breath steams in the cold.
-ash: Grrr… | The ash falls around it. It doesn't care.
+ash: Grrr… | The ash falls around HOUNDOOM. It doesn't care.
 
 HOUNDOUR
 Houndour! | HOUNDOUR barks a short bark.
 Dour… | HOUNDOUR is sniffing around for its pack.
 Hound! | HOUNDOUR's tail wags, just once.
 Dour? | HOUNDOUR watches you from a distance.
-Houndour! | A little smoke puffs from its nose.
+Houndour! | A little smoke puffs from HOUNDOUR's nose.
 rain: Dour… | HOUNDOUR hates being wet. It shakes and shakes.
 snow: Hound! | HOUNDOUR's warm breath melts the snow in front of it.
 ash: Hrrf! | HOUNDOUR sneezes out some ash, then a little fire.
 
 HO_OH
-Hooo-oooh! | Rainbow light ripples through its feathers.
+Hooo-oooh! | Rainbow light ripples through HO-OH's feathers.
 …Ho-Oh. | HO-OH's eyes are kind, and ancient.
 ………. | HO-OH spreads its wings. The colors are dazzling.
-Ho-Oh! | A warm wind sweeps past you.
+Ho-Oh! | HO-OH beats its wings. A warm wind sweeps past you.
 …Oh. | HO-OH is looking at the sky above the tower.
 sun: Hooo! | HO-OH glows gold in the blazing sun.
 fog: Hooo… | HO-OH's feathers shine through the fog like a sunrise.
@@ -975,13 +975,13 @@ Tail… | HUNTAIL is resting deep down.
 
 HYPNO
 Hyp… no… | HYPNO swings its pendulum. Back. Forth.
-Hypno! | Don't look at the coin. Don't look at it.
+Hypno! | Don't look at the coin. Don't look at HYPNO.
 …No. | HYPNO yawns. You yawn too.
 Hypno? | HYPNO holds up the coin. You look away just in time.
 Hyp… | HYPNO hums to itself.
 
 IVYSAUR
-Ivysaur! | The bud on its back is getting heavy.
+Ivysaur! | The bud on IVYSAUR's back is getting heavy.
 Ivy! | IVYSAUR stretches its vines.
 Saur… | IVYSAUR is standing in the sun. The bud smells sweet.
 Ivysaur! | IVYSAUR snorts and wags its little tail.
@@ -1031,24 +1031,24 @@ KAKUNA
 …………. | KAKUNA is still not moving.
 Kuna… | KAKUNA wiggles very slightly.
 …… | KAKUNA's eyes follow you. That's all it can do.
-Kakuna. | Something inside it is changing.
-rain: …Kuna. | The rain plinks off its shell.
+Kakuna. | Something inside KAKUNA is changing.
+rain: …Kuna. | The rain plinks off KAKUNA's shell.
 
 KANGASKHAN
-Kangaskhan! | The little one peeks out of the pouch.
+Kangaskhan! | The little one peeks out of KANGASKHAN's pouch.
 Khan… | KANGASKHAN is keeping a close eye on its baby.
-Kanga! | The baby waves at you.
+Kanga! | The baby in KANGASKHAN's pouch waves at you.
 Khaaan… | KANGASKHAN hums a lullaby.
 Kangaskhan! | KANGASKHAN is a little protective. Keep your distance.
 
 KECLEON
-…Kecleon? | You almost walked past it.
+…Kecleon? | You almost walked past KECLEON.
 Kec! | KECLEON turned the color of the wall. You saw that.
 Leon… | KECLEON's zigzag stripe gives it away.
 Kecleon! | KECLEON's tongue zips out and back.
 …… | KECLEON is still invisible. It thinks.
 rain: Kec… | KECLEON turned the color of the rain. Sort of.
-storm: Leon! | Every flash of lightning makes it show up.
+storm: Leon! | Every flash of lightning makes KECLEON show up.
 
 KINGDRA
 Kingdra… | KINGDRA drifts, calm as deep water.
@@ -1060,7 +1060,7 @@ storm: Kingdraaa! | KINGDRA loves the storm. The waves are its playground.
 
 KINGLER
 Kingler! | KINGLER raises its huge claw.
-Krrr-ler… | Bubbles foam at its mouth.
+Krrr-ler… | Bubbles foam at KINGLER's mouth.
 King! | KINGLER's big claw clacks.
 Kingler… | KINGLER is resting its claw on the ground. It's heavy.
 Ler! | KINGLER walks sideways past you.
@@ -1083,12 +1083,12 @@ Klee! | KLEAVOR snaps at a falling leaf.
 snow: Kleavor… | KLEAVOR's stone axes are rimed with frost.
 
 KOFFING
-Koffing! | A puff of gas. Cough!
+Koffing! | KOFFING lets out a puff of gas. Cough!
 Koff… | KOFFING floats around, burping.
 Ffing! | KOFFING is swelling up. Step back.
 Koffing… | KOFFING drifts on the breeze.
 Kof? | KOFFING's smile is very wide.
-rain: Koff… | The rain is thinning its gas. It's sad about it.
+rain: Koff… | The rain is thinning KOFFING's gas. It's sad about it.
 ash: Koff! Koff! | KOFFING is puffing out more smoke than ash.
 
 KRABBY
@@ -1100,9 +1100,9 @@ Krab? | KRABBY peeks up at you, then hides.
 rain: Krabby! | KRABBY likes the rain. It's foaming happily.
 
 KYOGRE
-………. | The sea is quiet around it.
+………. | The sea is quiet around KYOGRE.
 …Kyogre. | KYOGRE's fins pulse with red light.
-Kyooo… | A rumble deep as the sea.
+Kyooo… | KYOGRE rumbles, deep as the sea.
 ………. | KYOGRE is dreaming of the open ocean.
 Kyo. | KYOGRE looks at you, and the air smells of rain.
 
@@ -1206,10 +1206,10 @@ Lo-tad! | LOTAD waddles toward water.
 Tad… | LOTAD is sunbathing on its pad.
 Lotad! | LOTAD splashes a little.
 Lo? | LOTAD's leaf droops. It wants water.
-rain: Lo-taaad! | The rain fills its leaf like a little pond.
+rain: Lo-taaad! | The rain fills LOTAD's leaf like a little pond.
 
 LOUDRED
-LOUDRED! | You cover your ears.
+LOUDRED! | LOUDRED shouts. You cover your ears.
 Red! | LOUDRED stomps its feet to a beat.
 Loud… | LOUDRED is trying to be quiet. It's failing.
 Loudred! | LOUDRED's ear tubes whistle.
@@ -1229,15 +1229,15 @@ Luna… | LUNATONE glows pale, like the moon.
 Lunatone… | LUNATONE is asleep, eyes open.
 ……. | LUNATONE floats without a sound.
 Luna? | LUNATONE's eye glints at you.
-sand: …… | The sand blows past it. It doesn't move an inch.
+sand: …… | The sand blows past LUNATONE. It doesn't move an inch.
 
 MACHAMP
-MACHAMP! | Four arms flex at once.
+MACHAMP! | MACHAMP flexes all four arms at once.
 Champ! | MACHAMP gives you two thumbs up. Then two more.
 Machamp… | MACHAMP is training with a boulder.
 Cham! | MACHAMP cracks its knuckles. All of them.
 Machamp! | MACHAMP is very serious about its stretches.
-fog: Champ! | All four arms flex in the fog. Very dramatic.
+fog: Champ! | MACHAMP flexes all four arms in the fog. Very dramatic.
 
 MACHOKE
 Machoke! | MACHOKE flexes.
@@ -1260,7 +1260,7 @@ rain: Machop! | MACHOP is punching the raindrops.
 fog: Chop! | MACHOP is punching the fog. The fog is winning.
 
 MAGBY
-Magby! | A little puff of smoke.
+Magby! | MAGBY lets out a little puff of smoke.
 By-by! | MAGBY is hopping around. The grass smolders.
 Mag… | MAGBY is very warm to be near.
 Magby! | MAGBY blows a tiny flame.
@@ -1270,7 +1270,7 @@ ash: Mag! | MAGBY is warm and cozy in the ash.
 MAGCARGO
 Magcargo… | MAGCARGO is moving very, very slowly.
 Car… | MAGCARGO's shell bubbles like hot stone.
-Go… | The ground under it hardens.
+Go… | The ground under MAGCARGO hardens.
 Magcargo… | MAGCARGO is in no hurry at all.
 Cargo? | MAGCARGO turns its head. That took a while.
 ash: Magcargo… | MAGCARGO is happy in the ash. It feels like home.
@@ -1284,12 +1284,12 @@ Karp-karp! | MAGIKARP is trying very hard.
 rain: Karp! Karp! | MAGIKARP is splashing in the rain. It's thrilled.
 
 MAGMAR
-Magmar! | Flames ripple over its body.
+Magmar! | Flames ripple over MAGMAR's body.
 Mar… | MAGMAR is basking in its own heat.
 Magmar! | MAGMAR puffs out a fireball.
-Mag… | The air around it shimmers.
+Mag… | The air around MAGMAR shimmers.
 Mar? | MAGMAR looks around for something to warm up.
-ash: Maaag… | Flames lick up through the falling ash.
+ash: Maaag… | MAGMAR's flames lick up through the falling ash.
 
 MAGNEMITE
 Bzzt! Magnemite! | MAGNEMITE's magnets spin.
@@ -1302,12 +1302,12 @@ storm: BZZZT! | MAGNEMITE is soaking up the lightning.
 fog: Bzzt… | MAGNEMITE beeps, trying to find its friends in the fog.
 
 MAGNETON
-Magneton! | Three of them buzz together.
-Ton… | The air hums with static.
-Bzzt-bzzt! | They spin in a triangle.
-Magneton! | Your bag starts to float.
-Ton? | Six eyes blink at you.
-fog: Bzzt-zzt! | All three of it are looking different ways.
+Magneton! | MAGNETON's three units buzz together.
+Ton… | The air around MAGNETON hums with static.
+Bzzt-bzzt! | MAGNETON spins in a triangle.
+Magneton! | MAGNETON hums. Your bag starts to float.
+Ton? | MAGNETON's six eyes blink at you.
+fog: Bzzt-zzt! | MAGNETON's three units are all looking different ways.
 
 MAGNEZONE
 Magnezone! | MAGNEZONE's antenna beeps.
@@ -1328,10 +1328,10 @@ fog: Maku! | MAKUHITA is doing pushups. It can't see you, but it's showing off.
 MAMOSWINE
 Mamoswine… | MAMOSWINE is slow and enormous.
 Swine! | MAMOSWINE shakes its tusks.
-MOOOO-swine! | The ground shakes.
+MOOOO-swine! | MAMOSWINE stamps. The ground shakes.
 Mamo… | MAMOSWINE is digging for food under the snow.
 Swine? | MAMOSWINE looks at you through its shaggy fur.
-snow: Mamoswine! | This is its weather. It's thrilled.
+snow: Mamoswine! | This is MAMOSWINE's weather. It's thrilled.
 
 MANECTRIC
 Manectric! | MANECTRIC's mane crackles.
@@ -1352,7 +1352,7 @@ fog: Man! Man! | MANKEY is angry. It can't see what it's angry at.
 MANTINE
 Mantine! | MANTINE glides over the water.
 Tine… | MANTINE is floating, wings spread.
-Man! | A Remoraid clings to it.
+Man! | A REMORAID clings to MANTINE.
 Mantine! | MANTINE splashes as it lands.
 Tine? | MANTINE flaps its fins at you.
 rain: Mantine! | MANTINE skims the rain-dotted water.
@@ -1370,7 +1370,7 @@ MAREEP
 Mareep! | MAREEP's wool sparks.
 Ree! | MAREEP baas happily.
 Mareep… | MAREEP's wool is so fluffy.
-Ma-ree! | Static jumps when you get close.
+Ma-ree! | Static jumps off MAREEP's wool when you get close.
 Reep? | MAREEP tilts its head.
 
 MARILL
@@ -1414,7 +1414,7 @@ fog: Medi… | MEDITITE sits so still the fog curls around it.
 
 MEGANIUM
 Meganium! | MEGANIUM's petals give off a calm scent.
-Mega… | You feel relaxed.
+Mega… | MEGANIUM's scent drifts over. You feel relaxed.
 Nium! | MEGANIUM nuzzles you with its long neck.
 Meganium… | MEGANIUM is dozing in the sun.
 Mega? | MEGANIUM sniffs the air.
@@ -1446,8 +1446,8 @@ METAPOD
 …………. | METAPOD is still hardening.
 Pod… | METAPOD wiggles. Maybe.
 ……. | METAPOD looks at you. It's ready to evolve.
-Metapod. | Still not moving.
-rain: …… | Raindrops roll off its hard shell.
+Metapod. | METAPOD is still not moving.
+rain: …… | Raindrops roll off METAPOD's hard shell.
 
 MEW
 Mew! | MEW giggles and flips over.
@@ -1503,23 +1503,23 @@ Misdreavus! | MISDREAVUS shrieks, and then laughs.
 Dreavus? | MISDREAVUS wants to scare someone.
 rain: Mis… | MISDREAVUS doesn't like the rain on its hair.
 fog: Misdree… | MISDREAVUS is giggling somewhere in the fog.
-snow: Dreavus… | The cold makes its whispers sound even creepier.
+snow: Dreavus… | The cold makes MISDREAVUS's whispers sound even creepier.
 
 MISMAGIUS
 Mismagius… | MISMAGIUS hums a quiet incantation.
 Magius! | MISMAGIUS giggles.
 Mis… | MISMAGIUS's hat sways.
-Mismagius! | The jewels on its neck shine.
+Mismagius! | The jewels on MISMAGIUS's neck shine.
 Magi? | MISMAGIUS is casting something. Maybe.
 snow: Magius… | MISMAGIUS is humming a spell to make the snow stop.
 
 MOLTRES
 Molllltres! | MOLTRES's fire wings flare.
 …Moltres. | MOLTRES looks down at you.
-Tres! | The air is hot.
+Tres! | The air around MOLTRES is hot.
 Moltres… | MOLTRES is preening its burning feathers.
 Mol! | MOLTRES flaps once, and the heat washes over you.
-ash: Moltres… | Ash swirls around it like a crown.
+ash: Moltres… | Ash swirls around MOLTRES like a crown.
 
 MR_MIME
 Mr. Mime! | MR. MIME is pressing against an invisible wall.
@@ -1568,7 +1568,7 @@ Tu. | NATU is still staring.
 Natu! | NATU hops once.
 …Na. | NATU seems to see something you can't.
 Tu? | NATU won't blink.
-rain: Natu… | The rain is falling on it. It doesn't move.
+rain: Natu… | The rain is falling on NATU. It doesn't move.
 
 NIDORAN_F
 Nidoran! | NIDORAN♀'s big ears swivel toward you.
@@ -1605,15 +1605,15 @@ Ninetales… | NINETALES's nine tails fan out like a sunrise.
 Tales. | NINETALES's red eyes look right into you.
 Nine… | NINETALES is resting, tails curled around itself.
 Ninetales! | NINETALES flicks one tail. Then another. Then all of them.
-…Tales. | They say it lives for a thousand years.
+…Tales. | They say NINETALES lives for a thousand years.
 ash: Nine… | NINETALES's nine tails sweep the ash away.
 
 NINJASK
 Ninjask! | …NINJASK was right there a second ago.
-Jask! | Now it's behind you.
+Jask! | Now NINJASK is behind you.
 Nin… | NINJASK is buzzing so fast it looks like a blur.
 Ninjask! | NINJASK stops in midair for half a second.
-Jask? | You blink. It's already gone.
+Jask? | You blink. NINJASK is already gone.
 
 NOCTOWL
 Noctowl… | NOCTOWL's red eyes shine in the dark.
@@ -1633,7 +1633,7 @@ Nosepass! | NOSEPASS's magnet nose quivers.
 
 NUMEL
 Numel… | NUMEL is very sleepy.
-Nu! | The hump on its back is warm as a stove.
+Nu! | The hump on NUMEL's back is warm as a stove.
 Numel… | NUMEL moos, slowly.
 Mel? | NUMEL blinks at you. That took a while.
 Numel! | NUMEL takes one step. That's enough for today.
@@ -1661,7 +1661,7 @@ Nix… | ONIX is coiled up, resting its head.
 Onix! | ONIX raises its head way above you.
 O-nix… | ONIX is tunneling. Rocks crunch.
 Nix? | ONIX's big eyes look down at you.
-snow: Onix… | Snow is piling up on its boulders.
+snow: Onix… | Snow is piling up on ONIX's boulders.
 
 OVERQWIL
 Overqwil! | OVERQWIL's spikes bristle.
@@ -1669,19 +1669,19 @@ Qwil… | OVERQWIL puffs up, then lets the air out.
 Over! | OVERQWIL is grumpy. It always looks grumpy.
 Overqwil… | OVERQWIL eyes you sideways.
 Qwil? | OVERQWIL's long spines quiver.
-snow: Qwil… | Frost has formed on every spike.
+snow: Qwil… | Frost has formed on every one of OVERQWIL's spikes.
 
 PARAS
-Paras! | The mushrooms on its back wiggle.
+Paras! | The mushrooms on PARAS's back wiggle.
 Ras… | PARAS is digging at a tree root.
 Paras! | PARAS scuttles sideways, then stops.
 Ra? | PARAS holds up its little claws.
-Paras… | The mushrooms look happier than it does.
+Paras… | The mushrooms look happier than PARAS does.
 
 PARASECT
-Parasect… | The mushroom is in charge now.
+Parasect… | The mushroom on PARASECT is in charge now.
 Sect. | PARASECT shuffles slowly through the shade.
-Para… | A puff of spores drifts up. Achoo!
+Para… | A puff of spores drifts up from PARASECT. Achoo!
 Parasect! | PARASECT's claws click together.
 Sect? | PARASECT looks at you. Or the mushroom does.
 
@@ -1699,7 +1699,7 @@ PERSIAN
 Persian. | PERSIAN looks down its nose at you.
 Sian… | PERSIAN is grooming its fur, one paw at a time.
 Persian! | PERSIAN's tail flicks, slow and annoyed.
-Per… | The jewel on its forehead glints.
+Per… | The jewel on PERSIAN's forehead glints.
 Sian? | PERSIAN has decided to ignore you. Elegantly.
 
 PHANPY
@@ -1711,7 +1711,7 @@ Phanpy! | PHANPY wants you to play tag.
 sand: Phan! | PHANPY sprays water from its trunk to keep cool.
 
 PICHU
-Pichu! | Little sparks pop from its cheeks.
+Pichu! | Little sparks pop from PICHU's cheeks.
 Pi! | PICHU zaps itself by accident. Ouch!
 Chu… | PICHU is curled up, very sleepy.
 Pichu! | PICHU scampers around your feet.
@@ -1776,7 +1776,7 @@ fog: Swine… | PILOSWINE is sniffing its way through the fog.
 PINECO
 Pineco… | PINECO is dangling from a branch.
 Neco… | PINECO is very, very still.
-Pineco! | Bits of bark stick to it.
+Pineco! | Bits of bark stick to PINECO.
 Co? | PINECO sways a little. Don't poke it.
 Pineco… | PINECO is napping, upside down.
 rain: Pine… | PINECO is hanging still, dripping from every point.
@@ -1805,7 +1805,7 @@ Toed? | POLITOED wants you to sing along. Ribbit?
 rain: Politoed! {NOTE} | POLITOED is calling everyone out to enjoy the rain!
 
 POLIWAG
-Poliwag! | The swirl on its belly spins.
+Poliwag! | The swirl on POLIWAG's belly spins.
 Wag… | POLIWAG is flopping along on its little feet.
 Poli! | POLIWAG flicks its tail and splashes you.
 Poliwag? | POLIWAG peers at you. Its swirl wobbles.
@@ -1813,7 +1813,7 @@ Wag-wag! | POLIWAG does a belly flop into a puddle.
 rain: Poli! | POLIWAG is swimming through the puddles.
 
 POLIWHIRL
-Poliwhirl! | Don't stare at its swirl. Too late.
+Poliwhirl! | Don't stare at POLIWHIRL's swirl. Too late.
 Whirl… | POLIWHIRL's skin is always a little damp.
 Poli! | POLIWHIRL is stomping in a puddle on purpose.
 Poliwhirl? | POLIWHIRL points at its swirl, then at you.
@@ -1836,8 +1836,8 @@ Nyta… | PONYTA is grazing, careful not to burn the grass.
 Pony! | PONYTA gallops a quick lap around you.
 Ponyta? | PONYTA sniffs you. Its breath is warm.
 Ta-ta! | PONYTA kicks up its hooves.
-rain: Nyta… | The rain hisses into steam on its mane.
-snow: Ponyta! | The snowflakes melt before they reach it.
+rain: Nyta… | The rain hisses into steam on PONYTA's mane.
+snow: Ponyta! | The snowflakes melt before they reach PONYTA.
 ash: Neigh! | PONYTA's fiery mane burns the ash away.
 
 POOCHYENA
@@ -1877,7 +1877,7 @@ Duck… | PSYDUCK has a headache. Again.
 Psy… | PSYDUCK stares into space for a long time.
 Psyduck! | PSYDUCK forgot what it was doing.
 Duck? | PSYDUCK blinks at you, very confused.
-rain: Psy… | The cool rain soothes its headache a little.
+rain: Psy… | The cool rain soothes PSYDUCK's headache a little.
 
 PUPITAR
 …Pupitar. | PUPITAR's shell is hard as steel.
@@ -1912,12 +1912,12 @@ Raichu? | RAICHU's ears twitch at you.
 Rai-rai! | RAICHU is showing off its cheeks.
 
 RAIKOU
-GRAAAOOW! | Thunder rolls in the distance.
+GRAAAOOW! | RAIKOU roars. Thunder rolls in the distance.
 Raikou… | RAIKOU's eyes flash like lightning.
 ……. | RAIKOU's cloudlike mane crackles.
 Kou! | RAIKOU crouches, ready to run.
 …Raikou. | RAIKOU looks at you. Then at the sky.
-fog: …Kou. | Lightning flickers somewhere in the fog.
+fog: …Kou. | Lightning flickers around RAIKOU in the fog.
 
 RALTS
 Ralts… | RALTS peeks out from under its hair.
@@ -1932,7 +1932,7 @@ Dash… | RAPIDASH is pawing the ground, eager to run.
 Rapi! | RAPIDASH tosses its horn.
 Rapidash! | RAPIDASH gallops off and back in a blink.
 Dash? | RAPIDASH snorts a little flame.
-rain: Dash… | Steam rises off its mane in the rain.
+rain: Dash… | Steam rises off RAPIDASH's mane in the rain.
 snow: Rapidash! | RAPIDASH is running circles, melting the snow.
 ash: Rapi! | RAPIDASH gallops, leaving a trail of swirling ash.
 
@@ -1954,7 +1954,7 @@ Rat! | RATTATA rubs its face with its paws.
 rain: Ratta… | RATTATA is soaked and sad.
 
 RAYQUAZA
-GRAAAAA! | The sky rumbles.
+GRAAAAA! | RAYQUAZA roars. The sky rumbles.
 …Rayquaza. | RAYQUAZA's golden rings glow.
 ………. | RAYQUAZA coils high above you.
 Raaay… | RAYQUAZA is looking at the sky, as if listening.
@@ -1962,8 +1962,8 @@ Raaay… | RAYQUAZA is looking at the sky, as if listening.
 fog: ………. | RAYQUAZA's golden rings glow above the fog.
 
 REGICE
-Ice… | Ice… Its dots blink in a pattern.
-Re-gi-ce! | The air around it freezes.
+Ice… | Ice… REGICE's dots blink in a pattern.
+Re-gi-ce! | The air around REGICE freezes.
 ………. | REGICE is colder than the cave.
 Regice… | REGICE hums with a low, crackling sound.
 Ice? | REGICE's dots blink.
@@ -1973,7 +1973,7 @@ REGIDRAGO
 Re-gi-dra-go! | REGIDRAGO's dragon-head arms glow.
 ………. | REGIDRAGO's dots blink in a pattern.
 Drago! | REGIDRAGO opens its huge jaws.
-Regidrago… | Dragon energy hums inside it.
+Regidrago… | Dragon energy hums inside REGIDRAGO.
 Re… | REGIDRAGO is very quiet. And very old.
 
 REGIELEKI
@@ -1987,7 +1987,7 @@ REGIGIGAS
 ……. | REGIGIGAS is not moving.
 Gigas… | REGIGIGAS is very, very old.
 Regigigas… | REGIGIGAS's dots are faintly glowing.
-……. | You feel very small.
+……. | REGIGIGAS towers over you. You feel very small.
 Gi… | REGIGIGAS sighs. The ground rumbles.
 
 REGIROCK
@@ -2027,7 +2027,7 @@ Don… | RHYDON is standing guard. It forgot what it's guarding.
 Rhydon! | RHYDON stomps, and little cracks run through the ground.
 Rhy… | RHYDON takes a while to notice you're there.
 Don? | RHYDON looks at you, thinks hard, and goes back to chewing a rock.
-sand: Don! | The sand bounces off its armor.
+sand: Don! | The sand bounces off RHYDON's armor.
 
 RHYHORN
 Rhyhorn! | RHYHORN charges three steps… and stops.
@@ -2053,8 +2053,8 @@ Rockruff! | ROCKRUFF rolls over for a belly rub.
 Ruff? | ROCKRUFF tilts its head, ears up.
 
 ROSELIA
-Roselia! | The roses on its hands bloom.
-Lia… | A sweet perfume drifts over.
+Roselia! | The roses on ROSELIA's hands bloom.
+Lia… | A sweet perfume drifts over from ROSELIA.
 Rose~ | ROSELIA twirls, holding its roses up like a dancer.
 Roselia? | ROSELIA offers you a rose. Mind the thorns.
 Lia… | ROSELIA is humming with its eyes closed.
@@ -2070,7 +2070,7 @@ Eye? | SABLEYE stares at your shiny things. Don't blink.
 SALAMENCE
 SALAMENCE! | SALAMENCE's roar shakes the air.
 Mence… | SALAMENCE spreads its red wings wide.
-Sala! | A burst of flame rolls up into the sky.
+Sala! | SALAMENCE breathes a burst of flame up into the sky.
 Salamence… | SALAMENCE is looking up. It dreamed of flying for so long.
 Mence? | SALAMENCE lowers its head to you, proud.
 fog: Mence! | SALAMENCE flaps once, and the fog blows away for a moment.
@@ -2090,13 +2090,13 @@ Sand! | SANDSLASH curls into a spiky ball. Hands off.
 Sandslash? | SANDSLASH peeks out from its spikes.
 Slash! | SANDSLASH digs a hole in seconds.
 rain: Slash… | SANDSLASH hates getting wet. It's curled up tight.
-sand: Sandslash! | The sandstorm is its favorite weather.
+sand: Sandslash! | The sandstorm is SANDSLASH's favorite weather.
 
 SCIZOR
 Scizor. | SCIZOR's pincers clack, once.
 Zor… | SCIZOR stands perfectly still, like a statue.
 Scizor! | SCIZOR's wings buzz to cool its steel body.
-Sci? | The eyes on its pincers stare at you.
+Sci? | The eyes on SCIZOR's pincers stare at you.
 Zor! | SCIZOR snaps the air. Its red shell gleams.
 rain: Sci… | SCIZOR folds its pincers to keep the rain off.
 
@@ -2184,9 +2184,9 @@ Skar! | SKARMORY caws, sharp as a knife.
 Skarmory? | SKARMORY looks at you with sharp eyes.
 Mory! | SKARMORY spreads its wings. They shine.
 rain: Skar… | SKARMORY is shaking off the rain. It doesn't want to rust.
-snow: Mory… | Snow is collecting on its steel wings.
+snow: Mory… | Snow is collecting on SKARMORY's steel wings.
 fog: Skar… | SKARMORY's metal glints through the fog.
-storm: SKARMORY! | The wind howls through its wings.
+storm: SKARMORY! | The wind howls through SKARMORY's wings.
 
 SKIPLOOM
 Skiploom! | SKIPLOOM's flower opens in the sun.
@@ -2212,12 +2212,12 @@ King? | SLAKING opened one eye. That's enough effort for today.
 rain: Slaking… | SLAKING is getting soaked. Moving would be too much work.
 
 SLOWBRO
-Slowbro… | The Shellder on its tail is biting harder.
+Slowbro… | The Shellder on SLOWBRO's tail is biting harder.
 Bro… | SLOWBRO is thinking about something. Slowly.
 Slow! | SLOWBRO finally notices you.
 Slowbro? | SLOWBRO forgot what it was saying.
 Bro… | SLOWBRO is sitting by the water, completely at peace.
-rain: …Bro. | The Shellder on its tail is enjoying the rain.
+rain: …Bro. | The Shellder on SLOWBRO's tail is enjoying the rain.
 
 SLOWKING
 Slowking. | SLOWKING adjusts its crown. Very regal.
@@ -2240,8 +2240,8 @@ Slugma! | SLUGMA is oozing lava.
 Ma… | SLUGMA is moving very slowly to keep warm.
 Slug! | SLUGMA bubbles.
 Slugma? | SLUGMA looks at you with its little eyes.
-Gma… | If it cools down, it hardens. It's keeping busy.
-ash: Slug… | The ash sizzles where it lands on its back.
+Gma… | If SLUGMA cools down, it hardens. It's keeping busy.
+ash: Slug… | The ash sizzles where it lands on SLUGMA's back.
 
 SMEARGLE
 Smeargle! | SMEARGLE paints a mark on a rock.
@@ -2302,7 +2302,7 @@ Rock! | SOLROCK's sunny rays glow warm.
 ……. | SOLROCK floats without a sound. Its red eyes watch.
 Solrock… | SOLROCK is soaking up the light.
 Sol? | SOLROCK spins to face you. It's very bright.
-sand: …Sol. | The sand whirls around it in a slow circle.
+sand: …Sol. | The sand whirls around SOLROCK in a slow circle.
 
 SPEAROW
 SPEAROW! | SPEAROW screeches right at you.
@@ -2326,9 +2326,9 @@ SPINARAK
 Spinarak… | SPINARAK is spinning a careful web.
 Rak! | SPINARAK wiggles its front legs at you.
 Spin… | SPINARAK is waiting. It's very good at waiting.
-Spinarak? | The face on its back stares at you too.
+Spinarak? | The face on SPINARAK's back stares at you too.
 Rak-rak! | SPINARAK drops on a thread, then climbs back up.
-rain: Spina… | Raindrops sparkle on its tiny web.
+rain: Spina… | Raindrops sparkle on SPINARAK's tiny web.
 
 SPINDA
 Spinda! | SPINDA wobbles left. It wobbles right.
@@ -2356,11 +2356,11 @@ Tle-tle! | SQUIRTLE wiggles its curly tail.
 STANTLER
 Stantler… | STANTLER's antlers make the air look wavy.
 Tler! | STANTLER stamps a hoof.
-Stant… | You feel a little dizzy looking at its antlers.
+Stant… | You feel a little dizzy looking at STANTLER's antlers.
 Stantler? | STANTLER lowers its head politely.
 Tler… | STANTLER is grazing, ears twitching.
 snow: Stant… | STANTLER is standing in the snow, breath steaming.
-rain: Stant… | The rain drips off its antlers.
+rain: Stant… | The rain drips off STANTLER's antlers.
 
 STARMIE
 Starmie… | STARMIE's red core flashes in many colors.
@@ -2395,12 +2395,12 @@ Sudo? | SUDOWOODO is hoping you won't water it.
 
 SUICUNE
 …Suicune. | SUICUNE's ribbons wave in a wind you can't feel.
-Cune… | The air around it is fresh and clean.
+Cune… | The air around SUICUNE is fresh and clean.
 ……. | SUICUNE looks at you, calm and noble.
 Sui! | SUICUNE turns, ready to run on the wind.
 Suicune… | SUICUNE is watching over the water.
-rain: Cune… | The rain seems clearer where it stands.
-storm: …Suicune. | The storm doesn't move it at all.
+rain: Cune… | The rain seems clearer where SUICUNE stands.
+storm: …Suicune. | The storm doesn't move SUICUNE at all.
 
 SUNKERN
 Sunkern! | SUNKERN is facing the sun.
@@ -2459,13 +2459,13 @@ Llow-llow! | TAILLOW flies a tight circle and lands again.
 
 TANGELA
 Tangela! | TANGELA's vines rustle.
-Gela… | Nobody has ever seen what's under there.
-Tan! | A vine reaches out and pats your hand.
-Tangela? | Two eyes peek out of the tangle.
+Gela… | Nobody has ever seen what's under TANGELA's vines.
+Tan! | One of TANGELA's vines reaches out and pats your hand.
+Tangela? | Two eyes peek out of TANGELA's tangle.
 Gela-gela! | TANGELA shakes its vines like a mop.
 rain: Tan… | TANGELA's vines are dripping. It looks like a wet bush.
 fog: Gela… | TANGELA is hard to tell it from the bushes in the fog.
-snow: Tangela… | Snow has settled on its vines. It shivers.
+snow: Tangela… | Snow has settled on TANGELA's vines. It shivers.
 
 TAUROS
 Tauros! | TAUROS lashes all three tails.
@@ -2484,7 +2484,7 @@ Ros-ros! | TAUROS-P is restless. It wants to run.
 
 TEDDIURSA
 Teddiursa! | TEDDIURSA licks its honey-covered paw.
-Ursa… | The moon on its forehead shines.
+Ursa… | The moon on TEDDIURSA's forehead shines.
 Teddi! | TEDDIURSA hides a jar of honey behind its back.
 Teddiursa? | TEDDIURSA tilts its head. Very cute. Too cute?
 Ursa-ursa! | TEDDIURSA is looking for more honey.
@@ -2498,7 +2498,7 @@ Cool… | TENTACOOL is floating, almost invisible.
 Tentacool? | TENTACOOL wiggles its tentacles.
 Tenta-cool! | TENTACOOL is bobbing on the waves.
 rain: Cool… | TENTACOOL is hard to tell where the water ends and it begins.
-storm: Tenta! | The waves toss it around. It doesn't mind.
+storm: Tenta! | The waves toss TENTACOOL around. It doesn't mind.
 
 TENTACRUEL
 Tentacruel… | TENTACRUEL's tentacles spread out.
@@ -2506,7 +2506,7 @@ Cruel! | TENTACRUEL's red gems flash.
 Tenta… | TENTACRUEL is drifting with the current.
 Tentacruel? | TENTACRUEL is watching you. All of it is.
 Cruel… | TENTACRUEL is floating very calmly.
-rain: Tentacruel… | The rain doesn't bother it at all.
+rain: Tentacruel… | The rain doesn't bother TENTACRUEL at all.
 storm: Cruel! | TENTACRUEL is riding the storm waves.
 fog: Tenta… | TENTACRUEL's gems glow faintly in the fog.
 
@@ -2518,12 +2518,12 @@ Togepi! | TOGEPI giggles.
 Pi-pi! | TOGEPI wants to be carried.
 
 TORKOAL
-Torkoal! | Black smoke puffs from its nose.
+Torkoal! | Black smoke puffs from TORKOAL's nose.
 Koal… | TORKOAL is very hot. You step back.
 Tork! | TORKOAL coughs out a puff of soot.
 Torkoal? | TORKOAL blinks slowly.
 Koal… | TORKOAL is resting. Steam rises from its shell.
-ash: Torkoal! | The ash makes it feel right at home.
+ash: Torkoal! | The ash makes TORKOAL feel right at home.
 fog: Koal… | TORKOAL's smoke mixes with the fog.
 
 TOTODILE
@@ -2544,7 +2544,7 @@ Pinch-pinch! | TRAPINCH is digging a pit.
 sand: Trapinch! | TRAPINCH is happy in the sandstorm.
 
 TROPIUS
-Tropius! | The fruit around its neck smells sweet.
+Tropius! | The fruit around TROPIUS's neck smells sweet.
 Pius… | TROPIUS is munching on a leaf.
 Tro! | TROPIUS flaps its leaf wings gently.
 Tropius? | TROPIUS offers you a fruit.
@@ -2552,15 +2552,15 @@ Pius~ | TROPIUS is swaying in the warm breeze.
 rain: Trooo… | TROPIUS sways its leafy wings in the rain.
 
 TYPHLOSION
-TYPHLOSION! | Flames burst from its neck.
+TYPHLOSION! | Flames burst from TYPHLOSION's neck.
 Phlo… | TYPHLOSION is resting. The air around it shimmers.
 Typh! | TYPHLOSION shakes its mane of fire.
 Typhlosion? | TYPHLOSION looks at you, eyes narrowed.
-Sion… | The flames flicker low. It trusts you.
+Sion… | The flames flicker low. TYPHLOSION trusts you.
 ash: Typhlo! | TYPHLOSION's fiery collar flares, and the ash swirls away.
 
 TYPHLOSION_HISUI
-Typhlosion… | Purple flames dance around its neck.
+Typhlosion… | Purple flames dance around TYPHLOSION-H's neck.
 Phlo~ | TYPHLOSION-H sways, like it's dancing.
 Typh! | TYPHLOSION-H's ghostly flames flare.
 Typhlosion? | TYPHLOSION-H looks at you with heavy-lidded eyes.
@@ -2587,12 +2587,12 @@ UNOWN
 Unown… | UNOWN drifts in place, very slowly.
 ……. | UNOWN's one eye blinks at you.
 …Own. | UNOWN seems to be spelling something with others.
-……. | You get the feeling it's trying to tell you a word.
+……. | You get the feeling UNOWN is trying to tell you a word.
 
 URSALUNA
 Ursaluna… | URSALUNA sniffs the ground with its huge nose.
 Luna! | URSALUNA rears up on its hind legs.
-Ursa… | The mark on its forehead glows like a full moon.
+Ursa… | The mark on URSALUNA's forehead glows like a full moon.
 Ursaluna? | URSALUNA lowers itself and looks at you.
 Luna… | URSALUNA is resting, its paws sunk into the peat.
 
@@ -2601,13 +2601,13 @@ URSARING! | URSARING stands up on its hind legs.
 Ring… | URSARING is sniffing around for honey.
 Ursa! | URSARING growls, then plops down.
 Ursaring? | URSARING looks at you. It's much bigger than you.
-Ring… | The ring on its chest glows faintly.
+Ring… | The ring on URSARING's chest glows faintly.
 fog: Ring… | URSARING is lumbering through the fog.
 snow: Ursa… | URSARING is digging in the snow for food.
 rain: Urs… | URSARING is sniffing the rain for honey.
 
 VENOMOTH
-Venomoth! | Powder sparkles from its wings.
+Venomoth! | Powder sparkles from VENOMOTH's wings.
 Moth… | VENOMOTH is fluttering near a light.
 Veno! | VENOMOTH flaps, and dust drifts down. Don't breathe it.
 Venomoth? | VENOMOTH flutters around your head.
@@ -2625,18 +2625,18 @@ storm: Venonat… | VENONAT is hiding under a leaf.
 rain: Venon… | VENONAT's big eyes blink at the raindrops.
 
 VENUSAUR
-Venusaur… | The flower on its back gives off a soothing scent.
+Venusaur… | The flower on VENUSAUR's back gives off a soothing scent.
 Saur! | VENUSAUR stretches its vines.
 Venu… | VENUSAUR is resting under the sun.
 Venusaur? | VENUSAUR looks at you calmly.
 Saur… | VENUSAUR's flower petals sway in the breeze.
 snow: Venusaur… | VENUSAUR's flower is closed against the cold.
-rain: Saur! | The flower on its back opens in the rain.
+rain: Saur! | The flower on VENUSAUR's back opens in the rain.
 
 VIBRAVA
 Vibrava! | VIBRAVA's wings vibrate, buzzing.
 Bra… | VIBRAVA is hovering low.
-Vibra! | The air hums around it.
+Vibra! | The air hums around VIBRAVA.
 Vibrava? | VIBRAVA tilts its head.
 Brava-brava! | VIBRAVA is practicing flying.
 sand: Vibrava! | VIBRAVA is flying through the sandstorm.
@@ -2653,7 +2653,7 @@ rain: Bell! | VICTREEBEL is catching rain in its mouth.
 VOLTORB
 Voltorb! | VOLTORB rolls a little closer. Uh oh.
 Torb… | VOLTORB looks just like a Poké Ball. Don't pick it up.
-Bzzt! | Sparks crackle across its shell.
+Bzzt! | Sparks crackle across VOLTORB's shell.
 Voltorb? | VOLTORB wobbles. It might be about to explode.
 Torb-torb! | VOLTORB is spinning in place, humming.
 storm: VOLTORB! | VOLTORB is soaking up the lightning and glowing.
@@ -2661,7 +2661,7 @@ storm: VOLTORB! | VOLTORB is soaking up the lightning and glowing.
 VOLTORB_HISUI
 Voltorb! | VOLTORB-H's wooden shell creaks.
 Torb… | VOLTORB-H looks like an old-time Poké Ball.
-Bzzt! | The little fuse on top fizzles.
+Bzzt! | The little fuse on top of VOLTORB-H fizzles.
 Voltorb? | VOLTORB-H rolls a slow circle around you.
 Torb… | VOLTORB-H smells of pine sap.
 snow: Volt… | VOLTORB-H is crackling to keep warm.
@@ -2686,7 +2686,7 @@ Mer! | WAILMER splashes you. On purpose.
 WAILORD
 WAILOOORD! | WAILORD's call rumbles through the water.
 Lord… | WAILORD is floating, huge and calm.
-Wai… | A spray from its blowhole rains down on you.
+Wai… | A spray from WAILORD's blowhole rains down on you.
 Wailord? | WAILORD's tiny eyes blink at you.
 Lord… | WAILORD hums a deep, slow song.
 rain: Wailord… | WAILORD doesn't even notice the rain.
@@ -2700,7 +2700,7 @@ Rein… | WALREIN looks very wise. Very sleepy, too.
 snow: Wal… | WALREIN settles into the snow like a warm bath.
 
 WEEDLE
-Weedle! | The stinger on its head wiggles.
+Weedle! | The stinger on WEEDLE's head wiggles.
 Dle… | WEEDLE is munching a leaf, very busy.
 Wee! | WEEDLE crawls along a branch.
 Weedle? | WEEDLE turns its pink nose toward you.
@@ -2717,10 +2717,10 @@ fog: Weepin… | WEEPINBELL is dangling out of the fog like a lantern.
 rain: Weepin! | WEEPINBELL is catching rain in its cup.
 
 WEEZING
-Weezing! | Both heads puff out smoke.
-Zing… | The two heads are arguing.
-Wee! | The little head sneezes.
-Weezing? | Both heads turn to look at you.
+Weezing! | Both of WEEZING's heads puff out smoke.
+Zing… | WEEZING's two heads are arguing.
+Wee! | WEEZING's little head sneezes.
+Weezing? | Both of WEEZING's heads turn to look at you.
 Zing-zing! | WEEZING is floating along, very smelly.
 ash: Wee… Wee… Weeeze! | The ash makes WEEZING cough.
 
@@ -2729,7 +2729,7 @@ Whis… mur… | WHISMUR is whispering very quietly.
 Mur? | WHISMUR covers its ears with its big ear flaps.
 Whismur! | WHISMUR squeaks, then looks embarrassed.
 Mur… | WHISMUR is very shy. It peeks at you.
-Whis! | If it gets startled, it'll scream. Gently.
+Whis! | If WHISMUR gets startled, it'll scream. Gently.
 
 WINGULL
 Wingull! | WINGULL glides on the sea breeze.
@@ -2787,13 +2787,13 @@ Goose! | ZANGOOSE stands up tall, ready to fight.
 fog: Zang! | ZANGOOSE is sniffing the fog for SEVIPER.
 
 ZAPDOS
-GYAAAH! | Lightning crackles across its feathers.
+GYAAAH! | Lightning crackles across ZAPDOS's feathers.
 …Zapdos. | ZAPDOS looks down at you.
 Zap! | ZAPDOS's wings spark.
 Zapdos… | ZAPDOS is preening its jagged feathers.
-Dos! | The air hums with electricity.
+Dos! | The air around ZAPDOS hums with electricity.
 storm: GYAAAH! | ZAPDOS is crackling with power in the storm.
-fog: Zap… | Flashes of light flicker through the fog.
+fog: Zap… | Flashes of light flicker through the fog around ZAPDOS.
 
 ZIGZAGOON
 Zigzagoon! | ZIGZAGOON zigs left. It zags right.
@@ -2836,7 +2836,7 @@ Arca! | ARCANINE wags its tail like a puppy, just much bigger.
 …Nine. | ARCANINE is lying down, keeping watch.
 Arcanine! | ARCANINE pads over and sniffs your hand.
 Grrrf! | ARCANINE shakes its mane, and warm air rolls over you.
-ash: Arca! | The ash sizzles away before it reaches its mane.
+ash: Arca! | The ash sizzles away before it reaches ARCANINE's mane.
 
 ARMALDO
 Armal! | ARMALDO raises its claws, ready for anything.
@@ -2862,7 +2862,7 @@ Beau-beau! | BEAUTIFLY flies a loop around your head.
 rain: …Fly. | BEAUTIFLY is hiding under a leaf. Its wings mustn't get wet.
 
 BLAZIKEN
-BLAAZE! | Flames burst from its wrists.
+BLAAZE! | Flames burst from BLAZIKEN's wrists.
 Blazi… | BLAZIKEN is kicking at the air, practicing.
 Ken! | BLAZIKEN nods at you like a fellow fighter.
 Blaziken! | BLAZIKEN leaps onto a rock in one jump.
@@ -2889,7 +2889,7 @@ CACTURNE
 Cac… | CACTURNE is watching you without blinking.
 Cacturne. | CACTURNE's spiky arm rises in a slow wave.
 …… | CACTURNE doesn't move. It's waiting for night.
-Turne… | The wind whistles through its needles.
+Turne… | The wind whistles through CACTURNE's needles.
 sand: …… | CACTURNE doesn't move a needle. It was made for this.
 
 CARVANHA
@@ -2901,11 +2901,11 @@ Car! Car! | CARVANHA is guarding its patch of water.
 
 CASCOON
 …… | CASCOON is hanging very still inside its cocoon.
-Cas… | Something inside its cocoon shifts.
+Cas… | Something inside CASCOON's cocoon shifts.
 …Coon. | CASCOON is glaring at you through the silk.
 …… | CASCOON doesn't want to be bothered right now.
 Cascoon… | CASCOON is getting ready for something big.
-rain: …… | The rain beads up on its silk and rolls off.
+rain: …… | The rain beads up on CASCOON's silk and rolls off.
 
 CASTFORM_NORMAL
 Cast! | CASTFORM bobs in the air like a little cloud.
@@ -2980,7 +2980,7 @@ Crawdaunt! | CRAWDAUNT holds up its big claws. It's the boss here.
 Craw! | CRAWDAUNT snaps its claws loudly.
 Daunt! | CRAWDAUNT is guarding its patch of water.
 Crawd… | CRAWDAUNT lowers its claws. It decided you're no threat.
-rain: Craw! | The rain puts it in an even worse mood.
+rain: Craw! | The rain puts CRAWDAUNT in an even worse mood.
 
 CROCONAW
 Croco! | CROCONAW snaps its jaws at the air.
@@ -3000,17 +3000,17 @@ Catty… | DELCATTY is curled up in a sunny spot.
 DEOXYS_ATTACK
 ……. | DEOXYS's tentacles twitch, sharp as blades.
 …Deoxys. | DEOXYS watches you without a face to read.
-………. | The crystal in its chest glows.
-…Xys. | The air around it feels charged.
+………. | The crystal in DEOXYS's chest glows.
+…Xys. | The air around DEOXYS feels charged.
 ………. | DEOXYS is very still. Waiting for something.
 
 DUSTOX
-Dus… | Toxic dust drifts from its wings.
+Dus… | Toxic dust drifts from DUSTOX's wings.
 Tox! | DUSTOX flutters around in a lazy circle.
 Dustox… | DUSTOX is resting on a branch, wings folded.
 …Tox. | DUSTOX's antennae twitch toward you.
 Dus-tox! | DUSTOX flaps once. You step back from the dust.
-rain: …Tox. | The rain is washing the dust off its wings.
+rain: …Tox. | The rain is washing the dust off DUSTOX's wings.
 
 ELECTIVIRE
 Electi! | ELECTIVIRE's cables spark and crackle.
@@ -3018,7 +3018,7 @@ VIRE! | ELECTIVIRE flexes its arms. Bzzzt!
 …Vire. | ELECTIVIRE is pacing around. It has too much energy.
 Electivire! | ELECTIVIRE thumps its chest with a crackle.
 Vire… | ELECTIVIRE is spinning its tails, very bored.
-fog: Vire! | Sparks flicker through the fog around it.
+fog: Vire! | Sparks flicker through the fog around ELECTIVIRE.
 
 ELEKID
 Ele! Ele! | ELEKID spins its arms like a windmill.
@@ -3029,8 +3029,8 @@ Ele-ele! | ELEKID is scampering around, crackling.
 fog: Ele? | ELEKID sparks, trying to light up the fog.
 
 EXEGGUTOR
-Exeggutor! | All three heads say it at once.
-Eggu… | One of its heads is asleep.
+Exeggutor! | EXEGGUTOR's three heads say its name at once.
+Eggu… | One of EXEGGUTOR's heads is asleep.
 Tor! | EXEGGUTOR's leaves rustle in the breeze.
 Exeg… | EXEGGUTOR's heads are arguing about something.
 …Eggutor. | EXEGGUTOR sways slowly from side to side.
@@ -3041,7 +3041,7 @@ Bas… | FEEBAS flops in the water, scales dull.
 Feebas! | FEEBAS peeks at you, then ducks away.
 …Fee. | FEEBAS is nibbling on moss.
 Feebas… | FEEBAS looks up at you with hope in its eyes.
-rain: Fee! | The rain makes ripples all around it.
+rain: Fee! | The rain makes ripples all around FEEBAS.
 
 FLAREON
 Flare! | FLAREON's fluffy fur puffs up.
@@ -3059,7 +3059,7 @@ Lade… | GALLADE is standing very straight.
 …Gallade. | GALLADE looks at you with kind, sharp eyes.
 
 GLACEON
-Glace! | The air around it is icy.
+Glace! | The air around GLACEON is icy.
 Ceon… | GLACEON sparkles like frost.
 Glaceon! | GLACEON flicks its tail, and a little snow falls.
 …Glace. | GLACEON is sitting very elegantly.
@@ -3080,7 +3080,7 @@ Grovyle! | GROVYLE flicks the leaves on its arms.
 Gro! | GROVYLE hops from branch to branch.
 Grovyle… | GROVYLE is chewing on a twig.
 Vyle! | GROVYLE is ready to race you.
-rain: …Vyle. | The rain runs off its leaves.
+rain: …Vyle. | The rain runs off GROVYLE's leaves.
 
 GULPIN
 Gulp! | GULPIN is trying to swallow a stone. It can't.
@@ -3137,11 +3137,11 @@ Illu! {NOTE} | ILLUMISE twirls, and its light trails behind.
 
 JOLTEON
 Jolt! | JOLTEON's spiky fur bristles.
-…Teon. | Sparks crackle between its spikes.
+…Teon. | Sparks crackle between JOLTEON's spikes.
 Jolteon! | JOLTEON zips around you in a flash.
 Jol! | JOLTEON is ready to run.
 …Jolt. | JOLTEON is calm. Its fur is still a little spiky.
-fog: Jolt! | Little sparks light up the fog.
+fog: Jolt! | Little sparks off JOLTEON light up the fog.
 
 JUMPLUFF
 Jump! | JUMPLUFF floats on the breeze.
@@ -3179,7 +3179,7 @@ Ludicolo! | LUDICOLO shakes its maracas. It doesn't have maracas.
 Colo! Colo! {NOTE} | LUDICOLO is stomping and clapping. It wants you to join in.
 …Ludi. | LUDICOLO is taking a short break from dancing.
 LUDICOLO! | LUDICOLO spins, and its leaf hat flies off. It catches it.
-rain: Ludi! Colo! {NOTE} | The rain is the best music. It's dancing harder than ever.
+rain: Ludi! Colo! {NOTE} | The rain is the best music. LUDICOLO is dancing harder than ever.
 
 LUVDISC
 Luv! {HEART} | LUVDISC is swimming in little heart shapes.
@@ -3189,7 +3189,7 @@ Luv-luv! | LUVDISC nudges your hand.
 …Luv. | LUVDISC is looking for its partner.
 
 MAGMORTAR
-Magmor! | Flames shoot from its arm cannons.
+Magmor! | Flames shoot from MAGMORTAR's arm cannons.
 Tar! | MAGMORTAR is very warm. Too warm.
 …Magmortar. | MAGMORTAR is pointing its cannons at the sky.
 Mor! | MAGMORTAR puffs out a ring of smoke.
@@ -3277,7 +3277,7 @@ Gon! | PORYGON-Z spins very, very fast.
 Z… | PORYGON-Z is quiet. Maybe it crashed.
 
 QUILAVA
-Quila! | Flames flare from its neck.
+Quila! | Flames flare from QUILAVA's neck.
 …Lava. | QUILAVA is curled up, very warm.
 Quilava! | QUILAVA is zipping around in quick circles.
 Qui! | QUILAVA huffs, and a little flame pops out.
@@ -3294,7 +3294,7 @@ Fish! | QWILFISH puffs up again. Better not touch it.
 ROSERADE
 Rose! | ROSERADE swirls its bouquet like a cape.
 …Rade. | ROSERADE bows gracefully.
-Roserade! | A sweet smell fills the air.
+Roserade! | A sweet smell drifts from ROSERADE's bouquets.
 Rose… | ROSERADE is very proud of its flowers.
 …Rade. | ROSERADE points at you with a rose.
 rain: Rade! | ROSERADE's roses open wide to drink the rain.
@@ -3305,7 +3305,7 @@ Sceptile! | SCEPTILE is leaning on a tree, very cool.
 Scep! | SCEPTILE slashes the air with its leaf blades.
 …Sceptile. | SCEPTILE nods at you once.
 Tile! | SCEPTILE leaps onto a high branch.
-rain: …Tile. | The rain doesn't bother it. It stays cool.
+rain: …Tile. | The rain doesn't bother SCEPTILE. It stays cool.
 
 SEAKING
 Seaking! | SEAKING flicks its long fins.
@@ -3334,7 +3334,7 @@ SHEDINJA
 …… | SHEDINJA doesn't move. It doesn't breathe.
 …… | SHEDINJA's hollow shell looks very light.
 …Shedinja. | SHEDINJA turns toward you. Slowly.
-…… | There's nothing inside. You're sure of it.
+…… | There's nothing inside SHEDINJA. You're sure of it.
 ……… | SHEDINJA is floating. Just floating.
 
 SHELGON
@@ -3354,7 +3354,7 @@ Try! | SHIFTRY is gone. No, it's behind you.
 rain: Shif… | SHIFTRY is fanning the rain away.
 
 SHROOMISH
-Shroo! | Spores puff from its cap.
+Shroo! | Spores puff from SHROOMISH's cap.
 …Mish. | SHROOMISH is taking a nap on the moss.
 Shroomish! | SHROOMISH hops closer to you.
 Shroo… | SHROOMISH doesn't like the sun much.
@@ -3367,7 +3367,7 @@ Sil… | SILCOON's cocoon wobbles a little.
 …Coon. | SILCOON is peeking through the silk.
 …… | SILCOON doesn't want to be bothered.
 Silcoon… | SILCOON is getting ready to become something beautiful.
-rain: …… | Raindrops bead up on its silk.
+rain: …… | Raindrops bead up on SILCOON's silk.
 
 SLAKOTH
 Sla… koth… | SLAKOTH is lying down. It's always lying down.
@@ -3398,7 +3398,7 @@ Sur! | SURSKIT is skating on the water.
 Surskit! | SURSKIT skates a little loop.
 Skit… | SURSKIT smells sweet.
 …Sur. | SURSKIT is waiting for a bug to fall in.
-rain: Sur! | The raindrops make ripples it has to skate around.
+rain: Sur! | The raindrops make ripples SURSKIT has to skate around.
 
 TANGROWTH
 Tangrowth! | TANGROWTH's vines rustle.
@@ -3411,7 +3411,7 @@ rain: Tan! | TANGROWTH's vines soak up the rain. It's growing.
 TOGEKISS
 Toge! | TOGEKISS glides around you in a gentle loop.
 …Kiss. | TOGEKISS is smiling at you.
-Togekiss! {NOTE} | You feel lucky.
+Togekiss! {NOTE} | TOGEKISS smiles at you. You feel lucky.
 Kiss… | TOGEKISS is resting on a branch.
 Toge-toge! | TOGEKISS flaps its wings happily.
 
@@ -3439,7 +3439,7 @@ Ko! | TREECKO whips its tail.
 rain: Treecko! | TREECKO's tail is soaked, but it doesn't mind.
 
 TYRANITAR
-GRRAAAH! | The ground shakes.
+GRRAAAH! | TYRANITAR roars. The ground shakes.
 …Tar. | TYRANITAR is watching you with fierce eyes.
 Tyranitar! | TYRANITAR stomps a boulder into pieces.
 Tyrani… | TYRANITAR is resting. Even resting, it looks dangerous.
@@ -3460,12 +3460,12 @@ Vigo! | VIGOROTH can't sit still.
 Vigoroth! | VIGOROTH is doing pushups. Fast.
 Vigo-vigo! | VIGOROTH is waving its arms around.
 …Roth. | VIGOROTH paused for a second, then went back to moving.
-rain: Vigo! | The rain isn't slowing it down.
+rain: Vigo! | The rain isn't slowing VIGOROTH down.
 
 VILEPLUME
-Vile… | The smell is very strong.
+Vile… | The smell around VILEPLUME is very strong.
 …Plume. | VILEPLUME is swaying with its big petals.
-Vileplume! | Pollen puffs out.
+Vileplume! | Pollen puffs out of VILEPLUME's petals.
 Vile… | VILEPLUME is resting under its flower.
 …Plume. | VILEPLUME is shaking off its pollen.
 rain: Plume… | VILEPLUME's petals droop under the rain.
@@ -3498,7 +3498,7 @@ Whis! | WHISCASH's whiskers twitch.
 Whiscash! | WHISCASH wiggles, and the water ripples.
 Whis… | WHISCASH is sensing something.
 …Cash. | WHISCASH is very old and very wise. Probably.
-rain: Whis! | The rain makes ripples in its pond.
+rain: Whis! | The rain makes ripples in WHISCASH's pond.
 
 WIGGLYTUFF
 Wiggly! | WIGGLYTUFF bounces happily.

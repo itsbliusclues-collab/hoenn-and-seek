@@ -173,7 +173,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "Wherever ARBOK goes, the little ones go too."
+      "line": "ARBOK slides across the sand. A small EKANS follows its track."
     },
     {
       "key": "EKANS_RHYHORN_RHYDON",
@@ -209,7 +209,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "RHYPERIOR keeps looking back to check nobody's been left behind."
+      "line": "The RHYHORN trot behind RHYDON. RHYPERIOR stomps along nearby."
     },
     {
       "key": "SANDSHREW_TRAPINCH_SANDSLASH",
@@ -236,7 +236,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "A family out for a walk, with SANDSLASH in front."
+      "line": "SANDSLASH digs for water, and SANDSHREW digs right where it does."
     },
     {
       "key": "SANDSHREW_TRAPINCH_TRAPINCH",
@@ -268,7 +268,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Something keeps popping up out of the ground."
+      "line": "TRAPINCH pop up out of the sand. VIBRAVA and FLYGON hum overhead."
     },
     {
       "key": "CUBONE_GLIGAR_MAROWAK",
@@ -299,7 +299,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MAROWAK leads the way. The little ones do their best to keep up."
+      "line": "The MAROWAK walk with a CUBONE between them, bones held high."
     },
     {
       "key": "CUBONE_GLIGAR_GLIGAR",
@@ -353,7 +353,7 @@
           35
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "GLIGAR and GLISCOR glide from rock to rock on the hot wind."
     },
     {
       "key": "PHANPY_CACNEA_DONPHAN",
@@ -384,7 +384,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever DONPHAN goes, the little ones go too."
+      "line": "DONPHAN rolls ahead and the little PHANPY tries to keep up."
     },
     {
       "key": "PHANPY_CACNEA_CACTURNE",
@@ -416,7 +416,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "CACTURNE keeps looking back to check nobody's been left behind."
+      "line": "The CACNEA shuffle after CACTURNE, looking for shade."
     },
     {
       "key": "LUNATONE_AND_SOLROCK_BALTOY_LUNATONE",
@@ -438,7 +438,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "LUNATONE pads about, curious about everything."
+      "line": "LUNATONE drifts over the dunes, glowing faintly."
     },
     {
       "key": "LUNATONE_AND_SOLROCK_BALTOY_SOLROCK",
@@ -460,7 +460,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "SOLROCK sniffs the air, then goes back to exploring."
+      "line": "SOLROCK spins slowly over the sand. The air around it shimmers."
     },
     {
       "key": "LUNATONE_AND_SOLROCK_BALTOY_CLAYDOL",
@@ -492,7 +492,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with CLAYDOL in front."
+      "line": "The BALTOY spin along behind CLAYDOL in a wobbly line."
     }
   ]
 }

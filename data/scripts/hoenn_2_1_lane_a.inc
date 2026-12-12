@@ -440,7 +440,7 @@ HoennSeek_Text_SilverIntro2:
 	.string "Every last one. Come on!$"
 
 HoennSeek_Text_SilverIntro3:
-	.string "You beat HOENN's champion…\p"
+	.string "You beat HOENN's CHAMPION…\p"
 	.string "I went there too. I found a BELDUM\n"
 	.string "in a cave and raised it myself.\p"
 	.string "Now it's a METAGROSS. Let's go!$"
@@ -480,7 +480,7 @@ HoennSeek_Text_LeagueSilverMeet:
 	.string "Yeah, I came to HOENN. You weren't\n"
 	.string "getting the strong trainers here\l"
 	.string "all to yourself.\p"
-	.string "You beat their champion, WALLACE?\n"
+	.string "You beat their CHAMPION, WALLACE?\n"
 	.string "Then you're still the one I have\l"
 	.string "to beat. Same as always.$"
 
@@ -1448,7 +1448,7 @@ HoennSeek_Text_EthanPhone10::
 	.string "sends PROF. OAK photos. The sea\l"
 	.string "there looks so blue!$"
 HoennSeek_Text_EthanPhone11::
-	.string "ETHAN: Champion of two regions! I tell\n"
+	.string "ETHAN: CHAMPION of two regions! I tell\n"
 	.string "everyone at PROF. OAK's lab we\l"
 	.string "grew up together.$"
 HoennSeek_Text_LyraPhone0::
@@ -1496,6 +1496,6 @@ HoennSeek_Text_LyraPhone10::
 	.string "sends PROF. OAK photos. The sea\l"
 	.string "there looks so blue!$"
 HoennSeek_Text_LyraPhone11::
-	.string "LYRA: Champion of two regions! I tell\n"
+	.string "LYRA: CHAMPION of two regions! I tell\n"
 	.string "everyone at PROF. OAK's lab we\l"
 	.string "grew up together.$"

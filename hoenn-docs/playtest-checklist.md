@@ -1254,3 +1254,13 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The RUINS OF ALPH lab revives all of them (HELIX, DOME, OLD AMBER, ROOT, CLAW); PEWTER and DEVON send you there.
 - [ ] An old save with a revival in progress at PEWTER or DEVON still gets its Pokémon there.
 - [ ] RUINS OF ALPH B1F's two item balls give RARE BONES; the journal's "The MT. MOON dig" entry follows each step.
+
+## Dialogue pass (Dec 7, `dialogue-pass.md`)
+- [ ] Read a few PANGEA vignettes in each biome: each line should fit the Pokémon in front of you (202 were rewritten).
+- [ ] Talk to a few scenery Pokémon twice: the second box names the species (256 descriptions changed).
+- [ ] The cruise MEOWTH, GOLDENROD's standoff (ARCANINE, KOFFING) and SOOTOPOLIS's VIGOROTH now show a sound box, then a description.
+- [ ] Phone calls from BRENDAN/MAY read right for who their dads are (BIRCH, NORMAN), and say BILL lives in GOLDENROD.
+
+- **Dec 7 follow-ups:**
+  - [ ] CIANWOOD's hilltop lady reacts to a CLEAR BELL and to a TIDAL BELL on both story paths.
+  - [ ] A POKéMON CENTER hint NPC (Cherrygrove's gentleman, for example) eventually gives the morning/evening hours tip.
