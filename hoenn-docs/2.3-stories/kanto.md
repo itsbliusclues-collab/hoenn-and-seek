@@ -138,6 +138,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** each disguise is an object with a scenery sprite (statue, tree, sign, rock: HnS has these as objects, e.g. CUT trees and the people's-pet statues) that turns into the ninja when found (two objects: the disguise is removed and the ninja added in its place). Screen budget: FUCHSIA is under baseline; check each spot with `check_screens.py`.
 - **Decide:** **5 hiders a week** (could be 3 if you want it shorter); **battles on** (could be "found" with no fight).
 - **Needs from you:** nothing.
+- *Built (line 4i): one layout, not five: a statue in FUCHSIA's garden, a fisherman at its pond, a cardboard box with feet, a tree on the wrong tile and a boulder that blinks (the box replaced the sign: the SIGN object doesn't draw in HnS). Each is a talk-to battle (KOJI, AYA, HANZO, SHIZUKA, RYUJI, Ninja Boys with three Poison/Ghost/Bug Pokémon each) and vanishes in smoke once beaten; every new week they're all back. The disguise stays a disguise until it's beaten (no swap to a ninja sprite).*
+
 
 ### K7. The stolen scroll (M)
 - **Where / who:** KOGA's old study: there's no KOGA house in HnS, so a new upstairs room on `FuchsiaCity_House1_hns` (the house with the BATTLE GIRL), reached by a secret door after K6. The SAFARI's four areas.

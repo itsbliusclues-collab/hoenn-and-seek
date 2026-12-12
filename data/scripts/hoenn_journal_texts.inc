@@ -1762,6 +1762,36 @@ HoennSeek_Text_JournalJynxHomeWhen::
 HoennSeek_Text_JournalJynxHomeStep1::
 	.string "A stranded JYNX is following me\nfrom SEAFOAM. She keeps pointing\lsouth, toward FUCHSIA's ROUTE\l19 gate.$"
 
+HoennSeek_Text_JournalHiddenStudentsHint::
+	.string "Ninjas in hiding?$"
+
+HoennSeek_Text_JournalHiddenStudentsTitle::
+	.string "Hidden students$"
+
+HoennSeek_Text_JournalHiddenStudentsRumor::
+	.string "JANINE's students say no outsider\ncould ever find them. She trains\lon ROUTE 15 on weekends.$"
+
+HoennSeek_Text_JournalHiddenStudentsFoundText::
+	.string "I found all five of JANINE's\nstudents hiding around FUCHSIA and\lROUTE 15. They hide again\levery week.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep1::
+	.string "JANINE's five students are hiding\naround FUCHSIA and ROUTE 15. Look\lfor what doesn't belong.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep2::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 1 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep3::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 2 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep4::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 3 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep5::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 4 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep6::
+	.string "I found all five of JANINE's\nstudents! Tell her on ROUTE 15.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

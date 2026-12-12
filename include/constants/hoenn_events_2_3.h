@@ -237,6 +237,19 @@
 #define FLAG_HOENN_HIDE_JYNX_SAILOR     (HOENN_23_KANTO_FLAGS + 0x65) // the VERMILION sailor in the ROUTE 19 gate (while she follows)
 #define FLAG_HOENN_JYNX_DONE            (HOENN_23_KANTO_FLAGS + 0x66) // she sailed north: RAZOR CLAW, TM117
 
+// K6: the hidden students (JANINE's five ninja students around FUCHSIA and ROUTE 15)
+#define FLAG_HOENN_NINJA_TOLD           (HOENN_23_KANTO_FLAGS + 0x67) // JANINE dared you to find them (her ROUTE 15 weekend spot)
+#define FLAG_HOENN_NINJA_DONE           (HOENN_23_KANTO_FLAGS + 0x68) // found all five the first time: TM107
+#define FLAG_HOENN_HIDE_NINJA_1         (HOENN_23_KANTO_FLAGS + 0x69) // the statue in FUCHSIA's garden
+#define FLAG_HOENN_HIDE_NINJA_2         (HOENN_23_KANTO_FLAGS + 0x6A) // the fisherman at the garden's pond
+#define FLAG_HOENN_HIDE_NINJA_3         (HOENN_23_KANTO_FLAGS + 0x6B) // the cardboard box with feet (ROUTE 15 west)
+#define FLAG_HOENN_HIDE_NINJA_4         (HOENN_23_KANTO_FLAGS + 0x6C) // the tree on the wrong tile (ROUTE 15 middle)
+#define FLAG_HOENN_HIDE_NINJA_5         (HOENN_23_KANTO_FLAGS + 0x6D) // the boulder that blinks (ROUTE 15 east)
+#define FLAG_HOENN_WEEKLY_NINJA_RESET   (HOENN_23_KANTO_WEEKLY + 0x04) // this week's students are back in hiding (count and trainer flags cleared)
+#define FLAG_HOENN_WEEKLY_NINJA_PRIZE   (HOENN_23_KANTO_WEEKLY + 0x05) // this week's prize from JANINE is given
+#define VAR_HOENN_STORY_NINJA           (HOENN_23_KANTO_VARS + 0x08) // students found this week, 0-5
+#define HOENN_NINJA_COUNT        5
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

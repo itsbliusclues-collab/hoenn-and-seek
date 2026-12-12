@@ -3453,6 +3453,191 @@ HoennSeek_Text_JynxSailorAfter:
 	.string "SAILOR: Next year I'll count them\n"
 	.string "twice before I cast off!$"
 
+@ K6 The hidden students: after FUCHSIA's GYM, JANINE (her ROUTE 15 weekend
+@ spot) dares you to find her five students. They hide in disguise around
+@ FUCHSIA and ROUTE 15: a statue in the garden, a fisherman at its pond, a box
+@ with feet, a tree on the wrong tile, a boulder that blinks. Each one is a
+@ talk-to trainer (her weekend spot's "chain" in leader_weekends.json runs
+@ HoennSeek_EventScript_JanineNinjas first); beaten, it's "found" for the week (HoennUpdateStories hides
+@ beaten ones and brings them all back each week). The first full find gives
+@ TM107 BATON PASS, later weeks a SMOKE BALL or a POISON BARB. (The plan's five
+@ weekly layouts were cut to one: the spots stay, the students come back.)
+HoennSeek_EventScript_JanineNinjas::
+	goto_if_unset FLAG_DEFEATED_FUCHSIA_GYM, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_unset FLAG_HOENN_NINJA_TOLD, HoennSeek_EventScript_JanineNinjasDare
+	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_JanineNinjasAll
+	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasNone
+	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
+	msgbox HoennSeek_Text_JanineNinjasCount, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JanineNinjasNone:
+	setvar VAR_RESULT, FALSE
+	return
+HoennSeek_EventScript_JanineNinjasDare:
+	msgbox HoennSeek_Text_JanineNinjasDare, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_NINJA_TOLD
+	setflag FLAG_HOENN_WEEKLY_NINJA_RESET
+	setvar VAR_HOENN_STORY_NINJA, 0
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_HOENN_HIDE_NINJA_3
+	clearflag FLAG_HOENN_HIDE_NINJA_4
+	clearflag FLAG_HOENN_HIDE_NINJA_5
+	addobject LOCALID_HOENN_NINJA_3
+	addobject LOCALID_HOENN_NINJA_4
+	addobject LOCALID_HOENN_NINJA_5
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	msgbox HoennSeek_Text_JanineNinjasHidden, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JanineNinjasAll:
+	goto_if_set FLAG_HOENN_WEEKLY_NINJA_PRIZE, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasWeekly
+	checkitemspace ITEM_TM107
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_JanineNinjasFirst, MSGBOX_DEFAULT
+	giveitem ITEM_TM107
+	setflag FLAG_HOENN_NINJA_DONE
+	setflag FLAG_HOENN_WEEKLY_NINJA_PRIZE
+	msgbox HoennSeek_Text_JanineNinjasAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JanineNinjasWeekly:
+	msgbox HoennSeek_Text_JanineNinjasAgain, MSGBOX_DEFAULT
+	random 2
+	goto_if_eq VAR_RESULT, 1, HoennSeek_EventScript_JanineNinjasBarb
+	giveitem ITEM_SMOKE_BALL
+	goto HoennSeek_EventScript_JanineNinjasGiven
+HoennSeek_EventScript_JanineNinjasBarb:
+	giveitem ITEM_POISON_BARB
+HoennSeek_EventScript_JanineNinjasGiven:
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	setflag FLAG_HOENN_WEEKLY_NINJA_PRIZE
+	msgbox HoennSeek_Text_JanineNinjasAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Ninja1::
+	trainerbattle_single TRAINER_ABIGAIL_2, HoennSeek_Text_Ninja1Seen, HoennSeek_Text_Ninja1Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja2::
+	trainerbattle_single TRAINER_ABIGAIL_3, HoennSeek_Text_Ninja2Seen, HoennSeek_Text_Ninja2Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja3::
+	trainerbattle_single TRAINER_ABIGAIL_4, HoennSeek_Text_Ninja3Seen, HoennSeek_Text_Ninja3Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja4::
+	trainerbattle_single TRAINER_ABIGAIL_5, HoennSeek_Text_Ninja4Seen, HoennSeek_Text_Ninja4Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja5::
+	trainerbattle_single TRAINER_CAMERON_2, HoennSeek_Text_Ninja5Seen, HoennSeek_Text_Ninja5Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+
+@ After each battle: a puff of smoke and the student is gone for the week.
+HoennSeek_EventScript_NinjaFound::
+	lock
+	playse SE_M_DOUBLE_TEAM
+	fadescreen FADE_TO_WHITE
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_WHITE
+	addvar VAR_HOENN_STORY_NINJA, 1
+	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_NinjaFoundAll
+	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
+	msgbox HoennSeek_Text_NinjaFound, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NinjaFoundAll:
+	msgbox HoennSeek_Text_NinjaFoundAll, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_JanineNinjasDare:
+	.string "JANINE: My students say no outsider\n"
+	.string "could ever find them.\p"
+	.string "Want to prove them wrong? All five\n"
+	.string "are hiding between here and FUCHSIA.$"
+
+HoennSeek_Text_JanineNinjasHidden:
+	.string "JANINE: There. They're in place.\n"
+	.string "Look for what doesn't belong!$"
+
+HoennSeek_Text_JanineNinjasCount:
+	.string "JANINE: You've found {STR_VAR_1} of my\n"
+	.string "five students. Keep looking!$"
+
+HoennSeek_Text_JanineNinjasFirst:
+	.string "JANINE: All five? Even the boulder?\n"
+	.string "Father will laugh at us for weeks.\p"
+	.string "Here, you've earned a ninja's move.$"
+
+HoennSeek_Text_JanineNinjasAgain:
+	.string "JANINE: All five again! My students\n"
+	.string "have a lot to learn. Take this.$"
+
+HoennSeek_Text_JanineNinjasAfter:
+	.string "JANINE: They'll be hiding again next\n"
+	.string "week. Better hiding, I promise.$"
+
+HoennSeek_Text_Ninja1Seen:
+	.string "This statue wasn't here yesterday.\n"
+	.string "Is it... breathing?\p"
+	.string "KOJI: You saw through me? Then you\n"
+	.string "will battle me!$"
+
+HoennSeek_Text_Ninja1Beaten:
+	.string "KOJI: I held still for six hours!$"
+
+HoennSeek_Text_Ninja2Seen:
+	.string "This fisherman's line isn't even in\n"
+	.string "the water...\p"
+	.string "AYA: Not one bite all morning. Mine\n"
+	.string "will be on you instead!$"
+
+HoennSeek_Text_Ninja2Beaten:
+	.string "AYA: I should have used real bait.$"
+
+HoennSeek_Text_Ninja3Seen:
+	.string "This cardboard box has feet. And\n"
+	.string "it's shuffling away...\p"
+	.string "HANZO: No one ever looks in boxes!\n"
+	.string "Why did you look in me?$"
+
+HoennSeek_Text_Ninja3Beaten:
+	.string "HANZO: Next time I'll be a much\n"
+	.string "smaller box.$"
+
+HoennSeek_Text_Ninja4Seen:
+	.string "This tree is on the wrong tile.\n"
+	.string "Trees don't move...\p"
+	.string "SHIZUKA: This one does! Hyaah!$"
+
+HoennSeek_Text_Ninja4Beaten:
+	.string "SHIZUKA: I was leaning on purpose.$"
+
+HoennSeek_Text_Ninja5Seen:
+	.string "The boulder blinked.\p"
+	.string "RYUJI: I did not blink! You blinked!\n"
+	.string "Have at you!$"
+
+HoennSeek_Text_Ninja5Beaten:
+	.string "RYUJI: My eyes were so dry...$"
+
+HoennSeek_Text_NinjaFound:
+	.string "The student vanished in a puff of\n"
+	.string "smoke! Found: {STR_VAR_1} of 5.$"
+
+HoennSeek_Text_NinjaFoundAll:
+	.string "The student vanished in a puff of\n"
+	.string "smoke! That's all five.\p"
+	.string "Better go tell JANINE on ROUTE 15.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

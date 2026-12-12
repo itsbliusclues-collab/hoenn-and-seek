@@ -26,6 +26,7 @@
 // Kanto line 4f (the SAFARI): K32 the WARDEN's teeth, K18 the legend of DRATINI.
 // Kanto line 4g: K23 the voice from the sea, K33 the ROUTE 3 rockslide.
 // Kanto line 4h: K25 JYNX's long way home.
+// Kanto line 4i: K6 the hidden students.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -70,6 +71,11 @@
 #define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
 #define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
 #define HOENN_STORY_TRAINER_POACHER       TRAINER_RICKY_5    // K18: the SAFARI cove's poacher
+#define HOENN_STORY_TRAINER_NINJA_1       TRAINER_ABIGAIL_2  // K6: JANINE's five students
+#define HOENN_STORY_TRAINER_NINJA_2       TRAINER_ABIGAIL_3
+#define HOENN_STORY_TRAINER_NINJA_3       TRAINER_ABIGAIL_4
+#define HOENN_STORY_TRAINER_NINJA_4       TRAINER_ABIGAIL_5
+#define HOENN_STORY_TRAINER_NINJA_5       TRAINER_CAMERON_2
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -94,6 +100,11 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NUGGET_4,
     HOENN_STORY_TRAINER_NUGGET_5,
     HOENN_STORY_TRAINER_POACHER,         // K18
+    HOENN_STORY_TRAINER_NINJA_1,         // K6
+    HOENN_STORY_TRAINER_NINJA_2,
+    HOENN_STORY_TRAINER_NINJA_3,
+    HOENN_STORY_TRAINER_NINJA_4,
+    HOENN_STORY_TRAINER_NINJA_5,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -218,6 +229,31 @@ static void UpdateNuggetBridge(void)
     FlagSetTo(FLAG_HOENN_HIDE_NUGGET_FIVE, !saturday || GetTimeOfDay() == TIME_EVENING || IsNight());
 }
 
+// K6: once JANINE has dared you, her five students hide around FUCHSIA and
+// ROUTE 15 in disguise. Each one found (beaten) stays gone for the week; the
+// first map load of a new week clears the count and their trainer flags, so
+// they're all back in hiding.
+static const u16 sNinjas[HOENN_NINJA_COUNT] = {
+    HOENN_STORY_TRAINER_NINJA_1, HOENN_STORY_TRAINER_NINJA_2, HOENN_STORY_TRAINER_NINJA_3,
+    HOENN_STORY_TRAINER_NINJA_4, HOENN_STORY_TRAINER_NINJA_5,
+};
+
+static void UpdateNinjas(void)
+{
+    u32 i;
+    bool32 told = FlagGet(FLAG_HOENN_NINJA_TOLD);
+
+    if (told && !FlagGet(FLAG_HOENN_WEEKLY_NINJA_RESET))
+    {
+        for (i = 0; i < HOENN_NINJA_COUNT; i++)
+            ClearTrainerFlag(sNinjas[i]);
+        VarSet(VAR_HOENN_STORY_NINJA, 0);
+        FlagSet(FLAG_HOENN_WEEKLY_NINJA_RESET);
+    }
+    for (i = 0; i < HOENN_NINJA_COUNT; i++)
+        FlagSetTo(FLAG_HOENN_HIDE_NINJA_1 + i, !told || HasTrainerBeenFought(sNinjas[i]));
+}
+
 // K11: ROBIN, the kid from PALLET, is a step ahead of you: PALLET (before it
 // starts), ROUTE 1's grass, VIRIDIAN, PEWTER's GYM door, CERULEAN, then back
 // on ROUTE 1 with a PIDGEOT once they've called from INDIGO PLATEAU (Brock:
@@ -292,6 +328,7 @@ void HoennUpdateStories(void)
     UpdateGordon();
     UpdateNuggetBridge();
     UpdateRobin();
+    UpdateNinjas();
 
     // K2: SILVER waits on ROUTE 22 at night once K1's safe is open, until the
     // letter is settled; then some nights (MON, WED, FRI) he stands outside

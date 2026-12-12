@@ -243,6 +243,7 @@
       "gym": "FuchsiaCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_JANINE_HNS", "story_flag": "0",
       "leader_script": "FuchsiaCity_Gym_EventScript_Janine",
       "beaten": "FLAG_DEFEATED_FUCHSIA_GYM", "guide": "FuchsiaCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_JANINE", "cameo": "FLAG_HIDE_ROUTE22_JANINE",
+      "chain": "HoennSeek_EventScript_JanineNinjas",
       "spot": {"map": "Route15_hns", "x": 36, "y": 14, "facing": "LEFT", "elevation": 3},
       "line": [
         "Fufufu! You spotted me! My disguise needs work.",

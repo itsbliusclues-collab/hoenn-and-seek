@@ -1311,3 +1311,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4h: routes (Dec 12; `2.3-stories/kanto.md` K25)
 
 - [ ] **JYNX's way home (K25):** on ROUTE 20's fog day, a JYNX waits near SEAFOAM 1F's south exit. YES: she follows you in place of your Pokémon. Take her to the sailor in FUCHSIA's ROUTE 19 gate: RAZOR CLAW + TM117, and the sailor leaves with her. Your own follower comes back. On other days she isn't there, and she never comes back once she's home.
+
+## 2.3 stories, Kanto line 4i: routes (Dec 12; `2.3-stories/kanto.md` K6)
+
+- [ ] **The hidden students (K6):** after FUCHSIA's GYM, talk to JANINE at her ROUTE 15 weekend spot. Five students appear in disguise: a statue in FUCHSIA's garden (east, by the pond), a fisherman at that pond, a cardboard box on ROUTE 15's west path, a tree in ROUTE 15's middle field, a boulder at ROUTE 15's east end. Talk to each: a battle, then a puff of smoke ("Found: N of 5"). JANINE gives TM107 for all five. Next week they're back; all five again gives a SMOKE BALL or a POISON BARB. The journal counts them.

@@ -775,6 +775,18 @@
      "when": {"weather": ["Route20_hns"], "text": "Fog day on the SEAFOAM waters."},
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_JYNX_FOLLOWING"}], "text": "A stranded JYNX is following me from SEAFOAM. She keeps pointing south, toward FUCHSIA's ROUTE 19 gate."}]},
+    {"key": "HIDDEN_STUDENTS", "page": "kanto", "hint": "Ninjas in hiding?", "title": "Hidden students",
+     "rumor": "JANINE's students say no outsider could ever find them. She trains on ROUTE 15 on weekends.",
+     "found_text": "I found all five of JANINE's students hiding around FUCHSIA and ROUTE 15. They hide again every week.",
+     "found": [{"flag": "FLAG_HOENN_NINJA_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_NINJA_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_NINJA_TOLD"}], "text": "JANINE's five students are hiding around FUCHSIA and ROUTE 15. Look for what doesn't belong."},
+       {"if": [{"var": "VAR_HOENN_STORY_NINJA", "min": 1}], "text": "JANINE's students are hiding around FUCHSIA and ROUTE 15. Found: 1 of 5."},
+       {"if": [{"var": "VAR_HOENN_STORY_NINJA", "min": 2}], "text": "JANINE's students are hiding around FUCHSIA and ROUTE 15. Found: 2 of 5."},
+       {"if": [{"var": "VAR_HOENN_STORY_NINJA", "min": 3}], "text": "JANINE's students are hiding around FUCHSIA and ROUTE 15. Found: 3 of 5."},
+       {"if": [{"var": "VAR_HOENN_STORY_NINJA", "min": 4}], "text": "JANINE's students are hiding around FUCHSIA and ROUTE 15. Found: 4 of 5."},
+       {"if": [{"var": "VAR_HOENN_STORY_NINJA", "min": 5}], "text": "I found all five of JANINE's students! Tell her on ROUTE 15."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",
