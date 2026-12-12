@@ -2,14 +2,15 @@ LavenderTown_House1_hns_MapScripts::
 	.byte 0
 
 LavenderTown_House1_EventScript_Girl::
-	msgbox LavenderTown_House1_Text_Girl, MSGBOX_NPC
-	end
+	goto HoennSeek_EventScript_FujiGranddaughter @ Hoenn & Seek 2.3 K8 (data/scripts/hoenn_stories_kanto.inc)
 
 LavenderTown_House1_EventScript_Guy::
 	msgbox LavenderTown_House1_Text_Guy, MSGBOX_NPC
 	end
 
 LavenderTown_House1_EventScript_Marowak::
+	goto HoennSeek_EventScript_FujiHomeMarowak @ Hoenn & Seek 2.3 K9: calmer once the story is over
+LavenderTown_House1_EventScript_MarowakPlain::
 	lock
 	faceplayer
 	waitse

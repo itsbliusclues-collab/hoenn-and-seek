@@ -914,3 +914,5 @@ gSpecials::
 	def_special HoennDittoShowFace          @ 2.3 K19 (src/hoenn_stories.c)
 	def_special HoennDittoFacesSeen
 	def_special HoennSchoolsAllBeaten       @ 2.3 K22
+	def_special HoennFamilyAdopt            @ 2.3 K8
+	def_special HoennStoryGiftLevel         @ 2.3 K9

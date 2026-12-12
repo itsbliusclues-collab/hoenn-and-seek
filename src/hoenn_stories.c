@@ -17,6 +17,8 @@
 //
 // Kanto line 1 (CELADON/SAFFRON): K17 the EEVEE who won't evolve, K19 COPYCAT's
 // DITTO, K20 the night the town fell asleep, K22 two schools, one street.
+// Kanto line 2 (LAVENDER): K8 a home for everyone, K9 the CUBONE who waited,
+// K10 the ghost of the waiting maiden.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -102,6 +104,47 @@ static bool32 IsNight(void)
     return GetTimeOfDay() == TIME_NIGHT;
 }
 
+// K8: on SUNDAY the next family waits at FUJI's house, unless one already
+// adopted this week. A family that has adopted is at home in CELADON with the
+// Pokémon they picked (each home has all three picks as objects; only the
+// one they took shows).
+static u32 FamilyPick(u32 family)
+{
+    return (VarGet(VAR_HOENN_FAMILY_PICKS) >> (family * 2)) & 3;
+}
+
+static void UpdateFamilies(void)
+{
+    u32 done = VarGet(VAR_HOENN_STORY_FAMILIES);
+    bool32 visiting = FlagGet(FLAG_HOENN_FAMILIES_TOLD) && GetDayOfWeek() == WEEKDAY_SUN
+                   && !FlagGet(FLAG_HOENN_WEEKLY_FUJI_FAMILY);
+    u32 family, pick;
+
+    for (family = 0; family < HOENN_FAMILIES; family++)
+    {
+        FlagSetTo(FLAG_HOENN_HIDE_FAMILY_VISIT_1 + family, !(visiting && family == done));
+        FlagSetTo(FLAG_HOENN_HIDE_FAMILY_HOME_1 + family, FamilyPick(family) == 0);
+        for (pick = 0; pick < HOENN_FAMILY_CHOICES; pick++)
+            FlagSetTo(FLAG_HOENN_HIDE_FAMILY_PET_1 + family * HOENN_FAMILY_CHOICES + pick,
+                      FamilyPick(family) != pick + 1);
+    }
+}
+
+// K9: FUJI's MAROWAK is out at night while you're following it: outside his
+// door the first night (state 1), then at its mother's stone in the SOUL HOUSE
+// until FUJI has told you the rest. It's home by day, and for good if it
+// stayed with him.
+static void UpdateMarowak(void)
+{
+    u16 state = VarGet(VAR_HOENN_STORY_MAROWAK);
+    bool32 night = IsNight();
+    bool32 out = night && state >= HOENN_MAROWAK_ASKED && state < HOENN_MAROWAK_DONE;
+
+    FlagSetTo(FLAG_HOENN_HIDE_MAROWAK_HOME, FlagGet(FLAG_HOENN_MAROWAK_JOINED) || out);
+    FlagSetTo(FLAG_HOENN_HIDE_MAROWAK_DOOR, !(out && state == HOENN_MAROWAK_ASKED));
+    FlagSetTo(FLAG_HOENN_HIDE_MAROWAK_GRAVE, !(out && state >= HOENN_MAROWAK_FOLLOW));
+}
+
 void HoennUpdateStories(void)
 {
     u16 eevee = VarGet(VAR_HOENN_STORY_EEVEE);
@@ -125,6 +168,13 @@ void HoennUpdateStories(void)
     // DOJO MASTER's house until you've seen them shake hands.
     FlagSetTo(FLAG_HOENN_HIDE_SCHOOLS_STREET, !FlagGet(FLAG_DEFEATED_SAFFRON_GYM) || FlagGet(FLAG_HOENN_SCHOOLS_DONE));
     FlagSetTo(FLAG_HOENN_HIDE_SCHOOLS_MEETING, !HoennSchoolsAllBeaten() || FlagGet(FLAG_HOENN_SCHOOLS_DONE));
+
+    UpdateFamilies();
+    UpdateMarowak();
+
+    // K10: the waiting maiden stands on ROUTE 12's pier all night (Brock,
+    // Dec 11: "let's do all night") until she's read the sailor's letter.
+    FlagSetTo(FLAG_HOENN_HIDE_MAIDEN, !IsNight() || FlagGet(FLAG_HOENN_MAIDEN_DONE));
 }
 
 // TRUE once all four K22 students have lost to you.
@@ -179,6 +229,34 @@ u16 HoennDittoFacesSeen(void)
     for (i = 0; i < HOENN_DITTO_FACES; i++)
         n += FlagGet(FLAG_HOENN_DITTO_SAW_FIRST + i);
     return n;
+}
+
+// K8: special HoennFamilyAdopt with VAR_0x8004 = the pick (1-3): the waiting
+// family takes it home. Records the pick, counts the family and marks the week.
+void HoennFamilyAdopt(void)
+{
+    u32 family = VarGet(VAR_HOENN_STORY_FAMILIES);
+    u32 pick = gSpecialVar_0x8004;
+
+    if (family >= HOENN_FAMILIES || pick < 1 || pick > HOENN_FAMILY_CHOICES)
+        return;
+    VarSet(VAR_HOENN_FAMILY_PICKS, VarGet(VAR_HOENN_FAMILY_PICKS) | (pick << (family * 2)));
+    VarSet(VAR_HOENN_STORY_FAMILIES, family + 1);
+    FlagSet(FLAG_HOENN_WEEKLY_FUJI_FAMILY);
+    UpdateFamilies();
+}
+
+// specialvar VAR_RESULT, HoennStoryGiftLevel: the level a story's gift Pokémon
+// joins at (K9's MAROWAK): five under the progress ace, at least 30.
+u16 HoennStoryGiftLevel(void)
+{
+    s32 level = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 5;
+
+    if (level < 30)
+        level = 30;
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+    return level;
 }
 
 #endif // IS_HNS

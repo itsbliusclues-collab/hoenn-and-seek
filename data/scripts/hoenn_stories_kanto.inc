@@ -576,6 +576,898 @@ HoennSeek_Text_SchoolsGift:
 	.string "SABRINA: And VACUUM WAVE. It always\n"
 	.string "strikes first, like a good mind.$"
 
+@ ================================================================ LAVENDER (line 2)
+@ K8 A home for everyone: on SUNDAYS a CELADON family waits at MR. FUJI's house;
+@ you pick one of three Pokémon for them. One family a week, four in all
+@ (src/hoenn_stories.c places them). Each picks a FRIEND BALL; after the
+@ fourth, FUJI's granddaughter gives a POWER BAND and a SLOWPOKE DOLL.
+
+@ FUJI's granddaughter (LavenderTown_House1_hns's girl).
+HoennSeek_EventScript_FujiGranddaughter::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_FAMILIES_DONE, HoennSeek_EventScript_FujiGranddaughterAfter
+	goto_if_set FLAG_HOENN_FAMILIES_TOLD, HoennSeek_EventScript_FujiGranddaughterWeek
+	msgbox HoennSeek_Text_FujiGranddaughterIntro, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_FAMILIES_TOLD
+	release
+	end
+
+HoennSeek_EventScript_FujiGranddaughterWeek:
+	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_FAMILIES
+	msgbox HoennSeek_Text_FujiGranddaughterWeek, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_FujiGranddaughterAfter:
+	msgbox HoennSeek_Text_FujiGranddaughterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_FamilyVisit1::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_FamilyOldManIntro, MSGBOX_DEFAULT
+	message HoennSeek_Text_FamilyWhich
+	waitmessage
+	dynmultichoice 18, 5, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_FamilyOldManPick1, HoennSeek_Text_FamilyOldManPick2, HoennSeek_Text_FamilyOldManPick3
+	copyvar VAR_0x8004, VAR_RESULT
+	addvar VAR_0x8004, 1
+	switch VAR_0x8004
+	case 1, HoennSeek_EventScript_FamilyOldManReact1
+	case 2, HoennSeek_EventScript_FamilyOldManReact2
+	msgbox HoennSeek_Text_FamilyOldManReact3, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyOldManReact1:
+	msgbox HoennSeek_Text_FamilyOldManReact1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyOldManReact2:
+	msgbox HoennSeek_Text_FamilyOldManReact2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+
+HoennSeek_EventScript_FamilyVisit2::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_FamilyMotherIntro, MSGBOX_DEFAULT
+	message HoennSeek_Text_FamilyWhich
+	waitmessage
+	dynmultichoice 18, 5, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_FamilyMotherPick1, HoennSeek_Text_FamilyMotherPick2, HoennSeek_Text_FamilyMotherPick3
+	copyvar VAR_0x8004, VAR_RESULT
+	addvar VAR_0x8004, 1
+	switch VAR_0x8004
+	case 1, HoennSeek_EventScript_FamilyMotherReact1
+	case 2, HoennSeek_EventScript_FamilyMotherReact2
+	msgbox HoennSeek_Text_FamilyMotherReact3, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyMotherReact1:
+	msgbox HoennSeek_Text_FamilyMotherReact1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyMotherReact2:
+	msgbox HoennSeek_Text_FamilyMotherReact2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+
+HoennSeek_EventScript_FamilyVisit3::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_FamilyRunnerIntro, MSGBOX_DEFAULT
+	message HoennSeek_Text_FamilyWhich
+	waitmessage
+	dynmultichoice 18, 5, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_FamilyRunnerPick1, HoennSeek_Text_FamilyRunnerPick2, HoennSeek_Text_FamilyRunnerPick3
+	copyvar VAR_0x8004, VAR_RESULT
+	addvar VAR_0x8004, 1
+	switch VAR_0x8004
+	case 1, HoennSeek_EventScript_FamilyRunnerReact1
+	case 2, HoennSeek_EventScript_FamilyRunnerReact2
+	msgbox HoennSeek_Text_FamilyRunnerReact3, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyRunnerReact1:
+	msgbox HoennSeek_Text_FamilyRunnerReact1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyRunnerReact2:
+	msgbox HoennSeek_Text_FamilyRunnerReact2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+
+HoennSeek_EventScript_FamilyVisit4::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_FamilyBoyIntro, MSGBOX_DEFAULT
+	message HoennSeek_Text_FamilyWhich
+	waitmessage
+	dynmultichoice 18, 5, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_FamilyBoyPick1, HoennSeek_Text_FamilyBoyPick2, HoennSeek_Text_FamilyBoyPick3
+	copyvar VAR_0x8004, VAR_RESULT
+	addvar VAR_0x8004, 1
+	switch VAR_0x8004
+	case 1, HoennSeek_EventScript_FamilyBoyReact1
+	case 2, HoennSeek_EventScript_FamilyBoyReact2
+	msgbox HoennSeek_Text_FamilyBoyReact3, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyBoyReact1:
+	msgbox HoennSeek_Text_FamilyBoyReact1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+HoennSeek_EventScript_FamilyBoyReact2:
+	msgbox HoennSeek_Text_FamilyBoyReact2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FamilyAdopt
+
+@ VAR_0x8004 = the pick (1-3). The FRIEND BALL comes first, so a full BAG
+@ leaves the family waiting rather than losing the gift.
+HoennSeek_EventScript_FamilyAdopt:
+	goto_if_eq VAR_HOENN_STORY_FAMILIES, 3, HoennSeek_EventScript_FamilyAdoptLast
+	giveitem ITEM_FRIEND_BALL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	goto HoennSeek_EventScript_FamilyGoHome
+
+HoennSeek_EventScript_FamilyAdoptLast:
+	checkitemspace ITEM_POWER_BAND
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem ITEM_FRIEND_BALL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+HoennSeek_EventScript_FamilyGoHome:
+	msgbox HoennSeek_Text_FamilyThanks, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special HoennFamilyAdopt
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	goto_if_lt VAR_HOENN_STORY_FAMILIES, 4, HoennSeek_EventScript_StoryRelease
+	msgbox HoennSeek_Text_FamiliesAllHome, MSGBOX_DEFAULT
+	giveitem ITEM_POWER_BAND
+	givedecoration DECOR_SLOWPOKE_DOLL
+	setflag FLAG_HOENN_FAMILIES_DONE
+	msgbox HoennSeek_Text_FamiliesGift, MSGBOX_DEFAULT
+	release
+	end
+
+@ The oldman at home in CELADON, with the Pokémon you picked.
+HoennSeek_EventScript_FamilyHome1::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1, HoennSeek_EventScript_FamilyOldManHome1
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 1, HoennSeek_EventScript_FamilyOldManHome2
+	msgbox HoennSeek_Text_FamilyOldManHome3, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyOldManHome1:
+	msgbox HoennSeek_Text_FamilyOldManHome1, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyOldManHome2:
+	msgbox HoennSeek_Text_FamilyOldManHome2, MSGBOX_DEFAULT
+	release
+	end
+
+@ The mother at home in CELADON, with the Pokémon you picked.
+HoennSeek_EventScript_FamilyHome2::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 3, HoennSeek_EventScript_FamilyMotherHome1
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 4, HoennSeek_EventScript_FamilyMotherHome2
+	msgbox HoennSeek_Text_FamilyMotherHome3, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyMotherHome1:
+	msgbox HoennSeek_Text_FamilyMotherHome1, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyMotherHome2:
+	msgbox HoennSeek_Text_FamilyMotherHome2, MSGBOX_DEFAULT
+	release
+	end
+
+@ The runner at home in CELADON, with the Pokémon you picked.
+HoennSeek_EventScript_FamilyHome3::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 6, HoennSeek_EventScript_FamilyRunnerHome1
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 7, HoennSeek_EventScript_FamilyRunnerHome2
+	msgbox HoennSeek_Text_FamilyRunnerHome3, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyRunnerHome1:
+	msgbox HoennSeek_Text_FamilyRunnerHome1, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyRunnerHome2:
+	msgbox HoennSeek_Text_FamilyRunnerHome2, MSGBOX_DEFAULT
+	release
+	end
+
+@ The boy at home in CELADON, with the Pokémon you picked.
+HoennSeek_EventScript_FamilyHome4::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 9, HoennSeek_EventScript_FamilyBoyHome1
+	goto_if_unset FLAG_HOENN_HIDE_FAMILY_PET_1 + 10, HoennSeek_EventScript_FamilyBoyHome2
+	msgbox HoennSeek_Text_FamilyBoyHome3, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyBoyHome1:
+	msgbox HoennSeek_Text_FamilyBoyHome1, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FamilyBoyHome2:
+	msgbox HoennSeek_Text_FamilyBoyHome2, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_FujiGranddaughterIntro:
+	.string "GRANDPA spends his days at the\n"
+	.string "SOUL HOUSE, so I look after the\l"
+	.string "POKéMON here.\p"
+	.string "On SUNDAYS, people come from\n"
+	.string "CELADON to adopt one. They can\l"
+	.string "never decide!\p"
+	.string "If you're here on a SUNDAY, would\n"
+	.string "you help them choose?$"
+
+HoennSeek_Text_FujiGranddaughterWeek:
+	.string "{STR_VAR_1} of the four families on our\n"
+	.string "list have taken a POKéMON home.\p"
+	.string "The next one comes on SUNDAY.\n"
+	.string "Will you help them choose?$"
+
+HoennSeek_Text_FujiGranddaughterAfter:
+	.string "Every family on our list has a\n"
+	.string "POKéMON now. GRANDPA says it's the\l"
+	.string "best year the house has had.$"
+
+HoennSeek_Text_FamilyWhich:
+	.string "Which POKéMON should they take home?$"
+
+HoennSeek_Text_FamilyThanks:
+	.string "Thank you! We'll take good care of\n"
+	.string "it. Please take this, from all of us.$"
+
+HoennSeek_Text_FamiliesAllHome:
+	.string "FUJI's granddaughter came over.\p"
+	.string "That's all four families! GRANDPA\n"
+	.string "asked me to give you these.$"
+
+HoennSeek_Text_FamiliesGift:
+	.string "The POWER BAND helps a POKéMON grow\n"
+	.string "its ATTACK. And GRANDPA's favorite\l"
+	.string "doll. He says SLOWPOKE taught him\l"
+	.string "patience.$"
+
+HoennSeek_Text_FamilyOldManIntro:
+	.string "OLD MAN: My wife and I always had\n"
+	.string "a POKéMON. She's gone now, and\l"
+	.string "the house is far too quiet.\p"
+	.string "I make tea every afternoon and\n"
+	.string "read by the window.\p"
+	.string "I'd like a friend who doesn't mind\n"
+	.string "slow days. Which one, do you think?$"
+
+HoennSeek_Text_FamilyOldManPick1:
+	.string "SLOWPOKE$"
+
+HoennSeek_Text_FamilyOldManReact1:
+	.string "SLOWPOKE? Ha! It's slower than\n"
+	.string "I am. We'll get along fine.$"
+
+HoennSeek_Text_FamilyOldManHome1:
+	.string "OLD MAN: SLOWPOKE sits by the\n"
+	.string "window with me every afternoon.\l"
+	.string "Neither of us is in a hurry.$"
+
+HoennSeek_Text_FamilyOldManPick2:
+	.string "CHANSEY$"
+
+HoennSeek_Text_FamilyOldManReact2:
+	.string "CHANSEY. My wife would have\n"
+	.string "liked that. It'll look after me\l"
+	.string "more than I look after it!$"
+
+HoennSeek_Text_FamilyOldManHome2:
+	.string "OLD MAN: CHANSEY makes sure I eat\n"
+	.string "lunch. The house isn't quiet\l"
+	.string "anymore.$"
+
+HoennSeek_Text_FamilyOldManPick3:
+	.string "PSYDUCK$"
+
+HoennSeek_Text_FamilyOldManReact3:
+	.string "PSYDUCK. It looks as worried as\n"
+	.string "I feel. We'll worry together.$"
+
+HoennSeek_Text_FamilyOldManHome3:
+	.string "OLD MAN: PSYDUCK gets headaches when\n"
+	.string "the kettle whistles. So I bought a\l"
+	.string "quiet kettle.$"
+
+HoennSeek_Text_FamilyMotherIntro:
+	.string "MOTHER: It's for my daughter.\n"
+	.string "She's five, and she's asked for a\l"
+	.string "POKéMON every day for a year.\p"
+	.string "We live in an apartment, so\n"
+	.string "nothing too big. And gentle,\l"
+	.string "please. Which one should we take?$"
+
+HoennSeek_Text_FamilyMotherPick1:
+	.string "CLEFAIRY$"
+
+HoennSeek_Text_FamilyMotherReact1:
+	.string "CLEFAIRY! She'll dance with it\n"
+	.string "all day long. Thank you!$"
+
+HoennSeek_Text_FamilyMotherHome1:
+	.string "MOTHER: My daughter and CLEFAIRY\n"
+	.string "dance every night before bed.\l"
+	.string "The neighbors don't mind. Much.$"
+
+HoennSeek_Text_FamilyMotherPick2:
+	.string "JIGGLYPUFF$"
+
+HoennSeek_Text_FamilyMotherReact2:
+	.string "JIGGLYPUFF. It can sing her to\n"
+	.string "sleep! Oh, that would be a gift.$"
+
+HoennSeek_Text_FamilyMotherHome2:
+	.string "MOTHER: JIGGLYPUFF sings her to\n"
+	.string "sleep. Sometimes me too.$"
+
+HoennSeek_Text_FamilyMotherPick3:
+	.string "PIKACHU$"
+
+HoennSeek_Text_FamilyMotherReact3:
+	.string "PIKACHU! She has a PIKACHU doll\n"
+	.string "already. Now she'll have the real\l"
+	.string "one.$"
+
+HoennSeek_Text_FamilyMotherHome3:
+	.string "MOTHER: PIKACHU and the doll sleep\n"
+	.string "side by side. She says they're\l"
+	.string "twins.$"
+
+HoennSeek_Text_FamilyRunnerIntro:
+	.string "RUNNER: I run on CYCLING ROAD\n"
+	.string "every morning before work.\p"
+	.string "I want a partner who can keep up\n"
+	.string "and doesn't mind getting up early.\l"
+	.string "Which one would you pick?$"
+
+HoennSeek_Text_FamilyRunnerPick1:
+	.string "GROWLITHE$"
+
+HoennSeek_Text_FamilyRunnerReact1:
+	.string "GROWLITHE! Loyal and fast. It'll\n"
+	.string "drag me out of bed, I bet.$"
+
+HoennSeek_Text_FamilyRunnerHome1:
+	.string "RUNNER: GROWLITHE wakes me at five\n"
+	.string "every morning. I've never run\l"
+	.string "this far in my life!$"
+
+HoennSeek_Text_FamilyRunnerPick2:
+	.string "PONYTA$"
+
+HoennSeek_Text_FamilyRunnerReact2:
+	.string "PONYTA? I'll never beat it, but\n"
+	.string "I'll never stop trying!$"
+
+HoennSeek_Text_FamilyRunnerHome2:
+	.string "RUNNER: PONYTA wins every race. I\n"
+	.string "came second in the CELADON fun run,\l"
+	.string "though!$"
+
+HoennSeek_Text_FamilyRunnerPick3:
+	.string "DODUO$"
+
+HoennSeek_Text_FamilyRunnerReact3:
+	.string "DODUO! Two heads, and both of them\n"
+	.string "will want to race. Perfect.$"
+
+HoennSeek_Text_FamilyRunnerHome3:
+	.string "RUNNER: DODUO's heads argue about\n"
+	.string "which way to run. We go both ways.$"
+
+HoennSeek_Text_FamilyBoyIntro:
+	.string "BOY: I've never had a POKéMON.\n"
+	.string "Not once. Everyone at school\l"
+	.string "has one but me.\p"
+	.string "I like science, and puzzles, and\n"
+	.string "the fountain in the park.\l"
+	.string "Which one should I take?$"
+
+HoennSeek_Text_FamilyBoyPick1:
+	.string "ODDISH$"
+
+HoennSeek_Text_FamilyBoyReact1:
+	.string "ODDISH! I'll plant it in the\n"
+	.string "park every morning. It'll be the\l"
+	.string "best-watered ODDISH ever!$"
+
+HoennSeek_Text_FamilyBoyHome1:
+	.string "BOY: ODDISH and I go to the park\n"
+	.string "every morning. Now everyone at\l"
+	.string "school asks ME about POKéMON.$"
+
+HoennSeek_Text_FamilyBoyPick2:
+	.string "POLIWAG$"
+
+HoennSeek_Text_FamilyBoyReact2:
+	.string "POLIWAG! It can swim in the\n"
+	.string "fountain. Look at its swirl!$"
+
+HoennSeek_Text_FamilyBoyHome2:
+	.string "BOY: POLIWAG swims in the fountain\n"
+	.string "after school. The park man lets it.$"
+
+HoennSeek_Text_FamilyBoyPick3:
+	.string "ABRA$"
+
+HoennSeek_Text_FamilyBoyReact3:
+	.string "ABRA? It sleeps all day, like a\n"
+	.string "cat that does science. I love it!$"
+
+HoennSeek_Text_FamilyBoyHome3:
+	.string "BOY: ABRA teleported into the\n"
+	.string "teacher's desk. I got in trouble,\l"
+	.string "but it was worth it.$"
+
+
+@ ---------------------------------------------------------------- K9
+@ K9 The CUBONE who waited: FUJI's quiet MAROWAK (the CUBONE from the old
+@ tower, grown up) slips out every night to its mother's grave, a stone whose
+@ name wore off when the graves were moved to the SOUL HOUSE. Brock read the
+@ scene text first (hoenn-docs/2.3-stories/kanto.md); no ghost battle, and the
+@ player chooses whether MAROWAK comes along. VAR_HOENN_STORY_MAROWAK's states
+@ are in constants/hoenn_events_2_3.h.
+
+@ Called first from FUJI's SOUL HOUSE script (HoennSeek_EventScript_FujiJournal):
+@ it takes over when the story has something for him to say.
+HoennSeek_EventScript_FujiMarowak::
+	goto_if_eq VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_PAGE, HoennSeek_EventScript_FujiMarowakTruth
+	goto_if_ge VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_DONE, HoennSeek_EventScript_FujiMarowakAfter
+	goto_if_ge VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_ASKED, HoennSeek_EventScript_FujiMarowakWaiting
+	goto_if_eq VAR_HOENN_STORY_FAMILIES, 0, HoennSeek_EventScript_FujiMarowakReturn
+	msgbox HoennSeek_Text_FujiMarowakAsk, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_ASKED
+	release
+	end
+HoennSeek_EventScript_FujiMarowakReturn:
+	return
+
+HoennSeek_EventScript_FujiMarowakWaiting:
+	msgbox HoennSeek_Text_FujiMarowakWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_FujiMarowakAfter:
+	call_if_unset FLAG_HOENN_MAROWAK_JOINED, HoennSeek_EventScript_FujiMarowakAfterStayed
+	call_if_set FLAG_HOENN_MAROWAK_JOINED, HoennSeek_EventScript_FujiMarowakAfterJoined
+	release
+	end
+HoennSeek_EventScript_FujiMarowakAfterStayed:
+	msgbox HoennSeek_Text_FujiMarowakAfter, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_FujiMarowakAfterJoined:
+	msgbox HoennSeek_Text_FujiMarowakAfterJoined, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_FujiMarowakTruth:
+	msgbox HoennSeek_Text_FujiMarowakTruth, MSGBOX_DEFAULT
+	playmoncry SPECIES_MAROWAK, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_FujiMarowakArrives, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_FujiMarowakOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_FujiMarowakStays
+	checkitemspace ITEM_TM104
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	specialvar VAR_0x8004, HoennStoryGiftLevel
+	givemon SPECIES_MAROWAK, VAR_0x8004, ITEM_THICK_CLUB
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_FujiMarowakNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_FujiMarowakJoined
+	waitfanfare
+	waitmessage
+	setflag FLAG_HOENN_MAROWAK_JOINED
+	msgbox HoennSeek_Text_FujiMarowakClub, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_FujiMarowakTm
+
+HoennSeek_EventScript_FujiMarowakNoRoom:
+	msgbox HoennSeek_Text_FujiMarowakNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_FujiMarowakStays:
+	checkitemspace ITEM_TM104
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_FujiMarowakStays, MSGBOX_DEFAULT
+HoennSeek_EventScript_FujiMarowakTm:
+	giveitem ITEM_TM104
+	setvar VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_DONE
+	msgbox HoennSeek_Text_FujiMarowakHealBell, MSGBOX_DEFAULT
+	release
+	end
+
+@ LAVENDER at night, state 1: MAROWAK outside FUJI's door walks off.
+HoennSeek_EventScript_MarowakDoor::
+	lock
+	playmoncry SPECIES_MAROWAK, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_MarowakDoor, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement LOCALID_HOENN_MAROWAK_DOOR, HoennSeek_Movement_MarowakLeaves
+	waitmovement 0
+	removeobject LOCALID_HOENN_MAROWAK_DOOR
+	setvar VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_FOLLOW
+	setflag FLAG_HOENN_HIDE_MAROWAK_DOOR
+	release
+	end
+
+HoennSeek_Movement_MarowakLeaves:
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+@ The SOUL HOUSE at night: MAROWAK at the stone (talking to it or the stone
+@ is the same scene).
+HoennSeek_EventScript_MarowakGrave::
+	lock
+	playmoncry SPECIES_MAROWAK, CRY_MODE_NORMAL
+	waitmoncry
+HoennSeek_EventScript_NamelessStone::
+	lockall
+	goto_if_ge VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_DONE, HoennSeek_EventScript_NamedStone
+	goto_if_lt VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_FOLLOW, HoennSeek_EventScript_PlainStone
+	msgbox HoennSeek_Text_NamelessStone, MSGBOX_DEFAULT
+	goto_if_ge VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_STONE, HoennSeek_EventScript_StoneEnd
+	setvar VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_STONE
+HoennSeek_EventScript_StoneEnd:
+	releaseall
+	end
+HoennSeek_EventScript_PlainStone:
+	msgbox HoennSeek_Text_PlainStone, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_NamedStone:
+	msgbox HoennSeek_Text_NamedStone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The SOUL HOUSE's caretaker (its ENGINEER, LavenderTownSoulHouse_EventScript_Teacher):
+@ K9's burial book, then K10's waiting maiden.
+HoennSeek_EventScript_SoulHouseCaretaker::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_STONE, HoennSeek_EventScript_CaretakerMarowak
+	goto_if_unset FLAG_HOENN_MAIDEN_MET, HoennSeek_EventScript_CaretakerPlain
+	goto_if_set FLAG_HOENN_MAIDEN_DONE, HoennSeek_EventScript_CaretakerMaidenAfter
+	goto_if_set FLAG_HOENN_MAIDEN_KEEPER, HoennSeek_EventScript_CaretakerMaidenAgain
+	msgbox HoennSeek_Text_CaretakerMaiden, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_MAIDEN_KEEPER
+	release
+	end
+HoennSeek_EventScript_CaretakerMaidenAgain:
+	msgbox HoennSeek_Text_CaretakerMaidenAgain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CaretakerMaidenAfter:
+	msgbox HoennSeek_Text_CaretakerMaidenAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CaretakerMarowak:
+	msgbox HoennSeek_Text_CaretakerMarowak, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_BOOK
+	release
+	end
+HoennSeek_EventScript_CaretakerPlain:
+	msgbox SoulHouse_Text_Teacher, MSGBOX_DEFAULT
+	release
+	end
+
+@ LAVENDER RADIO TOWER's reference shelf (LavenderTown_RadioStation_EventScript_Library).
+HoennSeek_EventScript_RadioLibrary::
+	lockall
+	goto_if_ne VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_BOOK, HoennSeek_EventScript_RadioLibraryPlain
+	msgbox HoennSeek_Text_BurialBook, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_PAGE
+	releaseall
+	end
+HoennSeek_EventScript_RadioLibraryPlain:
+	msgbox LavenderTown_RadioStation_Text_ReferenceLibrary, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ FUJI's MAROWAK at home, once the story is over.
+HoennSeek_EventScript_FujiHomeMarowak::
+	goto_if_lt VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_DONE, LavenderTown_House1_EventScript_MarowakPlain
+	lock
+	faceplayer
+	playmoncry SPECIES_MAROWAK, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_FujiHomeMarowak, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+@ ---------------------------------------------------------------- K10
+@ K10 The ghost of the waiting maiden (the anime's "The Ghost of Maiden's
+@ Peak"): a woman in a kimono waits on ROUTE 12's pier all night for a sailor's
+@ ship. The SOUL HOUSE caretaker knows her story; VERMILION's port office still
+@ has the sailor's last letter. When she reads it she fades, and a GASTLY is
+@ left on the pier (a scaled wild battle you can catch). DUSK STONE + TM112.
+HoennSeek_EventScript_Maiden::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_MAIDEN_LETTER, HoennSeek_EventScript_MaidenLetter
+	goto_if_set FLAG_HOENN_MAIDEN_MET, HoennSeek_EventScript_MaidenAgain
+	msgbox HoennSeek_Text_MaidenFirst, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_MAIDEN_MET
+	release
+	end
+HoennSeek_EventScript_MaidenAgain:
+	msgbox HoennSeek_Text_MaidenAgain, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_MaidenLetter:
+	checkitemspace ITEM_TM112
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_MaidenReads, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_MAIDEN, HoennSeek_Movement_MaidenTurns
+	waitmovement 0
+	msgbox HoennSeek_Text_MaidenThanks, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_HOENN_MAIDEN
+	setflag FLAG_HOENN_MAIDEN_DONE
+	setflag FLAG_HOENN_HIDE_MAIDEN
+	fadescreen FADE_FROM_WHITE
+	msgbox HoennSeek_Text_MaidenGone, MSGBOX_DEFAULT
+	giveitem ITEM_DUSK_STONE
+	giveitem ITEM_TM112
+	msgbox HoennSeek_Text_MaidenGifts, MSGBOX_DEFAULT
+	playmoncry SPECIES_GASTLY, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_MaidenGastly, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setvar VAR_0x8004, SPECIES_GASTLY
+	special HoennSetupScaledWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	release
+	end
+
+HoennSeek_Movement_MaidenTurns:
+	face_right
+	delay_16
+	delay_16
+	face_player
+	step_end
+
+@ VERMILION's port office (VermilionPortIndoor_EventScript_Teacher): the lost-mail box.
+HoennSeek_EventScript_PortLetter::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_MAIDEN_LETTER, HoennSeek_EventScript_PortLetterAfter
+	goto_if_unset FLAG_HOENN_MAIDEN_KEEPER, VermilionPortIndoor_EventScript_TeacherPlain
+	msgbox HoennSeek_Text_PortLetter, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_PortLetterGot
+	waitfanfare
+	waitmessage
+	setflag FLAG_HOENN_MAIDEN_LETTER
+	msgbox HoennSeek_Text_PortLetterRead, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortLetterAfter:
+	goto_if_set FLAG_HOENN_MAIDEN_DONE, VermilionPortIndoor_EventScript_TeacherPlain
+	msgbox HoennSeek_Text_PortLetterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------- K9 texts
+HoennSeek_Text_FujiMarowakAsk:
+	.string "MR. FUJI: You helped a family take\n"
+	.string "a POKéMON home. Thank you.\p"
+	.string "There's one at my house I never\n"
+	.string "found a home for. My MAROWAK.\l"
+	.string "It came to me as a little CUBONE.\p"
+	.string "Every night it slips out the door\n"
+	.string "and comes back before dawn.\l"
+	.string "I'm too old to follow it now.\p"
+	.string "If you're out late, would you see\n"
+	.string "where it goes?$"
+
+HoennSeek_Text_FujiMarowakWaiting:
+	.string "MR. FUJI: My MAROWAK leaves my\n"
+	.string "house after dark.\p"
+	.string "Wherever it goes, it has gone\n"
+	.string "there for years.$"
+
+HoennSeek_Text_FujiMarowakTruth:
+	.string "MR. FUJI: … … …\p"
+	.string "So that's where it goes.\p"
+	.string "Yes. I buried her myself. It was\n"
+	.string "the night TEAM ROCKET was in the\l"
+	.string "old tower. She stood between them\l"
+	.string "and her child.\p"
+	.string "I took the little one in. It grew\n"
+	.string "up wearing her skull, and I always\l"
+	.string "meant to tell it where she rests.\p"
+	.string "I never found the words, so I said\n"
+	.string "nothing at all.\p"
+	.string "It found her anyway.\p"
+	.string "I'll carve her name on the stone\n"
+	.string "tomorrow.$"
+
+HoennSeek_Text_FujiMarowakArrives:
+	.string "MAROWAK walked in and stood\n"
+	.string "beside MR. FUJI.$"
+
+HoennSeek_Text_FujiMarowakOffer:
+	.string "MR. FUJI: It trusts you, I think.\n"
+	.string "It could go with you, if it wants\l"
+	.string "to see the world.\p"
+	.string "Or it can stay here with an old\n"
+	.string "man. Either is a good home.\p"
+	.string "Will you take MAROWAK with you?$"
+
+HoennSeek_Text_FujiMarowakJoined:
+	.string "MAROWAK joined you!$"
+
+HoennSeek_Text_FujiMarowakNoRoom:
+	.string "MR. FUJI: You have no room for it\n"
+	.string "right now. It'll wait here.$"
+
+HoennSeek_Text_FujiMarowakClub:
+	.string "MR. FUJI: It's holding a THICK\n"
+	.string "CLUB. It was hers.$"
+
+HoennSeek_Text_FujiMarowakStays:
+	.string "MR. FUJI: Then we'll visit her\n"
+	.string "together on SUNDAYS.\p"
+	.string "Please, take this for your\n"
+	.string "trouble.$"
+
+HoennSeek_Text_FujiMarowakHealBell:
+	.string "MR. FUJI: Play HEAL BELL when\n"
+	.string "anyone's heart needs calming.$"
+
+HoennSeek_Text_FujiMarowakAfter:
+	.string "MR. FUJI: MAROWAK and I go to the\n"
+	.string "SOUL HOUSE on SUNDAYS now.\p"
+	.string "It's quieter than I remembered.$"
+
+HoennSeek_Text_FujiMarowakAfterJoined:
+	.string "MR. FUJI: I carved her name on the\n"
+	.string "stone. Bring MAROWAK to see it\l"
+	.string "sometimes, won't you?$"
+
+HoennSeek_Text_MarowakDoor:
+	.string "MAROWAK looked at you, then walked\n"
+	.string "off toward the SOUL HOUSE.$"
+
+HoennSeek_Text_NamelessStone:
+	.string "MAROWAK is sitting in front of\n"
+	.string "a stone with no name on it.\p"
+	.string "It doesn't look up.$"
+
+HoennSeek_Text_PlainStone:
+	.string "An old stone. The name has worn\n"
+	.string "away.$"
+
+HoennSeek_Text_NamedStone:
+	.string "“MAROWAK. A mother who stood her\n"
+	.string "ground.”$"
+
+HoennSeek_Text_CaretakerMarowak:
+	.string "CARETAKER: That MAROWAK comes every\n"
+	.string "night. Always the same stone.\p"
+	.string "When the old tower came down for\n"
+	.string "the RADIO TOWER, we carried every\l"
+	.string "grave here. Some of the names wore\l"
+	.string "off on the way.\p"
+	.string "The old tower's burial book went to\n"
+	.string "the RADIO TOWER. If the name is\l"
+	.string "anywhere, it's in there.$"
+
+HoennSeek_Text_BurialBook:
+	.string "A shelf of old binders. One is\n"
+	.string "labeled POKéMON TOWER, BURIALS.\p"
+	.string "Near the end, in neat handwriting:\p"
+	.string "“MAROWAK. Mother of one. Lost on\n"
+	.string "the sixth floor, protecting her\l"
+	.string "child. Buried by M. FUJI.”\p"
+	.string "The stone's number matches the one\n"
+	.string "at the SOUL HOUSE.$"
+
+HoennSeek_Text_FujiHomeMarowak:
+	.string "MAROWAK looks calmer than before.$"
+
+@ ---------------------------------------------------------------- K10 texts
+HoennSeek_Text_MaidenFirst:
+	.string "Excuse me… Have you seen a ship\n"
+	.string "come in? A sailor's ship?\p"
+	.string "He promised he'd come back to this\n"
+	.string "pier. I said I'd wait for him.\p"
+	.string "I've been waiting such a long\n"
+	.string "time.$"
+
+HoennSeek_Text_MaidenAgain:
+	.string "He'll come. He promised.\p"
+	.string "The sea is so dark tonight…$"
+
+HoennSeek_Text_CaretakerMaiden:
+	.string "CARETAKER: A woman on ROUTE 12's\n"
+	.string "pier, at night? In a kimono?\p"
+	.string "… … …\p"
+	.string "Fifty years ago a woman waited\n"
+	.string "there for a sailor. His ship went\l"
+	.string "down in a storm off VERMILION.\p"
+	.string "She waited every night until she\n"
+	.string "died. Her stone is here, but his\l"
+	.string "body was never found.\p"
+	.string "They say he wrote her one last\n"
+	.string "letter before he sailed. It never\l"
+	.string "reached her. Maybe VERMILION's port\l"
+	.string "office still has it.$"
+
+HoennSeek_Text_CaretakerMaidenAgain:
+	.string "CARETAKER: If the sailor's letter\n"
+	.string "is anywhere, it's in VERMILION's\l"
+	.string "port office.$"
+
+HoennSeek_Text_CaretakerMaidenAfter:
+	.string "CARETAKER: I put fresh flowers on\n"
+	.string "her stone. It felt like the right\l"
+	.string "thing to do.$"
+
+HoennSeek_Text_PortLetter:
+	.string "A letter from fifty years ago?\n"
+	.string "To a woman in LAVENDER?\p"
+	.string "There's an old lost-mail box in the\n"
+	.string "back. Nobody's opened it in ages.\p"
+	.string "… … …\p"
+	.string "Here! It's addressed to “the girl\n"
+	.string "on ROUTE 12's pier.” The ink's\l"
+	.string "barely there.$"
+
+HoennSeek_Text_PortLetterGot:
+	.string "{PLAYER} got the SAILOR's LETTER!$"
+
+HoennSeek_Text_PortLetterRead:
+	.string "If you know who it's for, please\n"
+	.string "take it to her.$"
+
+HoennSeek_Text_PortLetterAfter:
+	.string "Did the letter find its way home?$"
+
+HoennSeek_Text_MaidenReads:
+	.string "You handed her the SAILOR's LETTER.\p"
+	.string "“The sea is rough, and I can't\n"
+	.string "promise the ship will make it.\p"
+	.string "If I don't come back, don't wait\n"
+	.string "for me. Live a long, happy life.\l"
+	.string "That's all I want.”$"
+
+HoennSeek_Text_MaidenThanks:
+	.string "… … …\p"
+	.string "He told me not to wait.\n"
+	.string "And I waited anyway.\p"
+	.string "Thank you. I think I can rest\n"
+	.string "now.$"
+
+HoennSeek_Text_MaidenGone:
+	.string "She was gone. Where she stood,\n"
+	.string "something was left on the pier.$"
+
+HoennSeek_Text_MaidenGifts:
+	.string "A DUSK STONE, and a TM for PAIN\n"
+	.string "SPLIT. Gifts for the one who\l"
+	.string "brought the letter, maybe.$"
+
+HoennSeek_Text_MaidenGastly:
+	.string "A GASTLY was floating where she'd\n"
+	.string "stood!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

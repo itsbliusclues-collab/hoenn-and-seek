@@ -51,8 +51,7 @@ LavenderTown_RadioStation_EventScript_Sign::
 	msgbox LavenderTown_RadioStation_Text_PokeFluteSign, MSGBOX_SIGN
 	end
 LavenderTown_RadioStation_EventScript_Library::
-	msgbox LavenderTown_RadioStation_Text_ReferenceLibrary, MSGBOX_SIGN
-	end
+	goto HoennSeek_EventScript_RadioLibrary @ Hoenn & Seek 2.3 K9: the old tower's burial book
 
 LavenderTown_RadioStation_Text_Receptionist:
 	.string "Welcome! Feel free to look around\n"

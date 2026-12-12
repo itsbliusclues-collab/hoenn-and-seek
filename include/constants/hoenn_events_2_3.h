@@ -86,6 +86,41 @@
 #define FLAG_HOENN_HIDE_SCHOOLS_STREET   (HOENN_23_KANTO_FLAGS + 0x16) // the four students
 #define FLAG_HOENN_HIDE_SCHOOLS_MEETING  (HOENN_23_KANTO_FLAGS + 0x17) // the KARATE KING and SABRINA at the DOJO MASTER's house
 
+// ---- Line 2: LAVENDER (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+
+// K8: a home for everyone (FUJI's house on SUNDAYS; the families' homes in CELADON)
+#define FLAG_HOENN_FAMILIES_TOLD        (HOENN_23_KANTO_FLAGS + 0x18) // FUJI's granddaughter told you about SUNDAYS
+#define FLAG_HOENN_FAMILIES_DONE        (HOENN_23_KANTO_FLAGS + 0x19) // all four families adopted; her POWER BAND and doll given
+#define FLAG_HOENN_HIDE_FAMILY_VISIT_1  (HOENN_23_KANTO_FLAGS + 0x1A) // +0..+3: this SUNDAY's family at FUJI's house
+#define FLAG_HOENN_HIDE_FAMILY_HOME_1   (HOENN_23_KANTO_FLAGS + 0x1E) // +0..+3: each family at home in CELADON, once they've adopted
+#define FLAG_HOENN_HIDE_FAMILY_PET_1    (HOENN_23_KANTO_FLAGS + 0x22) // +0..+11: family n's pick p (n * 3 + p) beside them
+#define FLAG_HOENN_WEEKLY_FUJI_FAMILY   (HOENN_23_KANTO_WEEKLY + 0x00) // a family adopted this week
+#define VAR_HOENN_STORY_FAMILIES        (HOENN_23_KANTO_VARS + 0x01) // how many families have adopted (0-4)
+#define VAR_HOENN_FAMILY_PICKS          (HOENN_23_KANTO_VARS + 0x02) // 2 bits per family: the pick (1-3), 0 = not yet
+#define HOENN_FAMILIES       4
+#define HOENN_FAMILY_CHOICES 3
+
+// K9: the CUBONE who waited (FUJI's MAROWAK; the SOUL HOUSE; the RADIO TOWER's archive)
+#define FLAG_HOENN_HIDE_MAROWAK_HOME    (HOENN_23_KANTO_FLAGS + 0x2E) // FUJI's MAROWAK at home (out at night during the story; gone if it joined you)
+#define FLAG_HOENN_HIDE_MAROWAK_DOOR    (HOENN_23_KANTO_FLAGS + 0x2F) // outside FUJI's door at night (state 1)
+#define FLAG_HOENN_HIDE_MAROWAK_GRAVE   (HOENN_23_KANTO_FLAGS + 0x30) // at the nameless stone at night (states 2-5)
+#define FLAG_HOENN_MAROWAK_JOINED       (HOENN_23_KANTO_FLAGS + 0x31) // you took MAROWAK with you
+#define VAR_HOENN_STORY_MAROWAK         (HOENN_23_KANTO_VARS + 0x03)
+#define HOENN_MAROWAK_NONE    0
+#define HOENN_MAROWAK_ASKED   1 // FUJI asked you to follow it at night
+#define HOENN_MAROWAK_FOLLOW  2 // it walked off toward the SOUL HOUSE
+#define HOENN_MAROWAK_STONE   3 // you saw it at the stone with no name
+#define HOENN_MAROWAK_BOOK    4 // the caretaker said the burial book went to the RADIO TOWER
+#define HOENN_MAROWAK_PAGE    5 // you found its mother's page
+#define HOENN_MAROWAK_DONE    6 // FUJI told you the rest
+
+// K10: the ghost of the waiting maiden (ROUTE 12's pier at night)
+#define FLAG_HOENN_MAIDEN_MET           (HOENN_23_KANTO_FLAGS + 0x32) // she asked you about a sailor's ship
+#define FLAG_HOENN_MAIDEN_KEEPER        (HOENN_23_KANTO_FLAGS + 0x33) // the SOUL HOUSE caretaker told her story
+#define FLAG_HOENN_MAIDEN_LETTER        (HOENN_23_KANTO_FLAGS + 0x34) // VERMILION's port office gave you the sailor's letter
+#define FLAG_HOENN_MAIDEN_DONE          (HOENN_23_KANTO_FLAGS + 0x35) // she read it and faded; rewards given
+#define FLAG_HOENN_HIDE_MAIDEN          (HOENN_23_KANTO_FLAGS + 0x36) // she's on the pier at night until it's over
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

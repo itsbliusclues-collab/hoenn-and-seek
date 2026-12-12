@@ -8,8 +8,7 @@ LavenderTownSoulHouse_EventScript_Lass::
 	msgbox SoulHouse_Text_Lass, MSGBOX_NPC
 	end
 LavenderTownSoulHouse_EventScript_Teacher::
-	msgbox SoulHouse_Text_Teacher, MSGBOX_NPC
-	end
+	goto HoennSeek_EventScript_SoulHouseCaretaker @ Hoenn & Seek 2.3 K9/K10: the caretaker
 LavenderTownSoulHouse_EventScript_Granny::
 	msgbox SoulHouse_Text_Granny, MSGBOX_NPC
 	end
