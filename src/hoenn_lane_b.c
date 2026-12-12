@@ -351,6 +351,8 @@ bool32 HoennFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 {
     if (HoennLaneAFollowerOverride(species, shiny, female)) // lane A, part 32: the Ampharos rides with you
         return TRUE;
+    if (HoennStoriesFollowerOverride(species, shiny, female)) // 2.3 stories K25: the JYNX walks home with you
+        return TRUE;
     if (!KangaBabyFollowing())
         return FALSE;
     *species = SPECIES_NONE;
@@ -364,6 +366,8 @@ const u8 *HoennFollowerScript(void)
 {
     if (HoennPangeaCelebiFollowerScript() != NULL) // 2.2-40: your CELEBI in PANGEA takes you home
         return HoennPangeaCelebiFollowerScript();
+    if (HoennStoriesFollowerScript() != NULL) // 2.3 stories K25: the JYNX
+        return HoennStoriesFollowerScript();
     return KangaBabyFollowing() ? HoennSeek_EventScript_KangaBabyFollower : NULL;
 }
 

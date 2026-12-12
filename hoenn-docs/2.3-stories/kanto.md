@@ -102,6 +102,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** 5 bg-event scrolls (no objects), BLAINE's existing weekend script gets a `call`. Riddle answers are places, not typed words: you just find the next scroll.
 - **Decide:** **Claude writes the riddles; you skim them.**
 - **Needs from you:** nothing.
+- *Built (line 5a): BLAINE's weekend talk chains into `HoennSeek_EventScript_BlaineQuiz` (`"chain"` in `leader_weekends.json`). Four scrolls (bg events): CINNABAR by the crater (38,20), ROUTE 20's islet (14,6), SEAFOAM 1F's ice by the water (20,46), ROUTE 21's sea grass (19,50); the fifth riddle points to CINNABAR's NURSE, who hands over the book. Scrolls only work in order; an old one shows its riddle again. `VAR_HOENN_STORY_QUIZ` (Kanto var +12). MAGMARIZER, then BLAINE sells MAGMARIZERS at his weekend spot.*
 
 ### K4. Bricks for CINNABAR ⭐ (L)
 - **Where / who:** a foreman (WORKER sprite) in CINNABAR's ruins; VERMILION's `VermilionCity_Bunkhouse_hoenn` (dockers live there already); `CeladonCity_DepartmentStore_*_hns`; a WEEZING in the ash.
@@ -138,6 +139,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** each disguise is an object with a scenery sprite (statue, tree, sign, rock: HnS has these as objects, e.g. CUT trees and the people's-pet statues) that turns into the ninja when found (two objects: the disguise is removed and the ninja added in its place). Screen budget: FUCHSIA is under baseline; check each spot with `check_screens.py`.
 - **Decide:** **5 hiders a week** (could be 3 if you want it shorter); **battles on** (could be "found" with no fight).
 - **Needs from you:** nothing.
+- *Built (line 4i): one layout, not five: a statue in FUCHSIA's garden, a fisherman at its pond, a cardboard box with feet, a tree on the wrong tile and a boulder that blinks (the box replaced the sign: the SIGN object doesn't draw in HnS). Each is a talk-to battle (KOJI, AYA, HANZO, SHIZUKA, RYUJI, Ninja Boys with three Poison/Ghost/Bug Pokémon each) and vanishes in smoke once beaten; every new week they're all back. The disguise stays a disguise until it's beaten (no swap to a ninja sprite).*
+
 
 ### K7. The stolen scroll (M)
 - **Where / who:** KOGA's old study: there's no KOGA house in HnS, so a new upstairs room on `FuchsiaCity_House1_hns` (the house with the BATTLE GIRL), reached by a secret door after K6. The SAFARI's four areas.
@@ -249,6 +252,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** the town's townspeople get a sleeping state by flag (their script `call`s a check first). That touches many NPC scripts: about 7 towns × 4 NPCs. A one-move trainer AI (always SING).
 - **Decide:** **how many NPCs per town go to sleep** (default 3–4 near the PC); **does it keep coming back after you have it?** (Default: no.)
 - **Needs from you:** nothing.
+- *Built (line 4k): JIGGLYPUFF is in one town a day by day of the week (SUNDAY VIRIDIAN, MONDAY PEWTER, TUESDAY CERULEAN, WEDNESDAY VERMILION, THURSDAY LAVENDER, FRIDAY CELADON, SATURDAY FUCHSIA), by day, near the POKéMON CENTER where the screen has room (CERULEAN's is north of town). The song is the test, not a battle: a lead with INSOMNIA, VITAL SPIRIT or SWEET VEIL, a CHESTO or LUM BERRY, or SLEEP TALK hears it all and the JIGGLYPUFF joins (SOOTHE BELL) with TM108; otherwise you fall asleep, wake up with a drawing on your face, and it's gone until tomorrow. The sleeping townspeople were cut: no town had sprite room for them by its POKéMON CENTER. It never comes back once it has joined.*
+
 
 ### K17. The EEVEE who won't evolve ⭐ (M)
 - **Where / who:** `CeladonCity_Apartments_*_hns` (CELADON MANSION); three brothers with VAPOREON, JOLTEON, FLAREON, the youngest with EEVEE.
@@ -267,6 +272,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** night objects, one trainer, a short scene. SAFARI rules: the stake-out happens after closing (WARDEN lets you in).
 - **Decide:** **can you catch a DRATINI from the family?** (Default: no; it's about protecting them. DRATINI stays in the fishing tables as now.)
 - **Needs from you:** nothing.
+- **Built (line 4f, Dec 12):** after K32, the WARDEN at FUCHSIA's SAFARI gate tells you about the net. At night he takes you in after closing: a warp to the BEACH's cove, with no SAFARI game. The poacher is VANCE, a FISHERMAN, scaled to your progress. The DRATINI and DRAGONAIR then surface there every night (they can't be caught).
 
 ### K19. Copycat's DITTO (S)
 - **Where / who:** `SaffronCity_CopyCatsHouse_2F_hns`, the COPYCAT's DITTO.
@@ -290,6 +296,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** a timer from frame counts (the step hook), checked at the far gate. **Hoenn's ROUTE 110 (H41) uses the same code.**
 - **Decide:** **target time** (to be tuned); **does running count** (no bike)? (Default: bike only.)
 - **Needs from you:** nothing.
+- *Built (line 4j): the gang is in both CYCLING ROAD gates on weekends. Their starter (ROUTE 16's gate) arms the clock; it starts when you ride out onto the road and stops when you ride into ROUTE 18's gate, where DUKE waits. The gates already make you ride, so the bike rule comes free. The clock is the play time, so battles on the way count. First target 60 s; after DUKE, a weekly target of 45, 50, 55 or 60 s and a prize (CARBOS, PP UP or STAR PIECE) once a week. **The 60 s was estimated from the road's length (about 220 tiles), not timed on a real ride: tune it after a playtest.***
+
 
 ### K22. Two schools, one street (S–M)
 - **Where / who:** `SaffronCity_FightingDojo_hns` (the KARATE KING), `SaffronCity_Gym_hns` students, `SaffronCity_DojoMaster_hoenn`.
@@ -306,6 +314,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** a night object on the water, a 3-night chain (daily flags).
 - **Decide:** **no catch** (default) or a catchable DRAGONITE at the end.
 - **Needs from you:** nothing.
+- **Built (line 4g, Dec 12):** HnS's ROUTE 25 house has BILL's GRANDPA, not BILL, so GRANDPA plays BILL's old recording. There's no speaker to fix: you get three nights of listening at the cape's tip (a bg event, one step a night), then a RED CARD from GRANDPA. The DRAGONITE stays off the cape at night afterwards.
 
 ### K24. The CLEFAIRY's ship (S)
 - **Where / who:** `MtMoon_Cave_hns`'s square, after the Monday dance; CLEFAIRY objects.
@@ -323,6 +332,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** follow code (KANGASKHAN baby), a timer, a sailor object.
 - **Decide:** the game has no month, so it can't be "December". **Use SEAFOAM's snow day** (default), or add a real-month check (more work).
 - **Needs from you:** nothing.
+- *Built (line 4h): she waits in SEAFOAM 1F (the B1F screens had no room) on ROUTE 20's fog day, the seafoam waters' special day. She takes your follower's place until the sailor in FUCHSIA's ROUTE 19 gate takes her home. The melting timer and the doll were left out: walking her across ROUTE 20 is the journey.*
 
 ### K26. BILL & LANETTE's link (M; ROUTE 25 + ROUTE 114)
 - **Where / who:** BILL, LANETTE in `Route114_LanettesHouse`.
@@ -364,6 +374,6 @@ Written the night he lost to RED for the third time, before he left. Each line i
 
 ### K31–K34. Small ones (S each)
 - **K31 The NUGGET BRIDGE reunion:** every SATURDAY the five bridge trainers (`Route24_hns`) line up again, back to back. The man at the end recruits for the FAN CLUB now. Weekly NUGGET. *Decide:* **SATURDAY.**
-- **K32 The WARDEN's teeth:** an homage. The WARDEN lost his teeth; the KANGASKHAN mother (from 2.0's baby) has them in her pouch. POWER BRACER.
-- **K33 The ROUTE 3 rockslide:** on ROUTE 3's rain day, a rockslide blocks MT. MOON's mouth. GYM LEADER BROCK's little brothers (his siblings, canon) clear it with GEODUDE; ROCK SMASH the last boulder. A HARD STONE and a WEAKNESS POLICY. *Note:* checks that this doesn't block the only way through on a day you need it (MT. MOON stays reachable from the other side).
+- **K32 The WARDEN's teeth:** an homage. The WARDEN lost his teeth; the KANGASKHAN mother (from 2.0's baby) has them in her pouch. POWER BRACER. *Built (line 4f): the WARDEN is the SAFARI gate's (the old STEVEN object); he mumbles until you bring the teeth back from the BRUSH area.*
+- **K33 The ROUTE 3 rockslide:** on ROUTE 3's rain day, a rockslide blocks MT. MOON's mouth. GYM LEADER BROCK's little brothers (his siblings, canon) clear it with GEODUDE; ROCK SMASH the last boulder. A HARD STONE and a WEAKNESS POLICY. *Note:* checks that this doesn't block the only way through on a day you need it (MT. MOON stays reachable from the other side). *Built (line 4g): ROUTE 3 has no weather cycle, so the rockslide appears once after PEWTER's GYM and stays until it's cleared. It blocks ROUTE 3's two-tile gap north; ROUTE 4 can still be reached from CERULEAN. The brothers are FORREST and TOMMY. Without ROCK SMASH, FORREST uses BROCK's spare ONIX.*
 - **K34 ERIKA's garden:** after JENNY's CELADON case, ERIKA wants the lot behind the GAME CORNER as a community garden. Ten signatures (CELADON and SAFFRON NPCs), three seeds (the CELADON florist, the SAFARI, CERULEAN's berry farmer). The lot becomes a garden with 4 berry trees. *Needs from you:* a yes on the garden's mockup (map change).

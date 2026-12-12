@@ -243,6 +243,7 @@
       "gym": "FuchsiaCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_JANINE_HNS", "story_flag": "0",
       "leader_script": "FuchsiaCity_Gym_EventScript_Janine",
       "beaten": "FLAG_DEFEATED_FUCHSIA_GYM", "guide": "FuchsiaCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_JANINE", "cameo": "FLAG_HIDE_ROUTE22_JANINE",
+      "chain": "HoennSeek_EventScript_JanineNinjas",
       "spot": {"map": "Route15_hns", "x": 36, "y": 14, "facing": "LEFT", "elevation": 3},
       "line": [
         "Fufufu! You spotted me! My disguise needs work.",
@@ -284,6 +285,7 @@
       "key": "BLAINE", "slot": 14, "part": "2.1-19",
       "gym": "SeafoamIslands_Gym_hns", "trainer": "OBJ_EVENT_GFX_BLAINE_HNS", "story_flag": "FLAG_HIDE_SEAFOAM_BLAINE",
       "beaten": "FLAG_DEFEATED_CINNABAR_ISLAND_GYM", "guide": "SeafomIslands2_EventScript_GymGuide", "dojo": "FLAG_HIDE_DOJO_BLAINE", "cameo": "FLAG_HIDE_CINNABAR_BLAINE",
+      "chain": "HoennSeek_EventScript_BlaineQuiz",
       "spot": {"map": "CinnabarIsland_PokemonCenter_hns", "x": 5, "y": 5, "facing": "DOWN", "elevation": 3},
       "line": [
         "Hah! {PLAYER}! Here's a quiz: where does a fire GYM LEADER go on a weekend off?",

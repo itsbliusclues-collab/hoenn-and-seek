@@ -29,8 +29,15 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Kanto 4c | Routes, third batch: K31 | built |
 | Kanto 4d | Routes, fourth batch: K11 | built |
 | Kanto 4e | K2 (ROCKET's leftovers, built after the letter's yes; stacked on 4d) | built |
-| Kanto 4 | Routes and side towns: K6, K7, K16, K18, K21, K23, K25, K32–K34 | |
-| Kanto 5 | CINNABAR: K3, K4, K5 | |
+| Kanto 4f | The SAFARI: K32, K18 | built |
+| Kanto 4g | Routes: K23, K33 | built |
+| Kanto 4h | Routes: K25 | built |
+| Kanto 4i | Routes: K6 | built |
+| Kanto 4j | Routes: K21 | built |
+| Kanto 4k | Routes: K16 | built |
+| Kanto 5a | CINNABAR: K3 | built |
+| Kanto 4 | Routes and side towns: K7, K34 (each needs a map mockup first) | |
+| Kanto 5 | CINNABAR: K4, K5 (K4 needs map mockups first) | |
 | Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
 
 ## How a story is built (groundwork)

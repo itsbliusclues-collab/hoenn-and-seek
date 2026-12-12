@@ -202,6 +202,91 @@
 #define FLAG_HOENN_LETTER_GIVEN         (HOENN_23_KANTO_FLAGS + 0x59) // you gave him the letter (unset + DONE: you tore it up)
 #define FLAG_HOENN_LETTER_DONE          (HOENN_23_KANTO_FLAGS + 0x5A) // the letter is settled; 2 STAR PIECES
 
+// K32: the WARDEN's teeth (FUCHSIA's SAFARI gate, the KANGASKHAN mother in the BRUSH area)
+#define FLAG_HOENN_TEETH_TOLD           (HOENN_23_KANTO_FLAGS + 0x5B) // the WARDEN lost his teeth
+#define FLAG_HOENN_TEETH_FOUND          (HOENN_23_KANTO_FLAGS + 0x5C) // the KANGASKHAN mother had them in her pouch
+#define FLAG_HOENN_TEETH_DONE           (HOENN_23_KANTO_FLAGS + 0x5D) // given back: POWER BRACER
+
+// K18: the legend of DRATINI (after K32; the SAFARI BEACH's cove at night)
+#define FLAG_HOENN_HIDE_DRATINI_POACHER (HOENN_23_KANTO_FLAGS + 0x5E) // the poacher at the cove (only during the stake-out)
+#define FLAG_HOENN_HIDE_DRATINI_FAMILY  (HOENN_23_KANTO_FLAGS + 0x5F) // the DRATINI and DRAGONAIR (the scene's end; then nights)
+#define VAR_HOENN_STORY_DRATINI         (HOENN_23_KANTO_VARS + 0x06)
+#define HOENN_DRATINI_NONE     0
+#define HOENN_DRATINI_TOLD     1 // the WARDEN told you about the net in the cove
+#define HOENN_DRATINI_STAKEOUT 2 // he let you in after closing (the cove scene plays on arrival)
+#define HOENN_DRATINI_DONE     3 // the poacher's gone; DRAGON SCALE, TM100
+
+// K23: the voice from the sea (BILL's GRANDPA, ROUTE 25's cape at night)
+#define FLAG_HOENN_HIDE_SEA_DRAGONITE   (HOENN_23_KANTO_FLAGS + 0x60) // the DRAGONITE off the cape (the third night, then nights)
+#define FLAG_HOENN_DAILY_DRAGONITE      (HOENN_23_KANTO_DAILY + 0x01) // listened at the cape tonight (one night a step)
+#define VAR_HOENN_STORY_DRAGONITE       (HOENN_23_KANTO_VARS + 0x07)
+#define HOENN_DRAGONITE_NONE     0
+#define HOENN_DRAGONITE_TOLD     1 // GRANDPA plays BILL's recording out to sea at night
+#define HOENN_DRAGONITE_NIGHT_1  2 // a cry answered
+#define HOENN_DRAGONITE_NIGHT_2  3 // a shape in the waves
+#define HOENN_DRAGONITE_SURFACED 4 // the third night: a DRAGONITE surfaced
+#define HOENN_DRAGONITE_DONE     5 // told GRANDPA: RED CARD
+
+// K33: the ROUTE 3 rockslide (MT. MOON's road north; GYM LEADER BROCK's little brothers)
+#define FLAG_HOENN_HIDE_ROCKSLIDE       (HOENN_23_KANTO_FLAGS + 0x61) // the two boulders, the brothers and their GEODUDE
+#define FLAG_HOENN_ROCKSLIDE_DONE       (HOENN_23_KANTO_FLAGS + 0x62) // cleared: HARD STONE, WEAKNESS POLICY
+
+// K25: JYNX's long way home (SEAFOAM on ROUTE 20's fog day -> FUCHSIA's ROUTE 19 gate)
+#define FLAG_HOENN_JYNX_FOLLOWING       (HOENN_23_KANTO_FLAGS + 0x63) // the JYNX walks behind you (in place of your lead's follower)
+#define FLAG_HOENN_HIDE_JYNX_SEAFOAM    (HOENN_23_KANTO_FLAGS + 0x64) // the stranded JYNX in SEAFOAM 1F (the fog day)
+#define FLAG_HOENN_HIDE_JYNX_SAILOR     (HOENN_23_KANTO_FLAGS + 0x65) // the VERMILION sailor in the ROUTE 19 gate (while she follows)
+#define FLAG_HOENN_JYNX_DONE            (HOENN_23_KANTO_FLAGS + 0x66) // she sailed north: RAZOR CLAW, TM117
+
+// K6: the hidden students (JANINE's five ninja students around FUCHSIA and ROUTE 15)
+#define FLAG_HOENN_NINJA_TOLD           (HOENN_23_KANTO_FLAGS + 0x67) // JANINE dared you to find them (her ROUTE 15 weekend spot)
+#define FLAG_HOENN_NINJA_DONE           (HOENN_23_KANTO_FLAGS + 0x68) // found all five the first time: TM107
+#define FLAG_HOENN_HIDE_NINJA_1         (HOENN_23_KANTO_FLAGS + 0x69) // the statue in FUCHSIA's garden
+#define FLAG_HOENN_HIDE_NINJA_2         (HOENN_23_KANTO_FLAGS + 0x6A) // the fisherman at the garden's pond
+#define FLAG_HOENN_HIDE_NINJA_3         (HOENN_23_KANTO_FLAGS + 0x6B) // the cardboard box with feet (ROUTE 15 west)
+#define FLAG_HOENN_HIDE_NINJA_4         (HOENN_23_KANTO_FLAGS + 0x6C) // the tree on the wrong tile (ROUTE 15 middle)
+#define FLAG_HOENN_HIDE_NINJA_5         (HOENN_23_KANTO_FLAGS + 0x6D) // the boulder that blinks (ROUTE 15 east)
+#define FLAG_HOENN_WEEKLY_NINJA_RESET   (HOENN_23_KANTO_WEEKLY + 0x04) // this week's students are back in hiding (count and trainer flags cleared)
+#define FLAG_HOENN_WEEKLY_NINJA_PRIZE   (HOENN_23_KANTO_WEEKLY + 0x05) // this week's prize from JANINE is given
+#define VAR_HOENN_STORY_NINJA           (HOENN_23_KANTO_VARS + 0x08) // students found this week, 0-5
+#define HOENN_NINJA_COUNT        5
+
+// K21: the CYCLING ROAD gang (a time trial from ROUTE 16's gate down ROUTE 17 to ROUTE 18's gate)
+#define FLAG_HOENN_HIDE_CYCLE_GANG      (HOENN_23_KANTO_FLAGS + 0x6E) // the gang in both CYCLING ROAD gates (weekends)
+#define FLAG_HOENN_CYCLE_ARMED          (HOENN_23_KANTO_FLAGS + 0x6F) // you took the challenge: the clock starts at the ROUTE 16 gate's road side
+#define FLAG_HOENN_CYCLE_RUNNING        (HOENN_23_KANTO_FLAGS + 0x70) // the clock is running
+#define FLAG_HOENN_CYCLE_DONE           (HOENN_23_KANTO_FLAGS + 0x71) // beat the target, then the leader: POWER WEIGHT
+#define FLAG_HOENN_WEEKLY_CYCLE_PRIZE   (HOENN_23_KANTO_WEEKLY + 0x06) // beat this week's target time
+#define VAR_HOENN_CYCLE_START           (HOENN_23_KANTO_VARS + 0x09) // play time at the start, in seconds (mod 32768)
+#define VAR_HOENN_CYCLE_START_VB        (HOENN_23_KANTO_VARS + 0x0A) // ...and its frame (0-59)
+#define VAR_HOENN_CYCLE_BEST            (HOENN_23_KANTO_VARS + 0x0B) // best time in tenths of a second (0 = none)
+#define HOENN_CYCLE_FIRST_TARGET 600 // tenths: one minute
+#define HOENN_CYCLE_GATE_NONE    0
+#define HOENN_CYCLE_GATE_START   1 // Gate_CeladonCity_Route16_hns
+#define HOENN_CYCLE_GATE_FINISH  2 // Gate_FuchsiaCity_Route18_hns
+
+// K16: the song of JIGGLYPUFF (a sulking singer visits one Kanto town a day, by weekday from SUNDAY)
+#define FLAG_HOENN_HIDE_PUFF_VIRIDIAN  (HOENN_23_KANTO_FLAGS + 0x72) // the JIGGLYPUFF in VIRIDIAN (its day)
+#define FLAG_HOENN_HIDE_PUFF_PEWTER    (HOENN_23_KANTO_FLAGS + 0x73) // the JIGGLYPUFF in PEWTER (its day)
+#define FLAG_HOENN_HIDE_PUFF_CERULEAN  (HOENN_23_KANTO_FLAGS + 0x74) // the JIGGLYPUFF in CERULEAN (its day)
+#define FLAG_HOENN_HIDE_PUFF_VERMILION (HOENN_23_KANTO_FLAGS + 0x75) // the JIGGLYPUFF in VERMILION (its day)
+#define FLAG_HOENN_HIDE_PUFF_LAVENDER  (HOENN_23_KANTO_FLAGS + 0x76) // the JIGGLYPUFF in LAVENDER (its day)
+#define FLAG_HOENN_HIDE_PUFF_CELADON   (HOENN_23_KANTO_FLAGS + 0x77) // the JIGGLYPUFF in CELADON (its day)
+#define FLAG_HOENN_HIDE_PUFF_FUCHSIA   (HOENN_23_KANTO_FLAGS + 0x78) // the JIGGLYPUFF in FUCHSIA (its day)
+#define FLAG_HOENN_PUFF_HEARD         (HOENN_23_KANTO_FLAGS + 0x79) // heard its song (the journal's heard flag)
+#define FLAG_HOENN_PUFF_DONE          (HOENN_23_KANTO_FLAGS + 0x7A) // someone stayed awake for the whole song: it joined, TM108
+#define FLAG_HOENN_DAILY_PUFF_SANG    (HOENN_23_KANTO_DAILY + 0x02) // it sang you to sleep today and moved on
+
+// K3: BLAINE's lost quiz (five riddles around CINNABAR, ROUTE 20, SEAFOAM and ROUTE 21)
+#define VAR_HOENN_STORY_QUIZ            (HOENN_23_KANTO_VARS + 0x0C)
+#define HOENN_QUIZ_NONE      0
+#define HOENN_QUIZ_RIDDLE_1  1 // BLAINE's first riddle: the crater (CINNABAR)
+#define HOENN_QUIZ_RIDDLE_2  2 // scroll 1 found: the islet's east side (ROUTE 20)
+#define HOENN_QUIZ_RIDDLE_3  3 // scroll 2 found: where the ice meets the sea (SEAFOAM 1F)
+#define HOENN_QUIZ_RIDDLE_4  4 // scroll 3 found: the grass on the water (ROUTE 21)
+#define HOENN_QUIZ_RIDDLE_5  5 // scroll 4 found: no place: ask CINNABAR's NURSE
+#define HOENN_QUIZ_BOOK      6 // the NURSE gave back the book
+#define HOENN_QUIZ_DONE      7 // BLAINE: MAGMARIZER (and he sells them on weekends)
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 
