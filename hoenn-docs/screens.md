@@ -125,6 +125,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
 | CeladonCity_hns | 11 | 9 | 520 | (16, 18), (33, 15) |
+| SaffronCity_hns | 11 | 9 | 548 | (24, 31), (24, 31) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | 160 | (8, 2), (8, 2) |
 | AzaleaTown_hns | 9 | 9 | 528 | (17, 14), (17, 16) |
@@ -135,7 +136,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewSinjoh_House4_hns | 9 | 9 | 336 | (12, 4), (12, 4) |
 | Route15_hns | 9 | 9 | 432 | (38, 5), (38, 5) |
 | UnionRoom_hns | 9 | 9 | 144 | (2, 2), (2, 2) |
-| CeruleanCity_hns | 13 | 8 | 408 | (20, 26), (27, 32) |
 | CinnabarIsland_hns | 6 | 6 | 640 | (49, 16), (49, 16) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
 | PalletTown_hns | 8 | 8 | 608 | (9, 12), (9, 12) |
