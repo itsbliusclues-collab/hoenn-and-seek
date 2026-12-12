@@ -1272,3 +1272,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 3: ROCKET's leftovers (Dec 12; `2.3-stories/kanto.md` K1)
 
 - [ ] **The unopened safe (K1):** after all of JENNY's KANTO cases and the EARTH BADGE, JENNY in VIRIDIAN tells you about a safe in BLUE's GYM. The loose panel left of the leader's platform is locked until you have three numbers: the GYM's statue, SILPH CO.'s receptionist, the glass of the GAME CORNER's prize counter. Then it opens: AMULET COIN + TM115 NASTY PLOT, a letter to GIOVANNI's son and the PROJECT: ARMOR page. JENNY's line changes. Before the badge, JENNY says nothing about it.
+
+## 2.3 stories, Kanto line 4a: routes, first batch (Dec 12; `2.3-stories/kanto.md` K13, K14, K15)
+
+- [ ] **Lost in the cave (K14):** a mother in PEWTER (the house with the NIDORAN) asks you to find her daughter. Halfway through DIGLETT'S CAVE the girl is stuck behind a DUGTRIO: talk to her, battle it (catchable). She meets you in VERMILION's POKéMON CENTER: TM106 SUPER FANG. Then she's home in PEWTER.
+- [ ] **Off the rails (K13):** once the MAGNET TRAIN runs, SAFFRON station's engineer talks about the stops. Check SAFFRON's right ticket gate, then GOLDENROD's, then SAFFRON's again: a PORYGON battle (holding an UP-GRADE, catchable).
+- [ ] **DIGLETT's last stand (K15):** ROUTE 11's ENGINEER (the foreman) asks who's wrecking his machines. A DIGLETT in the cave's tunnel shows you; PEWTER MUSEUM's receptionist lends the cave map; the foreman reroutes: ROCKY HELMET + SOFT SAND.
+- [ ] **ROUTE 12:** the two fishermen, a TENTACRUEL and the fishing sign are on the pier again (they'd been pushed off the map).

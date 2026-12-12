@@ -24,7 +24,8 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Kanto 1 | CELADON/SAFFRON: K17, K19, K20, K22 | built (PR after #286) |
 | Kanto 2 | LAVENDER: K8, K9, K10 | built (PR after Kanto 1) |
 | Kanto 3 | ROCKET's leftovers: K1, K2 (K7 moved to Kanto 4: it needs K6 first) | K1 built; K2 waits on Brock's read of the letter |
-| Kanto 4 | Routes and side towns: K6, K7, K11–K16, K18, K21, K23–K25, K31–K34 | |
+| Kanto 4a | Routes, first batch: K13, K14, K15, ROUTE 12 fix | built |
+| Kanto 4 | Routes and side towns: K6, K7, K11, K12, K16, K18, K21, K23–K25, K31–K34 | |
 | Kanto 5 | CINNABAR: K3, K4, K5 | |
 | Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
 
