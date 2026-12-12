@@ -9,4 +9,4 @@ SaffronCity_TrainStaff_2F_hoenn_EventScript_Npc0::
 	end
 
 SaffronCity_TrainStaff_2F_hoenn_Text_Npc0:
-	.string "My husband drives the MAGNET\nTRAIN. He fixes everything in this\lflat with a magnet.\pThe fridge, the clock, the door...\nIt all hums a little.$"
+	.string "My husband drives the MAGNET\nTRAIN. He fixes everything in this\lflat with a magnet.\pThe fridge, the clock, the door…\nIt all hums a little.$"

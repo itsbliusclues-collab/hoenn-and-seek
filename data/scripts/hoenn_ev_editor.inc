@@ -332,7 +332,7 @@ HoennSeek_Text_CallMediums:
 	.string "It only works once a POKéMON is\n"
 	.string "fully trained, though.\p"
 	.string "And the KANTO GYM LEADERS heard a\n"
-	.string "JOHTO champion was coming.\p"
+	.string "JOHTO CHAMPION was coming.\p"
 	.string "They've trained their teams hard\n"
 	.string "and given them held items.\l"
 	.string "Be ready!$"

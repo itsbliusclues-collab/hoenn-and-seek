@@ -263,7 +263,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "Wherever VENUSAUR goes, the little ones go too."
+      "line": "The BULBASAUR follow IVYSAUR. VENUSAUR soaks up the sun nearby."
     },
     {
       "key": "BULBASAUR_HERACROSS_AND_PINSIR_HERACROSS",
@@ -289,7 +289,7 @@
           "behaviour": "faceoff"
         }
       ],
-      "line": "These two aren't about to back down."
+      "line": "HERACROSS and PINSIR aren't about to back down."
     },
     {
       "key": "CATERPIE_LEDYBA_METAPOD",
@@ -338,7 +338,7 @@
           41
         ]
       ],
-      "line": "BUTTERFREE keeps looking back to check nobody's been left behind."
+      "line": "CATERPIE follows METAPOD very slowly. BUTTERFREE flutters above."
     },
     {
       "key": "CATERPIE_LEDYBA_LEDYBA",
@@ -392,7 +392,7 @@
           42
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "LEDYBA and LEDIAN flutter from branch to branch."
     },
     {
       "key": "WEEDLE_VENONAT_KAKUNA",
@@ -423,7 +423,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with BEEDRILL in front."
+      "line": "WEEDLE inches after KAKUNA. BEEDRILL buzzes nearby."
     },
     {
       "key": "WEEDLE_VENONAT_VENOMOTH",
@@ -455,7 +455,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "VENOMOTH leads the way. The little ones do their best to keep up."
+      "line": "The VENONAT follow VENOMOTH, eyes shining in the dark."
     },
     {
       "key": "ODDISH_LEAFEON_GLOOM",
@@ -494,7 +494,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "Wherever VILEPLUME goes, the little ones go too."
+      "line": "ODDISH and GLOOM wander through the leaves. VILEPLUME and BELLOSSOM rest nearby."
     },
     {
       "key": "ODDISH_LEAFEON_LEAFEON",
@@ -517,7 +517,7 @@
           "count": 2
         }
       ],
-      "line": "LEAFEON is nibbling at the grass, quite at ease."
+      "line": "The LEAFEON nibble at the grass, quite at ease."
     },
     {
       "key": "BELLSPROUT_SPINARAK_WEEPINBELL",
@@ -548,7 +548,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "VICTREEBEL keeps looking back to check nobody's been left behind."
+      "line": "BELLSPROUT sways after WEEPINBELL. VICTREEBEL waits nearby."
     },
     {
       "key": "BELLSPROUT_SPINARAK_ARIADOS",
@@ -580,7 +580,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with ARIADOS in front."
+      "line": "The SPINARAK creep after ARIADOS, trailing silk."
     },
     {
       "key": "TANGELA_TREECKO_TANGROWTH",
@@ -607,7 +607,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "TANGROWTH leads the way. The little ones do their best to keep up."
+      "line": "TANGROWTH lumbers along. A TANGELA follows in its tangle."
     },
     {
       "key": "TANGELA_TREECKO_GROVYLE",
@@ -643,7 +643,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "Wherever SCEPTILE goes, the little ones go too."
+      "line": "The TREECKO follow GROVYLE through the leaves. SCEPTILE keeps watch."
     },
     {
       "key": "SCYTHER_WURMPLE_SCYTHER",
@@ -687,7 +687,7 @@
           60
         ]
       ],
-      "line": "SCIZOR watches from up high, ready to take off."
+      "line": "SCYTHER darts between the trees. SCIZOR prowls below."
     },
     {
       "key": "SCYTHER_WURMPLE_SILCOON",
@@ -741,7 +741,7 @@
           60
         ]
       ],
-      "line": "BEAUTIFLY keeps looking back to check nobody's been left behind."
+      "line": "The WURMPLE crawl after SILCOON. BEAUTIFLY flutters above."
     },
     {
       "key": "CHIKORITA_CASCOON_BAYLEEF",
@@ -776,7 +776,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "A family out for a walk, with MEGANIUM in front."
+      "line": "CHIKORITA trots after BAYLEEF. MEGANIUM's scent fills the air."
     },
     {
       "key": "CHIKORITA_CASCOON_CASCOON",
@@ -803,7 +803,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "DUSTOX pads about, curious about everything."
+      "line": "The CASCOON shuffle about. DUSTOX flutters close by."
     },
     {
       "key": "HOPPIP_SUNKERN_HOPPIP",
@@ -855,7 +855,7 @@
           35
         ]
       ],
-      "line": "The flock never stays in one place for long."
+      "line": "HOPPIP, SKIPLOOM and JUMPLUFF ride the breeze from tree to tree."
     },
     {
       "key": "HOPPIP_SUNKERN_SUNFLORA",
@@ -887,7 +887,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "SUNFLORA leads the way. The little ones do their best to keep up."
+      "line": "The SUNKERN follow SUNFLORA from one sunny spot to the next."
     },
     {
       "key": "PINECO_SEEDOT_FORRETRESS",
@@ -914,7 +914,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "Wherever FORRETRESS goes, the little ones go too."
+      "line": "FORRETRESS rolls along with a PINECO close behind."
     },
     {
       "key": "PINECO_SEEDOT_NUZLEAF",
@@ -950,7 +950,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "SHIFTRY keeps looking back to check nobody's been left behind."
+      "line": "The SEEDOT follow NUZLEAF. SHIFTRY watches from the trees."
     },
     {
       "key": "TEDDIURSA_SHROOMISH_URSARING",
@@ -981,7 +981,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "A family out for a walk, with URSARING in front."
+      "line": "A TEDDIURSA follows URSARING, sniffing for honey."
     },
     {
       "key": "TEDDIURSA_SHROOMISH_BRELOOM",
@@ -1013,7 +1013,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "BRELOOM leads the way. The little ones do their best to keep up."
+      "line": "The SHROOMISH hop after BRELOOM, puffing spores."
     },
     {
       "key": "STANTLER_GULPIN_STANTLER",
@@ -1036,7 +1036,7 @@
           "count": 2
         }
       ],
-      "line": "STANTLER doesn't seem to mind you at all."
+      "line": "The STANTLER graze. They don't seem to mind you at all."
     },
     {
       "key": "STANTLER_GULPIN_SWALOT",
@@ -1068,7 +1068,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever SWALOT goes, the little ones go too."
+      "line": "The GULPIN waddle after SWALOT, swallowing anything they find."
     },
     {
       "key": "POOCHYENA_SLAKOTH_MIGHTYENA",
@@ -1095,7 +1095,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "MIGHTYENA keeps looking back to check nobody's been left behind."
+      "line": "MIGHTYENA prowls the forest with a POOCHYENA at its heels."
     },
     {
       "key": "POOCHYENA_SLAKOTH_SLAKOTH",
@@ -1127,7 +1127,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "SLAKING is fast asleep. Best not to wake it."
+      "line": "SLAKING and the SLAKOTH are fast asleep. VIGOROTH can't sit still."
     },
     {
       "key": "TROPIUS_BUDEW_TROPIUS",
@@ -1168,7 +1168,7 @@
           38
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "The TROPIUS flap slowly from tree to tree."
     },
     {
       "key": "TROPIUS_BUDEW_ROSELIA",
@@ -1204,7 +1204,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "A family out for a walk, with ROSERADE in front."
+      "line": "The BUDEW follow ROSELIA. ROSERADE fills the air with perfume."
     }
   ]
 }

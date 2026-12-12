@@ -23,7 +23,7 @@ EcruteakCity_DanceTeacher_hoenn_Text_Npc0:
 	.string "I taught the KIMONO GIRLS of the\nDANCE THEATER, every one of them.\pA dance is like a battle. Every\nstep must flow into the next!$"
 
 EcruteakCity_DanceTeacher_hoenn_Text_Npc1:
-	.string "One, two, turn... Oh! You\nsurprised me.\pI'm practicing for my first show\nat the DANCE THEATER.$"
+	.string "One, two, turn… Oh! You\nsurprised me.\pI'm practicing for my first show\nat the DANCE THEATER.$"
 
 EcruteakCity_DanceTeacher_hoenn_Text_Npc2:
 	.string "Our teacher says EEVEE dance\nbetter than any of us. I think\lshe's right!$"

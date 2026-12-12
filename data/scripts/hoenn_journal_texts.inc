@@ -53,7 +53,7 @@ HoennSeek_Text_JournalLaprasSongTitle::
 	.string "LAPRAS's song$"
 
 HoennSeek_Text_JournalLaprasSongRumor::
-	.string "Every Friday, a LAPRAS is said to\nsing deep down in UNION CAVE.$"
+	.string "Every FRIDAY, a LAPRAS is said to\nsing deep down in UNION CAVE.$"
 
 HoennSeek_Text_JournalLaprasSongFoundText::
 	.string "The LAPRAS of UNION CAVE. Its song\ncarried through the whole cave.$"
@@ -221,7 +221,7 @@ HoennSeek_Text_JournalAmpharosRescueRumor::
 	.string "AMPHY won't settle at night. It\nstands at the top of the\lLIGHTHOUSE, watching a second\llight out at sea.$"
 
 HoennSeek_Text_JournalAmpharosRescueFoundText::
-	.string "A second AMPHAROS, stranded on a\nsea rock off ROUTE 40. Three\lberries won it over, and it rode\lhome with you.$"
+	.string "A second AMPHAROS, stranded on a\nsea rock off ROUTE 40. Three\lBERRIES won it over, and it rode\lhome with you.$"
 
 HoennSeek_Text_JournalAmpharosRescueWhen::
 	.string "At night.$"
@@ -293,7 +293,7 @@ HoennSeek_Text_JournalCelebiOfferingsRumor::
 	.string "The ILEX FOREST shrine has three\nempty dishes. Something grown in\lthree forests might fill them.$"
 
 HoennSeek_Text_JournalCelebiOfferingsFoundText::
-	.string "Berries grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
+	.string "BERRIES grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
 
 HoennSeek_Text_JournalCelebiOfferingsStep1::
 	.string "Berries planted in the soil of:\n{STR_VAR_2}. Come\lback the next day to see\lwhat grew.$"
@@ -404,7 +404,7 @@ HoennSeek_Text_JournalLeaderFalknerTitle::
 	.string "FALKNER off duty$"
 
 HoennSeek_Text_JournalLeaderFalknerRumor::
-	.string "Once you've beaten them, FALKNER\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, FALKNER\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderFalknerFoundText::
 	.string "FALKNER on weekends: on the beach\nat CHERRYGROVE CITY, watching the\lsea birds ride the wind.$"
@@ -419,7 +419,7 @@ HoennSeek_Text_JournalLeaderBugsyTitle::
 	.string "BUGSY off duty$"
 
 HoennSeek_Text_JournalLeaderBugsyRumor::
-	.string "Once you've beaten them, BUGSY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, BUGSY spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderBugsyFoundText::
 	.string "BUGSY on weekends: in the NATIONAL\nPARK's long grass, filling\lanother notebook.$"
@@ -434,7 +434,7 @@ HoennSeek_Text_JournalLeaderWhitneyTitle::
 	.string "WHITNEY off duty$"
 
 HoennSeek_Text_JournalLeaderWhitneyRumor::
-	.string "Once you've beaten them, WHITNEY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, WHITNEY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderWhitneyFoundText::
 	.string "WHITNEY on weekends: at MOOMOO\nFARM on ROUTE 39, helping out with\lthe MILTANK.$"
@@ -449,7 +449,7 @@ HoennSeek_Text_JournalLeaderMortyTitle::
 	.string "MORTY off duty$"
 
 HoennSeek_Text_JournalLeaderMortyRumor::
-	.string "Once you've beaten them, MORTY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, MORTY spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderMortyFoundText::
 	.string "MORTY on weekends: at ECRUTEAK's\nDANCE THEATER, watching the KIMONO\lGIRLS. Studying, he says.$"
@@ -464,7 +464,7 @@ HoennSeek_Text_JournalLeaderChuckTitle::
 	.string "CHUCK off duty$"
 
 HoennSeek_Text_JournalLeaderChuckRumor::
-	.string "Once you've beaten them, CHUCK\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. Nobody at the GYM\lsays where.$"
+	.string "After losing to you, CHUCK spends\nSATURDAYS and SUNDAYS away from\lthe GYM. Nobody at the GYM\lsays where.$"
 
 HoennSeek_Text_JournalLeaderChuckFoundText::
 	.string "CHUCK on weekends: inside MT.\nMORTAR, training by the pools past\lthe middle entrance.$"
@@ -479,7 +479,7 @@ HoennSeek_Text_JournalLeaderJasmineTitle::
 	.string "JASMINE off duty$"
 
 HoennSeek_Text_JournalLeaderJasmineRumor::
-	.string "Once you've beaten them, JASMINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, JASMINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderJasmineFoundText::
 	.string "JASMINE on weekends: on the quiet\nbeach on ROUTE 40, just west\lof OLIVINE.$"
@@ -494,7 +494,7 @@ HoennSeek_Text_JournalLeaderPryceTitle::
 	.string "PRYCE off duty$"
 
 HoennSeek_Text_JournalLeaderPryceRumor::
-	.string "Once you've beaten them, PRYCE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, PRYCE spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderPryceFoundText::
 	.string "PRYCE on weekends: by the pond on\nROUTE 44, where he's gone for\lfifty years.$"
@@ -509,7 +509,7 @@ HoennSeek_Text_JournalLeaderClairTitle::
 	.string "CLAIR off duty$"
 
 HoennSeek_Text_JournalLeaderClairRumor::
-	.string "Once you've beaten them, CLAIR\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, CLAIR spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderClairFoundText::
 	.string "CLAIR on weekends: on the east\nshore of the LAKE OF RAGE, hunting\lfor dragons.$"
@@ -524,7 +524,7 @@ HoennSeek_Text_JournalFestivalMarketTitle::
 	.string "GOLDENROD's market$"
 
 HoennSeek_Text_JournalFestivalMarketRumor::
-	.string "On SATURDAYS and SUNDAYS a\ntravelling merchant sets up a\lstall outside GOLDENROD's DEPT.\lSTORE, from morning until 6 PM.$"
+	.string "On SATURDAYS and SUNDAYS a\ntraveling merchant sets up a stall\loutside GOLDENROD's DEPT. STORE,\lfrom morning until 6 PM.$"
 
 HoennSeek_Text_JournalFestivalMarketFoundText::
 	.string "A merchant who sells what no shop\nin JOHTO does: lenses, bells, and\ltreats from far away.$"
@@ -533,7 +533,7 @@ HoennSeek_Text_JournalFestivalMarketWhen::
 	.string "Outside the DEPT. STORE until\n6 PM.$"
 
 HoennSeek_Text_JournalFestivalDanceHint::
-	.string "A Friday dance?$"
+	.string "A FRIDAY dance?$"
 
 HoennSeek_Text_JournalFestivalDanceTitle::
 	.string "ECRUTEAK's dance$"
@@ -569,7 +569,7 @@ HoennSeek_Text_JournalWhitneyWeekendsStep2::
 	.string "2 of 4 weekends with WHITNEY done.\nOn another weekend, look for\lWHITNEY at GOLDENROD's\lRADIO TOWER.$"
 
 HoennSeek_Text_JournalWhitneyWeekendsStep3::
-	.string "3 of 4 weekends with WHITNEY done.\nOne left: she will be back at\lROUTE 39 on a weekend.$"
+	.string "3 of 4 weekends with WHITNEY done.\nOne left: she will be back at\lMOOMOO FARM on a weekend.$"
 
 HoennSeek_Text_JournalMortyWeekendsHint::
 	.string "MORTY's new dance?$"
@@ -752,7 +752,7 @@ HoennSeek_Text_JournalJennyShadowsRumor::
 	.string "In LAVENDER, people's shadows grin\nat them at night. OFFICER JENNY\ldoesn't think it's ROCKET\lthis time.$"
 
 HoennSeek_Text_JournalJennyShadowsFoundText::
-	.string "A GENGAR with a sense of humour.\nMR. FUJI laughed for a\lfull minute.$"
+	.string "A GENGAR with a sense of humor.\nMR. FUJI laughed for a\lfull minute.$"
 
 HoennSeek_Text_JournalJennyShadowsStep1::
 	.string "The grinning shadow was a GENGAR,\nand it's with you now. Tell\lOFFICER JENNY in LAVENDER.$"
@@ -779,7 +779,7 @@ HoennSeek_Text_JournalBulbasaurGardenTitle::
 	.string "BULBASAUR's garden$"
 
 HoennSeek_Text_JournalBulbasaurGardenRumor::
-	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape.$"
+	.string "BILL's grandpa says BULBASAUR meet\nin a garden behind his house. In\lthe morning, slip through the\ltrees above the cape's overlook.$"
 
 HoennSeek_Text_JournalBulbasaurGardenFoundText::
 	.string "The runt of the garden's\nBULBASAUR. A BERRY, a PROTEIN and\la MIRACLE SEED later, it came\lalong with you.$"
@@ -794,7 +794,7 @@ HoennSeek_Text_JournalBulbasaurGardenStep2::
 	.string "The runt ate your BERRY. Next it\nneeds strength: a PROTEIN, sold at\lGOLDENROD's DEPT. STORE. One gift\la morning.$"
 
 HoennSeek_Text_JournalBulbasaurGardenStep3::
-	.string "The runt is getting strong! Last,\nit wants a MIRACLE SEED.\lVIRIDIAN's herbalist gives one\laway on Saturdays.$"
+	.string "The runt is getting strong! Last,\nit wants a MIRACLE SEED.\lVIRIDIAN's herbalist gives one\laway on SATURDAYS.$"
 
 HoennSeek_Text_JournalBulbasaurGardenStep4::
 	.string "The runt trusts you now. Make room\nin your party and talk to it in\lthe garden.$"
@@ -949,6 +949,33 @@ HoennSeek_Text_JournalTangelaVinesFoundText::
 HoennSeek_Text_JournalTangelaVinesWhen::
 	.string "In the morning.$"
 
+HoennSeek_Text_JournalFossilDigHint::
+	.string "Cornered at a dig?$"
+
+HoennSeek_Text_JournalFossilDigTitle::
+	.string "The MT. MOON dig$"
+
+HoennSeek_Text_JournalFossilDigRumor::
+	.string "The PEWTER MUSEUM's scientist at\nMT. MOON is cornered by GEODUDE at\lhis dig, in the cave's north end.$"
+
+HoennSeek_Text_JournalFossilDigFoundText::
+	.string "A dig at MT. MOON, saved from\nGEODUDE. A HELIX, a DOME and the\lMUSEUM's OLD AMBER, for the RUINS\lOF ALPH lab to revive.$"
+
+HoennSeek_Text_JournalFossilDigStep1::
+	.string "You've chased off {STR_VAR_1} of the\n3 GEODUDE around the MT. MOON\ldig's scientist. Still there: the\lones {STR_VAR_3} of him.$"
+
+HoennSeek_Text_JournalFossilDigStep2::
+	.string "The GEODUDE are gone. Talk to the\nscientist at the MT. MOON dig.$"
+
+HoennSeek_Text_JournalFossilDigStep3::
+	.string "The dig's scientist gave you a\nFOSSIL and will have the other one\lout by tomorrow. The PEWTER MUSEUM\lwants to thank you too.$"
+
+HoennSeek_Text_JournalFossilDigStep4::
+	.string "The PEWTER MUSEUM gave you its OLD\nAMBER. The other MT. MOON FOSSIL\lshould be dug out by now.$"
+
+HoennSeek_Text_JournalFossilDigStep5::
+	.string "Both MT. MOON FOSSILS are yours.\nThe PEWTER MUSEUM's scientist\lstill wants to thank you.$"
+
 HoennSeek_Text_JournalKangaBabyHint::
 	.string "A lost baby?$"
 
@@ -974,7 +1001,7 @@ HoennSeek_Text_JournalTaurosStampedeTitle::
 	.string "TAUROS stampede$"
 
 HoennSeek_Text_JournalTaurosStampedeRumor::
-	.string "Monday mornings, a herd of TAUROS\ncharges back and forth up in the\lSAFARI ZONE's highland.$"
+	.string "MONDAY mornings, a herd of TAUROS\ncharges back and forth up in the\lSAFARI ZONE's highland.$"
 
 HoennSeek_Text_JournalTaurosStampedeFoundText::
 	.string "Through the stampede to the lead\nbull, a TAUROS from\lfar-off PALDEA.$"
@@ -1055,7 +1082,7 @@ HoennSeek_Text_JournalCelebiMemoryHint::
 	.string "A road remembered?$"
 
 HoennSeek_Text_JournalCelebiMemoryTitle::
-	.string "Celebi's memory$"
+	.string "CELEBI's memory$"
 
 HoennSeek_Text_JournalCelebiMemoryRumor::
 	.string "Walk ROUTE 22 with CELEBI\nfollowing you, healthy and happy.\lIt remembers that road, and a boy\lwho stood on it with his father.$"
@@ -1094,7 +1121,7 @@ HoennSeek_Text_JournalBrockWeekendsRumor::
 	.string "BROCK spends his weekends at the\nPEWTER MUSEUM. Talk to him there:\lhe has something on his mind, and\lit takes a few weekends to tell.$"
 
 HoennSeek_Text_JournalBrockWeekendsFoundText::
-	.string "BROCK's breeder dream: MT. MOON,\nthe DAY CARE, and an ONIX DOLL\lfrom his family.$"
+	.string "BROCK's breeder dream: MT. MOON,\nthe DAY-CARE, and an ONIX DOLL\lfrom his family.$"
 
 HoennSeek_Text_JournalBrockWeekendsWhen::
 	.string "All day.$"
@@ -1115,10 +1142,10 @@ HoennSeek_Text_JournalMistyWeekendsTitle::
 	.string "MISTY's water show$"
 
 HoennSeek_Text_JournalMistyWeekendsRumor::
-	.string "MISTY swims to the SEAFOAM ISLANDS\nevery weekend. She's planning\lsomething new for her gym's water\lshow, and she could use some help.$"
+	.string "MISTY swims to the SEAFOAM ISLANDS\nevery weekend. She's planning\lsomething new for her GYM's water\lshow, and she could use some help.$"
 
 HoennSeek_Text_JournalMistyWeekendsFoundText::
-	.string "MISTY's new finale: the SEAFOAM\ncurrent, a rehearsal in her gym,\land a STARMIE DOLL from\lher sisters.$"
+	.string "MISTY's new finale: the SEAFOAM\ncurrent, a rehearsal in her GYM,\land a STARMIE DOLL from\lher sisters.$"
 
 HoennSeek_Text_JournalMistyWeekendsWhen::
 	.string "All day.$"
@@ -1199,7 +1226,7 @@ HoennSeek_Text_JournalLeaderBrockTitle::
 	.string "BROCK off duty$"
 
 HoennSeek_Text_JournalLeaderBrockRumor::
-	.string "Once you've beaten them, BROCK\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, BROCK spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderBrockFoundText::
 	.string "BROCK on weekends: at the PEWTER\nMUSEUM, staring at the fossils.$"
@@ -1214,7 +1241,7 @@ HoennSeek_Text_JournalLeaderMistyTitle::
 	.string "MISTY off duty$"
 
 HoennSeek_Text_JournalLeaderMistyRumor::
-	.string "Once you've beaten them, MISTY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, MISTY spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderMistyFoundText::
 	.string "MISTY on weekends: on the ROUTE 20\nbeach, after swimming out toward\lthe SEAFOAM ISLANDS.$"
@@ -1229,7 +1256,7 @@ HoennSeek_Text_JournalLeaderSurgeTitle::
 	.string "LT. SURGE off duty$"
 
 HoennSeek_Text_JournalLeaderSurgeRumor::
-	.string "Once you've beaten them, LT. SURGE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, LT. SURGE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderSurgeFoundText::
 	.string "LT. SURGE on weekends: on the\nVERMILION docks, watching the\lships come in.$"
@@ -1244,7 +1271,7 @@ HoennSeek_Text_JournalLeaderErikaTitle::
 	.string "ERIKA off duty$"
 
 HoennSeek_Text_JournalLeaderErikaRumor::
-	.string "Once you've beaten them, ERIKA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. Nobody at the GYM\lsays where.$"
+	.string "After losing to you, ERIKA spends\nSATURDAYS and SUNDAYS away from\lthe GYM. Nobody at the GYM\lsays where.$"
 
 HoennSeek_Text_JournalLeaderErikaFoundText::
 	.string "ERIKA on weekends: in PALLET TOWN,\namong the flowers.$"
@@ -1259,7 +1286,7 @@ HoennSeek_Text_JournalLeaderJanineTitle::
 	.string "JANINE off duty$"
 
 HoennSeek_Text_JournalLeaderJanineRumor::
-	.string "Once you've beaten them, JANINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, JANINE spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderJanineFoundText::
 	.string "JANINE on weekends: training on\nROUTE 15, east of FUCHSIA CITY.$"
@@ -1274,7 +1301,7 @@ HoennSeek_Text_JournalLeaderSabrinaTitle::
 	.string "SABRINA off duty$"
 
 HoennSeek_Text_JournalLeaderSabrinaRumor::
-	.string "Once you've beaten them, SABRINA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, SABRINA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderSabrinaFoundText::
 	.string "SABRINA on weekends: at the SOUL\nHOUSE in LAVENDER TOWN.$"
@@ -1289,7 +1316,7 @@ HoennSeek_Text_JournalLeaderBlaineTitle::
 	.string "BLAINE off duty$"
 
 HoennSeek_Text_JournalLeaderBlaineRumor::
-	.string "Once you've beaten them, BLAINE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, BLAINE spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderBlaineFoundText::
 	.string "BLAINE on weekends: at home on\nCINNABAR ISLAND, in the\lPOKéMON CENTER.$"
@@ -1304,7 +1331,7 @@ HoennSeek_Text_JournalLeaderBlueTitle::
 	.string "BLUE off duty$"
 
 HoennSeek_Text_JournalLeaderBlueRumor::
-	.string "Once you've beaten them, BLUE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, BLUE spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderBlueFoundText::
 	.string "BLUE on weekends: on ROUTE 22, on\nthe way to the LEAGUE.$"
@@ -1397,7 +1424,7 @@ HoennSeek_Text_JournalTwoSchoolsStep3::
 	.string "You beat both sides. The KARATE\nKING and SABRINA want to talk at\lthe DOJO MASTER's house, near the\lPOKéMON CENTER.$"
 
 HoennSeek_Text_JournalFujiFamiliesHint::
-	.string "Sunday visitors?$"
+	.string "SUNDAY visitors?$"
 
 HoennSeek_Text_JournalFujiFamiliesTitle::
 	.string "Homes for everyone$"
@@ -1895,13 +1922,13 @@ HoennSeek_Text_JournalFeebasPondWhen::
 	.string "From 6 PM until dawn.$"
 
 HoennSeek_Text_JournalZangooseFeudHint::
-	.string "A Sunday fight?$"
+	.string "A SUNDAY fight?$"
 
 HoennSeek_Text_JournalZangooseFeudTitle::
 	.string "The island feud$"
 
 HoennSeek_Text_JournalZangooseFeudRumor::
-	.string "Every Sunday night, on the same\nisland in ROUTE 114's lake,\lZANGOOSE and SEVIPER have the\lsame fight.$"
+	.string "Every SUNDAY night, on the same\nisland in ROUTE 114's lake,\lZANGOOSE and SEVIPER have the\lsame fight.$"
 
 HoennSeek_Text_JournalZangooseFeudFoundText::
 	.string "ZANGOOSE and SEVIPER, mid-fight on\nthe island. They turned on\lyou together!$"
@@ -1958,7 +1985,7 @@ HoennSeek_Text_JournalAltariaChorusTitle::
 	.string "The ALTARIA chorus$"
 
 HoennSeek_Text_JournalAltariaChorusRumor::
-	.string "Saturday mornings, singing comes\nfrom the top of METEOR FALLS.\lALTARIA, surely.$"
+	.string "SATURDAY mornings, singing comes\nfrom the top of METEOR FALLS.\lALTARIA, surely.$"
 
 HoennSeek_Text_JournalAltariaChorusFoundText::
 	.string "A whole chorus of ALTARIA on the\nclifftop, and one of them shone a\ldifferent color.$"
@@ -2168,7 +2195,7 @@ HoennSeek_Text_JournalRyanRunsRumor::
 	.string "A man at the BATTLE FRONTIER only\nspeaks Mandarin, and he has a lot\lto say. He's in a different\lbuilding each day.$"
 
 HoennSeek_Text_JournalRyanRunsFoundText::
-	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers...$"
+	.string "RYAN only speaks Mandarin. He\nalways asks if he can say one\lthing, then says a lot more:\llocking in, coffee, PIZZA, bikes,\ljokes, divorce, showers…$"
 
 HoennSeek_Text_JournalFestivalLanternsHint::
 	.string "Lanterns at night?$"
@@ -2312,7 +2339,7 @@ HoennSeek_Text_JournalFriendAidanTitle::
 	.string "SKYDIVER AIDAN$"
 
 HoennSeek_Text_JournalFriendAidanRumor::
-	.string "Someone in a wing suit keeps\nlanding on ROUTE 119's high ledge,\labove the WEATHER INSTITUTE. He's\la trainer, and a strong one.$"
+	.string "Someone in a wingsuit keeps\nlanding on ROUTE 119's high ledge,\labove the WEATHER INSTITUTE. He's\la trainer, and a strong one.$"
 
 HoennSeek_Text_JournalFriendAidanFoundText::
 	.string "AIDAN, the skydiver above the\nWEATHER INSTITUTE. He's up for a\lbattle once a day.$"
@@ -2342,7 +2369,7 @@ HoennSeek_Text_JournalLeaderRoxanneTitle::
 	.string "ROXANNE off duty$"
 
 HoennSeek_Text_JournalLeaderRoxanneRumor::
-	.string "Once you've beaten them, ROXANNE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, ROXANNE\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderRoxanneFoundText::
 	.string "ROXANNE on weekends: on ROUTE 114,\ntalking fossils with the\lFOSSIL MANIAC.$"
@@ -2357,7 +2384,7 @@ HoennSeek_Text_JournalLeaderBrawlyTitle::
 	.string "BRAWLY off duty$"
 
 HoennSeek_Text_JournalLeaderBrawlyRumor::
-	.string "Once you've beaten them, BRAWLY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, BRAWLY spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderBrawlyFoundText::
 	.string "BRAWLY on weekends: riding the\nwaves on ROUTE 109, by\lSLATEPORT's beach.$"
@@ -2372,7 +2399,7 @@ HoennSeek_Text_JournalLeaderWattsonTitle::
 	.string "WATTSON off duty$"
 
 HoennSeek_Text_JournalLeaderWattsonRumor::
-	.string "Once you've beaten them, WATTSON\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, WATTSON\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderWattsonFoundText::
 	.string "WATTSON on weekends: on ROUTE 110\nby the CYCLING ROAD, watching\lthe bikes.$"
@@ -2387,7 +2414,7 @@ HoennSeek_Text_JournalLeaderFlanneryTitle::
 	.string "FLANNERY off duty$"
 
 HoennSeek_Text_JournalLeaderFlanneryRumor::
-	.string "Once you've beaten them, FLANNERY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, FLANNERY\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderFlanneryFoundText::
 	.string "FLANNERY on weekends: up on MT.\nCHIMNEY, where her\lgrandfather trained.$"
@@ -2402,7 +2429,7 @@ HoennSeek_Text_JournalLeaderNormanTitle::
 	.string "NORMAN off duty$"
 
 HoennSeek_Text_JournalLeaderNormanRumor::
-	.string "Once you've beaten them, NORMAN\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, NORMAN spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderNormanFoundText::
 	.string "NORMAN on weekends: fishing on\nROUTE 104. It clears his head,\lhe says.$"
@@ -2417,7 +2444,7 @@ HoennSeek_Text_JournalLeaderWinonaTitle::
 	.string "WINONA off duty$"
 
 HoennSeek_Text_JournalLeaderWinonaRumor::
-	.string "Once you've beaten them, WINONA\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, WINONA spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderWinonaFoundText::
 	.string "WINONA on weekends: on ROUTE 120,\nwatching the birds in the wind.$"
@@ -2432,7 +2459,7 @@ HoennSeek_Text_JournalLeaderTateLizaTitle::
 	.string "TATE&LIZA off duty$"
 
 HoennSeek_Text_JournalLeaderTateLizaRumor::
-	.string "Once you've beaten them, TATE and\nLIZA spend SATURDAYS and SUNDAYS\laway from the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, TATE and LIZA\nspend SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderTateLizaFoundText::
 	.string "TATE and LIZA on weekends: at the\nMOSSDEEP SPACE CENTER, helping\lcount the launches.$"
@@ -2447,7 +2474,7 @@ HoennSeek_Text_JournalLeaderJuanTitle::
 	.string "JUAN off duty$"
 
 HoennSeek_Text_JournalLeaderJuanRumor::
-	.string "Once you've beaten them, JUAN\nspends SATURDAYS and SUNDAYS away\lfrom the GYM. The GYM GUIDE\lknows where.$"
+	.string "After losing to you, JUAN spends\nSATURDAYS and SUNDAYS away from\lthe GYM. The GYM GUIDE\lknows where.$"
 
 HoennSeek_Text_JournalLeaderJuanFoundText::
 	.string "JUAN on weekends: at LILYCOVE's\nCONTEST HALL. He never misses\la show.$"

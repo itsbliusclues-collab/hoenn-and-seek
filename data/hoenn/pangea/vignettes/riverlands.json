@@ -255,7 +255,7 @@
           "water": true
         }
       ],
-      "line": "GOLDUCK swims round and round without a care."
+      "line": "PSYDUCK and GOLDUCK swim round and round without a care."
     },
     {
       "key": "PSYDUCK_SLOWPOKE_SLOWPOKE",
@@ -291,7 +291,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "SLOWBRO is fast asleep. Best not to wake it."
+      "line": "SLOWPOKE and SLOWBRO are fast asleep. SLOWKING swims laps nearby."
     },
     {
       "key": "POLIWAG_VAPOREON_POLIWAG",
@@ -328,7 +328,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "POLIWRATH glides through the water in lazy circles."
+      "line": "POLIWAG and POLIWHIRL swim in lazy circles. POLIWRATH and POLITOED watch."
     },
     {
       "key": "POLIWAG_VAPOREON_VAPOREON",
@@ -351,7 +351,7 @@
           "count": 2
         }
       ],
-      "line": "VAPOREON pads about, curious about everything."
+      "line": "The VAPOREON wander along the bank, slipping in and out of the water."
     },
     {
       "key": "FARFETCHD_TOTODILE_FARFETCHD",
@@ -392,7 +392,7 @@
           45
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "The FARFETCH'D flap from perch to perch, leeks held tight."
     },
     {
       "key": "FARFETCHD_TOTODILE_TOTODILE",
@@ -429,7 +429,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "FERALIGATR swims round and round without a care."
+      "line": "TOTODILE and CROCONAW swim laps. FERALIGATR watches from the bank."
     },
     {
       "key": "GOLDEEN_MUDKIP_GOLDEEN",
@@ -457,7 +457,7 @@
           "water": true
         }
       ],
-      "line": "SEAKING glides through the water in lazy circles."
+      "line": "GOLDEEN and SEAKING glide through the water in lazy circles."
     },
     {
       "key": "GOLDEEN_MUDKIP_MUDKIP",
@@ -493,7 +493,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "SWAMPERT swims round and round without a care."
+      "line": "MUDKIP swims laps. MARSHTOMP and SWAMPERT wait on the bank."
     },
     {
       "key": "MAGIKARP_AZURILL_MAGIKARP",
@@ -538,7 +538,7 @@
           66
         ]
       ],
-      "line": "Splash! Splash! GYARADOS is having a great time."
+      "line": "Splash! Splash! The MAGIKARP flop about while GYARADOS circles above."
     },
     {
       "key": "MAGIKARP_AZURILL_AZURILL",
@@ -570,7 +570,7 @@
           "water": true
         }
       ],
-      "line": "AZUMARILL glides through the water in lazy circles."
+      "line": "AZURILL bounces on the bank. MARILL and AZUMARILL swim in lazy circles."
     },
     {
       "key": "LAPRAS_FERRY_LOMBRE",
@@ -596,7 +596,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "LUDICOLO is nibbling at the grass, quite at ease."
+      "line": "LOMBRE and LUDICOLO nibble at the reeds, humming."
     },
     {
       "key": "LAPRAS_FERRY_LAPRAS",
@@ -624,7 +624,7 @@
           "behaviour": "ride"
         }
       ],
-      "line": "LAPRAS gives the little ones a ride."
+      "line": "LAPRAS gives a little LOTAD a ride."
     },
     {
       "key": "DRATINI_YANMA_DRAGONAIR",
@@ -673,7 +673,7 @@
           45
         ]
       ],
-      "line": "Wherever DRAGONITE goes, the little ones go too."
+      "line": "DRATINI follows DRAGONAIR along the river. DRAGONITE flies above."
     },
     {
       "key": "DRATINI_YANMA_YANMA",
@@ -727,7 +727,7 @@
           46
         ]
       ],
-      "line": "YANMEGA watches from up high, ready to take off."
+      "line": "YANMA and YANMEGA zip from perch to perch over the water."
     },
     {
       "key": "WOOPER_SURSKIT_WOOPER",
@@ -754,7 +754,7 @@
           "count": 2
         }
       ],
-      "line": "QUAGSIRE sniffs the air, then goes back to exploring."
+      "line": "WOOPER and QUAGSIRE wander along the bank, smiling at nothing."
     },
     {
       "key": "WOOPER_SURSKIT_SURSKIT",
@@ -800,7 +800,7 @@
           45
         ]
       ],
-      "line": "The flock never stays in one place for long."
+      "line": "The SURSKIT skate about. The MASQUERAIN flutter overhead."
     },
     {
       "key": "SUICUNE",
@@ -822,7 +822,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "SUICUNE is in no hurry to be anywhere."
+      "line": "SUICUNE walks by the river. The water runs clearer where it goes."
     },
     {
       "key": "BARBOACH",
@@ -849,7 +849,7 @@
           "behaviour": "splash"
         }
       ],
-      "line": "Splash! Splash! WHISCASH is having a great time."
+      "line": "BARBOACH swims laps. Splash! WHISCASH is having a great time."
     },
     {
       "key": "CORPHISH_FEEBAS_CORPHISH",
@@ -878,7 +878,7 @@
           "count": 2
         }
       ],
-      "line": "CRAWDAUNT swims round and round without a care."
+      "line": "CORPHISH and CRAWDAUNT swim round and round, claws snapping."
     },
     {
       "key": "CORPHISH_FEEBAS_FEEBAS",
@@ -904,7 +904,7 @@
           "behaviour": "splash"
         }
       ],
-      "line": "Splash! Splash! MILOTIC is having a great time."
+      "line": "Splash! Splash! FEEBAS and MILOTIC play in the water."
     }
   ]
 }

@@ -45,7 +45,7 @@ MatchCall_HNS_HoennBrooke1_General1::
 MatchCall_HNS_HoennBrooke1_General2::
 	.string "BROOKE here. I've been\n"
 	.string "studying the JOHTO\l"
-	.string "champion's style. Yours.\p"
+	.string "CHAMPION's style. Yours.\p"
 	.string "It's educational.$"
 MatchCall_HNS_HoennBrooke1_Battle::
 	.string "BROOKE. I'm on ROUTE 111.\n"
@@ -352,7 +352,7 @@ MatchCall_HNS_HoennNob1_Battle::
 MatchCall_HNS_HoennRobert1_General1::
 	.string "ROBERT here! My {STR_VAR_3}\n"
 	.string "flew all the way to\l"
-	.string "Fortree and back!$"
+	.string "FORTREE and back!$"
 MatchCall_HNS_HoennRobert1_General2::
 	.string "It's ROBERT! The winds on\n"
 	.string "ROUTE 120 are\l"
@@ -365,7 +365,7 @@ MatchCall_HNS_HoennRose1_General1::
 	.string "Hello, {PLAYER}! It's ROSE.\p"
 	.string "My {STR_VAR_3}'s petals\n"
 	.string "smell sweeter every day.\p"
-	.string "Hoenn's flowers agree\n"
+	.string "HOENN's flowers agree\n"
 	.string "with it.$"
 MatchCall_HNS_HoennRose1_General2::
 	.string "{PLAYER}, hello! The\n"

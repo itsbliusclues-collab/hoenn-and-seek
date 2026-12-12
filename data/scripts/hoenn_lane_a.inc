@@ -145,7 +145,7 @@ HoennSeek_Text_GlyphAllFragments:
 
 HoennSeek_Text_CallCipherFragment:
 	.string "Hi, {PLAYER}! It's MAY.\p"
-	.string "The PROF just got off the phone\n"
+	.string "PROF. BIRCH just got off the phone\n"
 	.string "with the RUINS OF ALPH lab.\p"
 	.string "They said you brought them a piece\n"
 	.string "of a stone tablet with an UNOWN\l"
@@ -715,7 +715,7 @@ HoennSeek_Text_CallCipherSanctum:
 	.string "changed in a hundred million years.\p"
 	.string "And the greatest of the sea… that\n"
 	.string "has to be WAILORD!\p"
-	.string "Sounds like a Hoenn job to me.\n"
+	.string "Sounds like a HOENN job to me.\n"
 	.string "Good luck!$"
 
 @ ============================================================================
@@ -1917,13 +1917,13 @@ HoennSeek_Text_WishAlreadyMade:
 
 HoennSeek_Text_WhiteRockListening:
 	.string "{PLAYER} touched the unusual rock.\n"
-	.string "..........................\p"
+	.string "……………………..\p"
 	.string "It feels faintly warm, as if it\n"
 	.string "were listening for something.$"
 
 HoennSeek_Text_WhiteRockWaiting:
 	.string "{PLAYER} touched the unusual rock.\n"
-	.string "..........................\p"
+	.string "……………………..\p"
 	.string "It glows softly, like the moon.\n"
 	.string "But nothing more happens.\p"
 	.string "It seems to be waiting for\n"
@@ -1981,7 +1981,7 @@ HoennSeek_Text_SignalAfter:
 	.string "it shouts. What's out there?$"
 
 HoennSeek_Text_OlivineFanSignal:
-	.string "You must be {PLAYER}! The champion!\p"
+	.string "You must be {PLAYER}! The CHAMPION!\p"
 	.string "On MARY's show last night, a guest\n"
 	.string "from HOENN's SPACE CENTER said\l"
 	.string "they hear a beeping from space!\p"

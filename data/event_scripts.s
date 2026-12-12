@@ -1182,6 +1182,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_stories_kanto.inc" @ Hoenn & Seek 2.3: the Kanto stories
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
+	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
