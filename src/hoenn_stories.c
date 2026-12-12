@@ -23,6 +23,11 @@
 // rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion,
 // K11 a kid from PALLET.
 // Kanto line 4e (ROCKET's leftovers, continued): K2 a letter never sent.
+// Kanto line 4f (the SAFARI): K32 the WARDEN's teeth, K18 the legend of DRATINI.
+// Kanto line 4g: K23 the voice from the sea, K33 the ROUTE 3 rockslide.
+// Kanto line 4h: K25 JYNX's long way home.
+// Kanto line 4i: K6 the hidden students.
+// Kanto line 4j: K21 the CYCLING ROAD gang.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -36,10 +41,12 @@
 #include "constants/vars.h"
 #include "constants/species.h"
 #include "constants/opponents.h"
+#include "constants/characters.h"
 #include "constants/hoenn_events_2_3.h"
 #include "constants/hoenn_phone.h"
 #include "constants/event_objects.h"
 #include "constants/map_groups.h"
+#include "hoenn_time.h"
 
 #if IS_HNS
 
@@ -65,6 +72,13 @@
 #define HOENN_STORY_TRAINER_NUGGET_3      TRAINER_DUSTY_2
 #define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
 #define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
+#define HOENN_STORY_TRAINER_POACHER       TRAINER_RICKY_5    // K18: the SAFARI cove's poacher
+#define HOENN_STORY_TRAINER_NINJA_1       TRAINER_ABIGAIL_2  // K6: JANINE's five students
+#define HOENN_STORY_TRAINER_NINJA_2       TRAINER_ABIGAIL_3
+#define HOENN_STORY_TRAINER_NINJA_3       TRAINER_ABIGAIL_4
+#define HOENN_STORY_TRAINER_NINJA_4       TRAINER_ABIGAIL_5
+#define HOENN_STORY_TRAINER_NINJA_5       TRAINER_CAMERON_2
+#define HOENN_STORY_TRAINER_CYCLE_LEADER  TRAINER_CAMERON_3  // K21: DUKE
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -88,6 +102,13 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NUGGET_3,
     HOENN_STORY_TRAINER_NUGGET_4,
     HOENN_STORY_TRAINER_NUGGET_5,
+    HOENN_STORY_TRAINER_POACHER,         // K18
+    HOENN_STORY_TRAINER_NINJA_1,         // K6
+    HOENN_STORY_TRAINER_NINJA_2,
+    HOENN_STORY_TRAINER_NINJA_3,
+    HOENN_STORY_TRAINER_NINJA_4,
+    HOENN_STORY_TRAINER_NINJA_5,
+    HOENN_STORY_TRAINER_CYCLE_LEADER,    // K21
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -212,6 +233,31 @@ static void UpdateNuggetBridge(void)
     FlagSetTo(FLAG_HOENN_HIDE_NUGGET_FIVE, !saturday || GetTimeOfDay() == TIME_EVENING || IsNight());
 }
 
+// K6: once JANINE has dared you, her five students hide around FUCHSIA and
+// ROUTE 15 in disguise. Each one found (beaten) stays gone for the week; the
+// first map load of a new week clears the count and their trainer flags, so
+// they're all back in hiding.
+static const u16 sNinjas[HOENN_NINJA_COUNT] = {
+    HOENN_STORY_TRAINER_NINJA_1, HOENN_STORY_TRAINER_NINJA_2, HOENN_STORY_TRAINER_NINJA_3,
+    HOENN_STORY_TRAINER_NINJA_4, HOENN_STORY_TRAINER_NINJA_5,
+};
+
+static void UpdateNinjas(void)
+{
+    u32 i;
+    bool32 told = FlagGet(FLAG_HOENN_NINJA_TOLD);
+
+    if (told && !FlagGet(FLAG_HOENN_WEEKLY_NINJA_RESET))
+    {
+        for (i = 0; i < HOENN_NINJA_COUNT; i++)
+            ClearTrainerFlag(sNinjas[i]);
+        VarSet(VAR_HOENN_STORY_NINJA, 0);
+        FlagSet(FLAG_HOENN_WEEKLY_NINJA_RESET);
+    }
+    for (i = 0; i < HOENN_NINJA_COUNT; i++)
+        FlagSetTo(FLAG_HOENN_HIDE_NINJA_1 + i, !told || HasTrainerBeenFought(sNinjas[i]));
+}
+
 // K11: ROBIN, the kid from PALLET, is a step ahead of you: PALLET (before it
 // starts), ROUTE 1's grass, VIRIDIAN, PEWTER's GYM door, CERULEAN, then back
 // on ROUTE 1 with a PIDGEOT once they've called from INDIGO PLATEAU (Brock:
@@ -286,6 +332,10 @@ void HoennUpdateStories(void)
     UpdateGordon();
     UpdateNuggetBridge();
     UpdateRobin();
+    UpdateNinjas();
+
+    // K21: the CYCLING ROAD gang hangs around both gates on weekends.
+    FlagSetTo(FLAG_HOENN_HIDE_CYCLE_GANG, GetDayOfWeek() != WEEKDAY_SAT && GetDayOfWeek() != WEEKDAY_SUN);
 
     // K2: SILVER waits on ROUTE 22 at night once K1's safe is open, until the
     // letter is settled; then some nights (MON, WED, FRI) he stands outside
@@ -296,6 +346,54 @@ void HoennUpdateStories(void)
         bool32 gymNight = night == WEEKDAY_MON || night == WEEKDAY_WED || night == WEEKDAY_FRI;
         FlagSetTo(FLAG_HOENN_HIDE_SILVER_GYM, !IsNight() || !gymNight || !FlagGet(FLAG_HOENN_LETTER_DONE));
     }
+
+    // K18: the poacher stands at the SAFARI BEACH's cove only during the
+    // stake-out; the DRATINI and DRAGONAIR surface there at night afterwards
+    // (the scene itself adds them with addobject).
+    FlagSetTo(FLAG_HOENN_HIDE_DRATINI_POACHER, VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_STAKEOUT);
+    FlagSetTo(FLAG_HOENN_HIDE_DRATINI_FAMILY, !IsNight() || VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_DONE);
+
+    // K23: once it has surfaced, the DRAGONITE comes back off ROUTE 25's cape at night.
+    FlagSetTo(FLAG_HOENN_HIDE_SEA_DRAGONITE, !IsNight() || VarGet(VAR_HOENN_STORY_DRAGONITE) < HOENN_DRAGONITE_SURFACED);
+
+    // K33: after PEWTER's GYM, a rockslide blocks ROUTE 3's road north (the
+    // two-tile gap to MT. MOON and ROUTE 4) until you help BROCK's brothers
+    // clear it. ROUTE 4 is still reachable from CERULEAN's side meanwhile.
+    FlagSetTo(FLAG_HOENN_HIDE_ROCKSLIDE, !FlagGet(FLAG_DEFEATED_PEWTER_GYM) || FlagGet(FLAG_HOENN_ROCKSLIDE_DONE));
+
+    // K25: a JYNX is stranded in SEAFOAM on the SEAFOAM waters' fog day (the
+    // weather cycle of ROUTES 19 and 20; the game has no months, so this stands
+    // in for HGSS's "December"). While she follows you, a VERMILION sailor
+    // waits in FUCHSIA's ROUTE 19 gate to take her north.
+    FlagSetTo(FLAG_HOENN_HIDE_JYNX_SEAFOAM, !HoennIsSpecialWeatherDay(MAP_GROUP(MAP_ROUTE20_HNS), MAP_NUM(MAP_ROUTE20_HNS))
+                                            || FlagGet(FLAG_HOENN_JYNX_FOLLOWING) || FlagGet(FLAG_HOENN_JYNX_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_JYNX_SAILOR, !FlagGet(FLAG_HOENN_JYNX_FOLLOWING));
+}
+
+// K25: the JYNX walks behind you in place of your lead's follower Pokémon
+// (HoennFollowerOverride, src/hoenn_lane_b.c), until the sailor takes her.
+extern const u8 HoennSeek_EventScript_JynxFollower[];
+
+bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
+{
+    if (!FlagGet(FLAG_HOENN_JYNX_FOLLOWING))
+        return FALSE;
+    *species = SPECIES_JYNX;
+    *shiny = FALSE;
+    *female = FALSE; // JYNX is all female; its sprite has no female variant
+    return TRUE;
+}
+
+// Talking to her while she follows.
+const u8 *HoennStoriesFollowerScript(void)
+{
+    return FlagGet(FLAG_HOENN_JYNX_FOLLOWING) ? HoennSeek_EventScript_JynxFollower : NULL;
+}
+
+// specialvar: TRUE at night (K18's WARDEN only goes to the cove after dark).
+u16 HoennStoryIsNight(void)
+{
+    return IsNight();
 }
 
 // TRUE once all four K22 students have lost to you.
@@ -381,3 +479,77 @@ u16 HoennStoryGiftLevel(void)
 }
 
 #endif // IS_HNS
+
+// ---- K21: the CYCLING ROAD time trial --------------------------------------
+// The clock is the play time (it runs in battles too, so the road's own bikers
+// cost time: the gang says so). The start is stored as seconds mod 32768 plus
+// the frame, so a run is timed right across any hour; times are in tenths.
+#define CYCLE_SECONDS_WRAP 32768
+
+static u32 CyclePlaySeconds(void)
+{
+    return ((u32)gSaveBlock2Ptr->playTimeHours * 3600 + gSaveBlock2Ptr->playTimeMinutes * 60
+            + gSaveBlock2Ptr->playTimeSeconds) % CYCLE_SECONDS_WRAP;
+}
+
+// Which CYCLING ROAD gate you're in (the two gates share their trigger script).
+u16 HoennCyclingGate(void)
+{
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GATE_CELADON_CITY_ROUTE16_HNS)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GATE_CELADON_CITY_ROUTE16_HNS))
+        return HOENN_CYCLE_GATE_START;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GATE_FUCHSIA_CITY_ROUTE18_HNS)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GATE_FUCHSIA_CITY_ROUTE18_HNS))
+        return HOENN_CYCLE_GATE_FINISH;
+    return HOENN_CYCLE_GATE_NONE;
+}
+
+// The target, in tenths: a minute until the leader is beaten, then the weekly
+// board's time (45, 50, 55 or 60 seconds, by the week).
+static u16 CycleTarget(void)
+{
+    static const u16 sWeekly[] = {450, 550, 500, 600};
+
+    if (!FlagGet(FLAG_HOENN_CYCLE_DONE))
+        return HOENN_CYCLE_FIRST_TARGET;
+    return sWeekly[VarGet(VAR_HOENN_WEEK_SEEN) % ARRAY_COUNT(sWeekly)];
+}
+
+static void BufferTenths(u8 *dest, u16 tenths)
+{
+    u8 *end = ConvertIntToDecimalStringN(dest, tenths / 10, STR_CONV_MODE_LEFT_ALIGN, 4);
+    *end++ = CHAR_PERIOD;
+    ConvertIntToDecimalStringN(end, tenths % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+}
+
+void HoennCyclingStart(void)
+{
+    VarSet(VAR_HOENN_CYCLE_START, CyclePlaySeconds());
+    VarSet(VAR_HOENN_CYCLE_START_VB, gSaveBlock2Ptr->playTimeVBlanks);
+}
+
+// Puts the target in STR_VAR_1 (for the gang's challenge line).
+void HoennCyclingBufferTarget(void)
+{
+    BufferTenths(gStringVar1, CycleTarget());
+}
+
+// Stops the clock: STR_VAR_1 = your time, STR_VAR_2 = the target, STR_VAR_3 =
+// your best. Returns TRUE if you beat the target.
+u16 HoennCyclingFinish(void)
+{
+    s32 frames = (s32)((CyclePlaySeconds() + CYCLE_SECONDS_WRAP - VarGet(VAR_HOENN_CYCLE_START)) % CYCLE_SECONDS_WRAP) * 60
+               + (s32)gSaveBlock2Ptr->playTimeVBlanks - (s32)VarGet(VAR_HOENN_CYCLE_START_VB);
+    u32 tenths = frames < 0 ? 0 : (u32)frames / 6;
+    u16 target = CycleTarget();
+
+    if (tenths > 9999)
+        tenths = 9999;
+    if (VarGet(VAR_HOENN_CYCLE_BEST) == 0 || tenths < VarGet(VAR_HOENN_CYCLE_BEST))
+        VarSet(VAR_HOENN_CYCLE_BEST, tenths);
+    BufferTenths(gStringVar1, tenths);
+    BufferTenths(gStringVar2, target);
+    BufferTenths(gStringVar3, VarGet(VAR_HOENN_CYCLE_BEST));
+    return tenths <= target;
+}
+

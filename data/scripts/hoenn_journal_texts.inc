@@ -1696,6 +1696,147 @@ HoennSeek_Text_JournalLetterUnsentWhen::
 HoennSeek_Text_JournalLetterUnsentStep1::
 	.string "The safe held a letter from\nGIOVANNI, “To my son.” Find SILVER\lon ROUTE 22 at night.$"
 
+HoennSeek_Text_JournalWardenTeethHint::
+	.string "WARDEN mumbling?$"
+
+HoennSeek_Text_JournalWardenTeethTitle::
+	.string "The WARDEN's teeth$"
+
+HoennSeek_Text_JournalWardenTeethRumor::
+	.string "FUCHSIA's SAFARI WARDEN has been\nmumbling all week. Nobody can\lunderstand a word he says.$"
+
+HoennSeek_Text_JournalWardenTeethFoundText::
+	.string "The SAFARI WARDEN's gold teeth\nwere in the KANGASKHAN mother's\lpouch the whole time.$"
+
+HoennSeek_Text_JournalWardenTeethStep1::
+	.string "The SAFARI WARDEN lost his gold\nteeth. A KANGASKHAN was sniffing\laround him.$"
+
+HoennSeek_Text_JournalWardenTeethStep2::
+	.string "The KANGASKHAN mother had the\nWARDEN's teeth in her pouch. Bring\lthem back to him.$"
+
+HoennSeek_Text_JournalDratiniCoveHint::
+	.string "A net at night?$"
+
+HoennSeek_Text_JournalDratiniCoveTitle::
+	.string "DRATINI's cove$"
+
+HoennSeek_Text_JournalDratiniCoveRumor::
+	.string "Someone has been fishing the\nSAFARI ZONE's BEACH cove after\lclosing, with a net.$"
+
+HoennSeek_Text_JournalDratiniCoveFoundText::
+	.string "A DRAGONAIR and her DRATINI live\nin the SAFARI BEACH's cove. They\lsurface most nights.$"
+
+HoennSeek_Text_JournalDratiniCoveWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalDratiniCoveStep1::
+	.string "Someone nets the SAFARI BEACH's\ncove after dark. The WARDEN will\ltake me in at night.$"
+
+HoennSeek_Text_JournalSeaVoiceHint::
+	.string "Answer from sea?$"
+
+HoennSeek_Text_JournalSeaVoiceTitle::
+	.string "Voice from the sea$"
+
+HoennSeek_Text_JournalSeaVoiceRumor::
+	.string "BILL's GRANDPA plays an old\nrecording out to sea at night, and\lsomething has started answering.$"
+
+HoennSeek_Text_JournalSeaVoiceFoundText::
+	.string "A lone DRAGONITE answers BILL's\nold recording off ROUTE 25's cape.\lIt comes back some nights to\llisten to GRANDPA's music.$"
+
+HoennSeek_Text_JournalSeaVoiceWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalSeaVoiceStep1::
+	.string "Listen at the tip of ROUTE 25's\ncape at night for whatever answers\lBILL's recording: 0 of 3 nights.$"
+
+HoennSeek_Text_JournalSeaVoiceStep2::
+	.string "Something far out at sea answered.\nListen at the cape again tomorrow\lnight: 1 of 3.$"
+
+HoennSeek_Text_JournalSeaVoiceStep3::
+	.string "Something huge moved under the\nwaves off the cape. One more\lnight: 2 of 3.$"
+
+HoennSeek_Text_JournalSeaVoiceStep4::
+	.string "A lone DRAGONITE surfaced off the\ncape! Tell BILL's GRANDPA.$"
+
+HoennSeek_Text_JournalRoute3RockslideHint::
+	.string "Road to MT. MOON?$"
+
+HoennSeek_Text_JournalRoute3RockslideTitle::
+	.string "ROUTE 3 rockslide$"
+
+HoennSeek_Text_JournalRoute3RockslideRumor::
+	.string "A rockslide came down on ROUTE 3's\nroad to MT. MOON. BROCK's little\lbrothers are trying to clear it.$"
+
+HoennSeek_Text_JournalRoute3RockslideFoundText::
+	.string "BROCK's brothers FORREST and TOMMY\ncleared ROUTE 3's rockslide with a\llittle help.$"
+
+HoennSeek_Text_JournalJynxHomeHint::
+	.string "Lost in the fog?$"
+
+HoennSeek_Text_JournalJynxHomeTitle::
+	.string "JYNX's way home$"
+
+HoennSeek_Text_JournalJynxHomeRumor::
+	.string "On the foggy day in the SEAFOAM\nwaters, they say a JYNX gets\lstranded in the islands, far\lfrom home.$"
+
+HoennSeek_Text_JournalJynxHomeFoundText::
+	.string "I walked a stranded JYNX from\nSEAFOAM to FUCHSIA's ROUTE 19\lgate, where a sailor took\lher north.$"
+
+HoennSeek_Text_JournalJynxHomeWhen::
+	.string "Fog day on the SEAFOAM waters.$"
+
+HoennSeek_Text_JournalJynxHomeStep1::
+	.string "A stranded JYNX is following me\nfrom SEAFOAM. She keeps pointing\lsouth, toward FUCHSIA's ROUTE\l19 gate.$"
+
+HoennSeek_Text_JournalHiddenStudentsHint::
+	.string "Ninjas in hiding?$"
+
+HoennSeek_Text_JournalHiddenStudentsTitle::
+	.string "Hidden students$"
+
+HoennSeek_Text_JournalHiddenStudentsRumor::
+	.string "JANINE's students say no outsider\ncould ever find them. She trains\lon ROUTE 15 on weekends.$"
+
+HoennSeek_Text_JournalHiddenStudentsFoundText::
+	.string "I found all five of JANINE's\nstudents hiding around FUCHSIA and\lROUTE 15. They hide again\levery week.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep1::
+	.string "JANINE's five students are hiding\naround FUCHSIA and ROUTE 15. Look\lfor what doesn't belong.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep2::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 1 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep3::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 2 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep4::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 3 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep5::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 4 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep6::
+	.string "I found all five of JANINE's\nstudents! Tell her on ROUTE 15.$"
+
+HoennSeek_Text_JournalCyclingGangHint::
+	.string "Bikers' time?$"
+
+HoennSeek_Text_JournalCyclingGangTitle::
+	.string "CYCLING ROAD gang$"
+
+HoennSeek_Text_JournalCyclingGangRumor::
+	.string "On weekends a biker gang takes\nover the CYCLING ROAD. They only\lrespect riders who beat\ltheir time.$"
+
+HoennSeek_Text_JournalCyclingGangFoundText::
+	.string "I beat the CYCLING ROAD gang's\ntime and their leader DUKE. They\lpost a new time every week.$"
+
+HoennSeek_Text_JournalCyclingGangWhen::
+	.string "Weekends at the CYCLING\nROAD gates.$"
+
+HoennSeek_Text_JournalCyclingGangStep1::
+	.string "The CYCLING ROAD gang times riders\nfrom the ROUTE 16 gate to the\lROUTE 18 gate. I need under\la minute.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
