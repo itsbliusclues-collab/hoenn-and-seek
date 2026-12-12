@@ -7581,3 +7581,87 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Megahorn
 - Hammer Arm
 
+=== TRAINER_NICOLAS_3 ===
+Name: DWAYNE
+Class: Sailor
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Machamp @ Black Belt
+Level: 48
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Chop
+- Rock Slide
+- Bullet Punch
+- Bulk Up
+
+Tentacruel @ Black Sludge
+Level: 50
+Nature: Calm
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Sludge Bomb
+- Ice Beam
+- Rapid Spin
+
+=== TRAINER_MADELINE_3 ===
+Name: JOHANNA
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Milotic @ Leftovers
+Level: 50
+Nature: Bold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Recover
+- Hypnosis
+
+Wigglytuff @ Sitrus Berry
+Level: 48
+Nature: Modest
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Hyper Voice
+- Fire Blast
+- Thunderbolt
+- Sing
+
+=== TRAINER_NICOLAS_4 ===
+Name: SIMON
+Class: Tuber M
+Pic: Tuber M
+Gender: Male
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Azumarill @ Splash Plate
+Level: 48
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Play Rough
+- Aqua Jet
+- Ice Punch
+
+Marill @ Oran Berry
+Level: 45
+Nature: Jolly
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Bubble Beam
+- Rollout
+- Defense Curl
+- Charm
+

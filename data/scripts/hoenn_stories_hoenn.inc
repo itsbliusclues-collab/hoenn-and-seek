@@ -1219,3 +1219,279 @@ HoennSeek_Text_RingWhismurSound:
 HoennSeek_Text_RingWhismur:
 	.string "The WHISMUR woke up with a huge\n"
 	.string "yawn and wandered off.$"
+
+@ ================================================================ Line H-3
+@ DEWFORD, GRANITE CAVE, ROUTES 108-109 and the SEASHORE HOUSE.
+
+@ ---------------------------------------------------------------- H33
+@ H33 The cave tour: a DEWFORD kid runs GRANITE CAVE tours now that STEVEN
+@ doesn't come by. A tourist wandered into the dark lower floor. Find them in
+@ GRANITE CAVE B1F with FLASH on and lead them out: EVERSTONE.
+HoennSeek_EventScript_TourKid::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CAVE_DONE, HoennSeek_EventScript_TourKidDone
+	goto_if_set FLAG_HOENN_CAVE_FOUND, HoennSeek_EventScript_TourKidThanks
+	goto_if_set FLAG_HOENN_CAVE_TOLD, HoennSeek_EventScript_TourKidWaiting
+	msgbox HoennSeek_Text_TourKidAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CAVE_TOLD
+	release
+	end
+HoennSeek_EventScript_TourKidWaiting:
+	msgbox HoennSeek_Text_TourKidWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TourKidThanks:
+	checkitemspace ITEM_EVERSTONE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_TourKidThanks, MSGBOX_DEFAULT
+	giveitem ITEM_EVERSTONE
+	setflag FLAG_HOENN_CAVE_DONE
+	msgbox HoennSeek_Text_TourKidDone, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TourKidDone:
+	msgbox HoennSeek_Text_TourKidDone, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Tourist::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_USE_FLASH, HoennSeek_EventScript_TouristDark
+	msgbox HoennSeek_Text_TouristFound, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_TOURIST
+	setflag FLAG_HOENN_CAVE_FOUND
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_TouristOut, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TouristDark:
+	msgbox HoennSeek_Text_TouristDark, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_TourKidAsk:
+	.string "Welcome to DEWFORD's GRANITE CAVE\n"
+	.string "tours! Well… there's a problem.\p"
+	.string "STEVEN used to come by, so I\n"
+	.string "started showing people the cave.\p"
+	.string "But one of my tourists wandered\n"
+	.string "down to the lower floor, and\l"
+	.string "it's pitch black down there!\p"
+	.string "Could you find her? You'll need\n"
+	.string "FLASH to see anything.$"
+
+HoennSeek_Text_TourKidWaiting:
+	.string "My tourist is somewhere on GRANITE\n"
+	.string "CAVE's lower floor. Bring FLASH!$"
+
+HoennSeek_Text_TourKidThanks:
+	.string "You found her! She says she wants\n"
+	.string "to come back for the full tour.\p"
+	.string "Here, the tour's gift shop special.\n"
+	.string "I found it in the cave myself!$"
+
+HoennSeek_Text_TourKidDone:
+	.string "From now on, every tour carries\n"
+	.string "a light. Lesson learned!$"
+
+HoennSeek_Text_TouristDark:
+	.string "Who's there? I can't see a thing!\p"
+	.string "If you've got a Pokémon that can\n"
+	.string "light this place up, please!$"
+
+HoennSeek_Text_TouristFound:
+	.string "Light! Oh, thank goodness!\p"
+	.string "I followed a ZUBAT and lost the\n"
+	.string "tour. Could you lead me out?$"
+
+HoennSeek_Text_TouristOut:
+	.string "You led the tourist back up to\n"
+	.string "the cave's entrance.$"
+
+@ ---------------------------------------------------------------- H34
+@ H34 BRAWLY's surf school: on weekends BRAWLY rides the waves at ROUTE 109
+@ (his 2.1-20 weekend spot; this runs first, as a fan chain's script would).
+@ One of his students got pulled out to ROUTE 108 by the current. SURF out and
+@ tow him back: MUSCLE BAND. Returns VAR_RESULT TRUE when it said its line.
+HoennSeek_EventScript_SurfSchool::
+	setvar VAR_RESULT, FALSE
+	goto_if_set FLAG_HOENN_SURF_DONE, HoennSeek_EventScript_SurfSchoolReturn
+	goto_if_set FLAG_HOENN_SURF_RESCUED, HoennSeek_EventScript_SurfSchoolThanks
+	goto_if_set FLAG_HOENN_SURF_TOLD, HoennSeek_EventScript_SurfSchoolWaiting
+	msgbox HoennSeek_Text_SurfSchoolAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SURF_TOLD
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SurfSchoolWaiting:
+	msgbox HoennSeek_Text_SurfSchoolWaiting, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SurfSchoolThanks:
+	checkitemspace ITEM_MUSCLE_BAND
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_SurfSchoolThanks, MSGBOX_DEFAULT
+	giveitem ITEM_MUSCLE_BAND
+	setflag FLAG_HOENN_SURF_DONE
+	msgbox HoennSeek_Text_SurfSchoolDone, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SurfSchoolReturn:
+	return
+
+HoennSeek_EventScript_SurfStudent::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_SurfStudent, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_SURF_STUDENT
+	setflag FLAG_HOENN_SURF_RESCUED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_SurfStudentTowed, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_SurfSchoolAsk:
+	.string "BRAWLY: {PLAYER}! Am I ever glad\n"
+	.string "to see you!\p"
+	.string "I run a surf school here on\n"
+	.string "weekends. One of my students\l"
+	.string "caught a wave too far out.\p"
+	.string "The current pulled him all the way\n"
+	.string "to ROUTE 108! I can't leave the\l"
+	.string "rest of the class.\p"
+	.string "Could you SURF out there and\n"
+	.string "bring him back?$"
+
+HoennSeek_Text_SurfSchoolWaiting:
+	.string "BRAWLY: He's out on ROUTE 108,\n"
+	.string "west of here. Hurry!$"
+
+HoennSeek_Text_SurfSchoolThanks:
+	.string "BRAWLY: You brought him back!\n"
+	.string "He's warming up with the others.\p"
+	.string "Lesson one: respect the sea.\n"
+	.string "Lesson two: this is for you!$"
+
+HoennSeek_Text_SurfSchoolDone:
+	.string "BRAWLY: Big waves need big\n"
+	.string "muscles. That BAND helps!$"
+
+HoennSeek_Text_SurfStudent:
+	.string "Huff… huff… The current just took\n"
+	.string "me! I can't swim another stroke.\p"
+	.string "BRAWLY sent you? Can I hold on to\n"
+	.string "your Pokémon?$"
+
+HoennSeek_Text_SurfStudentTowed:
+	.string "You towed the student back to\n"
+	.string "BRAWLY's beach on ROUTE 109.$"
+
+@ ---------------------------------------------------------------- H36
+@ H36 The SEASHORE HOUSE recipe: the owner wants a summer drink. Bring an
+@ ORAN, a PECHA and a SITRUS BERRY; then his three regulars each battle you
+@ about it (the TRAINER_NICOLAS_3/_4 and MADELINE_3 slots, named after them;
+@ the regulars themselves stay NPCs). Win all three: TM116 GUNK SHOT ("the
+@ first batch went wrong"), then Emerald's 6 SODA POP and the SODA POP sale.
+@ Called at the top of Emerald's owner script: returns once it's done.
+HoennSeek_EventScript_SeashoreDrink::
+	goto_if_set FLAG_HOENN_DRINK_DONE, HoennSeek_EventScript_SeashoreReturn
+	goto_if_set FLAG_HOENN_DRINK_MADE, HoennSeek_EventScript_SeashoreTasters
+	goto_if_set FLAG_HOENN_DRINK_TOLD, HoennSeek_EventScript_SeashoreBerries
+	msgbox HoennSeek_Text_SeashoreAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DRINK_TOLD
+	release
+	end
+HoennSeek_EventScript_SeashoreBerries:
+	checkitem ITEM_ORAN_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeashoreNeed
+	checkitem ITEM_PECHA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeashoreNeed
+	checkitem ITEM_SITRUS_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeashoreNeed
+	msgbox HoennSeek_Text_SeashoreMix, MSGBOX_DEFAULT
+	removeitem ITEM_ORAN_BERRY
+	removeitem ITEM_PECHA_BERRY
+	removeitem ITEM_SITRUS_BERRY
+	setflag FLAG_HOENN_DRINK_MADE
+	goto HoennSeek_EventScript_SeashoreTasters
+HoennSeek_EventScript_SeashoreNeed:
+	msgbox HoennSeek_Text_SeashoreNeed, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SeashoreTasters:
+	checkitemspace ITEM_TM116
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_SeashoreTasters, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SeashoreDwayne, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_NICOLAS_3
+	trainerbattle_no_intro TRAINER_NICOLAS_3, HoennSeek_Text_SeashoreDwayneDefeat
+	msgbox HoennSeek_Text_SeashoreJohanna, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_MADELINE_3
+	trainerbattle_no_intro TRAINER_MADELINE_3, HoennSeek_Text_SeashoreJohannaDefeat
+	msgbox HoennSeek_Text_SeashoreSimon, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_NICOLAS_4
+	trainerbattle_no_intro TRAINER_NICOLAS_4, HoennSeek_Text_SeashoreSimonDefeat
+	msgbox HoennSeek_Text_SeashoreWon, MSGBOX_DEFAULT
+	giveitem ITEM_TM116
+	setflag FLAG_HOENN_DRINK_DONE
+	setflag FLAG_DEFEATED_SEASHORE_HOUSE
+	goto Route109_SeashoreHouse_EventScript_DefeatedTrainers
+HoennSeek_EventScript_SeashoreReturn:
+	return
+
+HoennSeek_Text_SeashoreAsk:
+	.string "Welcome to the SEASHORE HOUSE!\p"
+	.string "I want a new summer drink, but\n"
+	.string "my last idea… we don't talk about\l"
+	.string "my last idea.\p"
+	.string "Could you bring me an ORAN, a\n"
+	.string "PECHA and a SITRUS BERRY?\l"
+	.string "Sweet, mild and a little tart!$"
+
+HoennSeek_Text_SeashoreNeed:
+	.string "For the drink I need an ORAN, a\n"
+	.string "PECHA and a SITRUS BERRY. One\l"
+	.string "of each, please!$"
+
+HoennSeek_Text_SeashoreMix:
+	.string "You brought them! Into the blender,\n"
+	.string "and… there! The SEASHORE SPLASH!$"
+
+HoennSeek_Text_SeashoreTasters:
+	.string "Now, my regulars always say what\n"
+	.string "they think. With a battle.\p"
+	.string "Win them over, and it goes on\n"
+	.string "the menu!$"
+
+HoennSeek_Text_SeashoreDwayne:
+	.string "DWAYNE: Too sweet for a sailor!\n"
+	.string "Prove me wrong!$"
+
+HoennSeek_Text_SeashoreDwayneDefeat:
+	.string "…Okay, I'll have another sip.$"
+
+HoennSeek_Text_SeashoreJohanna:
+	.string "JOHANNA: It's not cold enough!\n"
+	.string "Let's heat things up first!$"
+
+HoennSeek_Text_SeashoreJohannaDefeat:
+	.string "Fine. It's refreshing. Happy?$"
+
+HoennSeek_Text_SeashoreSimon:
+	.string "SIMON: I wanted it fizzy!\n"
+	.string "Battle me for the last glass!$"
+
+HoennSeek_Text_SeashoreSimonDefeat:
+	.string "Aww… Can I still have a refill?$"
+
+HoennSeek_Text_SeashoreWon:
+	.string "They love it! The SEASHORE SPLASH\n"
+	.string "goes on the menu!\p"
+	.string "And take this. It came out of my\n"
+	.string "first batch, which went wrong.\p"
+	.string "Very, very wrong.$"

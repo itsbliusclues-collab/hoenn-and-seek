@@ -74,7 +74,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | CliffEdgeCave_hns | 16 ⚠ | 10 ⚠ | 960 ⚠ | (17, 21), (25, 8) |
 | ContestHall_hns | 15 ⚠ | 14 ⚠ | 240 | (2, 0), (2, 0) |
 | MtChimney | 18 ⚠ | 6 | 296 | (20, 16), (20, 16) |
-| Route116 | 18 ⚠ | 5 | 256 | (28, 8), (51, 9) |
+| Route116 | 18 ⚠ | 5 | 264 | (28, 8), (51, 9) |
 | SaffronCity_FightingDojoVIP_hns | 16 ⚠ | 14 ⚠ | 928 ⚠ | (31, 11), (29, 11) |
 | SecretBase_Tree3 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |
 | SecretBase_YellowCave2 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |

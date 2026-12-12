@@ -52,10 +52,16 @@
 // (tools/hoenn/gen_hoenn_ids.py).
 #define HOENN_STORY_TRAINER_TWINS TRAINER_MADELINE_2 // H25: the twins' double
 #define HOENN_STORY_TRAINER_CLASS TRAINER_NICOLAS_2  // H31: ROXANNE's show-off student
+#define HOENN_STORY_TRAINER_DWAYNE TRAINER_NICOLAS_3 // H36: the SEASHORE HOUSE tasters
+#define HOENN_STORY_TRAINER_JOHANNA TRAINER_MADELINE_3
+#define HOENN_STORY_TRAINER_SIMON TRAINER_NICOLAS_4
 
 static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_TWINS,   // H25
     HOENN_STORY_TRAINER_CLASS,   // H31
+    HOENN_STORY_TRAINER_DWAYNE,  // H36
+    HOENN_STORY_TRAINER_JOHANNA, // H36
+    HOENN_STORY_TRAINER_SIMON,   // H36
 };
 
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)
@@ -130,6 +136,15 @@ void HoennUpdateStoriesHoenn(void)
         FlagSet(FLAG_HOENN_HIDE_RING_ROCK_3);
         FlagSet(FLAG_HOENN_HIDE_RING_WHISMUR);
     }
+
+    // H33: the lost tourist is in GRANITE CAVE B1F once the kid in DEWFORD
+    // has asked you, until you've led her out.
+    FlagSetTo(FLAG_HOENN_HIDE_TOURIST, !FlagGet(FLAG_HOENN_CAVE_TOLD) || FlagGet(FLAG_HOENN_CAVE_FOUND));
+
+    // H34: BRAWLY's student is stranded on ROUTE 108 while BRAWLY is at his
+    // weekend spot (so on weekends only), once BRAWLY has asked you.
+    FlagSetTo(FLAG_HOENN_HIDE_SURF_STUDENT, !FlagGet(FLAG_HOENN_SURF_TOLD) || FlagGet(FLAG_HOENN_SURF_RESCUED)
+                                            || FlagGet(FLAG_HOENN_WEEKEND_SPOT_BRAWLY));
 }
 
 // ---- Specials ---------------------------------------------------------------

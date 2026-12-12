@@ -269,4 +269,23 @@
 #define FLAG_HOENN_HIDE_RING_ROCK_3     (HOENN_23_HOENN_FLAGS + 0x25)
 #define FLAG_HOENN_HIDE_RING_WHISMUR    (HOENN_23_HOENN_FLAGS + 0x26) // the WHISMUR napping by the third rock
 
+// Line H-3 (DEWFORD, GRANITE CAVE, ROUTES 108-109 and the SEASHORE HOUSE)
+
+// H33: the cave tour (DEWFORD's tour kid, GRANITE CAVE B1F)
+#define FLAG_HOENN_CAVE_TOLD            (HOENN_23_HOENN_FLAGS + 0x27) // the kid's tourist is lost in the dark
+#define FLAG_HOENN_CAVE_FOUND           (HOENN_23_HOENN_FLAGS + 0x28) // you lit the way and led them out
+#define FLAG_HOENN_CAVE_DONE            (HOENN_23_HOENN_FLAGS + 0x29) // the kid thanked you: EVERSTONE
+#define FLAG_HOENN_HIDE_TOURIST         (HOENN_23_HOENN_FLAGS + 0x2A) // the tourist in GRANITE CAVE B1F
+
+// H34: BRAWLY's surf school (his ROUTE 109 weekend spot; the student on ROUTE 108)
+#define FLAG_HOENN_SURF_TOLD            (HOENN_23_HOENN_FLAGS + 0x2B) // BRAWLY's student was pulled out to ROUTE 108
+#define FLAG_HOENN_SURF_RESCUED         (HOENN_23_HOENN_FLAGS + 0x2C) // you towed the student back
+#define FLAG_HOENN_SURF_DONE            (HOENN_23_HOENN_FLAGS + 0x2D) // BRAWLY thanked you: MUSCLE BAND
+#define FLAG_HOENN_HIDE_SURF_STUDENT    (HOENN_23_HOENN_FLAGS + 0x2E) // the student (weekends, while BRAWLY's on ROUTE 109)
+
+// H36: the SEASHORE HOUSE recipe (ROUTE 109)
+#define FLAG_HOENN_DRINK_TOLD           (HOENN_23_HOENN_FLAGS + 0x2F) // the owner wants ORAN, PECHA and SITRUS BERRIES
+#define FLAG_HOENN_DRINK_MADE           (HOENN_23_HOENN_FLAGS + 0x30) // he mixed the drink: his three regulars battle about it
+#define FLAG_HOENN_DRINK_DONE           (HOENN_23_HOENN_FLAGS + 0x31) // all three beaten: TM116, then Emerald's SODA POP
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

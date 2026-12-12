@@ -2542,3 +2542,60 @@ HoennSeek_Text_JournalWandaRingStep1::
 HoennSeek_Text_JournalWandaRingStep2::
 	.string "I found the ring. Her boyfriend is\nin WANDA's house in VERDANTURF.$"
 
+HoennSeek_Text_JournalCaveTourHint::
+	.string "A lost tourist?$"
+
+HoennSeek_Text_JournalCaveTourTitle::
+	.string "GRANITE CAVE tour$"
+
+HoennSeek_Text_JournalCaveTourRumor::
+	.string "A kid in DEWFORD gives tours of\nGRANITE CAVE. Lately one of his\ltourists didn't come back up.$"
+
+HoennSeek_Text_JournalCaveTourFoundText::
+	.string "I found the lost tourist on\nGRANITE CAVE's lower floor with\lFLASH and led her out. The tour\lguide gave me an EVERSTONE.$"
+
+HoennSeek_Text_JournalCaveTourStep1::
+	.string "A tourist is lost on GRANITE\nCAVE's lower floor. It's pitch\lblack down there, so I need FLASH.$"
+
+HoennSeek_Text_JournalCaveTourStep2::
+	.string "I led the tourist out. The tour\nguide is waiting in DEWFORD, north\lof the GYM.$"
+
+HoennSeek_Text_JournalSurfSchoolHint::
+	.string "Lost at sea?$"
+
+HoennSeek_Text_JournalSurfSchoolTitle::
+	.string "The surf class$"
+
+HoennSeek_Text_JournalSurfSchoolRumor::
+	.string "On weekends BRAWLY teaches surfing\non ROUTE 109's beach. Not every\lstudent comes back on their own.$"
+
+HoennSeek_Text_JournalSurfSchoolFoundText::
+	.string "I towed BRAWLY's student back from\nROUTE 108. BRAWLY gave me a\lMUSCLE BAND.$"
+
+HoennSeek_Text_JournalSurfSchoolWhen::
+	.string "SATURDAYS and SUNDAYS, once\nBRAWLY's beaten.$"
+
+HoennSeek_Text_JournalSurfSchoolStep1::
+	.string "BRAWLY's student drifted out to\nROUTE 108. He's only out there on\lweekends, while BRAWLY teaches.$"
+
+HoennSeek_Text_JournalSurfSchoolStep2::
+	.string "I towed the student back. BRAWLY\nis on ROUTE 109's beach\lon weekends.$"
+
+HoennSeek_Text_JournalSeashoreDrinkHint::
+	.string "A summer drink?$"
+
+HoennSeek_Text_JournalSeashoreDrinkTitle::
+	.string "The summer drink$"
+
+HoennSeek_Text_JournalSeashoreDrinkRumor::
+	.string "The SEASHORE HOUSE owner on ROUTE\n109 wants a new summer drink. His\lregulars are hard to please.$"
+
+HoennSeek_Text_JournalSeashoreDrinkFoundText::
+	.string "I brought the SEASHORE HOUSE owner\nthree BERRIES and beat his three\ltasters. He gave me TM116 and six\lSODA POPS.$"
+
+HoennSeek_Text_JournalSeashoreDrinkStep1::
+	.string "The SEASHORE HOUSE owner needs an\nORAN, a PECHA and a SITRUS BERRY\lfor his new drink.$"
+
+HoennSeek_Text_JournalSeashoreDrinkStep2::
+	.string "The drink is made. His three\ntasters want a battle first.$"
+

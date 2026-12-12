@@ -376,7 +376,10 @@ HoennSeek_EventScript_Weekend_BRAWLY::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_BRAWLY @ 2.3 P1: the journal's LEADER_BRAWLY row is found
+	call HoennSeek_EventScript_SurfSchool
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_BRAWLY_Rematch
 	msgbox HoennSeek_Text_Weekend_BRAWLY, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_BRAWLY_Rematch:
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchBrawly
 	closemessage
 	release
