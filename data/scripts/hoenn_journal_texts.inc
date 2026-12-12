@@ -2383,3 +2383,90 @@ HoennSeek_Text_JournalJuanWeekendsStep2::
 HoennSeek_Text_JournalJuanWeekendsStep3::
 	.string "3 of 4 weekends with JUAN done.\nOne left: he will be back at the\lCONTEST LOBBY on a weekend.$"
 
+HoennSeek_Text_JournalBirchPagesHint::
+	.string "Lost notes?$"
+
+HoennSeek_Text_JournalBirchPagesTitle::
+	.string "BIRCH's lost pages$"
+
+HoennSeek_Text_JournalBirchPagesRumor::
+	.string "A ZIGZAGOON chased BIRCH up a tree\nagain, and the wind took his field\lnotebook apart all over ROUTES 101\lto 103.$"
+
+HoennSeek_Text_JournalBirchPagesFoundText::
+	.string "All six of BIRCH's notebook pages\nare back. He gave me a MACHO\lBRACE, the paperweight that should\lhave held them down.$"
+
+HoennSeek_Text_JournalBirchPagesStep1::
+	.string "BIRCH's notebook blew all over\nROUTES 101 to 103. Six pages to\lfind, caught on rocks, trees\land reeds.$"
+
+HoennSeek_Text_JournalBirchPagesStep2::
+	.string "BIRCH's pages: {STR_VAR_1} of 6.\nStill to search:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalBirchPagesStep3::
+	.string "All six of BIRCH's pages! Take\nthem back to his lab\lin LITTLEROOT.$"
+
+HoennSeek_Text_JournalTwinsRaceHint::
+	.string "Who won?$"
+
+HoennSeek_Text_JournalTwinsRaceTitle::
+	.string "The twins' race$"
+
+HoennSeek_Text_JournalTwinsRaceRumor::
+	.string "Twins race their WINGULL along\nROUTE 103's west shore every\lmorning, and argue every morning\labout who won.$"
+
+HoennSeek_Text_JournalTwinsRaceFoundText::
+	.string "MIA and PIA never agreed on a\nwinner, so they raced me instead.\lTogether. For once.$"
+
+HoennSeek_Text_JournalTwinsRaceWhen::
+	.string "In the morning.$"
+
+HoennSeek_Text_JournalTwinsRaceStep1::
+	.string "I judged MIA and PIA's WINGULL\nrace. They didn't agree. Judge\lagain another morning: 1 of 3.$"
+
+HoennSeek_Text_JournalTwinsRaceStep2::
+	.string "Two races judged, two arguments.\nOne more morning on ROUTE 103's\lshore: 2 of 3.$"
+
+HoennSeek_Text_JournalMaysRecipeHint::
+	.string "A recipe?$"
+
+HoennSeek_Text_JournalMaysRecipeTitle::
+	.string "MAY's mom's recipe$"
+
+HoennSeek_Text_JournalMaysRecipeRumor::
+	.string "MAY's mother is making POKéBLOCKS\nfor when MAY comes home, but\lLITTLEROOT doesn't grow the\lberries she needs.$"
+
+HoennSeek_Text_JournalMaysRecipeFoundText::
+	.string "MAY's mother made POKéBLOCKS with\nthe berries I found, and gave me\lsome. She'll tell MAY.$"
+
+HoennSeek_Text_JournalMaysRecipeStep1::
+	.string "MAY's mother needs a PECHA BERRY\n(ROUTE 102), a CHERI and a LEPPA\lBERRY (ROUTE 103) for\lher POKéBLOCKS.$"
+
+HoennSeek_Text_JournalLostResearcherHint::
+	.string "Lost in the woods?$"
+
+HoennSeek_Text_JournalLostResearcherTitle::
+	.string "Lost again$"
+
+HoennSeek_Text_JournalLostResearcherRumor::
+	.string "A DEVON researcher went into\nPETALBURG WOODS to study SLAKOTH.\lNobody has seen him come out.$"
+
+HoennSeek_Text_JournalLostResearcherFoundText::
+	.string "I led the DEVON researcher out of\nPETALBURG WOODS. He gave me a\lQUICK CLAW from DEVON's lab.$"
+
+HoennSeek_Text_JournalLostResearcherStep1::
+	.string "The DEVON researcher is right\nbehind me. Lead him to PETALBURG\lWOODS' north exit.$"
+
+HoennSeek_Text_JournalShroomishRingHint::
+	.string "A ring of caps?$"
+
+HoennSeek_Text_JournalShroomishRingTitle::
+	.string "The SHROOMISH ring$"
+
+HoennSeek_Text_JournalShroomishRingRumor::
+	.string "When it rains on ROUTE 104,\nSHROOMISH stand in a ring in\lPETALBURG WOODS' east clearing.\lStep in when they face you.$"
+
+HoennSeek_Text_JournalShroomishRingFoundText::
+	.string "The SHROOMISH ring bounced away\nand left a mushroom behind. It\lhappens again on ROUTE 104's\lrain days.$"
+
+HoennSeek_Text_JournalShroomishRingWhen::
+	.string "When it rains on ROUTE 104.$"
+

@@ -1315,3 +1315,11 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
 
 - [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.
+
+## 2.3 stories, Hoenn line 1: LITTLEROOT to PETALBURG WOODS (Dec 12; `2.3-stories/hoenn.md` H24, H25, H26, H28, H29)
+
+- [ ] **BIRCH's lost pages (H24):** after MUDKIP, BIRCH asks you to look for six pages of his notes: two on ROUTE 101, two on ROUTE 102, two on ROUTE 103 (nothing shows on the ground: press A on the spot; a page before he asks does nothing; check they're findable from the journal's hint). Bring them all back: MACHO BRACE.
+- [ ] **The twins' race (H25):** in the morning, MIA and PIA race their WINGULL on ROUTE 103's open grass by the route sign and ask you to judge. One race a morning, whatever you pick; on the third morning they battle you as a double (needs two Pokémon that can battle): SOFT SAND. The ROUTE 103 man hints at it.
+- [ ] **MAY's mom's recipe (H26):** MAY's mother wants a PECHA, a CHERI and a LEPPA BERRY. Bring all three: she makes five POKéBLOCKS (gives MAY's old POKéBLOCK CASE if you have none).
+- [ ] **The lost researcher (H28):** a DEVON researcher is lost in PETALBURG WOODS' east clearing (past the CUT trees). YES and he follows (unseen); leave by the north exit and he catches up: QUICK CLAW. Leave any other way and he's lost again.
+- [ ] **The SHROOMISH ring (H29):** on ROUTE 104's rain day, three SHROOMISH dance in a ring in PETALBURG WOODS' north-east clearing (past the CUT trees). Step into the middle while at least two face in: a BIG MUSHROOM (a BALM MUSHROOM one time in four), once a rain day.

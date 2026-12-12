@@ -1030,6 +1030,44 @@
      "progress": [
        {"if": [{"var": "VAR_HOENN_CHAIN_JUAN", "min": 1}], "text": "1 of 4 weekends with JUAN done. On another weekend, he will be at the LILYCOVE MUSEUM."},
        {"if": [{"var": "VAR_HOENN_CHAIN_JUAN", "min": 2}], "text": "2 of 4 weekends with JUAN done. On another weekend, look for JUAN at SOOTOPOLIS's GYM island."},
-       {"if": [{"var": "VAR_HOENN_CHAIN_JUAN", "min": 3}], "text": "3 of 4 weekends with JUAN done. One left: he will be back at the CONTEST LOBBY on a weekend."}]}
+       {"if": [{"var": "VAR_HOENN_CHAIN_JUAN", "min": 3}], "text": "3 of 4 weekends with JUAN done. One left: he will be back at the CONTEST LOBBY on a weekend."}]},
+    {"key": "BIRCH_PAGES", "page": "hoenn", "hint": "Lost notes?", "title": "BIRCH's lost pages",
+     "rumor": "A ZIGZAGOON chased BIRCH up a tree again, and the wind took his field notebook apart all over ROUTES 101 to 103.",
+     "found_text": "All six of BIRCH's notebook pages are back. He gave me a MACHO BRACE, the paperweight that should have held them down.",
+     "found": [{"flag": "FLAG_HOENN_PAGES_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_PAGES_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_PAGES_TOLD"}], "text": "BIRCH's notebook blew all over ROUTES 101 to 103. Six pages to find, caught on rocks, trees and reeds."},
+       {"list": [{"if": {"flag": "FLAG_HOENN_PAGE_1"}, "name": "101 NORTH"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 1"}, "name": "101 SOUTH"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 2"}, "name": "102 WEST"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 3"}, "name": "102 POND"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 4"}, "name": "103 WEST"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 5"}, "name": "103 NORTH"}], "list_min": 1, "text": "BIRCH's pages: {STR_VAR_1} of 6. Still to search: {STR_VAR_3}."},
+       {"list": [{"if": {"flag": "FLAG_HOENN_PAGE_1"}, "name": "101 NORTH"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 1"}, "name": "101 SOUTH"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 2"}, "name": "102 WEST"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 3"}, "name": "102 POND"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 4"}, "name": "103 WEST"}, {"if": {"flag": "FLAG_HOENN_PAGE_1 + 5"}, "name": "103 NORTH"}], "list_min": 6, "text": "All six of BIRCH's pages! Take them back to his lab in LITTLEROOT."}]},
+    {"key": "TWINS_RACE", "page": "hoenn", "hint": "Who won?", "title": "The twins' race",
+     "rumor": "Twins race their WINGULL along ROUTE 103's west shore every morning, and argue every morning about who won.",
+     "found_text": "MIA and PIA never agreed on a winner, so they raced me instead. Together. For once.",
+     "found": [{"flag": "FLAG_HOENN_TWINS_DONE"}],
+     "heard": {"lines": ["STORY_TWINS_RACE"], "if": [{"flag": "FLAG_HOENN_TWINS_JUDGED_1"}]},
+     "when": {"times": ["morning"]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_TWINS_JUDGED_1"}], "text": "I judged MIA and PIA's WINGULL race. They didn't agree. Judge again another morning: 1 of 3."},
+       {"if": [{"flag": "FLAG_HOENN_TWINS_JUDGED_2"}], "text": "Two races judged, two arguments. One more morning on ROUTE 103's shore: 2 of 3."}]},
+    {"key": "MAYS_RECIPE", "page": "hoenn", "hint": "A recipe?", "title": "MAY's mom's recipe",
+     "rumor": "MAY's mother is making POKéBLOCKS for when MAY comes home, but LITTLEROOT doesn't grow the berries she needs.",
+     "found_text": "MAY's mother made POKéBLOCKS with the berries I found, and gave me some. She'll tell MAY.",
+     "found": [{"flag": "FLAG_HOENN_RECIPE_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_RECIPE_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_RECIPE_TOLD"}], "text": "MAY's mother needs a PECHA BERRY (ROUTE 102), a CHERI and a LEPPA BERRY (ROUTE 103) for her POKéBLOCKS."}]},
+    {"key": "LOST_RESEARCHER", "page": "hoenn", "hint": "Lost in the woods?", "title": "Lost again",
+     "rumor": "A DEVON researcher went into PETALBURG WOODS to study SLAKOTH. Nobody has seen him come out.",
+     "found_text": "I led the DEVON researcher out of PETALBURG WOODS. He gave me a QUICK CLAW from DEVON's lab.",
+     "found": [{"flag": "FLAG_HOENN_RESEARCHER_DONE"}],
+     "heard": {"lines": ["STORY_LOST_RESEARCHER"], "if": [{"flag": "FLAG_HOENN_RESEARCHER_FOLLOWING"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_RESEARCHER_FOLLOWING"}], "text": "The DEVON researcher is right behind me. Lead him to PETALBURG WOODS' north exit."}]},
+    {"key": "SHROOMISH_RING", "page": "hoenn", "hint": "A ring of caps?", "title": "The SHROOMISH ring",
+     "rumor": "When it rains on ROUTE 104, SHROOMISH stand in a ring in PETALBURG WOODS' east clearing. Step in when they face you.",
+     "found_text": "The SHROOMISH ring bounced away and left a mushroom behind. It happens again on ROUTE 104's rain days.",
+     "found": [{"flag": "FLAG_HOENN_SHROOMISH_FOUND"}],
+     "heard": {"lines": ["STORY_SHROOMISH_RING"]},
+     "when": {"weather": ["Route104"], "repeat": true, "text": "When it rains on ROUTE 104."}}
   ]
 }

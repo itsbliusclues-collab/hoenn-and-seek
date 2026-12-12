@@ -157,7 +157,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PetalburgWoods_EventScript_Boy2",
+      "script": "HoennSeek_EventScript_Hint_H28_WoodsBoy",
       "flag": "0"
     },
     {
@@ -183,7 +183,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "PetalburgWoods_EventScript_Girl",
+      "script": "HoennSeek_EventScript_Hint_H29_WoodsGirl",
       "flag": "0"
     },
     {
@@ -238,6 +238,76 @@
       "trainer_sight_or_berry_tree_id": "ITEM_BALM_MUSHROOM",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_HOENN_ITEM_CLEARING_3"
+    },
+    {
+      "local_id": "LOCALID_HOENN_LOST_RESEARCHER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 44,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_LostResearcher",
+      "flag": "FLAG_HOENN_HIDE_RESEARCHER"
+    },
+    {
+      "local_id": "LOCALID_HOENN_RESEARCHER_EXIT",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "x": 14,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HOENN_HIDE_RESEARCHER_EXIT"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SHROOMISH_N",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SHROOMISH",
+      "x": 43,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_RingShroomish",
+      "flag": "FLAG_HOENN_HIDE_SHROOMISH_RING"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SHROOMISH_E",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SHROOMISH",
+      "x": 44,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_RingShroomish",
+      "flag": "FLAG_HOENN_HIDE_SHROOMISH_RING"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SHROOMISH_W",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SHROOMISH",
+      "x": 42,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_RingShroomish",
+      "flag": "FLAG_HOENN_HIDE_SHROOMISH_RING"
     }
   ],
   "warp_events": [
@@ -302,6 +372,33 @@
       "var": "VAR_PETALBURG_WOODS_STATE",
       "var_value": "0",
       "script": "PetalburgWoods_EventScript_DevonResearcherRight"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "HoennSeek_EventScript_ResearcherExit"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "HoennSeek_EventScript_ResearcherExit"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "HoennSeek_EventScript_ShroomishRing"
     }
   ],
   "bg_events": [

@@ -46,6 +46,11 @@ def decode(bs):
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
 # ---------------------------------------------------------------- emulator
+# gSaveBlock2Ptr->encryptionKey: +0x44 since 2.1-36d's save cuts (Emerald's +0xAC is
+# stale; found by matching a key item's quantity 1 in the bag).
+SB2_ENCRYPTION_KEY = 0x44
+
+
 class Emu:
     FLAGS_SB1, VARS_SB1, HOENN_FLAGS_SB3, HOENN_VARS_SB3 = 0x198C, 0x1ABC, 0x32, 0x132
     # 2.0 event flags (0x2000-0x23FF) and vars (0x7080-0x70FF), after the 1.0
@@ -139,9 +144,10 @@ class Emu:
     def give_item(self, state_in, state_out, item, qty=1, pocket=0):
         """Put `qty` of item id `item` in the first empty slot of a bag pocket
         (0 = POCKET_ITEMS; gBagPockets[pocket].itemSlots). Quantities are stored
-        XOR the low half of gSaveBlock2Ptr->encryptionKey (src/item.c)."""
+        XOR the low half of gSaveBlock2Ptr->encryptionKey (src/item.c; SB2 +0x44
+        in this build, not Emerald's +0xAC: 2.1-36d's cuts moved it)."""
         sb2 = self.read_words(state_in, self.s("gSaveBlock2Ptr"), 1)[0]
-        key = self.read_words(state_in, sb2 + 0xAC, 1)[0] & 0xFFFF
+        key = self.read_words(state_in, sb2 + SB2_ENCRYPTION_KEY, 1)[0] & 0xFFFF
         bp = self.s("gBagPockets") + 8 * pocket
         slots, cap = self.read_words(state_in, bp, 2)
         cap &= 0x3FF  # capacity:10 bitfield
@@ -152,12 +158,16 @@ class Emu:
         return state_out
 
     def has_item(self, state, item, pockets=8):
-        """TRUE if any bag pocket (gBagPockets[0..pockets-1]) holds item id `item`."""
+        """TRUE if any bag pocket (gBagPockets[0..pockets-1]) holds item id `item`
+        with a quantity above 0 (removeitem can leave the id with a raw quantity of 0 until the bag
+        is compacted)."""
+        sb2 = self.read_words(state, self.s("gSaveBlock2Ptr"), 1)[0]
+        key = self.read_words(state, sb2 + SB2_ENCRYPTION_KEY, 1)[0] & 0xFFFF
         for k in range(pockets):
             slots, cap = self.read_words(state, self.s("gBagPockets") + 8 * k, 2)
             if not slots:
                 continue
-            if any(w & 0xFFFF == item for w in self.read_words(state, slots, cap & 0x3FF)):
+            if any(w & 0xFFFF == item and w >> 16 and (w >> 16) ^ key for w in self.read_words(state, slots, cap & 0x3FF)):
                 return True
         return False
 

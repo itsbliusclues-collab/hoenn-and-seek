@@ -271,6 +271,13 @@ u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)
 u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's level
+// 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
+bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
+void HoennUpdateStoriesHoenn(void);
+u16 HoennPagesFound(void);                // H24
+u16 HoennTwinsRaceWinner(void);           // H25
+void HoennGiveRecipePokeblocks(void);     // H26
+u16 HoennShroomishFacingIn(void);         // H29
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }

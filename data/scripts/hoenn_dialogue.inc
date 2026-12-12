@@ -44,6 +44,7 @@ HoennSeek_Text_GymGuideGreetingMany:
 HoennSeek_EventScript_MaysMom::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_MaysMomRecipe @ 2.3 H26: her POKéBLOCK recipe (hoenn_stories_hoenn.inc)
 	msgbox HoennSeek_Text_MaysMom, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, HoennBufferFollower
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MomEnd

@@ -97,7 +97,7 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
     for (i = 0; i < ARRAY_COUNT(sStoryTrainers); i++)
         if (GetTrainerStructFromId(sStoryTrainers[i]) == trainer)
             return TRUE;
-    return FALSE;
+    return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)
 }
 
 // A story partner's Pokémon (K17's youngest brother): the progress ace minus
@@ -250,6 +250,8 @@ void HoennUpdateStories(void)
 {
     u16 eevee = VarGet(VAR_HOENN_STORY_EEVEE);
     bool32 hypnoOut = IsNight() && !FlagGet(FLAG_HOENN_HYPNO_DONE);
+
+    HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
 
     // K17: the youngest brother and his EEVEE wait on ROUTE 7 while the two
     // middle brothers are there (state 1); they're all home after the battle.
