@@ -1633,7 +1633,155 @@ HoennSeek_Text_SafeLetter:
 	.string "CINNABAR. JENNY will want it\l"
 	.string "as her evidence.\p"
 	.string "The letter is addressed “To my\n"
-	.string "son.” It was never sent.$"
+	.string "son.” It was never sent.\p"
+	.string "GIOVANNI's son… They say a\n"
+	.string "red-haired boy trains on ROUTE 22\l"
+	.string "at night.$"
+
+@ K2 A letter never sent: the letter from K1's safe, "To my son". SILVER waits
+@ on ROUTE 22 at night (FLAG_HOENN_HIDE_SILVER_LETTER, HoennUpdateStories). He
+@ won't touch it; you read it out (GIOVANNI's words, approved by Brock, Dec 12:
+@ one line a box), then give it to him or tear it up as he asks. Either way he
+@ battles you (his INDIGO battle: the 2.1-08 ladder and milestone teams) and you
+@ get 2 STAR PIECES. Afterwards he stands outside VIRIDIAN's GYM some nights,
+@ with one line for each choice.
+HoennSeek_EventScript_SilverLetter::
+	lock
+	faceplayer
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_SilverLetterMeet, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SilverLetterRead, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter1, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter2, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter3, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter4, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter5, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter6, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_GiovanniLetter7, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SilverLetterSilence, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SilverLetterChoice, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_SilverLetterTear
+	msgbox HoennSeek_Text_SilverLetterGive, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_LETTER_GIVEN
+	goto HoennSeek_EventScript_SilverLetterBattle
+HoennSeek_EventScript_SilverLetterTear:
+	msgbox HoennSeek_Text_SilverLetterTear, MSGBOX_DEFAULT
+HoennSeek_EventScript_SilverLetterBattle:
+	closemessage
+	call HoennSeek_EventScript_SilverBattle
+	setflag FLAG_HOENN_LETTER_DONE
+	goto_if_set FLAG_HOENN_LETTER_GIVEN, HoennSeek_EventScript_SilverLetterKept
+	msgbox HoennSeek_Text_SilverLetterAfterTorn, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SilverLetterReward
+HoennSeek_EventScript_SilverLetterKept:
+	msgbox HoennSeek_Text_SilverLetterAfterGiven, MSGBOX_DEFAULT
+HoennSeek_EventScript_SilverLetterReward:
+	giveitem ITEM_STAR_PIECE, 2
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_SILVER_LETTER
+	setflag FLAG_HOENN_HIDE_SILVER_LETTER
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+@ Outside VIRIDIAN's GYM, MON/WED/FRI nights once the letter is settled.
+HoennSeek_EventScript_SilverGym::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_LETTER_GIVEN, HoennSeek_EventScript_SilverGymKept
+	msgbox HoennSeek_Text_SilverGymTorn, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SilverGymKept:
+	msgbox HoennSeek_Text_SilverGymKept, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_SilverLetterMeet:
+	.string "SILVER: …What do you want?\p"
+	.string "A letter? From him?\n"
+	.string "I'm not touching it.\p"
+	.string "Read it if you want.\n"
+	.string "I don't care.$"
+
+HoennSeek_Text_SilverLetterRead:
+	.string "You opened the letter and read it\n"
+	.string "out loud.$"
+
+HoennSeek_Text_GiovanniLetter1:
+	.string "“To my son,$"
+
+HoennSeek_Text_GiovanniLetter2:
+	.string "A child beat me today. The third\n"
+	.string "time. I think he'll be the last.$"
+
+HoennSeek_Text_GiovanniLetter3:
+	.string "I told you that strength was the\n"
+	.string "only thing that mattered. I built\l"
+	.string "everything I have on that, and I\l"
+	.string "made you watch me do it.$"
+
+HoennSeek_Text_GiovanniLetter4:
+	.string "It isn't true. Today I watched that\n"
+	.string "child's POKéMON get up again and\l"
+	.string "again for him, and I couldn't name\l"
+	.string "one of mine that would do the same\l"
+	.string "for me.$"
+
+HoennSeek_Text_GiovanniLetter5:
+	.string "I'm leaving. I won't ask you to\n"
+	.string "forgive me. I won't ask you to\l"
+	.string "follow me.$"
+
+HoennSeek_Text_GiovanniLetter6:
+	.string "Don't become what I was.\n"
+	.string "Become something I couldn't.$"
+
+HoennSeek_Text_GiovanniLetter7:
+	.string "Your father”$"
+
+HoennSeek_Text_SilverLetterSilence:
+	.string "SILVER: …\p"
+	.string "…Doesn't change anything.$"
+
+HoennSeek_Text_SilverLetterChoice:
+	.string "Give SILVER the letter?\n"
+	.string "(NO: tear it up, as he asks.)$"
+
+HoennSeek_Text_SilverLetterGive:
+	.string "SILVER took it from you\n"
+	.string "without a word.\p"
+	.string "…Battle me. Now.$"
+
+HoennSeek_Text_SilverLetterTear:
+	.string "SILVER: Tear it up.\p"
+	.string "You tore the letter in half,\n"
+	.string "then in half again.\p"
+	.string "SILVER: …Battle me. Now.$"
+
+HoennSeek_Text_SilverLetterAfterGiven:
+	.string "SILVER: I'm keeping it.\n"
+	.string "Not because of him.\p"
+	.string "Here. Take these. I don't want\n"
+	.string "to owe you anything.$"
+
+HoennSeek_Text_SilverLetterAfterTorn:
+	.string "SILVER: Good.\p"
+	.string "…Thanks.\p"
+	.string "Here. Take these. I don't want\n"
+	.string "to owe you anything.$"
+
+HoennSeek_Text_SilverGymKept:
+	.string "SILVER: He trained here.\n"
+	.string "I come to see what's left.\p"
+	.string "…Nothing much. That's fine.$"
+
+HoennSeek_Text_SilverGymTorn:
+	.string "SILVER: Don't ask why I'm here.\p"
+	.string "…I just like it better now\n"
+	.string "that it's BLUE's.$"
 
 @ ================================================================ routes and side towns (line 4)
 @ K14 Lost in DIGLETT'S CAVE: a PEWTER mother's daughter walked into the cave

@@ -87,6 +87,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** one SILVER object on ROUTE 22 (night, flag), one at VIRIDIAN (night, after), his existing ladder battle. Small.
 - **Decide:** GIOVANNI's letter text. **Claude drafts it; you read it before it's built** (it's a story-heavy scene).
 - **Needs from you:** a yes on the letter's wording.
+- **Built (line 4e, Dec 12; Brock approved the letter as drafted):** the letter is read one line per box. SILVER waits by ROUTE 22's pond at night once the safe is open (the safe's text points there). YES gives it to him, NO tears it up. The battle is his INDIGO battle (the 2.1-08 ladder). Afterwards he's outside VIRIDIAN's GYM on MONDAY, WEDNESDAY and FRIDAY nights. The capstone line waits for the capstone story.
 
 ---
 

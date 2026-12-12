@@ -138,8 +138,8 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewSinjoh_House4_hns | 9 | 9 | 336 | (12, 4), (12, 4) |
 | CinnabarIsland_hns | 6 | 6 | 640 | (49, 16), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (9, 12), (9, 12) |
+| Route22_hns | 11 | 8 | 620 | (21, 10), (24, 10) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
-| Route22_hns | 10 | 8 | 604 | (21, 10), (24, 10) |
 | SafariZone_Low_Left_hns | 5 | 5 | 592 | (24, 23), (24, 23) |
 | IcePath_1F_hns | 6 | 4 | 576 | (37, 20), (37, 20) |
 | TinTower_2F_hns | 6 | 2 | 576 | (6, 8), (6, 8) |

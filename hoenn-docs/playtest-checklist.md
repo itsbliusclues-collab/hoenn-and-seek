@@ -1293,3 +1293,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4d: routes, fourth batch (Dec 12; `2.3-stories/kanto.md` K11)
 
 - [ ] **A kid from PALLET (K11):** ROBIN (the other gender from you) stands by OAK's lab. Say YES, then talk to them in ROUTE 1's grass: three throws, a PIDGEY. Battle them in VIRIDIAN (south road), at PEWTER's GYM door and by CERULEAN's GYM (POWER ANKLET). The next day, away from CERULEAN, they call from INDIGO PLATEAU; then they're on ROUTE 1 with a PIDGEOT and a RARE CANDY. The journal entry "Kid from PALLET" follows each step.
+
+## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
+
+- [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.

@@ -1651,6 +1651,24 @@ HoennSeek_Text_JournalPalletKidStep5::
 HoennSeek_Text_JournalPalletKidStep6::
 	.string "ROBIN made it to INDIGO PLATEAU!\nThey're back on ROUTE 1 with\lsomething for me.$"
 
+HoennSeek_Text_JournalLetterUnsentHint::
+	.string "ROUTE 22 at night?$"
+
+HoennSeek_Text_JournalLetterUnsentTitle::
+	.string "Letter never sent$"
+
+HoennSeek_Text_JournalLetterUnsentRumor::
+	.string "A red-haired boy trains alone on\nROUTE 22 at night, as if he's\lwaiting for someone who\lnever comes.$"
+
+HoennSeek_Text_JournalLetterUnsentFoundText::
+	.string "GIOVANNI's letter to his son\nreached SILVER at last. Some\lnights he stands outside\lVIRIDIAN's GYM.$"
+
+HoennSeek_Text_JournalLetterUnsentWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalLetterUnsentStep1::
+	.string "The safe held a letter from\nGIOVANNI, “To my son.” Find SILVER\lon ROUTE 22 at night.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

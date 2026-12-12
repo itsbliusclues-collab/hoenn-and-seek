@@ -22,6 +22,7 @@
 // Kanto line 4 (routes and side towns): K14 lost in DIGLETT'S CAVE, K13 off the
 // rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion,
 // K11 a kid from PALLET.
+// Kanto line 4e (ROCKET's leftovers, continued): K2 a letter never sent.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -285,6 +286,16 @@ void HoennUpdateStories(void)
     UpdateGordon();
     UpdateNuggetBridge();
     UpdateRobin();
+
+    // K2: SILVER waits on ROUTE 22 at night once K1's safe is open, until the
+    // letter is settled; then some nights (MON, WED, FRI) he stands outside
+    // VIRIDIAN's GYM. HoennNightWeekday: a night counts from its evening.
+    FlagSetTo(FLAG_HOENN_HIDE_SILVER_LETTER, !IsNight() || !FlagGet(FLAG_HOENN_SAFE_OPEN) || FlagGet(FLAG_HOENN_LETTER_DONE));
+    {
+        u32 night = HoennNightWeekday();
+        bool32 gymNight = night == WEEKDAY_MON || night == WEEKDAY_WED || night == WEEKDAY_FRI;
+        FlagSetTo(FLAG_HOENN_HIDE_SILVER_GYM, !IsNight() || !gymNight || !FlagGet(FLAG_HOENN_LETTER_DONE));
+    }
 }
 
 // TRUE once all four K22 students have lost to you.

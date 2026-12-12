@@ -196,6 +196,12 @@
 #define HOENN_ROBIN_CALLED   6 // they called from INDIGO PLATEAU; they're back on ROUTE 1
 #define HOENN_ROBIN_DONE     7 // the RARE CANDY on ROUTE 1
 
+// K2: a letter never sent (ROUTE 22 at night, after K1's safe; then VIRIDIAN's GYM some nights)
+#define FLAG_HOENN_HIDE_SILVER_LETTER   (HOENN_23_KANTO_FLAGS + 0x57) // SILVER on ROUTE 22 (nights, safe open, letter not settled)
+#define FLAG_HOENN_HIDE_SILVER_GYM      (HOENN_23_KANTO_FLAGS + 0x58) // SILVER outside VIRIDIAN's GYM afterwards (MON/WED/FRI nights)
+#define FLAG_HOENN_LETTER_GIVEN         (HOENN_23_KANTO_FLAGS + 0x59) // you gave him the letter (unset + DONE: you tore it up)
+#define FLAG_HOENN_LETTER_DONE          (HOENN_23_KANTO_FLAGS + 0x5A) // the letter is settled; 2 STAR PIECES
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 
