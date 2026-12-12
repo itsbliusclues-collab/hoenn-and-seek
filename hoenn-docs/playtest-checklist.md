@@ -1246,3 +1246,11 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Walk from MAHOGANY onto ROUTE 44 with a base on ROUTE 44: no black squares in the tree line.
 - [ ] Make a base at ROUTE 27's stairs spot (147,22) and walk out of it: you land at its door.
 - [ ] Your own starter's scene (meadow, BURNED TOWER or the LAKE OF RAGE cove) is ticked in the journal once you've seen it.
+
+## Fossils (Dec 11, Bryan; CLAUDE.md "Fossils")
+- [ ] MT. MOON: walk up the opened stairs on the north side to the dig; the three GEODUDE each battle you, and running leaves that one there.
+- [ ] Pick HELIX or DOME from the scientist; he has the other one for you the next day, and the dug-out fossil on the floor is gone after.
+- [ ] PEWTER MUSEUM's scientist worries about the dig before, gives the OLD AMBER after.
+- [ ] The RUINS OF ALPH lab revives all of them (HELIX, DOME, OLD AMBER, ROOT, CLAW); PEWTER and DEVON send you there.
+- [ ] An old save with a revival in progress at PEWTER or DEVON still gets its Pokémon there.
+- [ ] RUINS OF ALPH B1F's two item balls give RARE BONES; the journal's "The MT. MOON dig" entry follows each step.

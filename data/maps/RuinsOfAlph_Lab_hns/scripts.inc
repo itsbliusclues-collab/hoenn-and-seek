@@ -37,8 +37,8 @@ RuinsOfAlph_Lab_Text_Scientist2:
 	.string "unraveling the RUINS' mystery.$"
 
 RuinsOfAlph_Lab_Text_Fossils:
-	.string "Fossils found within the RUINS.\n"
-	.string "Maybe there are more somewhere...$"
+	.string "FOSSILS sent here to be revived,\n"
+	.string "from MT. MOON, PEWTER and HOENN.$"
 
 
 RuinsOfAlph_Lab_EventScript_FossilScientist::

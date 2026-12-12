@@ -13,9 +13,9 @@ Decision (2.1-04): the pocket grows from 60 to 80 slots (`HOENN_KEY_ITEMS_EXTRA`
 
 | Item | Given by | Taken back by |
 |---|---|---|
-| HELIX_FOSSIL | data/maps/RuinsOfAlph_B1F_hns/scripts.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc (not always) |
-| DOME_FOSSIL | data/maps/RuinsOfAlph_B1F_hns/scripts.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc (not always) |
-| OLD_AMBER | data/maps/RuinsOfAlph_B1F_hns/scripts.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc (not always) |
+| HELIX_FOSSIL | data/scripts/hoenn_fossils.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc (not always) |
+| DOME_FOSSIL | data/scripts/hoenn_fossils.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc (not always) |
+| OLD_AMBER | data/scripts/hoenn_fossils.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc (not always) |
 | ROOT_FOSSIL | data/maps/DesertUnderpass/scripts.inc, data/maps/MirageTower_4F/scripts.inc, data/maps/PewterCity_Museum_1F_hns/scripts.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc, data/maps/RustboroCity_DevonCorp_2F/scripts.inc (not always) |
 | CLAW_FOSSIL | data/maps/DesertUnderpass/scripts.inc, data/maps/MirageTower_4F/scripts.inc, data/maps/PewterCity_Museum_1F_hns/scripts.inc | data/maps/RuinsOfAlph_Lab_hns/scripts.inc, data/maps/RustboroCity_DevonCorp_2F/scripts.inc (not always) |
 | GB_PLAYER | data/scripts/new_game.inc |  |

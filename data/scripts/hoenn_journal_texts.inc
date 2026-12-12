@@ -949,6 +949,33 @@ HoennSeek_Text_JournalTangelaVinesFoundText::
 HoennSeek_Text_JournalTangelaVinesWhen::
 	.string "In the morning.$"
 
+HoennSeek_Text_JournalFossilDigHint::
+	.string "Cornered at a dig?$"
+
+HoennSeek_Text_JournalFossilDigTitle::
+	.string "The MT. MOON dig$"
+
+HoennSeek_Text_JournalFossilDigRumor::
+	.string "The PEWTER MUSEUM's scientist at\nMT. MOON is cornered by GEODUDE at\lhis dig, in the cave's north end.$"
+
+HoennSeek_Text_JournalFossilDigFoundText::
+	.string "A dig at MT. MOON, saved from\nGEODUDE. A HELIX, a DOME and the\lMUSEUM's OLD AMBER, for the RUINS\lOF ALPH lab to revive.$"
+
+HoennSeek_Text_JournalFossilDigStep1::
+	.string "You've chased off {STR_VAR_1} of the\n3 GEODUDE around the MT. MOON\ldig's scientist. Still there: the\lones {STR_VAR_3} of him.$"
+
+HoennSeek_Text_JournalFossilDigStep2::
+	.string "The GEODUDE are gone. Talk to the\nscientist at the MT. MOON dig.$"
+
+HoennSeek_Text_JournalFossilDigStep3::
+	.string "The dig's scientist gave you a\nFOSSIL and will have the other one\lout by tomorrow. The PEWTER MUSEUM\lwants to thank you too.$"
+
+HoennSeek_Text_JournalFossilDigStep4::
+	.string "The PEWTER MUSEUM gave you its OLD\nAMBER. The other MT. MOON FOSSIL\lshould be dug out by now.$"
+
+HoennSeek_Text_JournalFossilDigStep5::
+	.string "Both MT. MOON FOSSILS are yours.\nThe PEWTER MUSEUM's scientist\lstill wants to thank you.$"
+
 HoennSeek_Text_JournalKangaBabyHint::
 	.string "A lost baby?$"
 
