@@ -1828,6 +1828,36 @@ HoennSeek_Text_JournalPuffSongWhen::
 HoennSeek_Text_JournalPuffSongStep1::
 	.string "JIGGLYPUFF sings in a different\nKanto town each day. A POKéMON\lthat can't fall asleep might hear\lthe whole song.$"
 
+HoennSeek_Text_JournalBlaineQuizHint::
+	.string "A lost quiz book?$"
+
+HoennSeek_Text_JournalBlaineQuizTitle::
+	.string "BLAINE's lost quiz$"
+
+HoennSeek_Text_JournalBlaineQuizRumor::
+	.string "BLAINE spends his weekends in\nCINNABAR's POKéMON CENTER. He\lkeeps saying he misses his quiz.$"
+
+HoennSeek_Text_JournalBlaineQuizFoundText::
+	.string "BLAINE's riddle book was with\nCINNABAR's NURSE all along. It was\lnever lost!$"
+
+HoennSeek_Text_JournalBlaineQuizStep1::
+	.string "BLAINE's first riddle: 'I stood\nwhere my GYM stood. What's left of\lme is still warm.' (1 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep2::
+	.string "BLAINE's second riddle: 'A little\nisland between CINNABAR and\lSEAFOAM. Read me on the side that\lfaces the sunrise.' (2 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep3::
+	.string "BLAINE's third riddle: 'Where I\nonce hid my GYM. Find me where the\lice meets the sea.' (3 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep4::
+	.string "BLAINE's fourth riddle: 'South of\nPALLET, grass grows on the water.\lLook for me in it.' (4 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep5::
+	.string "The fifth riddle has no place in\nit. Ask someone who's been on\lCINNABAR every day.$"
+
+HoennSeek_Text_JournalBlaineQuizStep6::
+	.string "CINNABAR's NURSE had BLAINE's book\nall along. Take it back to him on\la weekend.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

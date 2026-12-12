@@ -1323,3 +1323,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4k: routes (Dec 12; `2.3-stories/kanto.md` K16)
 
 - [ ] **JIGGLYPUFF's song (K16):** by day, JIGGLYPUFF is in one town per weekday (SUN VIRIDIAN, MON PEWTER, TUE CERULEAN (north edge of town), WED VERMILION, THU LAVENDER, FRI CELADON, SAT FUCHSIA), near the POKéMON CENTER. Talk to it with an ordinary lead: you fall asleep and wake up with a drawing on your face; it's gone until tomorrow. With a lead that has INSOMNIA or VITAL SPIRIT, holds a CHESTO or LUM BERRY, or knows SLEEP TALK: it joins you holding a SOOTHE BELL, and you get TM108. It doesn't come back after that.
+
+## 2.3 stories, Kanto line 5a: CINNABAR (Dec 12; `2.3-stories/kanto.md` K3)
+
+- [ ] **BLAINE's lost quiz (K3):** after beating BLAINE, talk to him on a weekend in CINNABAR's POKéMON CENTER: riddle 1. Each riddle leads to a scroll: CINNABAR's crater edge, ROUTE 20's islet, SEAFOAM 1F's ice by the water (left of the pool near the south), ROUTE 21's sea grass. A scroll read out of order says nothing; an old one shows its riddle again. The fifth riddle sends you to CINNABAR's NURSE, who gives you the book. Bring it to BLAINE: MAGMARIZER. After that he sells MAGMARIZERS on weekends. Check the riddles read well and the scrolls are findable.

@@ -803,6 +803,18 @@
      "when": {"times": ["morning", "day", "evening"], "text": "By day, in a different Kanto town each day.", "repeat": true},
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_PUFF_HEARD"}], "text": "JIGGLYPUFF sings in a different Kanto town each day. A POKéMON that can't fall asleep might hear the whole song."}]},
+    {"key": "BLAINE_QUIZ", "page": "kanto", "hint": "A lost quiz book?", "title": "BLAINE's lost quiz",
+     "rumor": "BLAINE spends his weekends in CINNABAR's POKéMON CENTER. He keeps saying he misses his quiz.",
+     "found_text": "BLAINE's riddle book was with CINNABAR's NURSE all along. It was never lost!",
+     "found": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 7}],
+     "heard": {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 1}]},
+     "progress": [
+       {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 1}], "text": "BLAINE's first riddle: 'I stood where my GYM stood. What's left of me is still warm.' (1 of 5)"},
+       {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 2}], "text": "BLAINE's second riddle: 'A little island between CINNABAR and SEAFOAM. Read me on the side that faces the sunrise.' (2 of 5)"},
+       {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 3}], "text": "BLAINE's third riddle: 'Where I once hid my GYM. Find me where the ice meets the sea.' (3 of 5)"},
+       {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 4}], "text": "BLAINE's fourth riddle: 'South of PALLET, grass grows on the water. Look for me in it.' (4 of 5)"},
+       {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 5}], "text": "The fifth riddle has no place in it. Ask someone who's been on CINNABAR every day."},
+       {"if": [{"var": "VAR_HOENN_STORY_QUIZ", "min": 6}], "text": "CINNABAR's NURSE had BLAINE's book all along. Take it back to him on a weekend."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",

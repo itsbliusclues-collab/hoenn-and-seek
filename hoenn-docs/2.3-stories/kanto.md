@@ -102,6 +102,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** 5 bg-event scrolls (no objects), BLAINE's existing weekend script gets a `call`. Riddle answers are places, not typed words: you just find the next scroll.
 - **Decide:** **Claude writes the riddles; you skim them.**
 - **Needs from you:** nothing.
+- *Built (line 5a): BLAINE's weekend talk chains into `HoennSeek_EventScript_BlaineQuiz` (`"chain"` in `leader_weekends.json`). Four scrolls (bg events): CINNABAR by the crater (38,20), ROUTE 20's islet (14,6), SEAFOAM 1F's ice by the water (20,46), ROUTE 21's sea grass (19,50); the fifth riddle points to CINNABAR's NURSE, who hands over the book. Scrolls only work in order; an old one shows its riddle again. `VAR_HOENN_STORY_QUIZ` (Kanto var +12). MAGMARIZER, then BLAINE sells MAGMARIZERS at his weekend spot.*
 
 ### K4. Bricks for CINNABAR ⭐ (L)
 - **Where / who:** a foreman (WORKER sprite) in CINNABAR's ruins; VERMILION's `VermilionCity_Bunkhouse_hoenn` (dockers live there already); `CeladonCity_DepartmentStore_*_hns`; a WEEZING in the ash.

@@ -276,6 +276,17 @@
 #define FLAG_HOENN_PUFF_DONE          (HOENN_23_KANTO_FLAGS + 0x7A) // someone stayed awake for the whole song: it joined, TM108
 #define FLAG_HOENN_DAILY_PUFF_SANG    (HOENN_23_KANTO_DAILY + 0x02) // it sang you to sleep today and moved on
 
+// K3: BLAINE's lost quiz (five riddles around CINNABAR, ROUTE 20, SEAFOAM and ROUTE 21)
+#define VAR_HOENN_STORY_QUIZ            (HOENN_23_KANTO_VARS + 0x0C)
+#define HOENN_QUIZ_NONE      0
+#define HOENN_QUIZ_RIDDLE_1  1 // BLAINE's first riddle: the crater (CINNABAR)
+#define HOENN_QUIZ_RIDDLE_2  2 // scroll 1 found: the islet's east side (ROUTE 20)
+#define HOENN_QUIZ_RIDDLE_3  3 // scroll 2 found: where the ice meets the sea (SEAFOAM 1F)
+#define HOENN_QUIZ_RIDDLE_4  4 // scroll 3 found: the grass on the water (ROUTE 21)
+#define HOENN_QUIZ_RIDDLE_5  5 // scroll 4 found: no place: ask CINNABAR's NURSE
+#define HOENN_QUIZ_BOOK      6 // the NURSE gave back the book
+#define HOENN_QUIZ_DONE      7 // BLAINE: MAGMARIZER (and he sells them on weekends)
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

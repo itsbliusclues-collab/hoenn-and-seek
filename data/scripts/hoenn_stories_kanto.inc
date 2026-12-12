@@ -3925,6 +3925,187 @@ HoennSeek_Text_PuffNoRoom:
 	.string "The JIGGLYPUFF wants to come, but\n"
 	.string "you have no room. It waits here.$"
 
+@ K3 BLAINE's lost quiz: at his weekend spot (CINNABAR's POKéMON CENTER; his
+@ entry's "chain" in leader_weekends.json runs HoennSeek_EventScript_BlaineQuiz
+@ first), BLAINE has lost his riddle book and left himself a trail of riddles
+@ he can't solve. Each riddle names a place; a scroll there (a bg event) gives
+@ the next: the crater (CINNABAR), the islet's east side (ROUTE 20), where the
+@ ice meets the sea (SEAFOAM 1F), the grass on the water (ROUTE 21). The fifth
+@ has no place: CINNABAR's NURSE has had the book all along. MAGMARIZER, and
+@ BLAINE sells them on weekends afterwards.
+HoennSeek_EventScript_BlaineQuiz::
+	switch VAR_HOENN_STORY_QUIZ
+	case HOENN_QUIZ_NONE, HoennSeek_EventScript_BlaineQuizStart
+	case HOENN_QUIZ_BOOK, HoennSeek_EventScript_BlaineQuizBook
+	case HOENN_QUIZ_DONE, HoennSeek_EventScript_BlaineQuizShop
+	msgbox HoennSeek_Text_BlaineQuizStuck, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BlaineQuizStart:
+	msgbox HoennSeek_Text_BlaineQuizStart, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_QuizRiddle1, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_QUIZ, HOENN_QUIZ_RIDDLE_1
+	release
+	end
+HoennSeek_EventScript_BlaineQuizBook:
+	checkitemspace ITEM_MAGMARIZER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BlaineQuizBook, MSGBOX_DEFAULT
+	giveitem ITEM_MAGMARIZER
+	setvar VAR_HOENN_STORY_QUIZ, HOENN_QUIZ_DONE
+	msgbox HoennSeek_Text_BlaineQuizAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BlaineQuizShop:
+	msgbox HoennSeek_Text_BlaineQuizShop, MSGBOX_DEFAULT
+	pokemart HoennSeek_BlaineQuizMart
+	msgbox HoennSeek_Text_BlaineQuizShopBye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HoennSeek_BlaineQuizMart:
+	.2byte ITEM_MAGMARIZER
+	.2byte ITEM_NONE
+	release
+	end
+
+@ The scrolls: the one for the riddle you're on gives the next riddle; one
+@ you've already found shows its riddle again; the rest are just scenery.
+HoennSeek_EventScript_QuizScroll1::
+	setvar VAR_0x8004, HOENN_QUIZ_RIDDLE_1
+	goto HoennSeek_EventScript_QuizScroll
+HoennSeek_EventScript_QuizScroll2::
+	setvar VAR_0x8004, HOENN_QUIZ_RIDDLE_2
+	goto HoennSeek_EventScript_QuizScroll
+HoennSeek_EventScript_QuizScroll3::
+	setvar VAR_0x8004, HOENN_QUIZ_RIDDLE_3
+	goto HoennSeek_EventScript_QuizScroll
+HoennSeek_EventScript_QuizScroll4::
+	setvar VAR_0x8004, HOENN_QUIZ_RIDDLE_4
+HoennSeek_EventScript_QuizScroll:
+	lockall
+	goto_if_lt VAR_HOENN_STORY_QUIZ, VAR_0x8004, HoennSeek_EventScript_QuizScrollNone
+	goto_if_eq VAR_HOENN_STORY_QUIZ, VAR_0x8004, HoennSeek_EventScript_QuizScrollFound
+	msgbox HoennSeek_Text_QuizScrollAgain, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_QuizScrollRead
+HoennSeek_EventScript_QuizScrollFound:
+	playse SE_RG_CARD_FLIP
+	msgbox HoennSeek_Text_QuizScrollFound, MSGBOX_DEFAULT
+	addvar VAR_HOENN_STORY_QUIZ, 1
+HoennSeek_EventScript_QuizScrollRead:
+	switch VAR_0x8004
+	case HOENN_QUIZ_RIDDLE_1, HoennSeek_EventScript_QuizRead2
+	case HOENN_QUIZ_RIDDLE_2, HoennSeek_EventScript_QuizRead3
+	case HOENN_QUIZ_RIDDLE_3, HoennSeek_EventScript_QuizRead4
+	msgbox HoennSeek_Text_QuizRiddle5, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_QuizRead2:
+	msgbox HoennSeek_Text_QuizRiddle2, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_QuizRead3:
+	msgbox HoennSeek_Text_QuizRiddle3, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_QuizRead4:
+	msgbox HoennSeek_Text_QuizRiddle4, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_QuizScrollNone:
+	releaseall
+	end
+
+@ CINNABAR's NURSE (map.json swap): she has the book once you reach the fifth
+@ riddle; otherwise HnS's nurse script as before.
+HoennSeek_EventScript_CinnabarNurse::
+	goto_if_ne VAR_HOENN_STORY_QUIZ, HOENN_QUIZ_RIDDLE_5, OldaleTown_PokemonCenter_1F_EventScript_Nurse
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_QuizNurse, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_QUIZ, HOENN_QUIZ_BOOK
+	release
+	end
+
+HoennSeek_Text_BlaineQuizStart:
+	.string "BLAINE: Ever since the eruption, I\n"
+	.string "miss my quiz!\p"
+	.string "I wrote all my riddles in one book,\n"
+	.string "and now it's lost on these islands.\p"
+	.string "I left myself a trail of riddles to\n"
+	.string "find it... and I can't solve my own\l"
+	.string "riddles! Hah! You try. Ready?$"
+
+HoennSeek_Text_QuizRiddle1:
+	.string "QUESTION ONE!\p"
+	.string "I stood where my GYM stood. The fire\n"
+	.string "took my roof, but what's left of me\l"
+	.string "is still warm. Where am I?$"
+
+HoennSeek_Text_QuizRiddle2:
+	.string "QUESTION TWO!\p"
+	.string "Between CINNABAR and SEAFOAM, a\n"
+	.string "little island keeps its head above\l"
+	.string "the waves.\p"
+	.string "Read me on the side of it that\n"
+	.string "faces the sunrise!$"
+
+HoennSeek_Text_QuizRiddle3:
+	.string "QUESTION THREE!\p"
+	.string "Cold enough to freeze a fire GYM\n"
+	.string "LEADER. I hid my GYM there once!\p"
+	.string "Find me where the ice meets the sea.$"
+
+HoennSeek_Text_QuizRiddle4:
+	.string "QUESTION FOUR!\p"
+	.string "South of PALLET, grass grows where\n"
+	.string "no grass should: on the water!\p"
+	.string "Look for me in it.$"
+
+HoennSeek_Text_QuizRiddle5:
+	.string "FINAL QUESTION!\p"
+	.string "This one has no place in it. Who has\n"
+	.string "been on CINNABAR every single day,\l"
+	.string "through the fire and after?\p"
+	.string "Ask her for my book!$"
+
+HoennSeek_Text_QuizScrollFound:
+	.string "There's a scroll tucked in here!\n"
+	.string "It's BLAINE's handwriting...$"
+
+HoennSeek_Text_QuizScrollAgain:
+	.string "BLAINE's scroll is still here.$"
+
+HoennSeek_Text_BlaineQuizStuck:
+	.string "BLAINE: Still on my riddles? Don't\n"
+	.string "look at me, I can't solve them!\p"
+	.string "Your JOURNAL has the one you're on.$"
+
+HoennSeek_Text_QuizNurse:
+	.string "Oh! BLAINE's riddle book? He gave it\n"
+	.string "to me years ago, for safekeeping.\p"
+	.string "...He forgot, didn't he? Of course\n"
+	.string "he did. Please take it back to him.$"
+
+HoennSeek_Text_BlaineQuizBook:
+	.string "BLAINE: My riddle book! The NURSE\n"
+	.string "had it the whole time?\p"
+	.string "So the answer to the last riddle\n"
+	.string "was: it was never lost! Hah!\p"
+	.string "You've earned a prize. Fire on!$"
+
+HoennSeek_Text_BlaineQuizAfter:
+	.string "BLAINE: I'll have a whole new quiz\n"
+	.string "ready by the time my GYM's rebuilt!$"
+
+HoennSeek_Text_BlaineQuizShop:
+	.string "BLAINE: I found a box of MAGMARIZERS\n"
+	.string "in the ash! Want to buy one?$"
+
+HoennSeek_Text_BlaineQuizShopBye:
+	.string "BLAINE: Come back next weekend!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

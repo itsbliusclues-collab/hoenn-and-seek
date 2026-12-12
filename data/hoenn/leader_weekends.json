@@ -285,6 +285,7 @@
       "key": "BLAINE", "slot": 14, "part": "2.1-19",
       "gym": "SeafoamIslands_Gym_hns", "trainer": "OBJ_EVENT_GFX_BLAINE_HNS", "story_flag": "FLAG_HIDE_SEAFOAM_BLAINE",
       "beaten": "FLAG_DEFEATED_CINNABAR_ISLAND_GYM", "guide": "SeafomIslands2_EventScript_GymGuide", "dojo": "FLAG_HIDE_DOJO_BLAINE", "cameo": "FLAG_HIDE_CINNABAR_BLAINE",
+      "chain": "HoennSeek_EventScript_BlaineQuiz",
       "spot": {"map": "CinnabarIsland_PokemonCenter_hns", "x": 5, "y": 5, "facing": "DOWN", "elevation": 3},
       "line": [
         "Hah! {PLAYER}! Here's a quiz: where does a fire GYM LEADER go on a weekend off?",
