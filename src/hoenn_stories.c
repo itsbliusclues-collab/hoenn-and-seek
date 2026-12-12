@@ -264,20 +264,61 @@ static void UpdateNuggetBridge(void)
 // whose screen has no palette left for the PIDGEOT). They're
 // the other gender from the player (VAR_OBJ_GFX_ID_D, only set on their maps:
 // secret bases use it too).
+//
+// Once you've had the RARE CANDY, ROBIN keeps a schedule (Bryan, Dec 12):
+// mornings on ROUTE 1 with PIDGEOT; days at OAK's lab on MONDAY, WEDNESDAY
+// and FRIDAY, ROUTE 1 the rest of the week; evenings in PALLET on their way
+// home (without PIDGEOT, for PALLET's palette); at night, asleep at home.
+// Before the RARE CANDY they wait on ROUTE 1 at any hour, so you can find them.
+enum
+{
+    ROBIN_AWAY,
+    ROBIN_AT_ROUTE1,
+    ROBIN_AT_LAB,
+    ROBIN_AT_PALLET,
+};
+
+static u8 RobinPlace(u16 robin)
+{
+    u8 weekday;
+
+    if (robin == HOENN_ROBIN_CALLED)
+        return ROBIN_AT_ROUTE1;
+    if (robin != HOENN_ROBIN_DONE)
+        return ROBIN_AWAY;
+    switch (GetTimeOfDay())
+    {
+    case TIME_MORNING:
+        return ROBIN_AT_ROUTE1;
+    case TIME_DAY:
+        weekday = GetDayOfWeek();
+        if (weekday == WEEKDAY_MON || weekday == WEEKDAY_WED || weekday == WEEKDAY_FRI)
+            return ROBIN_AT_LAB;
+        return ROBIN_AT_ROUTE1;
+    case TIME_EVENING:
+        return ROBIN_AT_PALLET;
+    default:
+        return ROBIN_AWAY;
+    }
+}
+
 static void UpdateRobin(void)
 {
     u16 robin = VarGet(VAR_HOENN_STORY_ROBIN);
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u8 place = RobinPlace(robin);
 
     if (map == MAP_PALLET_TOWN_HNS || map == MAP_ROUTE1_HNS || map == MAP_VIRIDIAN_CITY_HNS
-     || map == MAP_PEWTER_CITY_HNS || map == MAP_CERULEAN_CITY_HNS || map == MAP_ROUTE22_HNS)
+     || map == MAP_PEWTER_CITY_HNS || map == MAP_CERULEAN_CITY_HNS || map == MAP_ROUTE22_HNS
+     || map == MAP_PALLET_TOWN_LAB_HNS)
         VarSet(VAR_OBJ_GFX_ID_D, gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_LASS : OBJ_EVENT_GFX_YOUNGSTER);
-    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PALLET, robin != HOENN_ROBIN_NONE);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PALLET, robin != HOENN_ROBIN_NONE && place != ROBIN_AT_PALLET);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_LAB, place != ROBIN_AT_LAB);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_ROUTE1, robin != HOENN_ROBIN_MET);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_VIRIDIAN, robin != HOENN_ROBIN_CAUGHT);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PEWTER, robin != HOENN_ROBIN_VIRIDIAN);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_CERULEAN, robin != HOENN_ROBIN_PEWTER);
-    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PIDGEOT, robin < HOENN_ROBIN_CALLED);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PIDGEOT, place != ROBIN_AT_ROUTE1);
     // Training by the LEAGUE gate: from CERULEAN until the third session is won.
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_ROUTE22, robin != HOENN_ROBIN_CERULEAN
                                           || VarGet(VAR_HOENN_ROBIN_TRAINED) >= HOENN_ROBIN_SESSIONS);

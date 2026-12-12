@@ -1322,5 +1322,6 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Once a day: a second talk the same day says ROBIN's team is worn out.
 - [ ] After the second win, PIDGEOTTO evolves (cry, fanfare) and ROBIN gives a SHARP BEAK; the third battle has PIDGEOT.
 - [ ] After the third, the yard is empty; the INDIGO call comes the next day away from ROUTE 22, then ROBIN is home on ROUTE 1 with PIDGEOT.
+- [ ] ROBIN's schedule after the RARE CANDY: ROUTE 1 with PIDGEOT in the morning; OAK's lab (at the left bookshelf) on MONDAY, WEDNESDAY and FRIDAY afternoons, ROUTE 1 the other afternoons; PALLET (by the lab) from 6 to 7 PM; nowhere at night. Check each line reads well and the lab doesn't feel crowded with ETHAN/LYRA or BLUE there.
 - [ ] The journal's "Kid from PALLET" counts the sessions.
 

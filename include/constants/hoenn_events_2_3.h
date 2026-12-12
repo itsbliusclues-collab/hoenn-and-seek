@@ -199,6 +199,7 @@
 // CERULEAN they train by the LEAGUE gate on ROUTE 22, once a day, in tag battles
 // with you against two LEAGUE hopefuls; three sessions, then the INDIGO call.
 #define FLAG_HOENN_HIDE_ROBIN_ROUTE22   (HOENN_23_KANTO_FLAGS + 0x5B) // ROBIN and the two hopefuls in front of the LEAGUE gate
+#define FLAG_HOENN_HIDE_ROBIN_LAB       (HOENN_23_KANTO_FLAGS + 0x5C) // ROBIN helping in OAK's lab (MON/WED/FRI days, once it's over)
 #define FLAG_HOENN_DAILY_ROBIN_TRAIN    (HOENN_23_KANTO_DAILY + 0x01) // you trained with ROBIN today
 #define VAR_HOENN_ROBIN_TRAINED         (HOENN_23_KANTO_VARS + 0x06)  // training sessions won (0-3)
 #define HOENN_ROBIN_SESSIONS 3

@@ -729,7 +729,7 @@
        {"if": [{"flag": "FLAG_HOENN_NUGGET_TOLD"}], "text": "On SATURDAYS the NUGGET BRIDGE five line up on ROUTE 24. Beat all five, then see the man at the end."}]},
     {"key": "PALLET_KID", "page": "kanto", "hint": "Kid by OAK's lab?", "title": "Kid from PALLET",
      "rumor": "A kid in PALLET TOWN wants to be a trainer, but PROF. OAK has given all his POKéMON away.",
-     "found_text": "ROBIN caught a PIDGEY on ROUTE 1 and made it all the way to INDIGO PLATEAU. Now they train on ROUTE 1 with their PIDGEOT.",
+     "found_text": "ROBIN made it to INDIGO PLATEAU. Mornings they train on ROUTE 1 with PIDGEOT, MONDAY, WEDNESDAY and FRIDAY days they help at OAK's lab, and evenings they head home to PALLET.",
      "found": [{"var": "VAR_HOENN_STORY_ROBIN", "min": 7}],
      "heard": {"if": [{"var": "VAR_HOENN_STORY_ROBIN", "min": 1}]},
      "progress": [

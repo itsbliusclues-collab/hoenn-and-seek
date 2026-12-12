@@ -1658,7 +1658,7 @@ HoennSeek_Text_JournalPalletKidRumor::
 	.string "A kid in PALLET TOWN wants to be a\ntrainer, but PROF. OAK has given\lall his POKéMON away.$"
 
 HoennSeek_Text_JournalPalletKidFoundText::
-	.string "ROBIN caught a PIDGEY on ROUTE 1\nand made it all the way to INDIGO\lPLATEAU. Now they train on ROUTE 1\lwith their PIDGEOT.$"
+	.string "ROBIN made it to INDIGO PLATEAU.\nMornings they train on ROUTE 1\lwith PIDGEOT, MONDAY, WEDNESDAY\land FRIDAY days they help at OAK's\llab, and evenings they head home\lto PALLET.$"
 
 HoennSeek_Text_JournalPalletKidStep1::
 	.string "ROBIN, a kid from PALLET with no\nPOKéMON, wants me to watch them\lcatch one in ROUTE 1's tall grass.$"
