@@ -1330,3 +1330,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **The DEVON courier (H30):** a DEVON courier on ROUTE 116 (east of the TUNNELER's house) lost a package. It's a search spot in the west grass (press A; nothing before he asks). Bring it back: 2 STAR PIECES and a SCOPE LENS; he leaves.
 - [ ] **ROXANNE's class (H31):** on a TUESDAY morning after ROXANNE's BADGE she teaches at the TRAINER'S SCHOOL (her GYM is empty then). Lead with a Pokémon weak to ROCK or GROUND and beat her student (GOLEM, RHYDON): EXPERT BELT. Talk to both again after: no second battle. The class isn't there on other days, other hours, or once done.
 - [ ] **WANDA's ring (H32):** once RUSTURF TUNNEL is open, WANDA's boyfriend asks you to find the ring. Three rocks appear in the tunnel's east end; ROCK SMASH them (no wild battle). A WHISMUR naps by the third: wake it first. The ring is under the third: RARE CANDY, and he proposes. The rocks are gone afterwards.
+
+## 2.3 stories, Hoenn line 3: DEWFORD, GRANITE CAVE and ROUTES 108–109 (Dec 12; `2.3-stories/hoenn.md` H33, H34, H36)
+
+- [ ] **The cave tour (H33):** the kid on DEWFORD's north path asks you to find a lost tourist. She's on GRANITE CAVE B1F only once he's asked; without FLASH she can't see you. With FLASH she's led out; back at DEWFORD: EVERSTONE. Talk to him again: no second gift.
+- [ ] **BRAWLY's surf school (H34):** on a weekend after BRAWLY's BADGE, talk to him on ROUTE 109's beach: a student drifted to ROUTE 108. SURF out (west), talk to him in the water, go back to BRAWLY: MUSCLE BAND. The student isn't there on weekdays. BRAWLY's usual weekend line plays afterwards.
+- [ ] **The summer drink (H36):** the SEASHORE HOUSE owner asks for an ORAN, a PECHA and a SITRUS BERRY. Bring them; three tasters (DWAYNE, JOHANNA, SIMON) battle you back to back. Win all three: TM116 and 6 SODA POP; after that he sells SODA POP as in Emerald. Lose one: you start over from DWAYNE.

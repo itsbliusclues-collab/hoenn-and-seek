@@ -1100,6 +1100,31 @@
      "heard": {"lines": ["STORY_WANDA_RING"], "if": [{"flag": "FLAG_HOENN_RING_TOLD"}]},
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_RING_TOLD"}], "text": "WANDA's boyfriend dropped a ring under one of three rocks at RUSTURF TUNNEL's VERDANTURF end. Don't tell WANDA!"},
-       {"if": [{"flag": "FLAG_HOENN_RING_FOUND"}], "text": "I found the ring. Her boyfriend is in WANDA's house in VERDANTURF."}]}
+       {"if": [{"flag": "FLAG_HOENN_RING_FOUND"}], "text": "I found the ring. Her boyfriend is in WANDA's house in VERDANTURF."}]},
+    {"key": "CAVE_TOUR", "page": "hoenn", "hint": "A lost tourist?", "title": "GRANITE CAVE tour",
+     "rumor": "A kid in DEWFORD gives tours of GRANITE CAVE. Lately one of his tourists didn't come back up.",
+     "found_text": "I found the lost tourist on GRANITE CAVE's lower floor with FLASH and led her out. The tour guide gave me an EVERSTONE.",
+     "found": [{"flag": "FLAG_HOENN_CAVE_DONE"}],
+     "heard": {"lines": ["STORY_CAVE_TOUR"], "if": [{"flag": "FLAG_HOENN_CAVE_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_CAVE_TOLD"}], "text": "A tourist is lost on GRANITE CAVE's lower floor. It's pitch black down there, so I need FLASH."},
+       {"if": [{"flag": "FLAG_HOENN_CAVE_FOUND"}], "text": "I led the tourist out. The tour guide is waiting in DEWFORD, north of the GYM."}]},
+    {"key": "SURF_SCHOOL", "page": "hoenn", "hint": "Lost at sea?", "title": "The surf class",
+     "rumor": "On weekends BRAWLY teaches surfing on ROUTE 109's beach. Not every student comes back on their own.",
+     "found_text": "I towed BRAWLY's student back from ROUTE 108. BRAWLY gave me a MUSCLE BAND.",
+     "found": [{"flag": "FLAG_HOENN_SURF_DONE"}],
+     "heard": {"lines": ["STORY_SURF_SCHOOL"], "if": [{"flag": "FLAG_HOENN_SURF_TOLD"}]},
+     "when": {"days": ["SAT", "SUN"], "text": "SATURDAYS and SUNDAYS, once BRAWLY's beaten."},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_SURF_TOLD"}], "text": "BRAWLY's student drifted out to ROUTE 108. He's only out there on weekends, while BRAWLY teaches."},
+       {"if": [{"flag": "FLAG_HOENN_SURF_RESCUED"}], "text": "I towed the student back. BRAWLY is on ROUTE 109's beach on weekends."}]},
+    {"key": "SEASHORE_DRINK", "page": "hoenn", "hint": "A summer drink?", "title": "The summer drink",
+     "rumor": "The SEASHORE HOUSE owner on ROUTE 109 wants a new summer drink. His regulars are hard to please.",
+     "found_text": "I brought the SEASHORE HOUSE owner three BERRIES and beat his three tasters. He gave me TM116 and six SODA POPS.",
+     "found": [{"flag": "FLAG_HOENN_DRINK_DONE"}],
+     "heard": {"lines": ["STORY_SEASHORE_DRINK"], "if": [{"flag": "FLAG_HOENN_DRINK_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DRINK_TOLD"}], "text": "The SEASHORE HOUSE owner needs an ORAN, a PECHA and a SITRUS BERRY for his new drink."},
+       {"if": [{"flag": "FLAG_HOENN_DRINK_MADE"}], "text": "The drink is made. His three tasters want a battle first."}]}
   ]
 }

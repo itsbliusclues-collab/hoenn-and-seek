@@ -124,6 +124,9 @@
     "STORY_COURIER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_COURIER_DONE"}], "text": ["DEVON was sending us a package, but the courier never showed up.", "I saw a man in a DEVON coat out on the route. He looked like he'd lost something."]},
     "STORY_ROXANNE_CLASS": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_1"}, {"not_flag": "FLAG_HOENN_CLASS_DONE"}], "text": ["ROXANNE teaches here on TUESDAY mornings!", "One boy in her class knows the whole type chart. He says that's all you need. ROXANNE sighs a lot."]},
     "STORY_WANDA_RING": {"kind": "story", "if": [{"flag": "FLAG_RUSTURF_TUNNEL_OPENED"}, {"not_flag": "FLAG_HOENN_RING_DONE"}], "text": ["WANDA's boyfriend dug the whole tunnel to see her. Isn't that romantic?", "He keeps going back in there and coming out looking worried, though."]},
+    "STORY_CAVE_TOUR": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CAVE_DONE"}], "text": ["The kid up north gives tours of GRANITE CAVE. He's been looking worried all week.", "He says one of his tourists went down to the dark floor and never came back up."]},
+    "STORY_SURF_SCHOOL": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_2"}, {"not_flag": "FLAG_HOENN_SURF_DONE"}], "text": ["On weekends BRAWLY teaches surfing right here on the beach!", "Last week one of his students drifted way out past the point. BRAWLY was frantic."]},
+    "STORY_SEASHORE_DRINK": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DRINK_DONE"}], "text": ["The SEASHORE HOUSE man wants to make a new summer drink.", "His regulars are tough critics, though. They want a battle with every glass!"]},
     "STORY_RESEARCHER_BACK": {"kind": "story", "if": [{"flag": "FLAG_HOENN_RESEARCHER_DONE"}], "text": ["One of our researchers got lost in PETALBURG WOODS again. A TRAINER led him out.", "Now he writes up his SLAKOTH notes at his desk. Indoors."]},
     "STORY_SLAKING":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SLAKING_DONE"}], "text": ["A SLAKING sleeps in the gap in the trees up north. NORMAN used to train back there.", "It only ever gets up at noon. Then it's grumpy!"]},
     "STORY_TROPIUS":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_TROPIUS_MET"}], "text": ["TROPIUS shakes fruit off its neck when the sun comes up.", "I saw one fly into the trees under the FORTREE sign on ROUTE 119. Right into a tree!"]},
@@ -630,7 +633,10 @@
     {"map": "Route116_TunnelersRestHouse", "script": "Route116_TunnelersRestHouse_EventScript_Tunneler1", "key": "H30_Tunneler", "lines": ["STORY_COURIER"]},
     {"map": "RustboroCity_PokemonSchool", "script": "RustboroCity_PokemonSchool_EventScript_Lass", "key": "H31_SchoolLass", "lines": ["STORY_ROXANNE_CLASS"]},
     {"map": "VerdanturfTown", "script": "VerdanturfTown_EventScript_Boy", "key": "H32_VerdanturfBoy", "lines": ["STORY_WANDA_RING"]},
-    {"map": "RustboroCity_DevonCorp_1F", "script": "RustboroCity_DevonCorp_1F_EventScript_Greeter", "key": "H28_DevonGreeter", "lines": ["STORY_RESEARCHER_BACK"]}
+    {"map": "RustboroCity_DevonCorp_1F", "script": "RustboroCity_DevonCorp_1F_EventScript_Greeter", "key": "H28_DevonGreeter", "lines": ["STORY_RESEARCHER_BACK"]},
+    {"map": "DewfordTown_House2", "script": "DewfordTown_House2_EventScript_Man", "key": "H33_DewfordMan", "lines": ["STORY_CAVE_TOUR"]},
+    {"map": "Route109", "script": "Route109_EventScript_Woman", "key": "H34_BeachWoman", "lines": ["STORY_SURF_SCHOOL"]},
+    {"map": "Route109", "script": "Route109_EventScript_SeashoreHouseGirl", "key": "H36_SeashoreGirl", "lines": ["STORY_SEASHORE_DRINK"]}
   ],
 
   "reactions": {

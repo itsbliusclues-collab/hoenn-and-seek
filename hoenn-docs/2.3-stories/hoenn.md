@@ -1,6 +1,6 @@
 # Hoenn stories, in depth (v4)
 
-Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32; line Hoenn 3: H33, H34, H36). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
 
 **Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
 
@@ -217,8 +217,12 @@ From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHO
 ### H33. The cave tour (S)
 A DEWFORD kid runs tours of GRANITE CAVE now that STEVEN doesn't come. A tourist got lost in the dark: use FLASH and find them. **Reward:** EVERSTONE.
 
+**Built (Hoenn 3):** the tour kid stands on DEWFORD's north path; the tourist is on GRANITE CAVE B1F (14,22) once he's asked, and only answers with FLASH on (no light = she can't see you). Leading her out is a fade, not a follower.
+
 ### H34. BRAWLY's surf school (S)
 BRAWLY teaches surfing on ROUTE 109 at weekends. A student got pulled out by ROUTE 108's currents; SURF out and bring them back. **Reward:** MUSCLE BAND.
+
+**Built (Hoenn 3):** BRAWLY asks at his weekend spot on ROUTE 109 (his spot script calls the story first, through `leader_weekends.json`'s `chain`). The student floats on ROUTE 108 (47,9) on weekends only, while BRAWLY teaches; talk to him from the water and he's towed back.
 
 ### H35. DEWFORD's trendy phrase (S, ongoing)
 Emerald's trend engine (`src/dewford_trend.c`) still runs. Once a week a new phrase, and NPCs in five towns say it in a line. You can set it once at DEWFORD HALL. **Reward:** none: a town that talks.
@@ -229,6 +233,8 @@ Emerald's trend engine (`src/dewford_trend.c`) still runs. Once a week a new phr
 
 ### H36. The SEASHORE HOUSE recipe (S)
 The SEASHORE HOUSE (`Route109_SeashoreHouse`) wants a summer drink. Bring berries from ROUTE 109's beach; three tasters battle you about it. **Reward:** TM116 GUNK SHOT ("the first batch went wrong"), SODA POP.
+
+**Built (Hoenn 3):** the berries are an ORAN, a PECHA and a SITRUS. The tasters are the house's own regulars (DWAYNE, JOHANNA, SIMON), but the curation had made them non-battlers, so the owner runs three new story battles back to back (story trainer slots NICOLAS_3, MADELINE_3, NICOLAS_4) and gives Emerald's 6 SODA POP with the TM; before this the SODA POP could never be won. Lose one and you start over from DWAYNE.
 
 ### H37. The name rater's mix-up (S)
 `SlateportCity_NameRatersHouse`: he swapped two Pokémon's records and both owners are on their way. Fix the files before they meet (talk to each in the right order). **Reward:** RARE CANDY.

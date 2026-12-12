@@ -105,6 +105,10 @@ LATE_TRAINERS = [
     "TRAINER_MADELINE_2",           # H25: the twins MIA & PIA (a double)
     # 2.3 stories, Hoenn line H-2
     "TRAINER_NICOLAS_2",            # H31: ROXANNE's show-off student
+    # 2.3 stories, Hoenn line H-3
+    "TRAINER_NICOLAS_3",            # H36: the SEASHORE HOUSE tasters (DWAYNE)
+    "TRAINER_MADELINE_3",           # H36: JOHANNA
+    "TRAINER_NICOLAS_4",            # H36: SIMON
 ]
 
 def rd(p):
