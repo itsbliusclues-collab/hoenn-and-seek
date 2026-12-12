@@ -135,7 +135,7 @@ def schools():
     s = E.go(s, gd, nd, 5, 5, f"{OUT}/s4.ss")
     check("meeting out", not E.getflag(s, C["FLAG_HOENN_HIDE_SCHOOLS_MEETING"]))
     E.steps(s, f"{OUT}/s_shot2.ss", [("wait", 30), ("shot", f"{OUT}/schools_meeting.png")])
-    t = talk_to(E, s, "SaffronCity_DojoMaster_hoenn", "SchoolsMeeting", f"{OUT}/s5.ss", presses=20, shots=f"{OUT}/meeting")
+    t = talk_to(E, s, "SaffronCity_DojoMaster_hoenn", "EventScript_Npc2", f"{OUT}/s5.ss", presses=20, shots=f"{OUT}/meeting")
     show("the meeting", t)
     check("done", E.getflag(f"{OUT}/s5.ss", C["FLAG_HOENN_SCHOOLS_DONE"]))
 
