@@ -2466,7 +2466,7 @@ HoennSeek_Text_CallRayquaza:
 @ ==========================================================================
 @ Part 35a: Mewtwo and Mew
 @ ==========================================================================
-@ - Mewtwo: six pages of the burned Cinnabar MANSION's journal, each signed
+@ - Mewtwo: six pages (page 1: MEW's DNA from an eyelash, not MEW itself; Bryan, Dec 12) of the burned Cinnabar MANSION's journal, each signed
 @   FUJI. Five are sign bg events: CINNABAR's crater (39-41,20), SILPH CO.'s
 @   lobby painting (15-16,3), the CELADON GAME CORNER's plant by the door
 @   (0,10), GIOVANNI's desk in the Mahogany hideout (B3F 10-11,2) and a crate
@@ -2882,15 +2882,16 @@ HoennSeek_Text_JournalWarehouseDone:
 	.string "radio parts.$"
 
 HoennSeek_Text_JournalPage1:
-	.string "“JULY 5. We brought the pink one\n"
-	.string "home from the southern jungle.\p"
-	.string "It barely eats. It only watches\n"
-	.string "the sea, as if it misses an\l"
-	.string "island somewhere out there.”$"
+	.string "“JULY 5. Deep in the southern\n"
+	.string "jungle, we found a single eyelash.\p"
+	.string "It came from MEW, the POKéMON\n"
+	.string "said to hold the DNA of all others.\p"
+	.string "We never saw MEW itself. But its\n"
+	.string "DNA is all we need.”$"
 
 HoennSeek_Text_JournalPage2:
-	.string "“FEB. 6. The child grown from its\n"
-	.string "cells opened its eyes today.\p"
+	.string "“FEB. 6. The child grown from\n"
+	.string "MEW's DNA opened its eyes today.\p"
 	.string "We have named it MEWTWO.”$"
 
 HoennSeek_Text_JournalPage3:
