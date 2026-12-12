@@ -7808,15 +7808,38 @@ Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
+Items: Full Restore
 
-Kadabra
-Level: 33
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Nidoking
+Level: 57
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
 
-Solrock
-Level: 33
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Gengar
+Level: 57
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Destiny Bond
+
+Roserade
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
 
 === TRAINER_CAMERON_3 ===
 Name: DUKE
@@ -7869,23 +7892,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Knock Off
 - Ice Punch
 - Shadow Sneak
-Azumarill @ Splash Plate
-Level: 48
-Nature: Adamant
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Waterfall
-- Play Rough
-- Aqua Jet
-- Ice Punch
-
-Marill @ Oran Berry
-Level: 45
-Nature: Jolly
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Bubble Beam
-- Rollout
-- Defense Curl
-- Charm
 
 === TRAINER_DALTON_2 ===
 Name: HAMISH
@@ -7894,24 +7900,52 @@ Pic: Sailor
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
-AI: Check Bad Move
-Golem @ Soft Sand
-Level: 48
-Nature: Adamant
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Stone Edge
-- Earthquake
-- Rock Slide
-- Explosion
+AI: Smart Trainer
+Items: Full Restore
 
-Rhydon @ Hard Stone
-Level: 50
+Machoke @ Black Belt
+Level: 56
+Ability: Guts
 Nature: Adamant
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
 - Rock Slide
-- Earthquake
-- Megahorn
-- Hammer Arm
+- Bullet Punch
+- Bulk Up
+
+Machoke @ Sitrus Berry
+Level: 56
+Ability: No Guard
+Nature: Brave
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Chop
+- Stone Edge
+- Ice Punch
+- Thunder Punch
+
+Hariyama @ Leftovers
+Level: 57
+Ability: Thick Fat
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Fake Out
+- Ice Punch
+- Bullet Punch
+
+Machamp @ Lum Berry
+Level: 58
+Ability: No Guard
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Stone Edge
+- Payback
+- Bullet Punch
 
 === TRAINER_DALTON_3 ===
 Name: GIDEON
@@ -7920,27 +7954,41 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Rocket
 Double Battle: No
-AI: Check Bad Move
-Tentacruel @ Black Sludge
-Level: 50
+AI: Smart Trainer
+Items: Full Restore
+
+Magnezone @ Magnet
+Level: 60
+Ability: Sturdy
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
+Porygon2 @ Eviolite
+Level: 60
+Ability: Download
 Nature: Calm
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Surf
-- Sludge Bomb
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
 - Ice Beam
-- Rapid Spin
+- Recover
+- Thunder Wave
 
-Magnemite
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Loudred
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Magnemite
-Level: 28
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
+Electrode @ Light Clay
+Level: 61
+Ability: Static
+Nature: Timid
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Reflect
+- Light Screen
+- Explosion
 
 === TRAINER_DALTON_4 ===
 Name: CHARLES
@@ -7949,24 +7997,52 @@ Pic: Scientist Frlg
 Gender: Male
 Music: Rocket
 Double Battle: No
-AI: Check Bad Move
-Milotic @ Leftovers
-Level: 50
-Nature: Bold
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Surf
-- Ice Beam
-- Recover
-- Hypnosis
+AI: Smart Trainer
+Items: Full Restore
 
-Wigglytuff @ Sitrus Berry
-Level: 48
+Weezing @ Black Sludge
+Level: 61
+Ability: Levitate
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Fire Blast
+- Will-O-Wisp
+- Pain Split
+
+Muk @ Leftovers
+Level: 61
+Ability: Sticky Hold
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Shadow Sneak
+- Drain Punch
+- Curse
+
+Magmortar @ Expert Belt
+Level: 61
+Ability: Flame Body
 Nature: Modest
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Hyper Voice
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Thunderbolt
-- Sing
+- Focus Blast
+- Will-O-Wisp
+
+Porygon Z @ Choice Specs
+Level: 62
+Ability: Adaptability
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Shadow Ball
+- Ice Beam
+- Dark Pulse
 
 === TRAINER_DALTON_5 ===
 Name: ARIANA
@@ -8084,35 +8160,23 @@ Double Battle: No
 AI: Smart Trainer
 Items: Full Restore
 
-Nidoking
-Level: 57
-Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earth Power
-- Sludge Wave
-- Ice Beam
-- Thunderbolt
+Golem @ Soft Sand
+Level: 48
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Stone Edge
+- Earthquake
+- Rock Slide
+- Explosion
 
-Gengar
-Level: 57
-Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
-- Sludge Bomb
-- Focus Blast
-- Destiny Bond
-
-Roserade
-Level: 56
-Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Leaf Storm
-- Sludge Bomb
-- Shadow Ball
-- Toxic Spikes
+Rhydon @ Hard Stone
+Level: 50
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Rock Slide
+- Earthquake
+- Megahorn
+- Hammer Arm
 
 === TRAINER_NICOLAS_3 ===
 Name: DWAYNE
@@ -8124,13 +8188,6 @@ Double Battle: No
 AI: Smart Trainer
 Items: Full Restore
 
-Machoke @ Black Belt
-Level: 56
-Ability: Guts
-Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 Def
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dynamic Punch
 Machamp @ Black Belt
 Level: 48
 Nature: Adamant
@@ -8140,38 +8197,14 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Bullet Punch
 - Bulk Up
 
-Machoke @ Sitrus Berry
-Level: 56
-Ability: No Guard
-Nature: Brave
-EVs: 252 HP / 252 Atk / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Cross Chop
-- Stone Edge
-- Ice Punch
-- Thunder Punch
-
-Hariyama @ Leftovers
-Level: 57
-Ability: Thick Fat
-Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Close Combat
-- Fake Out
-- Ice Punch
-- Bullet Punch
-
-Machamp @ Lum Berry
-Level: 58
-Ability: No Guard
-Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dynamic Punch
-- Stone Edge
-- Payback
-- Bullet Punch
+Tentacruel @ Black Sludge
+Level: 50
+Nature: Calm
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Sludge Bomb
+- Ice Beam
+- Rapid Spin
 
 === TRAINER_MADELINE_3 ===
 Name: JOHANNA
@@ -8183,38 +8216,23 @@ Double Battle: No
 AI: Smart Trainer
 Items: Full Restore
 
-Magnezone @ Magnet
-Level: 60
-Ability: Sturdy
-Nature: Modest
-EVs: 252 HP / 252 SpA / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunderbolt
-- Flash Cannon
-- Volt Switch
-- Thunder Wave
-
-Porygon2 @ Eviolite
-Level: 60
-Ability: Download
-Nature: Calm
-EVs: 252 HP / 252 SpA / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Tri Attack
+Milotic @ Leftovers
+Level: 50
+Nature: Bold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
 - Ice Beam
 - Recover
-- Thunder Wave
+- Hypnosis
 
-Electrode @ Light Clay
-Level: 61
-Ability: Static
-Nature: Timid
-EVs: 252 HP / 252 SpA / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Wigglytuff @ Sitrus Berry
+Level: 48
+Nature: Modest
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Hyper Voice
+- Fire Blast
 - Thunderbolt
-- Reflect
-- Light Screen
-- Explosion
+- Sing
 
 === TRAINER_NICOLAS_4 ===
 Name: SIMON
@@ -8226,47 +8244,21 @@ Double Battle: No
 AI: Smart Trainer
 Items: Full Restore
 
-Weezing @ Black Sludge
-Level: 61
-Ability: Levitate
-Nature: Bold
-EVs: 252 HP / 252 Def / 4 SpA
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sludge Bomb
-- Fire Blast
-- Will-O-Wisp
-- Pain Split
-
-Muk @ Leftovers
-Level: 61
-Ability: Sticky Hold
+Azumarill @ Splash Plate
+Level: 48
 Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Gunk Shot
-- Shadow Sneak
-- Drain Punch
-- Curse
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Play Rough
+- Aqua Jet
+- Ice Punch
 
-Magmortar @ Expert Belt
-Level: 61
-Ability: Flame Body
-Nature: Modest
-EVs: 252 HP / 252 SpA / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fire Blast
-- Thunderbolt
-- Focus Blast
-- Will-O-Wisp
-
-Porygon Z @ Choice Specs
-Level: 62
-Ability: Adaptability
-Nature: Modest
-EVs: 252 HP / 252 SpA / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Tri Attack
-- Shadow Ball
-- Ice Beam
-- Dark Pulse
+Marill @ Oran Berry
+Level: 45
+Nature: Jolly
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Bubble Beam
+- Rollout
+- Defense Curl
+- Charm
 
