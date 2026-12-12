@@ -3836,6 +3836,95 @@ HoennSeek_Text_CycleBoardBeat:
 	.string "this week's {STR_VAR_2}!\p"
 	.string "Here's your prize.$"
 
+@ K16 The song of JIGGLYPUFF: a sulking JIGGLYPUFF visits one Kanto town a day
+@ (HoennUpdateStories, by weekday) and sings there by day. Talk to it and it
+@ sings: unless your lead
+@ can stay awake (INSOMNIA, VITAL SPIRIT, SWEET VEIL, a CHESTO or LUM BERRY, or
+@ SLEEP TALK: HoennLeadStaysAwake), you fall asleep and wake up with a drawing
+@ on your face; it's gone for the day. Stay awake and it's so happy someone
+@ heard the whole song that it joins you, with a SOOTHE BELL; TM108. (The plan's
+@ battle where it only uses SING was cut: the song is the test. Its sleeping
+@ townspeople were cut too: the towns' screens had no sprite room for them.)
+HoennSeek_EventScript_Puff::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_PUFF_HEARD
+	playmoncry SPECIES_JIGGLYPUFF, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_PuffSings, MSGBOX_DEFAULT
+	waitmoncry
+	specialvar VAR_RESULT, HoennLeadStaysAwake
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PuffAwake
+	msgbox HoennSeek_Text_PuffAsleep, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	msgbox HoennSeek_Text_PuffWakeUp, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_DAILY_PUFF_SANG
+	special HoennDebugReloadMap
+	waitstate
+	release
+	end
+HoennSeek_EventScript_PuffAwake:
+	msgbox HoennSeek_Text_PuffStayedAwake, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM108
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	specialvar VAR_0x8004, HoennStoryGiftLevel
+	givemon SPECIES_JIGGLYPUFF, VAR_0x8004, ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_PuffNoRoom
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_PuffJoined
+	waitfanfare
+	waitmessage
+	setflag FLAG_HOENN_PUFF_DONE
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	msgbox HoennSeek_Text_PuffSleepersWake, MSGBOX_DEFAULT
+	giveitem ITEM_TM108
+	release
+	end
+HoennSeek_EventScript_PuffNoRoom:
+	msgbox HoennSeek_Text_PuffNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_PuffSings:
+	.string "The JIGGLYPUFF puffs up its cheeks\n"
+	.string "and grabs a marker like a microphone.\p"
+	.string "Jiggly... jigglypuff... puuuff...$"
+
+HoennSeek_Text_PuffAsleep:
+	.string "Its song is so soothing...\n"
+	.string "Your eyes are getting heavy...$"
+
+HoennSeek_Text_PuffWakeUp:
+	.string "...You wake up a while later.\p"
+	.string "The JIGGLYPUFF is gone. Everyone\n"
+	.string "slept through its song again.\p"
+	.string "It must have been upset. Somebody\n"
+	.string "drew on your face!$"
+
+HoennSeek_Text_PuffStayedAwake:
+	.string "{STR_VAR_1} stayed wide awake through\n"
+	.string "the whole song!\p"
+	.string "The JIGGLYPUFF is overjoyed! Someone\n"
+	.string "finally heard all of it!\p"
+	.string "It wants to come along with you!$"
+
+HoennSeek_Text_PuffJoined:
+	.string "The JIGGLYPUFF joined you, marker\n"
+	.string "and all!$"
+
+HoennSeek_Text_PuffSleepersWake:
+	.string "Townspeople are waking up all over,\n"
+	.string "with doodles on their faces.\p"
+	.string "One of them gave you something for\n"
+	.string "dealing with the JIGGLYPUFF.$"
+
+HoennSeek_Text_PuffNoRoom:
+	.string "The JIGGLYPUFF wants to come, but\n"
+	.string "you have no room. It waits here.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

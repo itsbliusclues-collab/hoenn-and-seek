@@ -1810,6 +1810,24 @@ HoennSeek_Text_JournalCyclingGangWhen::
 HoennSeek_Text_JournalCyclingGangStep1::
 	.string "The CYCLING ROAD gang times riders\nfrom the ROUTE 16 gate to the\lROUTE 18 gate. I need under\la minute.$"
 
+HoennSeek_Text_JournalPuffSongHint::
+	.string "A sleepy town?$"
+
+HoennSeek_Text_JournalPuffSongTitle::
+	.string "JIGGLYPUFF's song$"
+
+HoennSeek_Text_JournalPuffSongRumor::
+	.string "They say a JIGGLYPUFF sings in a\ndifferent Kanto town every day,\land everyone who hears it\lfalls asleep.$"
+
+HoennSeek_Text_JournalPuffSongFoundText::
+	.string "My POKéMON stayed awake for\nJIGGLYPUFF's whole song. It was so\lhappy that it joined me.$"
+
+HoennSeek_Text_JournalPuffSongWhen::
+	.string "By day, in a different Kanto town\neach day.$"
+
+HoennSeek_Text_JournalPuffSongStep1::
+	.string "JIGGLYPUFF sings in a different\nKanto town each day. A POKéMON\lthat can't fall asleep might hear\lthe whole song.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

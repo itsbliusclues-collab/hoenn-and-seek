@@ -251,6 +251,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** the town's townspeople get a sleeping state by flag (their script `call`s a check first). That touches many NPC scripts: about 7 towns × 4 NPCs. A one-move trainer AI (always SING).
 - **Decide:** **how many NPCs per town go to sleep** (default 3–4 near the PC); **does it keep coming back after you have it?** (Default: no.)
 - **Needs from you:** nothing.
+- *Built (line 4k): JIGGLYPUFF is in one town a day by day of the week (SUNDAY VIRIDIAN, MONDAY PEWTER, TUESDAY CERULEAN, WEDNESDAY VERMILION, THURSDAY LAVENDER, FRIDAY CELADON, SATURDAY FUCHSIA), by day, near the POKéMON CENTER where the screen has room (CERULEAN's is north of town). The song is the test, not a battle: a lead with INSOMNIA, VITAL SPIRIT or SWEET VEIL, a CHESTO or LUM BERRY, or SLEEP TALK hears it all and the JIGGLYPUFF joins (SOOTHE BELL) with TM108; otherwise you fall asleep, wake up with a drawing on your face, and it's gone until tomorrow. The sleeping townspeople were cut: no town had sprite room for them by its POKéMON CENTER. It never comes back once it has joined.*
+
 
 ### K17. The EEVEE who won't evolve ⭐ (M)
 - **Where / who:** `CeladonCity_Apartments_*_hns` (CELADON MANSION); three brothers with VAPOREON, JOLTEON, FLAREON, the youngest with EEVEE.

@@ -795,6 +795,14 @@
      "when": {"days": ["SAT", "SUN"], "text": "Weekends at the CYCLING ROAD gates.", "repeat": true},
      "progress": [
        {"if": [{"var": "VAR_HOENN_CYCLE_BEST", "min": 1}], "text": "The CYCLING ROAD gang times riders from the ROUTE 16 gate to the ROUTE 18 gate. I need under a minute."}]},
+    {"key": "PUFF_SONG", "page": "kanto", "hint": "A sleepy town?", "title": "JIGGLYPUFF's song",
+     "rumor": "They say a JIGGLYPUFF sings in a different Kanto town every day, and everyone who hears it falls asleep.",
+     "found_text": "My POKéMON stayed awake for JIGGLYPUFF's whole song. It was so happy that it joined me.",
+     "found": [{"flag": "FLAG_HOENN_PUFF_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_PUFF_HEARD"}]},
+     "when": {"times": ["morning", "day", "evening"], "text": "By day, in a different Kanto town each day.", "repeat": true},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_PUFF_HEARD"}], "text": "JIGGLYPUFF sings in a different Kanto town each day. A POKéMON that can't fall asleep might hear the whole song."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",

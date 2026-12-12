@@ -28,6 +28,7 @@
 // Kanto line 4h: K25 JYNX's long way home.
 // Kanto line 4i: K6 the hidden students.
 // Kanto line 4j: K21 the CYCLING ROAD gang.
+// Kanto line 4k: K16 the song of JIGGLYPUFF.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -336,6 +337,18 @@ void HoennUpdateStories(void)
 
     // K21: the CYCLING ROAD gang hangs around both gates on weekends.
     FlagSetTo(FLAG_HOENN_HIDE_CYCLE_GANG, GetDayOfWeek() != WEEKDAY_SAT && GetDayOfWeek() != WEEKDAY_SUN);
+
+    // K16: JIGGLYPUFF visits one town a day, by day of the week (SUNDAY VIRIDIAN,
+    // MONDAY PEWTER ... SATURDAY FUCHSIA; the flags are in that order), and
+    // sings there by day (near the POKéMON CENTER where the screen has room). Once it has sung you to sleep it
+    // moves on for the day; once it's joined you, it's done.
+    {
+        u32 i, today = GetDayOfWeek();
+        bool32 away = IsNight() || FlagGet(FLAG_HOENN_DAILY_PUFF_SANG) || FlagGet(FLAG_HOENN_PUFF_DONE);
+
+        for (i = 0; i < 7; i++)
+            FlagSetTo(FLAG_HOENN_HIDE_PUFF_VIRIDIAN + i, away || i != today);
+    }
 
     // K2: SILVER waits on ROUTE 22 at night once K1's safe is open, until the
     // letter is settled; then some nights (MON, WED, FRI) he stands outside

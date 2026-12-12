@@ -22,6 +22,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
+#include "constants/moves.h"
 #include "constants/game_stat.h"
 #include "constants/weather.h"
 #include "constants/opponents.h"
@@ -305,6 +306,30 @@ u16 HoennLeadIsSpecies(void)
 {
     struct Pokemon *lead = GetLeadMon();
     return lead != NULL && GetMonData(lead, MON_DATA_SPECIES) == gSpecialVar_0x8004;
+}
+
+// 2.3 K16: specialvar VAR_RESULT, HoennLeadStaysAwake   @ TRUE / FALSE
+// Can the lead sit through JIGGLYPUFF's whole song? An ability that keeps it
+// awake, a berry that wakes it, or SLEEP TALK. Its nickname goes in STR_VAR_1.
+u16 HoennLeadStaysAwake(void)
+{
+    u32 i, ability, item;
+    struct Pokemon *lead = GetLeadMon();
+
+    if (lead == NULL)
+        return FALSE;
+    GetMonData(lead, MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    ability = GetMonAbility(lead);
+    if (ability == ABILITY_INSOMNIA || ability == ABILITY_VITAL_SPIRIT || ability == ABILITY_SWEET_VEIL)
+        return TRUE;
+    item = GetMonData(lead, MON_DATA_HELD_ITEM);
+    if (item == ITEM_CHESTO_BERRY || item == ITEM_LUM_BERRY)
+        return TRUE;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        if (GetMonData(lead, MON_DATA_MOVE1 + i) == MOVE_SLEEP_TALK)
+            return TRUE;
+    return FALSE;
 }
 
 // setvar VAR_0x8004, SPECIES_RALTS

@@ -1319,3 +1319,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4j: routes (Dec 12; `2.3-stories/kanto.md` K21)
 
 - [ ] **CYCLING ROAD gang (K21):** on a weekend, talk to the biker in the ROUTE 16 gate (west of CELADON) and say YES. Ride out onto the road ("GO!"), down ROUTE 17 and into the ROUTE 18 gate. Under 60 seconds: DUKE battles you, POWER WEIGHT. Over: your time, the target and your best. **Is 60 seconds fair on a real ride?** (It's an estimate: the test warps instead of riding.) After DUKE, the starter shows the week's time; beating it gives a CARBOS, PP UP or STAR PIECE once a week.
+
+## 2.3 stories, Kanto line 4k: routes (Dec 12; `2.3-stories/kanto.md` K16)
+
+- [ ] **JIGGLYPUFF's song (K16):** by day, JIGGLYPUFF is in one town per weekday (SUN VIRIDIAN, MON PEWTER, TUE CERULEAN (north edge of town), WED VERMILION, THU LAVENDER, FRI CELADON, SAT FUCHSIA), near the POKéMON CENTER. Talk to it with an ordinary lead: you fall asleep and wake up with a drawing on your face; it's gone until tomorrow. With a lead that has INSOMNIA or VITAL SPIRIT, holds a CHESTO or LUM BERRY, or knows SLEEP TALK: it joins you holding a SOOTHE BELL, and you get TM108. It doesn't come back after that.

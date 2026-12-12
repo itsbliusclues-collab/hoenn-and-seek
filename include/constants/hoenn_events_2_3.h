@@ -264,6 +264,18 @@
 #define HOENN_CYCLE_GATE_START   1 // Gate_CeladonCity_Route16_hns
 #define HOENN_CYCLE_GATE_FINISH  2 // Gate_FuchsiaCity_Route18_hns
 
+// K16: the song of JIGGLYPUFF (a sulking singer visits one Kanto town a day, by weekday from SUNDAY)
+#define FLAG_HOENN_HIDE_PUFF_VIRIDIAN  (HOENN_23_KANTO_FLAGS + 0x72) // the JIGGLYPUFF in VIRIDIAN (its day)
+#define FLAG_HOENN_HIDE_PUFF_PEWTER    (HOENN_23_KANTO_FLAGS + 0x73) // the JIGGLYPUFF in PEWTER (its day)
+#define FLAG_HOENN_HIDE_PUFF_CERULEAN  (HOENN_23_KANTO_FLAGS + 0x74) // the JIGGLYPUFF in CERULEAN (its day)
+#define FLAG_HOENN_HIDE_PUFF_VERMILION (HOENN_23_KANTO_FLAGS + 0x75) // the JIGGLYPUFF in VERMILION (its day)
+#define FLAG_HOENN_HIDE_PUFF_LAVENDER  (HOENN_23_KANTO_FLAGS + 0x76) // the JIGGLYPUFF in LAVENDER (its day)
+#define FLAG_HOENN_HIDE_PUFF_CELADON   (HOENN_23_KANTO_FLAGS + 0x77) // the JIGGLYPUFF in CELADON (its day)
+#define FLAG_HOENN_HIDE_PUFF_FUCHSIA   (HOENN_23_KANTO_FLAGS + 0x78) // the JIGGLYPUFF in FUCHSIA (its day)
+#define FLAG_HOENN_PUFF_HEARD         (HOENN_23_KANTO_FLAGS + 0x79) // heard its song (the journal's heard flag)
+#define FLAG_HOENN_PUFF_DONE          (HOENN_23_KANTO_FLAGS + 0x7A) // someone stayed awake for the whole song: it joined, TM108
+#define FLAG_HOENN_DAILY_PUFF_SANG    (HOENN_23_KANTO_DAILY + 0x02) // it sang you to sleep today and moved on
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 
