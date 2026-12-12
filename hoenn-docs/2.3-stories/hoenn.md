@@ -1,6 +1,6 @@
 # Hoenn stories, in depth (v4)
 
-Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32; line Hoenn 3: H33, H34, H36). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32; line Hoenn 3: H33, H34, H36; line Hoenn 4: H35, H37, H38). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
 
 **Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
 
@@ -227,6 +227,8 @@ BRAWLY teaches surfing on ROUTE 109 at weekends. A student got pulled out by ROU
 ### H35. DEWFORD's trendy phrase (S, ongoing)
 Emerald's trend engine (`src/dewford_trend.c`) still runs. Once a week a new phrase, and NPCs in five towns say it in a line. You can set it once at DEWFORD HALL. **Reward:** none: a town that talks.
 
+**Built (Hoenn 4):** the trend boy is DEWFORD's own TRENDY PHRASE boy outside (Emerald's HALL keeps its own trend board). Each week (on the first map load of a new week) a phrase is rolled from Emerald's word lists and put first in the trend table, so DEWFORD's own people say it too. He shows it, then asks if you have something better: YES opens the EASY CHAT trend screen; your phrase holds for the rest of the week, then a new one rolls. The five towns are SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE: one person in each says the phrase on every other talk, their own line in between.
+
 ---
 
 ## SLATEPORT
@@ -239,8 +241,12 @@ The SEASHORE HOUSE (`Route109_SeashoreHouse`) wants a summer drink. Bring berrie
 ### H37. The name rater's mix-up (S)
 `SlateportCity_NameRatersHouse`: he swapped two Pokémon's records and both owners are on their way. Fix the files before they meet (talk to each in the right order). **Reward:** RARE CANDY.
 
+**Built (Hoenn 4):** no timer: the owners don't meet. The sailor in the POKéMON CENTER (WINGULL) and the gentleman in the shipyard house (ZIGZAGOON) each give a clue about their Pokémon's name, then the NAME RATER asks which one is BREEZE (WINGULL, from the sea wind); the other is SCRUFFY. A wrong pick costs nothing, he asks again. Afterwards everyone goes back to their own lines.
+
 ### H38. A SKITTY in the market (S)
-A SKITTY steals yarn from the market stalls. Follow it (follower sprite, a short chase) to a box under the pier. **Reward:** SILK SCARF. SLATEPORT is over budget: the SKITTY replaces a stall NPC's pet object, no new object.
+A SKITTY steals yarn from the market stalls. Follow it (follower sprite, a short chase) to a box on the beach. **Reward:** SILK SCARF. SLATEPORT is over budget: the SKITTY replaces a stall NPC's pet object, no new object.
+
+**Built (Hoenn 4):** the doll clerk asks; the SKITTY by the stalls (the pet that was a ZIGZAGOON) has the yarn and bolts south when you look at it. It then waits on the beach by the steps (29,58) until you search the crate next to it (31,58): SILK SCARF. Back at the clerk, the SKITTY goes home. Not a follower: followers are off for NPCs in this save layout. The people's-pet generator re-dealt SLATEPORT's other pets and gave the effort-ribbon woman a SWABLU; the screen budget still passes.
 
 ---
 

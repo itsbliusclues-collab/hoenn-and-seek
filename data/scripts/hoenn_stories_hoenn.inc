@@ -1495,3 +1495,433 @@ HoennSeek_Text_SeashoreWon:
 	.string "And take this. It came out of my\n"
 	.string "first batch, which went wrong.\p"
 	.string "Very, very wrong.$"
+
+@ ================================================================ Line H-4
+@ DEWFORD's trendy phrase, and SLATEPORT.
+
+@ ---------------------------------------------------------------- H35
+@ DEWFORD's trendy phrase. The phrase is the week's (src/hoenn_stories_hoenn.c,
+@ UpdateTrend): a new one every week, unless you start one yourself at DEWFORD
+@ HALL's door, once a week. People in five towns take turns between their own
+@ line and the phrase (HoennTrendTurn), so it spreads across HOENN.
+
+HoennSeek_EventScript_TrendBoy::
+	lock
+	faceplayer
+	call Common_EventScript_BufferTrendyPhrase
+	setflag FLAG_HOENN_HEARD_TRENDY_PHRASE
+	goto_if_set FLAG_HOENN_WEEKLY_TREND_SET, HoennSeek_EventScript_TrendBoyYours
+	msgbox HoennSeek_Text_TrendBoyAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TrendBoyNo
+	msgbox HoennSeek_Text_TrendBoyTellMe, MSGBOX_DEFAULT
+	setvar VAR_0x8004, EASY_CHAT_TYPE_TRENDY_PHRASE
+	call Common_ShowEasyChatScreen
+	lock
+	faceplayer
+	goto_if_ne VAR_RESULT, TRUE, HoennSeek_EventScript_TrendBoyNo
+	special HoennTrendStart
+	incrementgamestat GAME_STAT_STARTED_TRENDS
+	call Common_EventScript_BufferTrendyPhrase
+	msgbox HoennSeek_Text_TrendBoyStarted, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendBoyNo:
+	msgbox HoennSeek_Text_TrendBoyNo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendBoyYours:
+	msgbox HoennSeek_Text_TrendBoyYours, MSGBOX_DEFAULT
+	release
+	end
+
+@ Each town's person: the phrase every other talk, else their own script.
+HoennSeek_EventScript_TrendSlateport::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_EventScript_Girl
+	setvar VAR_0x8008, 0
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendMauville::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_EventScript_SchoolKidM
+	setvar VAR_0x8008, 1
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendLilycove::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_Girl
+	setvar VAR_0x8008, 2
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendFortree::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_EventScript_Woman
+	setvar VAR_0x8008, 3
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendRustboro::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_EventScript_Twin
+	setvar VAR_0x8008, 4
+	goto HoennSeek_EventScript_TrendSay
+
+HoennSeek_EventScript_TrendSay:
+	lock
+	faceplayer
+	call Common_EventScript_BufferTrendyPhrase
+	setflag FLAG_HOENN_HEARD_TRENDY_PHRASE
+	switch VAR_0x8008
+	case 0, HoennSeek_EventScript_TrendSaySlateport
+	case 1, HoennSeek_EventScript_TrendSayMauville
+	case 2, HoennSeek_EventScript_TrendSayLilycove
+	case 3, HoennSeek_EventScript_TrendSayFortree
+	msgbox HoennSeek_Text_TrendRustboro, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSaySlateport:
+	msgbox HoennSeek_Text_TrendSlateport, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSayMauville:
+	msgbox HoennSeek_Text_TrendMauville, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSayLilycove:
+	msgbox HoennSeek_Text_TrendLilycove, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSayFortree:
+	msgbox HoennSeek_Text_TrendFortree, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_TrendBoyAsk:
+	.string "This week, everyone in DEWFORD is\n"
+	.string "saying “{STR_VAR_1}.”\p"
+	.string "By the weekend all of HOENN will be.\n"
+	.string "That's how fast it goes from here.\p"
+	.string "Unless you've got something better?$"
+
+HoennSeek_Text_TrendBoyTellMe:
+	.string "Go on, then. What's the next big\n"
+	.string "thing? Tell me!$"
+
+HoennSeek_Text_TrendBoyStarted:
+	.string "“{STR_VAR_1}”…\n"
+	.string "Oh, that's good. That's really good.\p"
+	.string "The whole island will be saying it\n"
+	.string "by tonight. Watch!$"
+
+HoennSeek_Text_TrendBoyNo:
+	.string "No? Then “{STR_VAR_1}” it is.\n"
+	.string "Come back if you hear of anything.$"
+
+HoennSeek_Text_TrendBoyYours:
+	.string "“{STR_VAR_1}!” Everybody's\n"
+	.string "saying it, and you started it!\p"
+	.string "Next week, bring me another one.$"
+
+HoennSeek_Text_TrendSlateport:
+	.string "Everyone at the market keeps saying\n"
+	.string "“{STR_VAR_1}.”\p"
+	.string "It came over on the boat from\n"
+	.string "DEWFORD, I bet.$"
+
+HoennSeek_Text_TrendMauville:
+	.string "“{STR_VAR_1}!”\p"
+	.string "That's what all the kids at school\n"
+	.string "say this week. It started in DEWFORD.$"
+
+HoennSeek_Text_TrendLilycove:
+	.string "The DEPT. STORE already has a shelf\n"
+	.string "of “{STR_VAR_1}” goods.\p"
+	.string "DEWFORD's trends travel fast!$"
+
+HoennSeek_Text_TrendFortree:
+	.string "Even up in the treetops we hear it:\n"
+	.string "“{STR_VAR_1}.”\p"
+	.string "Who starts these things?$"
+
+HoennSeek_Text_TrendRustboro:
+	.string "My sister says “{STR_VAR_1}”\n"
+	.string "ten times a day.\p"
+	.string "She heard it from a girl from DEWFORD.$"
+
+@ ---------------------------------------------------------------- H37
+@ The name rater's mix-up. He wrote two Pokémon's nicknames on the wrong
+@ files; the owners are the POKéMON CENTER sailor (his WINGULL) and the fan
+@ in the house by the shipyard (his ZIGZAGOON). Each tells you about his
+@ Pokémon; you tell the name rater which one is BREEZE.
+
+HoennSeek_EventScript_NameRaterMixup::
+	goto_if_set FLAG_HOENN_NAMES_DONE, SlateportCity_NameRatersHouse_EventScript_NameRater
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_NAMES_TOLD, HoennSeek_EventScript_NamesAsk
+	goto_if_unset FLAG_HOENN_NAMES_SAILOR, HoennSeek_EventScript_NamesWaiting
+	goto_if_unset FLAG_HOENN_NAMES_FAN, HoennSeek_EventScript_NamesWaiting
+	msgbox HoennSeek_Text_NamesWhich, MSGBOX_DEFAULT
+	dynmultichoice 20, 6, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_NamesWingull, HoennSeek_Text_NamesZigzagoon
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_NamesWrong
+	checkitemspace ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_NamesRight, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	setflag FLAG_HOENN_NAMES_DONE
+	msgbox HoennSeek_Text_NamesAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NamesAsk:
+	msgbox HoennSeek_Text_NamesAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_NAMES_TOLD
+	release
+	end
+HoennSeek_EventScript_NamesWaiting:
+	msgbox HoennSeek_Text_NamesWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NamesWrong:
+	msgbox HoennSeek_Text_NamesWrong, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_NamesSailor::
+	goto_if_unset FLAG_HOENN_NAMES_TOLD, SlateportCity_PokemonCenter_1F_EventScript_Sailor
+	goto_if_set FLAG_HOENN_NAMES_DONE, SlateportCity_PokemonCenter_1F_EventScript_Sailor
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_NamesSailor, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_NAMES_SAILOR
+	release
+	end
+
+HoennSeek_EventScript_NamesFan::
+	goto_if_unset FLAG_HOENN_NAMES_TOLD, SlateportCity_House_EventScript_PokefanM
+	goto_if_set FLAG_HOENN_NAMES_DONE, SlateportCity_House_EventScript_PokefanM
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_NamesFan, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_NAMES_FAN
+	release
+	end
+
+HoennSeek_Text_NamesAsk:
+	.string "Oh dear, oh dear. I've made a mess\n"
+	.string "of my files!\p"
+	.string "A sailor's WINGULL and a gentleman's\n"
+	.string "ZIGZAGOON. One is BREEZE, the other\l"
+	.string "is SCRUFFY, and I've swapped them.\p"
+	.string "Both owners are coming for their\n"
+	.string "certificates! I can't ask them which\l"
+	.string "is which. I'm the NAME RATER!\p"
+	.string "Could you ask for me? The sailor is\n"
+	.string "resting at the POKéMON CENTER.\p"
+	.string "The gentleman lives in the house by\n"
+	.string "the shipyard.$"
+
+HoennSeek_Text_NamesWaiting:
+	.string "Have you talked to them both? The\n"
+	.string "sailor at the POKéMON CENTER, and the\l"
+	.string "gentleman by the shipyard?$"
+
+HoennSeek_Text_NamesWhich:
+	.string "Well? Which one is BREEZE?$"
+
+HoennSeek_Text_NamesWingull:
+	.string "WINGULL$"
+
+HoennSeek_Text_NamesZigzagoon:
+	.string "ZIGZAGOON$"
+
+HoennSeek_Text_NamesWrong:
+	.string "A ZIGZAGOON called BREEZE?\n"
+	.string "Hmm… That doesn't sound right.\p"
+	.string "Think about what they told you.$"
+
+HoennSeek_Text_NamesRight:
+	.string "Of course! A WINGULL that rides the\n"
+	.string "wind is BREEZE, and a ZIGZAGOON that\l"
+	.string "rolls in puddles is SCRUFFY.\p"
+	.string "What a fine pair of names. I couldn't\n"
+	.string "have rated them better myself.\p"
+	.string "Here, for your trouble.$"
+
+HoennSeek_Text_NamesAfter:
+	.string "Both certificates, done right.\n"
+	.string "My reputation is saved!$"
+
+HoennSeek_Text_NamesSailor:
+	.string "My WINGULL's certificate? Ha!\p"
+	.string "She spends all day hanging in the\n"
+	.string "sea wind over the harbor, wings out,\l"
+	.string "not a flap.\p"
+	.string "I named her after it the day we met.\n"
+	.string "The NAME RATER knows!$"
+
+HoennSeek_Text_NamesFan:
+	.string "My ZIGZAGOON? He rolls in every\n"
+	.string "puddle in SLATEPORT.\p"
+	.string "His fur's never flat, never brushed.\n"
+	.string "His name says it all, really!$"
+
+@ ---------------------------------------------------------------- H38
+@ A SKITTY in the market. The doll stall's yarn keeps vanishing; the
+@ market's SKITTY (the stall's pet, no new object) has it. Catch it with the
+@ yarn and it runs to the beach by the steps (its template moves there on
+@ the next load, src/hoenn_stories_hoenn.c), where its stash is in a crate.
+
+HoennSeek_EventScript_DollClerkSkitty::
+	goto_if_set FLAG_HOENN_SKITTY_DONE, SlateportCity_EventScript_DollClerk
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_SKITTY_FOUND, HoennSeek_EventScript_SkittyClerkThanks
+	goto_if_set FLAG_HOENN_SKITTY_TOLD, HoennSeek_EventScript_SkittyClerkWaiting
+	msgbox HoennSeek_Text_SkittyClerkAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SKITTY_TOLD
+	goto SlateportCity_EventScript_DollClerk
+HoennSeek_EventScript_SkittyClerkWaiting:
+	msgbox HoennSeek_Text_SkittyClerkWaiting, MSGBOX_DEFAULT
+	goto SlateportCity_EventScript_DollClerk
+HoennSeek_EventScript_SkittyClerkThanks:
+	msgbox HoennSeek_Text_SkittyClerkThanks, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SKITTY_DONE
+	release
+	end
+
+HoennSeek_EventScript_MarketSkitty::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SkittySound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_set FLAG_HOENN_SKITTY_DONE, HoennSeek_EventScript_SkittyHome
+	goto_if_set FLAG_HOENN_SKITTY_FOUND, HoennSeek_EventScript_SkittyFound
+	goto_if_set FLAG_HOENN_SKITTY_RAN, HoennSeek_EventScript_SkittyBeach
+	goto_if_set FLAG_HOENN_SKITTY_TOLD, HoennSeek_EventScript_SkittyRun
+	msgbox HoennSeek_Text_SkittyBatting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyRun:
+	msgbox HoennSeek_Text_SkittyCaught, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_MARKET_SKITTY, HoennSeek_Movement_SkittyRun
+	waitmovement 0
+	removeobject LOCALID_HOENN_MARKET_SKITTY
+	setflag FLAG_HOENN_SKITTY_RAN
+	msgbox HoennSeek_Text_SkittyRanOff, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyBeach:
+	msgbox HoennSeek_Text_SkittyBeach, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyFound:
+	msgbox HoennSeek_Text_SkittyFound, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyHome:
+	msgbox HoennSeek_Text_SkittyHome, MSGBOX_DEFAULT
+	release
+	end
+
+@ Out of the market, down its middle lane and out of sight to the south.
+HoennSeek_Movement_SkittyRun:
+	jump_in_place_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+@ The crate by the steps on SLATEPORT's beach.
+HoennSeek_EventScript_SkittyBox::
+	lockall
+	goto_if_unset FLAG_HOENN_SKITTY_RAN, HoennSeek_EventScript_SkittyBoxEmpty
+	goto_if_set FLAG_HOENN_SKITTY_FOUND, HoennSeek_EventScript_SkittyBoxEmpty
+	checkitemspace ITEM_SILK_SCARF
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SkittyBoxFull
+	msgbox HoennSeek_Text_SkittyBox, MSGBOX_DEFAULT
+	giveitem ITEM_SILK_SCARF
+	setflag FLAG_HOENN_SKITTY_FOUND
+	msgbox HoennSeek_Text_SkittyBoxAfter, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SkittyBoxEmpty:
+	msgbox HoennSeek_Text_SkittyBoxEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SkittyBoxFull:
+	msgbox HoennSeek_Text_SkittyBoxFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_SkittyClerkAsk:
+	.string "Have you seen a ball of pink yarn?\n"
+	.string "Or two, or ten?\p"
+	.string "I knit dolls between customers, and\n"
+	.string "my yarn keeps vanishing.\p"
+	.string "And the market's SKITTY looks far\n"
+	.string "too innocent about it.$"
+
+HoennSeek_Text_SkittyClerkWaiting:
+	.string "Still no yarn. That SKITTY\n"
+	.string "knows something, I'm sure of it.$"
+
+HoennSeek_Text_SkittyClerkThanks:
+	.string "My yarn! All of it!\n"
+	.string "On the beach, you say?\p"
+	.string "Keep that SILK SCARF. It's yours\n"
+	.string "for finding everything.\p"
+	.string "And I'll leave a basket of scraps\n"
+	.string "out for the little thief.$"
+
+HoennSeek_Text_SkittySound:
+	.string "Mew? Mew!$"
+
+HoennSeek_Text_SkittyBatting:
+	.string "The SKITTY is batting at something\n"
+	.string "under the doll stall.$"
+
+HoennSeek_Text_SkittyCaught:
+	.string "The SKITTY has a ball of pink yarn\n"
+	.string "in its mouth!\p"
+	.string "It sees you looking…$"
+
+HoennSeek_Text_SkittyRanOff:
+	.string "The SKITTY ran off toward the beach\n"
+	.string "with the yarn!$"
+
+HoennSeek_Text_SkittyBeach:
+	.string "The SKITTY is sitting by a crate\n"
+	.string "on the beach, guarding it.$"
+
+HoennSeek_Text_SkittyFound:
+	.string "The SKITTY looks at you, then over\n"
+	.string "at the doll stall.$"
+
+HoennSeek_Text_SkittyHome:
+	.string "The SKITTY is curled up on a scrap\n"
+	.string "of yarn, purring.$"
+
+HoennSeek_Text_SkittyBox:
+	.string "There's a crate half-buried in the\n"
+	.string "sand, stuffed with balls of yarn…\p"
+	.string "And under them, something silky!$"
+
+HoennSeek_Text_SkittyBoxAfter:
+	.string "The yarn must be the doll stall's.$"
+
+HoennSeek_Text_SkittyBoxEmpty:
+	.string "An old crate, half-buried in the sand.$"
+
+HoennSeek_Text_SkittyBoxFull:
+	.string "There's something silky in the crate,\n"
+	.string "but the BAG is full.$"

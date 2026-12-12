@@ -923,3 +923,5 @@ gSpecials::
 	def_special HoennGiveRecipePokeblocks   @ H26
 	def_special HoennShroomishFacingIn      @ H29
 	def_special HoennLeadWeakToStudent      @ H31
+	def_special HoennTrendStart             @ H35
+	def_special HoennTrendTurn              @ H35

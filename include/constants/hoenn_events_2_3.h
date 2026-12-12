@@ -288,4 +288,26 @@
 #define FLAG_HOENN_DRINK_MADE           (HOENN_23_HOENN_FLAGS + 0x30) // he mixed the drink: his three regulars battle about it
 #define FLAG_HOENN_DRINK_DONE           (HOENN_23_HOENN_FLAGS + 0x31) // all three beaten: TM116, then Emerald's SODA POP
 
+// ---- Line H-4: DEWFORD and SLATEPORT
+
+// H35: DEWFORD's trendy phrase (a new one every week; five towns repeat it)
+#define FLAG_HOENN_TREND_SET            (HOENN_23_HOENN_FLAGS + 0x32) // you've started a phrase at DEWFORD HALL's door
+#define FLAG_HOENN_WEEKLY_TREND_SET     (HOENN_23_HOENN_WEEKLY + 0x00) // you've started this week's phrase
+#define VAR_HOENN_TREND_WEEK            (HOENN_23_HOENN_VARS + 0x00) // VAR_HOENN_WEEK_SEEN of the week this phrase belongs to (0 = none yet)
+#define VAR_HOENN_TREND_WORD_1          (HOENN_23_HOENN_VARS + 0x01) // this week's phrase, two EASY CHAT words
+#define VAR_HOENN_TREND_WORD_2          (HOENN_23_HOENN_VARS + 0x02)
+
+// H37: the name rater's mix-up (SLATEPORT)
+#define FLAG_HOENN_NAMES_TOLD           (HOENN_23_HOENN_FLAGS + 0x33) // he mixed up two nickname files
+#define FLAG_HOENN_NAMES_SAILOR         (HOENN_23_HOENN_FLAGS + 0x34) // the POKEMON CENTER sailor told you about his WINGULL
+#define FLAG_HOENN_NAMES_FAN            (HOENN_23_HOENN_FLAGS + 0x35) // the fan in SLATEPORT's house told you about his ZIGZAGOON
+#define FLAG_HOENN_NAMES_DONE           (HOENN_23_HOENN_FLAGS + 0x36) // files put right: RARE CANDY
+
+// H38: A SKITTY in the market (SLATEPORT; the stall's pet, no new object)
+#define FLAG_HOENN_SKITTY_TOLD          (HOENN_23_HOENN_FLAGS + 0x37) // the doll stall's yarn keeps vanishing
+#define FLAG_HOENN_SKITTY_RAN           (HOENN_23_HOENN_FLAGS + 0x38) // you caught it with the yarn: it ran to the beach under the pier
+#define FLAG_HOENN_SKITTY_FOUND         (HOENN_23_HOENN_FLAGS + 0x39) // you found its box: the yarn and a SILK SCARF
+#define FLAG_HOENN_SKITTY_DONE          (HOENN_23_HOENN_FLAGS + 0x3A) // told the stall keeper: the SKITTY stays as the stall's pet
+#define FLAG_HOENN_HIDE_MARKET_SKITTY   (HOENN_23_HOENN_FLAGS + 0x3B) // cleared on every load (removeobject sets it when it runs)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
