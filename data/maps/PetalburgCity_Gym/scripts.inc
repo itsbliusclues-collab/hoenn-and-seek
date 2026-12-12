@@ -106,6 +106,7 @@ PetalburgCity_Gym_EventScript_Norman::
 	lock
 	faceplayer
 	call HoennSeek_EventScript_NormanGate @ Hoenn & Seek (13b): 4 badges first
+	call HoennSeek_EventScript_NormanBreeder @ Hoenn & Seek 2.3 (H27): RANDALL's news
 	switch VAR_PETALBURG_GYM_STATE
 	case 2, PetalburgCity_Gym_EventScript_NormanNoBadges
 	case 3, PetalburgCity_Gym_EventScript_NormanOneBadge
@@ -867,6 +868,7 @@ PetalburgCity_Gym_EventScript_RightGymLeadersRoomDoor::
 
 PetalburgCity_Gym_EventScript_Randall::
 	trainerbattle_single TRAINER_RANDALL, PetalburgCity_Gym_Text_RandallIntro, PetalburgCity_Gym_Text_RandallDefeat, PetalburgCity_Gym_EventScript_SlideOpenSpeedRoomDoors
+	call HoennSeek_EventScript_RandallBreeder @ Hoenn & Seek 2.3 (H27): he wants to quit and breed
 	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, PetalburgCity_Gym_EventScript_RandallPostBadge
 	msgbox PetalburgCity_Gym_Text_RandallPostBattle, MSGBOX_AUTOCLOSE
 	end

@@ -1,6 +1,6 @@
 # Hoenn stories, in depth (v4)
 
-Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas only; nothing is built. Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32; line Hoenn 3: H33, H34, H36; line Hoenn 4: H35, H37, H38). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
 
 **Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
 
@@ -160,12 +160,15 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 
 ### H24. BIRCH's lost pages (S)
 BIRCH was chased up a tree again by a ZIGZAGOON, and his notebook blew all over ROUTES 101–103. Six pages (hidden items that are notes). Each page is a short note about a Pokémon there, which goes into the journal's found text. **Reward:** MACHO BRACE.
+**Built (Hoenn 1):** the pages are search spots (press A), two on each route; BIRCH counts them. The notes' text isn't in the journal (the entry tracks how many).
 
 ### H25. The twins' race (S)
 The twins on ROUTE 103 race their WINGULL along the beach every morning and argue about who won. Be the judge three mornings; they never agree, and on the third they decide to race you instead (a double). **Reward:** SOFT SAND.
+**Built (Hoenn 1):** MIA and PIA on the open grass at ROUTE 103 (12–13,8–9), by the route sign (the beach east of the bridge was over the screen budget); WINGULL races are a short movement, the judge's pick never counts.
 
 ### H26. May's mother's recipe (S)
 May's mother (NORMAN's house in LITTLEROOT) is making POKéBLOCKS for MAY's return and needs three berries LITTLEROOT doesn't grow. **Reward:** a stack of POKéBLOCKS; MAY mentions it on the phone.
+**Built (Hoenn 1):** PECHA, CHERI, LEPPA; five POKéBLOCKS (2 pink, 2 red, 1 gold) and MAY's old case if you have none. MAY's phone line is left for a later call line.
 
 ---
 
@@ -178,11 +181,15 @@ May's mother (NORMAN's house in LITTLEROOT) is making POKéBLOCKS for MAY's retu
 - **Decide:** **sell the POWER items** (default) or give them away one a week.
 - **Needs from you:** a yes on the shop room if it's a new one.
 
+**Built (Hoenn 2):** RANDALL, the GYM's 1F trainer, once you have NORMAN's BADGE; NORMAN checks your lead's friendship (max). His shop is PETALBURG's house 1 (an existing room, so no new interior); he sells all six POWER items.
+
 ### H28. The DEVON researcher, lost again (S)
 The researcher from Emerald's opening is back in PETALBURG WOODS studying SLAKOTH, and lost. Walk him out (follow code). **Reward:** QUICK CLAW; he goes back to DEVON and mentions you there.
+**Built (Hoenn 1):** NPC followers are off in this save layout, so he follows unseen and catches up at the north exit; another exit loses him. The DEVON mention is left for RUSTBORO's line.
 
 ### H29. The SHROOMISH ring (S)
 After rain, SHROOMISH stand in a ring in a clearing. Step into the middle at the right moment (when they're facing in) and they bounce away, leaving a BIG MUSHROOM (sometimes a BALM MUSHROOM). Repeats on rain days.
+**Built (Hoenn 1):** three SHROOMISH (open to the south) on ROUTE 104's special weather day; two of the three must face in. BALM one time in four; once a rain day.
 
 ---
 
@@ -190,14 +197,18 @@ After rain, SHROOMISH stand in a ring in a clearing. Step into the middle at the
 
 ### H30. The lost DEVON courier (S)
 An homage to Emerald's opening: a DEVON courier dropped a package on ROUTE 116. Inside: a prototype TM case. **Reward:** 2 STAR PIECES and a DEVON prototype: a SCOPE LENS.
+**Built (Hoenn 2):** the courier waits on ROUTE 116 by the TUNNELER's house; the package is a search spot in the west grass (press A). The case isn't a key item: the reward is given on the spot.
 
 ### H31. The class that wouldn't listen (S–M)
 From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHOOL (`RustboroCity_PokemonSchool`) on a weekday. A show-off student thinks battles are type charts. She asks you to battle him with a Pokémon his type chart says should lose; win anyway. **Reward:** an EXPERT BELT.
+**Built (Hoenn 2):** TUESDAY mornings after ROXANNE's BADGE (her GYM stands empty then). "Should lose" = your lead is weak to ROCK or GROUND; the student (NICOLAS) has a GOLEM and a RHYDON.
 
 ### H32. WANDA's tunnel ⭐ (S–M)
 - **Where / who:** WANDA and her boyfriend (`VerdanturfTown_WandasHouse` and RUSTURF TUNNEL); WALLY is WANDA's cousin.
 - **Story:** her boyfriend dug RUSTURF by hand to reach her. Now he wants to propose and dropped the ring in the tunnel's rubble. ROCK SMASH the right rocks (three rocks; WHISMUR in the way).
 - **Reward:** a slice of wedding cake (a RARE CANDY); WALLY's at the wedding if H18 is done.
+
+**Built (Hoenn 2):** the three rocks show in RUSTURF's east end once he's asked; the WHISMUR naps against the third (talk to it first). He proposes on the spot. The WALLY line waits for H18.
 
 ---
 
@@ -206,11 +217,17 @@ From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHO
 ### H33. The cave tour (S)
 A DEWFORD kid runs tours of GRANITE CAVE now that STEVEN doesn't come. A tourist got lost in the dark: use FLASH and find them. **Reward:** EVERSTONE.
 
+**Built (Hoenn 3):** the tour kid stands on DEWFORD's north path; the tourist is on GRANITE CAVE B1F (14,22) once he's asked, and only answers with FLASH on (no light = she can't see you). Leading her out is a fade, not a follower.
+
 ### H34. BRAWLY's surf school (S)
 BRAWLY teaches surfing on ROUTE 109 at weekends. A student got pulled out by ROUTE 108's currents; SURF out and bring them back. **Reward:** MUSCLE BAND.
 
+**Built (Hoenn 3):** BRAWLY asks at his weekend spot on ROUTE 109 (his spot script calls the story first, through `leader_weekends.json`'s `chain`). The student floats on ROUTE 108 (47,9) on weekends only, while BRAWLY teaches; talk to him from the water and he's towed back.
+
 ### H35. DEWFORD's trendy phrase (S, ongoing)
 Emerald's trend engine (`src/dewford_trend.c`) still runs. Once a week a new phrase, and NPCs in five towns say it in a line. You can set it once at DEWFORD HALL. **Reward:** none: a town that talks.
+
+**Built (Hoenn 4):** the trend boy is DEWFORD's own TRENDY PHRASE boy outside (Emerald's HALL keeps its own trend board). Each week (on the first map load of a new week) a phrase is rolled from Emerald's word lists and put first in the trend table, so DEWFORD's own people say it too. He shows it, then asks if you have something better: YES opens the EASY CHAT trend screen; your phrase holds for the rest of the week, then a new one rolls. The five towns are SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE: one person in each says the phrase on every other talk, their own line in between.
 
 ---
 
@@ -219,11 +236,17 @@ Emerald's trend engine (`src/dewford_trend.c`) still runs. Once a week a new phr
 ### H36. The SEASHORE HOUSE recipe (S)
 The SEASHORE HOUSE (`Route109_SeashoreHouse`) wants a summer drink. Bring berries from ROUTE 109's beach; three tasters battle you about it. **Reward:** TM116 GUNK SHOT ("the first batch went wrong"), SODA POP.
 
+**Built (Hoenn 3):** the berries are an ORAN, a PECHA and a SITRUS. The tasters are the house's own regulars (DWAYNE, JOHANNA, SIMON), but the curation had made them non-battlers, so the owner runs three new story battles back to back (story trainer slots NICOLAS_3, MADELINE_3, NICOLAS_4) and gives Emerald's 6 SODA POP with the TM; before this the SODA POP could never be won. Lose one and you start over from DWAYNE.
+
 ### H37. The name rater's mix-up (S)
 `SlateportCity_NameRatersHouse`: he swapped two Pokémon's records and both owners are on their way. Fix the files before they meet (talk to each in the right order). **Reward:** RARE CANDY.
 
+**Built (Hoenn 4):** no timer: the owners don't meet. The sailor in the POKéMON CENTER (WINGULL) and the gentleman in the shipyard house (ZIGZAGOON) each give a clue about their Pokémon's name, then the NAME RATER asks which one is BREEZE (WINGULL, from the sea wind); the other is SCRUFFY. A wrong pick costs nothing, he asks again. Afterwards everyone goes back to their own lines.
+
 ### H38. A SKITTY in the market (S)
-A SKITTY steals yarn from the market stalls. Follow it (follower sprite, a short chase) to a box under the pier. **Reward:** SILK SCARF. SLATEPORT is over budget: the SKITTY replaces a stall NPC's pet object, no new object.
+A SKITTY steals yarn from the market stalls. Follow it (follower sprite, a short chase) to a box on the beach. **Reward:** SILK SCARF. SLATEPORT is over budget: the SKITTY replaces a stall NPC's pet object, no new object.
+
+**Built (Hoenn 4):** the doll clerk asks; the SKITTY by the stalls (the pet that was a ZIGZAGOON) has the yarn and bolts south when you look at it. It then waits on the beach by the steps (29,58) until you search the crate next to it (31,58): SILK SCARF. Back at the clerk, the SKITTY goes home. Not a follower: followers are off for NPCs in this save layout. The people's-pet generator re-dealt SLATEPORT's other pets and gave the effort-ribbon woman a SWABLU; the screen budget still passes.
 
 ---
 

@@ -1,10 +1,11 @@
 """2.0 part 35a: MEWTWO's story from start to finish (Dec 12, Bryan's walkthrough).
 Run from ~/emu after tools/hoenn/emu/setup.sh (pt.gba/pt.elf = the debug build):
-    python3 .../playtest23/mewtwo_run.py [pages|cameo4|battle|all]
-pages:  MR. FUJI before any page (HnS's own line), the crater page, FUJI's hints, the
+    python3 .../playtest23/mewtwo_run.py [pages|battle|all]
+pages:  MR. FUJI before any page (HnS's own line), the crater (no page since K5: the
+        lab's terminal has page 1, poked here), FUJI's hints, the
         SILPH CO., GAME CORNER, MAHOGANY hideout pages, the cameo on the next CINNABAR
         arrival, the GOLDENROD warehouse page, FUJI's last page, MEWTWO on B2F.
-cameo4: the crater as the fourth page (the cameo plays straight after it).
+        CERULEAN CAVE needs the armor broken too (K5).
 battle: knocked out (gone today, back tomorrow), ran (stays), caught (gone for good,
         FUJI's thanks, BRENDAN's call).
 Screenshots + log in ~/emu/mewtwo/."""
@@ -22,7 +23,7 @@ NAMES = ["FLAG_HOENN_JOURNAL_PAGE_%d" % i for i in range(1, 7)] + [
     "FLAG_HOENN_FUJI_JOURNAL", "FLAG_HOENN_MEWTWO_CAMEO", "FLAG_HOENN_HIDE_CINNABAR_MEWTWO",
     "FLAG_HOENN_HIDE_MEWTWO", "FLAG_HOENN_MEWTWO_MET", "FLAG_HOENN_CAUGHT_MEWTWO",
     "FLAG_HOENN_DAILY_MEWTWO_GONE", "FLAG_HOENN_CALL_MEWTWO", "FLAG_HAS_MATCH_CALL",
-    "FLAG_HOENN_BM_PHONE", "FLAG_HIDE_CERULEANCAVE_GUARD"]
+    "FLAG_HOENN_BM_PHONE", "FLAG_HIDE_CERULEANCAVE_GUARD", "FLAG_HOENN_ARMOR_BROKEN"]
 C = resolve(*NAMES)
 PAGES = [C["FLAG_HOENN_JOURNAL_PAGE_%d" % i] for i in range(1, 7)]
 FAIL = []
@@ -69,11 +70,10 @@ def pages():
     s = base()
     s, t = fuji(s, "fuji0", presses=8)
     check("FUJI with no pages: HnS's own lines (no journal talk)", not any("page" in x for x in t))
-    s, t = read(s, "CinnabarIsland_hns", 39, 21, "UP", "p1_crater")
-    check("crater page found", E.getflag(s, PAGES[0]))
-    check("1 of 6", any("1 of 6" in x for x in t))
-    s, t = read(s, "CinnabarIsland_hns", 39, 21, "UP", "p1_again", presses=3)
-    check("crater after: warm rocks", any("warm" in x for x in t))
+    s, t = read(s, "CinnabarIsland_hns", 39, 21, "UP", "p1_crater", presses=4)
+    check("crater: no page any more, a hint at the lab (K5)", not E.getflag(s, PAGES[0]) and any("under the island" in x for x in t))
+    # K5's lab terminal gives page 1 and the armor breaks there (kanto_stories_line5c_run.py).
+    s = E.poke(s, f"{OUT}/p1_lab.ss", flags_on=[PAGES[0], C["FLAG_HOENN_ARMOR_BROKEN"]])
     s, t = fuji(s, "fuji1", presses=16)
     check("FUJI intro + hints for SILPH/GAME CORNER/MAHOGANY/GOLDENROD", all(any(k in x for x in t) for k in ("SILPH", "GAME", "MAHOGANY", "GOLDENROD")))
     check("FUJI met flag", E.getflag(s, C["FLAG_HOENN_FUJI_JOURNAL"]))
@@ -109,15 +109,11 @@ def pages():
     check("FUJI after: go gently", any("trainer" in x for x in t))
     s = at(s, "CeruleanCave_B2F_hns", 8, 15, "b2f_6")
     check("B2F with 6 pages: MEWTWO out", not E.getflag(s, C["FLAG_HOENN_HIDE_MEWTWO"]))
+    n = E.poke(s, f"{OUT}/b2f_noarmor.ss", flags_off=[C["FLAG_HOENN_ARMOR_BROKEN"]])
+    check("B2F with 6 pages but the armor whole: no MEWTWO (K5)", not b2f_shown(n, "b2f_noarmor"))
     E.steps(s, s, [("shot", f"{OUT}/b2f_6pages.png")])
     E.steps(s, f"{OUT}/ready.ss", [])
     return f"{OUT}/ready.ss"
-
-
-def cameo4():
-    s = E.poke(base(), f"{OUT}/c4.ss", flags_on=PAGES[1:4])
-    s, t = read(s, "CinnabarIsland_hns", 39, 21, "UP", "c4_crater", presses=12)
-    check("crater as 4th page plays the cameo", E.getflag(s, C["FLAG_HOENN_MEWTWO_CAMEO"]) and any("pale" in x for x in t))
 
 
 def flags(state, *names):
@@ -148,7 +144,7 @@ def b2f_shown(state, tag):
 
 
 def battle():
-    ready = E.poke(base(), f"{OUT}/r0.ss", flags_on=PAGES + [C["FLAG_HOENN_MEWTWO_CAMEO"], C["FLAG_HOENN_FUJI_JOURNAL"]])
+    ready = E.poke(base(), f"{OUT}/r0.ss", flags_on=PAGES + [C["FLAG_HOENN_MEWTWO_CAMEO"], C["FLAG_HOENN_FUJI_JOURNAL"], C["FLAG_HOENN_ARMOR_BROKEN"]])
     # Ran: it stays.
     m = encounter(ready, "ran")
     # Our speed 999 so the escape roll always works (a slower lead may fail it).
@@ -206,8 +202,6 @@ if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what in ("pages", "all"):
         pages()
-    if what in ("cameo4", "all"):
-        cameo4()
     if what in ("battle", "all"):
         battle()
     print("FAILURES:", FAIL if FAIL else "none")

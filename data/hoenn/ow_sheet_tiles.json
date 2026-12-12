@@ -2815,6 +2815,10 @@
    "size": "32x32",
    "tiles": 112
   },
+  "SPECIES_MEWTWO_ARMORED": {
+   "size": "32x32",
+   "tiles": 112
+  },
   "SPECIES_MEWTWO_MEGA_X": {
    "size": "32x32",
    "tiles": 112

@@ -1325,3 +1325,70 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] ROBIN's schedule after the RARE CANDY: ROUTE 1 with PIDGEOT in the morning; OAK's lab (at the left bookshelf) on MONDAY, WEDNESDAY and FRIDAY afternoons, ROUTE 1 the other afternoons; PALLET (by the lab) from 6 to 7 PM; nowhere at night. Check each line reads well and the lab doesn't feel crowded with ETHAN/LYRA or BLUE there.
 - [ ] The journal's "Kid from PALLET" counts the sessions.
 
+## 2.3 stories, Kanto line 4f: the SAFARI (Dec 12; `2.3-stories/kanto.md` K32, K18)
+
+- [ ] **The WARDEN's teeth (K32):** FUCHSIA's SAFARI WARDEN mumbles. Talk to the KANGASKHAN mother in the BRUSH area (she has his teeth), then back to him: POWER BRACER.
+- [ ] **DRATINI's cove (K18):** he then tells you about a net in the BEACH's cove. By day he says wait; at night say YES: you're at the cove, the poacher VANCE battles you, a DRAGONAIR and DRATINI surface, DRAGON SCALE + TM100, and you're back at the gate. The two are in the cove at night afterwards.
+
+## 2.3 stories, Kanto line 4g: routes (Dec 12; `2.3-stories/kanto.md` K23, K33)
+
+- [ ] **Voice from the sea (K23):** talk to BILL's GRANDPA (ROUTE 25 house) at night. Check the tip of the cape (east end of ROUTE 25, facing the sea) on three different nights: a cry, a shape, then a DRAGONITE surfaces. Back to GRANDPA: RED CARD. The DRAGONITE is off the cape at night afterwards.
+- [ ] **ROUTE 3 rockslide (K33):** after beating PEWTER's GYM, two boulders block ROUTE 3's road north with BROCK's brothers beside them. Talk to them: their GEODUDE breaks one, you (ROCK SMASH) or BROCK's ONIX the other. HARD STONE + WEAKNESS POLICY; the road stays open.
+
+## 2.3 stories, Kanto line 4h: routes (Dec 12; `2.3-stories/kanto.md` K25)
+
+- [ ] **JYNX's way home (K25):** on ROUTE 20's fog day, a JYNX waits near SEAFOAM 1F's south exit. YES: she follows you in place of your Pokémon. Take her to the sailor in FUCHSIA's ROUTE 19 gate: RAZOR CLAW + TM117, and the sailor leaves with her. Your own follower comes back. On other days she isn't there, and she never comes back once she's home.
+
+## 2.3 stories, Kanto line 4i: routes (Dec 12; `2.3-stories/kanto.md` K6)
+
+- [ ] **The hidden students (K6):** after FUCHSIA's GYM, talk to JANINE at her ROUTE 15 weekend spot. Five students appear in disguise: a statue in FUCHSIA's garden (east, by the pond), a fisherman at that pond, a cardboard box on ROUTE 15's west path, a tree in ROUTE 15's middle field, a boulder at ROUTE 15's east end. Talk to each: a battle, then a puff of smoke ("Found: N of 5"). JANINE gives TM107 for all five. Next week they're back; all five again gives a SMOKE BALL or a POISON BARB. The journal counts them.
+
+## 2.3 stories, Kanto line 4j: routes (Dec 12; `2.3-stories/kanto.md` K21)
+
+- [ ] **CYCLING ROAD gang (K21):** on a weekend, talk to the biker in the ROUTE 16 gate (west of CELADON) and say YES. Ride out onto the road ("GO!"), down ROUTE 17 and into the ROUTE 18 gate. Under 60 seconds: DUKE battles you, POWER WEIGHT. Over: your time, the target and your best. **Is 60 seconds fair on a real ride?** (It's an estimate: the test warps instead of riding.) After DUKE, the starter shows the week's time; beating it gives a CARBOS, PP UP or STAR PIECE once a week.
+
+## 2.3 stories, Kanto line 4k: routes (Dec 12; `2.3-stories/kanto.md` K16)
+
+- [ ] **JIGGLYPUFF's song (K16):** by day, JIGGLYPUFF is in one town per weekday (SUN VIRIDIAN, MON PEWTER, TUE CERULEAN (north edge of town), WED VERMILION, THU LAVENDER, FRI CELADON, SAT FUCHSIA), near the POKéMON CENTER. Talk to it with an ordinary lead: you fall asleep and wake up with a drawing on your face; it's gone until tomorrow. With a lead that has INSOMNIA or VITAL SPIRIT, holds a CHESTO or LUM BERRY, or knows SLEEP TALK: it joins you holding a SOOTHE BELL, and you get TM108. It doesn't come back after that.
+
+## 2.3 stories, Kanto line 5a: CINNABAR (Dec 12; `2.3-stories/kanto.md` K3)
+
+- [ ] **BLAINE's lost quiz (K3):** after beating BLAINE, talk to him on a weekend in CINNABAR's POKéMON CENTER: riddle 1. Each riddle leads to a scroll: CINNABAR's crater edge, ROUTE 20's islet, SEAFOAM 1F's wall above the old GYM door (east side; the first spot, by the south pool, was walled in: Dec 12 merge), ROUTE 21's sea grass. A scroll read out of order says nothing; an old one shows its riddle again. The fifth riddle sends you to CINNABAR's NURSE, who gives you the book. Bring it to BLAINE: MAGMARIZER. After that he sells MAGMARIZERS on weekends. Check the riddles read well and the scrolls are findable.
+
+## 2.3 stories, Kanto line 5b: CINNABAR (Dec 12; `2.3-stories/kanto.md` K4)
+
+- [ ] **Bricks for CINNABAR (K4):** after BLAINE's quiz (K3), the FOREMAN is on CINNABAR's beach (needs all 8 KANTO BADGES). Job 1: beat HAMISH in VERMILION's bunkhouse; the crew's camp clears the beach. Job 2: CELADON DEPT. STORE 1F's front desk gives the slip; take it to HAMISH. A pier appears south of the beach, and boatmen run between VERMILION's harbor (east of the S.S. ANNE pier) and CINNABAR. Job 3: give the FOREMAN 5 HARD STONES; a house appears on the north plateau, west of the crater (you can go in). Job 4: the WEEZING in the grass by the POKéMON CENTER (lure it with a SMOKE BALL or battle it). Talk to the FOREMAN: the stairs scene with BLAINE, a PROTECTOR, and the MART opens next to the POKéMON CENTER (fire items). Check that the island looks right at each stage, the paths stay open and you can walk into both new buildings.
+
+## 2.3 stories, Kanto line 5c: CINNABAR's lab (Dec 12; `2.3-stories/kanto.md` K5)
+
+- [ ] **Under the MANSION (K5):** after K4, BLAINE stands in front of the crater's stairs (north of the beach). Before the KANTO champion title he sends you away; after it he tells you about MEWTWO and steps aside. Down the stairs: two scientists and ARIANA at the gate (3 STAR PIECES once she runs). The terminal on the desk gives FUJI's first journal page (the crater no longer has it), then the lab's log. The armored MEWTWO in front of the tanks: try a MASTER BALL (it bounces back into your bag) and another ball (it's lost), then knock it out: its armor breaks and it teleports away. Check the sprites (front, back, shiny if you can), the lab's look and that CERULEAN CAVE's MEWTWO only appears after this (with all six pages).
+
+## 2.3 stories, Kanto line 5d: ERIKA's garden (Dec 12; `2.3-stories/kanto.md` K34)
+
+- [ ] **ERIKA's garden (K34):** after JENNY's GAME CORNER back-room case, ERIKA stands in the lot east of CELADON (south end, next to the berry tree). She asks for ten names and three seeds and tells you the count each time. Talk to CELADON's and SAFFRON's townspeople: each signs once, then says their usual line. Seeds: the CELADON florist, CERULEAN's granny (the house with the berry windowsill) and the SAFARI WARDEN. Back at ERIKA: the screen fades and the lot is a garden (flowers on both sides, not touching the big tree; 4 berry trees with ORAN/PECHA/CHERI/SITRUS); 2 STAR PIECES. Check the journal entry at each step and that the garden is still there after leaving and coming back.
+## 2.3 stories, Hoenn line 1: LITTLEROOT to PETALBURG WOODS (Dec 12; `2.3-stories/hoenn.md` H24, H25, H26, H28, H29)
+
+- [ ] **BIRCH's lost pages (H24):** after MUDKIP, BIRCH asks you to look for six pages of his notes: two on ROUTE 101, two on ROUTE 102, two on ROUTE 103 (nothing shows on the ground: press A on the spot; a page before he asks does nothing; check they're findable from the journal's hint). Bring them all back: MACHO BRACE.
+- [ ] **The twins' race (H25):** in the morning, MIA and PIA race their WINGULL on ROUTE 103's open grass by the route sign and ask you to judge. One race a morning, whatever you pick; on the third morning they battle you as a double (needs two Pokémon that can battle): SOFT SAND. The ROUTE 103 man hints at it.
+- [ ] **MAY's mom's recipe (H26):** MAY's mother wants a PECHA, a CHERI and a LEPPA BERRY. Bring all three: she makes five POKéBLOCKS (gives MAY's old POKéBLOCK CASE if you have none).
+- [ ] **The lost researcher (H28):** a DEVON researcher is lost in PETALBURG WOODS' east clearing (past the CUT trees). YES and he follows (unseen); leave by the north exit and he catches up: QUICK CLAW. Leave any other way and he's lost again.
+- [ ] **The SHROOMISH ring (H29):** on ROUTE 104's rain day, three SHROOMISH dance in a ring in PETALBURG WOODS' north-east clearing (past the CUT trees). Step into the middle while at least two face in: a BIG MUSHROOM (a BALM MUSHROOM one time in four), once a rain day.
+
+## 2.3 stories, Hoenn line 2: PETALBURG, RUSTBORO and RUSTURF (Dec 12; `2.3-stories/hoenn.md` H27, H30, H31, H32)
+
+- [ ] **RANDALL wants to breed (H27):** after NORMAN's BADGE, talk to RANDALL in the GYM's first room: he wants to quit and breed. Talk to NORMAN with a lead below max friendship (he says not yet), then with one at max: he lets RANDALL go. RANDALL leaves the GYM and opens a shop in PETALBURG's house 1 selling the six POWER items. Check NORMAN's rematch and battle lines still play after.
+- [ ] **The DEVON courier (H30):** a DEVON courier on ROUTE 116 (east of the TUNNELER's house) lost a package. It's a search spot in the west grass (press A; nothing before he asks). Bring it back: 2 STAR PIECES and a SCOPE LENS; he leaves.
+- [ ] **ROXANNE's class (H31):** on a TUESDAY morning after ROXANNE's BADGE she teaches at the TRAINER'S SCHOOL (her GYM is empty then). Lead with a Pokémon weak to ROCK or GROUND and beat her student (GOLEM, RHYDON): EXPERT BELT. Talk to both again after: no second battle. The class isn't there on other days, other hours, or once done.
+- [ ] **WANDA's ring (H32):** once RUSTURF TUNNEL is open, WANDA's boyfriend asks you to find the ring. Three rocks appear in the tunnel's east end; ROCK SMASH them (no wild battle). A WHISMUR naps by the third: wake it first. The ring is under the third: RARE CANDY, and he proposes. The rocks are gone afterwards.
+
+## 2.3 stories, Hoenn line 3: DEWFORD, GRANITE CAVE and ROUTES 108–109 (Dec 12; `2.3-stories/hoenn.md` H33, H34, H36)
+
+- [ ] **The cave tour (H33):** the kid on DEWFORD's north path asks you to find a lost tourist. She's on GRANITE CAVE B1F only once he's asked; without FLASH she can't see you. With FLASH she's led out; back at DEWFORD: EVERSTONE. Talk to him again: no second gift.
+- [ ] **BRAWLY's surf school (H34):** on a weekend after BRAWLY's BADGE, talk to him on ROUTE 109's beach: a student drifted to ROUTE 108. SURF out (west), talk to him in the water, go back to BRAWLY: MUSCLE BAND. The student isn't there on weekdays. BRAWLY's usual weekend line plays afterwards.
+- [ ] **The summer drink (H36):** the SEASHORE HOUSE owner asks for an ORAN, a PECHA and a SITRUS BERRY. Bring them; three tasters (DWAYNE, JOHANNA, SIMON) battle you back to back. Win all three: TM116 and 6 SODA POP; after that he sells SODA POP as in Emerald. Lose one: you start over from DWAYNE.
+
+## 2.3 stories, Hoenn line 4: DEWFORD's trend and SLATEPORT (Dec 12; `2.3-stories/hoenn.md` H35, H37, H38)
+
+- [ ] **The trendy phrase (H35):** DEWFORD's trend boy (above the POKéMON CENTER) says this week's phrase. YES opens EASY CHAT; set your own. Then in SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE one person says it on every other talk. Next week a new phrase rolls and he asks again. Check DEWFORD's HALL board and the TV still behave.
+- [ ] **The name mix-up (H37):** the NAME RATER asks; the sailor in the POKéMON CENTER and the gentleman in the house by the shipyard give clues; pick WINGULL for BREEZE: RARE CANDY. A wrong pick just asks again. The NAME RATER rates names as usual afterwards.
+- [ ] **The yarn thief (H38):** the market's doll clerk asks; look at the SKITTY by the stalls and it bolts south. It waits on the beach by the steps; search the crate beside it: SILK SCARF. Tell the clerk; the SKITTY is back at the market. Does the bolt look right on real hardware timing?

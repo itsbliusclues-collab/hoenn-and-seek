@@ -29,9 +29,24 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Kanto 4c | Routes, third batch: K31 | built |
 | Kanto 4d | Routes, fourth batch: K11 | built |
 | Kanto 4e | K2 (ROCKET's leftovers, built after the letter's yes; stacked on 4d) | built |
-| Kanto 4 | Routes and side towns: K6, K7, K16, K18, K21, K23, K25, K32–K34 | |
-| Kanto 5 | CINNABAR: K3, K4, K5 | |
+| Kanto 4f | The SAFARI: K32, K18 | built |
+| Kanto 4g | Routes: K23, K33 | built |
+| Kanto 4h | Routes: K25 | built |
+| Kanto 4i | Routes: K6 | built |
+| Kanto 4j | Routes: K21 | built |
+| Kanto 4k | Routes: K16 | built |
+| Kanto 5a | CINNABAR: K3 | built |
+| Kanto 5b | CINNABAR: K4 | built |
+| Kanto 5c | CINNABAR: K5 | built |
+| Kanto 5d | CELADON: K34 | built |
+| Kanto 4 | Routes and side towns: K7, K34 (each needs a map mockup first) | |
 | Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
+| Hoenn 1 | LITTLEROOT to PETALBURG WOODS: H24, H25, H26, H28, H29 (H27 goes with PETALBURG's line) | built (Hoenn thread, branch `v2.3-stories-hoenn-1`) |
+| Hoenn 2 | PETALBURG, RUSTBORO and RUSTURF: H27, H30, H31, H32 | built (Hoenn thread, branch `v2.3-stories-hoenn-2`, stacked on Hoenn 1) |
+| Hoenn 3 | DEWFORD, GRANITE CAVE and ROUTES 108–109: H33, H34, H36 (H35 goes with line 4) | built (Hoenn thread, branch `v2.3-stories-hoenn-3`, stacked on Hoenn 2) |
+| Hoenn 4 | DEWFORD's trend and SLATEPORT: H35, H37, H38 | built (Hoenn thread, branch `v2.3-stories-hoenn-4`, stacked on Hoenn 3) |
+
+**Kanto and Hoenn are built by two threads at once (Dec 12).** The split: Hoenn takes only the `HOENN_23_HOENN_*` flag, daily, weekly and var slices; spare flags 0x2980–0x29BF are Kanto's and 0x29C0–0x29FF Hoenn's, spare vars 0x7168–0x716F Kanto's and 0x7170–0x717F Hoenn's; journal heard numbers up to 163 are Kanto's, 164 on Hoenn's (pin them in `journal_flags.json`: the generator would hand out the lowest free one); `LATE_TRAINERS` names A–L are Kanto's, M–Z Hoenn's (no leader, WALLY or TATE slots); event calls 200–214 Kanto, 215–229 Hoenn. Hoenn's code is in `src/hoenn_stories_hoenn.c` and `data/scripts/hoenn_stories_hoenn.inc`. Where both touch a shared file (specials, `hoenn.h`, CLAUDE.md, the checklist), a merge keeps both sides.
 
 ## How a story is built (groundwork)
 

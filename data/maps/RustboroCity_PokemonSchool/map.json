@@ -64,7 +64,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "RustboroCity_PokemonSchool_EventScript_Lass",
+      "script": "HoennSeek_EventScript_Hint_H31_SchoolLass",
       "flag": "0"
     },
     {
@@ -105,6 +105,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "RustboroCity_PokemonSchool_EventScript_Scott",
       "flag": "FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT"
+    },
+    {
+      "local_id": "LOCALID_HOENN_CLASS_ROXANNE",
+      "graphics_id": "OBJ_EVENT_GFX_ROXANNE",
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_ClassRoxanne",
+      "flag": "FLAG_HOENN_HIDE_CLASS"
+    },
+    {
+      "local_id": "LOCALID_HOENN_CLASS_STUDENT",
+      "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
+      "x": 5,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_ClassStudent",
+      "flag": "FLAG_HOENN_HIDE_CLASS"
     }
   ],
   "warp_events": [

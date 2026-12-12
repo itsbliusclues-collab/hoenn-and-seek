@@ -298,6 +298,8 @@ gStdScripts_End::
 	.include "data/maps/LilycoveCity_ContestLobby_hns/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestLobby_hoenn/scripts.inc" @ Hoenn & Seek
 	.include "data/maps/LilycoveCity_ContestHall_hoenn/scripts.inc" @ Hoenn & Seek
+	.include "data/maps/CinnabarIsland_Mart_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/CinnabarIsland_House_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/SaffronCity_ReporterHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/SaffronCity_PsychicFamily_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/SaffronCity_SilphFamily_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
@@ -353,6 +355,7 @@ gStdScripts_End::
 	.include "data/maps/Route124_Trench_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 25a
 	.include "data/maps/ShoalCave_IceChamber_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 26a
 	.include "data/maps/RuinsOfAlph_Sanctum_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 28
+	.include "data/maps/CinnabarIsland_Lab_hoenn/scripts.inc" @ Hoenn & Seek 2.3 K5
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
 	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
@@ -1180,6 +1183,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_safari_classic.inc" @ Hoenn & Seek 2.3: the classic Safari Zones (Dec 10)
 	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
 	.include "data/scripts/hoenn_stories_kanto.inc" @ Hoenn & Seek 2.3: the Kanto stories
+	.include "data/scripts/hoenn_stories_hoenn.inc" @ Hoenn & Seek 2.3: the Hoenn stories
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them

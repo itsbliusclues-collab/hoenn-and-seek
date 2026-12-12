@@ -36,6 +36,7 @@ HoennSeek_EventScript_SafariWarden::
 	faceplayer
 	checkitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SafariWardenCase
+	call HoennSeek_EventScript_WardenStories @ 2.3 stories K32/K18 (hoenn_stories_kanto.inc): ends the talk when it speaks
 	goto_if_ge VAR_BAOBA_QUEST_STATE, 5, HoennSeek_EventScript_SafariWardenBaobaDone
 	msgbox HoennSeek_Text_SafariWarden, MSGBOX_DEFAULT
 	release

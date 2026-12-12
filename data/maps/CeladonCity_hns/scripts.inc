@@ -1,6 +1,12 @@
 CeladonCity_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, CeladonCity_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, CeladonCity_EventScript_CityEnter
 	.byte 0
+
+@ 2.3 K34: ERIKA's garden, once it's planted.
+CeladonCity_OnLoad:
+	special HoennCeladonGarden
+	end
 
 CeladonCity_EventScript_CityEnter::
 	setflag FLAG_VISITED_CELADON_CITY
@@ -26,6 +32,8 @@ CeladonCity_Text_Erika:
 	.string "I'll be at the FIGHTING DOJO.$"
 
 CeladonCity_EventScript_Fatman::
+	setvar VAR_0x8004, 5 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Fisher, MSGBOX_NPC
 	end
 CeladonCity_EventScript_Poliwrath::
@@ -39,26 +47,38 @@ CeladonCity_EventScript_Poliwrath::
 	end
 
 CeladonCity_EventScript_Teacher1::
+	setvar VAR_0x8004, 1 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Teacher1, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_GrimerGramps::
+	setvar VAR_0x8004, 2 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Gramps1, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_CreepGramps::
+	setvar VAR_0x8004, 4 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Gramps2, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_Youngster::
+	setvar VAR_0x8004, 0 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Youngster1, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_Youngster2::
+	setvar VAR_0x8004, 3 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Youngster2, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_Teacher2::
+	setvar VAR_0x8004, 6 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox CeladonCity_Text_Teacher2, MSGBOX_NPC
 	end
 

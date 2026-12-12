@@ -3829,6 +3829,21 @@ static void Cmd_clearvolatile(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Hoenn & Seek 2.3 (K5): the armored MEWTWO doesn't faint. Its armor breaks and
+// it teleports away; the battle ends as if it fled. TRUE (and the battler made
+// the target, for BattleScript_ArmoredMewtwoTeleports) when `battler` is that
+// MEWTWO, knocked out in a wild battle. Called wherever a faint is started.
+bool32 HoennArmoredMewtwoBreaks(enum BattlerId battler)
+{
+    if (IsOnPlayerSide(battler)
+     || (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     || gBattleMons[battler].species != SPECIES_MEWTWO_ARMORED)
+        return FALSE;
+    gBattleStruct->battlerState[battler].fainted = TRUE;
+    gBattlerTarget = battler;
+    return TRUE;
+}
+
 static void Cmd_tryfaintmon(void)
 {
     CMD_ARGS(u8 battler, bool8 isSpikes, const u8 *instr);
@@ -3861,6 +3876,12 @@ static void Cmd_tryfaintmon(void)
                     gBattlescriptCurrInstr = BattleScript_NeutralizingGasExits;
                     return;
                 }
+            }
+
+            if (HoennArmoredMewtwoBreaks(battler))
+            {
+                gBattlescriptCurrInstr = BattleScript_ArmoredMewtwoTeleports;
+                return;
             }
 
             gHitMarker |= HITMARKER_FAINTED(battler);
@@ -11002,6 +11023,22 @@ static void Cmd_handleballthrow(void)
         BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_TrainerBallBlock;
+    }
+    else if (gBattleMons[gBattlerTarget].species == SPECIES_MEWTWO_ARMORED)
+    {
+        // Hoenn & Seek 2.3 (K5): the armor turns every ball away. The bag already
+        // took the ball out; a MASTER BALL goes back in, any other is lost.
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+        if (gLastUsedItem == ITEM_MASTER_BALL)
+        {
+            AddBagItem(ITEM_MASTER_BALL, 1);
+            gBattlescriptCurrInstr = BattleScript_ArmorDeflectedMasterBall;
+        }
+        else
+        {
+            gBattlescriptCurrInstr = BattleScript_ArmorShatteredBall;
+        }
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
     {

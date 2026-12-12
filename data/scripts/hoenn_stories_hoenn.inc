@@ -1,0 +1,1927 @@
+@ Hoenn & Seek 2.3: the Hoenn stories (H1-H68; Brock, Dec 11; the plan is
+@ hoenn-docs/2.3-stories/hoenn.md). Each story is a small chain of scenes told
+@ through the SEEKER'S JOURNAL (data/hoenn/journal.json). People are put where
+@ the story says by HoennUpdateStoriesHoenn (src/hoenn_stories_hoenn.c) on
+@ every map load; flags and vars are under the "Hoenn stories" marker in
+@ include/constants/hoenn_events_2_3.h. Shared helpers (HoennSeek_EventScript_
+@ StoryBagFull, HoennSeek_EventScript_StoryMon) are in hoenn_stories_kanto.inc.
+
+@ ================================================================= Line H-1
+@ LITTLEROOT and PETALBURG WOODS: H24 BIRCH's lost pages, H25 the twins' race,
+@ H26 MAY's mother's recipe, H28 the DEVON researcher, H29 the SHROOMISH ring.
+
+@ ---------------------------------------------------------------- H24
+@ H24 BIRCH's lost pages: a ZIGZAGOON chased BIRCH up a tree again, and his
+@ notebook blew all over ROUTES 101-103. Six pages (bg events, any order: each
+@ one only works once he's asked, FLAG_HOENN_PAGE_1 + n); the journal lists the
+@ spots still to search. All six back: MACHO BRACE.
+
+@ BIRCH's lab script calls this after the JOURNAL line: returns unless the
+@ story has something to say (then it ends the talk itself).
+HoennSeek_EventScript_BirchPages::
+	goto_if_unset FLAG_HOENN_RECEIVED_MUDKIP, HoennSeek_EventScript_BirchPagesReturn
+	goto_if_set FLAG_HOENN_PAGES_DONE, HoennSeek_EventScript_BirchPagesReturn
+	goto_if_unset FLAG_HOENN_PAGES_TOLD, HoennSeek_EventScript_BirchPagesAsk
+	specialvar VAR_RESULT, HoennPagesFound
+	goto_if_eq VAR_RESULT, HOENN_PAGES_COUNT, HoennSeek_EventScript_BirchPagesAll
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_BirchPagesSoFar, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BirchPagesAsk:
+	msgbox HoennSeek_Text_BirchPagesAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_PAGES_TOLD
+	release
+	end
+HoennSeek_EventScript_BirchPagesAll:
+	checkitemspace ITEM_MACHO_BRACE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BirchPagesAll, MSGBOX_DEFAULT
+	giveitem ITEM_MACHO_BRACE
+	setflag FLAG_HOENN_PAGES_DONE
+	msgbox HoennSeek_Text_BirchPagesAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BirchPagesReturn:
+	return
+
+@ The six pages. Each sets VAR_0x8004 to its number (0-5) and reads its note.
+HoennSeek_EventScript_Page1::
+	setvar VAR_0x8004, 0
+	goto HoennSeek_EventScript_Page
+HoennSeek_EventScript_Page2::
+	setvar VAR_0x8004, 1
+	goto HoennSeek_EventScript_Page
+HoennSeek_EventScript_Page3::
+	setvar VAR_0x8004, 2
+	goto HoennSeek_EventScript_Page
+HoennSeek_EventScript_Page4::
+	setvar VAR_0x8004, 3
+	goto HoennSeek_EventScript_Page
+HoennSeek_EventScript_Page5::
+	setvar VAR_0x8004, 4
+	goto HoennSeek_EventScript_Page
+HoennSeek_EventScript_Page6::
+	setvar VAR_0x8004, 5
+	goto HoennSeek_EventScript_Page
+
+@ Nothing to see until BIRCH has asked, or once this page is picked up.
+HoennSeek_EventScript_Page:
+	goto_if_unset FLAG_HOENN_PAGES_TOLD, HoennSeek_EventScript_PageNone
+	goto_if_set FLAG_HOENN_PAGES_DONE, HoennSeek_EventScript_PageNone
+	lockall
+	switch VAR_0x8004
+	case 0, HoennSeek_EventScript_PageTake1
+	case 1, HoennSeek_EventScript_PageTake2
+	case 2, HoennSeek_EventScript_PageTake3
+	case 3, HoennSeek_EventScript_PageTake4
+	case 4, HoennSeek_EventScript_PageTake5
+	case 5, HoennSeek_EventScript_PageTake6
+	releaseall
+	end
+HoennSeek_EventScript_PageTake1:
+	goto_if_set FLAG_HOENN_PAGE_1, HoennSeek_EventScript_PageGone
+	setflag FLAG_HOENN_PAGE_1
+	msgbox HoennSeek_Text_Page1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PageCount
+HoennSeek_EventScript_PageTake2:
+	goto_if_set FLAG_HOENN_PAGE_1 + 1, HoennSeek_EventScript_PageGone
+	setflag FLAG_HOENN_PAGE_1 + 1
+	msgbox HoennSeek_Text_Page2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PageCount
+HoennSeek_EventScript_PageTake3:
+	goto_if_set FLAG_HOENN_PAGE_1 + 2, HoennSeek_EventScript_PageGone
+	setflag FLAG_HOENN_PAGE_1 + 2
+	msgbox HoennSeek_Text_Page3, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PageCount
+HoennSeek_EventScript_PageTake4:
+	goto_if_set FLAG_HOENN_PAGE_1 + 3, HoennSeek_EventScript_PageGone
+	setflag FLAG_HOENN_PAGE_1 + 3
+	msgbox HoennSeek_Text_Page4, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PageCount
+HoennSeek_EventScript_PageTake5:
+	goto_if_set FLAG_HOENN_PAGE_1 + 4, HoennSeek_EventScript_PageGone
+	setflag FLAG_HOENN_PAGE_1 + 4
+	msgbox HoennSeek_Text_Page5, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PageCount
+HoennSeek_EventScript_PageTake6:
+	goto_if_set FLAG_HOENN_PAGE_1 + 5, HoennSeek_EventScript_PageGone
+	setflag FLAG_HOENN_PAGE_1 + 5
+	msgbox HoennSeek_Text_Page6, MSGBOX_DEFAULT
+HoennSeek_EventScript_PageCount:
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	specialvar VAR_RESULT, HoennPagesFound
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	goto_if_eq VAR_RESULT, HOENN_PAGES_COUNT, HoennSeek_EventScript_PageLast
+	msgbox HoennSeek_Text_PageCount, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PageLast:
+	msgbox HoennSeek_Text_PageLast, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PageGone:
+	releaseall
+HoennSeek_EventScript_PageNone:
+	end
+
+HoennSeek_Text_BirchPagesAsk:
+	.string "BIRCH: Oh, good timing! You won't\n"
+	.string "believe what happened…\p"
+	.string "A ZIGZAGOON chased me up a tree\n"
+	.string "again. Same tree, same ZIGZAGOON.\p"
+	.string "And while I was up there, the wind\n"
+	.string "took my field notebook apart!\p"
+	.string "Six pages, scattered all over\n"
+	.string "ROUTES 101, 102 and 103.\p"
+	.string "If you spot any while you're out,\n"
+	.string "could you bring them back? They're\l"
+	.string "years of notes!$"
+
+HoennSeek_Text_BirchPagesSoFar:
+	.string "BIRCH: {STR_VAR_1} of my six pages\n"
+	.string "so far! The rest are still out on\l"
+	.string "ROUTES 101 to 103 somewhere.$"
+
+HoennSeek_Text_BirchPagesAll:
+	.string "BIRCH: All six pages! Even the one\n"
+	.string "about the WURMPLE. Especially that\l"
+	.string "one, actually.\p"
+	.string "Here. NORMAN's trainees use these\n"
+	.string "for training. I use it as a\l"
+	.string "paperweight, which is why the pages\l"
+	.string "blew away in the first place.$"
+
+HoennSeek_Text_BirchPagesAfter:
+	.string "BIRCH: A MACHO BRACE makes a\n"
+	.string "Pokémon grow stronger from every\l"
+	.string "battle, but slows it down.\p"
+	.string "Now if you'll excuse me, I'm going\n"
+	.string "to staple these together.$"
+
+HoennSeek_Text_Page1:
+	.string "A page from BIRCH's notebook is\n"
+	.string "snagged on the rocks!\p"
+	.string "“POOCHYENA: bites at anything that\n"
+	.string "moves. Including notebooks.”$"
+
+HoennSeek_Text_Page2:
+	.string "A page from BIRCH's notebook is\n"
+	.string "caught in the trees!\p"
+	.string "“ZIGZAGOON: never walks straight.\n"
+	.string "Will chase a running professor.\l"
+	.string "Do not run.”$"
+
+HoennSeek_Text_Page3:
+	.string "A page from BIRCH's notebook is\n"
+	.string "tucked against the rocks!\p"
+	.string "“SEEDOT: hangs from branches and\n"
+	.string "pretends to be an acorn. Very\l"
+	.string "convincing. I sat on one.”$"
+
+HoennSeek_Text_Page4:
+	.string "A page from BIRCH's notebook is\n"
+	.string "stuck in the reeds by the pond!\p"
+	.string "“LOTAD: floats with its leaf up\n"
+	.string "when it rains. Ask the MUDKIP\l"
+	.string "family, they know first.”$"
+
+HoennSeek_Text_Page5:
+	.string "A page from BIRCH's notebook is\n"
+	.string "lying in the grass!\p"
+	.string "“WURMPLE: two can look the same\n"
+	.string "and evolve differently. Nobody\l"
+	.string "knows why. I will find out.”$"
+
+HoennSeek_Text_Page6:
+	.string "A page from BIRCH's notebook is\n"
+	.string "pinned under a rock!\p"
+	.string "“ZIGZAGOON (again): it was the same\n"
+	.string "one. I am sure of it now.”$"
+
+HoennSeek_Text_PageCount:
+	.string "{PLAYER} picked up the page.\n"
+	.string "That's {STR_VAR_1} of BIRCH's six.$"
+
+HoennSeek_Text_PageLast:
+	.string "{PLAYER} picked up the page.\n"
+	.string "That's all six! Back to BIRCH.$"
+
+@ ---------------------------------------------------------------- H25
+@ H25 The twins' race: every morning the twins MIA and PIA race their WINGULL
+@ along ROUTE 103's west shore and argue about who won. Judge three mornings (one a
+@ morning, FLAG_HOENN_DAILY_TWINS); they never agree, whatever you say. On the
+@ third they race you instead: a double (TRAINER_MADELINE_2). SOFT SAND.
+@ They're out mornings only (FLAG_HOENN_HIDE_TWINS_RACE) until the double.
+HoennSeek_EventScript_TwinsRace::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_DAILY_TWINS, HoennSeek_EventScript_TwinsTomorrow
+	goto_if_set FLAG_HOENN_TWINS_JUDGED_2, HoennSeek_EventScript_TwinsChallenge
+	goto_if_set FLAG_HOENN_TWINS_JUDGED_1, HoennSeek_EventScript_TwinsAgain
+	msgbox HoennSeek_Text_TwinsIntro, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_TwinsRun
+HoennSeek_EventScript_TwinsAgain:
+	msgbox HoennSeek_Text_TwinsAgain, MSGBOX_DEFAULT
+HoennSeek_EventScript_TwinsRun:
+	closemessage
+	specialvar VAR_0x8005, HoennTwinsRaceWinner
+	call HoennSeek_EventScript_TwinsFly
+	msgbox HoennSeek_Text_TwinsWhoWon, MSGBOX_DEFAULT
+	dynmultichoice 18, 6, TRUE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_TwinsMia, HoennSeek_Text_TwinsPia, HoennSeek_Text_TwinsTie
+	switch VAR_RESULT
+	case 0, HoennSeek_EventScript_TwinsSaidMia
+	case 1, HoennSeek_EventScript_TwinsSaidPia
+	msgbox HoennSeek_Text_TwinsSaidTie, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_TwinsJudged
+HoennSeek_EventScript_TwinsSaidMia:
+	msgbox HoennSeek_Text_TwinsSaidMia, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_TwinsJudged
+HoennSeek_EventScript_TwinsSaidPia:
+	msgbox HoennSeek_Text_TwinsSaidPia, MSGBOX_DEFAULT
+HoennSeek_EventScript_TwinsJudged:
+	setflag FLAG_HOENN_DAILY_TWINS
+	goto_if_set FLAG_HOENN_TWINS_JUDGED_1, HoennSeek_EventScript_TwinsJudged2
+	setflag FLAG_HOENN_TWINS_JUDGED_1
+	msgbox HoennSeek_Text_TwinsComeBack, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TwinsJudged2:
+	setflag FLAG_HOENN_TWINS_JUDGED_2
+	msgbox HoennSeek_Text_TwinsComeBack, MSGBOX_DEFAULT
+	release
+	end
+
+@ The third morning: no race between them. They race you.
+HoennSeek_EventScript_TwinsChallenge:
+	msgbox HoennSeek_Text_TwinsChallenge, MSGBOX_DEFAULT
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, HoennSeek_EventScript_TwinsNeedTwo
+	checkitemspace ITEM_SOFT_SAND
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	trainerbattle_no_intro TRAINER_MADELINE_2, HoennSeek_Text_TwinsDefeat
+	msgbox HoennSeek_Text_TwinsAfterBattle, MSGBOX_DEFAULT
+	giveitem ITEM_SOFT_SAND
+	setflag FLAG_HOENN_TWINS_DONE
+	setflag FLAG_HOENN_DAILY_TWINS
+	msgbox HoennSeek_Text_TwinsBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_TWIN_MIA
+	removeobject LOCALID_HOENN_TWIN_PIA
+	removeobject LOCALID_HOENN_TWINS_WINGULL_1
+	removeobject LOCALID_HOENN_TWINS_WINGULL_2
+	setflag FLAG_HOENN_HIDE_TWINS_RACE
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_TwinsNeedTwo:
+	msgbox HoennSeek_Text_TwinsNeedTwo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TwinsTomorrow:
+	msgbox HoennSeek_Text_TwinsTomorrow, MSGBOX_DEFAULT
+	release
+	end
+
+@ The race: both WINGULL fly five tiles along the beach and back. VAR_0x8005
+@ from HoennTwinsRaceWinner: 0 MIA's (left) is faster, 1 PIA's, 2 a dead heat.
+HoennSeek_EventScript_TwinsFly:
+	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
+	waitmoncry
+	switch VAR_0x8005
+	case 0, HoennSeek_EventScript_TwinsFlyMia
+	case 1, HoennSeek_EventScript_TwinsFlyPia
+	applymovement LOCALID_HOENN_TWINS_WINGULL_1, HoennSeek_Movement_WingullRaceFast
+	applymovement LOCALID_HOENN_TWINS_WINGULL_2, HoennSeek_Movement_WingullRaceFast
+	goto HoennSeek_EventScript_TwinsLanded
+HoennSeek_EventScript_TwinsFlyMia:
+	applymovement LOCALID_HOENN_TWINS_WINGULL_1, HoennSeek_Movement_WingullRaceFast
+	applymovement LOCALID_HOENN_TWINS_WINGULL_2, HoennSeek_Movement_WingullRaceSlow
+	goto HoennSeek_EventScript_TwinsLanded
+HoennSeek_EventScript_TwinsFlyPia:
+	applymovement LOCALID_HOENN_TWINS_WINGULL_1, HoennSeek_Movement_WingullRaceSlow
+	applymovement LOCALID_HOENN_TWINS_WINGULL_2, HoennSeek_Movement_WingullRaceFast
+HoennSeek_EventScript_TwinsLanded:
+	waitmovement 0
+	applymovement LOCALID_HOENN_TWINS_WINGULL_1, HoennSeek_Movement_WingullRaceBack
+	applymovement LOCALID_HOENN_TWINS_WINGULL_2, HoennSeek_Movement_WingullRaceBack
+	waitmovement 0
+	return
+
+HoennSeek_Movement_WingullRaceFast:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	face_left
+	step_end
+
+HoennSeek_Movement_WingullRaceSlow:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_right
+	walk_right
+	face_left
+	step_end
+
+HoennSeek_Movement_WingullRaceBack:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+HoennSeek_Text_TwinsIntro:
+	.string "MIA: Our WINGULL race every\n"
+	.string "morning, to the rock and back.\p"
+	.string "PIA: And mine always wins.\n"
+	.string "MIA: It does NOT.\p"
+	.string "PIA: You! You can be the judge.\n"
+	.string "Watch closely. Ready…\l"
+	.string "set… GO!$"
+
+HoennSeek_Text_TwinsAgain:
+	.string "MIA: The judge is back!\n"
+	.string "PIA: Watch properly this time.\l"
+	.string "Ready… set… GO!$"
+
+HoennSeek_Text_TwinsWhoWon:
+	.string "MIA and PIA: So? Who won?$"
+
+HoennSeek_Text_TwinsMia:
+	.string "MIA's WINGULL$"
+
+HoennSeek_Text_TwinsPia:
+	.string "PIA's WINGULL$"
+
+HoennSeek_Text_TwinsTie:
+	.string "A dead heat$"
+
+HoennSeek_Text_TwinsSaidMia:
+	.string "MIA: See? I told you!\n"
+	.string "PIA: The judge was looking at the\l"
+	.string "wrong bird. That doesn't count.$"
+
+HoennSeek_Text_TwinsSaidPia:
+	.string "PIA: Ha! Thank you, judge.\n"
+	.string "MIA: The judge needs glasses.\l"
+	.string "That doesn't count.$"
+
+HoennSeek_Text_TwinsSaidTie:
+	.string "MIA and PIA: A tie?!\p"
+	.string "MIA: There's no such thing as a tie.\n"
+	.string "PIA: For once, she's right.$"
+
+HoennSeek_Text_TwinsComeBack:
+	.string "MIA: Come back tomorrow morning\n"
+	.string "and judge again!\l"
+	.string "PIA: A better judge, hopefully.$"
+
+HoennSeek_Text_TwinsChallenge:
+	.string "MIA: We've decided something.\n"
+	.string "PIA: No more judges.\p"
+	.string "MIA: Judges never agree with us.\n"
+	.string "PIA: So we're racing YOU.\p"
+	.string "MIA and PIA: Both of us, both of\n"
+	.string "our birds. Ready… set…$"
+
+HoennSeek_Text_TwinsNeedTwo:
+	.string "PIA: Wait, you need two Pokémon\n"
+	.string "that can battle. Two against two!$"
+
+HoennSeek_Text_TwinsDefeat:
+	.string "MIA: We lost…\n"
+	.string "PIA: …together, at least.$"
+
+HoennSeek_Text_TwinsAfterBattle:
+	.string "MIA: You win. Fair and square.\n"
+	.string "PIA: Even I can't argue with that.\p"
+	.string "MIA: Here, this is from our beach.\n"
+	.string "PIA: It's the best sand. MY idea.\l"
+	.string "MIA: MY idea.$"
+
+HoennSeek_Text_TwinsBye:
+	.string "MIA: We're going home to train.\n"
+	.string "PIA: As a team. For once.$"
+
+HoennSeek_Text_TwinsTomorrow:
+	.string "MIA: Our birds are tired out.\n"
+	.string "PIA: Come back tomorrow morning!$"
+
+@ ---------------------------------------------------------------- H26
+@ H26 MAY's mother's recipe: she's making POKéBLOCKS for when MAY comes home
+@ and needs three berries LITTLEROOT doesn't grow: a PECHA (ROUTE 102), a
+@ CHERI and a LEPPA (ROUTE 103). She takes one of each from the BAG. Reward:
+@ five POKéBLOCKS (a POKéBLOCK CASE first, if you don't have one).
+
+@ Her script calls this first: returns unless the recipe has something to say.
+HoennSeek_EventScript_MaysMomRecipe::
+	goto_if_set FLAG_HOENN_RECIPE_DONE, HoennSeek_EventScript_MaysMomRecipeReturn
+	goto_if_set FLAG_HOENN_RECIPE_TOLD, HoennSeek_EventScript_MaysMomRecipeCheck
+	msgbox HoennSeek_Text_RecipeAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RECIPE_TOLD
+	release
+	end
+HoennSeek_EventScript_MaysMomRecipeCheck:
+	checkitem ITEM_PECHA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MaysMomRecipeMissing
+	checkitem ITEM_CHERI_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MaysMomRecipeMissing
+	checkitem ITEM_LEPPA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MaysMomRecipeMissing
+	msgbox HoennSeek_Text_RecipeGive, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_MaysMomRecipeLater
+	removeitem ITEM_PECHA_BERRY
+	removeitem ITEM_CHERI_BERRY
+	removeitem ITEM_LEPPA_BERRY
+	msgbox HoennSeek_Text_RecipeBlend, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_M_ATTRACT
+	waitse
+	fadescreenswapbuffers FADE_FROM_BLACK
+	checkitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_MaysMomRecipeBlocks
+	msgbox HoennSeek_Text_RecipeCase, MSGBOX_DEFAULT
+	giveitem ITEM_POKEBLOCK_CASE
+HoennSeek_EventScript_MaysMomRecipeBlocks:
+	special HoennGiveRecipePokeblocks
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HoennSeek_Text_RecipeBlocks, MSGBOX_DEFAULT
+	waitfanfare
+	setflag FLAG_HOENN_RECIPE_DONE
+	msgbox HoennSeek_Text_RecipeAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_MaysMomRecipeMissing:
+	msgbox HoennSeek_Text_RecipeMissing, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_MaysMomRecipeLater:
+	msgbox HoennSeek_Text_RecipeLater, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_MaysMomRecipeReturn:
+	return
+
+HoennSeek_Text_RecipeAsk:
+	.string "Oh, perfect timing! I'm trying to\n"
+	.string "make POKéBLOCKS for when MAY gets\l"
+	.string "home. She loves the pink ones.\p"
+	.string "But my recipe needs a PECHA, a\n"
+	.string "CHERI and a LEPPA BERRY, and none\l"
+	.string "of them grow here in LITTLEROOT.\p"
+	.string "ROUTE 102 has PECHA trees, and\n"
+	.string "ROUTE 103 has the other two.\p"
+	.string "If you find one of each, would you\n"
+	.string "bring them by?$"
+
+HoennSeek_Text_RecipeMissing:
+	.string "It's one PECHA, one CHERI and one\n"
+	.string "LEPPA BERRY. ROUTE 102 for the\l"
+	.string "PECHA, ROUTE 103 for the others.$"
+
+HoennSeek_Text_RecipeGive:
+	.string "Oh! You found all three!\n"
+	.string "May I have them?$"
+
+HoennSeek_Text_RecipeLater:
+	.string "That's all right. They're yours,\n"
+	.string "after all.$"
+
+HoennSeek_Text_RecipeBlend:
+	.string "Wonderful! Now, a little of this,\n"
+	.string "a little of that, and then the\l"
+	.string "secret ingredient…$"
+
+HoennSeek_Text_RecipeCase:
+	.string "Oh, you don't have anywhere to\n"
+	.string "keep them! Take MAY's old case.\l"
+	.string "She's got a new one.$"
+
+HoennSeek_Text_RecipeBlocks:
+	.string "{PLAYER} got five POKéBLOCKS!$"
+
+HoennSeek_Text_RecipeAfter:
+	.string "I made plenty, so those are yours.\n"
+	.string "I'll tell MAY who found the\l"
+	.string "berries next time she calls!$"
+
+@ ---------------------------------------------------------------- H28
+@ H28 The DEVON researcher, lost again: the DEVON man from years ago is back in
+@ PETALBURG WOODS studying SLAKOTH and can't find his way out. Talk to him and
+@ he follows you (off the map: FLAG_HOENN_RESEARCHER_FOLLOWING); the trigger
+@ by the woods' north exit adds him back beside you. QUICK CLAW.
+HoennSeek_EventScript_LostResearcher::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_ResearcherLost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_ResearcherStay
+	msgbox HoennSeek_Text_ResearcherFollow, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_RESEARCHER_FOLLOWING
+	fadeoutbgm 0
+	removeobject LOCALID_HOENN_LOST_RESEARCHER
+	setflag FLAG_HOENN_HIDE_RESEARCHER
+	fadeinbgm 0
+	release
+	end
+HoennSeek_EventScript_ResearcherStay:
+	msgbox HoennSeek_Text_ResearcherStay, MSGBOX_DEFAULT
+	release
+	end
+
+@ The tiles just south of the north exit (coord events, VAR_TEMP_0 0): if he's
+@ following, he catches up (from two tiles behind you) and thanks you. Leave
+@ the woods any other way and he's lost again (HoennUpdateStoriesHoenn).
+HoennSeek_EventScript_ResearcherExit::
+	goto_if_unset FLAG_HOENN_RESEARCHER_FOLLOWING, HoennSeek_EventScript_ResearcherExitNone
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	addvar VAR_0x8005, 2
+	setobjectxyperm LOCALID_HOENN_RESEARCHER_EXIT, VAR_0x8004, VAR_0x8005
+	clearflag FLAG_HOENN_HIDE_RESEARCHER_EXIT
+	addobject LOCALID_HOENN_RESEARCHER_EXIT
+	applymovement LOCALID_HOENN_RESEARCHER_EXIT, HoennSeek_Movement_ResearcherCatchUp
+	waitmovement 0
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	checkitemspace ITEM_QUICK_CLAW
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ResearcherExitFull
+	msgbox HoennSeek_Text_ResearcherOut, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_CLAW
+	clearflag FLAG_HOENN_RESEARCHER_FOLLOWING
+	setflag FLAG_HOENN_RESEARCHER_DONE
+	msgbox HoennSeek_Text_ResearcherBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_RESEARCHER_EXIT
+	setflag FLAG_HOENN_HIDE_RESEARCHER_EXIT
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
+@ Bag full: he waits at the exit, and the next step there tries again.
+HoennSeek_EventScript_ResearcherExitFull:
+	msgbox HoennSeek_Text_StoryBagFull, MSGBOX_DEFAULT
+	removeobject LOCALID_HOENN_RESEARCHER_EXIT
+	setflag FLAG_HOENN_HIDE_RESEARCHER_EXIT
+	releaseall
+	end
+HoennSeek_EventScript_ResearcherExitNone:
+	end
+
+HoennSeek_Movement_ResearcherCatchUp:
+	walk_up
+	face_up
+	step_end
+
+HoennSeek_Text_ResearcherLost:
+	.string "Oh! A person! Thank goodness.\p"
+	.string "I'm from DEVON. I came back to\n"
+	.string "these woods to study SLAKOTH.\p"
+	.string "They hardly move, so it's very easy\n"
+	.string "work. Then I looked up, and every\l"
+	.string "tree looked the same.\p"
+	.string "The last time I was in here, a\n"
+	.string "young TRAINER saved me from some\l"
+	.string "ruffians. Now I can't even find\l"
+	.string "the way out on my own…\p"
+	.string "Could you lead me to the north\n"
+	.string "exit? I'll stay right behind you.$"
+
+HoennSeek_Text_ResearcherFollow:
+	.string "Thank you! Lead the way.\n"
+	.string "The north exit, toward RUSTBORO!$"
+
+HoennSeek_Text_ResearcherStay:
+	.string "Oh… I'll wait here, then.\n"
+	.string "The SLAKOTH don't mind.$"
+
+HoennSeek_Text_ResearcherOut:
+	.string "We made it! Daylight!\p"
+	.string "You've got a good sense of\n"
+	.string "direction. Better than mine,\l"
+	.string "anyway. Please, take this.\p"
+	.string "It's a prototype from DEVON's\n"
+	.string "lab. It helps a Pokémon move\l"
+	.string "first, sometimes.$"
+
+HoennSeek_Text_ResearcherBye:
+	.string "I'll write up my SLAKOTH notes at\n"
+	.string "the office. Indoors. Where every\l"
+	.string "wall has a sign on it.$"
+
+@ ---------------------------------------------------------------- H29
+@ H29 The SHROOMISH ring: on ROUTE 104's rain days three SHROOMISH stand in a
+@ ring (open to the south) in PETALBURG WOODS' east clearing, turning this way
+@ and that. Step into the middle while two face in (HoennShroomishFacingIn) and they
+@ bounce away, leaving a BIG MUSHROOM (a BALM MUSHROOM one time in four). Once
+@ a rain day (FLAG_HOENN_DAILY_SHROOMISH). The middle tile is a coord event.
+HoennSeek_EventScript_ShroomishRing::
+	goto_if_set FLAG_HOENN_HIDE_SHROOMISH_RING, HoennSeek_EventScript_ShroomishNone
+	lockall
+	specialvar VAR_RESULT, HoennShroomishFacingIn
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ShroomishTurned
+	playmoncry SPECIES_SHROOMISH, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_ShroomishDance, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_SHROOMISH_N, HoennSeek_Movement_ShroomishBounceUp
+	applymovement LOCALID_HOENN_SHROOMISH_E, HoennSeek_Movement_ShroomishBounceRight
+	applymovement LOCALID_HOENN_SHROOMISH_W, HoennSeek_Movement_ShroomishBounceLeft
+	waitmovement 0
+	removeobject LOCALID_HOENN_SHROOMISH_N
+	removeobject LOCALID_HOENN_SHROOMISH_E
+	removeobject LOCALID_HOENN_SHROOMISH_W
+	setflag FLAG_HOENN_HIDE_SHROOMISH_RING
+	setflag FLAG_HOENN_DAILY_SHROOMISH
+	setflag FLAG_HOENN_SHROOMISH_FOUND
+	random 4
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_ShroomishBalm
+	msgbox HoennSeek_Text_ShroomishLeft, MSGBOX_DEFAULT
+	finditem ITEM_BIG_MUSHROOM
+	releaseall
+	end
+HoennSeek_EventScript_ShroomishBalm:
+	msgbox HoennSeek_Text_ShroomishLeft, MSGBOX_DEFAULT
+	finditem ITEM_BALM_MUSHROOM
+	releaseall
+	end
+HoennSeek_EventScript_ShroomishTurned:
+	msgbox HoennSeek_Text_ShroomishTurned, MSGBOX_DEFAULT
+	releaseall
+HoennSeek_EventScript_ShroomishNone:
+	end
+
+@ Talking to one of them.
+HoennSeek_EventScript_RingShroomish::
+	lock
+	playmoncry SPECIES_SHROOMISH, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_RingShroomish, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_Movement_ShroomishBounceUp:
+	jump_in_place_up
+	jump_up
+	step_end
+HoennSeek_Movement_ShroomishBounceRight:
+	jump_in_place_right
+	jump_right
+	step_end
+HoennSeek_Movement_ShroomishBounceLeft:
+	jump_in_place_left
+	jump_left
+	step_end
+
+HoennSeek_Text_ShroomishDance:
+	.string "The SHROOMISH all turned to face\n"
+	.string "{PLAYER}, and started to bounce!$"
+
+HoennSeek_Text_ShroomishLeft:
+	.string "They bounced off into the trees.\n"
+	.string "Something was left in the middle\l"
+	.string "of the ring…$"
+
+HoennSeek_Text_ShroomishTurned:
+	.string "Most of the SHROOMISH were looking\n"
+	.string "the other way…\p"
+	.string "Step out and try again when they\n"
+	.string "face the middle.$"
+
+HoennSeek_Text_RingShroomish:
+	.string "Shroo! It's busy standing in its\n"
+	.string "ring in the rain.$"
+
+@ ================================================================= Line H-2
+@ PETALBURG, RUSTBORO, ROUTE 116 and VERDANTURF: H27 the GYM trainer who
+@ wanted to breed, H30 the lost DEVON courier, H31 the class that wouldn't
+@ listen, H32 WANDA's tunnel.
+
+@ ---------------------------------------------------------------- H27
+@ H27 The GYM trainer who wanted to breed: RANDALL (NORMAN's speed room) wants
+@ to quit and breed Pokémon, and is scared to tell NORMAN. Show NORMAN a
+@ Pokémon of yours at max friendship (your lead, GetLeadMonFriendshipScore 6)
+@ and NORMAN lets him go; RANDALL opens a shop in PETALBURG's house 1 that
+@ sells all six POWER items. HoennUpdateStoriesHoenn moves him.
+
+@ RANDALL's GYM script calls this after his battle: returns unless NORMAN's
+@ been beaten (then it ends the talk itself).
+HoennSeek_EventScript_RandallBreeder::
+	goto_if_unset FLAG_HOENN_STAMP_GYM_5, HoennSeek_EventScript_RandallReturn
+	goto_if_set FLAG_HOENN_BREEDER_BLESSED, HoennSeek_EventScript_RandallReturn
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_BREEDER_NORMAN_NEED, HoennSeek_EventScript_RandallNeed
+	goto_if_set FLAG_HOENN_BREEDER_TOLD, HoennSeek_EventScript_RandallWaiting
+	msgbox HoennSeek_Text_RandallConfides, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BREEDER_TOLD
+	release
+	end
+HoennSeek_EventScript_RandallWaiting:
+	msgbox HoennSeek_Text_RandallWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RandallNeed:
+	msgbox HoennSeek_Text_RandallNeed, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RandallReturn:
+	return
+
+@ NORMAN's script calls this after his BADGE gate (he's already locked and
+@ facing you): returns unless RANDALL has asked you.
+HoennSeek_EventScript_NormanBreeder::
+	goto_if_unset FLAG_HOENN_BREEDER_TOLD, HoennSeek_EventScript_RandallReturn
+	goto_if_set FLAG_HOENN_BREEDER_BLESSED, HoennSeek_EventScript_RandallReturn
+	goto_if_unset FLAG_HOENN_STAMP_GYM_5, HoennSeek_EventScript_RandallReturn
+	msgbox HoennSeek_Text_NormanBreederAsk, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetLeadMonFriendshipScore
+	goto_if_eq VAR_RESULT, FRIENDSHIP_MAX, HoennSeek_EventScript_NormanBlesses
+	setflag FLAG_HOENN_BREEDER_NORMAN_NEED
+	msgbox HoennSeek_Text_NormanNotYet, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NormanBlesses:
+	msgbox HoennSeek_Text_NormanBlesses, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BREEDER_BLESSED
+	clearflag FLAG_HOENN_BREEDER_NORMAN_NEED
+	removeobject LOCALID_HOENN_GYM_RANDALL
+	setflag FLAG_HOENN_HIDE_RANDALL_GYM
+	clearflag FLAG_HOENN_HIDE_RANDALL_SHOP
+	release
+	end
+
+@ His shop in PETALBURG's house 1.
+HoennSeek_EventScript_RandallShop::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_RandallShop, MSGBOX_DEFAULT
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart HoennSeek_RandallShop_Items
+	msgbox HoennSeek_Text_RandallShopBye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HoennSeek_RandallShop_Items:
+	.2byte ITEM_POWER_WEIGHT
+	.2byte ITEM_POWER_BRACER
+	.2byte ITEM_POWER_BELT
+	.2byte ITEM_POWER_LENS
+	.2byte ITEM_POWER_BAND
+	.2byte ITEM_POWER_ANKLET
+	pokemartlistend
+
+HoennSeek_Text_RandallConfides:
+	.string "Can I tell you something? Keep it\n"
+	.string "down, NORMAN might hear…\p"
+	.string "I don't want to battle anymore.\n"
+	.string "I want to breed Pokémon.\p"
+	.string "Raising them from EGGS, finding\n"
+	.string "out what each one is good at…\l"
+	.string "That's what I love.\p"
+	.string "But NORMAN took me in. How do I\n"
+	.string "tell him I'm quitting?\p"
+	.string "He'd listen to you. Show him a\n"
+	.string "Pokémon that trusts you all the\l"
+	.string "way, and tell him about me.\p"
+	.string "Then he'll know raising Pokémon\n"
+	.string "well is a TRAINER's work too.$"
+
+HoennSeek_Text_RandallWaiting:
+	.string "Have you talked to NORMAN yet?\p"
+	.string "Lead with a Pokémon that loves\n"
+	.string "you completely. Please!$"
+
+HoennSeek_Text_RandallNeed:
+	.string "NORMAN wasn't convinced…\p"
+	.string "It has to be a Pokémon that\n"
+	.string "trusts you all the way. Lead with\l"
+	.string "one like that and try again!$"
+
+HoennSeek_Text_NormanBreederAsk:
+	.string "NORMAN: RANDALL wants to breed\n"
+	.string "Pokémon? And he sent you to\l"
+	.string "tell me?\p"
+	.string "Hm. Then show me your partner.$"
+
+HoennSeek_Text_NormanNotYet:
+	.string "That Pokémon still holds back a\n"
+	.string "little with you.\p"
+	.string "If raising Pokémon is the work\n"
+	.string "he wants, show me what that work\l"
+	.string "looks like. Come back when your\l"
+	.string "partner trusts you completely.$"
+
+HoennSeek_Text_NormanBlesses:
+	.string "NORMAN: …That Pokémon would follow\n"
+	.string "you anywhere. I can see it.\p"
+	.string "Tell RANDALL to come see me\n"
+	.string "himself. He's free to go.\p"
+	.string "A good TRAINER knows when he's\n"
+	.string "found something better to do.$"
+
+HoennSeek_Text_RandallShop:
+	.string "RANDALL: {PLAYER}! NORMAN shook my\n"
+	.string "hand and wished me luck!\p"
+	.string "I'm a breeder now. These help a\n"
+	.string "Pokémon grow the way you want.$"
+
+HoennSeek_Text_RandallShopBye:
+	.string "Raise them well!$"
+
+@ ---------------------------------------------------------------- H30
+@ H30 The lost DEVON courier: an homage to Emerald's opening. A DEVON courier on
+@ ROUTE 116 dropped a package in the tall grass at the route's west end (a bg
+@ event that only works once he's asked). Bring it back: 2 STAR PIECES and a
+@ SCOPE LENS, then he goes back to RUSTBORO (removeobject sets his flag).
+HoennSeek_EventScript_Courier::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_COURIER_PACKAGE, HoennSeek_EventScript_CourierThanks
+	goto_if_set FLAG_HOENN_COURIER_TOLD, HoennSeek_EventScript_CourierWaiting
+	msgbox HoennSeek_Text_CourierLost, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_COURIER_TOLD
+	release
+	end
+HoennSeek_EventScript_CourierWaiting:
+	msgbox HoennSeek_Text_CourierWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CourierThanks:
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	checkitemspace ITEM_SCOPE_LENS
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_CourierThanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_CourierPrototype, MSGBOX_DEFAULT
+	giveitem ITEM_SCOPE_LENS
+	setflag FLAG_HOENN_COURIER_DONE
+	msgbox HoennSeek_Text_CourierBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_COURIER
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ The package, in the grass at the west end.
+HoennSeek_EventScript_CourierPackage::
+	goto_if_unset FLAG_HOENN_COURIER_TOLD, HoennSeek_EventScript_CourierNone
+	goto_if_set FLAG_HOENN_COURIER_PACKAGE, HoennSeek_EventScript_CourierNone
+	lockall
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_CourierFound
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_HOENN_COURIER_PACKAGE
+	releaseall
+HoennSeek_EventScript_CourierNone:
+	end
+
+HoennSeek_Text_CourierLost:
+	.string "Oh no, oh no, oh no…\p"
+	.string "I'm a DEVON courier. I was taking\n"
+	.string "a package to the TUNNELER's house\l"
+	.string "and a ZIGZAGOON jumped out at me.\p"
+	.string "I ran all the way here, and now\n"
+	.string "the package is gone!\p"
+	.string "It must be in the tall grass at\n"
+	.string "the west end, near RUSTBORO.\p"
+	.string "Could you look? I'm not going\n"
+	.string "back in that grass!$"
+
+HoennSeek_Text_CourierWaiting:
+	.string "The tall grass at the west end of\n"
+	.string "the route, near RUSTBORO… It's a\l"
+	.string "box with the DEVON logo on it.$"
+
+HoennSeek_Text_CourierFound:
+	.string "{PLAYER} found a box with the\n"
+	.string "DEVON logo in the grass!$"
+
+HoennSeek_Text_CourierThanks:
+	.string "My package! You found it!\p"
+	.string "It's a prototype TM case. If I'd\n"
+	.string "lost it, MR. STONE would have\l"
+	.string "sent me to sort mail forever.\p"
+	.string "Please, take these for\n"
+	.string "your trouble.$"
+
+HoennSeek_Text_CourierPrototype:
+	.string "And this was in the box too. A\n"
+	.string "spare from the lab. Don't tell\l"
+	.string "anyone it came from me!$"
+
+HoennSeek_Text_CourierBye:
+	.string "Funny… Years ago, a kid got some\n"
+	.string "stolen DEVON GOODS back on this\l"
+	.string "same route. Maybe it's you\l"
+	.string "TRAINERS who keep DEVON running.$"
+
+@ ---------------------------------------------------------------- H31
+@ H31 The class that wouldn't listen: from the anime's "Gonna Rule the School!".
+@ On TUESDAY mornings after her BADGE, ROXANNE teaches at RUSTBORO's TRAINER'S
+@ SCHOOL (her GYM object is hidden meanwhile, HoennUpdateStoriesHoenn). A
+@ show-off student thinks battles are type charts. Battle him leading a
+@ Pokémon his ROCK/GROUND team should beat (HoennLeadWeakToStudent) and win
+@ anyway: an EXPERT BELT. TRAINER_NICOLAS_2 (progress ladder).
+HoennSeek_EventScript_ClassRoxanne::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CLASS_DONE, HoennSeek_EventScript_ClassRoxanneDone
+	msgbox HoennSeek_Text_ClassRoxanne, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CLASS_TOLD
+	specialvar VAR_RESULT, HoennLeadWeakToStudent
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ClassRoxanneGo
+	msgbox HoennSeek_Text_ClassRoxanneLead, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassRoxanneGo:
+	msgbox HoennSeek_Text_ClassRoxanneGo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassRoxanneDone:
+	msgbox HoennSeek_Text_ClassRoxanneBye, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_ClassStudent::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CLASS_DONE, HoennSeek_EventScript_ClassStudentHumbled
+	goto_if_unset FLAG_HOENN_CLASS_TOLD, HoennSeek_EventScript_ClassStudentBrag
+	specialvar VAR_RESULT, HoennLeadWeakToStudent
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ClassStudentScoff
+	checkitemspace ITEM_EXPERT_BELT
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ClassStudentChallenge, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_NICOLAS_2
+	trainerbattle_no_intro TRAINER_NICOLAS_2, HoennSeek_Text_ClassStudentDefeat
+	msgbox HoennSeek_Text_ClassStudentAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_CLASS_ROXANNE, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox HoennSeek_Text_ClassRoxanneThanks, MSGBOX_DEFAULT
+	giveitem ITEM_EXPERT_BELT
+	setflag FLAG_HOENN_CLASS_DONE
+	msgbox HoennSeek_Text_ClassRoxanneBye, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassStudentHumbled:
+	msgbox HoennSeek_Text_ClassStudentHumbled, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassStudentBrag:
+	msgbox HoennSeek_Text_ClassStudentBrag, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassStudentScoff:
+	msgbox HoennSeek_Text_ClassStudentScoff, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_ClassRoxanne:
+	.string "ROXANNE: Oh, {PLAYER}! Welcome to\n"
+	.string "my TUESDAY class.\p"
+	.string "One of my students has learned\n"
+	.string "the type chart by heart… and now\l"
+	.string "he thinks that's all a battle is.\p"
+	.string "He uses ROCK and GROUND types.\n"
+	.string "Would you battle him with a\l"
+	.string "Pokémon his chart says will lose?\p"
+	.string "Win anyway, and he'll learn what\n"
+	.string "no chart can teach.$"
+
+HoennSeek_Text_ClassRoxanneLead:
+	.string "Your lead Pokémon isn't weak to\n"
+	.string "ROCK or GROUND moves, though.\p"
+	.string "Put one that is at the front of\n"
+	.string "your party, then talk to him.$"
+
+HoennSeek_Text_ClassRoxanneGo:
+	.string "Your lead is perfect. On paper,\n"
+	.string "it doesn't stand a chance.\p"
+	.string "Go on, talk to him!$"
+
+HoennSeek_Text_ClassStudentBrag:
+	.string "Battles are easy. You just look\n"
+	.string "at the type chart.\p"
+	.string "Super effective wins. Not very\n"
+	.string "effective loses. Done!$"
+
+HoennSeek_Text_ClassStudentScoff:
+	.string "Your lead isn't even weak to my\n"
+	.string "types. That's no test.\p"
+	.string "Bring one the chart says loses,\n"
+	.string "then we'll see.$"
+
+HoennSeek_Text_ClassStudentChallenge:
+	.string "ROXANNE wants me to battle you?\n"
+	.string "With that Pokémon?\p"
+	.string "The chart says I win! This won't\n"
+	.string "take long!$"
+
+HoennSeek_Text_ClassStudentDefeat:
+	.string "But… the chart said…$"
+
+HoennSeek_Text_ClassStudentAfter:
+	.string "How did I lose? The types were\n"
+	.string "on my side!$"
+
+HoennSeek_Text_ClassStudentHumbled:
+	.string "I'm going to write down why I\n"
+	.string "lost. Every single reason.\p"
+	.string "It's a long list. None of it is\n"
+	.string "on the type chart.$"
+
+HoennSeek_Text_ClassRoxanneThanks:
+	.string "ROXANNE: The chart is only where a\n"
+	.string "battle starts. Level, moves,\l"
+	.string "speed, and how well a TRAINER and\l"
+	.string "Pokémon know each other: those\l"
+	.string "are written nowhere.\p"
+	.string "Thank you, {PLAYER}. Here, take\n"
+	.string "this. It suits a TRAINER who\l"
+	.string "plays to strengths.$"
+
+HoennSeek_Text_ClassRoxanneBye:
+	.string "Let's take a short break,\n"
+	.string "everyone. Then I'll have some\l"
+	.string "very good questions for you.$"
+
+@ ---------------------------------------------------------------- H32
+@ H32 WANDA's tunnel: once RUSTURF TUNNEL is open, WANDA's boyfriend (in her
+@ house; he dug the tunnel by hand to reach her) wants to propose, and lost the
+@ ring in the rubble. Three rocks appear in the tunnel's south side; the ring
+@ is under the third, where a WHISMUR naps (talk to it first). A slice of the
+@ wedding cake: a RARE CANDY. (WALLY at the wedding waits for H18.)
+HoennSeek_EventScript_WandasBoyfriend::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_RING_DONE, HoennSeek_EventScript_RingEngaged
+	goto_if_set FLAG_HOENN_RING_FOUND, HoennSeek_EventScript_RingReturn
+	goto_if_set FLAG_HOENN_RING_TOLD, HoennSeek_EventScript_RingWaiting
+	msgbox HoennSeek_Text_RingLost, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RING_TOLD
+	clearflag FLAG_HOENN_HIDE_RING_ROCK_1
+	clearflag FLAG_HOENN_HIDE_RING_ROCK_2
+	clearflag FLAG_HOENN_HIDE_RING_ROCK_3
+	clearflag FLAG_HOENN_HIDE_RING_WHISMUR
+	release
+	end
+HoennSeek_EventScript_RingWaiting:
+	msgbox HoennSeek_Text_RingWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RingReturn:
+	checkitemspace ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_RingReturn, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	setflag FLAG_HOENN_RING_DONE
+	msgbox HoennSeek_Text_RingCake, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RingEngaged:
+	msgbox HoennSeek_Text_RingEngaged, MSGBOX_DEFAULT
+	release
+	end
+
+@ The three rubble rocks (one script; the ring is under rock 3). ROCK SMASH as
+@ in EventScript_RockSmash, without its wild encounter.
+HoennSeek_EventScript_RingRock::
+	goto_if_ne VAR_LAST_TALKED, LOCALID_HOENN_RING_ROCK_3, HoennSeek_EventScript_RingRockSmash
+	goto_if_unset FLAG_HOENN_HIDE_RING_WHISMUR, HoennSeek_EventScript_RingRockNapping
+HoennSeek_EventScript_RingRockSmash:
+	lockall
+	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
+	setfieldeffectargument 0, VAR_RESULT
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	buffermovename STR_VAR_2, MOVE_ROCK_SMASH
+	msgbox Text_WantToSmash, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
+	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
+	closemessage
+	isfollowerfieldmoveuser VAR_0x8004
+	setfieldeffectargument 3, VAR_0x8004
+	dofieldeffect FLDEFF_USE_ROCK_SMASH
+	waitstate
+	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	call_if_eq VAR_0x8004, TRUE, EventScript_FollowerFieldMove
+	applymovement VAR_LAST_TALKED, Movement_SmashRock
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	goto_if_eq VAR_LAST_TALKED, LOCALID_HOENN_RING_ROCK_3, HoennSeek_EventScript_RingFound
+	msgbox HoennSeek_Text_RingGravel, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_RingFound:
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_RingFound
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_HOENN_RING_FOUND
+	releaseall
+	end
+HoennSeek_EventScript_RingRockNapping:
+	msgbox HoennSeek_Text_RingNapping, MSGBOX_SIGN
+	end
+
+@ The WHISMUR napping against the third rock: talk to it and it wanders off.
+HoennSeek_EventScript_RingWhismur::
+	lock
+	faceplayer
+	playmoncry SPECIES_WHISMUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_RingWhismurSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_RingWhismur, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_RING_WHISMUR, HoennSeek_Movement_WhismurLeave
+	waitmovement 0
+	removeobject LOCALID_HOENN_RING_WHISMUR
+	release
+	end
+
+HoennSeek_Movement_WhismurLeave:
+	jump_in_place_down
+	walk_right
+	walk_right
+	walk_down
+	step_end
+
+HoennSeek_Text_RingLost:
+	.string "Can you keep a secret?\p"
+	.string "I dug RUSTURF TUNNEL by hand,\n"
+	.string "just to see WANDA every day.\p"
+	.string "Now I'm going to ask her to marry\n"
+	.string "me! I bought a ring and…\p"
+	.string "…and I dropped it in the tunnel.\n"
+	.string "It fell in the rubble by the\l"
+	.string "VERDANTURF end.\p"
+	.string "There are three rocks there. I'd\n"
+	.string "smash them myself, but WANDA\l"
+	.string "would ask what I'm doing!\p"
+	.string "Could you look under them? Please\n"
+	.string "don't tell her!$"
+
+HoennSeek_Text_RingWaiting:
+	.string "Any luck with the ring? The rocks\n"
+	.string "by the VERDANTURF end of the\l"
+	.string "tunnel… Shh, here she comes!$"
+
+HoennSeek_Text_RingReturn:
+	.string "That's it! That's the ring!\p"
+	.string "I can't wait another day.\n"
+	.string "WANDA! Could you turn around?\p"
+	.string "…\p"
+	.string "…\p"
+	.string "She said yes! WANDA said yes!$"
+
+HoennSeek_Text_RingCake:
+	.string "We're having the cake right now.\n"
+	.string "You get the first slice!$"
+
+HoennSeek_Text_RingEngaged:
+	.string "WANDA and I are getting married!\p"
+	.string "Thank you for finding the ring.\n"
+	.string "She still doesn't know it was\l"
+	.string "lost. Let's keep it that way.$"
+
+HoennSeek_Text_RingGravel:
+	.string "Just gravel under this one.$"
+
+HoennSeek_Text_RingFound:
+	.string "{PLAYER} found a ring in the\n"
+	.string "rubble! It's sparkling!$"
+
+HoennSeek_Text_RingNapping:
+	.string "A WHISMUR is napping against the\n"
+	.string "rock. Smashing it now would scare\l"
+	.string "the poor thing.$"
+
+HoennSeek_Text_RingWhismurSound:
+	.string "Whis… WHISMUUUR!$"
+
+HoennSeek_Text_RingWhismur:
+	.string "The WHISMUR woke up with a huge\n"
+	.string "yawn and wandered off.$"
+
+@ ================================================================ Line H-3
+@ DEWFORD, GRANITE CAVE, ROUTES 108-109 and the SEASHORE HOUSE.
+
+@ ---------------------------------------------------------------- H33
+@ H33 The cave tour: a DEWFORD kid runs GRANITE CAVE tours now that STEVEN
+@ doesn't come by. A tourist wandered into the dark lower floor. Find them in
+@ GRANITE CAVE B1F with FLASH on and lead them out: EVERSTONE.
+HoennSeek_EventScript_TourKid::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CAVE_DONE, HoennSeek_EventScript_TourKidDone
+	goto_if_set FLAG_HOENN_CAVE_FOUND, HoennSeek_EventScript_TourKidThanks
+	goto_if_set FLAG_HOENN_CAVE_TOLD, HoennSeek_EventScript_TourKidWaiting
+	msgbox HoennSeek_Text_TourKidAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CAVE_TOLD
+	release
+	end
+HoennSeek_EventScript_TourKidWaiting:
+	msgbox HoennSeek_Text_TourKidWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TourKidThanks:
+	checkitemspace ITEM_EVERSTONE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_TourKidThanks, MSGBOX_DEFAULT
+	giveitem ITEM_EVERSTONE
+	setflag FLAG_HOENN_CAVE_DONE
+	msgbox HoennSeek_Text_TourKidDone, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TourKidDone:
+	msgbox HoennSeek_Text_TourKidDone, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Tourist::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_USE_FLASH, HoennSeek_EventScript_TouristDark
+	msgbox HoennSeek_Text_TouristFound, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_TOURIST
+	setflag FLAG_HOENN_CAVE_FOUND
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_TouristOut, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TouristDark:
+	msgbox HoennSeek_Text_TouristDark, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_TourKidAsk:
+	.string "Welcome to DEWFORD's GRANITE CAVE\n"
+	.string "tours! Well… there's a problem.\p"
+	.string "STEVEN used to come by, so I\n"
+	.string "started showing people the cave.\p"
+	.string "But one of my tourists wandered\n"
+	.string "down to the lower floor, and\l"
+	.string "it's pitch black down there!\p"
+	.string "Could you find her? You'll need\n"
+	.string "FLASH to see anything.$"
+
+HoennSeek_Text_TourKidWaiting:
+	.string "My tourist is somewhere on GRANITE\n"
+	.string "CAVE's lower floor. Bring FLASH!$"
+
+HoennSeek_Text_TourKidThanks:
+	.string "You found her! She says she wants\n"
+	.string "to come back for the full tour.\p"
+	.string "Here, the tour's gift shop special.\n"
+	.string "I found it in the cave myself!$"
+
+HoennSeek_Text_TourKidDone:
+	.string "From now on, every tour carries\n"
+	.string "a light. Lesson learned!$"
+
+HoennSeek_Text_TouristDark:
+	.string "Who's there? I can't see a thing!\p"
+	.string "If you've got a Pokémon that can\n"
+	.string "light this place up, please!$"
+
+HoennSeek_Text_TouristFound:
+	.string "Light! Oh, thank goodness!\p"
+	.string "I followed a ZUBAT and lost the\n"
+	.string "tour. Could you lead me out?$"
+
+HoennSeek_Text_TouristOut:
+	.string "You led the tourist back up to\n"
+	.string "the cave's entrance.$"
+
+@ ---------------------------------------------------------------- H34
+@ H34 BRAWLY's surf school: on weekends BRAWLY rides the waves at ROUTE 109
+@ (his 2.1-20 weekend spot; this runs first, as a fan chain's script would).
+@ One of his students got pulled out to ROUTE 108 by the current. SURF out and
+@ tow him back: MUSCLE BAND. Returns VAR_RESULT TRUE when it said its line.
+HoennSeek_EventScript_SurfSchool::
+	setvar VAR_RESULT, FALSE
+	goto_if_set FLAG_HOENN_SURF_DONE, HoennSeek_EventScript_SurfSchoolReturn
+	goto_if_set FLAG_HOENN_SURF_RESCUED, HoennSeek_EventScript_SurfSchoolThanks
+	goto_if_set FLAG_HOENN_SURF_TOLD, HoennSeek_EventScript_SurfSchoolWaiting
+	msgbox HoennSeek_Text_SurfSchoolAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SURF_TOLD
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SurfSchoolWaiting:
+	msgbox HoennSeek_Text_SurfSchoolWaiting, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SurfSchoolThanks:
+	checkitemspace ITEM_MUSCLE_BAND
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_SurfSchoolThanks, MSGBOX_DEFAULT
+	giveitem ITEM_MUSCLE_BAND
+	setflag FLAG_HOENN_SURF_DONE
+	msgbox HoennSeek_Text_SurfSchoolDone, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+HoennSeek_EventScript_SurfSchoolReturn:
+	return
+
+HoennSeek_EventScript_SurfStudent::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_SurfStudent, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_SURF_STUDENT
+	setflag FLAG_HOENN_SURF_RESCUED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_SurfStudentTowed, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_SurfSchoolAsk:
+	.string "BRAWLY: {PLAYER}! Am I ever glad\n"
+	.string "to see you!\p"
+	.string "I run a surf school here on\n"
+	.string "weekends. One of my students\l"
+	.string "caught a wave too far out.\p"
+	.string "The current pulled him all the way\n"
+	.string "to ROUTE 108! I can't leave the\l"
+	.string "rest of the class.\p"
+	.string "Could you SURF out there and\n"
+	.string "bring him back?$"
+
+HoennSeek_Text_SurfSchoolWaiting:
+	.string "BRAWLY: He's out on ROUTE 108,\n"
+	.string "west of here. Hurry!$"
+
+HoennSeek_Text_SurfSchoolThanks:
+	.string "BRAWLY: You brought him back!\n"
+	.string "He's warming up with the others.\p"
+	.string "Lesson one: respect the sea.\n"
+	.string "Lesson two: this is for you!$"
+
+HoennSeek_Text_SurfSchoolDone:
+	.string "BRAWLY: Big waves need big\n"
+	.string "muscles. That BAND helps!$"
+
+HoennSeek_Text_SurfStudent:
+	.string "Huff… huff… The current just took\n"
+	.string "me! I can't swim another stroke.\p"
+	.string "BRAWLY sent you? Can I hold on to\n"
+	.string "your Pokémon?$"
+
+HoennSeek_Text_SurfStudentTowed:
+	.string "You towed the student back to\n"
+	.string "BRAWLY's beach on ROUTE 109.$"
+
+@ ---------------------------------------------------------------- H36
+@ H36 The SEASHORE HOUSE recipe: the owner wants a summer drink. Bring an
+@ ORAN, a PECHA and a SITRUS BERRY; then his three regulars each battle you
+@ about it (the TRAINER_NICOLAS_3/_4 and MADELINE_3 slots, named after them;
+@ the regulars themselves stay NPCs). Win all three: TM116 GUNK SHOT ("the
+@ first batch went wrong"), then Emerald's 6 SODA POP and the SODA POP sale.
+@ Called at the top of Emerald's owner script: returns once it's done.
+HoennSeek_EventScript_SeashoreDrink::
+	goto_if_set FLAG_HOENN_DRINK_DONE, HoennSeek_EventScript_SeashoreReturn
+	goto_if_set FLAG_HOENN_DRINK_MADE, HoennSeek_EventScript_SeashoreTasters
+	goto_if_set FLAG_HOENN_DRINK_TOLD, HoennSeek_EventScript_SeashoreBerries
+	msgbox HoennSeek_Text_SeashoreAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DRINK_TOLD
+	release
+	end
+HoennSeek_EventScript_SeashoreBerries:
+	checkitem ITEM_ORAN_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeashoreNeed
+	checkitem ITEM_PECHA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeashoreNeed
+	checkitem ITEM_SITRUS_BERRY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeashoreNeed
+	msgbox HoennSeek_Text_SeashoreMix, MSGBOX_DEFAULT
+	removeitem ITEM_ORAN_BERRY
+	removeitem ITEM_PECHA_BERRY
+	removeitem ITEM_SITRUS_BERRY
+	setflag FLAG_HOENN_DRINK_MADE
+	goto HoennSeek_EventScript_SeashoreTasters
+HoennSeek_EventScript_SeashoreNeed:
+	msgbox HoennSeek_Text_SeashoreNeed, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SeashoreTasters:
+	checkitemspace ITEM_TM116
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_SeashoreTasters, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_SeashoreDwayne, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_NICOLAS_3
+	trainerbattle_no_intro TRAINER_NICOLAS_3, HoennSeek_Text_SeashoreDwayneDefeat
+	msgbox HoennSeek_Text_SeashoreJohanna, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_MADELINE_3
+	trainerbattle_no_intro TRAINER_MADELINE_3, HoennSeek_Text_SeashoreJohannaDefeat
+	msgbox HoennSeek_Text_SeashoreSimon, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_NICOLAS_4
+	trainerbattle_no_intro TRAINER_NICOLAS_4, HoennSeek_Text_SeashoreSimonDefeat
+	msgbox HoennSeek_Text_SeashoreWon, MSGBOX_DEFAULT
+	giveitem ITEM_TM116
+	setflag FLAG_HOENN_DRINK_DONE
+	setflag FLAG_DEFEATED_SEASHORE_HOUSE
+	goto Route109_SeashoreHouse_EventScript_DefeatedTrainers
+HoennSeek_EventScript_SeashoreReturn:
+	return
+
+HoennSeek_Text_SeashoreAsk:
+	.string "Welcome to the SEASHORE HOUSE!\p"
+	.string "I want a new summer drink, but\n"
+	.string "my last idea… we don't talk about\l"
+	.string "my last idea.\p"
+	.string "Could you bring me an ORAN, a\n"
+	.string "PECHA and a SITRUS BERRY?\l"
+	.string "Sweet, mild and a little tart!$"
+
+HoennSeek_Text_SeashoreNeed:
+	.string "For the drink I need an ORAN, a\n"
+	.string "PECHA and a SITRUS BERRY. One\l"
+	.string "of each, please!$"
+
+HoennSeek_Text_SeashoreMix:
+	.string "You brought them! Into the blender,\n"
+	.string "and… there! The SEASHORE SPLASH!$"
+
+HoennSeek_Text_SeashoreTasters:
+	.string "Now, my regulars always say what\n"
+	.string "they think. With a battle.\p"
+	.string "Win them over, and it goes on\n"
+	.string "the menu!$"
+
+HoennSeek_Text_SeashoreDwayne:
+	.string "DWAYNE: Too sweet for a sailor!\n"
+	.string "Prove me wrong!$"
+
+HoennSeek_Text_SeashoreDwayneDefeat:
+	.string "…Okay, I'll have another sip.$"
+
+HoennSeek_Text_SeashoreJohanna:
+	.string "JOHANNA: It's not cold enough!\n"
+	.string "Let's heat things up first!$"
+
+HoennSeek_Text_SeashoreJohannaDefeat:
+	.string "Fine. It's refreshing. Happy?$"
+
+HoennSeek_Text_SeashoreSimon:
+	.string "SIMON: I wanted it fizzy!\n"
+	.string "Battle me for the last glass!$"
+
+HoennSeek_Text_SeashoreSimonDefeat:
+	.string "Aww… Can I still have a refill?$"
+
+HoennSeek_Text_SeashoreWon:
+	.string "They love it! The SEASHORE SPLASH\n"
+	.string "goes on the menu!\p"
+	.string "And take this. It came out of my\n"
+	.string "first batch, which went wrong.\p"
+	.string "Very, very wrong.$"
+
+@ ================================================================ Line H-4
+@ DEWFORD's trendy phrase, and SLATEPORT.
+
+@ ---------------------------------------------------------------- H35
+@ DEWFORD's trendy phrase. The phrase is the week's (src/hoenn_stories_hoenn.c,
+@ UpdateTrend): a new one every week, unless you start one yourself at DEWFORD
+@ HALL's door, once a week. People in five towns take turns between their own
+@ line and the phrase (HoennTrendTurn), so it spreads across HOENN.
+
+HoennSeek_EventScript_TrendBoy::
+	lock
+	faceplayer
+	call Common_EventScript_BufferTrendyPhrase
+	setflag FLAG_HOENN_HEARD_TRENDY_PHRASE
+	goto_if_set FLAG_HOENN_WEEKLY_TREND_SET, HoennSeek_EventScript_TrendBoyYours
+	msgbox HoennSeek_Text_TrendBoyAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TrendBoyNo
+	msgbox HoennSeek_Text_TrendBoyTellMe, MSGBOX_DEFAULT
+	setvar VAR_0x8004, EASY_CHAT_TYPE_TRENDY_PHRASE
+	call Common_ShowEasyChatScreen
+	lock
+	faceplayer
+	goto_if_ne VAR_RESULT, TRUE, HoennSeek_EventScript_TrendBoyNo
+	special HoennTrendStart
+	incrementgamestat GAME_STAT_STARTED_TRENDS
+	call Common_EventScript_BufferTrendyPhrase
+	msgbox HoennSeek_Text_TrendBoyStarted, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendBoyNo:
+	msgbox HoennSeek_Text_TrendBoyNo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendBoyYours:
+	msgbox HoennSeek_Text_TrendBoyYours, MSGBOX_DEFAULT
+	release
+	end
+
+@ Each town's person: the phrase every other talk, else their own script.
+HoennSeek_EventScript_TrendSlateport::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_EventScript_Girl
+	setvar VAR_0x8008, 0
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendMauville::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_EventScript_SchoolKidM
+	setvar VAR_0x8008, 1
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendLilycove::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_Girl
+	setvar VAR_0x8008, 2
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendFortree::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_EventScript_Woman
+	setvar VAR_0x8008, 3
+	goto HoennSeek_EventScript_TrendSay
+HoennSeek_EventScript_TrendRustboro::
+	specialvar VAR_RESULT, HoennTrendTurn
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_EventScript_Twin
+	setvar VAR_0x8008, 4
+	goto HoennSeek_EventScript_TrendSay
+
+HoennSeek_EventScript_TrendSay:
+	lock
+	faceplayer
+	call Common_EventScript_BufferTrendyPhrase
+	setflag FLAG_HOENN_HEARD_TRENDY_PHRASE
+	switch VAR_0x8008
+	case 0, HoennSeek_EventScript_TrendSaySlateport
+	case 1, HoennSeek_EventScript_TrendSayMauville
+	case 2, HoennSeek_EventScript_TrendSayLilycove
+	case 3, HoennSeek_EventScript_TrendSayFortree
+	msgbox HoennSeek_Text_TrendRustboro, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSaySlateport:
+	msgbox HoennSeek_Text_TrendSlateport, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSayMauville:
+	msgbox HoennSeek_Text_TrendMauville, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSayLilycove:
+	msgbox HoennSeek_Text_TrendLilycove, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_TrendSayFortree:
+	msgbox HoennSeek_Text_TrendFortree, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_TrendBoyAsk:
+	.string "This week, everyone in DEWFORD is\n"
+	.string "saying “{STR_VAR_1}.”\p"
+	.string "By the weekend all of HOENN will be.\n"
+	.string "That's how fast it goes from here.\p"
+	.string "Unless you've got something better?$"
+
+HoennSeek_Text_TrendBoyTellMe:
+	.string "Go on, then. What's the next big\n"
+	.string "thing? Tell me!$"
+
+HoennSeek_Text_TrendBoyStarted:
+	.string "“{STR_VAR_1}”…\n"
+	.string "Oh, that's good. That's really good.\p"
+	.string "The whole island will be saying it\n"
+	.string "by tonight. Watch!$"
+
+HoennSeek_Text_TrendBoyNo:
+	.string "No? Then “{STR_VAR_1}” it is.\n"
+	.string "Come back if you hear of anything.$"
+
+HoennSeek_Text_TrendBoyYours:
+	.string "“{STR_VAR_1}!” Everybody's\n"
+	.string "saying it, and you started it!\p"
+	.string "Next week, bring me another one.$"
+
+HoennSeek_Text_TrendSlateport:
+	.string "Everyone at the market keeps saying\n"
+	.string "“{STR_VAR_1}.”\p"
+	.string "It came over on the boat from\n"
+	.string "DEWFORD, I bet.$"
+
+HoennSeek_Text_TrendMauville:
+	.string "“{STR_VAR_1}!”\p"
+	.string "That's what all the kids at school\n"
+	.string "say this week. It started in DEWFORD.$"
+
+HoennSeek_Text_TrendLilycove:
+	.string "The DEPT. STORE already has a shelf\n"
+	.string "of “{STR_VAR_1}” goods.\p"
+	.string "DEWFORD's trends travel fast!$"
+
+HoennSeek_Text_TrendFortree:
+	.string "Even up in the treetops we hear it:\n"
+	.string "“{STR_VAR_1}.”\p"
+	.string "Who starts these things?$"
+
+HoennSeek_Text_TrendRustboro:
+	.string "My sister says “{STR_VAR_1}”\n"
+	.string "ten times a day.\p"
+	.string "She heard it from a girl from DEWFORD.$"
+
+@ ---------------------------------------------------------------- H37
+@ The name rater's mix-up. He wrote two Pokémon's nicknames on the wrong
+@ files; the owners are the POKéMON CENTER sailor (his WINGULL) and the fan
+@ in the house by the shipyard (his ZIGZAGOON). Each tells you about his
+@ Pokémon; you tell the name rater which one is BREEZE.
+
+HoennSeek_EventScript_NameRaterMixup::
+	goto_if_set FLAG_HOENN_NAMES_DONE, SlateportCity_NameRatersHouse_EventScript_NameRater
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_NAMES_TOLD, HoennSeek_EventScript_NamesAsk
+	goto_if_unset FLAG_HOENN_NAMES_SAILOR, HoennSeek_EventScript_NamesWaiting
+	goto_if_unset FLAG_HOENN_NAMES_FAN, HoennSeek_EventScript_NamesWaiting
+	msgbox HoennSeek_Text_NamesWhich, MSGBOX_DEFAULT
+	dynmultichoice 20, 6, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_NamesWingull, HoennSeek_Text_NamesZigzagoon
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_NamesWrong
+	checkitemspace ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_NamesRight, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	setflag FLAG_HOENN_NAMES_DONE
+	msgbox HoennSeek_Text_NamesAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NamesAsk:
+	msgbox HoennSeek_Text_NamesAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_NAMES_TOLD
+	release
+	end
+HoennSeek_EventScript_NamesWaiting:
+	msgbox HoennSeek_Text_NamesWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NamesWrong:
+	msgbox HoennSeek_Text_NamesWrong, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_NamesSailor::
+	goto_if_unset FLAG_HOENN_NAMES_TOLD, SlateportCity_PokemonCenter_1F_EventScript_Sailor
+	goto_if_set FLAG_HOENN_NAMES_DONE, SlateportCity_PokemonCenter_1F_EventScript_Sailor
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_NamesSailor, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_NAMES_SAILOR
+	release
+	end
+
+HoennSeek_EventScript_NamesFan::
+	goto_if_unset FLAG_HOENN_NAMES_TOLD, SlateportCity_House_EventScript_PokefanM
+	goto_if_set FLAG_HOENN_NAMES_DONE, SlateportCity_House_EventScript_PokefanM
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_NamesFan, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_NAMES_FAN
+	release
+	end
+
+HoennSeek_Text_NamesAsk:
+	.string "Oh dear, oh dear. I've made a mess\n"
+	.string "of my files!\p"
+	.string "A sailor's WINGULL and a gentleman's\n"
+	.string "ZIGZAGOON. One is BREEZE, the other\l"
+	.string "is SCRUFFY, and I've swapped them.\p"
+	.string "Both owners are coming for their\n"
+	.string "certificates! I can't ask them which\l"
+	.string "is which. I'm the NAME RATER!\p"
+	.string "Could you ask for me? The sailor is\n"
+	.string "resting at the POKéMON CENTER.\p"
+	.string "The gentleman lives in the house by\n"
+	.string "the shipyard.$"
+
+HoennSeek_Text_NamesWaiting:
+	.string "Have you talked to them both? The\n"
+	.string "sailor at the POKéMON CENTER, and the\l"
+	.string "gentleman by the shipyard?$"
+
+HoennSeek_Text_NamesWhich:
+	.string "Well? Which one is BREEZE?$"
+
+HoennSeek_Text_NamesWingull:
+	.string "WINGULL$"
+
+HoennSeek_Text_NamesZigzagoon:
+	.string "ZIGZAGOON$"
+
+HoennSeek_Text_NamesWrong:
+	.string "A ZIGZAGOON called BREEZE?\n"
+	.string "Hmm… That doesn't sound right.\p"
+	.string "Think about what they told you.$"
+
+HoennSeek_Text_NamesRight:
+	.string "Of course! A WINGULL that rides the\n"
+	.string "wind is BREEZE, and a ZIGZAGOON that\l"
+	.string "rolls in puddles is SCRUFFY.\p"
+	.string "What a fine pair of names. I couldn't\n"
+	.string "have rated them better myself.\p"
+	.string "Here, for your trouble.$"
+
+HoennSeek_Text_NamesAfter:
+	.string "Both certificates, done right.\n"
+	.string "My reputation is saved!$"
+
+HoennSeek_Text_NamesSailor:
+	.string "My WINGULL's certificate? Ha!\p"
+	.string "She spends all day hanging in the\n"
+	.string "sea wind over the harbor, wings out,\l"
+	.string "not a flap.\p"
+	.string "I named her after it the day we met.\n"
+	.string "The NAME RATER knows!$"
+
+HoennSeek_Text_NamesFan:
+	.string "My ZIGZAGOON? He rolls in every\n"
+	.string "puddle in SLATEPORT.\p"
+	.string "His fur's never flat, never brushed.\n"
+	.string "His name says it all, really!$"
+
+@ ---------------------------------------------------------------- H38
+@ A SKITTY in the market. The doll stall's yarn keeps vanishing; the
+@ market's SKITTY (the stall's pet, no new object) has it. Catch it with the
+@ yarn and it runs to the beach by the steps (its template moves there on
+@ the next load, src/hoenn_stories_hoenn.c), where its stash is in a crate.
+
+HoennSeek_EventScript_DollClerkSkitty::
+	goto_if_set FLAG_HOENN_SKITTY_DONE, SlateportCity_EventScript_DollClerk
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_SKITTY_FOUND, HoennSeek_EventScript_SkittyClerkThanks
+	goto_if_set FLAG_HOENN_SKITTY_TOLD, HoennSeek_EventScript_SkittyClerkWaiting
+	msgbox HoennSeek_Text_SkittyClerkAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SKITTY_TOLD
+	goto SlateportCity_EventScript_DollClerk
+HoennSeek_EventScript_SkittyClerkWaiting:
+	msgbox HoennSeek_Text_SkittyClerkWaiting, MSGBOX_DEFAULT
+	goto SlateportCity_EventScript_DollClerk
+HoennSeek_EventScript_SkittyClerkThanks:
+	msgbox HoennSeek_Text_SkittyClerkThanks, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SKITTY_DONE
+	release
+	end
+
+HoennSeek_EventScript_MarketSkitty::
+	lock
+	faceplayer
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SkittySound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_set FLAG_HOENN_SKITTY_DONE, HoennSeek_EventScript_SkittyHome
+	goto_if_set FLAG_HOENN_SKITTY_FOUND, HoennSeek_EventScript_SkittyFound
+	goto_if_set FLAG_HOENN_SKITTY_RAN, HoennSeek_EventScript_SkittyBeach
+	goto_if_set FLAG_HOENN_SKITTY_TOLD, HoennSeek_EventScript_SkittyRun
+	msgbox HoennSeek_Text_SkittyBatting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyRun:
+	msgbox HoennSeek_Text_SkittyCaught, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_MARKET_SKITTY, HoennSeek_Movement_SkittyRun
+	waitmovement 0
+	removeobject LOCALID_HOENN_MARKET_SKITTY
+	setflag FLAG_HOENN_SKITTY_RAN
+	msgbox HoennSeek_Text_SkittyRanOff, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyBeach:
+	msgbox HoennSeek_Text_SkittyBeach, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyFound:
+	msgbox HoennSeek_Text_SkittyFound, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SkittyHome:
+	msgbox HoennSeek_Text_SkittyHome, MSGBOX_DEFAULT
+	release
+	end
+
+@ Out of the market, down its middle lane and out of sight to the south.
+HoennSeek_Movement_SkittyRun:
+	jump_in_place_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+@ The crate by the steps on SLATEPORT's beach.
+HoennSeek_EventScript_SkittyBox::
+	lockall
+	goto_if_unset FLAG_HOENN_SKITTY_RAN, HoennSeek_EventScript_SkittyBoxEmpty
+	goto_if_set FLAG_HOENN_SKITTY_FOUND, HoennSeek_EventScript_SkittyBoxEmpty
+	checkitemspace ITEM_SILK_SCARF
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SkittyBoxFull
+	msgbox HoennSeek_Text_SkittyBox, MSGBOX_DEFAULT
+	giveitem ITEM_SILK_SCARF
+	setflag FLAG_HOENN_SKITTY_FOUND
+	msgbox HoennSeek_Text_SkittyBoxAfter, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SkittyBoxEmpty:
+	msgbox HoennSeek_Text_SkittyBoxEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SkittyBoxFull:
+	msgbox HoennSeek_Text_SkittyBoxFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_SkittyClerkAsk:
+	.string "Have you seen a ball of pink yarn?\n"
+	.string "Or two, or ten?\p"
+	.string "I knit dolls between customers, and\n"
+	.string "my yarn keeps vanishing.\p"
+	.string "And the market's SKITTY looks far\n"
+	.string "too innocent about it.$"
+
+HoennSeek_Text_SkittyClerkWaiting:
+	.string "Still no yarn. That SKITTY\n"
+	.string "knows something, I'm sure of it.$"
+
+HoennSeek_Text_SkittyClerkThanks:
+	.string "My yarn! All of it!\n"
+	.string "On the beach, you say?\p"
+	.string "Keep that SILK SCARF. It's yours\n"
+	.string "for finding everything.\p"
+	.string "And I'll leave a basket of scraps\n"
+	.string "out for the little thief.$"
+
+HoennSeek_Text_SkittySound:
+	.string "Mew? Mew!$"
+
+HoennSeek_Text_SkittyBatting:
+	.string "The SKITTY is batting at something\n"
+	.string "under the doll stall.$"
+
+HoennSeek_Text_SkittyCaught:
+	.string "The SKITTY has a ball of pink yarn\n"
+	.string "in its mouth!\p"
+	.string "It sees you looking…$"
+
+HoennSeek_Text_SkittyRanOff:
+	.string "The SKITTY ran off toward the beach\n"
+	.string "with the yarn!$"
+
+HoennSeek_Text_SkittyBeach:
+	.string "The SKITTY is sitting by a crate\n"
+	.string "on the beach, guarding it.$"
+
+HoennSeek_Text_SkittyFound:
+	.string "The SKITTY looks at you, then over\n"
+	.string "at the doll stall.$"
+
+HoennSeek_Text_SkittyHome:
+	.string "The SKITTY is curled up on a scrap\n"
+	.string "of yarn, purring.$"
+
+HoennSeek_Text_SkittyBox:
+	.string "There's a crate half-buried in the\n"
+	.string "sand, stuffed with balls of yarn…\p"
+	.string "And under them, something silky!$"
+
+HoennSeek_Text_SkittyBoxAfter:
+	.string "The yarn must be the doll stall's.$"
+
+HoennSeek_Text_SkittyBoxEmpty:
+	.string "An old crate, half-buried in the sand.$"
+
+HoennSeek_Text_SkittyBoxFull:
+	.string "There's something silky in the crate,\n"
+	.string "but the BAG is full.$"

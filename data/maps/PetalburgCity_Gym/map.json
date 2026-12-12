@@ -43,6 +43,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_HOENN_GYM_RANDALL",
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
       "x": 4,
       "y": 81,
@@ -53,7 +54,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PetalburgCity_Gym_EventScript_Randall",
-      "flag": "0"
+      "flag": "FLAG_HOENN_HIDE_RANDALL_GYM"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",

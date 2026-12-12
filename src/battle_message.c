@@ -888,6 +888,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_ZENMODEENDED]                         = COMPOUND_STRING("{B_SCR_ABILITY} ended!"),
     [STRINGID_WILDPKMNDROPPEDITEM]                  = COMPOUND_STRING("The wild Pokémon dropped\nits {B_LAST_ITEM}!\p"),
     [STRINGID_DROPPEDITEMBAGFULL]                   = COMPOUND_STRING("The wild Pokémon dropped an item,\nbut your Bag is full!\p"),
+    [STRINGID_ARMORDEFLECTEDMASTERBALL]             = COMPOUND_STRING("MEWTWO's armor deflected the\nMASTER BALL! It bounced back!"),
+    [STRINGID_ARMORSHATTEREDBALL]                   = COMPOUND_STRING("The ball shattered against\nMEWTWO's armor!"),
+    [STRINGID_ARMORCRACKED]                         = COMPOUND_STRING("MEWTWO's armor cracked and\nfell away!"),
+    [STRINGID_ARMOREDMEWTWOTELEPORTED]              = COMPOUND_STRING("MEWTWO teleported away!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

@@ -1702,6 +1702,270 @@ HoennSeek_Text_JournalLetterUnsentWhen::
 HoennSeek_Text_JournalLetterUnsentStep1::
 	.string "The safe held a letter from\nGIOVANNI, “To my son.” Find SILVER\lon ROUTE 22 at night.$"
 
+HoennSeek_Text_JournalWardenTeethHint::
+	.string "WARDEN mumbling?$"
+
+HoennSeek_Text_JournalWardenTeethTitle::
+	.string "The WARDEN's teeth$"
+
+HoennSeek_Text_JournalWardenTeethRumor::
+	.string "FUCHSIA's SAFARI WARDEN has been\nmumbling all week. Nobody can\lunderstand a word he says.$"
+
+HoennSeek_Text_JournalWardenTeethFoundText::
+	.string "The SAFARI WARDEN's gold teeth\nwere in the KANGASKHAN mother's\lpouch the whole time.$"
+
+HoennSeek_Text_JournalWardenTeethStep1::
+	.string "The SAFARI WARDEN lost his gold\nteeth. A KANGASKHAN was sniffing\laround him.$"
+
+HoennSeek_Text_JournalWardenTeethStep2::
+	.string "The KANGASKHAN mother had the\nWARDEN's teeth in her pouch. Bring\lthem back to him.$"
+
+HoennSeek_Text_JournalDratiniCoveHint::
+	.string "A net at night?$"
+
+HoennSeek_Text_JournalDratiniCoveTitle::
+	.string "DRATINI's cove$"
+
+HoennSeek_Text_JournalDratiniCoveRumor::
+	.string "Someone has been fishing the\nSAFARI ZONE's BEACH cove after\lclosing, with a net.$"
+
+HoennSeek_Text_JournalDratiniCoveFoundText::
+	.string "A DRAGONAIR and her DRATINI live\nin the SAFARI BEACH's cove. They\lsurface most nights.$"
+
+HoennSeek_Text_JournalDratiniCoveWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalDratiniCoveStep1::
+	.string "Someone nets the SAFARI BEACH's\ncove after dark. The WARDEN will\ltake me in at night.$"
+
+HoennSeek_Text_JournalSeaVoiceHint::
+	.string "Answer from sea?$"
+
+HoennSeek_Text_JournalSeaVoiceTitle::
+	.string "Voice from the sea$"
+
+HoennSeek_Text_JournalSeaVoiceRumor::
+	.string "BILL's GRANDPA plays an old\nrecording out to sea at night, and\lsomething has started answering.$"
+
+HoennSeek_Text_JournalSeaVoiceFoundText::
+	.string "A lone DRAGONITE answers BILL's\nold recording off ROUTE 25's cape.\lIt comes back some nights to\llisten to GRANDPA's music.$"
+
+HoennSeek_Text_JournalSeaVoiceWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalSeaVoiceStep1::
+	.string "Listen at the tip of ROUTE 25's\ncape at night for whatever answers\lBILL's recording: 0 of 3 nights.$"
+
+HoennSeek_Text_JournalSeaVoiceStep2::
+	.string "Something far out at sea answered.\nListen at the cape again tomorrow\lnight: 1 of 3.$"
+
+HoennSeek_Text_JournalSeaVoiceStep3::
+	.string "Something huge moved under the\nwaves off the cape. One more\lnight: 2 of 3.$"
+
+HoennSeek_Text_JournalSeaVoiceStep4::
+	.string "A lone DRAGONITE surfaced off the\ncape! Tell BILL's GRANDPA.$"
+
+HoennSeek_Text_JournalRoute3RockslideHint::
+	.string "Road to MT. MOON?$"
+
+HoennSeek_Text_JournalRoute3RockslideTitle::
+	.string "ROUTE 3 rockslide$"
+
+HoennSeek_Text_JournalRoute3RockslideRumor::
+	.string "A rockslide came down on ROUTE 3's\nroad to MT. MOON. BROCK's little\lbrothers are trying to clear it.$"
+
+HoennSeek_Text_JournalRoute3RockslideFoundText::
+	.string "BROCK's brothers FORREST and TOMMY\ncleared ROUTE 3's rockslide with a\llittle help.$"
+
+HoennSeek_Text_JournalJynxHomeHint::
+	.string "Lost in the fog?$"
+
+HoennSeek_Text_JournalJynxHomeTitle::
+	.string "JYNX's way home$"
+
+HoennSeek_Text_JournalJynxHomeRumor::
+	.string "On the foggy day in the SEAFOAM\nwaters, they say a JYNX gets\lstranded in the islands, far\lfrom home.$"
+
+HoennSeek_Text_JournalJynxHomeFoundText::
+	.string "I walked a stranded JYNX from\nSEAFOAM to FUCHSIA's ROUTE 19\lgate, where a sailor took\lher north.$"
+
+HoennSeek_Text_JournalJynxHomeWhen::
+	.string "Fog day on the SEAFOAM waters.$"
+
+HoennSeek_Text_JournalJynxHomeStep1::
+	.string "A stranded JYNX is following me\nfrom SEAFOAM. She keeps pointing\lsouth, toward FUCHSIA's ROUTE\l19 gate.$"
+
+HoennSeek_Text_JournalHiddenStudentsHint::
+	.string "Ninjas in hiding?$"
+
+HoennSeek_Text_JournalHiddenStudentsTitle::
+	.string "Hidden students$"
+
+HoennSeek_Text_JournalHiddenStudentsRumor::
+	.string "JANINE's students say no outsider\ncould ever find them. She trains\lon ROUTE 15 on weekends.$"
+
+HoennSeek_Text_JournalHiddenStudentsFoundText::
+	.string "I found all five of JANINE's\nstudents hiding around FUCHSIA and\lROUTE 15. They hide again\levery week.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep1::
+	.string "JANINE's five students are hiding\naround FUCHSIA and ROUTE 15. Look\lfor what doesn't belong.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep2::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 1 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep3::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 2 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep4::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 3 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep5::
+	.string "JANINE's students are hiding\naround FUCHSIA and ROUTE 15.\lFound: 4 of 5.$"
+
+HoennSeek_Text_JournalHiddenStudentsStep6::
+	.string "I found all five of JANINE's\nstudents! Tell her on ROUTE 15.$"
+
+HoennSeek_Text_JournalCyclingGangHint::
+	.string "Bikers' time?$"
+
+HoennSeek_Text_JournalCyclingGangTitle::
+	.string "CYCLING ROAD gang$"
+
+HoennSeek_Text_JournalCyclingGangRumor::
+	.string "On weekends a biker gang takes\nover the CYCLING ROAD. They only\lrespect riders who beat\ltheir time.$"
+
+HoennSeek_Text_JournalCyclingGangFoundText::
+	.string "I beat the CYCLING ROAD gang's\ntime and their leader DUKE. They\lpost a new time every week.$"
+
+HoennSeek_Text_JournalCyclingGangWhen::
+	.string "Weekends at the CYCLING\nROAD gates.$"
+
+HoennSeek_Text_JournalCyclingGangStep1::
+	.string "The CYCLING ROAD gang times riders\nfrom the ROUTE 16 gate to the\lROUTE 18 gate. I need under\la minute.$"
+
+HoennSeek_Text_JournalPuffSongHint::
+	.string "A sleepy town?$"
+
+HoennSeek_Text_JournalPuffSongTitle::
+	.string "JIGGLYPUFF's song$"
+
+HoennSeek_Text_JournalPuffSongRumor::
+	.string "They say a JIGGLYPUFF sings in a\ndifferent Kanto town every day,\land everyone who hears it\lfalls asleep.$"
+
+HoennSeek_Text_JournalPuffSongFoundText::
+	.string "My POKéMON stayed awake for\nJIGGLYPUFF's whole song. It was so\lhappy that it joined me.$"
+
+HoennSeek_Text_JournalPuffSongWhen::
+	.string "By day, in a different Kanto town\neach day.$"
+
+HoennSeek_Text_JournalPuffSongStep1::
+	.string "JIGGLYPUFF sings in a different\nKanto town each day. A POKéMON\lthat can't fall asleep might hear\lthe whole song.$"
+
+HoennSeek_Text_JournalBlaineQuizHint::
+	.string "A lost quiz book?$"
+
+HoennSeek_Text_JournalBlaineQuizTitle::
+	.string "BLAINE's lost quiz$"
+
+HoennSeek_Text_JournalBlaineQuizRumor::
+	.string "BLAINE spends his weekends in\nCINNABAR's POKéMON CENTER. He\lkeeps saying he misses his quiz.$"
+
+HoennSeek_Text_JournalBlaineQuizFoundText::
+	.string "BLAINE's riddle book was with\nCINNABAR's NURSE all along. It was\lnever lost!$"
+
+HoennSeek_Text_JournalBlaineQuizStep1::
+	.string "BLAINE's first riddle: 'I stood\nwhere my GYM stood. What's left of\lme is still warm.' (1 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep2::
+	.string "BLAINE's second riddle: 'A little\nisland between CINNABAR and\lSEAFOAM. Read me on the side that\lfaces the sunrise.' (2 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep3::
+	.string "BLAINE's third riddle: 'Where I\nonce hid my GYM. Find me where the\lice meets the sea.' (3 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep4::
+	.string "BLAINE's fourth riddle: 'South of\nPALLET, grass grows on the water.\lLook for me in it.' (4 of 5)$"
+
+HoennSeek_Text_JournalBlaineQuizStep5::
+	.string "The fifth riddle has no place in\nit. Ask someone who's been on\lCINNABAR every day.$"
+
+HoennSeek_Text_JournalBlaineQuizStep6::
+	.string "CINNABAR's NURSE had BLAINE's book\nall along. Take it back to him on\la weekend.$"
+
+HoennSeek_Text_JournalCinnabarBricksHint::
+	.string "Rebuild CINNABAR?$"
+
+HoennSeek_Text_JournalCinnabarBricksTitle::
+	.string "CINNABAR rebuilt$"
+
+HoennSeek_Text_JournalCinnabarBricksRumor::
+	.string "A FOREMAN on CINNABAR's beach\nwants to put the island back on\lthe map.$"
+
+HoennSeek_Text_JournalCinnabarBricksFoundText::
+	.string "CINNABAR has a pier, a house and a\nMART again. In the old crater, the\lcrew found stairs. BLAINE knows\lwhere they go.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep1::
+	.string "The FOREMAN wants CINNABAR\nrebuilt. First, a crew: beat the\ldockers' boss in\lVERMILION's bunkhouse.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep2::
+	.string "The dockers camp on CINNABAR's\nbeach. Next, timber: ask at\lCELADON DEPT. STORE's front desk\lfor the CINNABAR order.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep3::
+	.string "The timber ships from VERMILION.\nGive the order slip to the\ldockers' boss.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep4::
+	.string "CINNABAR has a pier, and a boat\nruns from VERMILION. The FOREMAN\lneeds 5 HARD STONES for a house.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep5::
+	.string "A house stands on CINNABAR. A\nWEEZING nests in the grass by the\lPOKéMON CENTER, where the MART\lgoes: get it to move on.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep6::
+	.string "The WEEZING has gone. Tell\nthe FOREMAN.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep7::
+	.string "The crew found stairs in\nCINNABAR's old crater. BLAINE\lknows where they go.$"
+
+HoennSeek_Text_JournalArmorLabHint::
+	.string "CINNABAR stairs?$"
+
+HoennSeek_Text_JournalArmorLabTitle::
+	.string "Under the MANSION$"
+
+HoennSeek_Text_JournalArmorLabRumor::
+	.string "BLAINE stands over the stairs the\ncrew found in CINNABAR's crater.\lHe knows what's down there.$"
+
+HoennSeek_Text_JournalArmorLabFoundText::
+	.string "Under CINNABAR, ROCKET kept a\nsecond MEWTWO in armor. The armor\lbroke and MEWTWO teleported away.\lFUJI's first page was on the\llab's terminal.$"
+
+HoennSeek_Text_JournalArmorLabStep1::
+	.string "BLAINE won't let you down the\ncrater's stairs until KANTO calls\lyou its champion.$"
+
+HoennSeek_Text_JournalArmorLabStep2::
+	.string "BLAINE and FUJI made MEWTWO.\nROCKET made another and put it in\larmor, in a lab under CINNABAR.\lBreak the armor.$"
+
+HoennSeek_Text_JournalArmorLabStep3::
+	.string "ARIANA ran. MEWTWO's pod is\ncracking, behind the lab's gate.$"
+
+HoennSeek_Text_JournalArmorLabStep4::
+	.string "MEWTWO's armor broke and it\nteleported away. Somewhere no one\lcan find it…$"
+
+HoennSeek_Text_JournalErikaGardenHint::
+	.string "A garden?$"
+
+HoennSeek_Text_JournalErikaGardenTitle::
+	.string "ERIKA's garden$"
+
+HoennSeek_Text_JournalErikaGardenRumor::
+	.string "ERIKA stands in the hedged lot\neast of CELADON. She'd like it to\lbe a garden.$"
+
+HoennSeek_Text_JournalErikaGardenFoundText::
+	.string "The lot east of CELADON is ERIKA's\ncommunity garden: ORAN, PECHA,\lCHERI and SITRUS trees that anyone\lmay pick.$"
+
+HoennSeek_Text_JournalErikaGardenStep1::
+	.string "ERIKA needs ten names from CELADON\nand SAFFRON, and seeds from the\lCELADON florist, the SAFARI's\lWARDEN and an old lady\lin CERULEAN.$"
+
+HoennSeek_Text_JournalErikaGardenStep2::
+	.string "The garden is planted. Its berries\ngrow back every few days.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
@@ -2388,4 +2652,271 @@ HoennSeek_Text_JournalJuanWeekendsStep2::
 
 HoennSeek_Text_JournalJuanWeekendsStep3::
 	.string "3 of 4 weekends with JUAN done.\nOne left: he will be back at the\lCONTEST LOBBY on a weekend.$"
+
+HoennSeek_Text_JournalBirchPagesHint::
+	.string "Lost notes?$"
+
+HoennSeek_Text_JournalBirchPagesTitle::
+	.string "BIRCH's lost pages$"
+
+HoennSeek_Text_JournalBirchPagesRumor::
+	.string "A ZIGZAGOON chased BIRCH up a tree\nagain, and the wind took his field\lnotebook apart all over ROUTES 101\lto 103.$"
+
+HoennSeek_Text_JournalBirchPagesFoundText::
+	.string "All six of BIRCH's notebook pages\nare back. He gave me a MACHO\lBRACE, the paperweight that should\lhave held them down.$"
+
+HoennSeek_Text_JournalBirchPagesStep1::
+	.string "BIRCH's notebook blew all over\nROUTES 101 to 103. Six pages to\lfind, caught on rocks, trees\land reeds.$"
+
+HoennSeek_Text_JournalBirchPagesStep2::
+	.string "BIRCH's pages: {STR_VAR_1} of 6.\nStill to search:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalBirchPagesStep3::
+	.string "All six of BIRCH's pages! Take\nthem back to his lab\lin LITTLEROOT.$"
+
+HoennSeek_Text_JournalTwinsRaceHint::
+	.string "Who won?$"
+
+HoennSeek_Text_JournalTwinsRaceTitle::
+	.string "The twins' race$"
+
+HoennSeek_Text_JournalTwinsRaceRumor::
+	.string "Twins race their WINGULL along\nROUTE 103's west shore every\lmorning, and argue every morning\labout who won.$"
+
+HoennSeek_Text_JournalTwinsRaceFoundText::
+	.string "MIA and PIA never agreed on a\nwinner, so they raced me instead.\lTogether. For once.$"
+
+HoennSeek_Text_JournalTwinsRaceWhen::
+	.string "In the morning.$"
+
+HoennSeek_Text_JournalTwinsRaceStep1::
+	.string "I judged MIA and PIA's WINGULL\nrace. They didn't agree. Judge\lagain another morning: 1 of 3.$"
+
+HoennSeek_Text_JournalTwinsRaceStep2::
+	.string "Two races judged, two arguments.\nOne more morning on ROUTE 103's\lshore: 2 of 3.$"
+
+HoennSeek_Text_JournalMaysRecipeHint::
+	.string "A recipe?$"
+
+HoennSeek_Text_JournalMaysRecipeTitle::
+	.string "MAY's mom's recipe$"
+
+HoennSeek_Text_JournalMaysRecipeRumor::
+	.string "MAY's mother is making POKéBLOCKS\nfor when MAY comes home, but\lLITTLEROOT doesn't grow the\lberries she needs.$"
+
+HoennSeek_Text_JournalMaysRecipeFoundText::
+	.string "MAY's mother made POKéBLOCKS with\nthe berries I found, and gave me\lsome. She'll tell MAY.$"
+
+HoennSeek_Text_JournalMaysRecipeStep1::
+	.string "MAY's mother needs a PECHA BERRY\n(ROUTE 102), a CHERI and a LEPPA\lBERRY (ROUTE 103) for\lher POKéBLOCKS.$"
+
+HoennSeek_Text_JournalLostResearcherHint::
+	.string "Lost in the woods?$"
+
+HoennSeek_Text_JournalLostResearcherTitle::
+	.string "Lost again$"
+
+HoennSeek_Text_JournalLostResearcherRumor::
+	.string "A DEVON researcher went into\nPETALBURG WOODS to study SLAKOTH.\lNobody has seen him come out.$"
+
+HoennSeek_Text_JournalLostResearcherFoundText::
+	.string "I led the DEVON researcher out of\nPETALBURG WOODS. He gave me a\lQUICK CLAW from DEVON's lab.$"
+
+HoennSeek_Text_JournalLostResearcherStep1::
+	.string "The DEVON researcher is right\nbehind me. Lead him to PETALBURG\lWOODS' north exit.$"
+
+HoennSeek_Text_JournalShroomishRingHint::
+	.string "A ring of caps?$"
+
+HoennSeek_Text_JournalShroomishRingTitle::
+	.string "The SHROOMISH ring$"
+
+HoennSeek_Text_JournalShroomishRingRumor::
+	.string "When it rains on ROUTE 104,\nSHROOMISH stand in a ring in\lPETALBURG WOODS' east clearing.\lStep in when they face you.$"
+
+HoennSeek_Text_JournalShroomishRingFoundText::
+	.string "The SHROOMISH ring bounced away\nand left a mushroom behind. It\lhappens again on ROUTE 104's\lrain days.$"
+
+HoennSeek_Text_JournalShroomishRingWhen::
+	.string "When it rains on ROUTE 104.$"
+
+HoennSeek_Text_JournalBreederRandallHint::
+	.string "Quitting the GYM?$"
+
+HoennSeek_Text_JournalBreederRandallTitle::
+	.string "RANDALL's new path$"
+
+HoennSeek_Text_JournalBreederRandallRumor::
+	.string "RANDALL, one of NORMAN's GYM\nTRAINERS, reads about EGGS between\lbattles. They say he wants to\lquit, but he's scared to\ltell NORMAN.$"
+
+HoennSeek_Text_JournalBreederRandallFoundText::
+	.string "NORMAN let RANDALL go. He breeds\nPokémon now, and sells the POWER\litems in PETALBURG.$"
+
+HoennSeek_Text_JournalBreederRandallStep1::
+	.string "RANDALL wants to quit NORMAN's GYM\nand breed Pokémon. I should show\lNORMAN a Pokémon that trusts\lme completely.$"
+
+HoennSeek_Text_JournalBreederRandallStep2::
+	.string "NORMAN wasn't convinced. The\nPokémon I lead with has to trust\lme completely.$"
+
+HoennSeek_Text_JournalDevonCourierHint::
+	.string "A lost package?$"
+
+HoennSeek_Text_JournalDevonCourierTitle::
+	.string "The DEVON courier$"
+
+HoennSeek_Text_JournalDevonCourierRumor::
+	.string "A DEVON courier on ROUTE 116 lost\na package when a ZIGZAGOON scared\lhim. He won't go back in\lthe grass.$"
+
+HoennSeek_Text_JournalDevonCourierFoundText::
+	.string "I found the DEVON courier's\npackage, a prototype TM case. He\lgave me 2 STAR PIECES and a\lSCOPE LENS.$"
+
+HoennSeek_Text_JournalDevonCourierStep1::
+	.string "The DEVON courier's package is in\nthe tall grass at ROUTE 116's west\lend, near RUSTBORO.$"
+
+HoennSeek_Text_JournalDevonCourierStep2::
+	.string "I found the package. The courier\nis waiting on ROUTE 116, near\lRUSTURF TUNNEL.$"
+
+HoennSeek_Text_JournalRoxanneClassHint::
+	.string "A lesson to teach?$"
+
+HoennSeek_Text_JournalRoxanneClassTitle::
+	.string "ROXANNE's class$"
+
+HoennSeek_Text_JournalRoxanneClassRumor::
+	.string "On TUESDAY mornings ROXANNE\nteaches at RUSTBORO's TRAINER'S\lSCHOOL. One student thinks the\ltype chart is all there is.$"
+
+HoennSeek_Text_JournalRoxanneClassFoundText::
+	.string "I beat ROXANNE's show-off student\nwith a Pokémon his type chart said\lwould lose. ROXANNE gave me an\lEXPERT BELT.$"
+
+HoennSeek_Text_JournalRoxanneClassWhen::
+	.string "TUESDAY mornings, once\nROXANNE's beaten.$"
+
+HoennSeek_Text_JournalRoxanneClassStep1::
+	.string "ROXANNE's student uses ROCK and\nGROUND types. I need to beat him\lleading with a Pokémon weak\lto them.$"
+
+HoennSeek_Text_JournalWandaRingHint::
+	.string "A lost ring?$"
+
+HoennSeek_Text_JournalWandaRingTitle::
+	.string "WANDA's tunnel$"
+
+HoennSeek_Text_JournalWandaRingRumor::
+	.string "WANDA's boyfriend dug RUSTURF\nTUNNEL by hand to see her. He's\lbeen acting nervous lately…$"
+
+HoennSeek_Text_JournalWandaRingFoundText::
+	.string "I found the ring in RUSTURF\nTUNNEL's rubble. WANDA said yes,\land I got the first slice of cake.$"
+
+HoennSeek_Text_JournalWandaRingStep1::
+	.string "WANDA's boyfriend dropped a ring\nunder one of three rocks at\lRUSTURF TUNNEL's VERDANTURF end.\lDon't tell WANDA!$"
+
+HoennSeek_Text_JournalWandaRingStep2::
+	.string "I found the ring. Her boyfriend is\nin WANDA's house in VERDANTURF.$"
+
+HoennSeek_Text_JournalCaveTourHint::
+	.string "A lost tourist?$"
+
+HoennSeek_Text_JournalCaveTourTitle::
+	.string "GRANITE CAVE tour$"
+
+HoennSeek_Text_JournalCaveTourRumor::
+	.string "A kid in DEWFORD gives tours of\nGRANITE CAVE. Lately one of his\ltourists didn't come back up.$"
+
+HoennSeek_Text_JournalCaveTourFoundText::
+	.string "I found the lost tourist on\nGRANITE CAVE's lower floor with\lFLASH and led her out. The tour\lguide gave me an EVERSTONE.$"
+
+HoennSeek_Text_JournalCaveTourStep1::
+	.string "A tourist is lost on GRANITE\nCAVE's lower floor. It's pitch\lblack down there, so I need FLASH.$"
+
+HoennSeek_Text_JournalCaveTourStep2::
+	.string "I led the tourist out. The tour\nguide is waiting in DEWFORD, north\lof the GYM.$"
+
+HoennSeek_Text_JournalSurfSchoolHint::
+	.string "Lost at sea?$"
+
+HoennSeek_Text_JournalSurfSchoolTitle::
+	.string "The surf class$"
+
+HoennSeek_Text_JournalSurfSchoolRumor::
+	.string "On weekends BRAWLY teaches surfing\non ROUTE 109's beach. Not every\lstudent comes back on their own.$"
+
+HoennSeek_Text_JournalSurfSchoolFoundText::
+	.string "I towed BRAWLY's student back from\nROUTE 108. BRAWLY gave me a\lMUSCLE BAND.$"
+
+HoennSeek_Text_JournalSurfSchoolWhen::
+	.string "SATURDAYS and SUNDAYS, once\nBRAWLY's beaten.$"
+
+HoennSeek_Text_JournalSurfSchoolStep1::
+	.string "BRAWLY's student drifted out to\nROUTE 108. He's only out there on\lweekends, while BRAWLY teaches.$"
+
+HoennSeek_Text_JournalSurfSchoolStep2::
+	.string "I towed the student back. BRAWLY\nis on ROUTE 109's beach\lon weekends.$"
+
+HoennSeek_Text_JournalSeashoreDrinkHint::
+	.string "A summer drink?$"
+
+HoennSeek_Text_JournalSeashoreDrinkTitle::
+	.string "The summer drink$"
+
+HoennSeek_Text_JournalSeashoreDrinkRumor::
+	.string "The SEASHORE HOUSE owner on ROUTE\n109 wants a new summer drink. His\lregulars are hard to please.$"
+
+HoennSeek_Text_JournalSeashoreDrinkFoundText::
+	.string "I brought the SEASHORE HOUSE owner\nthree BERRIES and beat his three\ltasters. He gave me TM116 and six\lSODA POPS.$"
+
+HoennSeek_Text_JournalSeashoreDrinkStep1::
+	.string "The SEASHORE HOUSE owner needs an\nORAN, a PECHA and a SITRUS BERRY\lfor his new drink.$"
+
+HoennSeek_Text_JournalSeashoreDrinkStep2::
+	.string "The drink is made. His three\ntasters want a battle first.$"
+
+HoennSeek_Text_JournalTrendyPhraseHint::
+	.string "A trendy phrase?$"
+
+HoennSeek_Text_JournalTrendyPhraseTitle::
+	.string "DEWFORD's trend$"
+
+HoennSeek_Text_JournalTrendyPhraseRumor::
+	.string "Every week a new phrase catches on\nin DEWFORD and spreads all over\lHOENN. The boy outside DEWFORD\lHALL starts them.$"
+
+HoennSeek_Text_JournalTrendyPhraseFoundText::
+	.string "I started a trend at DEWFORD\nHALL's door. For a week, people\lall over HOENN were saying it!$"
+
+HoennSeek_Text_JournalNameMixupHint::
+	.string "Two mixed names?$"
+
+HoennSeek_Text_JournalNameMixupTitle::
+	.string "Mixed-up names$"
+
+HoennSeek_Text_JournalNameMixupRumor::
+	.string "SLATEPORT's NAME RATER looked\nflustered. Something about two\lfiles getting mixed up.$"
+
+HoennSeek_Text_JournalNameMixupFoundText::
+	.string "The NAME RATER mixed up two\nnicknames. The sailor's WINGULL is\lBREEZE and the gentleman's\lZIGZAGOON is SCRUFFY. He gave me a\lRARE CANDY.$"
+
+HoennSeek_Text_JournalNameMixupStep1::
+	.string "The NAME RATER swapped BREEZE and\nSCRUFFY. I should ask the sailor\lat the POKéMON CENTER and the\lgentleman by the shipyard.$"
+
+HoennSeek_Text_JournalNameMixupStep2::
+	.string "I've heard from both owners. Now\nto tell the NAME RATER which one\lis BREEZE.$"
+
+HoennSeek_Text_JournalMarketSkittyHint::
+	.string "A yarn thief?$"
+
+HoennSeek_Text_JournalMarketSkittyTitle::
+	.string "The yarn thief$"
+
+HoennSeek_Text_JournalMarketSkittyRumor::
+	.string "The doll stall in SLATEPORT's\nmarket keeps losing its yarn. The\lmarket's SKITTY looks far\ltoo innocent.$"
+
+HoennSeek_Text_JournalMarketSkittyFoundText::
+	.string "The market's SKITTY hid the doll\nstall's yarn in a crate on the\lbeach. I found a SILK SCARF in\lthere too, and now the SKITTY gets\lthe scraps.$"
+
+HoennSeek_Text_JournalMarketSkittyStep1::
+	.string "The doll stall's yarn keeps\nvanishing, and the market's SKITTY\llooks guilty.$"
+
+HoennSeek_Text_JournalMarketSkittyStep2::
+	.string "The SKITTY ran off with the yarn,\nsouth toward the beach.$"
+
+HoennSeek_Text_JournalMarketSkittyStep3::
+	.string "I found the yarn in a crate on the\nbeach. I should tell the\ldoll stall.$"
 

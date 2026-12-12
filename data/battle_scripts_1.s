@@ -3433,6 +3433,19 @@ BattleScript_DoEffectTeleport::
 	setteleportoutcome BS_ATTACKER
 	goto BattleScript_MoveEnd
 
+@ Hoenn & Seek 2.3 (K5): the armored MEWTWO never faints. Its armor breaks and it
+@ teleports away; the battle ends as if it fled (Cmd_tryfaintmon sends it here).
+BattleScript_ArmoredMewtwoTeleports::
+	printstring STRINGID_ARMORCRACKED
+	waitmessage B_WAIT_TIME_LONG
+	playse SE_M_TELEPORT
+	returntoball BS_TARGET, FALSE
+	waitstate
+	printstring STRINGID_ARMOREDMEWTWOTELEPORTED
+	waitmessage B_WAIT_TIME_LONG
+	setteleportoutcome BS_TARGET
+	finishaction
+
 BattleScript_BeatUpAttackMessage::
 	printstring STRINGID_PKMNATTACK
 	return

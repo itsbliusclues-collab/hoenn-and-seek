@@ -269,10 +269,36 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species);
 s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 u16 HoennSchoolsAllBeaten(void);
+u16 HoennStoryIsNight(void);
+u16 HoennCyclingGate(void);
+void HoennCyclingStart(void);
+void HoennCyclingBufferTarget(void);
+u16 HoennCyclingFinish(void);
+u16 HoennLeadStaysAwake(void);
+void HoennCinnabarStages(void);             // 2.3 K4: CINNABAR's ON_LOAD
+void HoennSetupArmoredMewtwo(void);         // 2.3 K5: the lab's armored MEWTWO
+u16 HoennGardenSign(void);                  // 2.3 K34: ERIKA's garden
+bool16 HoennGardenSeed(void);
+u16 HoennGardenCounts(void);
+void HoennCeladonGarden(void);
+bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_stories.c (K25)
+const u8 *HoennStoriesFollowerScript(void);
 u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)
 u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's level
+// 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
+bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
+void HoennUpdateStoriesHoenn(void);
+u16 HoennPagesFound(void);                // H24
+u16 HoennTwinsRaceWinner(void);           // H25
+void HoennGiveRecipePokeblocks(void);     // H26
+u16 HoennShroomishFacingIn(void);         // H29
+u16 HoennLeadWeakToStudent(void);         // H31
+void HoennTrendSubmitted(const u16 *phrase); // H35 (easy_chat.c hook)
+void HoennTrendStart(void);               // H35
+void HoennTrendUpdate(void);              // H35 (also dewford_trend.c's daily update)
+u16 HoennTrendTurn(void);                 // H35
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }

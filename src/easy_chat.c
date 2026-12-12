@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h"
 #include "malloc.h"
 #include "bard_music.h"
 #include "bg.h"
@@ -2968,6 +2969,9 @@ static void SetSpecialEasyChatResult(void)
     case EASY_CHAT_TYPE_TRENDY_PHRASE:
         BufferCurrentPhraseToStringVar2();
         gSpecialVar_0x8004 = TrySetTrendyPhrase(sEasyChatScreen->currentPhrase);
+#if IS_HNS
+        HoennTrendSubmitted(sEasyChatScreen->currentPhrase); // Hoenn & Seek 2.3 H35: the week's phrase
+#endif
         break;
     case EASY_CHAT_TYPE_GOOD_SAYING:
         gSpecialVar_0x8004 = DidPlayerInputABerryMasterWifePhrase();

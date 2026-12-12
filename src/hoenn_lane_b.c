@@ -29,6 +29,7 @@
 #include "script_pokemon_util.h"
 #include "task.h"
 #include "constants/battle.h"
+#include "constants/hoenn_events_2_3.h"
 #include "constants/event_object_movement.h"
 #include "constants/items.h"
 #include "constants/map_event_ids.h"
@@ -351,6 +352,8 @@ bool32 HoennFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 {
     if (HoennLaneAFollowerOverride(species, shiny, female)) // lane A, part 32: the Ampharos rides with you
         return TRUE;
+    if (HoennStoriesFollowerOverride(species, shiny, female)) // 2.3 stories K25: the JYNX walks home with you
+        return TRUE;
     if (!KangaBabyFollowing())
         return FALSE;
     *species = SPECIES_NONE;
@@ -364,6 +367,8 @@ const u8 *HoennFollowerScript(void)
 {
     if (HoennPangeaCelebiFollowerScript() != NULL) // 2.2-40: your CELEBI in PANGEA takes you home
         return HoennPangeaCelebiFollowerScript();
+    if (HoennStoriesFollowerScript() != NULL) // 2.3 stories K25: the JYNX
+        return HoennStoriesFollowerScript();
     return KangaBabyFollowing() ? HoennSeek_EventScript_KangaBabyFollower : NULL;
 }
 
@@ -769,7 +774,9 @@ bool16 HoennMewtwoCameoDue(void)
 // knocked-out Mewtwo is back the next day.
 bool16 HoennMewtwoState(void)
 {
+    // 2.3 K5: and only once its armor is broken in CINNABAR's lab.
     bool32 here = HoennJournalPageCount() == HOENN_JOURNAL_PAGES
+               && FlagGet(FLAG_HOENN_ARMOR_BROKEN)
                && !FlagGet(FLAG_HOENN_CAUGHT_MEWTWO)
                && !FlagGet(FLAG_HOENN_DAILY_MEWTWO_GONE);
 

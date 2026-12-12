@@ -21491,6 +21491,77 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
 #endif //P_MEGA_EVOLUTIONS
+
+    // Hoenn & Seek 2.3 (K5): ROCKET's armored MEWTWO, met once in CINNABAR's lab.
+    // MEWTWO's stats with the armor's DEFENSE/SP. DEF and less SPEED. It can't be
+    // caught (battle_script_commands.c) and teleports away when knocked out.
+    [SPECIES_MEWTWO_ARMORED] =
+    {
+        .baseHP        = 106,
+        .baseAttack    = 110,
+        .baseDefense   = 130,
+        .baseSpeed     = 100,
+        .baseSpAttack  = 154,
+        .baseSpDefense = 120,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 390 : 351,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_PRESSURE, ABILITY_PRESSURE, ABILITY_PRESSURE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("MEWTWO"),
+        .cryId = CRY_MEWTWO,
+        .natDexNum = NATIONAL_DEX_MEWTWO,
+        .categoryName = _("Genetic"),
+        .height = 20,
+        .weight = 1950,
+        .description = COMPOUND_STRING(
+            "Armor that TEAM ROCKET bolted on to\n"
+            "hold back its psychic power. It hates\n"
+            "every plate of it, and the armor is\n"
+            "starting to crack."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 309,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_MewtwoArmored,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_MewtwoArmored,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_GROW_STUTTER,
+        .palette = gMonPalette_MewtwoArmored,
+        .shinyPalette = gMonShinyPalette_MewtwoArmored,
+        .iconSprite = gMonIcon_MewtwoArmored,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(4, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Mewtwo)
+        OVERWORLD(
+            sPicTable_MewtwoArmored,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MewtwoArmored,
+            gShinyOverworldPalette_MewtwoArmored
+        )
+        .isRestrictedLegendary = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sMewtwoLevelUpLearnset,
+        .teachableLearnset = sMewtwoTeachableLearnset,
+        .formSpeciesIdTable = sMewtwoFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
+    },
 #endif //P_FAMILY_MEWTWO
 
 #if P_FAMILY_MEW
