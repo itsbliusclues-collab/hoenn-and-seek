@@ -3954,6 +3954,7 @@ HoennSeek_EventScript_BlaineQuizBook:
 	giveitem ITEM_MAGMARIZER
 	setvar VAR_HOENN_STORY_QUIZ, HOENN_QUIZ_DONE
 	msgbox HoennSeek_Text_BlaineQuizAfter, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_BlaineForeman, MSGBOX_DEFAULT
 	release
 	end
 HoennSeek_EventScript_BlaineQuizShop:
@@ -4105,6 +4106,410 @@ HoennSeek_Text_BlaineQuizShop:
 
 HoennSeek_Text_BlaineQuizShopBye:
 	.string "BLAINE: Come back next weekend!$"
+
+@ ---------------------------------------------------------------- K4
+@ K4 Bricks for CINNABAR: after BLAINE's quiz (K3), a foreman on CINNABAR's
+@ beach wants the island back on the map. Four jobs, and the island changes
+@ after each (tile swaps on load: HoennCinnabarStages, src/hoenn_stories.c):
+@ 1 beat the VERMILION dockers' boss (the crew camps on the beach), 2 the
+@ timber order from CELADON DEPT. STORE to the dockers (a pier, and a boat from
+@ VERMILION), 3 five HARD STONES (a house), 4 move the WEEZING off the MART's
+@ spot (the MART opens). Digging its foundation, the crew finds stairs, and
+@ BLAINE knows where they go (K5). PROTECTOR.
+HoennSeek_EventScript_Foreman::
+	lock
+	faceplayer
+	switch VAR_HOENN_STORY_BRICKS
+	case HOENN_BRICKS_NONE, HoennSeek_EventScript_ForemanStart
+	case HOENN_BRICKS_CREW, HoennSeek_EventScript_ForemanCrew
+	case HOENN_BRICKS_TIMBER, HoennSeek_EventScript_ForemanTimber
+	case HOENN_BRICKS_SLIP, HoennSeek_EventScript_ForemanSlip
+	case HOENN_BRICKS_STONE, HoennSeek_EventScript_ForemanStone
+	case HOENN_BRICKS_SQUATTER, HoennSeek_EventScript_ForemanSquatter
+	case HOENN_BRICKS_DIG, HoennSeek_EventScript_ForemanDig
+	msgbox HoennSeek_Text_ForemanDone, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanStart:
+	goto_if_unset FLAG_BADGE16_GET, HoennSeek_EventScript_ForemanBadges
+	msgbox HoennSeek_Text_ForemanStart, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_CREW
+	release
+	end
+HoennSeek_EventScript_ForemanBadges:
+	msgbox HoennSeek_Text_ForemanBadges, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanCrew:
+	msgbox HoennSeek_Text_ForemanCrew, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanTimber:
+	msgbox HoennSeek_Text_ForemanTimber, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanSlip:
+	msgbox HoennSeek_Text_ForemanSlip, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanStone:
+	checkitem ITEM_HARD_STONE, 5
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ForemanNoStone
+	msgbox HoennSeek_Text_ForemanStoneGive, MSGBOX_DEFAULT
+	removeitem ITEM_HARD_STONE, 5
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_SQUATTER
+	msgbox HoennSeek_Text_ForemanHouse, MSGBOX_DEFAULT
+	closemessage
+	special HoennDebugReloadMap
+	waitstate
+	release
+	end
+HoennSeek_EventScript_ForemanNoStone:
+	msgbox HoennSeek_Text_ForemanStone, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanSquatter:
+	msgbox HoennSeek_Text_ForemanSquatter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ForemanDig:
+	checkitemspace ITEM_PROTECTOR
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ForemanDig, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_HOENN_HIDE_BRICKS_BLAINE
+	addobject LOCALID_BRICKS_BLAINE
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_BRICKS_FOREMAN, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_ForemanBlaine, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_ForemanThanks, MSGBOX_DEFAULT
+	giveitem ITEM_PROTECTOR
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_DONE
+	msgbox HoennSeek_Text_ForemanMart, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_HIDE_BRICKS_BLAINE
+	special HoennDebugReloadMap
+	waitstate
+	release
+	end
+
+@ Job 1: the dockers' boss, in VERMILION's bunkhouse.
+HoennSeek_EventScript_DockBoss::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_CREW, HoennSeek_EventScript_DockBossCrew
+	goto_if_eq VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_SLIP, HoennSeek_EventScript_DockBossSlip
+	goto_if_ge VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_STONE, HoennSeek_EventScript_DockBossAfter
+	goto_if_ge VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_TIMBER, HoennSeek_EventScript_DockBossTimber
+	msgbox HoennSeek_Text_DockBossIdle, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DockBossCrew:
+	msgbox HoennSeek_Text_DockBossIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_DALTON_2, HoennSeek_Text_DockBossDefeat
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_TIMBER
+	msgbox HoennSeek_Text_DockBossWon, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DockBossTimber:
+	msgbox HoennSeek_Text_DockBossTimber, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DockBossSlip:
+	msgbox HoennSeek_Text_DockBossSlip, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_STONE
+	msgbox HoennSeek_Text_DockBossPier, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DockBossAfter:
+	msgbox HoennSeek_Text_DockBossAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ Job 2: CELADON DEPT. STORE's receptionist has the timber order.
+HoennSeek_EventScript_TimberOrder::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_TimberOrder, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_SLIP
+	release
+	end
+
+@ Job 4: the WEEZING where the MART goes. A SMOKE BALL lures it away; or battle it.
+HoennSeek_EventScript_Squatter::
+	lock
+	faceplayer
+	playmoncry SPECIES_WEEZING, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_Squatter, MSGBOX_DEFAULT
+	waitmoncry
+	checkitem ITEM_SMOKE_BALL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SquatterBattle
+	msgbox HoennSeek_Text_SquatterSmoke, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_SquatterBattle
+	msgbox HoennSeek_Text_SquatterLured, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_SquatterGone
+HoennSeek_EventScript_SquatterBattle:
+	closemessage
+	setwildbattle SPECIES_WEEZING, 50
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_SquatterGone
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_SquatterGone
+	msgbox HoennSeek_Text_SquatterStays, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_SquatterGone:
+	setvar VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_DIG
+	setflag FLAG_HOENN_HIDE_SQUATTER
+	removeobject LOCALID_BRICKS_SQUATTER
+	msgbox HoennSeek_Text_SquatterGone, MSGBOX_DEFAULT
+	release
+	end
+
+@ The boat between VERMILION's harbor and CINNABAR's new pier (from job 2 on).
+HoennSeek_EventScript_BoatCinnabar::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_BoatToVermilion, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_BoatNo
+	msgbox HoennSeek_Text_BoatGo, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_VERMILION_CITY_HNS, 44, 35
+	waitstate
+	end
+HoennSeek_EventScript_BoatVermilion::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_BoatToCinnabar, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_BoatNo
+	msgbox HoennSeek_Text_BoatGo, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_CINNABAR_ISLAND_HNS, 40, 35
+	waitstate
+	end
+HoennSeek_EventScript_BoatNo:
+	msgbox HoennSeek_Text_BoatNo, MSGBOX_DEFAULT
+	release
+	end
+
+@ The new buildings' people.
+HoennSeek_EventScript_ForemanWife::
+	msgbox HoennSeek_Text_ForemanWife, MSGBOX_NPC
+	end
+HoennSeek_EventScript_CinnabarMartCrew::
+	msgbox HoennSeek_Text_CinnabarMartCrew, MSGBOX_NPC
+	end
+HoennSeek_EventScript_CinnabarMartClerk::
+	lock
+	faceplayer
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart HoennSeek_CinnabarMart
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HoennSeek_CinnabarMart:
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_CHARCOAL
+	.2byte ITEM_HEAT_ROCK
+	.2byte ITEM_FLAME_ORB
+	.2byte ITEM_NONE
+	release
+	end
+
+HoennSeek_Text_BlaineForeman:
+	.string "One more thing. A FOREMAN came over\n"
+	.string "on the last boat. He wants to\l"
+	.string "rebuild CINNABAR.\p"
+	.string "He's on the beach.\n"
+	.string "Go and hear him out.$"
+
+HoennSeek_Text_ForemanBadges:
+	.string "Name's the FOREMAN. I want CINNABAR\n"
+	.string "back on the map.\p"
+	.string "But my crews only listen to a\n"
+	.string "trainer with all eight KANTO BADGES.\l"
+	.string "Come back when you've got them.$"
+
+HoennSeek_Text_ForemanStart:
+	.string "Name's the FOREMAN. BLAINE told me\n"
+	.string "about you.\p"
+	.string "I want CINNABAR back on the map.\n"
+	.string "Houses, a MART, maybe a GYM one day.\p"
+	.string "First I need a crew. The dockers in\n"
+	.string "VERMILION have strong MACHOKE.\p"
+	.string "Their boss won't send them to a\n"
+	.string "“dead island”. Change his mind.\p"
+	.string "He lives in the bunkhouse by\n"
+	.string "VERMILION's harbor.$"
+
+HoennSeek_Text_ForemanCrew:
+	.string "The dockers' boss is in VERMILION's\n"
+	.string "bunkhouse, by the harbor.\p"
+	.string "He respects strength. Show him some.$"
+
+HoennSeek_Text_ForemanTimber:
+	.string "The crew's here! Look at those\n"
+	.string "MACHOKE go.\p"
+	.string "Now we need timber. I ordered it\n"
+	.string "from CELADON DEPT. STORE.\p"
+	.string "Ask at the front desk for the\n"
+	.string "CINNABAR order.$"
+
+HoennSeek_Text_ForemanSlip:
+	.string "Got the order slip? Give it to the\n"
+	.string "dockers' boss in VERMILION.\p"
+	.string "His crew will ship the timber here.$"
+
+HoennSeek_Text_ForemanStone:
+	.string "The pier's done, and the boat runs!\p"
+	.string "Next, a house. I need five HARD\n"
+	.string "STONES for the foundation.\p"
+	.string "Try ROCK TUNNEL or VICTORY ROAD.\n"
+	.string "Rocks break off all the time.$"
+
+HoennSeek_Text_ForemanStoneGive:
+	.string "Five HARD STONES! That's a\n"
+	.string "foundation if I ever saw one.$"
+
+HoennSeek_Text_ForemanHouse:
+	.string "Give us a little while…\p"
+	.string "There! The first house on CINNABAR\n"
+	.string "since the eruption. My family's\l"
+	.string "moving in.\p"
+	.string "Next is the MART. But a WEEZING has\n"
+	.string "made a nest right where it goes.\p"
+	.string "It's on the west ledge. Get it to\n"
+	.string "move on, will you?$"
+
+HoennSeek_Text_ForemanSquatter:
+	.string "That WEEZING is still on the west\n"
+	.string "ledge, where the MART goes.\p"
+	.string "Battle it, or lure it away. They\n"
+	.string "say WEEZING love a SMOKE BALL.$"
+
+HoennSeek_Text_ForemanDig:
+	.string "The WEEZING's gone? Then we dig!\p"
+	.string "…\p"
+	.string "Hold on. The crew hit something\n"
+	.string "hollow under the MART's spot.\p"
+	.string "Stairs. Old stone stairs, going\n"
+	.string "down under the island.$"
+
+HoennSeek_Text_ForemanBlaine:
+	.string "BLAINE: …\p"
+	.string "I heard the crew shouting.\n"
+	.string "Let me see.\p"
+	.string "…\p"
+	.string "I know what's down there.\p"
+	.string "Leave the stairs alone for now.\n"
+	.string "I'll tell you when you're ready.$"
+
+HoennSeek_Text_ForemanThanks:
+	.string "FOREMAN: Well…\n"
+	.string "We'll build around them.\p"
+	.string "You did all of this. Take this. It\n"
+	.string "kept me safe on every job.$"
+
+HoennSeek_Text_ForemanMart:
+	.string "The MART opens today. CINNABAR's on\n"
+	.string "the map again!$"
+
+HoennSeek_Text_ForemanDone:
+	.string "A pier, a house, a MART. CINNABAR's\n"
+	.string "coming back to life.\p"
+	.string "BLAINE won't say what's under those\n"
+	.string "stairs. He just stares at them.$"
+
+HoennSeek_Text_DockBossIdle:
+	.string "We're dockers. We load ships, we\n"
+	.string "eat, we sleep. Simple life.$"
+
+HoennSeek_Text_DockBossIntro:
+	.string "Send my crew to CINNABAR? It's a\n"
+	.string "dead island!\p"
+	.string "My MACHOKE work for someone who can\n"
+	.string "beat them. You want them? Earn them!$"
+
+HoennSeek_Text_DockBossDefeat:
+	.string "Ha! Fine, fine!$"
+
+HoennSeek_Text_DockBossWon:
+	.string "A deal's a deal. My crew sails for\n"
+	.string "CINNABAR today.\p"
+	.string "They'll camp on the beach till the\n"
+	.string "job's done.$"
+
+HoennSeek_Text_DockBossTimber:
+	.string "My crew's on CINNABAR. Don't worry,\n"
+	.string "they're tough.$"
+
+HoennSeek_Text_DockBossSlip:
+	.string "The CINNABAR timber order? It came\n"
+	.string "in on this morning's boat.\p"
+	.string "We'll load it right away.$"
+
+HoennSeek_Text_DockBossPier:
+	.string "My crew will build a pier with the\n"
+	.string "first load.\p"
+	.string "And I'll put a boat on the run.\n"
+	.string "Talk to my boatman on the harbor.$"
+
+HoennSeek_Text_DockBossAfter:
+	.string "Never thought I'd see CINNABAR come\n"
+	.string "back. My crew loves the work.$"
+
+HoennSeek_Text_TimberOrder:
+	.string "The CINNABAR order? Yes, the timber\n"
+	.string "is all packed!\p"
+	.string "It ships from VERMILION. Here's the\n"
+	.string "slip. Give it to the dockers' boss.$"
+
+HoennSeek_Text_Squatter:
+	.string "The WEEZING puffs out thick smoke.\n"
+	.string "It won't move from its nest!$"
+
+HoennSeek_Text_SquatterSmoke:
+	.string "Hold up the SMOKE BALL\n"
+	.string "to lure it away?$"
+
+HoennSeek_Text_SquatterLured:
+	.string "The WEEZING follows the smoke, all\n"
+	.string "the way out to sea…$"
+
+HoennSeek_Text_SquatterStays:
+	.string "The WEEZING settles\n"
+	.string "back into its nest.$"
+
+HoennSeek_Text_SquatterGone:
+	.string "The WEEZING's nest is empty. Go tell\n"
+	.string "the FOREMAN.$"
+
+HoennSeek_Text_BoatToVermilion:
+	.string "Boat to VERMILION? Hop on!$"
+
+HoennSeek_Text_BoatToCinnabar:
+	.string "Boat to CINNABAR? Hop on!$"
+
+HoennSeek_Text_BoatGo:
+	.string "Off we go!$"
+
+HoennSeek_Text_BoatNo:
+	.string "Whenever you're ready.$"
+
+HoennSeek_Text_ForemanWife:
+	.string "My husband builds, and I cook. This\n"
+	.string "island's getting a second chance.$"
+
+HoennSeek_Text_CinnabarMartCrew:
+	.string "We built this MART in a week! The\n"
+	.string "MACHOKE did most of the lifting.$"
 
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its

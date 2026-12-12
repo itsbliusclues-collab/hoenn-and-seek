@@ -82,6 +82,9 @@
     },
     "alola_shop": {
       "from": "Melemele_House_2_hns"
+    },
+    "mart_viridian": {
+      "from": "ViridianCity_Mart_hns"
     }
   },
   "buildings": [
@@ -1497,6 +1500,14 @@
             "STORY_SQUIRTLE_SQUAD",
             "STORY_FERRY"
           ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SAILOR_HNS",
+          "x": 7,
+          "y": 5,
+          "facing": "down",
+          "script": "HoennSeek_EventScript_DockBoss"
         }
       ],
       "signs": [],
@@ -2065,6 +2076,63 @@
         "x": 22,
         "y": 44
       }
+    },
+    {
+      "name": "CinnabarIsland_House_hoenn",
+      "purpose": "2.3 K4: the foreman's house, built in job 3 (its door appears with the house tiles).",
+      "door": {
+        "map": "CinnabarIsland_hns",
+        "x": 40,
+        "y": 30
+      },
+      "template": "house_a",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
+          "x": 2,
+          "y": 6,
+          "facing": "right",
+          "script": "HoennSeek_EventScript_ForemanWife"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
+          "x": 9,
+          "y": 4,
+          "facing": "wander",
+          "text": "Dad says one day there'll be a GYM here again. I'm going to be its first challenger!"
+        }
+      ]
+    },
+    {
+      "name": "CinnabarIsland_Mart_hoenn",
+      "purpose": "2.3 K4: CINNABAR's new MART, opened at the end of the foreman's jobs.",
+      "door": {
+        "map": "CinnabarIsland_hns",
+        "x": 29,
+        "y": 28
+      },
+      "template": "mart_viridian",
+      "signs": [],
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
+          "x": 2,
+          "y": 3,
+          "facing": "right",
+          "script": "HoennSeek_EventScript_CinnabarMartClerk"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_WORKER_M_HNS",
+          "x": 9,
+          "y": 3,
+          "facing": "look",
+          "script": "HoennSeek_EventScript_CinnabarMartCrew"
+        }
+      ]
     }
   ]
 }

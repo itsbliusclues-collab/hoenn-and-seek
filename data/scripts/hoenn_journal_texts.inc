@@ -1885,6 +1885,39 @@ HoennSeek_Text_JournalBlaineQuizStep5::
 HoennSeek_Text_JournalBlaineQuizStep6::
 	.string "CINNABAR's NURSE had BLAINE's book\nall along. Take it back to him on\la weekend.$"
 
+HoennSeek_Text_JournalCinnabarBricksHint::
+	.string "Rebuild CINNABAR?$"
+
+HoennSeek_Text_JournalCinnabarBricksTitle::
+	.string "CINNABAR rebuilt$"
+
+HoennSeek_Text_JournalCinnabarBricksRumor::
+	.string "A FOREMAN on CINNABAR's beach\nwants to put the island back on\lthe map.$"
+
+HoennSeek_Text_JournalCinnabarBricksFoundText::
+	.string "CINNABAR has a pier, a house and a\nMART again. Under the MART, the\lcrew found stairs. BLAINE knows\lwhere they go.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep1::
+	.string "The FOREMAN wants CINNABAR\nrebuilt. First, a crew: beat the\ldockers' boss in\lVERMILION's bunkhouse.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep2::
+	.string "The dockers camp on CINNABAR's\nbeach. Next, timber: ask at\lCELADON DEPT. STORE's front desk\lfor the CINNABAR order.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep3::
+	.string "The timber ships from VERMILION.\nGive the order slip to the\ldockers' boss.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep4::
+	.string "CINNABAR has a pier, and a boat\nruns from VERMILION. The FOREMAN\lneeds 5 HARD STONES for a house.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep5::
+	.string "A house stands on CINNABAR. A\nWEEZING nests on the west ledge,\lwhere the MART goes: get it to\lmove on.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep6::
+	.string "The WEEZING has gone. Tell\nthe FOREMAN.$"
+
+HoennSeek_Text_JournalCinnabarBricksStep7::
+	.string "The crew found stairs under\nCINNABAR. BLAINE knows where\lthey go.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

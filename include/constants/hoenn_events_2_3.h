@@ -287,6 +287,23 @@
 #define HOENN_QUIZ_BOOK      6 // the NURSE gave back the book
 #define HOENN_QUIZ_DONE      7 // BLAINE: MAGMARIZER (and he sells them on weekends)
 
+// K4: bricks for CINNABAR (the foreman's four jobs; the island changes after each,
+// tiles swapped on load by HoennCinnabarStages, src/hoenn_stories.c)
+#define FLAG_HOENN_HIDE_FOREMAN         (HOENN_23_KANTO_FLAGS + 0x7B) // the foreman on CINNABAR's beach (once K3 is done)
+#define FLAG_HOENN_HIDE_SQUATTER        (HOENN_23_KANTO_FLAGS + 0x7C) // the WEEZING nesting where the MART goes (job 4)
+#define FLAG_HOENN_HIDE_BRICKS_BLAINE   (HOENN_23_KANTO_FLAGS + 0x7D) // BLAINE at the stairwell (shown in the last scene)
+#define FLAG_HOENN_HIDE_BOAT_CINNABAR   (HOENN_23_KANTO_FLAGS + 0x7E) // the boatman at CINNABAR's new pier
+#define FLAG_HOENN_HIDE_BOAT_VERMILION  (HOENN_23_KANTO_FLAGS + 0x7F) // the boatman on VERMILION's harbor
+#define VAR_HOENN_STORY_BRICKS          (HOENN_23_KANTO_VARS + 0x0D)
+#define HOENN_BRICKS_NONE     0
+#define HOENN_BRICKS_CREW     1 // job 1: beat the VERMILION dockers' boss
+#define HOENN_BRICKS_TIMBER   2 // job 2: the crew camps on the beach; fetch the timber order (CELADON DEPT. STORE)
+#define HOENN_BRICKS_SLIP     3 // the order's slip: take it to the dockers' boss
+#define HOENN_BRICKS_STONE    4 // the pier is built (the boat runs); job 3: 5 HARD STONES
+#define HOENN_BRICKS_SQUATTER 5 // a house goes up; job 4: move the WEEZING on
+#define HOENN_BRICKS_DIG      6 // the WEEZING's gone; the foreman's crew digs the MART's foundation
+#define HOENN_BRICKS_DONE     7 // the MART is open; the crew found stairs; BLAINE knows (PROTECTOR)
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

@@ -7826,3 +7826,57 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 - Shadow Sneak
 
+=== TRAINER_DALTON_2 ===
+Name: HAMISH
+Class: Sailor Hns
+Pic: Sailor
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Machoke @ Black Belt
+Level: 56
+Ability: Guts
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Rock Slide
+- Bullet Punch
+- Bulk Up
+
+Machoke @ Sitrus Berry
+Level: 56
+Ability: No Guard
+Nature: Brave
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Chop
+- Stone Edge
+- Ice Punch
+- Thunder Punch
+
+Hariyama @ Leftovers
+Level: 57
+Ability: Thick Fat
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Fake Out
+- Ice Punch
+- Bullet Punch
+
+Machamp @ Lum Berry
+Level: 58
+Ability: No Guard
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Stone Edge
+- Payback
+- Bullet Punch
+

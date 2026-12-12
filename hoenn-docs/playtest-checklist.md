@@ -1345,3 +1345,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 5a: CINNABAR (Dec 12; `2.3-stories/kanto.md` K3)
 
 - [ ] **BLAINE's lost quiz (K3):** after beating BLAINE, talk to him on a weekend in CINNABAR's POKéMON CENTER: riddle 1. Each riddle leads to a scroll: CINNABAR's crater edge, ROUTE 20's islet, SEAFOAM 1F's ice by the water (left of the pool near the south), ROUTE 21's sea grass. A scroll read out of order says nothing; an old one shows its riddle again. The fifth riddle sends you to CINNABAR's NURSE, who gives you the book. Bring it to BLAINE: MAGMARIZER. After that he sells MAGMARIZERS on weekends. Check the riddles read well and the scrolls are findable.
+
+## 2.3 stories, Kanto line 5b: CINNABAR (Dec 12; `2.3-stories/kanto.md` K4)
+
+- [ ] **Bricks for CINNABAR (K4):** after BLAINE's quiz (K3), the FOREMAN is on CINNABAR's beach (needs all 8 KANTO BADGES). Job 1: beat HAMISH in VERMILION's bunkhouse; the crew's camp clears the beach. Job 2: CELADON DEPT. STORE 1F's front desk gives the slip; take it to HAMISH. A pier appears south of the beach, and boatmen run between VERMILION's harbor (east of the S.S. ANNE pier) and CINNABAR. Job 3: give the FOREMAN 5 HARD STONES; a house appears in the south grass (you can go in). Job 4: the WEEZING on the west ledge (lure it with a SMOKE BALL or battle it). Talk to the FOREMAN: the stairs scene with BLAINE, a PROTECTOR, and the MART opens (fire items). Check that the island looks right at each stage and the paths stay open.

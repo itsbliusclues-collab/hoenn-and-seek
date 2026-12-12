@@ -29,6 +29,7 @@
 // Kanto line 4i: K6 the hidden students.
 // Kanto line 4j: K21 the CYCLING ROAD gang.
 // Kanto line 4k: K16 the song of JIGGLYPUFF.
+// Kanto line 5 (CINNABAR): K3 BLAINE's lost quiz, K4 bricks for CINNABAR.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -48,6 +49,7 @@
 #include "constants/event_objects.h"
 #include "constants/map_groups.h"
 #include "hoenn_time.h"
+#include "fieldmap.h"
 
 #if IS_HNS
 
@@ -80,6 +82,7 @@
 #define HOENN_STORY_TRAINER_NINJA_4       TRAINER_ABIGAIL_5
 #define HOENN_STORY_TRAINER_NINJA_5       TRAINER_CAMERON_2
 #define HOENN_STORY_TRAINER_CYCLE_LEADER  TRAINER_CAMERON_3  // K21: DUKE
+#define HOENN_STORY_TRAINER_DOCK_BOSS     TRAINER_DALTON_2   // K4: HAMISH, the dockers' boss
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -110,6 +113,7 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NINJA_4,
     HOENN_STORY_TRAINER_NINJA_5,
     HOENN_STORY_TRAINER_CYCLE_LEADER,    // K21
+    HOENN_STORY_TRAINER_DOCK_BOSS,       // K4
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -293,6 +297,20 @@ u16 HoennStoriesDueCall(void)
     return HOENN_CALL_NONE;
 }
 
+// K4: the foreman waits on CINNABAR's beach once BLAINE has his quiz book
+// back; the WEEZING squatter sits where the MART goes during job 4; the
+// boatmen run between VERMILION and CINNABAR's pier once it's built.
+static void UpdateBricks(void)
+{
+    u16 bricks = VarGet(VAR_HOENN_STORY_BRICKS);
+
+    FlagSetTo(FLAG_HOENN_HIDE_FOREMAN, VarGet(VAR_HOENN_STORY_QUIZ) != HOENN_QUIZ_DONE);
+    FlagSetTo(FLAG_HOENN_HIDE_SQUATTER, bricks != HOENN_BRICKS_SQUATTER);
+    FlagSet(FLAG_HOENN_HIDE_BRICKS_BLAINE); // only shown during the last scene
+    FlagSetTo(FLAG_HOENN_HIDE_BOAT_CINNABAR, bricks < HOENN_BRICKS_STONE);
+    FlagSetTo(FLAG_HOENN_HIDE_BOAT_VERMILION, bricks < HOENN_BRICKS_STONE);
+}
+
 void HoennUpdateStories(void)
 {
     u16 eevee = VarGet(VAR_HOENN_STORY_EEVEE);
@@ -334,6 +352,7 @@ void HoennUpdateStories(void)
     UpdateNuggetBridge();
     UpdateRobin();
     UpdateNinjas();
+    UpdateBricks();
 
     // K21: the CYCLING ROAD gang hangs around both gates on weekends.
     FlagSetTo(FLAG_HOENN_HIDE_CYCLE_GANG, GetDayOfWeek() != WEEKDAY_SAT && GetDayOfWeek() != WEEKDAY_SUN);
@@ -566,3 +585,45 @@ u16 HoennCyclingFinish(void)
     return tenths <= target;
 }
 
+
+// ---- K4: CINNABAR's rebuild stages -----------------------------------------
+
+// Each stage is a list of blocks to swap (tools/hoenn/gen_cinnabar_stages.py,
+// from tiles HnS already has); the stages add up as the foreman's jobs get done.
+struct HoennStageBlock
+{
+    u8 x, y;
+    u16 block; // metatile, collision and elevation, as in a map.bin
+};
+
+struct HoennStage
+{
+    const struct HoennStageBlock *blocks;
+    u16 count;
+};
+
+#include "data/hoenn_cinnabar_stages.h"
+
+// CINNABAR's ON_LOAD: 1 the crew's camp (the beach cleared), 2 the pier, 3 the
+// house, 4 the MART.
+void HoennCinnabarStages(void)
+{
+    u32 bricks = VarGet(VAR_HOENN_STORY_BRICKS);
+    u32 stages, i, j;
+
+    if (bricks >= HOENN_BRICKS_DONE)
+        stages = 4;
+    else if (bricks >= HOENN_BRICKS_SQUATTER)
+        stages = 3;
+    else if (bricks >= HOENN_BRICKS_STONE)
+        stages = 2;
+    else if (bricks >= HOENN_BRICKS_TIMBER)
+        stages = 1;
+    else
+        stages = 0;
+    for (i = 0; i < stages; i++)
+        for (j = 0; j < sCinnabarStages[i].count; j++)
+            MapGridSetMetatileEntryAt(sCinnabarStages[i].blocks[j].x + MAP_OFFSET,
+                                      sCinnabarStages[i].blocks[j].y + MAP_OFFSET,
+                                      sCinnabarStages[i].blocks[j].block);
+}

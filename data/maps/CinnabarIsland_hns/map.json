@@ -196,6 +196,61 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HOENN_HIDE_CINNABAR_MEWTWO"
+    },
+    {
+      "local_id": "LOCALID_BRICKS_FOREMAN",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M_HNS",
+      "x": 38,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Foreman",
+      "flag": "FLAG_HOENN_HIDE_FOREMAN"
+    },
+    {
+      "local_id": "LOCALID_BRICKS_SQUATTER",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_WEEZING",
+      "x": 28,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Squatter",
+      "flag": "FLAG_HOENN_HIDE_SQUATTER"
+    },
+    {
+      "local_id": "LOCALID_BRICKS_BLAINE",
+      "graphics_id": "OBJ_EVENT_GFX_BLAINE_HNS",
+      "x": 36,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_StoryRelease",
+      "flag": "FLAG_HOENN_HIDE_BRICKS_BLAINE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR_HNS",
+      "x": 40,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_BoatCinnabar",
+      "flag": "FLAG_HOENN_HIDE_BOAT_CINNABAR"
     }
   ],
   "warp_events": [
@@ -211,6 +266,20 @@
       "y": 29,
       "elevation": 0,
       "dest_map": "MAP_CINNABAR_ISLAND_POKEMON_CENTER_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_CINNABAR_ISLAND_HOUSE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_CINNABAR_ISLAND_MART_HOENN",
       "dest_warp_id": "0"
     }
   ],
