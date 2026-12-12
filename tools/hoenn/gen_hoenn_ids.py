@@ -101,6 +101,8 @@ LATE_TRAINERS = [
     "TRAINER_RICKY_2",              # K11: ROBIN as a girl: VIRIDIAN, PEWTER, CERULEAN
     "TRAINER_RICKY_3",
     "TRAINER_RICKY_4",
+    # 2.3 stories, Kanto line 4f
+    "TRAINER_RICKY_5",              # K18: the SAFARI cove's poacher
 ]
 
 def rd(p):

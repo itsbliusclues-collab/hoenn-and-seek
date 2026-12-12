@@ -7523,3 +7523,54 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Bite
 - Fury Swipes
 
+=== TRAINER_RICKY_5 ===
+Name: VANCE
+Class: Fisherman Hns
+Pic: Fisherman
+Gender: Male
+Music: Hg Suspicious 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Gyarados
+Level: 58
+Ability: Intimidate
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
+
+Octillery
+Level: 57
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Fire Blast
+- Energy Ball
+
+Seaking
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Megahorn
+- Drill Run
+- Poison Jab
+
+Kingdra
+Level: 59
+Nature: Modest
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Draco Meteor
+- Surf
+- Ice Beam
+- Flash Cannon
+

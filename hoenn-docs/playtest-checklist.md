@@ -1297,3 +1297,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
 
 - [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.
+
+## 2.3 stories, Kanto line 4f: the SAFARI (Dec 12; `2.3-stories/kanto.md` K32, K18)
+
+- [ ] **The WARDEN's teeth (K32):** FUCHSIA's SAFARI WARDEN mumbles. Talk to the KANGASKHAN mother in the BRUSH area (she has his teeth), then back to him: POWER BRACER.
+- [ ] **DRATINI's cove (K18):** he then tells you about a net in the BEACH's cove. By day he says wait; at night say YES: you're at the cove, the poacher VANCE battles you, a DRAGONAIR and DRATINI surface, DRAGON SCALE + TM100, and you're back at the gate. The two are in the cove at night afterwards.

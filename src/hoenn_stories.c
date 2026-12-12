@@ -23,6 +23,7 @@
 // rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion,
 // K11 a kid from PALLET.
 // Kanto line 4e (ROCKET's leftovers, continued): K2 a letter never sent.
+// Kanto line 4f (the SAFARI): K32 the WARDEN's teeth, K18 the legend of DRATINI.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -65,6 +66,7 @@
 #define HOENN_STORY_TRAINER_NUGGET_3      TRAINER_DUSTY_2
 #define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
 #define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
+#define HOENN_STORY_TRAINER_POACHER       TRAINER_RICKY_5    // K18: the SAFARI cove's poacher
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -88,6 +90,7 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NUGGET_3,
     HOENN_STORY_TRAINER_NUGGET_4,
     HOENN_STORY_TRAINER_NUGGET_5,
+    HOENN_STORY_TRAINER_POACHER,         // K18
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -296,6 +299,18 @@ void HoennUpdateStories(void)
         bool32 gymNight = night == WEEKDAY_MON || night == WEEKDAY_WED || night == WEEKDAY_FRI;
         FlagSetTo(FLAG_HOENN_HIDE_SILVER_GYM, !IsNight() || !gymNight || !FlagGet(FLAG_HOENN_LETTER_DONE));
     }
+
+    // K18: the poacher stands at the SAFARI BEACH's cove only during the
+    // stake-out; the DRATINI and DRAGONAIR surface there at night afterwards
+    // (the scene itself adds them with addobject).
+    FlagSetTo(FLAG_HOENN_HIDE_DRATINI_POACHER, VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_STAKEOUT);
+    FlagSetTo(FLAG_HOENN_HIDE_DRATINI_FAMILY, !IsNight() || VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_DONE);
+}
+
+// specialvar: TRUE at night (K18's WARDEN only goes to the cove after dark).
+u16 HoennStoryIsNight(void)
+{
+    return IsNight();
 }
 
 // TRUE once all four K22 students have lost to you.

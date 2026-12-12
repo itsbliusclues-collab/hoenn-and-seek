@@ -1,6 +1,11 @@
 FuchsiaCity_SafariZoneBeach_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_SafariBeachOnTransition @ Hoenn & Seek (2.0 part 30a)
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FuchsiaCity_SafariZoneBeach_OnFrame @ 2.3 stories K18
 	.byte 0
+
+FuchsiaCity_SafariZoneBeach_OnFrame:
+	map_script_2 VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_STAKEOUT, HoennSeek_EventScript_DratiniCove
+	.2byte 0
 
 SafariZoneFuchsia_EventScript_Attendant1::
 	lock

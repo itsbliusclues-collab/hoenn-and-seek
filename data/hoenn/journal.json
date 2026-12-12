@@ -736,6 +736,22 @@
      "when": {"times": ["night"]},
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_SAFE_OPEN"}], "text": "The safe held a letter from GIOVANNI, “To my son.” Find SILVER on ROUTE 22 at night."}]},
+    {"key": "WARDEN_TEETH", "page": "kanto", "hint": "WARDEN mumbling?", "title": "The WARDEN's teeth",
+     "rumor": "FUCHSIA's SAFARI WARDEN has been mumbling all week. Nobody can understand a word he says.",
+     "found_text": "The SAFARI WARDEN's gold teeth were in the KANGASKHAN mother's pouch the whole time.",
+     "found": [{"flag": "FLAG_HOENN_TEETH_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_TEETH_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_TEETH_TOLD"}], "text": "The SAFARI WARDEN lost his gold teeth. A KANGASKHAN was sniffing around him."},
+       {"if": [{"flag": "FLAG_HOENN_TEETH_FOUND"}], "text": "The KANGASKHAN mother had the WARDEN's teeth in her pouch. Bring them back to him."}]},
+    {"key": "DRATINI_COVE", "page": "kanto", "hint": "A net at night?", "title": "DRATINI's cove",
+     "rumor": "Someone has been fishing the SAFARI ZONE's BEACH cove after closing, with a net.",
+     "found_text": "A DRAGONAIR and her DRATINI live in the SAFARI BEACH's cove. They surface most nights.",
+     "found": [{"var": "VAR_HOENN_STORY_DRATINI", "min": 3}],
+     "heard": {"if": [{"var": "VAR_HOENN_STORY_DRATINI", "min": 1}]},
+     "when": {"times": ["night"]},
+     "progress": [
+       {"if": [{"var": "VAR_HOENN_STORY_DRATINI", "min": 1}], "text": "Someone nets the SAFARI BEACH's cove after dark. The WARDEN will take me in at night."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",
