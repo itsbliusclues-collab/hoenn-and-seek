@@ -22,6 +22,7 @@ Part of the v4 set: `v4-overview.md` (how stories work, rewards, every decision 
 - **K8:** Claude picks the 12 Pokémon. A week is the game's own: weekly events reset every SUNDAY at midnight by the game clock (`src/hoenn_time.c`), and changing the weekday in the clock settings doesn't count as a new week. So one family per SUNDAY; if you miss a SUNDAY, that family is still waiting the next one.
 - **K9:** no ghost battle. **The player chooses** (Brock, 7:59 PM): CUBONE comes with you or stays with FUJI, both fine.
 - **K10:** the maiden is there all night (not only evenings).
+- **Built (line 2, Dec 12):** K8's 12 picks: the OLD MAN (SLOWPOKE, CHANSEY, PSYDUCK), a MOTHER for her daughter (CLEFAIRY, JIGGLYPUFF, PIKACHU), a RUNNER (GROWLITHE, PONYTA, DODUO), a BOY with no POKéMON yet (ODDISH, POLIWAG, ABRA); hosted by FUJI's granddaughter, since FUJI is at the SOUL HOUSE in HnS. K9 follows FUJI's MAROWAK (in HnS the CUBONE has grown up), text as in the scene draft Brock got. K10's maiden uses the KIMONO sprite with its own palette (no faded recolour yet).
 - **K11:** opposite gender to the player. **Afterwards they're in the overworld with a PIDGEOT** (their PIDGEY grown up), in PALLET by OAK's lab.
 - **K12:** he doesn't win the LEAGUE. After reaching AGATHA he battles you one last time, then retires: Claude decides his home and family (below).
 - **K13:** free MAGNET TRAIN rides ("more symbolic").

@@ -1261,3 +1261,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **HYPNO's naptime (K20):** SAFFRON at night only: three sleepwalking children and a tired father with HYPNO in the street below the PSYCHIC SCHOOL. A child won't wake before you beat the father; after that, each wakes and goes home; then the father gives TM105 TRICK. By day nobody's there. The TODAY page lists it at night once heard.
 - [ ] **Two schools (K22):** after SABRINA, two BLACK BELTs and two PSYCHICs in the street between the DOJO and the GYM; beat all four, then the KARATE KING and SABRINA at the DOJO MASTER's house: BLACK BELT + TM109 VACUUM WAVE.
 - [ ] The story trainers scale with your progress (never below Lv 50–52).
+
+## 2.3 stories, Kanto line 2: LAVENDER (Dec 12; `2.3-stories/kanto.md` K8, K9, K10)
+
+- [ ] **SUNDAY families (K8):** MR. FUJI's house in LAVENDER: his granddaughter explains SUNDAYS. On a SUNDAY a CELADON family waits there; pick one of three POKéMON for them: a reaction line and a FRIEND BALL. Only one family per week. After the fourth: POWER BAND + SLOWPOKE DOLL (to the PC). Each family is then at home in CELADON with the one you picked (the old man in the house by the MANSION, the mother on MANSION 3F, the runner on 2F, the boy in the roof house).
+- [ ] **MAROWAK's stone (K9), after one family:** FUJI at the SOUL HOUSE asks you to follow his MAROWAK at night. At night it's by his house; talk to it and it walks off. At night in the SOUL HOUSE it sits at a stone with no name; the caretaker (the man in the back) sends you to the RADIO TOWER's shelf; then FUJI tells the rest. YES: MAROWAK joins (THICK CLUB) + TM104 HEAL BELL; NO: it stays home, TM104. Afterwards the stone has her name.
+- [ ] **The waiting maiden (K10):** ROUTE 12's pier end at night only: a woman in a kimono. The SOUL HOUSE caretaker knows her story; VERMILION port's woman finds the sailor's letter; bring it back at night: she fades, DUSK STONE + TM112 PAIN SPLIT, then a GASTLY battle (catchable).
+- [ ] By day: no maiden, MAROWAK at FUJI's house.
