@@ -1705,6 +1705,45 @@ HoennSeek_Text_JournalDratiniCoveWhen::
 HoennSeek_Text_JournalDratiniCoveStep1::
 	.string "Someone nets the SAFARI BEACH's\ncove after dark. The WARDEN will\ltake me in at night.$"
 
+HoennSeek_Text_JournalSeaVoiceHint::
+	.string "Answer from sea?$"
+
+HoennSeek_Text_JournalSeaVoiceTitle::
+	.string "Voice from the sea$"
+
+HoennSeek_Text_JournalSeaVoiceRumor::
+	.string "BILL's GRANDPA plays an old\nrecording out to sea at night, and\lsomething has started answering.$"
+
+HoennSeek_Text_JournalSeaVoiceFoundText::
+	.string "A lone DRAGONITE answers BILL's\nold recording off ROUTE 25's cape.\lIt comes back some nights to\llisten to GRANDPA's music.$"
+
+HoennSeek_Text_JournalSeaVoiceWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalSeaVoiceStep1::
+	.string "Listen at the tip of ROUTE 25's\ncape at night for whatever answers\lBILL's recording: 0 of 3 nights.$"
+
+HoennSeek_Text_JournalSeaVoiceStep2::
+	.string "Something far out at sea answered.\nListen at the cape again tomorrow\lnight: 1 of 3.$"
+
+HoennSeek_Text_JournalSeaVoiceStep3::
+	.string "Something huge moved under the\nwaves off the cape. One more\lnight: 2 of 3.$"
+
+HoennSeek_Text_JournalSeaVoiceStep4::
+	.string "A lone DRAGONITE surfaced off the\ncape! Tell BILL's GRANDPA.$"
+
+HoennSeek_Text_JournalRoute3RockslideHint::
+	.string "Road to MT. MOON?$"
+
+HoennSeek_Text_JournalRoute3RockslideTitle::
+	.string "ROUTE 3 rockslide$"
+
+HoennSeek_Text_JournalRoute3RockslideRumor::
+	.string "A rockslide came down on ROUTE 3's\nroad to MT. MOON. BROCK's little\lbrothers are trying to clear it.$"
+
+HoennSeek_Text_JournalRoute3RockslideFoundText::
+	.string "BROCK's brothers FORREST and TOMMY\ncleared ROUTE 3's rockslide with a\llittle help.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

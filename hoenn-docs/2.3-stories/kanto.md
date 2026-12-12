@@ -307,6 +307,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** a night object on the water, a 3-night chain (daily flags).
 - **Decide:** **no catch** (default) or a catchable DRAGONITE at the end.
 - **Needs from you:** nothing.
+- **Built (line 4g, Dec 12):** HnS's ROUTE 25 house has BILL's GRANDPA, not BILL, so GRANDPA plays BILL's old recording. There's no speaker to fix: you get three nights of listening at the cape's tip (a bg event, one step a night), then a RED CARD from GRANDPA. The DRAGONITE stays off the cape at night afterwards.
 
 ### K24. The CLEFAIRY's ship (S)
 - **Where / who:** `MtMoon_Cave_hns`'s square, after the Monday dance; CLEFAIRY objects.
@@ -366,5 +367,5 @@ Written the night he lost to RED for the third time, before he left. Each line i
 ### K31–K34. Small ones (S each)
 - **K31 The NUGGET BRIDGE reunion:** every SATURDAY the five bridge trainers (`Route24_hns`) line up again, back to back. The man at the end recruits for the FAN CLUB now. Weekly NUGGET. *Decide:* **SATURDAY.**
 - **K32 The WARDEN's teeth:** an homage. The WARDEN lost his teeth; the KANGASKHAN mother (from 2.0's baby) has them in her pouch. POWER BRACER. *Built (line 4f): the WARDEN is the SAFARI gate's (the old STEVEN object); he mumbles until you bring the teeth back from the BRUSH area.*
-- **K33 The ROUTE 3 rockslide:** on ROUTE 3's rain day, a rockslide blocks MT. MOON's mouth. GYM LEADER BROCK's little brothers (his siblings, canon) clear it with GEODUDE; ROCK SMASH the last boulder. A HARD STONE and a WEAKNESS POLICY. *Note:* checks that this doesn't block the only way through on a day you need it (MT. MOON stays reachable from the other side).
+- **K33 The ROUTE 3 rockslide:** on ROUTE 3's rain day, a rockslide blocks MT. MOON's mouth. GYM LEADER BROCK's little brothers (his siblings, canon) clear it with GEODUDE; ROCK SMASH the last boulder. A HARD STONE and a WEAKNESS POLICY. *Note:* checks that this doesn't block the only way through on a day you need it (MT. MOON stays reachable from the other side). *Built (line 4g): ROUTE 3 has no weather cycle, so the rockslide appears once after PEWTER's GYM and stays until it's cleared. It blocks ROUTE 3's two-tile gap north; ROUTE 4 can still be reached from CERULEAN. The brothers are FORREST and TOMMY. Without ROCK SMASH, FORREST uses BROCK's spare ONIX.*
 - **K34 ERIKA's garden:** after JENNY's CELADON case, ERIKA wants the lot behind the GAME CORNER as a community garden. Ten signatures (CELADON and SAFFRON NPCs), three seeds (the CELADON florist, the SAFARI, CERULEAN's berry farmer). The lot becomes a garden with 4 berry trees. *Needs from you:* a yes on the garden's mockup (map change).

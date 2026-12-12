@@ -24,6 +24,7 @@
 // K11 a kid from PALLET.
 // Kanto line 4e (ROCKET's leftovers, continued): K2 a letter never sent.
 // Kanto line 4f (the SAFARI): K32 the WARDEN's teeth, K18 the legend of DRATINI.
+// Kanto line 4g: K23 the voice from the sea, K33 the ROUTE 3 rockslide.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -305,6 +306,14 @@ void HoennUpdateStories(void)
     // (the scene itself adds them with addobject).
     FlagSetTo(FLAG_HOENN_HIDE_DRATINI_POACHER, VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_STAKEOUT);
     FlagSetTo(FLAG_HOENN_HIDE_DRATINI_FAMILY, !IsNight() || VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_DONE);
+
+    // K23: once it has surfaced, the DRAGONITE comes back off ROUTE 25's cape at night.
+    FlagSetTo(FLAG_HOENN_HIDE_SEA_DRAGONITE, !IsNight() || VarGet(VAR_HOENN_STORY_DRAGONITE) < HOENN_DRAGONITE_SURFACED);
+
+    // K33: after PEWTER's GYM, a rockslide blocks ROUTE 3's road north (the
+    // two-tile gap to MT. MOON and ROUTE 4) until you help BROCK's brothers
+    // clear it. ROUTE 4 is still reachable from CERULEAN's side meanwhile.
+    FlagSetTo(FLAG_HOENN_HIDE_ROCKSLIDE, !FlagGet(FLAG_DEFEATED_PEWTER_GYM) || FlagGet(FLAG_HOENN_ROCKSLIDE_DONE));
 }
 
 // specialvar: TRUE at night (K18's WARDEN only goes to the cove after dark).

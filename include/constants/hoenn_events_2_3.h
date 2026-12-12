@@ -216,6 +216,21 @@
 #define HOENN_DRATINI_STAKEOUT 2 // he let you in after closing (the cove scene plays on arrival)
 #define HOENN_DRATINI_DONE     3 // the poacher's gone; DRAGON SCALE, TM100
 
+// K23: the voice from the sea (BILL's GRANDPA, ROUTE 25's cape at night)
+#define FLAG_HOENN_HIDE_SEA_DRAGONITE   (HOENN_23_KANTO_FLAGS + 0x60) // the DRAGONITE off the cape (the third night, then nights)
+#define FLAG_HOENN_DAILY_DRAGONITE      (HOENN_23_KANTO_DAILY + 0x01) // listened at the cape tonight (one night a step)
+#define VAR_HOENN_STORY_DRAGONITE       (HOENN_23_KANTO_VARS + 0x07)
+#define HOENN_DRAGONITE_NONE     0
+#define HOENN_DRAGONITE_TOLD     1 // GRANDPA plays BILL's recording out to sea at night
+#define HOENN_DRAGONITE_NIGHT_1  2 // a cry answered
+#define HOENN_DRAGONITE_NIGHT_2  3 // a shape in the waves
+#define HOENN_DRAGONITE_SURFACED 4 // the third night: a DRAGONITE surfaced
+#define HOENN_DRAGONITE_DONE     5 // told GRANDPA: RED CARD
+
+// K33: the ROUTE 3 rockslide (MT. MOON's road north; GYM LEADER BROCK's little brothers)
+#define FLAG_HOENN_HIDE_ROCKSLIDE       (HOENN_23_KANTO_FLAGS + 0x61) // the two boulders, the brothers and their GEODUDE
+#define FLAG_HOENN_ROCKSLIDE_DONE       (HOENN_23_KANTO_FLAGS + 0x62) // cleared: HARD STONE, WEAKNESS POLICY
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

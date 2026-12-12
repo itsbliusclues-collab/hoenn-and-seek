@@ -3125,6 +3125,231 @@ HoennSeek_Text_DratiniBack:
 	.string "WARDEN: They come up most nights.\n"
 	.string "Come and see them, but let them be.$"
 
+@ ---------------------------------------------------------------- K23
+@ K23 The voice from the sea (from the anime's lighthouse DRAGONITE): BILL's
+@ GRANDPA plays a call BILL recorded years ago out to sea at night. Something
+@ answers. Three nights at ROUTE 25's cape (a bg event at its tip, one night a
+@ step: FLAG_HOENN_DAILY_DRAGONITE): a cry, a shape, then a DRAGONITE surfaces,
+@ the last of its group, hoping for others. No battle, no catch (Brock's
+@ default). GRANDPA gives a RED CARD; the DRAGONITE comes back some nights.
+@ VAR_HOENN_STORY_DRAGONITE is HOENN_DRAGONITE_*.
+
+@ GRANDPA's hint wrapper calls this first (npc_hints.json "first"): ends the
+@ talk when it speaks, returns otherwise. Tells the story at night; the reward
+@ after the third night.
+HoennSeek_EventScript_GrampsDragonite::
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_SURFACED, HoennSeek_EventScript_GrampsDragoniteReward
+	goto_if_ne VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NONE, HoennSeek_EventScript_GrampsDragoniteReturn
+	specialvar VAR_RESULT, HoennStoryIsNight
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_GrampsDragoniteReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_GrampsDragonite, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_TOLD
+	release
+	end
+HoennSeek_EventScript_GrampsDragoniteReward:
+	lock
+	faceplayer
+	checkitemspace ITEM_RED_CARD
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_GrampsDragoniteSaw, MSGBOX_DEFAULT
+	giveitem ITEM_RED_CARD
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_DONE
+	msgbox HoennSeek_Text_GrampsDragoniteAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrampsDragoniteReturn:
+	return
+
+@ The cape's tip (a bg event facing the sea).
+HoennSeek_EventScript_CapeSea::
+	lockall
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NONE, HoennSeek_EventScript_CapeSeaPlain
+	goto_if_ge VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_SURFACED, HoennSeek_EventScript_CapeSeaAfter
+	specialvar VAR_RESULT, HoennStoryIsNight
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CapeSeaDay
+	goto_if_set FLAG_HOENN_DAILY_DRAGONITE, HoennSeek_EventScript_CapeSeaTonight
+	setflag FLAG_HOENN_DAILY_DRAGONITE
+	msgbox HoennSeek_Text_CapeSeaCall, MSGBOX_DEFAULT
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_1, HoennSeek_EventScript_CapeSeaNight2
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_2, HoennSeek_EventScript_CapeSeaNight3
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_WEAK
+	waitmoncry
+	msgbox HoennSeek_Text_CapeSeaNight1, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_1
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaNight2:
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_CapeSeaNight2, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_2
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaNight3:
+	msgbox HoennSeek_Text_CapeSeaNight3Wait, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	clearflag FLAG_HOENN_HIDE_SEA_DRAGONITE
+	addobject LOCALID_HOENN_SEA_DRAGONITE
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_CapeSeaNight3, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_SURFACED
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaDay:
+	msgbox HoennSeek_Text_CapeSeaDay, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaTonight:
+	msgbox HoennSeek_Text_CapeSeaTonight, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaAfter:
+	msgbox HoennSeek_Text_CapeSeaAfter, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaPlain:
+	msgbox HoennSeek_Text_CapeSeaPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_GrampsDragonite:
+	.string "Oh, you're up late too?\p"
+	.string "Years ago, BILL recorded the call\n"
+	.string "of a wild DRAGONITE for his work.\p"
+	.string "I play it out to sea at night, from\n"
+	.string "the tip of the cape. Lately…\l"
+	.string "something has been answering.\p"
+	.string "My old ears can't be sure. Would\n"
+	.string "you go and listen for me? It only\l"
+	.string "answers after dark.$"
+
+HoennSeek_Text_GrampsDragoniteSaw:
+	.string "A DRAGONITE? Out there?\p"
+	.string "Then it's been answering BILL's\n"
+	.string "recording all this time, hoping\l"
+	.string "it was one of its own…\p"
+	.string "Thank you for listening for me.\n"
+	.string "BILL found this in a box. Take it.$"
+
+HoennSeek_Text_GrampsDragoniteAfter:
+	.string "I'll keep playing it music at night.\n"
+	.string "Something nicer than a recording.$"
+
+HoennSeek_Text_CapeSeaCall:
+	.string "From BILL's house, the recorded\n"
+	.string "call drifts out over the dark sea…$"
+
+HoennSeek_Text_CapeSeaNight1:
+	.string "…Far away, something answered!\n"
+	.string "Come back tomorrow night.$"
+
+HoennSeek_Text_CapeSeaNight2:
+	.string "The answer is closer tonight.\p"
+	.string "Something huge moved under the\n"
+	.string "waves, then it was gone.\l"
+	.string "Come back tomorrow night.$"
+
+HoennSeek_Text_CapeSeaNight3Wait:
+	.string "The call drifts out. This time,\n"
+	.string "the water starts to churn…$"
+
+HoennSeek_Text_CapeSeaNight3:
+	.string "A DRAGONITE surfaced!\p"
+	.string "It looked at the cape, at the\n"
+	.string "house, then out to sea…\p"
+	.string "It's alone. It was hoping the call\n"
+	.string "was one of its own.\p"
+	.string "Better tell BILL's GRANDPA.$"
+
+HoennSeek_Text_CapeSeaDay:
+	.string "The sea is calm. The call only\n"
+	.string "gets an answer after dark.$"
+
+HoennSeek_Text_CapeSeaTonight:
+	.string "Nothing more tonight. Come back\n"
+	.string "tomorrow night.$"
+
+HoennSeek_Text_CapeSeaAfter:
+	.string "The sea at the end of the cape.\n"
+	.string "Some nights, a DRAGONITE comes\l"
+	.string "to listen to the music.$"
+
+HoennSeek_Text_CapeSeaPlain:
+	.string "The sea stretches away from the\n"
+	.string "tip of the cape.$"
+
+@ ---------------------------------------------------------------- K33
+@ K33 The ROUTE 3 rockslide: after PEWTER's GYM, two boulders block ROUTE 3's
+@ narrow road north. GYM LEADER BROCK's little brothers FORREST and TOMMY
+@ (canon siblings) are clearing it with their GEODUDE: theirs breaks the first;
+@ the last needs ROCK SMASH (or their big brother's ONIX, if you haven't got
+@ it). HARD STONE, WEAKNESS POLICY. Talking to either brother or a boulder
+@ runs it.
+HoennSeek_EventScript_Rockslide::
+	lock
+	faceplayer
+	checkitemspace ITEM_WEAKNESS_POLICY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_Rockslide1, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_GEODUDE, CRY_MODE_NORMAL
+	waitmoncry
+	playse SE_M_ROCK_THROW
+	removeobject LOCALID_HOENN_ROCKSLIDE_1
+	waitse
+	msgbox HoennSeek_Text_Rockslide2, MSGBOX_DEFAULT
+	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, HoennSeek_EventScript_RockslideOnix
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_RockslideSmash, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_RockslideClear
+HoennSeek_EventScript_RockslideOnix:
+	msgbox HoennSeek_Text_RockslideOnix, MSGBOX_DEFAULT
+HoennSeek_EventScript_RockslideClear:
+	closemessage
+	playse SE_M_ROCK_THROW
+	removeobject LOCALID_HOENN_ROCKSLIDE_2
+	waitse
+	setflag FLAG_HOENN_ROCKSLIDE_DONE
+	msgbox HoennSeek_Text_RockslideThanks, MSGBOX_DEFAULT
+	giveitem ITEM_HARD_STONE
+	giveitem ITEM_WEAKNESS_POLICY
+	msgbox HoennSeek_Text_RockslideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_Rockslide1:
+	.string "FORREST: A rockslide came down\n"
+	.string "last night! Nobody can get through\l"
+	.string "to MT. MOON!\p"
+	.string "TOMMY: Our big brother runs the GYM\n"
+	.string "in PEWTER. We're helping!\p"
+	.string "FORREST: Okay, GEODUDE! Smash it!$"
+
+HoennSeek_Text_Rockslide2:
+	.string "TOMMY: One down! But this one's\n"
+	.string "too big for our GEODUDE…$"
+
+HoennSeek_Text_RockslideSmash:
+	.string "{STR_VAR_1} used ROCK SMASH!$"
+
+HoennSeek_Text_RockslideOnix:
+	.string "FORREST: Don't worry, I've got\n"
+	.string "BROCK's spare ONIX ball. Go!$"
+
+HoennSeek_Text_RockslideThanks:
+	.string "TOMMY: The road's clear!\p"
+	.string "FORREST: BROCK says always pay back\n"
+	.string "a favor. Here, from his collection!$"
+
+HoennSeek_Text_RockslideAfter:
+	.string "FORREST: Don't tell BROCK we took\n"
+	.string "the ONIX ball out, okay?$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py
