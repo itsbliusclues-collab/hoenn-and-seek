@@ -176,12 +176,12 @@
         {
           "x": 8,
           "y": 4,
-          "text": "The ship-to-shore radio crackles: “...calm seas past CIANWOOD... light winds...”"
+          "text": "The ship-to-shore radio crackles: “…calm seas past CIANWOOD… light winds…”"
         },
         {
           "x": 9,
           "y": 4,
-          "text": "The ship-to-shore radio crackles: “...calm seas past CIANWOOD... light winds...”"
+          "text": "The ship-to-shore radio crackles: “…calm seas past CIANWOOD… light winds…”"
         }
       ],
       "objects": [
@@ -283,7 +283,7 @@
       "texts": {
         "RateIntro": [
           "Forty years I captained ships out of this port. You learn to read a crew.",
-          "Let's have a look at your {STR_VAR_1}..."
+          "Let's have a look at your {STR_VAR_1}…"
         ],
         "Rate0": "Hmph. That one would mutiny the first chance it got. Treat it better, sailor.",
         "Rate1": "It keeps its distance from you, like a deckhand who doesn't trust the captain yet.",
@@ -355,7 +355,7 @@
           "y": 6,
           "facing": "up",
           "text": [
-            "A LURE BALL for anything you hook, a NET BALL for WATER and BUG types...",
+            "A LURE BALL for anything you hook, a NET BALL for WATER and BUG types…",
             "And a DIVE BALL for anything you meet under the waves. This shop has all three!"
           ],
           "hints": [
@@ -514,7 +514,7 @@
           "y": 4,
           "facing": "right",
           "text": [
-            "One, two, turn... Oh! You surprised me.",
+            "One, two, turn… Oh! You surprised me.",
             "I'm practicing for my first show at the DANCE THEATER."
           ],
           "hints": [
@@ -734,7 +734,7 @@
           "y": 4,
           "facing": "right",
           "text": [
-            "Welcome to the ROUTE 6 BUG CLUB! Members only... but you can look around.",
+            "Welcome to the ROUTE 6 BUG CLUB! Members only… but you can look around.",
             "Our club rule: never let a BUG POKéMON go hungry!"
           ],
           "hints": [
@@ -1813,7 +1813,7 @@
           "x": 5,
           "y": 4,
           "facing": "down",
-          "text": "Breathe in... breathe out... Shh. The ABRA is asleep. Again."
+          "text": "Breathe in… breathe out… Shh. The ABRA is asleep. Again."
         },
         {
           "type": "mon",
@@ -1881,7 +1881,7 @@
           "facing": "left",
           "text": [
             "My husband drives the MAGNET TRAIN. He fixes everything in this flat with a magnet.",
-            "The fridge, the clock, the door... It all hums a little."
+            "The fridge, the clock, the door… It all hums a little."
           ]
         }
       ],

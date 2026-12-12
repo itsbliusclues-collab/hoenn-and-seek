@@ -98,7 +98,7 @@ HoennSeek_Text_ChainPool_MISTY_12::
 	.string "ARTICUNO roosts deep in SEAFOAM.\nI've heard it sing over the water,\lbut I've never seen it up close.$"
 
 HoennSeek_Text_ChainPool_MISTY_13::
-	.string "You beat JUAN in SOOTOPOLIS? I\nhear his gym floor is made of ice.\lMine's a pool. Mine's better.$"
+	.string "You beat JUAN in SOOTOPOLIS? I\nhear his GYM floor is made of ice.\lMine's a pool. Mine's better.$"
 
 HoennSeek_Text_ChainPool_MISTY_14::
 	.string "WALLACE won a contest with a water\nshow once. I watched the tape a\lhundred times. For research!$"
@@ -113,7 +113,7 @@ HoennSeek_Text_ChainPool_MISTY_17::
 	.string "Sixteen BADGES? You've seen more\ngyms than I have pools.\lWell, almost.$"
 
 HoennSeek_Text_ChainPool_BLUE_0::
-	.string "Gramps calls every Sunday now.\nEvery Sunday! This is your fault,\lyou know.$"
+	.string "Gramps calls every SUNDAY now.\nEvery SUNDAY! This is your fault,\lyou know.$"
 
 HoennSeek_Text_ChainPool_BLUE_1::
 	.string "DAISY made a PIDGEOT DOLL for my\nGYM. I put it in the back. Way in\lthe back.$"
@@ -122,7 +122,7 @@ HoennSeek_Text_ChainPool_BLUE_2::
 	.string "This road goes to the LEAGUE. I\nwas CHAMPION for about five\lminutes once. Best five\lminutes ever.$"
 
 HoennSeek_Text_ChainPool_BLUE_3::
-	.string "Smell ya later!\p...What? It's a classic. You'll\nmiss it when I'm gone.$"
+	.string "Smell ya later!\p…What? It's a classic. You'll miss\nit when I'm gone.$"
 
 HoennSeek_Text_ChainPool_BLUE_4::
 	.string "A PIDGEOT, huh? Mine was my first\ncatch, back when it was a PIDGEY.\lYours looks almost as fast.$"
@@ -143,7 +143,7 @@ HoennSeek_Text_ChainPool_BLUE_9::
 	.string "You caught MEW?! Gramps would cry.\nSeriously, don't tell him, he'll\lmake it a whole thing.$"
 
 HoennSeek_Text_ChainPool_BLUE_10::
-	.string "MEWTWO... I heard it was in the\ncave by CERULEAN. You went in\lthere? Okay, I'm impressed.$"
+	.string "MEWTWO… I heard it was in the cave\nby CERULEAN. You went in there?\lOkay, I'm impressed.$"
 
 HoennSeek_Text_ChainPool_BLUE_11::
 	.string "You beat NORMAN in PETALBURG? A\nGYM LEADER whose kids are trainers\ltoo. Sounds exhausting.$"
@@ -158,7 +158,7 @@ HoennSeek_Text_ChainPool_BLUE_14::
 	.string "You helped BROCK and MISTY too?\nYou're making the rest of us KANTO\lLEADERS look lazy.$"
 
 HoennSeek_Text_ChainPool_BLUE_15::
-	.string "You beat RED. I've never beaten\nhim. Not once. ...Okay,\lnot lately.$"
+	.string "You beat RED. I've never beaten\nhim. Not once. …Okay, not lately.$"
 
 HoennSeek_Text_ChainPool_BLUE_16::
 	.string "Sixteen BADGES. Mine's one of\nthem. Don't forget that.$"
@@ -230,7 +230,7 @@ HoennSeek_Text_ChainPool_MORTY_3::
 	.string "My GENGAR hides in my shadow when\nI sleep.\pI think it's guarding me. Or it\nlikes the dark. Probably both.$"
 
 HoennSeek_Text_ChainPool_MORTY_4::
-	.string "Your GENGAR is grinning at my\nshadow. ...Mine is grinning back.\lThey're planning something.$"
+	.string "Your GENGAR is grinning at my\nshadow. …Mine is grinning back.\lThey're planning something.$"
 
 HoennSeek_Text_ChainPool_MORTY_5::
 	.string "A HAUNTER. It wants to be traded,\nyou know. It told me. Don't worry,\lI won't tell anyone.$"
@@ -251,7 +251,7 @@ HoennSeek_Text_ChainPool_MORTY_10::
 	.string "A BANETTE. A doll someone threw\naway. It found you instead. That's\la good ending too.$"
 
 HoennSeek_Text_ChainPool_MORTY_11::
-	.string "You met HO-OH. I waited my whole\nlife to see it, and it chose you.\l...I'm glad it was you.$"
+	.string "You met HO-OH. I waited my whole\nlife to see it, and it chose you.\l…I'm glad it was you.$"
 
 HoennSeek_Text_ChainPool_MORTY_12::
 	.string "SUICUNE was one of the three the\nfire took and HO-OH brought back.\lIt must have trusted you.$"
@@ -296,7 +296,7 @@ HoennSeek_Text_ChainPool_SABRINA_7::
 	.string "An ESPEON. It grew from trust, not\nfrom a stone. You can't fake that,\leven with psychic power.$"
 
 HoennSeek_Text_ChainPool_SABRINA_8::
-	.string "Your MR. MIME is building a wall\naround us. ...It wants us to have\la quiet talk. How thoughtful.$"
+	.string "Your MR. MIME is building a wall\naround us. …It wants us to have a\lquiet talk. How thoughtful.$"
 
 HoennSeek_Text_ChainPool_SABRINA_9::
 	.string "A GARDEVOIR from HOENN. It feels\nwhat you feel. I spent years\llearning that. It was\lborn knowing.$"
@@ -320,7 +320,7 @@ HoennSeek_Text_ChainPool_SABRINA_15::
 	.string "Sixteen BADGES. I saw that the day\nyou first walked into my GYM. I\ldidn't say. You'd have\lstopped trying.$"
 
 HoennSeek_Text_ChainPool_SABRINA_16::
-	.string "HOENN's CHAMPION too. ...That one\nI didn't see coming. Thank you.\lIt's nice to be surprised.$"
+	.string "HOENN's CHAMPION too. …That one I\ndidn't see coming. Thank you. It's\lnice to be surprised.$"
 
 HoennSeek_Text_ChainPool_JUAN_0::
 	.string "WALLACE visits SOOTOPOLIS more\noften since the CONTEST. He says\lit's to see the city. He asks me\lfor advice every time.$"

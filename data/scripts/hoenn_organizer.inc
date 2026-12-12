@@ -290,8 +290,8 @@ HoennSeek_Text_OrganizerYoungster:
 	.string "Even my bed has a label. It says\n"
 	.string "BED. I KNOW it's a bed!\p"
 	.string "And she put my comics in number\n"
-	.string "order... Actually, that's handy.\p"
-	.string "...I'm going to go stay with my\n"
+	.string "order… Actually, that's handy.\p"
+	.string "…I'm going to go stay with my\n"
 	.string "friend down the road.$"
 
 @ ETHAN's or LYRA's contact line once you've met her (src/pokenav_match_call_data.c),

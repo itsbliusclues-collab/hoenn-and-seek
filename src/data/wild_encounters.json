@@ -71065,12 +71065,12 @@
               {
                 "min_level": 27,
                 "max_level": 28,
-                "species": "SPECIES_OMANYTE"
+                "species": "SPECIES_SEEL"
               },
               {
                 "min_level": 27,
                 "max_level": 28,
-                "species": "SPECIES_KABUTO"
+                "species": "SPECIES_GOLBAT"
               }
             ]
           },
@@ -72755,12 +72755,12 @@
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_LILEEP"
+                "species": "SPECIES_UNOWN_L"
               },
               {
                 "min_level": 5,
                 "max_level": 5,
-                "species": "SPECIES_ANORITH"
+                "species": "SPECIES_UNOWN_K"
               },
               {
                 "min_level": 5,

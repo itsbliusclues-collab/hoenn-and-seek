@@ -76,7 +76,7 @@ OlivineCity_HarborOffice_hoenn_Text_Sign5:
 	.string "A chart of the sea routes.\pA line runs from OLIVINE to\nVERMILION, and a long dotted one\lfrom VERMILION far to the south,\lto SLATEPORT CITY in HOENN.$"
 
 OlivineCity_HarborOffice_hoenn_Text_Sign6:
-	.string "The ship-to-shore radio crackles:\n“...calm seas past CIANWOOD...\llight winds...”$"
+	.string "The ship-to-shore radio crackles:\n“…calm seas past CIANWOOD…\llight winds…”$"
 
 OlivineCity_HarborOffice_hoenn_Text_Sign7:
-	.string "The ship-to-shore radio crackles:\n“...calm seas past CIANWOOD...\llight winds...”$"
+	.string "The ship-to-shore radio crackles:\n“…calm seas past CIANWOOD…\llight winds…”$"

@@ -108,7 +108,7 @@ def diglett():
     t = talk_to(E, s, "Route11_hns", "Route11_EventScript_Engineer", f"{OUT}/d1.ss", presses=9)
     show("foreman", t)
     check("told", E.getflag(f"{OUT}/d1.ss", C["FLAG_HOENN_DIGLETT_TOLD"]))
-    t = talk_to(E, f"{OUT}/d1.ss", "DiglettsCave_Tunnel_hns", "DiglettTunnel", f"{OUT}/d2.ss", presses=8, shots=f"{OUT}/dig_tunnel")
+    t = talk_to(E, f"{OUT}/d1.ss", "DiglettsCave_Tunnel_hns", "DiglettTunnel", f"{OUT}/d2.ss", presses=14, shots=f"{OUT}/dig_tunnel")
     show("DIGLETT", t)
     check("seen", E.getflag(f"{OUT}/d2.ss", C["FLAG_HOENN_DIGLETT_SEEN"]))
     t = talk_to(E, f"{OUT}/d2.ss", "PewterCity_Museum_1F_hns", "Museum_1F_EventScript_Receptionist", f"{OUT}/d3.ss", presses=5)

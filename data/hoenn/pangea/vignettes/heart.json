@@ -119,7 +119,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever CLEFABLE goes, the little ones go too."
+      "line": "The CLEFFA follow CLEFAIRY under the stars. CLEFABLE watches the sky."
     },
     {
       "key": "HAPPINY",
@@ -155,7 +155,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "BLISSEY keeps looking back to check nobody's been left behind."
+      "line": "The HAPPINY follow CHANSEY. BLISSEY makes sure no one gets lost."
     },
     {
       "key": "PORYGON",
@@ -187,7 +187,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "PORYGON-Z floats about, curious about everything."
+      "line": "PORYGON, PORYGON2 and PORYGON-Z float about, curious about everything."
     },
     {
       "key": "MEW",
@@ -209,7 +209,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MEW sniffs the air, then goes back to exploring."
+      "line": "MEW drifts about the garden, playing with anything it finds."
     },
     {
       "key": "TOGEPI",
@@ -263,7 +263,7 @@
           9
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "The TOGEPI toddle about. TOGETIC and TOGEKISS fly above them."
     },
     {
       "key": "CELEBI",
@@ -329,7 +329,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "DEOXYS is in no hurry to be anywhere."
+      "line": "DEOXYS drifts across the garden, looking at everything."
     }
   ]
 }
