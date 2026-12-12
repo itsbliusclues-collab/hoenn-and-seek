@@ -1591,6 +1591,7 @@ HoennSeek_EventScript_KangaMother::
 	lock
 	faceplayer
 	playmoncry SPECIES_KANGASKHAN, CRY_MODE_NORMAL
+	call HoennSeek_EventScript_TeethKanga @ 2.3 stories K32 (hoenn_stories_kanto.inc): ends the talk when it speaks
 	goto_if_unset FLAG_HOENN_KANGA_REUNITED, HoennSeek_EventScript_KangaMotherAlone
 	goto_if_unset FLAG_HOENN_KANGA_EGG_GIVEN, HoennSeek_EventScript_KangaMotherEgg
 	msgbox HoennSeek_Text_KangaMotherAfter, MSGBOX_DEFAULT

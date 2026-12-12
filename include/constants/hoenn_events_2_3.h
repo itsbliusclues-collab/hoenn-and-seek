@@ -202,6 +202,20 @@
 #define FLAG_HOENN_LETTER_GIVEN         (HOENN_23_KANTO_FLAGS + 0x59) // you gave him the letter (unset + DONE: you tore it up)
 #define FLAG_HOENN_LETTER_DONE          (HOENN_23_KANTO_FLAGS + 0x5A) // the letter is settled; 2 STAR PIECES
 
+// K32: the WARDEN's teeth (FUCHSIA's SAFARI gate, the KANGASKHAN mother in the BRUSH area)
+#define FLAG_HOENN_TEETH_TOLD           (HOENN_23_KANTO_FLAGS + 0x5B) // the WARDEN lost his teeth
+#define FLAG_HOENN_TEETH_FOUND          (HOENN_23_KANTO_FLAGS + 0x5C) // the KANGASKHAN mother had them in her pouch
+#define FLAG_HOENN_TEETH_DONE           (HOENN_23_KANTO_FLAGS + 0x5D) // given back: POWER BRACER
+
+// K18: the legend of DRATINI (after K32; the SAFARI BEACH's cove at night)
+#define FLAG_HOENN_HIDE_DRATINI_POACHER (HOENN_23_KANTO_FLAGS + 0x5E) // the poacher at the cove (only during the stake-out)
+#define FLAG_HOENN_HIDE_DRATINI_FAMILY  (HOENN_23_KANTO_FLAGS + 0x5F) // the DRATINI and DRAGONAIR (the scene's end; then nights)
+#define VAR_HOENN_STORY_DRATINI         (HOENN_23_KANTO_VARS + 0x06)
+#define HOENN_DRATINI_NONE     0
+#define HOENN_DRATINI_TOLD     1 // the WARDEN told you about the net in the cove
+#define HOENN_DRATINI_STAKEOUT 2 // he let you in after closing (the cove scene plays on arrival)
+#define HOENN_DRATINI_DONE     3 // the poacher's gone; DRAGON SCALE, TM100
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

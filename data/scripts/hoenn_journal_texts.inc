@@ -1696,6 +1696,42 @@ HoennSeek_Text_JournalLetterUnsentWhen::
 HoennSeek_Text_JournalLetterUnsentStep1::
 	.string "The safe held a letter from\nGIOVANNI, “To my son.” Find SILVER\lon ROUTE 22 at night.$"
 
+HoennSeek_Text_JournalWardenTeethHint::
+	.string "WARDEN mumbling?$"
+
+HoennSeek_Text_JournalWardenTeethTitle::
+	.string "The WARDEN's teeth$"
+
+HoennSeek_Text_JournalWardenTeethRumor::
+	.string "FUCHSIA's SAFARI WARDEN has been\nmumbling all week. Nobody can\lunderstand a word he says.$"
+
+HoennSeek_Text_JournalWardenTeethFoundText::
+	.string "The SAFARI WARDEN's gold teeth\nwere in the KANGASKHAN mother's\lpouch the whole time.$"
+
+HoennSeek_Text_JournalWardenTeethStep1::
+	.string "The SAFARI WARDEN lost his gold\nteeth. A KANGASKHAN was sniffing\laround him.$"
+
+HoennSeek_Text_JournalWardenTeethStep2::
+	.string "The KANGASKHAN mother had the\nWARDEN's teeth in her pouch. Bring\lthem back to him.$"
+
+HoennSeek_Text_JournalDratiniCoveHint::
+	.string "A net at night?$"
+
+HoennSeek_Text_JournalDratiniCoveTitle::
+	.string "DRATINI's cove$"
+
+HoennSeek_Text_JournalDratiniCoveRumor::
+	.string "Someone has been fishing the\nSAFARI ZONE's BEACH cove after\lclosing, with a net.$"
+
+HoennSeek_Text_JournalDratiniCoveFoundText::
+	.string "A DRAGONAIR and her DRATINI live\nin the SAFARI BEACH's cove. They\lsurface most nights.$"
+
+HoennSeek_Text_JournalDratiniCoveWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalDratiniCoveStep1::
+	.string "Someone nets the SAFARI BEACH's\ncove after dark. The WARDEN will\ltake me in at night.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

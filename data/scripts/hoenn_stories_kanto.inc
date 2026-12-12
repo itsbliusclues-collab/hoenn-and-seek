@@ -2924,6 +2924,207 @@ HoennSeek_Text_RobinHomeAfter:
 	.string "PIDGEOT and I train here every\n"
 	.string "day. This is where it all began!$"
 
+@ ---------------------------------------------------------------- K32, K18
+@ K32 The WARDEN's teeth (an homage to RED and BLUE's WARDEN): FUCHSIA's SAFARI
+@ WARDEN lost his teeth; the BRUSH area's KANGASKHAN mother (2.0 part 30a) has
+@ them in her pouch. POWER BRACER.
+@ K18 The legend of DRATINI: then the WARDEN tells you someone fishes the
+@ BEACH's cove at night with a net. At night he takes you in after closing (a
+@ warp, no SAFARI game): the poacher is there, you battle him, and a DRATINI and
+@ a DRAGONAIR surface. DRAGON SCALE, TM100 OUTRAGE. The family is there at night
+@ afterwards (not catchable: Brock's default, Dec 11). VAR_HOENN_STORY_DRATINI
+@ is HOENN_DRATINI_*.
+
+@ Called from the WARDEN's script (hoenn_safari_classic.inc) after the
+@ POKéBLOCK CASE: ends the talk when a story speaks, returns otherwise.
+HoennSeek_EventScript_WardenStories::
+	goto_if_unset FLAG_HOENN_TEETH_DONE, HoennSeek_EventScript_WardenTeeth
+	goto_if_eq VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_NONE, HoennSeek_EventScript_WardenDratiniTell
+	goto_if_eq VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_TOLD, HoennSeek_EventScript_WardenDratiniNight
+	return
+HoennSeek_EventScript_WardenTeeth:
+	goto_if_set FLAG_HOENN_TEETH_FOUND, HoennSeek_EventScript_WardenTeethBack
+	msgbox HoennSeek_Text_WardenTeethLost, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_TEETH_TOLD
+	release
+	end
+HoennSeek_EventScript_WardenTeethBack:
+	checkitemspace ITEM_POWER_BRACER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_WardenTeethBack, MSGBOX_DEFAULT
+	giveitem ITEM_POWER_BRACER
+	setflag FLAG_HOENN_TEETH_DONE
+	msgbox HoennSeek_Text_WardenTeethAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_WardenDratiniTell:
+	msgbox HoennSeek_Text_WardenDratiniTell, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_TOLD
+	release
+	end
+HoennSeek_EventScript_WardenDratiniNight:
+	specialvar VAR_RESULT, HoennStoryIsNight
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_WardenDratiniDay
+	msgbox HoennSeek_Text_WardenDratiniGo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_WardenDratiniLater
+	msgbox HoennSeek_Text_WardenDratiniFollow, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_STAKEOUT
+	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH_HNS, 33, 40
+	waitstate
+	release
+	end
+HoennSeek_EventScript_WardenDratiniDay:
+	msgbox HoennSeek_Text_WardenDratiniDay, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_WardenDratiniLater:
+	msgbox HoennSeek_Text_WardenDratiniLater, MSGBOX_DEFAULT
+	release
+	end
+
+@ Called first from the BRUSH area's KANGASKHAN mother (hoenn_lane_b.inc).
+HoennSeek_EventScript_TeethKanga::
+	goto_if_unset FLAG_HOENN_TEETH_TOLD, HoennSeek_EventScript_TeethKangaReturn
+	goto_if_set FLAG_HOENN_TEETH_FOUND, HoennSeek_EventScript_TeethKangaReturn
+	waitmoncry
+	msgbox HoennSeek_Text_TeethKanga, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_TEETH_FOUND
+	release
+	end
+HoennSeek_EventScript_TeethKangaReturn:
+	return
+
+@ The cove, on arrival (the BEACH's ON_FRAME table, state STAKEOUT).
+HoennSeek_EventScript_DratiniCove::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_DratiniCoveWarden, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_DRATINI_POACHER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_DratiniPoacher, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_RICKY_5, HoennSeek_Text_DratiniPoacherDefeat
+	msgbox HoennSeek_Text_DratiniPoacherAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_DRATINI_POACHER
+	setflag FLAG_HOENN_HIDE_DRATINI_POACHER
+	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_DONE
+	fadescreen FADE_FROM_BLACK
+	msgbox HoennSeek_Text_DratiniWait, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	clearflag FLAG_HOENN_HIDE_DRATINI_FAMILY
+	addobject LOCALID_HOENN_DRAGONAIR
+	playmoncry SPECIES_DRAGONAIR, CRY_MODE_NORMAL
+	waitmoncry
+	delay 20
+	addobject LOCALID_HOENN_DRATINI
+	playmoncry SPECIES_DRATINI, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_DratiniFamily, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM100
+	call_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_DratiniReward
+	msgbox HoennSeek_Text_DratiniBack, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE_HNS, 12, 6
+	waitstate
+	releaseall
+	end
+HoennSeek_EventScript_DratiniReward:
+	giveitem ITEM_DRAGON_SCALE
+	giveitem ITEM_TM100
+	return
+
+@ (The poacher and the WARDEN are only there during the scene above.)
+HoennSeek_EventScript_DratiniPoacher::
+	end
+
+HoennSeek_Text_WardenTeethLost:
+	.string "WARDEN: Mmf! Ah'm tho thorry,\n"
+	.string "ah can't thpeak properly!\p"
+	.string "Ah lotht my teeth! My gold teeth!\n"
+	.string "Thomewhere in the THAFARI…\p"
+	.string "The KANGATHKHAN wath thniffing\n"
+	.string "around me thith morning…$"
+
+HoennSeek_Text_TeethKanga:
+	.string "The KANGASKHAN reached into her\n"
+	.string "pouch and pulled out…\p"
+	.string "…a set of gold teeth!\n"
+	.string "She looks very pleased with herself.$"
+
+HoennSeek_Text_WardenTeethBack:
+	.string "WARDEN: My teeth! The KANGATHKHAN\n"
+	.string "had them? Hold on…\p"
+	.string "…There! Much better!\p"
+	.string "I've been mumbling all week. Nobody\n"
+	.string "understood a word. Take this!$"
+
+HoennSeek_Text_WardenTeethAfter:
+	.string "Every SAFARI WARDEN loses his teeth\n"
+	.string "at least once. It's tradition!$"
+
+HoennSeek_Text_WardenDratiniTell:
+	.string "WARDEN: Now that I can talk again,\n"
+	.string "something's been bothering me.\p"
+	.string "Someone's been fishing the BEACH's\n"
+	.string "cove after closing. With a net.\p"
+	.string "There's something in that cove\n"
+	.string "worth protecting. Come back tonight\l"
+	.string "and I'll let you in.$"
+
+HoennSeek_Text_WardenDratiniDay:
+	.string "WARDEN: Not now. Whoever it is\n"
+	.string "only comes after dark.$"
+
+HoennSeek_Text_WardenDratiniGo:
+	.string "WARDEN: It's dark. The SAFARI's\n"
+	.string "closed. Shall we go to the cove?$"
+
+HoennSeek_Text_WardenDratiniFollow:
+	.string "Quietly, now. Follow me.$"
+
+HoennSeek_Text_WardenDratiniLater:
+	.string "Don't wait too long. Every night\n"
+	.string "that net goes back in the water.$"
+
+HoennSeek_Text_DratiniCoveWarden:
+	.string "WARDEN: Look! At the water's edge!\n"
+	.string "Stop right there!$"
+
+HoennSeek_Text_DratiniPoacher:
+	.string "Huh? Nobody's supposed to be here\n"
+	.string "after dark!\p"
+	.string "Do you know what's in this cove?\n"
+	.string "Collectors pay a fortune for them.\l"
+	.string "Get lost, kid!$"
+
+HoennSeek_Text_DratiniPoacherDefeat:
+	.string "Fine! Fine! Keep your cove!$"
+
+HoennSeek_Text_DratiniPoacherAfter:
+	.string "I'm going! Take the stupid net!$"
+
+HoennSeek_Text_DratiniWait:
+	.string "WARDEN: Wait. Don't move.\n"
+	.string "Watch the water.$"
+
+HoennSeek_Text_DratiniFamily:
+	.string "A DRAGONAIR and a little DRATINI\n"
+	.string "surfaced in the moonlight!\p"
+	.string "WARDEN: There's been a DRAGONAIR\n"
+	.string "in this cove since before I was\l"
+	.string "WARDEN. Now she has a little one.\p"
+	.string "That's who the net was for.\n"
+	.string "Thank you. Please, take these.$"
+
+HoennSeek_Text_DratiniBack:
+	.string "WARDEN: They come up most nights.\n"
+	.string "Come and see them, but let them be.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py
