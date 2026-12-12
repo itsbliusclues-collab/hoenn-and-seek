@@ -1382,6 +1382,9 @@ static const struct SpriteFrameImage sPicTable_MewtwoMegaY[] = {
 };
 #endif // P_MEGA_EVOLUTIONS
 #endif // OW_BATTLE_ONLY_FORMS
+static const struct SpriteFrameImage sPicTable_MewtwoArmored[] = {
+    overworld_ascending_frames(gObjectEventPic_MewtwoArmored, 4, 4),
+};
 #endif //P_FAMILY_MEWTWO
 
 #if P_FAMILY_MEW

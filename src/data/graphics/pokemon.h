@@ -6494,6 +6494,18 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS && OW_BATTLE_ONLY_FORMS
 #endif //P_MEGA_EVOLUTIONS
+
+    // Armored MEWTWO (Hoenn & Seek 2.3, K5). Sprites by othienka.
+    const u32 gMonFrontPic_MewtwoArmored[] = INCBIN_U32("graphics/pokemon/mewtwo/armored/front.4bpp.smol");
+    const u16 gMonPalette_MewtwoArmored[] = INCBIN_U16("graphics/pokemon/mewtwo/armored/normal.gbapal");
+    const u32 gMonBackPic_MewtwoArmored[] = INCBIN_U32("graphics/pokemon/mewtwo/armored/back.4bpp.smol");
+    const u16 gMonShinyPalette_MewtwoArmored[] = INCBIN_U16("graphics/pokemon/mewtwo/armored/shiny.gbapal");
+    const u8 gMonIcon_MewtwoArmored[] = INCBIN_U8("graphics/pokemon/mewtwo/armored/icon.4bpp");
+    const u32 gObjectEventPic_MewtwoArmored[] = INCBIN_COMP("graphics/pokemon/mewtwo/armored/overworld.4bpp");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_MewtwoArmored[] = INCBIN_U16("graphics/pokemon/mewtwo/armored/overworld_normal.gbapal");
+    const u16 gShinyOverworldPalette_MewtwoArmored[] = INCBIN_U16("graphics/pokemon/mewtwo/armored/overworld_shiny.gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //P_FAMILY_MEWTWO
 
 #if P_FAMILY_MEW

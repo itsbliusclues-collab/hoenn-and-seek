@@ -921,5 +921,6 @@ gSpecials::
 	def_special HoennCyclingFinish          @ 2.3 K21
 	def_special HoennLeadStaysAwake         @ 2.3 K16
 	def_special HoennCinnabarStages         @ 2.3 K4
+	def_special HoennSetupArmoredMewtwo     @ 2.3 K5
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9

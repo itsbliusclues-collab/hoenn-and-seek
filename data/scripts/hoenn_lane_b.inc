@@ -2492,15 +2492,10 @@ HoennSeek_Text_CallRayquaza:
 HoennSeek_EventScript_JournalPageCinnabar::
 	lockall
 	goto_if_set FLAG_HOENN_JOURNAL_PAGE_1, HoennSeek_EventScript_JournalCinnabarDone
-	msgbox HoennSeek_Text_JournalFoundCinnabar, MSGBOX_DEFAULT
-	setflag FLAG_HOENN_JOURNAL_PAGE_1
-	msgbox HoennSeek_Text_JournalPage1, MSGBOX_DEFAULT
-	call HoennSeek_EventScript_JournalCount
-	@ The fourth page found right here: the cameo plays at once.
-	specialvar VAR_RESULT, HoennMewtwoCameoDue
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBRelease
-	closemessage
-	goto HoennSeek_EventScript_MewtwoCameoScene
+	@ 2.3 K5: the first page moved to the terminal in ROCKET's lab under the
+	@ crater (HoennSeek_EventScript_LabTerminal); the crater only hints at it.
+	msgbox HoennSeek_Text_CraterNoPage, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_LaneBRelease
 HoennSeek_EventScript_JournalCinnabarDone:
 	msgbox HoennSeek_Text_JournalCinnabarDone, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_LaneBRelease
@@ -2843,6 +2838,12 @@ HoennSeek_Text_JournalFoundCinnabar:
 	.string "Something is caught in the\n"
 	.string "crater's rocks…\p"
 	.string "A scorched page from a journal!$"
+
+HoennSeek_Text_CraterNoPage:
+	.string "Scorched stone and old ash.\p"
+	.string "Someone swept the ash aside here,\n"
+	.string "as if they'd carried papers down\l"
+	.string "to somewhere under the island.$"
 
 HoennSeek_Text_JournalCinnabarDone:
 	.string "The crater's rocks are still warm\n"

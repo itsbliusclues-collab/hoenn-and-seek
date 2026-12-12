@@ -7,6 +7,7 @@
 #include "battle_util.h"
 #include "battle_move_resolution.h"
 #include "battle_scripts.h"
+#include "battle_script_commands.h"
 #include "battle_z_move.h"
 #include "item.h"
 #include "battle_controllers.h"
@@ -2556,6 +2557,13 @@ static enum MoveEndResult MoveEndFaintBlock(void)
             gBattleStruct->eventState.moveEndBlock++;
             break;
         case FAINT_BLOCK_FAINT_TARGET:
+            if (HoennArmoredMewtwoBreaks(gBattlerTarget)) // Hoenn & Seek 2.3 (K5)
+            {
+                BattleScriptCall(BattleScript_ArmoredMewtwoTeleports);
+                result = MOVEEND_RESULT_RUN_SCRIPT;
+                gBattleStruct->eventState.moveEndBlock++;
+                break;
+            }
             gBattlerFainted = gBattlerTarget;
             TryUpdateEvolutionTracker(IF_DEFEAT_X_WITH_ITEMS, 1, MOVE_NONE);
             TryDeactivateSleepClause(GetBattlerSide(gBattlerTarget), gBattlerPartyIndexes[gBattlerTarget]);

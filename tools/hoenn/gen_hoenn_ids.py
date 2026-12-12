@@ -112,6 +112,9 @@ LATE_TRAINERS = [
     # 2.3 stories, Kanto line 4j
     "TRAINER_CAMERON_3",            # K21: DUKE, the CYCLING ROAD gang's leader
     "TRAINER_DALTON_2",             # K4: the VERMILION dockers' boss
+    "TRAINER_DALTON_3",             # K5: the CINNABAR lab's first scientist
+    "TRAINER_DALTON_4",             # K5: the second scientist
+    "TRAINER_DALTON_5",             # K5: ARIANA, at the lab's gate
 ]
 
 def rd(p):

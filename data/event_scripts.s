@@ -355,6 +355,7 @@ gStdScripts_End::
 	.include "data/maps/Route124_Trench_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 25a
 	.include "data/maps/ShoalCave_IceChamber_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 26a
 	.include "data/maps/RuinsOfAlph_Sanctum_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 28
+	.include "data/maps/CinnabarIsland_Lab_hoenn/scripts.inc" @ Hoenn & Seek 2.3 K5
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
 	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14

@@ -582,6 +582,18 @@
      "legend": {"R": {"from": [12, 22]}, "S": {"from": [6, 29]}, "a": {"from": [28, 38]}, "b": {"from": [61, 33]}, "c": {"from": [7, 29]}, "d": {"from": [60, 33]}, "e": {"from": [0, 15]}, "f": {"from": [1, 15]}, "g": {"from": [10, 22]}, "h": {"from": [11, 22]}, "i": {"from": [32, 22]}, "j": {"from": [36, 22]}, "k": {"from": [33, 22]}, "l": {"from": [29, 30]}, "m": {"from": [0, 16]}, "n": {"from": [1, 16]}, "o": {"from": [10, 23]}, "p": {"from": [12, 32]}, "q": {"from": [11, 23]}, "r": {"from": [23, 36]}, "s": {"from": [33, 23]}, "t": {"from": [33, 21]}, "u": {"from": [12, 25]}, "v": {"from": [35, 24]}, "w": {"from": [15, 25]}, "~": {"from": [31, 0]}}}
    ]
   },
+  "CinnabarIsland_Lab_hoenn": {
+   "_": "2.3 K5: ROCKET's lab under CINNABAR, cut from ROCKET HIDEOUT B3F: the stair room (its second staircase floored over), the corridor along the bottom, and the computer room behind the gate, where the armored MEWTWO is kept",
+   "source": "LAYOUT_ROCKET_HIDEOUT_B3F_HNS",
+   "layout": "LAYOUT_CINNABAR_ISLAND_LAB_HOENN",
+   "border": "source",
+   "ops": [
+    {"_": "B3F's west half", "at": [0, 0, 18, 15], "from": [0, 0]},
+    {"_": "floor over the lower staircase", "at": [3, 6, 3, 5], "from": [3, 5], "tile": [1, 1]},
+    {"cells": [[6, 6]], "from": [6, 7]},
+    {"_": "the south wall's cap without B3F's machines", "at": [4, 14, 4, 1], "from": [1, 14], "tile": [1, 1]}
+   ]
+  },
   "RuinsOfAlph_Sanctum_hoenn": {
    "source": "LAYOUT_RUINS_OF_ALPH_B1F_HNS",
    "layout": "LAYOUT_RUINS_OF_ALPH_SANCTUM_HOENN",

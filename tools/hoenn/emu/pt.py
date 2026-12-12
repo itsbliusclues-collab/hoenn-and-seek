@@ -141,7 +141,7 @@ class Emu:
         (0 = POCKET_ITEMS; gBagPockets[pocket].itemSlots). Quantities are stored
         XOR the low half of gSaveBlock2Ptr->encryptionKey (src/item.c)."""
         sb2 = self.read_words(state_in, self.s("gSaveBlock2Ptr"), 1)[0]
-        key = self.read_words(state_in, sb2 + 0xAC, 1)[0] & 0xFFFF
+        key = self.read_words(state_in, sb2 + 0x44, 1)[0] & 0xFFFF  # encryptionKey (SB2 +0x44)
         bp = self.s("gBagPockets") + 8 * pocket
         slots, cap = self.read_words(state_in, bp, 2)
         cap &= 0x3FF  # capacity:10 bitfield

@@ -37,8 +37,8 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Kanto 4k | Routes: K16 | built |
 | Kanto 5a | CINNABAR: K3 | built |
 | Kanto 5b | CINNABAR: K4 | built |
+| Kanto 5c | CINNABAR: K5 | built |
 | Kanto 4 | Routes and side towns: K7, K34 (each needs a map mockup first) | |
-| Kanto 5 | CINNABAR: K5 (needs the armored MEWTWO sprites) | |
 | Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
 
 ## How a story is built (groundwork)

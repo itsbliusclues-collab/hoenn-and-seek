@@ -50,6 +50,11 @@
 #include "constants/map_groups.h"
 #include "hoenn_time.h"
 #include "fieldmap.h"
+#include "script_pokemon_util.h"
+#include "constants/moves.h"
+#include "constants/items.h"
+#include "constants/hoenn_events_2_1.h"
+#include "constants/hoenn_events.h"
 
 #if IS_HNS
 
@@ -83,6 +88,9 @@
 #define HOENN_STORY_TRAINER_NINJA_5       TRAINER_CAMERON_2
 #define HOENN_STORY_TRAINER_CYCLE_LEADER  TRAINER_CAMERON_3  // K21: DUKE
 #define HOENN_STORY_TRAINER_DOCK_BOSS     TRAINER_DALTON_2   // K4: HAMISH, the dockers' boss
+#define HOENN_STORY_TRAINER_LAB_1         TRAINER_DALTON_3   // K5: the CINNABAR lab's scientists
+#define HOENN_STORY_TRAINER_LAB_2         TRAINER_DALTON_4
+#define HOENN_STORY_TRAINER_LAB_ADMIN     TRAINER_DALTON_5   // K5: ARIANA
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -114,6 +122,9 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NINJA_5,
     HOENN_STORY_TRAINER_CYCLE_LEADER,    // K21
     HOENN_STORY_TRAINER_DOCK_BOSS,       // K4
+    HOENN_STORY_TRAINER_LAB_1,           // K5
+    HOENN_STORY_TRAINER_LAB_2,
+    HOENN_STORY_TRAINER_LAB_ADMIN,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -309,6 +320,22 @@ static void UpdateBricks(void)
     FlagSet(FLAG_HOENN_HIDE_BRICKS_BLAINE); // only shown during the last scene
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_CINNABAR, bricks < HOENN_BRICKS_STONE);
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_VERMILION, bricks < HOENN_BRICKS_STONE);
+
+    // K5: BLAINE waits at the top of the stairs until he lets you down; the
+    // armored MEWTWO is in its pod until its armor breaks (and never once the
+    // real MEWTWO is caught: the terminal tells that save the story instead).
+    FlagSetTo(FLAG_HOENN_HIDE_LAB_BLAINE, bricks != HOENN_BRICKS_DONE
+                                         || VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_OPEN);
+    FlagSetTo(FLAG_HOENN_HIDE_ARMORED_MEWTWO, FlagGet(FLAG_HOENN_ARMOR_BROKEN)
+                                             || FlagGet(FLAG_HOENN_CAUGHT_MEWTWO));
+    FlagSetTo(FLAG_HOENN_HIDE_LAB_ARIANA, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_ADMIN);
+    // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
+    // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.
+    if (!FlagGet(FLAG_HOENN_HIDE_LAB_BLAINE) && !FlagGet(FLAG_HIDE_CINNABAR_BLAINE))
+    {
+        FlagSet(FLAG_HIDE_CINNABAR_BLAINE);
+        FlagClear(FLAG_HIDE_DOJO_BLAINE);
+    }
 }
 
 void HoennUpdateStories(void)
@@ -626,4 +653,21 @@ void HoennCinnabarStages(void)
             MapGridSetMetatileEntryAt(sCinnabarStages[i].blocks[j].x + MAP_OFFSET,
                                       sCinnabarStages[i].blocks[j].y + MAP_OFFSET,
                                       sCinnabarStages[i].blocks[j].block);
+}
+
+// ---------------------------------------------------------------------------
+// K5: special HoennSetupArmoredMewtwo. The lab's MEWTWO at the ladder level
+// (never under HOENN_ARMORED_MEWTWO_MIN_LEVEL), with its own moves. Follow it
+// with BattleSetup_StartLegendaryBattle. It can't be caught and teleports away
+// when knocked out (battle_script_commands.c, SPECIES_MEWTWO_ARMORED).
+void HoennSetupArmoredMewtwo(void)
+{
+    static const u16 sMoves[MAX_MON_MOVES] = {MOVE_PSYSTRIKE, MOVE_AURA_SPHERE, MOVE_IRON_DEFENSE, MOVE_RECOVER};
+    u32 i, level = HoennScaledAce(HOENN_LADDER_TOP_90);
+
+    if (level < HOENN_ARMORED_MEWTWO_MIN_LEVEL)
+        level = HOENN_ARMORED_MEWTWO_MIN_LEVEL;
+    CreateScriptedWildMon(SPECIES_MEWTWO_ARMORED, level, ITEM_NONE);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&gEnemyParty[0], sMoves[i], i);
 }

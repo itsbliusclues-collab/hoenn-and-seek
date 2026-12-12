@@ -43,6 +43,7 @@ union TRANSPARENT StatChangeFlags
 bool32 HasBattlerActedThisTurn(enum BattlerId battler);
 u32 GetBattlerTurnOrderNum(enum BattlerId battler);
 bool32 NoAliveMonsForBattlerSide(enum BattlerId battler);
+bool32 HoennArmoredMewtwoBreaks(enum BattlerId battler); // Hoenn & Seek 2.3 (K5)
 bool32 NoAliveMonsForPlayer(void);
 bool32 NoAliveMonsForEitherParty(void);
 void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum MoveEffect moveEffect, const u8 *battleScript, enum SetMoveEffectFlags effectFlags);

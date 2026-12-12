@@ -7880,3 +7880,176 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Payback
 - Bullet Punch
 
+=== TRAINER_DALTON_3 ===
+Name: GIDEON
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Magnezone @ Magnet
+Level: 60
+Ability: Sturdy
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
+Porygon2 @ Eviolite
+Level: 60
+Ability: Download
+Nature: Calm
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Ice Beam
+- Recover
+- Thunder Wave
+
+Electrode @ Light Clay
+Level: 61
+Ability: Static
+Nature: Timid
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Reflect
+- Light Screen
+- Explosion
+
+=== TRAINER_DALTON_4 ===
+Name: CHARLES
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Weezing @ Black Sludge
+Level: 61
+Ability: Levitate
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Fire Blast
+- Will-O-Wisp
+- Pain Split
+
+Muk @ Leftovers
+Level: 61
+Ability: Sticky Hold
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Shadow Sneak
+- Drain Punch
+- Curse
+
+Magmortar @ Expert Belt
+Level: 61
+Ability: Flame Body
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Thunderbolt
+- Focus Blast
+- Will-O-Wisp
+
+Porygon Z @ Choice Specs
+Level: 62
+Ability: Adaptability
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Shadow Ball
+- Ice Beam
+- Dark Pulse
+
+=== TRAINER_DALTON_5 ===
+Name: ARIANA
+Class: Rocket Admin Hns
+Pic: Ariana Hns
+Gender: Female
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Arbok @ Black Sludge
+Level: 63
+Ability: Intimidate
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Sucker Punch
+- Coil
+- Earthquake
+
+Vileplume @ Leftovers
+Level: 63
+Ability: Chlorophyll
+Nature: Calm
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Sludge Bomb
+- Moonblast
+- Sleep Powder
+
+Murkrow @ Eviolite
+Level: 63
+Ability: Prankster
+Nature: Impish
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Roost
+- Haze
+- Taunt
+
+Houndoom @ Life Orb
+Level: 64
+Ability: Flash Fire
+Nature: Timid
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Fire Blast
+- Sludge Bomb
+- Nasty Plot
+
+Crobat @ Sitrus Berry
+Level: 64
+Ability: Inner Focus
+Nature: Jolly
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Cross Poison
+- U-turn
+- Roost
+
+Honchkrow @ Life Orb
+Level: 65
+Ability: Moxie
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Sucker Punch
+- Night Slash
+- Heat Wave
+

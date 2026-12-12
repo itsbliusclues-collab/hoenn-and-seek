@@ -246,6 +246,20 @@ BattleScript_TrainerBallBlock::
 	waitmessage B_WAIT_TIME_LONG
 	finishaction
 
+@ Hoenn & Seek 2.3 (K5): no ball holds the armored MEWTWO. A MASTER BALL bounces
+@ back into the bag (Cmd_handleballthrow puts it back); any other ball is lost.
+BattleScript_ArmorDeflectedMasterBall::
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_ARMORDEFLECTEDMASTERBALL
+	waitmessage B_WAIT_TIME_LONG
+	finishaction
+
+BattleScript_ArmorShatteredBall::
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_ARMORSHATTEREDBALL
+	waitmessage B_WAIT_TIME_LONG
+	finishaction
+
 BattleScript_RunByUsingItem::
 	playse SE_FLEE
 	setbyte gBattleOutcome, B_OUTCOME_RAN

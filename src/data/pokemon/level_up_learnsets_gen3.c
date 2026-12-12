@@ -498,6 +498,7 @@ const struct LevelUpMove *const gLevelUpLearnsets_Gen3[NUM_SPECIES] = {
     [SPECIES_MEWTWO_MEGA_X] = sMewtwoLevelUpLearnset,
     [SPECIES_MEWTWO_MEGA_Y] = sMewtwoLevelUpLearnset,
 #endif // P_MEGA_EVOLUTIONS
+    [SPECIES_MEWTWO_ARMORED] = sMewtwoLevelUpLearnset,
 #endif // P_FAMILY_MEWTWO
 #if P_FAMILY_MEW
     [SPECIES_MEW] = sMewLevelUpLearnset,

@@ -104,12 +104,17 @@ def on_rock(rows):
     return [[(v & ~0x3FF) | new.get(v & 0x3FF, v & 0x3FF) for v in row] for row in rows]
 
 
+CAVE_MOUTH = 0xA9 | 3 << 12  # Kanto_General's cave mouth (SEAFOAM's on ROUTE 20), a non-animated door
+
+
 def stage4(b, W):
     put(b, W, 39, 27, raw("LAYOUT_VIRIDIAN_CITY_HNS", 38, 24, 4, 4))
+    # K5: the crew's dig opened the crater's pond into stairs down to ROCKET's lab.
+    b[20 * W + 40] = CAVE_MOUTH
 
 
 STAGES = [stage1, stage2, stage3, stage4]
-DOORS = {3: (33, 21), 4: (41, 30)}  # stage -> its building's door (buildings.json)
+DOORS = {3: [(33, 21)], 4: [(41, 30), (40, 20)]}  # stage -> its doors (buildings.json; K5's lab stairs)
 
 
 def check_walks(stage_blocks):
@@ -135,8 +140,7 @@ def check_walks(stage_blocks):
                 lost = sorted(p for p in ps if p not in seen and b[p[1] * 72 + p[0]] == pb[p[1] * 72 + p[0]])
                 if lost:
                     bad.append("stage %d cuts off %d tiles (first %s)" % (k, len(lost), lost[0]))
-            if k in DOORS:
-                x, y = DOORS[k]
+            for x, y in DOORS.get(k, []):
                 if (x, y + 1) not in seen:
                     bad.append("stage %d: the door at %d,%d can't be reached" % (k, x, y))
             prev = (b, seen)

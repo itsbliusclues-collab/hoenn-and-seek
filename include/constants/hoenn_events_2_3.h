@@ -304,6 +304,24 @@
 #define HOENN_BRICKS_DIG      6 // the WEEZING's gone; the foreman's crew digs the MART's foundation
 #define HOENN_BRICKS_DONE     7 // the MART is open; the crew found stairs; BLAINE knows (PROTECTOR)
 
+// K5 Under the MANSION: the stairs the crew found in CINNABAR's crater go down to
+// ROCKET's old lab (CinnabarIsland_Lab_hoenn), where an armored MEWTWO is kept.
+// BLAINE guards the stairs until you're KANTO's champion. The lab's terminal holds
+// FUJI's first journal page (moved there from the crater), and CERULEAN CAVE's
+// MEWTWO waits only once the armor is broken (src/hoenn_lane_b.c).
+#define FLAG_HOENN_HIDE_LAB_BLAINE      (HOENN_23_KANTO_FLAGS + 0x80) // BLAINE at the top of the stairs
+#define FLAG_HOENN_HIDE_ARMORED_MEWTWO  (HOENN_23_KANTO_FLAGS + 0x81) // the lab's MEWTWO object
+#define FLAG_HOENN_ARMOR_BROKEN         (HOENN_23_KANTO_FLAGS + 0x82) // MEWTWO's armor broke; it teleported away
+#define FLAG_HOENN_LAB_TERMINAL         (HOENN_23_KANTO_FLAGS + 0x83) // the terminal's story was read
+#define FLAG_HOENN_HIDE_LAB_ARIANA      (HOENN_23_KANTO_FLAGS + 0x84) // ARIANA at the lab's gate (gone once beaten)
+#define VAR_HOENN_STORY_LAB             (HOENN_23_KANTO_VARS + 0x0E)
+#define HOENN_LAB_NONE      0
+#define HOENN_LAB_WAIT      1 // BLAINE: not until you're KANTO's champion
+#define HOENN_LAB_OPEN      2 // BLAINE stepped aside; go down
+#define HOENN_LAB_ADMIN     3 // ARIANA beaten; MEWTWO's pod is cracking
+#define HOENN_LAB_DONE      4 // the armor broke and MEWTWO teleported away
+#define HOENN_ARMORED_MEWTWO_MIN_LEVEL 70
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

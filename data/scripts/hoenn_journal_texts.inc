@@ -1895,7 +1895,7 @@ HoennSeek_Text_JournalCinnabarBricksRumor::
 	.string "A FOREMAN on CINNABAR's beach\nwants to put the island back on\lthe map.$"
 
 HoennSeek_Text_JournalCinnabarBricksFoundText::
-	.string "CINNABAR has a pier, a house and a\nMART again. Under the MART, the\lcrew found stairs. BLAINE knows\lwhere they go.$"
+	.string "CINNABAR has a pier, a house and a\nMART again. In the old crater, the\lcrew found stairs. BLAINE knows\lwhere they go.$"
 
 HoennSeek_Text_JournalCinnabarBricksStep1::
 	.string "The FOREMAN wants CINNABAR\nrebuilt. First, a crew: beat the\ldockers' boss in\lVERMILION's bunkhouse.$"
@@ -1916,7 +1916,31 @@ HoennSeek_Text_JournalCinnabarBricksStep6::
 	.string "The WEEZING has gone. Tell\nthe FOREMAN.$"
 
 HoennSeek_Text_JournalCinnabarBricksStep7::
-	.string "The crew found stairs under\nCINNABAR. BLAINE knows where\lthey go.$"
+	.string "The crew found stairs in\nCINNABAR's old crater. BLAINE\lknows where they go.$"
+
+HoennSeek_Text_JournalArmorLabHint::
+	.string "CINNABAR stairs?$"
+
+HoennSeek_Text_JournalArmorLabTitle::
+	.string "Under the MANSION$"
+
+HoennSeek_Text_JournalArmorLabRumor::
+	.string "BLAINE stands over the stairs the\ncrew found in CINNABAR's crater.\lHe knows what's down there.$"
+
+HoennSeek_Text_JournalArmorLabFoundText::
+	.string "Under CINNABAR, ROCKET kept a\nsecond MEWTWO in armor. The armor\lbroke and MEWTWO teleported away.\lFUJI's first page was on the\llab's terminal.$"
+
+HoennSeek_Text_JournalArmorLabStep1::
+	.string "BLAINE won't let you down the\ncrater's stairs until KANTO calls\lyou its champion.$"
+
+HoennSeek_Text_JournalArmorLabStep2::
+	.string "BLAINE and FUJI made MEWTWO.\nROCKET made another and put it in\larmor, in a lab under CINNABAR.\lBreak the armor.$"
+
+HoennSeek_Text_JournalArmorLabStep3::
+	.string "ARIANA ran. MEWTWO's pod is\ncracking, behind the lab's gate.$"
+
+HoennSeek_Text_JournalArmorLabStep4::
+	.string "MEWTWO's armor broke and it\nteleported away. Somewhere no one\lcan find it…$"
 
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
