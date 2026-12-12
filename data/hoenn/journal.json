@@ -689,7 +689,7 @@
        {"if": [{"flag": "FLAG_HOENN_DIGLETT_TOLD"}], "text": "ROUTE 11's crew keeps finding their machines broken. Find out who's digging in DIGLETT'S CAVE."},
        {"if": [{"flag": "FLAG_HOENN_DIGLETT_SEEN"}], "text": "The DIGLETT are protecting a forest above their tunnels. PEWTER MUSEUM's cave map would prove it."},
        {"if": [{"flag": "FLAG_HOENN_DIGLETT_MAP"}], "text": "You have PEWTER MUSEUM's cave map. Show it to the foreman on ROUTE 11."}]},
-    {"key": "CLEFAIRY_SHIP", "page": "kanto", "hint": "A rock pile?", "title": "The CLEFAIRY's ship",
+    {"key": "CLEFAIRY_SHIP", "page": "kanto", "hint": "A rock pile?", "title": "CLEFAIRY's ship",
      "rumor": "On dance nights, the CLEFAIRY in MT. MOON's square tend a pile of rocks and scrap.",
      "found_text": "The CLEFAIRY in MT. MOON built a ship to the moon out of rocks. A MOON STONE finished it.",
      "found": [{"flag": "FLAG_HOENN_SHIP_DONE"}],

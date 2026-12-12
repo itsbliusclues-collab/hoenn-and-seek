@@ -1558,6 +1558,21 @@ HoennSeek_Text_JournalDiglettStandStep2::
 HoennSeek_Text_JournalDiglettStandStep3::
 	.string "You have PEWTER MUSEUM's cave map.\nShow it to the foreman on\lROUTE 11.$"
 
+HoennSeek_Text_JournalClefairyShipHint::
+	.string "A rock pile?$"
+
+HoennSeek_Text_JournalClefairyShipTitle::
+	.string "CLEFAIRY's ship$"
+
+HoennSeek_Text_JournalClefairyShipRumor::
+	.string "On dance nights, the CLEFAIRY in\nMT. MOON's square tend a pile of\lrocks and scrap.$"
+
+HoennSeek_Text_JournalClefairyShipFoundText::
+	.string "The CLEFAIRY in MT. MOON built a\nship to the moon out of rocks. A\lMOON STONE finished it.$"
+
+HoennSeek_Text_JournalClefairyShipStep1::
+	.string "A CLEFAIRY in MT. MOON showed you\nits ship of rocks and scrap.\lThere's a gap on top for something\lthat shines like the moon.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
