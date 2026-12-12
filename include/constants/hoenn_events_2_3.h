@@ -146,6 +146,12 @@
 #define FLAG_HOENN_RAILS_CHASE_2        (HOENN_23_KANTO_FLAGS + 0x44) // ... and back to SAFFRON's
 #define FLAG_HOENN_RAILS_DONE           (HOENN_23_KANTO_FLAGS + 0x45) // the line was cut and you battled it
 
+// K15: DIGLETT's last stand (ROUTE 11's crew; a DIGLETT in the tunnel; PEWTER MUSEUM's cave map)
+#define FLAG_HOENN_DIGLETT_TOLD         (HOENN_23_KANTO_FLAGS + 0x46) // the foreman told you about the broken machines
+#define FLAG_HOENN_DIGLETT_SEEN         (HOENN_23_KANTO_FLAGS + 0x47) // a DIGLETT in the tunnel showed you why
+#define FLAG_HOENN_DIGLETT_MAP          (HOENN_23_KANTO_FLAGS + 0x48) // PEWTER MUSEUM lent you the cave map
+#define FLAG_HOENN_DIGLETT_DONE         (HOENN_23_KANTO_FLAGS + 0x49) // the foreman rerouted; ROCKY HELMET + SOFT SAND
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

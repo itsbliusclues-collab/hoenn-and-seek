@@ -1875,6 +1875,128 @@ HoennSeek_Text_RailsGatePlain:
 	.string "The ticket gate's computer.\n"
 	.string "It's humming quietly.$"
 
+@ ---------------------------------------------------------------- K15
+@ K15 DIGLETT's last stand (the anime's "Dig Those Diglett!"): ROUTE 11's
+@ crew wants to blast a road through DIGLETT'S CAVE, and their machines break
+@ every night. A DIGLETT in the tunnel shows why: the blast would bring down the
+@ forest above the tunnels. No battle: PEWTER MUSEUM lends you the cave map, and
+@ the foreman reroutes. ROCKY HELMET (the crew's) and SOFT SAND (the DIGLETT's).
+HoennSeek_EventScript_DiglettForeman::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_DIGLETT_DONE, HoennSeek_EventScript_DiglettForemanAfter
+	goto_if_set FLAG_HOENN_DIGLETT_MAP, HoennSeek_EventScript_DiglettForemanMap
+	goto_if_set FLAG_HOENN_DIGLETT_TOLD, HoennSeek_EventScript_DiglettForemanWaiting
+	msgbox HoennSeek_Text_DiglettForeman, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DIGLETT_TOLD
+	release
+	end
+HoennSeek_EventScript_DiglettForemanWaiting:
+	msgbox HoennSeek_Text_DiglettForemanWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DiglettForemanMap:
+	checkitemspace ITEM_ROCKY_HELMET
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_DiglettForemanMap, MSGBOX_DEFAULT
+	giveitem ITEM_ROCKY_HELMET
+	giveitem ITEM_SOFT_SAND
+	setflag FLAG_HOENN_DIGLETT_DONE
+	msgbox HoennSeek_Text_DiglettForemanGifts, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DiglettForemanAfter:
+	msgbox HoennSeek_Text_DiglettForemanAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_DiglettTunnel::
+	lock
+	faceplayer
+	playmoncry SPECIES_DIGLETT, CRY_MODE_NORMAL
+	waitmoncry
+	goto_if_unset FLAG_HOENN_DIGLETT_TOLD, HoennSeek_EventScript_DiglettTunnelPlain
+	goto_if_set FLAG_HOENN_DIGLETT_DONE, HoennSeek_EventScript_DiglettTunnelAfter
+	msgbox HoennSeek_Text_DiglettTunnel, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DIGLETT_SEEN
+	release
+	end
+HoennSeek_EventScript_DiglettTunnelPlain:
+	msgbox HoennSeek_Text_DiglettTunnelPlain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DiglettTunnelAfter:
+	msgbox HoennSeek_Text_DiglettTunnelAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_DiglettMuseum::
+	lock
+	faceplayer
+	goto_if_unset FLAG_HOENN_DIGLETT_SEEN, PewterCity_Museum_1F_EventScript_ReceptionistPlain
+	goto_if_set FLAG_HOENN_DIGLETT_MAP, PewterCity_Museum_1F_EventScript_ReceptionistPlain
+	msgbox HoennSeek_Text_DiglettMuseum, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DIGLETT_MAP
+	release
+	end
+
+HoennSeek_Text_DiglettForeman:
+	.string "FOREMAN: We're blasting a road\n"
+	.string "through DIGLETT'S CAVE to PEWTER.\l"
+	.string "It'll save everyone an hour!\p"
+	.string "Only, every night our machines get\n"
+	.string "wrecked. Holes all round the site.\p"
+	.string "If you're going through the cave,\n"
+	.string "find out who's digging, will you?$"
+
+HoennSeek_Text_DiglettForemanWaiting:
+	.string "FOREMAN: Holes again last night.\n"
+	.string "Someone in that cave knows why.$"
+
+HoennSeek_Text_DiglettForemanMap:
+	.string "FOREMAN: The DIGLETT? And the\n"
+	.string "forest's sitting on their tunnels?\p"
+	.string "… … …\p"
+	.string "That map doesn't lie. One blast,\n"
+	.string "and the whole woods comes down.\p"
+	.string "Fine. We'll go round. It's a\n"
+	.string "longer road, but it's a road.$"
+
+HoennSeek_Text_DiglettForemanGifts:
+	.string "FOREMAN: Here. The crew's spare\n"
+	.string "helmet. And the DIGLETT left this\l"
+	.string "sand on the bulldozer.$"
+
+HoennSeek_Text_DiglettForemanAfter:
+	.string "FOREMAN: The road goes round the\n"
+	.string "forest now. Not one hole since.$"
+
+HoennSeek_Text_DiglettTunnel:
+	.string "The DIGLETT pointed its nose at the\n"
+	.string "ceiling, then toward ROUTE 11.\p"
+	.string "Roots hang down through the rock\n"
+	.string "here. There's a forest right above\l"
+	.string "these tunnels.\p"
+	.string "If the crew blasts through, it\n"
+	.string "comes down. So they've been\l"
+	.string "digging under the machines.\p"
+	.string "PEWTER MUSEUM keeps a map of the\n"
+	.string "cave. That would prove it.$"
+
+HoennSeek_Text_DiglettTunnelPlain:
+	.string "Dig dig!$"
+
+HoennSeek_Text_DiglettTunnelAfter:
+	.string "The DIGLETT looks pleased with\n"
+	.string "itself.$"
+
+HoennSeek_Text_DiglettMuseum:
+	.string "A map of DIGLETT'S CAVE? We have\n"
+	.string "the old survey, with the forest\l"
+	.string "drawn above it.\p"
+	.string "Take it to the crew, by all means.\n"
+	.string "Just bring it back!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

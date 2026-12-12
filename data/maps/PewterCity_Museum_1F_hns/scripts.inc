@@ -15,7 +15,10 @@ PewterCity_Museum_1F_EventScript_ClawFossil::
 	end
 
 PewterCity_Museum_1F_EventScript_Receptionist::
-	msgbox PewterCity_Museum_1F_Text_Recptionist, MSGBOX_NPC
+	goto HoennSeek_EventScript_DiglettMuseum @ 2.3 K15: the cave map
+PewterCity_Museum_1F_EventScript_ReceptionistPlain::
+	msgbox PewterCity_Museum_1F_Text_Recptionist, MSGBOX_DEFAULT
+	release
 	end
 
 PewterCity_Museum_1F_EventScript_FossilWoman::
