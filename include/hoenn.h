@@ -267,6 +267,7 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer);
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
 void HoennUpdateStories(void);
 u16 HoennSchoolsAllBeaten(void);
+u16 HoennStoryIsNight(void);
 u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)

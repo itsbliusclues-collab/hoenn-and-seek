@@ -238,6 +238,7 @@ HoennSeek_EventScript_HintNpc28::
 
 @ Route25_BillsHouse_hns
 HoennSeek_EventScript_HintNpc29::
+	call HoennSeek_EventScript_GrampsDragonite
 	callnative HoennSeek_NpcHint
 	.2byte 29
 	goto_if_eq VAR_RESULT, FALSE, Route25_BillsHouse_EventScript_Gramps
