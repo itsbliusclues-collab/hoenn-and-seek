@@ -8,8 +8,7 @@
 @ The last link of the event-call switch. Add one case per call:
 @ 	case HOENN_CALL_X, HoennSeek_EventScript_CallX
 HoennSeek_EventScript_PhoneEvent22LaneB::
-	releaseall @ no call matched: the end of the chain
-	end
+	goto HoennSeek_EventScript_PhoneEventStories @ 2.3 stories' calls (hoenn_stories_kanto.inc)
 
 @ ---------------------------------------------------------------- 2.2-38 CELEBI's day and night
 

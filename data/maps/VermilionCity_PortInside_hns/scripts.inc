@@ -2,7 +2,10 @@ VermilionCity_PortInside_hns_MapScripts::
 	.byte 0
 
 VermilionPortIndoor_EventScript_Teacher::
-	msgbox VermilionPortPassage_Text_Teacher, MSGBOX_NPC
+	goto HoennSeek_EventScript_PortLetter @ Hoenn & Seek 2.3 K10: the sailor's letter
+VermilionPortIndoor_EventScript_TeacherPlain::
+	msgbox VermilionPortPassage_Text_Teacher, MSGBOX_DEFAULT
+	release
 	end
 VermilionPortIndoor_EventScript_Nerd::
 	msgbox VermilionPort_Text_SuperNerd, MSGBOX_NPC

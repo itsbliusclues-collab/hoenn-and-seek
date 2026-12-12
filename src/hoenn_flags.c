@@ -11,6 +11,9 @@
 //                                           by lane in constants/hoenn_events_2_1.h;
 //                                           2.2 uses the same arrays, by lane in
 //                                           constants/hoenn_events_2_2.h
+//   2.3  hoenn23Flags / hoenn23Vars         hand-defined flags for the Kanto and
+//                                           Hoenn stories, by block in
+//                                           constants/hoenn_events_2_3.h
 //
 // The ID ranges are documented in constants/hoenn_layout.h. GetFlagPointer and
 // GetVarPointer (src/event_data.c) call the two functions below for any Hoenn
@@ -26,6 +29,7 @@
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_1.h"
 #include "constants/hoenn_events_2_2.h"
+#include "constants/hoenn_events_2_3.h"
 
 #if IS_HNS
 
@@ -154,6 +158,26 @@ STATIC_ASSERT(FLAG_HOENN_PANGEA_VISITED_FIRST + HOENN_PANGEA_BIOME_COUNT <= HOEN
 // 2.1 slices (2.1 fixes add below these, inside the same slice).
 STATIC_ASSERT(FLAG_HOENN_CALL_DAN < HOENN_22_LANE_A_FLAGS, Hoenn21LaneAFlagsBelow2_2);
 STATIC_ASSERT(FLAG_HOENN_RYAN_HIDE_PYRAMID < HOENN_22_LANE_B_FLAGS, Hoenn21LaneBFlagsBelow2_2);
+
+// 2.3 stories: the range follows 2.1's and its blocks are in order
+// (constants/hoenn_events_2_3.h).
+STATIC_ASSERT(offsetof(struct SaveBlock3, hoenn23Flags) == 0x4E4, HoennHarness23FlagsOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock3, hoenn23Vars) == 0x564, HoennHarness23VarsOffset);
+STATIC_ASSERT(HOENN_23_FLAGS_START == HOENN_21_FLAGS_END + 1, Hoenn23FlagsFollow2_1);
+STATIC_ASSERT(HOENN_23_VARS_START == HOENN_21_VARS_START + HOENN_21_VARS_COUNT, Hoenn23VarsFollow2_1);
+STATIC_ASSERT(HOENN_23_FLAGS_END < SPECIAL_FLAGS_START, Hoenn23FlagsBelowSpecialFlags);
+STATIC_ASSERT(HOENN_23_VARS_START + HOENN_23_VARS_COUNT <= SPECIAL_VARS_START, Hoenn23VarsBelowSpecialVars);
+STATIC_ASSERT(HOENN_23_KANTO_FLAGS == HOENN_23_FLAGS_START, Hoenn23FirstFlagBlock);
+BLOCK_ORDER(HOENN_23_KANTO_FLAGS,      HOENN_23_HOENN_FLAGS);
+BLOCK_ORDER(HOENN_23_HOENN_FLAGS,      HOENN_23_FLAGS_SPARE);
+BLOCK_ORDER(HOENN_23_FLAGS_SPARE,      HOENN_23_JOURNAL_FLAGS);
+STATIC_ASSERT(HOENN_23_JOURNAL_FLAGS + HOENN_23_JOURNAL_FLAGS_COUNT == HOENN_23_DAILY_FLAGS_START, Hoenn23JournalBeforeDaily);
+STATIC_ASSERT(HOENN_23_DAILY_FLAGS_END + 1 == HOENN_23_WEEKLY_FLAGS_START, Hoenn23WeeklyFollowsDaily);
+STATIC_ASSERT(HOENN_23_WEEKLY_FLAGS_END == HOENN_23_FLAGS_END, Hoenn23WeeklyEndsRange);
+STATIC_ASSERT(HOENN_23_KANTO_VARS == HOENN_23_VARS_START, Hoenn23FirstVarBlock);
+BLOCK_ORDER(HOENN_23_KANTO_VARS,       HOENN_23_HOENN_VARS);
+BLOCK_ORDER(HOENN_23_HOENN_VARS,       HOENN_23_VARS_SPARE);
+STATIC_ASSERT(HOENN_23_VARS_SPARE < HOENN_23_VARS_START + HOENN_23_VARS_COUNT, Hoenn23VarsInsideRange);
 #undef LANE_FITS
 #undef BLOCK_ORDER
 
@@ -162,6 +186,8 @@ STATIC_ASSERT(FLAG_HOENN_RYAN_HIDE_PYRAMID < HOENN_22_LANE_B_FLAGS, Hoenn21LaneB
 // The byte holding a Hoenn flag. Only call it when IS_HOENN_FLAG(id).
 u8 *HoennGetFlagPointer(u16 id)
 {
+    if (IS_HOENN_23_FLAG(id))
+        return &gSaveBlock3Ptr->hoenn23Flags[(id - HOENN_23_FLAGS_START) / 8];
     if (IS_HOENN_21_FLAG(id))
         return &gSaveBlock3Ptr->hoenn21Flags[(id - HOENN_21_FLAGS_START) / 8];
     if (IS_HOENN_EVENT_FLAG(id))
@@ -172,6 +198,8 @@ u8 *HoennGetFlagPointer(u16 id)
 // A Hoenn var. Only call it when IS_HOENN_VAR(id).
 u16 *HoennGetVarPointer(u16 id)
 {
+    if (IS_HOENN_23_VAR(id))
+        return &gSaveBlock3Ptr->hoenn23Vars[id - HOENN_23_VARS_START];
     if (IS_HOENN_21_VAR(id))
         return &gSaveBlock3Ptr->hoenn21Vars[id - HOENN_21_VARS_START];
     if (IS_HOENN_EVENT_VAR(id))
@@ -190,6 +218,7 @@ void HoennClearAllFlagsAndVars(void)
     memset(gSaveBlock3Ptr->hoennVars, 0, sizeof(gSaveBlock3Ptr->hoennVars));
     HoennClearEventFlagsAndVars();
     Hoenn21ClearFlagsAndVars();
+    Hoenn23ClearFlagsAndVars();
 }
 
 // Just the 2.0 arrays. Also used by the save version 6 upgrade: a 1.0 save
@@ -205,6 +234,13 @@ void Hoenn21ClearFlagsAndVars(void)
 {
     memset(gSaveBlock3Ptr->hoenn21Flags, 0, sizeof(gSaveBlock3Ptr->hoenn21Flags));
     memset(gSaveBlock3Ptr->hoenn21Vars, 0, sizeof(gSaveBlock3Ptr->hoenn21Vars));
+}
+
+// Just the 2.3 story arrays. Also used by the save version 10 upgrade.
+void Hoenn23ClearFlagsAndVars(void)
+{
+    memset(gSaveBlock3Ptr->hoenn23Flags, 0, sizeof(gSaveBlock3Ptr->hoenn23Flags));
+    memset(gSaveBlock3Ptr->hoenn23Vars, 0, sizeof(gSaveBlock3Ptr->hoenn23Vars));
 }
 
 // The key-item pocket's extra slots (2.1-04, include/hoenn_bag.h): ClearBag
@@ -274,6 +310,11 @@ void HoennClearDailyFlags(void)
         if (!IsNightlyFlag(i))
             FlagClear(i);
     }
+    for (i = HOENN_23_DAILY_FLAGS_START; i <= HOENN_23_DAILY_FLAGS_END; i++)
+    {
+        if (!IsNightlyFlag(i))
+            FlagClear(i);
+    }
     HoennSwarmRoll(); // 2.1-07: a new day's swarm (src/hoenn_swarm.c)
     HoennRespawnNewDay(); // 2.3 P16: knocked-out unique Pokémon come back (src/hoenn_respawn.c)
 }
@@ -286,7 +327,7 @@ void HoennClearNightlyFlags(void)
         FlagClear(sNightlyFlags[i]);
 }
 
-// Weekly flags: HOENN_WEEKLY_FLAGS_START-END and 2.1's HOENN_21_WEEKLY_FLAGS_START-END. Part 2 clears them at the start
+// Weekly flags: HOENN_WEEKLY_FLAGS_START-END, 2.1's HOENN_21_WEEKLY_FLAGS_START-END and 2.3's. Part 2 clears them at the start
 // of each in-game week, once the weekday system exists.
 void HoennClearWeeklyFlags(void)
 {
@@ -294,6 +335,8 @@ void HoennClearWeeklyFlags(void)
     for (i = HOENN_WEEKLY_FLAGS_START; i <= HOENN_WEEKLY_FLAGS_END; i++)
         FlagClear(i);
     for (i = HOENN_21_WEEKLY_FLAGS_START; i <= HOENN_21_WEEKLY_FLAGS_END; i++)
+        FlagClear(i);
+    for (i = HOENN_23_WEEKLY_FLAGS_START; i <= HOENN_23_WEEKLY_FLAGS_END; i++)
         FlagClear(i);
 }
 

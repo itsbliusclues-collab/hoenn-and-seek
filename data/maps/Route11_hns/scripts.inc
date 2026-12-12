@@ -28,7 +28,10 @@ Route11_EventScript_Fidel::
 	end
 
 Route11_EventScript_Engineer::
-	msgbox Route11_Text_Engineer, MSGBOX_NPC
+	goto HoennSeek_EventScript_DiglettForeman @ 2.3 K15: the crew's foreman
+Route11_EventScript_EngineerPlain::
+	msgbox Route11_Text_Engineer, MSGBOX_DEFAULT
+	release
 	end
 
 Route11_EventScript_Item_Grass_Knot::

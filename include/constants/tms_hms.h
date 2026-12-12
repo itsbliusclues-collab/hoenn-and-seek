@@ -105,7 +105,32 @@
     F(SEED_BOMB) \
     F(KNOCK_OFF) \
     F(SUPERPOWER) \
-    F(HEAT_WAVE)
+    F(HEAT_WAVE) \
+    /* Hoenn & Seek 2.3 stories: TM100-TM123, each a story's reward (hoenn-docs/2.3-stories/) */ \
+    F(OUTRAGE) \
+    F(AQUA_TAIL) \
+    F(AIR_SLASH) \
+    F(POWER_GEM) \
+    F(HEAL_BELL) \
+    F(TRICK) \
+    F(SUPER_FANG) \
+    F(BATON_PASS) \
+    F(HYPER_VOICE) \
+    F(VACUUM_WAVE) \
+    F(SUCKER_PUNCH) \
+    F(ENCORE) \
+    F(PAIN_SPLIT) \
+    F(TAILWIND) \
+    F(BUG_BUZZ) \
+    F(NASTY_PLOT) \
+    F(GUNK_SHOT) \
+    F(ICE_FANG) \
+    F(FIRE_FANG) \
+    F(THUNDER_FANG) \
+    F(SIGNAL_BEAM) \
+    F(SPIKES) \
+    F(DOUBLE_EDGE) \
+    F(MAGIC_COAT)
 
 #define FOREACH_HM(F) \
     F(CUT) \

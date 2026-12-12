@@ -126,6 +126,7 @@ ViridianCity_Gym_Text_Guide_Win:
 
 ViridianCity_Gym_EventScript_GymStatue::
 	lockall
+	call HoennSeek_EventScript_SafeStatue @ 2.3 K1: the first number
 	goto_if_set FLAG_BADGE16_GET, ViridianCity_Gym_EventScript_GymStatuePostVictory
 	msgbox ViridianCity_Gym_Text_GymStatue
 	releaseall

@@ -23,6 +23,8 @@ IndigoPlateau_Pokecenter_OnTransition::
 
 
 IndigoPlateau_EventScript_Cooltrainer::
+	goto HoennSeek_EventScript_GordonIndigo @ 2.3 K12: he tells you how far GORDON got
+IndigoPlateau_EventScript_CooltrainerPlain::
 	msgbox IndigoPlateau_Text_CooltrainerM, MSGBOX_NPC
 	end
 

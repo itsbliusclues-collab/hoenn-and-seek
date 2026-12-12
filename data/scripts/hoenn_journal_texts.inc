@@ -1339,6 +1339,363 @@ HoennSeek_Text_JournalLeaderBlueFoundText::
 HoennSeek_Text_JournalLeaderBlueWhen::
 	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
 
+HoennSeek_Text_JournalEeveeBrothersHint::
+	.string "A stubborn EEVEE?$"
+
+HoennSeek_Text_JournalEeveeBrothersTitle::
+	.string "The EEVEE brothers$"
+
+HoennSeek_Text_JournalEeveeBrothersRumor::
+	.string "Four brothers live in CELADON\nMANSION, three with EEVEE's\levolutions. The youngest won't let\lhis EEVEE evolve.$"
+
+HoennSeek_Text_JournalEeveeBrothersFoundText::
+	.string "An EEVEE that stayed an EEVEE won\na double battle, and its brothers\lfinally saw why.$"
+
+HoennSeek_Text_JournalEeveeBrothersStep1::
+	.string "TOMMY wants to prove his EEVEE is\nstrong as it is. He's waiting for\lyou on ROUTE 7, where his two\lmiddle brothers train.$"
+
+HoennSeek_Text_JournalEeveeBrothersStep2::
+	.string "You and TOMMY beat his brothers in\na double battle. Their eldest\lbrother is still at CELADON\lMANSION, on the second floor.$"
+
+HoennSeek_Text_JournalCopycatDittoHint::
+	.string "A shy copycat?$"
+
+HoennSeek_Text_JournalCopycatDittoTitle::
+	.string "COPYCAT's DITTO$"
+
+HoennSeek_Text_JournalCopycatDittoRumor::
+	.string "The COPYCAT's DITTO in SAFFRON can\nturn into anything, but it always\lkeeps its own dot eyes.$"
+
+HoennSeek_Text_JournalCopycatDittoFoundText::
+	.string "After studying five famous faces,\nthe COPYCAT's DITTO finally copied\lone perfectly.$"
+
+HoennSeek_Text_JournalCopycatDittoStep1::
+	.string "The COPYCAT's DITTO wants to study\nreal faces. It seems to like\lPOKéMON with big, famous faces.\lShow it some from your party.$"
+
+HoennSeek_Text_JournalCopycatDittoStep2::
+	.string "DITTO has studied {STR_VAR_1} of five\nfaces:\l{STR_VAR_2}.\lStill to show it:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalHypnoNaptimeHint::
+	.string "Sleepwalkers?$"
+
+HoennSeek_Text_JournalHypnoNaptimeTitle::
+	.string "HYPNO's naptime$"
+
+HoennSeek_Text_JournalHypnoNaptimeRumor::
+	.string "At night, some of SAFFRON's\nchildren walk the streets\lfast asleep.$"
+
+HoennSeek_Text_JournalHypnoNaptimeFoundText::
+	.string "A tired father's HYPNO put\nSAFFRON's children to sleep too\lwell. Everyone's back in bed now.$"
+
+HoennSeek_Text_JournalHypnoNaptimeWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep1::
+	.string "SAFFRON's children are\nsleepwalking in the street at\lnight, and they won't wake up.\lSomeone nearby must know why.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep2::
+	.string "You broke the father's HYPNO's\ntrance. Now the sleepwalking\lchildren will wake up if you\lshake them.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep3::
+	.string "You broke the HYPNO's trance.\n{STR_VAR_1} of the 3 sleepwalking\lchildren are home in bed.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep4::
+	.string "All three children are home in\nbed. The tired father is still out\lin the street.$"
+
+HoennSeek_Text_JournalTwoSchoolsHint::
+	.string "A street fight?$"
+
+HoennSeek_Text_JournalTwoSchoolsTitle::
+	.string "Two schools$"
+
+HoennSeek_Text_JournalTwoSchoolsRumor::
+	.string "Students from SAFFRON's FIGHTING\nDOJO and the GYM have been\lfighting in the street.$"
+
+HoennSeek_Text_JournalTwoSchoolsFoundText::
+	.string "The KARATE KING and SABRINA shook\nhands and started a joint class.$"
+
+HoennSeek_Text_JournalTwoSchoolsStep1::
+	.string "Two DOJO students and two PSYCHICs\nare fighting in SAFFRON's street.\lEach side wants you to beat the\lother side.$"
+
+HoennSeek_Text_JournalTwoSchoolsStep2::
+	.string "You've beaten\n{STR_VAR_2}.\lStill to beat:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalTwoSchoolsStep3::
+	.string "You beat both sides. The KARATE\nKING and SABRINA want to talk at\lthe DOJO MASTER's house, near the\lPOKéMON CENTER.$"
+
+HoennSeek_Text_JournalFujiFamiliesHint::
+	.string "SUNDAY visitors?$"
+
+HoennSeek_Text_JournalFujiFamiliesTitle::
+	.string "Homes for everyone$"
+
+HoennSeek_Text_JournalFujiFamiliesRumor::
+	.string "On SUNDAYS, families come from\nCELADON to MR. FUJI's house in\lLAVENDER to adopt a POKéMON. They\lcan never decide.$"
+
+HoennSeek_Text_JournalFujiFamiliesFoundText::
+	.string "Four CELADON families each took\none of MR. FUJI's POKéMON home.\lEvery one of them was the\lright pick.$"
+
+HoennSeek_Text_JournalFujiFamiliesWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep1::
+	.string "On SUNDAYS, a family from CELADON\ncomes to MR. FUJI's house in\lLAVENDER to adopt. Help\lthem choose.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep2::
+	.string "One family has taken a POKéMON\nhome to CELADON. The next comes to\lMR. FUJI's house on SUNDAY.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep3::
+	.string "Two of the four families have\ntaken a POKéMON home. The next\lcomes to MR. FUJI's house\lon SUNDAY.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep4::
+	.string "Three of the four families have\ntaken a POKéMON home. One more\lcomes to MR. FUJI's house\lon SUNDAY.$"
+
+HoennSeek_Text_JournalMarowakStoneHint::
+	.string "Out every night?$"
+
+HoennSeek_Text_JournalMarowakStoneTitle::
+	.string "MAROWAK's stone$"
+
+HoennSeek_Text_JournalMarowakStoneRumor::
+	.string "MR. FUJI's MAROWAK slips out of\nhis LAVENDER house every night and\lcomes back before dawn.$"
+
+HoennSeek_Text_JournalMarowakStoneFoundText::
+	.string "FUJI's MAROWAK visited its\nmother's grave every night. Now\lher stone has a name again.$"
+
+HoennSeek_Text_JournalMarowakStoneWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalMarowakStoneStep1::
+	.string "MR. FUJI's MAROWAK slips out of\nhis house in LAVENDER every night.\lFollow it after dark.$"
+
+HoennSeek_Text_JournalMarowakStoneStep2::
+	.string "MAROWAK walked off toward the SOUL\nHOUSE. Look for it there at night.$"
+
+HoennSeek_Text_JournalMarowakStoneStep3::
+	.string "MAROWAK sits at a stone with no\nname in the SOUL HOUSE. Someone\lwho works there may know whose\lit is.$"
+
+HoennSeek_Text_JournalMarowakStoneStep4::
+	.string "The graves' names wore off when\nthey were moved. The old tower's\lburial book went to LAVENDER's\lRADIO TOWER.$"
+
+HoennSeek_Text_JournalMarowakStoneStep5::
+	.string "The stone belongs to a MAROWAK,\nthe mother of FUJI's MAROWAK. MR.\lFUJI buried her. Tell him at the\lSOUL HOUSE.$"
+
+HoennSeek_Text_JournalWaitingMaidenHint::
+	.string "A pier at night?$"
+
+HoennSeek_Text_JournalWaitingMaidenTitle::
+	.string "The waiting maiden$"
+
+HoennSeek_Text_JournalWaitingMaidenRumor::
+	.string "They say a woman in a kimono waits\nat the end of ROUTE 12's pier\lat night.$"
+
+HoennSeek_Text_JournalWaitingMaidenFoundText::
+	.string "A woman waited fifty years for a\nsailor's ship. His last letter\lfinally reached her, and she\lcould rest.$"
+
+HoennSeek_Text_JournalWaitingMaidenWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalWaitingMaidenStep1::
+	.string "A woman waits on ROUTE 12's pier\nat night for a sailor's ship.\lLAVENDER's SOUL HOUSE might know\lher story.$"
+
+HoennSeek_Text_JournalWaitingMaidenStep2::
+	.string "Her sailor drowned fifty years\nago. His last letter never reached\lher. VERMILION's port office may\lstill have it.$"
+
+HoennSeek_Text_JournalWaitingMaidenStep3::
+	.string "You have the sailor's letter.\nBring it to the woman on ROUTE\l12's pier at night.$"
+
+HoennSeek_Text_JournalUnopenedSafeHint::
+	.string "A hidden safe?$"
+
+HoennSeek_Text_JournalUnopenedSafeTitle::
+	.string "The unopened safe$"
+
+HoennSeek_Text_JournalUnopenedSafeRumor::
+	.string "Builders found a safe in the back\nwall of VIRIDIAN's GYM. It\lwas GIOVANNI's.$"
+
+HoennSeek_Text_JournalUnopenedSafeFoundText::
+	.string "GIOVANNI's safe held an AMULET\nCOIN, a TM, a letter to his son\land a page about something called\lPROJECT: ARMOR.$"
+
+HoennSeek_Text_JournalUnopenedSafeStep1::
+	.string "The safe in BLUE's GYM takes three\nnumbers. JENNY thinks GIOVANNI hid\lthem at his GYM, SILPH CO. and the\lGAME CORNER.$"
+
+HoennSeek_Text_JournalUnopenedSafeStep2::
+	.string "You have {STR_VAR_1} of the safe's\nthree numbers\l({STR_VAR_2}).\lStill to find:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalUnopenedSafeStep3::
+	.string "You have all three numbers. Open\nthe safe behind the loose panel in\lVIRIDIAN GYM's back wall.$"
+
+HoennSeek_Text_JournalLostInCaveHint::
+	.string "A girl in a cave?$"
+
+HoennSeek_Text_JournalLostInCaveTitle::
+	.string "Lost in the cave$"
+
+HoennSeek_Text_JournalLostInCaveRumor::
+	.string "A little girl from PEWTER walked\ninto DIGLETT'S CAVE on her own to\lsee the ships in VERMILION.$"
+
+HoennSeek_Text_JournalLostInCaveFoundText::
+	.string "A DUGTRIO kept a little girl from\ngetting through DIGLETT'S CAVE.\lShe saw the ships in the end.$"
+
+HoennSeek_Text_JournalLostInCaveStep1::
+	.string "A PEWTER mother's daughter went\ninto DIGLETT'S CAVE alone, heading\lfor VERMILION. Find her in\lthe tunnel.$"
+
+HoennSeek_Text_JournalLostInCaveStep2::
+	.string "You got her past the DUGTRIO.\nShe's waiting for you at\lVERMILION's POKéMON CENTER.$"
+
+HoennSeek_Text_JournalOffTheRailsHint::
+	.string "A stalled train?$"
+
+HoennSeek_Text_JournalOffTheRailsTitle::
+	.string "Off the rails$"
+
+HoennSeek_Text_JournalOffTheRailsRumor::
+	.string "The MAGNET TRAIN keeps stopping\nbetween stations. SILPH CO. calls\lit a software issue.$"
+
+HoennSeek_Text_JournalOffTheRailsFoundText::
+	.string "A SILPH CO. test PORYGON was\nhiding in the MAGNET TRAIN's\lticket gates. The trains run on\ltime again.$"
+
+HoennSeek_Text_JournalOffTheRailsStep1::
+	.string "SAFFRON station's engineer thinks\nsomething lives in the ticket\lgate's computer. Check the gate.$"
+
+HoennSeek_Text_JournalOffTheRailsStep2::
+	.string "A PORYGON zipped out of SAFFRON's\ngate and down the line. Last seen:\lGOLDENROD's station.$"
+
+HoennSeek_Text_JournalOffTheRailsStep3::
+	.string "PORYGON shot back down the line\nfrom GOLDENROD. Last seen:\lSAFFRON's station.$"
+
+HoennSeek_Text_JournalDiglettStandHint::
+	.string "Wrecked machines?$"
+
+HoennSeek_Text_JournalDiglettStandTitle::
+	.string "DIGLETT's stand$"
+
+HoennSeek_Text_JournalDiglettStandRumor::
+	.string "ROUTE 11's road crew finds their\nmachines wrecked every night, with\lholes all round the site.$"
+
+HoennSeek_Text_JournalDiglettStandFoundText::
+	.string "The DIGLETT were protecting the\nforest above their tunnels. The\lroad goes round it now.$"
+
+HoennSeek_Text_JournalDiglettStandStep1::
+	.string "ROUTE 11's crew keeps finding\ntheir machines broken. Find out\lwho's digging in DIGLETT'S CAVE.$"
+
+HoennSeek_Text_JournalDiglettStandStep2::
+	.string "The DIGLETT are protecting a\nforest above their tunnels. PEWTER\lMUSEUM's cave map would prove it.$"
+
+HoennSeek_Text_JournalDiglettStandStep3::
+	.string "You have PEWTER MUSEUM's cave map.\nShow it to the foreman on\lROUTE 11.$"
+
+HoennSeek_Text_JournalClefairyShipHint::
+	.string "A rock pile?$"
+
+HoennSeek_Text_JournalClefairyShipTitle::
+	.string "CLEFAIRY's ship$"
+
+HoennSeek_Text_JournalClefairyShipRumor::
+	.string "On dance nights, the CLEFAIRY in\nMT. MOON's square tend a pile of\lrocks and scrap.$"
+
+HoennSeek_Text_JournalClefairyShipFoundText::
+	.string "The CLEFAIRY in MT. MOON built a\nship to the moon out of rocks. A\lMOON STONE finished it.$"
+
+HoennSeek_Text_JournalClefairyShipStep1::
+	.string "A CLEFAIRY in MT. MOON showed you\nits ship of rocks and scrap.\lThere's a gap on top for something\lthat shines like the moon.$"
+
+HoennSeek_Text_JournalOldChallengerHint::
+	.string "A roadside camp?$"
+
+HoennSeek_Text_JournalOldChallengerTitle::
+	.string "The old challenger$"
+
+HoennSeek_Text_JournalOldChallengerRumor::
+	.string "An old trainer with a TAUROS camps\nby VICTORY ROAD. They say he's\lwalked into the LEAGUE\leleven times.$"
+
+HoennSeek_Text_JournalOldChallengerFoundText::
+	.string "GORDON reached AGATHA on his\ntwelfth try, battled you one last\ltime and retired to his daughter's\lhouse on ROUTE 2.$"
+
+HoennSeek_Text_JournalOldChallengerWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalOldChallengerStep1::
+	.string "GORDON, an old challenger camping\nby VICTORY ROAD on ROUTE 23,\lbattles on SATURDAYS: 0 of 3.$"
+
+HoennSeek_Text_JournalOldChallengerStep2::
+	.string "GORDON battles by VICTORY ROAD on\nSATURDAYS: 1 of 3.$"
+
+HoennSeek_Text_JournalOldChallengerStep3::
+	.string "GORDON battles by VICTORY ROAD on\nSATURDAYS: 2 of 3.$"
+
+HoennSeek_Text_JournalOldChallengerStep4::
+	.string "GORDON has gone to try the LEAGUE\nagain. Ask at INDIGO PLATEAU's\lPOKéMON CENTER next week.$"
+
+HoennSeek_Text_JournalOldChallengerStep5::
+	.string "GORDON got as far as AGATHA. He's\nback at his camp on SATURDAY,\lpacking up.$"
+
+HoennSeek_Text_JournalNuggetReunionHint::
+	.string "SATURDAY bridge?$"
+
+HoennSeek_Text_JournalNuggetReunionTitle::
+	.string "NUGGET BRIDGE$"
+
+HoennSeek_Text_JournalNuggetReunionRumor::
+	.string "On SATURDAYS, the old NUGGET\nBRIDGE five line up on ROUTE 24\lagain, just like old times.$"
+
+HoennSeek_Text_JournalNuggetReunionFoundText::
+	.string "Every SATURDAY the NUGGET BRIDGE\nfive line up on ROUTE 24. Beat all\lfive for a NUGGET.$"
+
+HoennSeek_Text_JournalNuggetReunionWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalNuggetReunionStep1::
+	.string "On SATURDAYS the NUGGET BRIDGE\nfive line up on ROUTE 24. Beat all\lfive, then see the man at the end.$"
+
+HoennSeek_Text_JournalPalletKidHint::
+	.string "Kid by OAK's lab?$"
+
+HoennSeek_Text_JournalPalletKidTitle::
+	.string "Kid from PALLET$"
+
+HoennSeek_Text_JournalPalletKidRumor::
+	.string "A kid in PALLET TOWN wants to be a\ntrainer, but PROF. OAK has given\lall his POKéMON away.$"
+
+HoennSeek_Text_JournalPalletKidFoundText::
+	.string "ROBIN caught a PIDGEY on ROUTE 1\nand made it all the way to INDIGO\lPLATEAU. Now they train on ROUTE 1\lwith their PIDGEOT.$"
+
+HoennSeek_Text_JournalPalletKidStep1::
+	.string "ROBIN, a kid from PALLET with no\nPOKéMON, wants me to watch them\lcatch one in ROUTE 1's tall grass.$"
+
+HoennSeek_Text_JournalPalletKidStep2::
+	.string "ROBIN caught a PIDGEY on the third\ntry! They ran off to VIRIDIAN.$"
+
+HoennSeek_Text_JournalPalletKidStep3::
+	.string "ROBIN is on their way. Last seen:\nVIRIDIAN, heading for\lPEWTER's GYM.$"
+
+HoennSeek_Text_JournalPalletKidStep4::
+	.string "ROBIN is on their way. Last seen:\nPEWTER's GYM, heading\lfor CERULEAN.$"
+
+HoennSeek_Text_JournalPalletKidStep5::
+	.string "ROBIN has a BADGE now. They'll\ncall when they reach the LEAGUE.$"
+
+HoennSeek_Text_JournalPalletKidStep6::
+	.string "ROBIN made it to INDIGO PLATEAU!\nThey're back on ROUTE 1 with\lsomething for me.$"
+
+HoennSeek_Text_JournalLetterUnsentHint::
+	.string "ROUTE 22 at night?$"
+
+HoennSeek_Text_JournalLetterUnsentTitle::
+	.string "Letter never sent$"
+
+HoennSeek_Text_JournalLetterUnsentRumor::
+	.string "A red-haired boy trains alone on\nROUTE 22 at night, as if he's\lwaiting for someone who\lnever comes.$"
+
+HoennSeek_Text_JournalLetterUnsentFoundText::
+	.string "GIOVANNI's letter to his son\nreached SILVER at last. Some\lnights he stands outside\lVIRIDIAN's GYM.$"
+
+HoennSeek_Text_JournalLetterUnsentWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalLetterUnsentStep1::
+	.string "The safe held a letter from\nGIOVANNI, “To my son.” Find SILVER\lon ROUTE 22 at night.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

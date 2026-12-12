@@ -6682,3 +6682,844 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Nasty Plot
 
+=== TRAINER_ANDRES_2 ===
+Name: KENJI
+Class: Camper Hns
+Pic: Camper
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Jolteon @ Magnet
+Level: 52
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Thunder Wave
+- Double Kick
+
+Raichu
+Level: 50
+Nature: Hasty
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder Punch
+- Brick Break
+- Fake Out
+- Quick Attack
+
+=== TRAINER_ANDRES_3 ===
+Name: SHIN
+Class: Camper Hns
+Pic: Camper
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Flareon @ Charcoal
+Level: 52
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Superpower
+- Quick Attack
+- Will-O-Wisp
+
+Arcanine
+Level: 50
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Crunch
+- Extreme Speed
+- Morning Sun
+
+=== TRAINER_BENJAMIN_2 ===
+Name: HIROSHI
+Class: Gentleman Hns
+Pic: Gentleman
+Gender: Male
+Music: Hg Suspicious 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Slowbro
+Level: 50
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Yawn
+- Psychic
+- Surf
+- Slack Off
+
+Hypno @ Leftovers
+Level: 52
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Nasty Plot
+
+=== TRAINER_BENJAMIN_3 ===
+Name: TAKESHI
+Class: Black Belt Hns
+Pic: Black Belt
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+
+Hitmonchan
+Level: 50
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Ice Punch
+- Thunder Punch
+- Mach Punch
+
+Primeape
+Level: 52
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- U-turn
+- Stone Edge
+- Punishment
+
+=== TRAINER_BERNIE_2 ===
+Name: GORO
+Class: Black Belt Hns
+Pic: Black Belt
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+
+Hitmonlee
+Level: 50
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hi Jump Kick
+- Blaze Kick
+- Stone Edge
+- Fake Out
+
+Machamp @ Black Belt
+Level: 52
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Payback
+- Bullet Punch
+- Stone Edge
+
+=== TRAINER_BERNIE_3 ===
+Name: TETSU
+Class: Psychic M Hns
+Pic: Psychic M Hns
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+
+Xatu
+Level: 50
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Air Slash
+- Heat Wave
+- Reflect
+
+Alakazam @ Twisted Spoon
+Level: 52
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
+
+=== TRAINER_BROOKE_2 ===
+Name: YUKI
+Class: Psychic Hns
+Pic: Psychic F
+Gender: Female
+Music: Hg Girl 1
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Jynx
+Level: 50
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Psychic
+- Lovely Kiss
+- Nasty Plot
+
+Espeon @ Light Clay
+Level: 52
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Reflect
+- Light Screen
+
+=== TRAINER_BROOKE_3 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Kangaskhan
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio
+Level: 57
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Tauros @ Life Orb
+Level: 60
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Zen Headbutt
+- Rock Slide
+
+=== TRAINER_BROOKE_4 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Kangaskhan
+Level: 60
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio
+Level: 59
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon
+Level: 60
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Lapras
+Level: 60
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Tauros @ Life Orb
+Level: 62
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Zen Headbutt
+- Rock Slide
+
+=== TRAINER_CALVIN_2 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Kangaskhan @ Silk Scarf
+Level: 62
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio @ Sharp Beak
+Level: 61
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon @ Soft Sand
+Level: 62
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Lapras @ Leftovers
+Level: 62
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Exeggutor @ Miracle Seed
+Level: 61
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Psychic
+- Sleep Powder
+- Leech Seed
+
+Tauros @ Life Orb
+Level: 64
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Zen Headbutt
+- Rock Slide
+
+=== TRAINER_CALVIN_3 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Kangaskhan @ Silk Scarf
+Level: 64
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio @ Choice Band
+Level: 63
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon @ Leftovers
+Level: 64
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Lapras @ Leftovers
+Level: 64
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Exeggutor @ Sitrus Berry
+Level: 63
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Psychic
+- Sleep Powder
+- Leech Seed
+
+Tauros @ Choice Band
+Level: 66
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Close Combat
+- Rock Slide
+
+=== TRAINER_CALVIN_4 ===
+Name: NELL
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Smart Trainer
+
+Ponyta
+Level: 40
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flame Charge
+- Stomp
+- Double Kick
+- Agility
+
+Tauros
+Level: 42
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Take Down
+- Zen Headbutt
+- Rock Tomb
+- Scary Face
+
+=== TRAINER_ROSE_2 ===
+Name: CALE
+Class: Bug Catcher Hns
+Pic: Bug Catcher
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Beedrill @ Poison Barb
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poison Jab
+- X-Scissor
+- Drill Run
+- Agility
+
+Butterfree @ Silver Powder
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Air Slash
+- Sleep Powder
+- Quiver Dance
+
+Scyther
+Level: 58
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- X-Scissor
+- Aerial Ace
+- Night Slash
+- Swords Dance
+
+=== TRAINER_ROSE_3 ===
+Name: ALI
+Class: Picnicker Hns
+Pic: Picnicker
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Clefable
+Level: 56
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Soft-Boiled
+- Thunder Wave
+- Flamethrower
+
+Wigglytuff
+Level: 56
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Dazzling Gleam
+- Sing
+- Fire Blast
+
+Pidgeot
+Level: 58
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Return
+- U-turn
+- Roost
+
+=== TRAINER_DUSTY_2 ===
+Name: TIMMY
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Raticate
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Crunch
+- Sucker Punch
+- U-turn
+
+Nidoking
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
+
+Sandslash
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Knock Off
+- Rapid Spin
+
+=== TRAINER_DUSTY_3 ===
+Name: RELI
+Class: Beauty Hns
+Pic: Beauty
+Gender: Female
+Music: Hg Girl 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Nidoqueen
+Level: 56
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Bomb
+- Ice Beam
+- Toxic Spikes
+
+Jynx
+Level: 56
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Psychic
+- Lovely Kiss
+- Nasty Plot
+
+Vileplume
+Level: 58
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Sludge Bomb
+- Moonblast
+- Sleep Powder
+
+=== TRAINER_LOLA_2 ===
+Name: SHANE
+Class: Hiker Hns
+Pic: Hiker
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Primeape
+Level: 56
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- U-turn
+- Stone Edge
+- Bulk Up
+
+Arcanine
+Level: 57
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Close Combat
+
+Poliwrath
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Close Combat
+- Ice Punch
+- Bulk Up
+
+=== TRAINER_LOLA_3 ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 30
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+=== TRAINER_LOLA_4 ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 34
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Gust
+
+Rattata
+Level: 32
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Tail Whip
+
+=== TRAINER_ROSE_4 ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Feather Dance
+
+Raticate
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Focus Energy
+
+Nidorino
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Kick
+- Poison Sting
+- Horn Attack
+- Fury Attack
+
+=== TRAINER_RICKY_2 ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 30
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+=== TRAINER_RICKY_3 ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 34
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Gust
+
+Rattata
+Level: 32
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Tail Whip
+
+=== TRAINER_RICKY_4 ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Feather Dance
+
+Raticate
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Focus Energy
+
+Nidorina
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Kick
+- Poison Sting
+- Bite
+- Fury Swipes
+

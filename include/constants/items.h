@@ -823,6 +823,30 @@ enum __attribute__((packed)) Item
 #if IS_HNS
     ITEM_HM09 = 901, // Hoenn & Seek: HM09 Dive, in the slot reserved after the HnS items below
     ITEM_HM10 = 912, // Hoenn & Seek 2.3 P13: HM10 Teleport, in the slot after the SEEKER'S JOURNAL below
+    // Hoenn & Seek 2.3 stories: TM101-TM123 in the slots after the CRUISE TICKET below
+    ITEM_TM101 = 914,
+    ITEM_TM102 = 915,
+    ITEM_TM103 = 916,
+    ITEM_TM104 = 917,
+    ITEM_TM105 = 918,
+    ITEM_TM106 = 919,
+    ITEM_TM107 = 920,
+    ITEM_TM108 = 921,
+    ITEM_TM109 = 922,
+    ITEM_TM110 = 923,
+    ITEM_TM111 = 924,
+    ITEM_TM112 = 925,
+    ITEM_TM113 = 926,
+    ITEM_TM114 = 927,
+    ITEM_TM115 = 928,
+    ITEM_TM116 = 929,
+    ITEM_TM117 = 930,
+    ITEM_TM118 = 931,
+    ITEM_TM119 = 932,
+    ITEM_TM120 = 933,
+    ITEM_TM121 = 934,
+    ITEM_TM122 = 935,
+    ITEM_TM123 = 936,
 #endif
 
 
@@ -1098,6 +1122,31 @@ enum __attribute__((packed)) Item
     ITEM_SEEKERS_JOURNAL, // Hoenn & Seek 2.1-05: Elm's aide's event tracker (src/hoenn_journal.c)
     ITEM_HM10_SLOT, // Hoenn & Seek 2.3 P13: must equal ITEM_HM10 (checked in src/data/items.h)
     ITEM_CRUISE_TICKET, // Hoenn & Seek 2.3 P17: JUAN's ticket for the S.S. TIDAL's weekend cruise to OLIVINE
+    // Hoenn & Seek 2.3 stories: TM101-TM123 (TM100 is the expansion's own slot, 681).
+    // The TM list (constants/tms_hms.h) maps them to moves by number.
+    ITEM_TM101_SLOT, // must equal ITEM_TM101 (checked in src/data/items.h)
+    ITEM_TM102_SLOT,
+    ITEM_TM103_SLOT,
+    ITEM_TM104_SLOT,
+    ITEM_TM105_SLOT,
+    ITEM_TM106_SLOT,
+    ITEM_TM107_SLOT,
+    ITEM_TM108_SLOT,
+    ITEM_TM109_SLOT,
+    ITEM_TM110_SLOT,
+    ITEM_TM111_SLOT,
+    ITEM_TM112_SLOT,
+    ITEM_TM113_SLOT,
+    ITEM_TM114_SLOT,
+    ITEM_TM115_SLOT,
+    ITEM_TM116_SLOT,
+    ITEM_TM117_SLOT,
+    ITEM_TM118_SLOT,
+    ITEM_TM119_SLOT,
+    ITEM_TM120_SLOT,
+    ITEM_TM121_SLOT,
+    ITEM_TM122_SLOT,
+    ITEM_TM123_SLOT,
 #endif
 
     ITEMS_COUNT,

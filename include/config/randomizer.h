@@ -27,7 +27,13 @@
 // Highest TM the randomizer can roll for field items. Derived from the active
 // FOREACH_TM list so each build target (Emerald/FRLG: TM50, HnS: TM92) covers
 // its full TM range instead of a hardcoded bound.
+// Hoenn & Seek 2.3 stories: TM100-TM123 are story rewards (and TM101 on aren't next
+// to TM01-TM100 in the item list), so a randomized TM ball draws from TM01-TM99 only.
+#if IS_HNS
+#define RANDOMIZER_MAX_TM           (ITEM_TM01 + 99 - 1)
+#else
 #define RANDOMIZER_MAX_TM           (ITEM_TM01 + NUM_TECHNICAL_MACHINES - 1)
+#endif
 
 // Force-enable/disable overrides (uncomment to force)
 //#define FORCE_RANDOMIZE_WILD_MON                  1

@@ -1,0 +1,383 @@
+# Hoenn stories, in depth (v4)
+
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas only; nothing is built. Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+
+**Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
+
+**Characters used** are all Emerald's own: GABBY and TY, SCOTT, the BERRY MASTER and his wife, the PRETTY PETAL sisters, the FOSSIL MANIAC and his brother, MR. BRINEY, CAPT. STERN, WALLY and his family (WANDA is his cousin), the WINSTRATES, RYDEL, the MAUVILLE bard, COZMO, LANETTE, the egg lady, FLANNERY's grandfather (mentioned in Emerald), the SHOAL CAVE old man, the DIVING TREASURE HUNTER, the gym leaders and ELITE FOUR.
+
+---
+
+## Story lines that run across Hoenn
+
+### H1–H3. Breaking news (GABBY and TY) ⭐
+Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's TV engine (`src/tv.c`) still runs.
+
+**H1. The first scoop (S–M)**
+- **Starts:** talk to them on ROUTE 111. GABBY: "Our producer says interviews are old news. He wants a real story, something nobody's ever filmed!" Needs any 2.0 Hoenn event found (the journal knows).
+- **Story:** pick a lead from a list of events you've found (the ABSOL ridge, the WAILORD atoll, the ALTARIA chorus, the desert song). Meet them there at the right time; TY films (a camera flash, a short scene). That week every POKéMON CENTER TV shows the story.
+- **Journal:** "GABBY and TY want a scoop. Take them to something you've seen." → "Meet them at the ALTARIA chorus on SATURDAY morning."
+- **Reward:** POWER LENS.
+
+**H2. A scoop a week (S each)**
+- Every week they want a theme ("something that sings", "something that only happens at night", "something huge"), and any found event that fits counts. That sends players back to the 2.0 events.
+- **Reward:** a table by week: a STAR PIECE, a battle held item or a rare berry.
+
+**H3. The interview (S)**
+- After five aired scoops, they interview you. Three questions; your answers come back as lines NPCs say around Hoenn ("I saw you on TV! You said your favourite place was LILYCOVE!").
+- **Reward:** 2 STAR PIECES.
+
+- **Build:** a TV show type for our scoops (Emerald's TV has show slots; one new show kind with text from a table); a "themes" table in JSON mapping journal entries to themes; GABBY and TY objects follow you to the spot (or wait there, flag). Flags ~8, a var for the weekly theme.
+- **Decide:** **one scoop a week** (default) or one a day; **do the TV shows replace any Emerald show?** (Default: they're added, not replaced.)
+- **Needs from you:** nothing.
+
+### H4–H6. The berry growers ⭐
+**H4. The PRETTY PETAL's seeds (M)**
+- **Where / who:** `Route104_PrettyPetalFlowerShop` (the sisters).
+- **Story:** the shop wants six rare seeds from across Hoenn for a "Hoenn in bloom" display: one on ROUTE 119 after rain, one buried in ROUTE 113's ash (a sparkle in the ash after a MOLTRES flyover), one on MT. PYRE's slope at night, one from the BERRY MASTER (H5), one from FORTREE's treetops, one from the SAFARI. Each is a hidden item that only appears under its condition.
+- **Journal:** "The PRETTY PETAL wants six rare seeds: 4 of 6. Next: ROUTE 119, after rain."
+- **Reward:** SHINY STONE; **the shop then sells EV-reducing berries** (POMEG, KELPSY, QUALOT, HONDEW, GREPA, TAMATO).
+**H5. The BERRY MASTER's garden (S–M)**
+- **Where / who:** `Route123_BerryMastersHouse`, his wife, the berry patches outside (ROUTE 123 is over the screen baseline, so no new objects outside: the patches are already soil tiles).
+- **Story:** he hurt his back. Three days of looking after his patches: water (the WAILMER PAIL), pick, replant. His wife has a line each day about him being a bad patient.
+- **Reward:** 6 EV-reducing berry seeds of your own; afterwards one rare berry a day from him.
+**H6. A treehouse for two (S)**
+- **Where / who:** FORTREE; a newlywed couple; a new treehouse building (a P4 interior).
+- **Story:** FORTREE builds a treehouse for the couple. Bring the PRETTY PETAL's flowers and TROPIUS's fruit for the housewarming.
+- **Reward:** SHELL BELL; the treehouse opens to visit.
+- **Build (line):** hidden items with conditions (weather, time: the hint engine's conditions), a 3-day daily-flag chain, one P4 room in FORTREE. Flags ~12.
+- **Decide:** **which six seeds and where** (Claude picks); **does the BERRY MASTER's garden need the WAILMER PAIL** (yes, HnS has the SQUIRTBOTTLE / pail).
+- **Needs from you:** a yes on the FORTREE treehouse room mockup.
+
+### H7–H8. Hoenn's lost history
+**H7. The FOSSIL MANIAC's brother (M)**
+- **Where / who:** `Route114_FossilManiacsHouse`, `Route114_FossilManiacsTunnel`, `DesertUnderpass`.
+- **Story:** the brother has dug in the DESERT UNDERPASS for years. Now he's hit something huge. Three rooms of ROCK SMASH rubble; in the last, the outline of a big skeleton in the wall, and a dark stone beside it.
+- **Reward:** BLACK AUGURITE; a ROOT or CLAW FOSSIL (your pick, the other later). This doesn't break the Dec 11 fossil plan (Hoenn keeps ROOT and CLAW): it adds a second way to get them.
+- **Decide:** **second fossil source: OK?** (Default yes.)
+**H8. A new exhibit (M)**
+- **Where / who:** `SlateportCity_OceanicMuseum_2F` (2F, since 1F is over budget), ROUTE 124's trench.
+- **Story:** the museum wants the skeleton and a match from the sea: a RELICANTH-age fossil from the trench floor (dive at night, past the trench guardians' spot).
+- **Reward:** 2 STAR PIECES and the exhibit (a display bg event on 2F).
+- **Build:** rubble objects, a museum bg event that changes, a dive spot item.
+- **Needs from you:** nothing.
+
+### H9. SCOTT's scouting ⭐ (M)
+- **Where / who:** SCOTT (`BattleFrontier_ReceptionGate_hns` has him); he travels to five Hoenn places.
+- **Starts:** after WALLACE. SCOTT: "I've watched a lot of trainers. I want to see how you think, not just how hard you hit."
+- **Story:** five tests, each a battle with a rule, in five places (one per week or all at once):
+  1. **One Pokémon only** (RUSTBORO's gym door): a 1-vs-3.
+  2. **Under Lv 50** (FALLARBOR): levels capped for the battle (the FRONTIER's level-50 mode exists).
+  3. **Caught in Hoenn only** (LILYCOVE): a party check before.
+  4. **No items** (MOSSDEEP): bag locked for the battle.
+  5. **A double with a stranger** (EVER GRANDE): a partner double with a random trainer.
+- **Reward:** 3 STAR PIECES; SCOTT's FRONTIER lines change ("You're the one I told everyone about").
+- **Build:** each rule reuses something the FRONTIER code already does (level cap, item ban). Five trainer slots.
+- **Decide:** **one test a week** or any order any time (default: any order).
+- **Needs from you:** nothing.
+
+### H10–H12. Under the sea
+**H10. The bottle notes ⭐ (M)**
+- **Where / who:** bottles (item-ball objects with a bottle look, or bg events) on beaches of ROUTES 105, 109, 128, 132, 134; a stranded fisherman on a sea-route islet.
+- **Story:** each note describes what he can see from his islet: "a rock like a WAILORD to the east", "the PACIFIDLOG rafts, tiny, to the south", "a tall white tower when the fog lifts" (SKY PILLAR). Read all five, and you can work out where he is (ROUTE 131's west islet). He's been fishing and fine, but his boat sank.
+- **Ending:** BRINEY's boat (if *One more sail* is done) or the AQUA rescue crew picks him up.
+- **Reward:** TM113 TAILWIND; he moves to DEWFORD and joins the fishing derby (H12).
+- **Decide:** **the five notes in order** or any order (default: any order; the fifth one you read says where).
+**H11. The diver's map (M)**
+- **Where / who:** the DIVING TREASURE HUNTER (`Route124_DivingTreasureHuntersHouse`, Emerald's shard trader).
+- **Story:** he sells you a map of sunken things on ROUTES 124, 126 and 127: five dive spots marked. Each has a hidden item.
+- **Reward:** BIG PEARLS, a PEARL STRING, a FOCUS SASH.
+**H12. The fishing derby ⭐ (M)**
+- **Where / who:** DEWFORD's fisherman (the OLD ROD man).
+- **Story:** every week, the biggest of one species on one sea route ("the biggest TENTACRUEL on ROUTE 107"). Bring it in; he measures it. Emerald's SEEDOT/LOTAD size record code (`src/pokemon_size_record.c`) measures any species.
+- **Reward:** weekly table: BIG PEARL, a STAR PIECE, a weather rock; the first win gives the POWER BELT.
+- **Build:** a week → species/route table; the size code generalised to a var species.
+- **Decide:** **one species a week** (default).
+- **Needs from you:** nothing for all three.
+
+### H13–H15. The old sailor ⭐
+**H13. PEEKO's flight (M)**
+- **Where / who:** MR. BRINEY (`Route104_MrBrineysHouse`), PEEKO (WINGULL object), ROUTES 104–106 beaches, DEWFORD's cliff.
+- **Story:** PEEKO flew off in a storm. Follow its feathers: the follow-the-lights engine with a WINGULL that lands at each stop. The trail ends on DEWFORD's cliffs: PEEKO has a mate and a nest.
+- **Reward:** TM101 AQUA TAIL, MYSTIC WATER; two WINGULL at BRINEY's house afterwards.
+**H14. One more sail (M–L)**
+- **Story:** BRINEY wants one last voyage. Timber from PETALBURG WOODS (a CUT tree that drops wood), sailcloth from SLATEPORT's market, a rudder from STERN's shipyard (needs H16 started). Then you sail with him (the S.S. TIDAL's "watch the voyage" shot engine, with BRINEY's boat). A storm hits near PACIFIDLOG.
+- **Reward:** **BRINEY's boat route**: ROUTE 104, DEWFORD, SLATEPORT, PACIFIDLOG, any time.
+**H15. PACIFIDLOG adrift (M)**
+- **Story:** after the storm, three rafts drifted out on ROUTES 131/132's currents with families aboard. SURF out to each and tie it on. Each family has a small problem (a scared AZURILL won't jump across; a fishing rod lost in the current; a kid who wants to stay adrift).
+- **Reward:** a WAILORD doll; OFFICER JENNY (PACIFIDLOG) and the raft girl react.
+- **Build:** a raft object that moves (or three raft spots as metatile groups), current tiles already exist, BRINEY's ferry menu.
+- **Decide:** **BRINEY's boat route stops** (default the four above).
+- **Needs from you:** nothing.
+
+### H16–H17. STERN's deep
+**H16. Salvage rights (M)**
+- **Where / who:** CAPT. STERN (`SlateportCity_SternsShipyard_1F`), an AQUA rescue crew (P10), ROUTE 128's dive spot, the SEAFLOOR CAVERN's flooded entrance.
+- **Needs:** ARCHIE's quest done, DIVE. Too early: "My sub's at the bottom of the sea, and AQUA's the only one who knows where. You'd need to be on their good side, and able to DIVE."
+- **Story:** recover the hull plate, the engine and the log from three dive spots. The log isn't ARCHIE's: it's from STERN's grandfather's expedition fifty years ago, and names the ship it launched from.
+- **Reward:** DEEPSEATOOTH or DEEPSEASCALE (your choice), a rudder for H14.
+**H17. The last passenger (S–M)**
+- **Where / who:** the ABANDONED SHIP at night, a DUSKULL with a bell, the museum's passenger list (2F).
+- **Story:** one name on the list was never crossed off: a boy who stayed aboard with his DUSKULL. Read the name out to the DUSKULL on the deck at night. It rings the bell once and fades.
+- **Reward:** REAPER CLOTH; the sealed cabin opens: TM103 POWER GEM inside.
+- **Decide / needs:** nothing.
+
+### H18–H20. WALLY's way
+**H18. The long way home (M)**
+- **Where / who:** WALLY (BIRCH's lab), his cousin WANDA and uncle (`VerdanturfTown_WandasHouse`), RUSTURF TUNNEL, his parents (`PetalburgCity_WallysHouse`).
+- **Story:** WALLY wants to visit his parents. Walk him through RUSTURF at his pace (he stops to rest every 20 steps; a WHISMUR scares him). Battle him outside PETALBURG. His parents aren't sure he should be a trainer; he tells them himself.
+- **Reward:** SOOTHE BELL.
+**H19. The air at LAVARIDGE (S–M)**
+- **Story:** WALLY's mother asks for something for his breathing. LAVARIDGE's herbalist (`LavaridgeTown_HerbShop`) knows a remedy: a REVIVAL HERB from ROUTE 119 after rain, and hot-spring steam, but a CAMERUPT won't leave the spring. A film crew shooting there says it's their star and it won't come out until it's "happy with the light" (from the anime's *Lights, CAMERUPT, Action!*): find it a SUNNY DAY or an evening.
+- **Reward:** the herb shop sells REVIVAL HERB and ENERGY ROOT from then on.
+**H20. VICTORY ROAD (M)**
+- **Story:** WALLY calls: he's going into VICTORY ROAD alone. Find him halfway, then battle him at the far end. His GARDEVOIR won't give up (the manga's WALLY and his RALTS).
+- **Reward:** DAWN STONE ("for when you need it"); WALLY moves to EVER GRANDE's PC and offers a weekly rematch.
+- **Build:** follow code (WALLY walks behind you), his existing trainer at new levels.
+- **Decide:** **WALLY's team at the end** (Claude scales his Emerald team on the ladder).
+- **Needs from you:** nothing.
+
+### H21–H23. MOSSDEEP launch
+**H21. Gulls on the pad (S)**
+- **Where / who:** `MossdeepCity_SpaceCenter_1F`, WINGULL on the pad outside.
+- **Story:** WINGULL nested on the launch pad. Coax each pair off differently: a POKéBLOCK, casting a rod near them, a WAILMER splash (your WAILMER follower or a borrowed one).
+- **Reward:** STAR PIECE.
+**H22. Moon over MOSSDEEP (S–M)**
+- From the anime's *Crazy as a Lunatone*: a LUNATONE floats into the SPACE CENTER at night and stares at the telescope. Lead it back to METEOR FALLS (follow code, night only).
+- **Reward:** TM120 SIGNAL BEAM, MOON STONE.
+**H23. Countdown ⭐ (M–L)**
+- **Needs:** H21, H22, and K28 (WATTSON's battery). A guidance chip from DEVON (RUSTBORO) too.
+- **Story:** launch day is the first SUNDAY after you bring both parts. The island gathers outside: a countdown, screen shake, smoke, cheering. The LUNATONE watches from the roof.
+- **Twist:** that night DEOXYS's signal is twice as strong (its journal entry gets a line).
+- **Reward:** COMET SHARD; a launch every fourth SUNDAY afterwards (a smaller scene).
+- **Build:** the launch itself has no rocket sprite in the game. Options: off-screen (smoke rising from behind the SPACE CENTER, shake, a light streak), or a new rocket sprite.
+- **Decide:** **off-screen launch** (default) or a rocket sprite.
+- **Needs from you:** a rocket sprite only if you want it seen.
+
+---
+
+## LITTLEROOT, OLDALE and ROUTES 101–103
+
+### H24. BIRCH's lost pages (S)
+BIRCH was chased up a tree again by a ZIGZAGOON, and his notebook blew all over ROUTES 101–103. Six pages (hidden items that are notes). Each page is a short note about a Pokémon there, which goes into the journal's found text. **Reward:** MACHO BRACE.
+
+### H25. The twins' race (S)
+The twins on ROUTE 103 race their WINGULL along the beach every morning and argue about who won. Be the judge three mornings; they never agree, and on the third they decide to race you instead (a double). **Reward:** SOFT SAND.
+
+### H26. May's mother's recipe (S)
+May's mother (NORMAN's house in LITTLEROOT) is making POKéBLOCKS for MAY's return and needs three berries LITTLEROOT doesn't grow. **Reward:** a stack of POKéBLOCKS; MAY mentions it on the phone.
+
+---
+
+## PETALBURG and PETALBURG WOODS
+
+### H27. The GYM trainer who wanted to breed ⭐ (S–M)
+- **Where / who:** one of NORMAN's GYM trainers; NORMAN; a new PETALBURG breeder's room (a P4 interior, or an existing PETALBURG house).
+- **Story:** he wants to quit and become a breeder and is scared to tell NORMAN. Help him prove he knows how: show NORMAN a Pokémon of yours with max friendship. NORMAN lets him go: "A good trainer knows when he's found something better to do."
+- **Reward:** he opens shop and **sells all six POWER items**.
+- **Decide:** **sell the POWER items** (default) or give them away one a week.
+- **Needs from you:** a yes on the shop room if it's a new one.
+
+### H28. The DEVON researcher, lost again (S)
+The researcher from Emerald's opening is back in PETALBURG WOODS studying SLAKOTH, and lost. Walk him out (follow code). **Reward:** QUICK CLAW; he goes back to DEVON and mentions you there.
+
+### H29. The SHROOMISH ring (S)
+After rain, SHROOMISH stand in a ring in a clearing. Step into the middle at the right moment (when they're facing in) and they bounce away, leaving a BIG MUSHROOM (sometimes a BALM MUSHROOM). Repeats on rain days.
+
+---
+
+## RUSTBORO and RUSTURF TUNNEL
+
+### H30. The lost DEVON courier (S)
+An homage to Emerald's opening: a DEVON courier dropped a package on ROUTE 116. Inside: a prototype TM case. **Reward:** 2 STAR PIECES and a DEVON prototype: a SCOPE LENS.
+
+### H31. The class that wouldn't listen (S–M)
+From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHOOL (`RustboroCity_PokemonSchool`) on a weekday. A show-off student thinks battles are type charts. She asks you to battle him with a Pokémon his type chart says should lose; win anyway. **Reward:** an EXPERT BELT.
+
+### H32. WANDA's tunnel ⭐ (S–M)
+- **Where / who:** WANDA and her boyfriend (`VerdanturfTown_WandasHouse` and RUSTURF TUNNEL); WALLY is WANDA's cousin.
+- **Story:** her boyfriend dug RUSTURF by hand to reach her. Now he wants to propose and dropped the ring in the tunnel's rubble. ROCK SMASH the right rocks (three rocks; WHISMUR in the way).
+- **Reward:** a slice of wedding cake (a RARE CANDY); WALLY's at the wedding if H18 is done.
+
+---
+
+## DEWFORD and GRANITE CAVE
+
+### H33. The cave tour (S)
+A DEWFORD kid runs tours of GRANITE CAVE now that STEVEN doesn't come. A tourist got lost in the dark: use FLASH and find them. **Reward:** EVERSTONE.
+
+### H34. BRAWLY's surf school (S)
+BRAWLY teaches surfing on ROUTE 109 at weekends. A student got pulled out by ROUTE 108's currents; SURF out and bring them back. **Reward:** MUSCLE BAND.
+
+### H35. DEWFORD's trendy phrase (S, ongoing)
+Emerald's trend engine (`src/dewford_trend.c`) still runs. Once a week a new phrase, and NPCs in five towns say it in a line. You can set it once at DEWFORD HALL. **Reward:** none: a town that talks.
+
+---
+
+## SLATEPORT
+
+### H36. The SEASHORE HOUSE recipe (S)
+The SEASHORE HOUSE (`Route109_SeashoreHouse`) wants a summer drink. Bring berries from ROUTE 109's beach; three tasters battle you about it. **Reward:** TM116 GUNK SHOT ("the first batch went wrong"), SODA POP.
+
+### H37. The name rater's mix-up (S)
+`SlateportCity_NameRatersHouse`: he swapped two Pokémon's records and both owners are on their way. Fix the files before they meet (talk to each in the right order). **Reward:** RARE CANDY.
+
+### H38. A SKITTY in the market (S)
+A SKITTY steals yarn from the market stalls. Follow it (follower sprite, a short chase) to a box under the pier. **Reward:** SILK SCARF. SLATEPORT is over budget: the SKITTY replaces a stall NPC's pet object, no new object.
+
+---
+
+## MAUVILLE, ROUTE 110 and NEW MAUVILLE
+
+### H39. The lights go out in MAUVILLE (M)
+- From the anime's *Watt's with Wattson?*: MAUVILLE loses power every night; WATTSON laughs. In NEW MAUVILLE (`NewMauville_Inside`), an ELECTRIKE pack moved into the generator room and eats the power.
+- **Story:** find the pack, battle the leader (scaled wild), and move them to ROUTE 118's grass (the ELECTRIKE follow you out).
+- **Reward:** TM119 THUNDER FANG. **Unlocks** K28 (the bet).
+
+### H40. WATTSON's apprentice (M)
+A young engineer wants to run NEW MAUVILLE one day. The switch puzzle is miswired after the ELECTRIKE chewed it. Re-route the power room by room (Emerald's switch tiles). **Reward:** AIR BALLOON, CELL BATTERY.
+
+### H41. RYDEL's record (S)
+RYDEL (`MauvilleCity_BikeShop`) keeps a time-trial board for ROUTE 110's CYCLING ROAD. Same timer as K21. **Reward:** weekly item; a bike decoration for beating both records.
+
+### H42. The bard's new song (S–M)
+MAUVILLE's old bard (Emerald's `mauville_old_man.c`) writes a song about you from a word you pick in each of six towns (a list menu of words tied to each town). He sings it next time; it plays once on the radio. **Reward:** TM111 ENCORE.
+
+---
+
+## VERDANTURF, ROUTES 116–117
+
+### H43. The VOLBEAT light show ⭐ (S)
+FRIDAY nights, VOLBEAT and ILLUMISE dance over ROUTE 117's pond. One VOLBEAT can't light up. Find it a flower dusted with SILVERPOWDER (from the PRETTY PETAL). **Reward:** TM114 BUG BUZZ; the show is on every week. *Screen budget:* ROUTE 117 is over, so the show uses the route's existing night objects (Emerald's twins and day-care area are gone; checked at build).
+
+(WANDA's tunnel is H32; WALLY's story starts here too.)
+
+---
+
+## ROUTE 111 (the desert) and ROUTE 112
+
+### H44. The NUMEL caravan ⭐ (M–L)
+- **Story:** at dawn, a line of NUMEL crosses the desert from ROUTE 111 toward LAVARIDGE. Walk behind them (GO-GOGGLES) and they lead you to a hidden oasis.
+- **The oasis:** a small new map (a pool, a palm, a few rare wild Pokémon: a NUMEL family, CACNEA at night, a rare TRAPINCH), composed from ROUTE 111's tiles.
+- **Reward:** the oasis; SOFT SAND, HEAT ROCK.
+- **Build:** the follow-the-lights engine with NUMEL objects; a new composed map (`gen_hoenn_composed_maps.py`); a wild table.
+- **Decide:** **the oasis's wild Pokémon** (Claude picks, keeping the 2.0 distribution rules).
+- **Needs from you:** a yes on the oasis map mockup.
+
+### H45. The WINSTRATES' anniversary (S)
+The WINSTRATES (`Route111_WinstrateFamilysHouse`) are celebrating. Their daughter VICTORIA has been training in Kanto; bring her letter from VERMILION's port. **Reward:** a weekly four-battle family rematch; a WIDE LENS.
+
+### H46. The cable car's day off (S)
+On ROUTE 112's rain day the cable car (`Route112_CableCarStation`) stops, and a family is stuck at the top. Walk them down JAGGED PASS. **Reward:** LAVA COOKIES.
+
+---
+
+## FALLARBOR, ROUTES 113–115
+
+### H47. The glassblower's orders (S, weekly)
+The glassblower (`Route113_GlassWorkshop`) takes orders from people around Hoenn. Each week one needs delivering (a WHITE FLUTE to a girl in LILYCOVE). **Reward:** ash discounts; a glass decoration after five.
+
+### H48. The meteorite thief (M)
+From *Fight for the Meteorite*: COZMO's new meteorite goes missing; people blame MAGMA (they didn't do it). Tracks lead to METEOR FALLS: a SOLROCK took it back. Return it to COZMO, or leave it with the SOLROCK. **Reward:** TM121 SPIKES; COMET SHARD either way.
+
+### H49. ROXANNE's field trip (S)
+On her ROUTE 114 weekend, ROXANNE takes students to METEOR FALLS. Help them find three kinds of rock (three bg events). **Reward:** HARD STONE, SMOOTH ROCK.
+
+(COZMO's moon rock is K29; LANETTE's link is K26.)
+
+---
+
+## LAVARIDGE, JAGGED PASS and MT. CHIMNEY
+
+### H50. FLANNERY's grandfather ⭐ (M)
+- **Who:** FLANNERY's grandfather, LAVARIDGE's leader before her (Emerald mentions him). An OLD MAN or EXPERT sprite.
+- **Story:** he comes home from his travels to see if she's ready. FLANNERY asks you to spar with her for a week (three battles on three days). Then he battles her and you watch (a scripted exchange, no battle screen), then he battles you.
+- **Reward:** TM118 FIRE FANG, CHARCOAL; FLANNERY's weekend lines change.
+- **Decide:** **a generic sprite** (default) or a sprite of his own.
+- **Needs from you:** his sprite only if you want one.
+
+### H51. The egg lady's second egg (S)
+The old woman who gave a WYNAUT egg has another, from a CHANSEY she cared for. **Reward:** the egg (HAPPINY), OVAL STONE, DESTINY KNOT.
+
+### H52. The pearl and the SPOINK (S)
+A SPOINK on JAGGED PASS lost its pearl and is fading (it must keep bouncing). A GRUMPIG in LAVARIDGE's hot spring has it and wants a battle for it. **Reward:** the SPOINK stays in LAVARIDGE as a town pet; SHELL BELL.
+
+### H53. The LAVA COOKIE stand (S)
+The cookie seller is out of flour. Bring some from FALLARBOR. **Reward:** a box of LAVA COOKIES each week. *Screen budget:* MT. CHIMNEY is over, so the seller is the existing one.
+
+---
+
+## ROUTES 118–121, FORTREE and the WEATHER INSTITUTE
+
+### H54. The KECLEON's shop ⭐ (M)
+- **Story:** with the DEVON SCOPE, an invisible KECLEON shopkeeper shows up in FORTREE (from the *Mystery Dungeon* KECLEON shops). A pack of SABLEYE stole its stock. Get it back from three hiding spots (ROUTE 120's grass, a FORTREE treehouse roof, ROUTE 119's waterfall cave).
+- **Reward:** TM110 SUCKER PUNCH; **the shop sells battle held items** afterwards (ROCKY HELMET, EVIOLITE, WEAKNESS POLICY, RED CARD, AIR BALLOON, ASSAULT VEST, FOCUS SASH, EXPERT BELT, LIGHT CLAY).
+- **Build:** a KECLEON object with a mart script; the DEVON SCOPE check (it already reveals KECLEON).
+- **Decide:** **prices** (Claude: FRONTIER-like, about 10,000 each); **does it sell the weather rocks too.**
+- **Needs from you:** nothing.
+
+### H55. WINONA's lost SWABLU (S–M)
+A SWABLU from WINONA's GYM flew off to join the ALTARIA chorus. Follow it to METEOR FALLS on a SATURDAY. Let it stay or bring it home. **Reward:** TM102 AIR SLASH; **wings** (HEALTH, MUSCLE, RESIST, GENIUS, CLEVER, SWIFT) appear on FORTREE's rope bridges each day afterwards.
+
+### H56. The bog readings (M)
+The WEATHER INSTITUTE (`Route119_WeatherInstitute_*`) wants readings from instruments on ROUTES 119, 120 and 121 on their weather days (rain, fog, storm). **Reward:** PEAT BLOCK (from ROUTE 120's bog), DAMP/SMOOTH/ICY ROCK, LIGHT CLAY.
+
+### H57. The CASTFORM test (S)
+Show the INSTITUTE your CASTFORM in rain, sun and snow. **Reward:** a weather rock you don't have.
+
+### H58. The PELIPPER post (S)
+The mail PELIPPER is sick. Deliver five letters between FORTREE and LILYCOVE before dark. Each letter is two lines of gossip about something happening in the game (a JENNY case, the cruise, a weekend leader). **Reward:** 3 RETRO MAIL, a weekly item if you do it again.
+
+---
+
+## LILYCOVE and MT. PYRE
+
+### H59. The painter's two dragons (S–M)
+An old painter in the LILYCOVE MUSEUM (2F) has spent years on a painting of two dragons he saw once at dusk, flying toward SOUTHERN ISLAND. He can't remember their colours. Find the red and blue sparkles on SOUTHERN ISLAND (the ENIGMA STONE event) and tell him. The painting goes up finished. It's how you first hear of LATIAS and LATIOS. **Reward:** 2 STAR PIECES.
+
+### H60. A portrait of your partner (M)
+The MUSEUM's painter paints your follower with Emerald's contest painting engine (`src/contest_painting.c`, a sprite with an art filter). It hangs on 2F for a week, then you get a decoration copy. **Decide:** **one portrait at a time** (default). **Needs from you:** nothing.
+
+### H61. The lottery forgery (S)
+Someone is printing fake LOTTERY tickets in the DEPT. STORE (`src/lottery_corner.c`). Watch the corner on 1F for a day (three visits). **Reward:** a free weekly ticket, PP MAX.
+
+### H62. The visitor from LAVENDER (S)
+An old woman from LAVENDER looks for her Pokémon's grave on MT. PYRE. Its name is in LAVENDER's SOUL HOUSE records (ties K9). **Reward:** CLEANSE TAG, SPELL TAG.
+
+---
+
+## MOSSDEEP and SHOAL CAVE
+
+### H63. The ARON in STEVEN's house ⭐ (S)
+Something is eating the metal in STEVEN's empty house (`MossdeepCity_StevensHouse`): an ARON that wandered in from GRANITE CAVE. Take it home (it follows you there). **Reward:** METAL COAT; STEVEN's letter gains a P.S.
+
+### H64. The bell for SOOTOPOLIS (S)
+SHOAL CAVE's old man wants to make a new SHELL BELL for SOOTOPOLIS's rebuilding. Bring SHOAL SALT and SHELLS at both tides. **Reward:** SHELL BELL; the bell hangs in SOOTOPOLIS afterwards.
+
+---
+
+## SOOTOPOLIS
+
+### H65. The diving dare (S)
+SOOTOPOLIS's kids dare each other to DIVE in the crater lake. One didn't come back up. He's fine, sitting in an air pocket in a side cave. **Reward:** KING'S ROCK, HEART SCALE. **Build:** needs a dive spot in the crater (SOOTOPOLIS has none today: one new underwater room).
+
+### H66. The door guard retires (S)
+The man who guards CAVE OF ORIGIN's door wants to retire, once someone JUAN trusts takes over (after JUAN's chain). **Reward:** none; his lines change and he moves to the beach.
+
+---
+
+## PACIFIDLOG and the sea routes
+
+### H67. The CORSOLA reef (S)
+PACIFIDLOG's people are regrowing the coral under the rafts. Show them a CORSOLA three times (once a day). **Reward:** BIG PEARL; CORSOLA under the rafts afterwards.
+
+(The old sailor H13–H15, the bottle notes H10, the diver's map H11 and the derby H12 are the sea's main stories.)
+
+---
+
+## EVER GRANDE
+
+### H68. The ELITE FOUR's open house (S)
+SUNDAYS, the ELITE FOUR sit in EVER GRANDE's POKéMON CENTER out of uniform, one line each (SIDNEY lost at cards to DRAKE). After WALLACE is beaten. **Reward:** none.
+
+(WALLY's last stop, H20, is here too.)

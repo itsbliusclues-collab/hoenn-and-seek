@@ -11,7 +11,10 @@ SaffronStation_EventScript_Nerd::
 	msgbox SaffronMagnetTrainStation_Text_GymGuide, MSGBOX_NPC
 	end
 SaffronStation_EventScript_Nerd2::
-	msgbox SaffronMagnetTrainStation_Text_GymGuide_ReturnedPart, MSGBOX_NPC
+	goto HoennSeek_EventScript_RailsEngineer @ 2.3 K13: the train keeps stopping
+SaffronStation_EventScript_Nerd2Plain::
+	msgbox SaffronMagnetTrainStation_Text_GymGuide_ReturnedPart, MSGBOX_DEFAULT
+	release
 	end
 SaffronStation_EventScript_Lass::
 	msgbox SaffronMagnetTrainStation_Text_Lass, MSGBOX_NPC

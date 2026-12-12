@@ -2569,6 +2569,7 @@ HoennSeek_EventScript_FujiJournal::
 	lock
 	faceplayer
 	call HoennSeek_EventScript_JennyMention_SHADOWS_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
+	call HoennSeek_EventScript_FujiMarowak @ 2.3 K9: takes over when his MAROWAK's story has a step for him
 	goto_if_set FLAG_HOENN_JOURNAL_PAGE_6, HoennSeek_EventScript_FujiAfter
 	specialvar VAR_RESULT, HoennJournalPageCount
 	goto_if_eq VAR_RESULT, 0, LavenderTownSoulHouse_EventScript_MrFuji

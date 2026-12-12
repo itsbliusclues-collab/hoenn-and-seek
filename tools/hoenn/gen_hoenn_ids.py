@@ -75,6 +75,32 @@ LATE_TRAINERS = [
     "TRAINER_AMY_AND_LIV_3",        # PROTON at the GYM steps (with BRENDAN_PLACEHOLDER)
     "TRAINER_BRENDAN_PLACEHOLDER",  # PETREL at the GYM steps
     "TRAINER_LEAF",                 # ARCHER, the climax
+    # 2.3 stories, Kanto line 1 (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+    "TRAINER_ANDRES_2",             # K17: the JOLTEON brother
+    "TRAINER_ANDRES_3",             # K17: the FLAREON brother
+    "TRAINER_BENJAMIN_2",           # K20: the tired father and his HYPNO
+    "TRAINER_BENJAMIN_3",           # K22: the DOJO's BLACK BELTs
+    "TRAINER_BERNIE_2",
+    "TRAINER_BERNIE_3",             # K22: the GYM's PSYCHICs
+    "TRAINER_BROOKE_2",
+    # 2.3 stories, Kanto line 4b
+    "TRAINER_BROOKE_3",             # K12: GORDON's three SATURDAYS
+    "TRAINER_BROOKE_4",
+    "TRAINER_CALVIN_2",
+    "TRAINER_CALVIN_3",             # K12: GORDON's last battle
+    "TRAINER_CALVIN_4",             # K12: his granddaughter NELL
+    "TRAINER_ROSE_2",               # K31: the NUGGET BRIDGE five
+    "TRAINER_ROSE_3",
+    "TRAINER_DUSTY_2",
+    "TRAINER_DUSTY_3",
+    "TRAINER_LOLA_2",
+    # 2.3 stories, Kanto line 4d
+    "TRAINER_LOLA_3",               # K11: ROBIN as a boy: VIRIDIAN, PEWTER, CERULEAN
+    "TRAINER_LOLA_4",
+    "TRAINER_ROSE_4",
+    "TRAINER_RICKY_2",              # K11: ROBIN as a girl: VIRIDIAN, PEWTER, CERULEAN
+    "TRAINER_RICKY_3",
+    "TRAINER_RICKY_4",
 ]
 
 def rd(p):

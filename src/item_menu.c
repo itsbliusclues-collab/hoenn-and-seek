@@ -990,6 +990,17 @@ static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
         else
         {
             // Get TM number
+#if IS_HNS
+            // Hoenn & Seek 2.3 stories: TM01-TM99 keep two digits and TM100 on get three
+            // (not "No.001"); the move names still line up, a digit's width further on.
+            if (NUM_TECHNICAL_MACHINES >= 100 && GetItemTMHMIndex(itemId) < 100)
+            {
+                static const u8 sText_NumberItem_TM2[] = _("{NO}{STR_VAR_1}{CLEAR 0x08}{STR_VAR_2}");
+                ConvertIntToDecimalStringN(gStringVar1, GetItemTMHMIndex(itemId), STR_CONV_MODE_LEADING_ZEROS, 2);
+                StringExpandPlaceholders(dest, sText_NumberItem_TM2);
+                break;
+            }
+#endif
             ConvertIntToDecimalStringN(gStringVar1, GetItemTMHMIndex(itemId), STR_CONV_MODE_LEADING_ZEROS, NUM_TECHNICAL_MACHINES >= 100 ? 3 : 2);
             StringExpandPlaceholders(dest, gText_NumberItem_TMBerry);
         }
