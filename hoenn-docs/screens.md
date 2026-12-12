@@ -74,7 +74,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | CliffEdgeCave_hns | 16 ⚠ | 10 ⚠ | 960 ⚠ | (17, 21), (25, 8) |
 | ContestHall_hns | 15 ⚠ | 14 ⚠ | 240 | (2, 0), (2, 0) |
 | MtChimney | 18 ⚠ | 6 | 296 | (20, 16), (20, 16) |
-| Route116 | 18 ⚠ | 5 | 256 | (28, 8), (51, 9) |
+| Route116 | 18 ⚠ | 5 | 264 | (28, 8), (51, 9) |
 | SaffronCity_FightingDojoVIP_hns | 16 ⚠ | 14 ⚠ | 928 ⚠ | (31, 11), (29, 11) |
 | SecretBase_Tree3 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |
 | SecretBase_YellowCave2 | 14 ⚠ | 14 ⚠ | 224 | (1, 1), (1, 1) |
@@ -88,7 +88,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewBarkTown_PlayersHouse_2F_hns | 12 | 12 ⚠ | 192 | (0, 0), (0, 0) |
 | NewSinjoh_hns | 15 ⚠ | 12 ⚠ | 536 | (20, 23), (20, 20) |
 | Route123 | 16 ⚠ | 7 | 496 | (17, 9), (56, 10) |
-| SlateportCity | 16 ⚠ | 5 | 248 | (23, 28), (30, 42) |
+| SlateportCity | 16 ⚠ | 5 | 312 | (23, 28), (10, 42) |
 | SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | 776 ⚠ | (13, 7), (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
 | EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |

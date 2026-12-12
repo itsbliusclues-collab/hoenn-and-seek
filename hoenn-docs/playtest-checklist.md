@@ -1366,3 +1366,29 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 5d: ERIKA's garden (Dec 12; `2.3-stories/kanto.md` K34)
 
 - [ ] **ERIKA's garden (K34):** after JENNY's GAME CORNER back-room case, ERIKA stands in the lot east of CELADON (south end, next to the berry tree). She asks for ten names and three seeds and tells you the count each time. Talk to CELADON's and SAFFRON's townspeople: each signs once, then says their usual line. Seeds: the CELADON florist, CERULEAN's granny (the house with the berry windowsill) and the SAFARI WARDEN. Back at ERIKA: the screen fades and the lot is a garden (flowers on both sides, not touching the big tree; 4 berry trees with ORAN/PECHA/CHERI/SITRUS); 2 STAR PIECES. Check the journal entry at each step and that the garden is still there after leaving and coming back.
+## 2.3 stories, Hoenn line 1: LITTLEROOT to PETALBURG WOODS (Dec 12; `2.3-stories/hoenn.md` H24, H25, H26, H28, H29)
+
+- [ ] **BIRCH's lost pages (H24):** after MUDKIP, BIRCH asks you to look for six pages of his notes: two on ROUTE 101, two on ROUTE 102, two on ROUTE 103 (nothing shows on the ground: press A on the spot; a page before he asks does nothing; check they're findable from the journal's hint). Bring them all back: MACHO BRACE.
+- [ ] **The twins' race (H25):** in the morning, MIA and PIA race their WINGULL on ROUTE 103's open grass by the route sign and ask you to judge. One race a morning, whatever you pick; on the third morning they battle you as a double (needs two Pokémon that can battle): SOFT SAND. The ROUTE 103 man hints at it.
+- [ ] **MAY's mom's recipe (H26):** MAY's mother wants a PECHA, a CHERI and a LEPPA BERRY. Bring all three: she makes five POKéBLOCKS (gives MAY's old POKéBLOCK CASE if you have none).
+- [ ] **The lost researcher (H28):** a DEVON researcher is lost in PETALBURG WOODS' east clearing (past the CUT trees). YES and he follows (unseen); leave by the north exit and he catches up: QUICK CLAW. Leave any other way and he's lost again.
+- [ ] **The SHROOMISH ring (H29):** on ROUTE 104's rain day, three SHROOMISH dance in a ring in PETALBURG WOODS' north-east clearing (past the CUT trees). Step into the middle while at least two face in: a BIG MUSHROOM (a BALM MUSHROOM one time in four), once a rain day.
+
+## 2.3 stories, Hoenn line 2: PETALBURG, RUSTBORO and RUSTURF (Dec 12; `2.3-stories/hoenn.md` H27, H30, H31, H32)
+
+- [ ] **RANDALL wants to breed (H27):** after NORMAN's BADGE, talk to RANDALL in the GYM's first room: he wants to quit and breed. Talk to NORMAN with a lead below max friendship (he says not yet), then with one at max: he lets RANDALL go. RANDALL leaves the GYM and opens a shop in PETALBURG's house 1 selling the six POWER items. Check NORMAN's rematch and battle lines still play after.
+- [ ] **The DEVON courier (H30):** a DEVON courier on ROUTE 116 (east of the TUNNELER's house) lost a package. It's a search spot in the west grass (press A; nothing before he asks). Bring it back: 2 STAR PIECES and a SCOPE LENS; he leaves.
+- [ ] **ROXANNE's class (H31):** on a TUESDAY morning after ROXANNE's BADGE she teaches at the TRAINER'S SCHOOL (her GYM is empty then). Lead with a Pokémon weak to ROCK or GROUND and beat her student (GOLEM, RHYDON): EXPERT BELT. Talk to both again after: no second battle. The class isn't there on other days, other hours, or once done.
+- [ ] **WANDA's ring (H32):** once RUSTURF TUNNEL is open, WANDA's boyfriend asks you to find the ring. Three rocks appear in the tunnel's east end; ROCK SMASH them (no wild battle). A WHISMUR naps by the third: wake it first. The ring is under the third: RARE CANDY, and he proposes. The rocks are gone afterwards.
+
+## 2.3 stories, Hoenn line 3: DEWFORD, GRANITE CAVE and ROUTES 108–109 (Dec 12; `2.3-stories/hoenn.md` H33, H34, H36)
+
+- [ ] **The cave tour (H33):** the kid on DEWFORD's north path asks you to find a lost tourist. She's on GRANITE CAVE B1F only once he's asked; without FLASH she can't see you. With FLASH she's led out; back at DEWFORD: EVERSTONE. Talk to him again: no second gift.
+- [ ] **BRAWLY's surf school (H34):** on a weekend after BRAWLY's BADGE, talk to him on ROUTE 109's beach: a student drifted to ROUTE 108. SURF out (west), talk to him in the water, go back to BRAWLY: MUSCLE BAND. The student isn't there on weekdays. BRAWLY's usual weekend line plays afterwards.
+- [ ] **The summer drink (H36):** the SEASHORE HOUSE owner asks for an ORAN, a PECHA and a SITRUS BERRY. Bring them; three tasters (DWAYNE, JOHANNA, SIMON) battle you back to back. Win all three: TM116 and 6 SODA POP; after that he sells SODA POP as in Emerald. Lose one: you start over from DWAYNE.
+
+## 2.3 stories, Hoenn line 4: DEWFORD's trend and SLATEPORT (Dec 12; `2.3-stories/hoenn.md` H35, H37, H38)
+
+- [ ] **The trendy phrase (H35):** DEWFORD's trend boy (above the POKéMON CENTER) says this week's phrase. YES opens EASY CHAT; set your own. Then in SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE one person says it on every other talk. Next week a new phrase rolls and he asks again. Check DEWFORD's HALL board and the TV still behave.
+- [ ] **The name mix-up (H37):** the NAME RATER asks; the sailor in the POKéMON CENTER and the gentleman in the house by the shipyard give clues; pick WINGULL for BREEZE: RARE CANDY. A wrong pick just asks again. The NAME RATER rates names as usual afterwards.
+- [ ] **The yarn thief (H38):** the market's doll clerk asks; look at the SKITTY by the stalls and it bolts south. It waits on the beach by the steps; search the crate beside it: SILK SCARF. Tell the clerk; the SKITTY is back at the market. Does the bolt look right on real hardware timing?

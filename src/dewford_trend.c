@@ -1,5 +1,6 @@
 #include "global.h"
 #include "dewford_trend.h"
+#include "hoenn.h"
 #include "easy_chat.h"
 #include "event_data.h"
 #include "link.h"
@@ -141,6 +142,9 @@ void UpdateDewfordTrendPerDay(u16 days)
             }
         }
         SortTrends(gSaveBlock1Ptr->dewfordTrends, SAVED_TRENDS_COUNT, SORT_MODE_NORMAL);
+#if IS_HNS
+        HoennTrendUpdate(); // Hoenn & Seek 2.3 H35: the week's phrase stays first
+#endif
     }
 }
 

@@ -928,3 +928,12 @@ gSpecials::
 	def_special HoennCeladonGarden
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9
+
+	@ Hoenn & Seek 2.3: the Hoenn stories (src/hoenn_stories_hoenn.c)
+	def_special HoennPagesFound             @ H24
+	def_special HoennTwinsRaceWinner        @ H25
+	def_special HoennGiveRecipePokeblocks   @ H26
+	def_special HoennShroomishFacingIn      @ H29
+	def_special HoennLeadWeakToStudent      @ H31
+	def_special HoennTrendStart             @ H35
+	def_special HoennTrendTurn              @ H35

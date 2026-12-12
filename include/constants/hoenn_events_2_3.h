@@ -352,6 +352,111 @@
 #define HOENN_GARDEN_JENNY_DONE   12 // VAR_HOENN_JENNY_KANTO once BACK_ROOM (KANTO's 3rd case) is solved
 
 // ==== Hoenn stories ======================================================
-// (each story line's PR adds its flags here)
+// (each story line's PR adds its flags here; src/hoenn_stories_hoenn.c,
+// data/scripts/hoenn_stories_hoenn.inc. The Kanto thread and the Hoenn thread
+// split the spares: flags 0x2980-0x29BF Kanto, 0x29C0-0x29FF Hoenn; vars
+// 0x7168-0x716F Kanto, 0x7170-0x717F Hoenn.)
+#define HOENN_23_HOENN_FLAGS_SPARE    (HOENN_23_FLAGS_SPARE + 0x40) // 0x29C0, 64
+#define HOENN_23_HOENN_VARS_SPARE     (HOENN_23_VARS_SPARE + 0x08)  // 0x7170, 16
+
+// ---- Line H-1: LITTLEROOT and PETALBURG WOODS
+
+// H24: BIRCH's lost pages (BIRCH's lab; six pages on ROUTES 101-103)
+#define FLAG_HOENN_PAGES_TOLD           (HOENN_23_HOENN_FLAGS + 0x00) // BIRCH asked you to find them
+#define FLAG_HOENN_PAGE_1               (HOENN_23_HOENN_FLAGS + 0x01) // +0..+5: the pages you've picked up (in the journal's order)
+#define FLAG_HOENN_PAGES_DONE           (HOENN_23_HOENN_FLAGS + 0x07) // all six back: MACHO BRACE
+#define HOENN_PAGES_COUNT               6
+
+// H25: the twins' race (ROUTE 103's beach, mornings)
+#define FLAG_HOENN_HIDE_TWINS_RACE      (HOENN_23_HOENN_FLAGS + 0x08) // the twins and their WINGULL (mornings, until the double)
+#define FLAG_HOENN_TWINS_JUDGED_1       (HOENN_23_HOENN_FLAGS + 0x09) // judged a first race
+#define FLAG_HOENN_TWINS_JUDGED_2       (HOENN_23_HOENN_FLAGS + 0x0A) // judged a second race
+#define FLAG_HOENN_TWINS_DONE           (HOENN_23_HOENN_FLAGS + 0x0B) // the third morning: they raced you (a double): SOFT SAND
+#define FLAG_HOENN_DAILY_TWINS          (HOENN_23_HOENN_DAILY + 0x00) // judged a race this morning
+
+// H26: MAY's mother's recipe (MAY's house in LITTLEROOT)
+#define FLAG_HOENN_RECIPE_TOLD          (HOENN_23_HOENN_FLAGS + 0x0C) // she asked for PECHA, CHERI and LEPPA BERRIES
+#define FLAG_HOENN_RECIPE_DONE          (HOENN_23_HOENN_FLAGS + 0x0D) // you brought them: POKéBLOCKS
+
+// H28: the DEVON researcher, lost again (PETALBURG WOODS, after you've met him once)
+#define FLAG_HOENN_HIDE_RESEARCHER      (HOENN_23_HOENN_FLAGS + 0x0E) // he's lost in the woods' east side
+#define FLAG_HOENN_RESEARCHER_FOLLOWING (HOENN_23_HOENN_FLAGS + 0x0F) // he's walking behind you to the way out
+#define FLAG_HOENN_RESEARCHER_DONE      (HOENN_23_HOENN_FLAGS + 0x10) // out at the north gate: QUICK CLAW
+#define FLAG_HOENN_HIDE_RESEARCHER_EXIT (HOENN_23_HOENN_FLAGS + 0x11) // him at the north exit, for the thank-you scene
+
+// H29: the SHROOMISH ring (PETALBURG WOODS' east clearing, ROUTE 104's rain days)
+#define FLAG_HOENN_HIDE_SHROOMISH_RING  (HOENN_23_HOENN_FLAGS + 0x12) // the four SHROOMISH (rain days, until today's mushroom)
+#define FLAG_HOENN_SHROOMISH_FOUND      (HOENN_23_HOENN_FLAGS + 0x13) // you've stood in the ring once
+#define FLAG_HOENN_DAILY_SHROOMISH      (HOENN_23_HOENN_DAILY + 0x01) // today's mushroom is picked
+
+// Line H-2 (PETALBURG, RUSTBORO, ROUTE 116 and VERDANTURF)
+
+// H27: the GYM trainer who wanted to breed (RANDALL, NORMAN's GYM; his shop in PETALBURG)
+#define FLAG_HOENN_BREEDER_TOLD         (HOENN_23_HOENN_FLAGS + 0x14) // RANDALL asked you to show NORMAN a Pokémon at max friendship
+#define FLAG_HOENN_BREEDER_NORMAN_NEED  (HOENN_23_HOENN_FLAGS + 0x15) // NORMAN wasn't convinced by your lead
+#define FLAG_HOENN_BREEDER_BLESSED      (HOENN_23_HOENN_FLAGS + 0x16) // NORMAN let him go: he sells the POWER items
+#define FLAG_HOENN_HIDE_RANDALL_GYM     (HOENN_23_HOENN_FLAGS + 0x17) // RANDALL in the GYM's speed room (gone once blessed)
+#define FLAG_HOENN_HIDE_RANDALL_SHOP    (HOENN_23_HOENN_FLAGS + 0x18) // RANDALL in PETALBURG's house 1 (until blessed)
+
+// H30: the lost DEVON courier (ROUTE 116)
+#define FLAG_HOENN_COURIER_TOLD         (HOENN_23_HOENN_FLAGS + 0x19) // he asked you to look for his package
+#define FLAG_HOENN_COURIER_PACKAGE      (HOENN_23_HOENN_FLAGS + 0x1A) // you found it in the west grass
+#define FLAG_HOENN_COURIER_DONE         (HOENN_23_HOENN_FLAGS + 0x1B) // handed back: 2 STAR PIECES, SCOPE LENS
+#define FLAG_HOENN_HIDE_COURIER         (HOENN_23_HOENN_FLAGS + 0x1C) // him (once he's gone back to RUSTBORO)
+
+// H31: the class that wouldn't listen (RUSTBORO's TRAINER'S SCHOOL, TUESDAY mornings)
+#define FLAG_HOENN_HIDE_CLASS           (HOENN_23_HOENN_FLAGS + 0x1D) // ROXANNE and her student (TUESDAY mornings after her BADGE)
+#define FLAG_HOENN_CLASS_TOLD           (HOENN_23_HOENN_FLAGS + 0x1E) // she explained what she wants
+#define FLAG_HOENN_CLASS_DONE           (HOENN_23_HOENN_FLAGS + 0x1F) // you won with a Pokémon his chart says loses: EXPERT BELT
+
+// H32: WANDA's tunnel (WANDA's house, RUSTURF TUNNEL)
+#define FLAG_HOENN_RING_TOLD            (HOENN_23_HOENN_FLAGS + 0x20) // her boyfriend told you he dropped the ring
+#define FLAG_HOENN_RING_FOUND           (HOENN_23_HOENN_FLAGS + 0x21) // under the third rock
+#define FLAG_HOENN_RING_DONE            (HOENN_23_HOENN_FLAGS + 0x22) // given back: a slice of wedding cake (RARE CANDY)
+#define FLAG_HOENN_HIDE_RING_ROCK_1     (HOENN_23_HOENN_FLAGS + 0x23) // the three rubble rocks (smashed = set, by removeobject)
+#define FLAG_HOENN_HIDE_RING_ROCK_2     (HOENN_23_HOENN_FLAGS + 0x24)
+#define FLAG_HOENN_HIDE_RING_ROCK_3     (HOENN_23_HOENN_FLAGS + 0x25)
+#define FLAG_HOENN_HIDE_RING_WHISMUR    (HOENN_23_HOENN_FLAGS + 0x26) // the WHISMUR napping by the third rock
+
+// Line H-3 (DEWFORD, GRANITE CAVE, ROUTES 108-109 and the SEASHORE HOUSE)
+
+// H33: the cave tour (DEWFORD's tour kid, GRANITE CAVE B1F)
+#define FLAG_HOENN_CAVE_TOLD            (HOENN_23_HOENN_FLAGS + 0x27) // the kid's tourist is lost in the dark
+#define FLAG_HOENN_CAVE_FOUND           (HOENN_23_HOENN_FLAGS + 0x28) // you lit the way and led them out
+#define FLAG_HOENN_CAVE_DONE            (HOENN_23_HOENN_FLAGS + 0x29) // the kid thanked you: EVERSTONE
+#define FLAG_HOENN_HIDE_TOURIST         (HOENN_23_HOENN_FLAGS + 0x2A) // the tourist in GRANITE CAVE B1F
+
+// H34: BRAWLY's surf school (his ROUTE 109 weekend spot; the student on ROUTE 108)
+#define FLAG_HOENN_SURF_TOLD            (HOENN_23_HOENN_FLAGS + 0x2B) // BRAWLY's student was pulled out to ROUTE 108
+#define FLAG_HOENN_SURF_RESCUED         (HOENN_23_HOENN_FLAGS + 0x2C) // you towed the student back
+#define FLAG_HOENN_SURF_DONE            (HOENN_23_HOENN_FLAGS + 0x2D) // BRAWLY thanked you: MUSCLE BAND
+#define FLAG_HOENN_HIDE_SURF_STUDENT    (HOENN_23_HOENN_FLAGS + 0x2E) // the student (weekends, while BRAWLY's on ROUTE 109)
+
+// H36: the SEASHORE HOUSE recipe (ROUTE 109)
+#define FLAG_HOENN_DRINK_TOLD           (HOENN_23_HOENN_FLAGS + 0x2F) // the owner wants ORAN, PECHA and SITRUS BERRIES
+#define FLAG_HOENN_DRINK_MADE           (HOENN_23_HOENN_FLAGS + 0x30) // he mixed the drink: his three regulars battle about it
+#define FLAG_HOENN_DRINK_DONE           (HOENN_23_HOENN_FLAGS + 0x31) // all three beaten: TM116, then Emerald's SODA POP
+
+// ---- Line H-4: DEWFORD and SLATEPORT
+
+// H35: DEWFORD's trendy phrase (a new one every week; five towns repeat it)
+#define FLAG_HOENN_TREND_SET            (HOENN_23_HOENN_FLAGS + 0x32) // you've started a phrase at DEWFORD HALL's door
+#define FLAG_HOENN_WEEKLY_TREND_SET     (HOENN_23_HOENN_WEEKLY + 0x00) // you've started this week's phrase
+#define VAR_HOENN_TREND_WEEK            (HOENN_23_HOENN_VARS + 0x00) // VAR_HOENN_WEEK_SEEN of the week this phrase belongs to (0 = none yet)
+#define VAR_HOENN_TREND_WORD_1          (HOENN_23_HOENN_VARS + 0x01) // this week's phrase, two EASY CHAT words
+#define VAR_HOENN_TREND_WORD_2          (HOENN_23_HOENN_VARS + 0x02)
+
+// H37: the name rater's mix-up (SLATEPORT)
+#define FLAG_HOENN_NAMES_TOLD           (HOENN_23_HOENN_FLAGS + 0x33) // he mixed up two nickname files
+#define FLAG_HOENN_NAMES_SAILOR         (HOENN_23_HOENN_FLAGS + 0x34) // the POKEMON CENTER sailor told you about his WINGULL
+#define FLAG_HOENN_NAMES_FAN            (HOENN_23_HOENN_FLAGS + 0x35) // the fan in SLATEPORT's house told you about his ZIGZAGOON
+#define FLAG_HOENN_NAMES_DONE           (HOENN_23_HOENN_FLAGS + 0x36) // files put right: RARE CANDY
+
+// H38: A SKITTY in the market (SLATEPORT; the stall's pet, no new object)
+#define FLAG_HOENN_SKITTY_TOLD          (HOENN_23_HOENN_FLAGS + 0x37) // the doll stall's yarn keeps vanishing
+#define FLAG_HOENN_SKITTY_RAN           (HOENN_23_HOENN_FLAGS + 0x38) // you caught it with the yarn: it ran to the beach under the pier
+#define FLAG_HOENN_SKITTY_FOUND         (HOENN_23_HOENN_FLAGS + 0x39) // you found its box: the yarn and a SILK SCARF
+#define FLAG_HOENN_SKITTY_DONE          (HOENN_23_HOENN_FLAGS + 0x3A) // told the stall keeper: the SKITTY stays as the stall's pet
+#define FLAG_HOENN_HIDE_MARKET_SKITTY   (HOENN_23_HOENN_FLAGS + 0x3B) // cleared on every load (removeobject sets it when it runs)
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
