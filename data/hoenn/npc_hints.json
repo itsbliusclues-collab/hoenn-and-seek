@@ -537,7 +537,7 @@
     {"map": "IndigoPlateau_PokemonCenter_hns",   "script": "HoennSeek_EventScript_IndigoSilver", "first": "HoennSeek_EventScript_SilverCelebiLine", "lines": ["STORY_SILVER_CYNDAQUIL", "STORY_SILVER_TOTODILE", "STORY_SILVER_CHIKORITA"]},
     {"map": "NewBarkTown_PlayersHouse_1F_hns",   "script": "NewBarkTown_PlayersHouse_1F_EventScript_Mom",          "lines": ["STORY_MOM_CHIKORITA", "STORY_MOM_CYNDAQUIL", "STORY_MOM_TOTODILE"]},
     {"map": "NewBarkTown_Lab_hns",               "script": "NewBarkTown_EventScript_Aide2", "first": "HoennSeek_EventScript_ElmAideJournal",                        "lines": ["STORY_AIDE_RUNAWAY_TOTODILE", "STORY_AIDE_RUNAWAY_CHIKORITA", "STORY_AIDE_RUNAWAY_CYNDAQUIL", "STORY_AIDE_CHIKORITA", "STORY_AIDE_CYNDAQUIL", "STORY_AIDE_TOTODILE"]},
-    {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps",                "lines": ["STORY_BILL_GARDEN", "STORY_BILL_RUNT"]},
+    {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps", "first": "HoennSeek_EventScript_GrampsDragonite", "lines": ["STORY_BILL_GARDEN", "STORY_BILL_RUNT"]},
     {"map": "Route102",                          "script": "Route102_EventScript_LittleBoy",                       "lines": ["STORY_RALTS"]},
     {"map": "Route102",                          "script": "Route102_EventScript_Boy",                             "lines": ["STORY_POND"]},
     {"map": "PetalburgCity_PokemonCenter_1F",    "script": "PetalburgCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["TIP_TIMES", "RUMOR_SLAKING", "RUMOR_RALTS"]},
