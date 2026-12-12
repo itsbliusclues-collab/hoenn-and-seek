@@ -202,6 +202,41 @@
 #define FLAG_HOENN_LETTER_GIVEN         (HOENN_23_KANTO_FLAGS + 0x59) // you gave him the letter (unset + DONE: you tore it up)
 #define FLAG_HOENN_LETTER_DONE          (HOENN_23_KANTO_FLAGS + 0x5A) // the letter is settled; 2 STAR PIECES
 
+// K32: the WARDEN's teeth (FUCHSIA's SAFARI gate, the KANGASKHAN mother in the BRUSH area)
+#define FLAG_HOENN_TEETH_TOLD           (HOENN_23_KANTO_FLAGS + 0x5B) // the WARDEN lost his teeth
+#define FLAG_HOENN_TEETH_FOUND          (HOENN_23_KANTO_FLAGS + 0x5C) // the KANGASKHAN mother had them in her pouch
+#define FLAG_HOENN_TEETH_DONE           (HOENN_23_KANTO_FLAGS + 0x5D) // given back: POWER BRACER
+
+// K18: the legend of DRATINI (after K32; the SAFARI BEACH's cove at night)
+#define FLAG_HOENN_HIDE_DRATINI_POACHER (HOENN_23_KANTO_FLAGS + 0x5E) // the poacher at the cove (only during the stake-out)
+#define FLAG_HOENN_HIDE_DRATINI_FAMILY  (HOENN_23_KANTO_FLAGS + 0x5F) // the DRATINI and DRAGONAIR (the scene's end; then nights)
+#define VAR_HOENN_STORY_DRATINI         (HOENN_23_KANTO_VARS + 0x06)
+#define HOENN_DRATINI_NONE     0
+#define HOENN_DRATINI_TOLD     1 // the WARDEN told you about the net in the cove
+#define HOENN_DRATINI_STAKEOUT 2 // he let you in after closing (the cove scene plays on arrival)
+#define HOENN_DRATINI_DONE     3 // the poacher's gone; DRAGON SCALE, TM100
+
+// K23: the voice from the sea (BILL's GRANDPA, ROUTE 25's cape at night)
+#define FLAG_HOENN_HIDE_SEA_DRAGONITE   (HOENN_23_KANTO_FLAGS + 0x60) // the DRAGONITE off the cape (the third night, then nights)
+#define FLAG_HOENN_DAILY_DRAGONITE      (HOENN_23_KANTO_DAILY + 0x01) // listened at the cape tonight (one night a step)
+#define VAR_HOENN_STORY_DRAGONITE       (HOENN_23_KANTO_VARS + 0x07)
+#define HOENN_DRAGONITE_NONE     0
+#define HOENN_DRAGONITE_TOLD     1 // GRANDPA plays BILL's recording out to sea at night
+#define HOENN_DRAGONITE_NIGHT_1  2 // a cry answered
+#define HOENN_DRAGONITE_NIGHT_2  3 // a shape in the waves
+#define HOENN_DRAGONITE_SURFACED 4 // the third night: a DRAGONITE surfaced
+#define HOENN_DRAGONITE_DONE     5 // told GRANDPA: RED CARD
+
+// K33: the ROUTE 3 rockslide (MT. MOON's road north; GYM LEADER BROCK's little brothers)
+#define FLAG_HOENN_HIDE_ROCKSLIDE       (HOENN_23_KANTO_FLAGS + 0x61) // the two boulders, the brothers and their GEODUDE
+#define FLAG_HOENN_ROCKSLIDE_DONE       (HOENN_23_KANTO_FLAGS + 0x62) // cleared: HARD STONE, WEAKNESS POLICY
+
+// K25: JYNX's long way home (SEAFOAM on ROUTE 20's fog day -> FUCHSIA's ROUTE 19 gate)
+#define FLAG_HOENN_JYNX_FOLLOWING       (HOENN_23_KANTO_FLAGS + 0x63) // the JYNX walks behind you (in place of your lead's follower)
+#define FLAG_HOENN_HIDE_JYNX_SEAFOAM    (HOENN_23_KANTO_FLAGS + 0x64) // the stranded JYNX in SEAFOAM 1F (the fog day)
+#define FLAG_HOENN_HIDE_JYNX_SAILOR     (HOENN_23_KANTO_FLAGS + 0x65) // the VERMILION sailor in the ROUTE 19 gate (while she follows)
+#define FLAG_HOENN_JYNX_DONE            (HOENN_23_KANTO_FLAGS + 0x66) // she sailed north: RAZOR CLAW, TM117
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

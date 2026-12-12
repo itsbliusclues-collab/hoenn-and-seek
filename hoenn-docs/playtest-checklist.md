@@ -1315,3 +1315,17 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
 
 - [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.
+
+## 2.3 stories, Kanto line 4f: the SAFARI (Dec 12; `2.3-stories/kanto.md` K32, K18)
+
+- [ ] **The WARDEN's teeth (K32):** FUCHSIA's SAFARI WARDEN mumbles. Talk to the KANGASKHAN mother in the BRUSH area (she has his teeth), then back to him: POWER BRACER.
+- [ ] **DRATINI's cove (K18):** he then tells you about a net in the BEACH's cove. By day he says wait; at night say YES: you're at the cove, the poacher VANCE battles you, a DRAGONAIR and DRATINI surface, DRAGON SCALE + TM100, and you're back at the gate. The two are in the cove at night afterwards.
+
+## 2.3 stories, Kanto line 4g: routes (Dec 12; `2.3-stories/kanto.md` K23, K33)
+
+- [ ] **Voice from the sea (K23):** talk to BILL's GRANDPA (ROUTE 25 house) at night. Check the tip of the cape (east end of ROUTE 25, facing the sea) on three different nights: a cry, a shape, then a DRAGONITE surfaces. Back to GRANDPA: RED CARD. The DRAGONITE is off the cape at night afterwards.
+- [ ] **ROUTE 3 rockslide (K33):** after beating PEWTER's GYM, two boulders block ROUTE 3's road north with BROCK's brothers beside them. Talk to them: their GEODUDE breaks one, you (ROCK SMASH) or BROCK's ONIX the other. HARD STONE + WEAKNESS POLICY; the road stays open.
+
+## 2.3 stories, Kanto line 4h: routes (Dec 12; `2.3-stories/kanto.md` K25)
+
+- [ ] **JYNX's way home (K25):** on ROUTE 20's fog day, a JYNX waits near SEAFOAM 1F's south exit. YES: she follows you in place of your Pokémon. Take her to the sailor in FUCHSIA's ROUTE 19 gate: RAZOR CLAW + TM117, and the sailor leaves with her. Your own follower comes back. On other days she isn't there, and she never comes back once she's home.

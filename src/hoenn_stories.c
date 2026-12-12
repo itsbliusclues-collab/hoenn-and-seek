@@ -23,6 +23,9 @@
 // rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion,
 // K11 a kid from PALLET.
 // Kanto line 4e (ROCKET's leftovers, continued): K2 a letter never sent.
+// Kanto line 4f (the SAFARI): K32 the WARDEN's teeth, K18 the legend of DRATINI.
+// Kanto line 4g: K23 the voice from the sea, K33 the ROUTE 3 rockslide.
+// Kanto line 4h: K25 JYNX's long way home.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -40,6 +43,7 @@
 #include "constants/hoenn_phone.h"
 #include "constants/event_objects.h"
 #include "constants/map_groups.h"
+#include "hoenn_time.h"
 
 #if IS_HNS
 
@@ -65,6 +69,7 @@
 #define HOENN_STORY_TRAINER_NUGGET_3      TRAINER_DUSTY_2
 #define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
 #define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
+#define HOENN_STORY_TRAINER_POACHER       TRAINER_RICKY_5    // K18: the SAFARI cove's poacher
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -88,6 +93,7 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NUGGET_3,
     HOENN_STORY_TRAINER_NUGGET_4,
     HOENN_STORY_TRAINER_NUGGET_5,
+    HOENN_STORY_TRAINER_POACHER,         // K18
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -296,6 +302,54 @@ void HoennUpdateStories(void)
         bool32 gymNight = night == WEEKDAY_MON || night == WEEKDAY_WED || night == WEEKDAY_FRI;
         FlagSetTo(FLAG_HOENN_HIDE_SILVER_GYM, !IsNight() || !gymNight || !FlagGet(FLAG_HOENN_LETTER_DONE));
     }
+
+    // K18: the poacher stands at the SAFARI BEACH's cove only during the
+    // stake-out; the DRATINI and DRAGONAIR surface there at night afterwards
+    // (the scene itself adds them with addobject).
+    FlagSetTo(FLAG_HOENN_HIDE_DRATINI_POACHER, VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_STAKEOUT);
+    FlagSetTo(FLAG_HOENN_HIDE_DRATINI_FAMILY, !IsNight() || VarGet(VAR_HOENN_STORY_DRATINI) != HOENN_DRATINI_DONE);
+
+    // K23: once it has surfaced, the DRAGONITE comes back off ROUTE 25's cape at night.
+    FlagSetTo(FLAG_HOENN_HIDE_SEA_DRAGONITE, !IsNight() || VarGet(VAR_HOENN_STORY_DRAGONITE) < HOENN_DRAGONITE_SURFACED);
+
+    // K33: after PEWTER's GYM, a rockslide blocks ROUTE 3's road north (the
+    // two-tile gap to MT. MOON and ROUTE 4) until you help BROCK's brothers
+    // clear it. ROUTE 4 is still reachable from CERULEAN's side meanwhile.
+    FlagSetTo(FLAG_HOENN_HIDE_ROCKSLIDE, !FlagGet(FLAG_DEFEATED_PEWTER_GYM) || FlagGet(FLAG_HOENN_ROCKSLIDE_DONE));
+
+    // K25: a JYNX is stranded in SEAFOAM on the SEAFOAM waters' fog day (the
+    // weather cycle of ROUTES 19 and 20; the game has no months, so this stands
+    // in for HGSS's "December"). While she follows you, a VERMILION sailor
+    // waits in FUCHSIA's ROUTE 19 gate to take her north.
+    FlagSetTo(FLAG_HOENN_HIDE_JYNX_SEAFOAM, !HoennIsSpecialWeatherDay(MAP_GROUP(MAP_ROUTE20_HNS), MAP_NUM(MAP_ROUTE20_HNS))
+                                            || FlagGet(FLAG_HOENN_JYNX_FOLLOWING) || FlagGet(FLAG_HOENN_JYNX_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_JYNX_SAILOR, !FlagGet(FLAG_HOENN_JYNX_FOLLOWING));
+}
+
+// K25: the JYNX walks behind you in place of your lead's follower Pokémon
+// (HoennFollowerOverride, src/hoenn_lane_b.c), until the sailor takes her.
+extern const u8 HoennSeek_EventScript_JynxFollower[];
+
+bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
+{
+    if (!FlagGet(FLAG_HOENN_JYNX_FOLLOWING))
+        return FALSE;
+    *species = SPECIES_JYNX;
+    *shiny = FALSE;
+    *female = FALSE; // JYNX is all female; its sprite has no female variant
+    return TRUE;
+}
+
+// Talking to her while she follows.
+const u8 *HoennStoriesFollowerScript(void)
+{
+    return FlagGet(FLAG_HOENN_JYNX_FOLLOWING) ? HoennSeek_EventScript_JynxFollower : NULL;
+}
+
+// specialvar: TRUE at night (K18's WARDEN only goes to the cove after dark).
+u16 HoennStoryIsNight(void)
+{
+    return IsNight();
 }
 
 // TRUE once all four K22 students have lost to you.
