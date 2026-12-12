@@ -75,6 +75,14 @@ LATE_TRAINERS = [
     "TRAINER_AMY_AND_LIV_3",        # PROTON at the GYM steps (with BRENDAN_PLACEHOLDER)
     "TRAINER_BRENDAN_PLACEHOLDER",  # PETREL at the GYM steps
     "TRAINER_LEAF",                 # ARCHER, the climax
+    # 2.3 stories, Kanto line 1 (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+    "TRAINER_ANDRES_2",             # K17: the JOLTEON brother
+    "TRAINER_ANDRES_3",             # K17: the FLAREON brother
+    "TRAINER_BENJAMIN_2",           # K20: the tired father and his HYPNO
+    "TRAINER_BENJAMIN_3",           # K22: the DOJO's BLACK BELTs
+    "TRAINER_BERNIE_2",
+    "TRAINER_BERNIE_3",             # K22: the GYM's PSYCHICs
+    "TRAINER_BROOKE_2",
 ]
 
 def rd(p):

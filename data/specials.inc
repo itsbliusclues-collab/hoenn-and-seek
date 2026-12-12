@@ -911,3 +911,6 @@ gSpecials::
 	@ Hoenn & Seek 2.3: the classic Safari Zones (hoenn_safari_classic.c)
 	def_special HoennSafariBaobaAreaName
 	def_special HoennSafariBaobaCheck
+	def_special HoennDittoShowFace          @ 2.3 K19 (src/hoenn_stories.c)
+	def_special HoennDittoFacesSeen
+	def_special HoennSchoolsAllBeaten       @ 2.3 K22

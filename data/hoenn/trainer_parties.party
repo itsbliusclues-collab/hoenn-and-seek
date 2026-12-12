@@ -3267,3 +3267,209 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dark Pulse
 - Sludge Bomb
 - Nasty Plot
+
+=== TRAINER_ANDRES_2 ===
+Name: KENJI
+Class: Camper Hns
+Pic: Camper
+Gender: Male
+Music: Hg Boy 1
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Jolteon @ Magnet
+Level: 52
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Thunder Wave
+- Double Kick
+
+Raichu
+Level: 50
+Nature: Hasty
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder Punch
+- Brick Break
+- Fake Out
+- Quick Attack
+
+=== TRAINER_ANDRES_3 ===
+Name: SHIN
+Class: Camper Hns
+Pic: Camper
+Gender: Male
+Music: Hg Boy 1
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Flareon @ Charcoal
+Level: 52
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Superpower
+- Quick Attack
+- Will-O-Wisp
+
+Arcanine
+Level: 50
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Crunch
+- Extreme Speed
+- Morning Sun
+
+=== TRAINER_BENJAMIN_2 ===
+Name: HIROSHI
+Class: Gentleman Hns
+Pic: Gentleman
+Gender: Male
+Music: Hg Suspicious 1
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Slowbro
+Level: 50
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Yawn
+- Psychic
+- Surf
+- Slack Off
+
+Hypno @ Leftovers
+Level: 52
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hypnosis
+- Dream Eater
+- Psychic
+- Nasty Plot
+
+=== TRAINER_BENJAMIN_3 ===
+Name: TAKESHI
+Class: Black Belt Hns
+Pic: Black Belt
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+
+Hitmonchan
+Level: 50
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drain Punch
+- Ice Punch
+- Thunder Punch
+- Mach Punch
+
+Primeape
+Level: 52
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- U-turn
+- Stone Edge
+- Punishment
+
+=== TRAINER_BERNIE_2 ===
+Name: GORO
+Class: Black Belt Hns
+Pic: Black Belt
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+
+Hitmonlee
+Level: 50
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hi Jump Kick
+- Blaze Kick
+- Stone Edge
+- Fake Out
+
+Machamp @ Black Belt
+Level: 52
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Payback
+- Bullet Punch
+- Stone Edge
+
+=== TRAINER_BERNIE_3 ===
+Name: TETSU
+Class: Psychic M Hns
+Pic: Psychic M Hns
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Smart Trainer
+
+Xatu
+Level: 50
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Air Slash
+- Heat Wave
+- Reflect
+
+Alakazam @ Twisted Spoon
+Level: 52
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
+
+=== TRAINER_BROOKE_2 ===
+Name: YUKI
+Class: Psychic Hns
+Pic: Psychic F
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Smart Trainer
+
+Jynx
+Level: 50
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Psychic
+- Lovely Kiss
+- Nasty Plot
+
+Espeon @ Light Clay
+Level: 52
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Reflect
+- Light Screen

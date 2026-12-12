@@ -1312,6 +1312,90 @@ HoennSeek_Text_JournalLeaderBlueFoundText::
 HoennSeek_Text_JournalLeaderBlueWhen::
 	.string "SATURDAYS and SUNDAYS,\nonce beaten.$"
 
+HoennSeek_Text_JournalEeveeBrothersHint::
+	.string "A stubborn EEVEE?$"
+
+HoennSeek_Text_JournalEeveeBrothersTitle::
+	.string "The EEVEE brothers$"
+
+HoennSeek_Text_JournalEeveeBrothersRumor::
+	.string "Four brothers live in CELADON\nMANSION, three with EEVEE's\levolutions. The youngest won't let\lhis EEVEE evolve.$"
+
+HoennSeek_Text_JournalEeveeBrothersFoundText::
+	.string "An EEVEE that stayed an EEVEE won\na double battle, and its brothers\lfinally saw why.$"
+
+HoennSeek_Text_JournalEeveeBrothersStep1::
+	.string "TOMMY wants to prove his EEVEE is\nstrong as it is. He's waiting for\lyou on ROUTE 7, where his two\lmiddle brothers train.$"
+
+HoennSeek_Text_JournalEeveeBrothersStep2::
+	.string "You and TOMMY beat his brothers in\na double battle. Their eldest\lbrother is still at CELADON\lMANSION, on the second floor.$"
+
+HoennSeek_Text_JournalCopycatDittoHint::
+	.string "A shy copycat?$"
+
+HoennSeek_Text_JournalCopycatDittoTitle::
+	.string "COPYCAT's DITTO$"
+
+HoennSeek_Text_JournalCopycatDittoRumor::
+	.string "The COPYCAT's DITTO in SAFFRON can\nturn into anything, but it always\lkeeps its own dot eyes.$"
+
+HoennSeek_Text_JournalCopycatDittoFoundText::
+	.string "After studying five famous faces,\nthe COPYCAT's DITTO finally copied\lone perfectly.$"
+
+HoennSeek_Text_JournalCopycatDittoStep1::
+	.string "The COPYCAT's DITTO wants to study\nreal faces. It seems to like\lPOKéMON with big, famous faces.\lShow it some from your party.$"
+
+HoennSeek_Text_JournalCopycatDittoStep2::
+	.string "DITTO has studied {STR_VAR_1} of five\nfaces:\l{STR_VAR_2}.\lStill to show it:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalHypnoNaptimeHint::
+	.string "Sleepwalkers?$"
+
+HoennSeek_Text_JournalHypnoNaptimeTitle::
+	.string "HYPNO's naptime$"
+
+HoennSeek_Text_JournalHypnoNaptimeRumor::
+	.string "At night, some of SAFFRON's\nchildren walk the streets\lfast asleep.$"
+
+HoennSeek_Text_JournalHypnoNaptimeFoundText::
+	.string "A tired father's HYPNO put\nSAFFRON's children to sleep too\lwell. Everyone's back in bed now.$"
+
+HoennSeek_Text_JournalHypnoNaptimeWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep1::
+	.string "SAFFRON's children are\nsleepwalking in the street at\lnight, and they won't wake up.\lSomeone nearby must know why.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep2::
+	.string "You broke the father's HYPNO's\ntrance. Now the sleepwalking\lchildren will wake up if you\lshake them.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep3::
+	.string "You broke the HYPNO's trance.\n{STR_VAR_1} of the 3 sleepwalking\lchildren are home in bed.$"
+
+HoennSeek_Text_JournalHypnoNaptimeStep4::
+	.string "All three children are home in\nbed. The tired father is still out\lin the street.$"
+
+HoennSeek_Text_JournalTwoSchoolsHint::
+	.string "A street fight?$"
+
+HoennSeek_Text_JournalTwoSchoolsTitle::
+	.string "Two schools$"
+
+HoennSeek_Text_JournalTwoSchoolsRumor::
+	.string "Students from SAFFRON's FIGHTING\nDOJO and the GYM have been\lfighting in the street.$"
+
+HoennSeek_Text_JournalTwoSchoolsFoundText::
+	.string "The KARATE KING and SABRINA shook\nhands and started a joint class.$"
+
+HoennSeek_Text_JournalTwoSchoolsStep1::
+	.string "Two DOJO students and two PSYCHICs\nare fighting in SAFFRON's street.\lEach side wants you to beat the\lother side.$"
+
+HoennSeek_Text_JournalTwoSchoolsStep2::
+	.string "You've beaten\n{STR_VAR_2}.\lStill to beat:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalTwoSchoolsStep3::
+	.string "You beat both sides. The KARATE\nKING and SABRINA want to talk at\lthe DOJO MASTER's house, near the\lPOKéMON CENTER.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

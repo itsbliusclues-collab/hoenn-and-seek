@@ -51,6 +51,41 @@
 // ==== Kanto stories ======================================================
 // (each story line's PR adds its flags here)
 
+// ---- Line 1: CELADON / SAFFRON (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+
+// K17: the EEVEE who won't evolve (CELADON MANSION 2F, ROUTE 7)
+#define FLAG_HOENN_HIDE_EEVEE_YOUNGEST_HOME (HOENN_23_KANTO_FLAGS + 0x00) // the youngest and his EEVEE (out on ROUTE 7 in state 1)
+#define FLAG_HOENN_HIDE_EEVEE_ROUTE7        (HOENN_23_KANTO_FLAGS + 0x01) // all four brothers' ROUTE 7 scene (only in state 1)
+#define FLAG_HOENN_HIDE_EEVEE_MIDDLE_HOME   (HOENN_23_KANTO_FLAGS + 0x02) // the two middle brothers, home once you've won
+#define FLAG_HOENN_EEVEE_DONE               (HOENN_23_KANTO_FLAGS + 0x03) // the eldest gave you the EVERSTONE and EVIOLITE
+#define VAR_HOENN_STORY_EEVEE               (HOENN_23_KANTO_VARS + 0x00)
+#define HOENN_EEVEE_NONE      0
+#define HOENN_EEVEE_ON_ROUTE7 1 // the youngest asked you to meet him on ROUTE 7
+#define HOENN_EEVEE_WON       2 // you and he beat the middle brothers
+
+// K19: COPYCAT's DITTO (SAFFRON, the COPYCAT's house 2F)
+#define FLAG_HOENN_DITTO_TOLD       (HOENN_23_KANTO_FLAGS + 0x04) // you've seen it get the face wrong
+#define FLAG_HOENN_DITTO_DONE       (HOENN_23_KANTO_FLAGS + 0x05) // it copied a face right; reward given
+#define FLAG_HOENN_DITTO_SAW_FIRST  (HOENN_23_KANTO_FLAGS + 0x06) // +0..+4: faces it has studied (src/hoenn_stories.c)
+#define HOENN_DITTO_FACES           5
+
+// K20: the night the town fell asleep (SAFFRON at night)
+#define FLAG_HOENN_HYPNO_TOLD       (HOENN_23_KANTO_FLAGS + 0x0B) // you found a sleepwalking child
+#define FLAG_HOENN_HYPNO_DONE       (HOENN_23_KANTO_FLAGS + 0x0C) // the father thanked you (TM105)
+#define FLAG_HOENN_HYPNO_WOKE_1     (HOENN_23_KANTO_FLAGS + 0x0D) // the three children you've woken
+#define FLAG_HOENN_HYPNO_WOKE_2     (HOENN_23_KANTO_FLAGS + 0x0E)
+#define FLAG_HOENN_HYPNO_WOKE_3     (HOENN_23_KANTO_FLAGS + 0x0F)
+#define FLAG_HOENN_HIDE_HYPNO_FATHER (HOENN_23_KANTO_FLAGS + 0x10) // he and HYPNO (out at night until it's over)
+#define FLAG_HOENN_HIDE_HYPNO_KID_1 (HOENN_23_KANTO_FLAGS + 0x11)
+#define FLAG_HOENN_HIDE_HYPNO_KID_2 (HOENN_23_KANTO_FLAGS + 0x12)
+#define FLAG_HOENN_HIDE_HYPNO_KID_3 (HOENN_23_KANTO_FLAGS + 0x13)
+
+// K22: two schools, one street (SAFFRON, after SABRINA)
+#define FLAG_HOENN_SCHOOLS_TOLD          (HOENN_23_KANTO_FLAGS + 0x14) // a student tried to recruit you
+#define FLAG_HOENN_SCHOOLS_DONE          (HOENN_23_KANTO_FLAGS + 0x15) // the KARATE KING and SABRINA shook hands
+#define FLAG_HOENN_HIDE_SCHOOLS_STREET   (HOENN_23_KANTO_FLAGS + 0x16) // the four students
+#define FLAG_HOENN_HIDE_SCHOOLS_MEETING  (HOENN_23_KANTO_FLAGS + 0x17) // the KARATE KING and SABRINA at the DOJO MASTER's house
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

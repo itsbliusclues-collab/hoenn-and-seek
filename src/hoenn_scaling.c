@@ -86,6 +86,8 @@ static u32 GetGymRole(const struct Trainer *trainer)
         return GYM_ROLE_FRIEND;
     if (HoennIsJennyTrainer(trainer)) // 2.3 P11b: JENNY's KANTO cases (src/hoenn_jenny.c)
         return GYM_ROLE_JENNY;
+    if (HoennIsStoryTrainer(trainer)) // 2.3 stories: the progress ladder like JENNY's (src/hoenn_stories.c)
+        return GYM_ROLE_JENNY;
     // Part 16c: phone rematch teams top out at the gym-ace level (68-78, 85 after Wallace).
     for (i = 0; i < ARRAY_COUNT(sHoennRematchTrainers); i++)
         if (GetTrainerStructFromId(sHoennRematchTrainers[i]) == trainer)

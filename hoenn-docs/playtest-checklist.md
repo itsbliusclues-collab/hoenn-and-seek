@@ -1252,3 +1252,12 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Load a 2.2/2.3 save made before this build: it loads, and everything you'd done is still there (the new story flags start empty).
 - [ ] Save and reload once on this build: nothing changes.
 - [ ] Nothing gives TM100–TM123 yet. If you have one through the debug menu, the bag lists it as No100–No123 with the move name lined up with TM01–TM99's.
+
+## 2.3 stories, Kanto line 1: CELADON/SAFFRON (Dec 12; `2.3-stories/kanto.md` K17, K19, K20, K22)
+
+- [ ] **EEVEE brothers (K17):** CELADON MANSION 2F's lounge: the eldest (VAPOREON) and TOMMY (EEVEE). TOMMY asks you to ROUTE 7 and leaves. On ROUTE 7 (west grass) the two middle brothers with JOLTEON and FLAREON; TOMMY asks if you're ready, YES opens the pick-three menu, then a partner double (TOMMY's EEVEE is your level − 2). Win: everyone goes home; the eldest gives an EVERSTONE and an EVIOLITE. Journal: KANTO "The EEVEE brothers" shows each step.
+- [ ] Cancel the pick-three menu, or answer NO: TOMMY waits, nothing changes. Lose the double: you white out and can try again.
+- [ ] **COPYCAT's DITTO (K19):** SAFFRON, the COPYCAT's house 2F. Talk to DITTO with MR. MIME, SNORLAX, GENGAR, MACHAMP or WIGGLYTUFF in the party; each new one is studied once. After all five: METAL POWDER + TM123 MAGIC COAT. The journal lists the faces studied and still missing.
+- [ ] **HYPNO's naptime (K20):** SAFFRON at night only: three sleepwalking children and a tired father with HYPNO in the street below the PSYCHIC SCHOOL. A child won't wake before you beat the father; after that, each wakes and goes home; then the father gives TM105 TRICK. By day nobody's there. The TODAY page lists it at night once heard.
+- [ ] **Two schools (K22):** after SABRINA, two BLACK BELTs and two PSYCHICs in the street between the DOJO and the GYM; beat all four, then the KARATE KING and SABRINA at the DOJO MASTER's house: BLACK BELT + TM109 VACUUM WAVE.
+- [ ] The story trainers scale with your progress (never below Lv 50–52).
