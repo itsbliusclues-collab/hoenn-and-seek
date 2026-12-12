@@ -571,3 +571,10 @@ HoennSeek_Text_SchoolsGift:
 	.string "up fighting moves.\p"
 	.string "SABRINA: And VACUUM WAVE. It always\n"
 	.string "strikes first, like a good mind.$"
+
+@ ---------------------------------------------------------------- shared
+@ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
+@ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py
+@ (which replaces every HoennSeek_EventScript_PeoplesPet object) leaves it alone.
+HoennSeek_EventScript_StoryMon::
+	goto HoennSeek_EventScript_TrainerFollower
