@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_partner.h"
@@ -72,7 +73,12 @@ void FillPartnerParty(u16 trainerId)
             else if (partyData[i].gender == TRAINER_MON_FEMALE)
                 personality = (personality & 0xFFFFFF00) | GeneratePersonalityForGender(MON_FEMALE, partyData[i].species);
             ModifyPersonalityForNature(&personality, partyData[i].nature);
+            #if IS_HNS
+            // 2.3 stories: a story partner's Pokémon follow your progress (src/hoenn_stories.c)
+            CreateMon(&gPlayerParty[i + 3], partyData[i].species, HoennScalePartnerMonLevel(trainerId - TRAINER_PARTNER(PARTNER_NONE), partyData[i].lvl), personality, OTID_STRUCT_PRESET(otID));
+#else
             CreateMon(&gPlayerParty[i + 3], partyData[i].species, partyData[i].lvl, personality, OTID_STRUCT_PRESET(otID));
+#endif
             j = partyData[i].isShiny;
             SetMonData(&gPlayerParty[i + 3], MON_DATA_IS_SHINY, &j);
             SetMonData(&gPlayerParty[i + 3], MON_DATA_HELD_ITEM, &partyData[i].heldItem);

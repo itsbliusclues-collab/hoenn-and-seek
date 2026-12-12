@@ -46,6 +46,18 @@
 //
 // Storage: gSaveBlock3Ptr->hoenn21Flags / hoenn21Vars, after the 2.0 arrays;
 // save version 7 clears them when a 2.0 save is loaded (src/save.c).
+//
+// ---- 2.3 stories range: hand-defined (Kanto and Hoenn stories, Dec 11) --------
+// Flag 0x2700-0x2AFF  2.3 story flags (1,024). Sub-blocks (constants/hoenn_events_2_3.h):
+//                       0x2700-0x29FF  story flags: Kanto, Hoenn, spare
+//                       0x2A00-0x2A7F  the journal's second heard-flag block
+//                                      (generated; journal keys 128 and up)
+//                       0x2A80-0x2ABF  daily flags, cleared with the 2.0 daily flags
+//                       0x2AC0-0x2AFF  weekly flags, cleared with the 2.0 weekly flags
+// Var  0x7140-0x717F  2.3 story vars (64).
+//
+// Storage: gSaveBlock3Ptr->hoenn23Flags / hoenn23Vars, after the key-item
+// slots; save version 10 clears them when an older save is loaded (src/save.c).
 
 // 1.0
 #define HOENN_FLAGS_START           0x1800
@@ -86,16 +98,29 @@
 #define HOENN_21_WEEKLY_FLAGS_START 0x26C0 // 64 weekly flags
 #define HOENN_21_WEEKLY_FLAGS_END   0x26FF
 
+// 2.3 stories
+#define HOENN_23_FLAGS_START        0x2700
+#define HOENN_23_FLAGS_END          0x2AFF
+#define HOENN_23_FLAGS_BYTES        ((HOENN_23_FLAGS_END - HOENN_23_FLAGS_START + 1) / 8)
+#define HOENN_23_VARS_START         (HOENN_21_VARS_START + HOENN_21_VARS_COUNT) // 0x7140
+#define HOENN_23_VARS_COUNT         0x40
+#define HOENN_23_DAILY_FLAGS_START  0x2A80 // 64 daily flags
+#define HOENN_23_DAILY_FLAGS_END    0x2ABF
+#define HOENN_23_WEEKLY_FLAGS_START 0x2AC0 // 64 weekly flags
+#define HOENN_23_WEEKLY_FLAGS_END   0x2AFF
+
 #define IS_HOENN_1_0_FLAG(id)  ((id) >= HOENN_FLAGS_START && (id) <= HOENN_FLAGS_END)
 #define IS_HOENN_EVENT_FLAG(id) ((id) >= HOENN_EVENT_FLAGS_START && (id) <= HOENN_EVENT_FLAGS_END)
 #define IS_HOENN_21_FLAG(id)   ((id) >= HOENN_21_FLAGS_START && (id) <= HOENN_21_FLAGS_END)
-// The three generations sit end to end (src/hoenn_flags.c checks it), so one
+#define IS_HOENN_23_FLAG(id)   ((id) >= HOENN_23_FLAGS_START && (id) <= HOENN_23_FLAGS_END)
+// The four generations sit end to end (src/hoenn_flags.c checks it), so one
 // range check covers them: GetFlagPointer/GetVarPointer are inlined widely.
-#define IS_HOENN_FLAG(id)      ((id) >= HOENN_FLAGS_START && (id) <= HOENN_21_FLAGS_END)
+#define IS_HOENN_FLAG(id)      ((id) >= HOENN_FLAGS_START && (id) <= HOENN_23_FLAGS_END)
 #define IS_HOENN_1_0_VAR(id)   ((id) >= HOENN_VARS_START && (id) < HOENN_VARS_START + HOENN_VARS_COUNT)
 #define IS_HOENN_EVENT_VAR(id) ((id) >= HOENN_EVENT_VARS_START && (id) < HOENN_EVENT_VARS_START + HOENN_EVENT_VARS_COUNT)
 #define IS_HOENN_21_VAR(id)    ((id) >= HOENN_21_VARS_START && (id) < HOENN_21_VARS_START + HOENN_21_VARS_COUNT)
-#define IS_HOENN_VAR(id)       ((id) >= HOENN_VARS_START && (id) < HOENN_21_VARS_START + HOENN_21_VARS_COUNT)
+#define IS_HOENN_23_VAR(id)    ((id) >= HOENN_23_VARS_START && (id) < HOENN_23_VARS_START + HOENN_23_VARS_COUNT)
+#define IS_HOENN_VAR(id)       ((id) >= HOENN_VARS_START && (id) < HOENN_23_VARS_START + HOENN_23_VARS_COUNT)
 
 // The flag that records whether a trainer has been beaten.
 #if IS_HNS && defined(HOENN_TRAINERS_START)

@@ -8,5 +8,11 @@ SaffronCity_DojoMaster_hoenn_EventScript_Npc0::
 	msgbox SaffronCity_DojoMaster_hoenn_Text_Npc0, MSGBOX_NPC
 	end
 
+SaffronCity_DojoMaster_hoenn_EventScript_Npc2::
+	goto HoennSeek_EventScript_SchoolsMeeting
+
+SaffronCity_DojoMaster_hoenn_EventScript_Npc3::
+	goto HoennSeek_EventScript_SchoolsMeeting
+
 SaffronCity_DojoMaster_hoenn_Text_Npc0:
 	.string "I ran the FIGHTING DOJO next door\nfor forty years. Then SABRINA's\lGYM won it.\pI'm not bitter. My MACHOP is a\nlittle bitter.$"

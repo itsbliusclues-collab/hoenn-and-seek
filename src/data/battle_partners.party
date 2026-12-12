@@ -194,3 +194,22 @@ Party Size: 0
 
 Wynaut
 
+
+=== PARTNER_EEVEE_BROTHER ===
+Name: TOMMY
+Class: Youngster Hns
+Pic: Youngster Hns
+Gender: Male
+Music: Male
+Back Pic: Wally
+AI: Basic Trainer
+
+Eevee @ Eviolite
+Jolly Nature
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 0 Def / 0 SpA / 6 SpD / 0 Spe
+- Double-Edge
+- Bite
+- Helping Hand
+- Protect

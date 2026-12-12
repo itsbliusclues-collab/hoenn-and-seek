@@ -117,7 +117,10 @@ SaffronCity_SilphCo_Text_Steven4:
 	.string "for it will make me very happy.$"
 
 SaffronCity_SilphCo_EventScript_Receptionist::
-	msgbox SilphCo_Text_Receptionist, MSGBOX_NPC
+	goto HoennSeek_EventScript_SafeSilph @ 2.3 K1: the lost-and-found
+SaffronCity_SilphCo_EventScript_ReceptionistPlain::
+	msgbox SilphCo_Text_Receptionist, MSGBOX_DEFAULT
+	release
 	end
 SaffronCity_SilphCo_EventScript_Officer::
 	goto_if_set FLAG_GOT_UP_GRADE, SaffronCity_SilphCo_EventScript_OfficerAfter

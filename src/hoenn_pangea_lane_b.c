@@ -37,7 +37,7 @@
 
 u16 Hoenn22LaneBDueCall(void)
 {
-    return HOENN_CALL_NONE; // the end of the chain
+    return HoennStoriesDueCall(); // 2.3 stories' calls come last (src/hoenn_stories.c)
 }
 
 // ---------------------------------------------------------------- 2.2-38

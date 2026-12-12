@@ -51,7 +51,59 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "LavenderTown_House1_EventScript_Marowak",
-      "flag": "0"
+      "flag": "FLAG_HOENN_HIDE_MAROWAK_HOME"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_HNS",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FamilyVisit1",
+      "flag": "FLAG_HOENN_HIDE_FAMILY_VISIT_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_3_HNS",
+      "x": 7,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FamilyVisit2",
+      "flag": "FLAG_HOENN_HIDE_FAMILY_VISIT_1 + 1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_HNS",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FamilyVisit3",
+      "flag": "FLAG_HOENN_HIDE_FAMILY_VISIT_1 + 2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
+      "x": 7,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_FamilyVisit4",
+      "flag": "FLAG_HOENN_HIDE_FAMILY_VISIT_1 + 3"
     }
   ],
   "warp_events": [

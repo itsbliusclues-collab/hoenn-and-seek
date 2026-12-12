@@ -11,6 +11,7 @@ u16 *HoennGetVarPointer(u16 id);
 void HoennClearAllFlagsAndVars(void);
 void HoennClearEventFlagsAndVars(void);
 void Hoenn21ClearFlagsAndVars(void);
+void Hoenn23ClearFlagsAndVars(void); // 2.3 stories (constants/hoenn_events_2_3.h)
 void HoennClearKeyItemsExtra(void); // 2.1-04 (include/hoenn_bag.h)
 void HoennCopyKeyItemsExtra(bool32 restore); // LoadPlayerBag/SavePlayerBag (src/load_save.c)
 void HoennClearDailyFlags(void);

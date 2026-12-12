@@ -1,0 +1,208 @@
+#ifndef GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
+#define GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
+
+// Hoenn & Seek 2.3: the Kanto and Hoenn stories' flags and vars (Brock, Dec 11:
+// "Kanto and Hoenn feel empty"; the story list is K1-K34 and H1-H76 in
+// hoenn-docs/2.3-stories/).
+//
+// 2.1's and 2.2's blocks are full, so the stories get a range of their own
+// (constants/hoenn_layout.h): flags 0x2700-0x2AFF and vars 0x7140-0x717F, in
+// SaveBlock3's hoenn23Flags / hoenn23Vars (save version 10 clears them on
+// older saves).
+//
+//   event flags  0x2700 Kanto stories (256) | 0x2800 Hoenn stories (384)
+//                0x2980 spare (128) | 0x2A00 journal heard flags, second block (128)
+//   daily        0x2A80 (64)      weekly  0x2AC0 (64)
+//   vars         0x7140 Kanto (16) | 0x7150 Hoenn (24) | 0x7168 spare (24)
+//
+// Rules (2.1's, constants/hoenn_events_2_1.h):
+// - Names start with FLAG_HOENN_ / VAR_HOENN_ (gen_hoenn_ids.py skips them).
+// - Each story takes its flags as BLOCK + n under a "// K12: ..." comment,
+//   in the order the stories are built. Never move a flag: numbers are saved.
+// - A story's journal steps (data/hoenn/journal.json "progress") read these
+//   flags and vars. A "you still need X" step is just a flag the person who
+//   told you sets (FLAG_HOENN_<STORY>_TOLD_NEED), so the journal never names a
+//   requirement you haven't heard of yet.
+// - A night event's daily flag also goes in sNightlyFlags (src/hoenn_flags.c).
+// - src/hoenn_flags.c checks at build time that the blocks sit in order.
+
+#include "constants/hoenn_layout.h"
+
+// ---- Event flags ---------------------------------------------------------
+#define HOENN_23_KANTO_FLAGS          (HOENN_23_FLAGS_START + 0x000) // 0x2700, 256
+#define HOENN_23_KANTO_FLAGS_COUNT    0x100
+#define HOENN_23_HOENN_FLAGS          (HOENN_23_FLAGS_START + 0x100) // 0x2800, 384
+#define HOENN_23_HOENN_FLAGS_COUNT    0x180
+#define HOENN_23_FLAGS_SPARE          (HOENN_23_FLAGS_START + 0x280) // 0x2980, 128
+#define HOENN_23_JOURNAL_FLAGS        (HOENN_23_FLAGS_START + 0x300) // 0x2A00, 128 (generated)
+#define HOENN_23_JOURNAL_FLAGS_COUNT  0x80
+
+// ---- Daily and weekly flags ---------------------------------------------
+#define HOENN_23_KANTO_DAILY          (HOENN_23_DAILY_FLAGS_START + 0x00)  // 24
+#define HOENN_23_HOENN_DAILY          (HOENN_23_DAILY_FLAGS_START + 0x18)  // 40
+#define HOENN_23_KANTO_WEEKLY         (HOENN_23_WEEKLY_FLAGS_START + 0x00) // 24
+#define HOENN_23_HOENN_WEEKLY         (HOENN_23_WEEKLY_FLAGS_START + 0x18) // 40
+
+// ---- Vars ----------------------------------------------------------------
+#define HOENN_23_KANTO_VARS           (HOENN_23_VARS_START + 0x00) // 0x7140, 16
+#define HOENN_23_HOENN_VARS           (HOENN_23_VARS_START + 0x10) // 0x7150, 24
+#define HOENN_23_VARS_SPARE           (HOENN_23_VARS_START + 0x28) // 0x7168, 24
+
+// ==== Kanto stories ======================================================
+// (each story line's PR adds its flags here)
+
+// ---- Line 1: CELADON / SAFFRON (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+
+// K17: the EEVEE who won't evolve (CELADON MANSION 2F, ROUTE 7)
+#define FLAG_HOENN_HIDE_EEVEE_YOUNGEST_HOME (HOENN_23_KANTO_FLAGS + 0x00) // the youngest and his EEVEE (out on ROUTE 7 in state 1)
+#define FLAG_HOENN_HIDE_EEVEE_ROUTE7        (HOENN_23_KANTO_FLAGS + 0x01) // all four brothers' ROUTE 7 scene (only in state 1)
+#define FLAG_HOENN_HIDE_EEVEE_MIDDLE_HOME   (HOENN_23_KANTO_FLAGS + 0x02) // the two middle brothers, home once you've won
+#define FLAG_HOENN_EEVEE_DONE               (HOENN_23_KANTO_FLAGS + 0x03) // the eldest gave you the EVERSTONE and EVIOLITE
+#define VAR_HOENN_STORY_EEVEE               (HOENN_23_KANTO_VARS + 0x00)
+#define HOENN_EEVEE_NONE      0
+#define HOENN_EEVEE_ON_ROUTE7 1 // the youngest asked you to meet him on ROUTE 7
+#define HOENN_EEVEE_WON       2 // you and he beat the middle brothers
+
+// K19: COPYCAT's DITTO (SAFFRON, the COPYCAT's house 2F)
+#define FLAG_HOENN_DITTO_TOLD       (HOENN_23_KANTO_FLAGS + 0x04) // you've seen it get the face wrong
+#define FLAG_HOENN_DITTO_DONE       (HOENN_23_KANTO_FLAGS + 0x05) // it copied a face right; reward given
+#define FLAG_HOENN_DITTO_SAW_FIRST  (HOENN_23_KANTO_FLAGS + 0x06) // +0..+4: faces it has studied (src/hoenn_stories.c)
+#define HOENN_DITTO_FACES           5
+
+// K20: the night the town fell asleep (SAFFRON at night)
+#define FLAG_HOENN_HYPNO_TOLD       (HOENN_23_KANTO_FLAGS + 0x0B) // you found a sleepwalking child
+#define FLAG_HOENN_HYPNO_DONE       (HOENN_23_KANTO_FLAGS + 0x0C) // the father thanked you (TM105)
+#define FLAG_HOENN_HYPNO_WOKE_1     (HOENN_23_KANTO_FLAGS + 0x0D) // the three children you've woken
+#define FLAG_HOENN_HYPNO_WOKE_2     (HOENN_23_KANTO_FLAGS + 0x0E)
+#define FLAG_HOENN_HYPNO_WOKE_3     (HOENN_23_KANTO_FLAGS + 0x0F)
+#define FLAG_HOENN_HIDE_HYPNO_FATHER (HOENN_23_KANTO_FLAGS + 0x10) // he and HYPNO (out at night until it's over)
+#define FLAG_HOENN_HIDE_HYPNO_KID_1 (HOENN_23_KANTO_FLAGS + 0x11)
+#define FLAG_HOENN_HIDE_HYPNO_KID_2 (HOENN_23_KANTO_FLAGS + 0x12)
+#define FLAG_HOENN_HIDE_HYPNO_KID_3 (HOENN_23_KANTO_FLAGS + 0x13)
+
+// K22: two schools, one street (SAFFRON, after SABRINA)
+#define FLAG_HOENN_SCHOOLS_TOLD          (HOENN_23_KANTO_FLAGS + 0x14) // a student tried to recruit you
+#define FLAG_HOENN_SCHOOLS_DONE          (HOENN_23_KANTO_FLAGS + 0x15) // the KARATE KING and SABRINA shook hands
+#define FLAG_HOENN_HIDE_SCHOOLS_STREET   (HOENN_23_KANTO_FLAGS + 0x16) // the four students
+#define FLAG_HOENN_HIDE_SCHOOLS_MEETING  (HOENN_23_KANTO_FLAGS + 0x17) // the KARATE KING and SABRINA at the DOJO MASTER's house
+
+// ---- Line 2: LAVENDER (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+
+// K8: a home for everyone (FUJI's house on SUNDAYS; the families' homes in CELADON)
+#define FLAG_HOENN_FAMILIES_TOLD        (HOENN_23_KANTO_FLAGS + 0x18) // FUJI's granddaughter told you about SUNDAYS
+#define FLAG_HOENN_FAMILIES_DONE        (HOENN_23_KANTO_FLAGS + 0x19) // all four families adopted; her POWER BAND and doll given
+#define FLAG_HOENN_HIDE_FAMILY_VISIT_1  (HOENN_23_KANTO_FLAGS + 0x1A) // +0..+3: this SUNDAY's family at FUJI's house
+#define FLAG_HOENN_HIDE_FAMILY_HOME_1   (HOENN_23_KANTO_FLAGS + 0x1E) // +0..+3: each family at home in CELADON, once they've adopted
+#define FLAG_HOENN_HIDE_FAMILY_PET_1    (HOENN_23_KANTO_FLAGS + 0x22) // +0..+11: family n's pick p (n * 3 + p) beside them
+#define FLAG_HOENN_WEEKLY_FUJI_FAMILY   (HOENN_23_KANTO_WEEKLY + 0x00) // a family adopted this week
+#define VAR_HOENN_STORY_FAMILIES        (HOENN_23_KANTO_VARS + 0x01) // how many families have adopted (0-4)
+#define VAR_HOENN_FAMILY_PICKS          (HOENN_23_KANTO_VARS + 0x02) // 2 bits per family: the pick (1-3), 0 = not yet
+#define HOENN_FAMILIES       4
+#define HOENN_FAMILY_CHOICES 3
+
+// K9: the CUBONE who waited (FUJI's MAROWAK; the SOUL HOUSE; the RADIO TOWER's archive)
+#define FLAG_HOENN_HIDE_MAROWAK_HOME    (HOENN_23_KANTO_FLAGS + 0x2E) // FUJI's MAROWAK at home (out at night during the story; gone if it joined you)
+#define FLAG_HOENN_HIDE_MAROWAK_DOOR    (HOENN_23_KANTO_FLAGS + 0x2F) // outside FUJI's door at night (state 1)
+#define FLAG_HOENN_HIDE_MAROWAK_GRAVE   (HOENN_23_KANTO_FLAGS + 0x30) // at the nameless stone at night (states 2-5)
+#define FLAG_HOENN_MAROWAK_JOINED       (HOENN_23_KANTO_FLAGS + 0x31) // you took MAROWAK with you
+#define VAR_HOENN_STORY_MAROWAK         (HOENN_23_KANTO_VARS + 0x03)
+#define HOENN_MAROWAK_NONE    0
+#define HOENN_MAROWAK_ASKED   1 // FUJI asked you to follow it at night
+#define HOENN_MAROWAK_FOLLOW  2 // it walked off toward the SOUL HOUSE
+#define HOENN_MAROWAK_STONE   3 // you saw it at the stone with no name
+#define HOENN_MAROWAK_BOOK    4 // the caretaker said the burial book went to the RADIO TOWER
+#define HOENN_MAROWAK_PAGE    5 // you found its mother's page
+#define HOENN_MAROWAK_DONE    6 // FUJI told you the rest
+
+// K10: the ghost of the waiting maiden (ROUTE 12's pier at night)
+#define FLAG_HOENN_MAIDEN_MET           (HOENN_23_KANTO_FLAGS + 0x32) // she asked you about a sailor's ship
+#define FLAG_HOENN_MAIDEN_KEEPER        (HOENN_23_KANTO_FLAGS + 0x33) // the SOUL HOUSE caretaker told her story
+#define FLAG_HOENN_MAIDEN_LETTER        (HOENN_23_KANTO_FLAGS + 0x34) // VERMILION's port office gave you the sailor's letter
+#define FLAG_HOENN_MAIDEN_DONE          (HOENN_23_KANTO_FLAGS + 0x35) // she read it and faded; rewards given
+#define FLAG_HOENN_HIDE_MAIDEN          (HOENN_23_KANTO_FLAGS + 0x36) // she's on the pier at night until it's over
+
+// ---- Line 3: ROCKET's leftovers (data/scripts/hoenn_stories_kanto.inc)
+
+// K1: the unopened safe (VIRIDIAN GYM's wall; after JENNY's KANTO cases and the EARTH BADGE)
+#define FLAG_HOENN_SAFE_TOLD            (HOENN_23_KANTO_FLAGS + 0x37) // JENNY asked you to find the code
+#define FLAG_HOENN_SAFE_NUM_1           (HOENN_23_KANTO_FLAGS + 0x38) // under the GYM's statue
+#define FLAG_HOENN_SAFE_NUM_2           (HOENN_23_KANTO_FLAGS + 0x39) // SILPH CO.'s lost-and-found
+#define FLAG_HOENN_SAFE_NUM_3           (HOENN_23_KANTO_FLAGS + 0x3A) // the GAME CORNER's back counter
+#define FLAG_HOENN_SAFE_OPEN            (HOENN_23_KANTO_FLAGS + 0x3B) // opened: AMULET COIN, TM115, the letter (K2), the lab page (K5)
+
+// ---- Line 4: routes and side towns (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+
+// K14: lost in DIGLETT'S CAVE (PEWTER's mother; her daughter in the tunnel; VERMILION's POKéMON CENTER)
+#define FLAG_HOENN_LOST_TOLD            (HOENN_23_KANTO_FLAGS + 0x3C) // the mother asked you to find her
+#define FLAG_HOENN_LOST_FOUND           (HOENN_23_KANTO_FLAGS + 0x3D) // you beat the DUGTRIO; she went on to VERMILION
+#define FLAG_HOENN_LOST_DONE            (HOENN_23_KANTO_FLAGS + 0x3E) // she phoned home; TM106 given
+#define FLAG_HOENN_HIDE_LOST_CAVE       (HOENN_23_KANTO_FLAGS + 0x3F) // the girl in the tunnel
+#define FLAG_HOENN_HIDE_LOST_PC         (HOENN_23_KANTO_FLAGS + 0x40) // the girl in VERMILION's POKéMON CENTER
+#define FLAG_HOENN_HIDE_LOST_HOME       (HOENN_23_KANTO_FLAGS + 0x41) // the girl back home in PEWTER
+
+// K13: off the rails (the MAGNET TRAIN stations' ticket-gate computers; once the train runs)
+#define FLAG_HOENN_RAILS_TOLD           (HOENN_23_KANTO_FLAGS + 0x42) // SAFFRON station's engineer told you about the stops
+#define FLAG_HOENN_RAILS_CHASE_1        (HOENN_23_KANTO_FLAGS + 0x43) // PORYGON jumped from SAFFRON's gate to GOLDENROD's
+#define FLAG_HOENN_RAILS_CHASE_2        (HOENN_23_KANTO_FLAGS + 0x44) // ... and back to SAFFRON's
+#define FLAG_HOENN_RAILS_DONE           (HOENN_23_KANTO_FLAGS + 0x45) // the line was cut and you battled it
+
+// K15: DIGLETT's last stand (ROUTE 11's crew; a DIGLETT in the tunnel; PEWTER MUSEUM's cave map)
+#define FLAG_HOENN_DIGLETT_TOLD         (HOENN_23_KANTO_FLAGS + 0x46) // the foreman told you about the broken machines
+#define FLAG_HOENN_DIGLETT_SEEN         (HOENN_23_KANTO_FLAGS + 0x47) // a DIGLETT in the tunnel showed you why
+#define FLAG_HOENN_DIGLETT_MAP          (HOENN_23_KANTO_FLAGS + 0x48) // PEWTER MUSEUM lent you the cave map
+#define FLAG_HOENN_DIGLETT_DONE         (HOENN_23_KANTO_FLAGS + 0x49) // the foreman rerouted; ROCKY HELMET + SOFT SAND
+
+// K24: the CLEFAIRY's ship (MT. MOON's square, on a dance night)
+#define FLAG_HOENN_SHIP_TOLD            (HOENN_23_KANTO_FLAGS + 0x4A) // a CLEFAIRY showed you its pile
+#define FLAG_HOENN_SHIP_DONE            (HOENN_23_KANTO_FLAGS + 0x4B) // you gave it a MOON STONE
+
+// K12: the old challenger (GORDON's camp by VICTORY ROAD's side cave on ROUTE 23;
+// INDIGO's POKéMON CENTER; his daughter's house on ROUTE 2)
+#define FLAG_HOENN_HIDE_GORDON_CAMP     (HOENN_23_KANTO_FLAGS + 0x4C) // GORDON and his TAUROS at the camp
+#define FLAG_HOENN_HIDE_GORDON_HOME     (HOENN_23_KANTO_FLAGS + 0x4D) // GORDON, his TAUROS, his granddaughter and hers on ROUTE 2
+#define FLAG_HOENN_WEEKLY_GORDON        (HOENN_23_KANTO_WEEKLY + 0x01) // battled GORDON this week
+#define VAR_HOENN_STORY_GORDON          (HOENN_23_KANTO_VARS + 0x04)
+#define HOENN_GORDON_NONE    0 // not met (he camps there once you have 8 KANTO BADGES)
+#define HOENN_GORDON_MET     1 // he asked for SATURDAY battles
+#define HOENN_GORDON_WON_1   2
+#define HOENN_GORDON_WON_2   3
+#define HOENN_GORDON_WON_3   4 // he's gone to try the LEAGUE again
+#define HOENN_GORDON_HEARD   5 // INDIGO's CENTER says he reached AGATHA; he's back at camp on SATURDAY
+#define HOENN_GORDON_RETIRED 6 // the last battle; he lives on ROUTE 2 now
+
+// K31: the NUGGET BRIDGE reunion (ROUTE 24, SATURDAYS)
+#define FLAG_HOENN_HIDE_NUGGET_FIVE     (HOENN_23_KANTO_FLAGS + 0x4E) // the five trainers and the FAN CLUB man (shown on SATURDAYS)
+#define FLAG_HOENN_NUGGET_TOLD          (HOENN_23_KANTO_FLAGS + 0x4F) // a bridge trainer or the man told you about the reunion
+#define FLAG_HOENN_NUGGET_WON           (HOENN_23_KANTO_FLAGS + 0x50) // you've won the NUGGET at least once
+#define FLAG_HOENN_WEEKLY_NUGGET_RESET  (HOENN_23_KANTO_WEEKLY + 0x02) // this SATURDAY's line-up is back (their trainer flags cleared)
+#define FLAG_HOENN_WEEKLY_NUGGET_PRIZE  (HOENN_23_KANTO_WEEKLY + 0x03) // this week's NUGGET is given
+
+// K11: a kid from PALLET (ROBIN; PALLET, ROUTE 1, VIRIDIAN, PEWTER, CERULEAN)
+// ROBIN is the other gender from the player: VAR_OBJ_GFX_ID_D, set by HoennUpdateStories.
+#define FLAG_HOENN_HIDE_ROBIN_PALLET    (HOENN_23_KANTO_FLAGS + 0x51) // ROBIN by OAK's lab (until you say you'll watch)
+#define FLAG_HOENN_HIDE_ROBIN_ROUTE1    (HOENN_23_KANTO_FLAGS + 0x52) // ROBIN and the wild PIDGEY in ROUTE 1's grass
+#define FLAG_HOENN_HIDE_ROBIN_VIRIDIAN  (HOENN_23_KANTO_FLAGS + 0x53) // ROBIN at VIRIDIAN's south road
+#define FLAG_HOENN_HIDE_ROBIN_PEWTER    (HOENN_23_KANTO_FLAGS + 0x54) // ROBIN at PEWTER's GYM door
+#define FLAG_HOENN_HIDE_ROBIN_CERULEAN  (HOENN_23_KANTO_FLAGS + 0x55) // ROBIN by CERULEAN's GYM
+#define FLAG_HOENN_HIDE_ROBIN_PIDGEOT   (HOENN_23_KANTO_FLAGS + 0x56) // ROBIN and their PIDGEOT back on ROUTE 1, at the end
+#define FLAG_HOENN_DAILY_ROBIN          (HOENN_23_KANTO_DAILY + 0x00) // you battled ROBIN in CERULEAN today (the call waits a day)
+#define VAR_HOENN_STORY_ROBIN           (HOENN_23_KANTO_VARS + 0x05)
+#define HOENN_ROBIN_NONE     0
+#define HOENN_ROBIN_MET      1 // ROBIN asked you to watch on ROUTE 1
+#define HOENN_ROBIN_CAUGHT   2 // you watched them catch their PIDGEY
+#define HOENN_ROBIN_VIRIDIAN 3 // battled in VIRIDIAN (1 Pokémon)
+#define HOENN_ROBIN_PEWTER   4 // battled at PEWTER's GYM door (2)
+#define HOENN_ROBIN_CERULEAN 5 // battled in CERULEAN (3, a BADGE); POWER ANKLET, their number
+#define HOENN_ROBIN_CALLED   6 // they called from INDIGO PLATEAU; they're back on ROUTE 1
+#define HOENN_ROBIN_DONE     7 // the RARE CANDY on ROUTE 1
+
+// K2: a letter never sent (ROUTE 22 at night, after K1's safe; then VIRIDIAN's GYM some nights)
+#define FLAG_HOENN_HIDE_SILVER_LETTER   (HOENN_23_KANTO_FLAGS + 0x57) // SILVER on ROUTE 22 (nights, safe open, letter not settled)
+#define FLAG_HOENN_HIDE_SILVER_GYM      (HOENN_23_KANTO_FLAGS + 0x58) // SILVER outside VIRIDIAN's GYM afterwards (MON/WED/FRI nights)
+#define FLAG_HOENN_LETTER_GIVEN         (HOENN_23_KANTO_FLAGS + 0x59) // you gave him the letter (unset + DONE: you tore it up)
+#define FLAG_HOENN_LETTER_DONE          (HOENN_23_KANTO_FLAGS + 0x5A) // the letter is settled; 2 STAR PIECES
+
+// ==== Hoenn stories ======================================================
+// (each story line's PR adds its flags here)
+
+#endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

@@ -373,6 +373,10 @@ struct SaveBlock3
     // Save version 8 clears them on older saves. One u32 per slot: the size
     // and alignment of struct ItemSlot (item ID, quantity), defined further down.
     u32 hoennKeyItemsExtra[HOENN_KEY_ITEMS_EXTRA];
+    // 2.3 story flags and vars (Kanto and Hoenn stories). Last, so nothing
+    // above moves: save version 10 clears them on older saves.
+    u8 hoenn23Flags[HOENN_23_FLAGS_BYTES];
+    u16 hoenn23Vars[HOENN_23_VARS_COUNT];
 #endif
 }; /* max size 1624 bytes */
 

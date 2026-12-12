@@ -1264,3 +1264,54 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - **Dec 7 follow-ups:**
   - [ ] CIANWOOD's hilltop lady reacts to a CLEAR BELL and to a TIDAL BELL on both story paths.
   - [ ] A POKéMON CENTER hint NPC (Cherrygrove's gentleman, for example) eventually gives the morning/evening hours tip.
+
+## 2.3 stories groundwork (Dec 11, Brock; `2.3-stories/`)
+
+- [ ] Load a 2.2/2.3 save made before this build: it loads, and everything you'd done is still there (the new story flags start empty).
+- [ ] Save and reload once on this build: nothing changes.
+- [ ] Nothing gives TM100–TM123 yet. If you have one through the debug menu, the bag lists it as No100–No123 with the move name lined up with TM01–TM99's.
+
+## 2.3 stories, Kanto line 1: CELADON/SAFFRON (Dec 12; `2.3-stories/kanto.md` K17, K19, K20, K22)
+
+- [ ] **EEVEE brothers (K17):** CELADON MANSION 2F's lounge: the eldest (VAPOREON) and TOMMY (EEVEE). TOMMY asks you to ROUTE 7 and leaves. On ROUTE 7 (west grass) the two middle brothers with JOLTEON and FLAREON; TOMMY asks if you're ready, YES opens the pick-three menu, then a partner double (TOMMY's EEVEE is your level − 2). Win: everyone goes home; the eldest gives an EVERSTONE and an EVIOLITE. Journal: KANTO "The EEVEE brothers" shows each step.
+- [ ] Cancel the pick-three menu, or answer NO: TOMMY waits, nothing changes. Lose the double: you white out and can try again.
+- [ ] **COPYCAT's DITTO (K19):** SAFFRON, the COPYCAT's house 2F. Talk to DITTO with MR. MIME, SNORLAX, GENGAR, MACHAMP or WIGGLYTUFF in the party; each new one is studied once. After all five: METAL POWDER + TM123 MAGIC COAT. The journal lists the faces studied and still missing.
+- [ ] **HYPNO's naptime (K20):** SAFFRON at night only: three sleepwalking children and a tired father with HYPNO in the street below the PSYCHIC SCHOOL. A child won't wake before you beat the father; after that, each wakes and goes home; then the father gives TM105 TRICK. By day nobody's there. The TODAY page lists it at night once heard.
+- [ ] **Two schools (K22):** after SABRINA, two BLACK BELTs and two PSYCHICs in the street between the DOJO and the GYM; beat all four, then the KARATE KING and SABRINA at the DOJO MASTER's house: BLACK BELT + TM109 VACUUM WAVE.
+- [ ] The story trainers scale with your progress (never below Lv 50–52).
+
+## 2.3 stories, Kanto line 2: LAVENDER (Dec 12; `2.3-stories/kanto.md` K8, K9, K10)
+
+- [ ] **SUNDAY families (K8):** MR. FUJI's house in LAVENDER: his granddaughter explains SUNDAYS. On a SUNDAY a CELADON family waits there; pick one of three POKéMON for them: a reaction line and a FRIEND BALL. Only one family per week. After the fourth: POWER BAND + SLOWPOKE DOLL (to the PC). Each family is then at home in CELADON with the one you picked (the old man in the house by the MANSION, the mother on MANSION 3F, the runner on 2F, the boy in the roof house).
+- [ ] **MAROWAK's stone (K9), after one family:** FUJI at the SOUL HOUSE asks you to follow his MAROWAK at night. At night it's by his house; talk to it and it walks off. At night in the SOUL HOUSE it sits at a stone with no name; the caretaker (the man in the back) sends you to the RADIO TOWER's shelf; then FUJI tells the rest. YES: MAROWAK joins (THICK CLUB) + TM104 HEAL BELL; NO: it stays home, TM104. Afterwards the stone has her name.
+- [ ] **The waiting maiden (K10):** ROUTE 12's pier end at night only: a woman in a kimono. The SOUL HOUSE caretaker knows her story; VERMILION port's woman finds the sailor's letter; bring it back at night: she fades, DUSK STONE + TM112 PAIN SPLIT, then a GASTLY battle (catchable).
+- [ ] By day: no maiden, MAROWAK at FUJI's house.
+
+## 2.3 stories, Kanto line 3: ROCKET's leftovers (Dec 12; `2.3-stories/kanto.md` K1)
+
+- [ ] **The unopened safe (K1):** after all of JENNY's KANTO cases and the EARTH BADGE, JENNY in VIRIDIAN tells you about a safe in BLUE's GYM. The loose panel left of the leader's platform is locked until you have three numbers: the GYM's statue, SILPH CO.'s receptionist, the glass of the GAME CORNER's prize counter. Then it opens: AMULET COIN + TM115 NASTY PLOT, a letter to GIOVANNI's son and the PROJECT: ARMOR page. JENNY's line changes. Before the badge, JENNY says nothing about it.
+
+## 2.3 stories, Kanto line 4a: routes, first batch (Dec 12; `2.3-stories/kanto.md` K13, K14, K15)
+
+- [ ] **Lost in the cave (K14):** a mother in PEWTER (the house with the NIDORAN) asks you to find her daughter. Halfway through DIGLETT'S CAVE the girl is stuck behind a DUGTRIO: talk to her, battle it (catchable). She meets you in VERMILION's POKéMON CENTER: TM106 SUPER FANG. Then she's home in PEWTER.
+- [ ] **Off the rails (K13):** once the MAGNET TRAIN runs, SAFFRON station's engineer talks about the stops. Check SAFFRON's right ticket gate, then GOLDENROD's, then SAFFRON's again: a PORYGON battle (holding an UP-GRADE, catchable).
+- [ ] **DIGLETT's last stand (K15):** ROUTE 11's ENGINEER (the foreman) asks who's wrecking his machines. A DIGLETT in the cave's tunnel shows you; PEWTER MUSEUM's receptionist lends the cave map; the foreman reroutes: ROCKY HELMET + SOFT SAND.
+- [ ] **ROUTE 12:** the two fishermen, a TENTACRUEL and the fishing sign are on the pier again (they'd been pushed off the map).
+
+## 2.3 stories, Kanto line 4b: routes, second batch (Dec 12; `2.3-stories/kanto.md` K12, K24)
+
+- [ ] **The CLEFAIRY's ship (K24):** on a MONDAY night, a CLEFAIRY stands in the sand south of MT. MOON's square, beside a pile of rocks. Talk to it, then check the pile: without a MOON STONE it says what's missing; with one, STARDUST ×3 and a CLEFAIRY DOLL (to the PC).
+- [ ] **The old challenger (K12):** with 8 KANTO BADGES, GORDON and his TAUROS camp by the small cave east of VICTORY ROAD's entrance on ROUTE 23. He battles on SATURDAYS only, once a week, three times (teams of 4, 5, 6). The week after the third, INDIGO's POKéMON CENTER COOLTRAINER says he reached AGATHA; that SATURDAY he's back at camp: one last battle, TM122 DOUBLE-EDGE. He then lives in ROUTE 2's house with his TAUROS; his granddaughter NELL battles you once.
+- [ ] Do GORDON's levels feel right? He follows the progress ladder like the other story trainers (his teams are written at 58–66 and never go below that).
+
+## 2.3 stories, Kanto line 4c: routes, third batch (Dec 12; `2.3-stories/kanto.md` K31)
+
+- [ ] **The NUGGET BRIDGE reunion (K31):** on SATURDAY mornings and days, five trainers stand on ROUTE 24's bridge (CALE, ALI, TIMMY, RELI, SHANE). Beat all five, then talk to the man at the north end: a NUGGET, once a week. Next SATURDAY they're all back for a rematch; they've gone home by evening.
+
+## 2.3 stories, Kanto line 4d: routes, fourth batch (Dec 12; `2.3-stories/kanto.md` K11)
+
+- [ ] **A kid from PALLET (K11):** ROBIN (the other gender from you) stands by OAK's lab. Say YES, then talk to them in ROUTE 1's grass: three throws, a PIDGEY. Battle them in VIRIDIAN (south road), at PEWTER's GYM door and by CERULEAN's GYM (POWER ANKLET). The next day, away from CERULEAN, they call from INDIGO PLATEAU; then they're on ROUTE 1 with a PIDGEOT and a RARE CANDY. The journal entry "Kid from PALLET" follows each step.
+
+## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
+
+- [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.

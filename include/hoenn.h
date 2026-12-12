@@ -91,6 +91,7 @@ void HoennPangeaTimeOnMapLoad(void);    // 2.2-38: leaving PANGEA clears the fli
 bool32 HoennPangeaIsTimeCelebi(u16 graphicsId); // 2.2-38: THE HEART's CELEBI
 u16 Hoenn22LaneADueCall(void);          // src/hoenn_pangea_lane_a.c (2.2-01)
 u16 Hoenn22LaneBDueCall(void);          // src/hoenn_pangea_lane_b.c (2.2-01)
+u16 HoennStoriesDueCall(void);          // src/hoenn_stories.c (2.3 stories: the end of the event-call chain)
 u16 HoennPangeaHeartGate(void);          // src/hoenn_pangea_lane_a.c (2.2-22): specialvar, the heart's gate is open; STR_VAR_1 = biomes visited
 // 2.2-11, src/hoenn_pangea_lane_a.c: the unlock (bit n = HOENN_PANGEA_COND_n) and the journal's PANGEA tab
 #define HOENN_PANGEA_ROW_COND  0xE0 // journal row ids of the PANGEA tab: the five conditions,
@@ -261,6 +262,15 @@ u16 HoennWakeAbsol(void);
 u16 HoennAbsolIsOut(void);
 #define HOENN_TRAINER_MON_LEVEL(trainer, level) HoennScaleTrainerMonLevel(trainer, level)
 bool32 HoennIsJennyTrainer(const struct Trainer *trainer); // 2.3 P11b: JENNY's KANTO cases (src/hoenn_jenny.c)
+// 2.3 stories (src/hoenn_stories.c; hoenn-docs/2.3-stories/)
+bool32 HoennIsStoryTrainer(const struct Trainer *trainer);
+u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
+void HoennUpdateStories(void);
+u16 HoennSchoolsAllBeaten(void);
+u16 HoennDittoShowFace(void);
+u16 HoennDittoFacesSeen(void);
+void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)
+u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's level
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }

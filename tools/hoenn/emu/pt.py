@@ -53,6 +53,7 @@ class Emu:
     HOENN_EVENT_FLAGS_SB3, HOENN_EVENT_VARS_SB3 = 0x232, 0x2B2
     # 2.1 flags (0x2400-0x26FF) and vars (0x7100-0x713F), after 2.0's (2.1-02).
     HOENN_21_FLAGS_SB3, HOENN_21_VARS_SB3 = 0x3B2, 0x412
+    HOENN_23_FLAGS_SB3, HOENN_23_VARS_SB3 = 0x4E4, 0x564  # 2.3 stories: flags 0x2700-0x2AFF, vars 0x7140-0x717F
     HOENN_KEY_ITEMS_SB3 = 0x494  # 2.1-04: 20 extra key-item slots (4 B each: item id, quantity ^ key)
 
     def __init__(self, rom, elf, cwd=None):
@@ -110,11 +111,14 @@ class Emu:
             o = flag - 0x1800; return sb3 + self.HOENN_FLAGS_SB3 + o // 8, 1 << (o % 8)
         if 0x2000 <= flag < 0x2400:
             o = flag - 0x2000; return sb3 + self.HOENN_EVENT_FLAGS_SB3 + o // 8, 1 << (o % 8)
+        if 0x2700 <= flag < 0x2B00:
+            o = flag - 0x2700; return sb3 + self.HOENN_23_FLAGS_SB3 + o // 8, 1 << (o % 8)
         if 0x2400 <= flag < 0x2700:
             o = flag - 0x2400; return sb3 + self.HOENN_21_FLAGS_SB3 + o // 8, 1 << (o % 8)
         return sb1 + self.FLAGS_SB1 + flag // 8, 1 << (flag % 8)
 
     def _var_addr(self, var, sb1, sb3):
+        if 0x7140 <= var < 0x7180: return sb3 + self.HOENN_23_VARS_SB3 + (var - 0x7140) * 2
         if 0x7100 <= var < 0x7140: return sb3 + self.HOENN_21_VARS_SB3 + (var - 0x7100) * 2
         if 0x7080 <= var < 0x7100: return sb3 + self.HOENN_EVENT_VARS_SB3 + (var - 0x7080) * 2
         if var >= 0x7000: return sb3 + self.HOENN_VARS_SB3 + (var - 0x7000) * 2
@@ -131,6 +135,31 @@ class Emu:
         for var, val in (vars_ or {}).items(): cmds.append(f"w16 {self._var_addr(var, sb1, sb3):x} {val}")
         self.run(cmds + ["wait 2", f"savestate {state_out}"])
         return state_out
+
+    def give_item(self, state_in, state_out, item, qty=1, pocket=0):
+        """Put `qty` of item id `item` in the first empty slot of a bag pocket
+        (0 = POCKET_ITEMS; gBagPockets[pocket].itemSlots). Quantities are stored
+        XOR the low half of gSaveBlock2Ptr->encryptionKey (src/item.c)."""
+        sb2 = self.read_words(state_in, self.s("gSaveBlock2Ptr"), 1)[0]
+        key = self.read_words(state_in, sb2 + 0xAC, 1)[0] & 0xFFFF
+        bp = self.s("gBagPockets") + 8 * pocket
+        slots, cap = self.read_words(state_in, bp, 2)
+        cap &= 0x3FF  # capacity:10 bitfield
+        words = self.read_words(state_in, slots, cap)
+        k = next(i for i, w in enumerate(words) if w & 0xFFFF == 0)
+        self.run([f"loadstate {state_in}", f"w16 {slots + 4 * k:x} {item}",
+                  f"w16 {slots + 4 * k + 2:x} {qty ^ key}", "wait 2", f"savestate {state_out}"])
+        return state_out
+
+    def has_item(self, state, item, pockets=8):
+        """TRUE if any bag pocket (gBagPockets[0..pockets-1]) holds item id `item`."""
+        for k in range(pockets):
+            slots, cap = self.read_words(state, self.s("gBagPockets") + 8 * k, 2)
+            if not slots:
+                continue
+            if any(w & 0xFFFF == item for w in self.read_words(state, slots, cap & 0x3FF)):
+                return True
+        return False
 
     def callback2(self, state):
         a = self.read_words(state, self.s("gMain") + 4, 1)[0] & ~1
@@ -331,9 +360,10 @@ class Emu:
         self.log.append((state_in, texts))
         return texts
 
-    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None):
+    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False):
         """Auto-win the current battle: foe battlers get HP 1 and Atk/SpA 1, then A is mashed.
-        Returns (texts, still_in_battle)."""
+        guard=True also puts our battlers back at 200 HP every round
+        (stay under max HP: long battles against strong teams of six). Returns (texts, still_in_battle)."""
         bm, main = self.s("gBattleMons"), self.s("gMain")
         cmds = [f"loadstate {state_in}"]
         for i in range(rounds):
@@ -344,6 +374,8 @@ class Emu:
                 base = bm + 136 * b
                 cmds += [f"w16 {base + 2:x} 999", f"w16 {base + 6:x} 999", f"w16 {base + 8:x} 999"]
                 cmds += [f"w8 {base + 37 + m:x} 20" for m in range(4)]  # PP never runs out
+                if guard:  # HP (+42)
+                    cmds += [f"w16 {base + 42:x} 200"]
             if i % 2 == 0:  # pick a move explicitly: FIGHT, then rotate through moves 1-3
                 extra = [[], ["RIGHT"], ["DOWN"], ["DOWN", "RIGHT"]][(i // 2) % 4]
                 cmds += ["press UP 2", "wait 3", "press LEFT 2", "wait 3", "press A 4", "wait 20",

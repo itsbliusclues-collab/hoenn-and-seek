@@ -158,6 +158,9 @@ EXCLUSIVE = [
     # the RADIO TOWER's rescue sets ROCKETS before it clears NPCS. JENNY's standoff
     # shows only during state 6-9 (HoennUpdateJenny), when ROCKETS is clear.
     ({"FLAG_HIDE_GOLDENROD_NPCS"}, {"FLAG_HIDE_GOLDENROD_ROCKETS", "FLAG_HOENN_JENNY_HIDE_STANDOFF"}),
+    # 2.3 stories K31: ROUTE 24's NUGGET BRIDGE five are out on SATURDAY mornings and
+    # days only (HoennUpdateStories); the CHARMANDER on the cape only in the evening.
+    ({"FLAG_HOENN_HIDE_NUGGET_FIVE"}, {"FLAG_HOENN_HIDE_CHARMANDER"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They

@@ -27,6 +27,7 @@ HoennSeek_EventScript_JennyViridian::
 	specialvar VAR_RESULT, HoennJennyState
 	goto_if_eq VAR_RESULT, HOENN_JENNY_BRIEF, HoennSeek_EventScript_GauntletBrief
 	goto_if_eq VAR_RESULT, HOENN_JENNY_REMIND, HoennSeek_EventScript_GauntletRemind
+	goto_if_eq VAR_RESULT, HOENN_JENNY_DONE, HoennSeek_EventScript_JennySafe @ 2.3 K1: the safe in BLUE's GYM (hoenn_stories_kanto.inc)
 	goto HoennSeek_EventScript_Jenny
 
 HoennSeek_EventScript_GauntletBrief:
