@@ -1498,6 +1498,24 @@ HoennSeek_Text_JournalUnopenedSafeStep2::
 HoennSeek_Text_JournalUnopenedSafeStep3::
 	.string "You have all three numbers. Open\nthe safe behind the loose panel in\lVIRIDIAN GYM's back wall.$"
 
+HoennSeek_Text_JournalLostInCaveHint::
+	.string "A girl in a cave?$"
+
+HoennSeek_Text_JournalLostInCaveTitle::
+	.string "Lost in the cave$"
+
+HoennSeek_Text_JournalLostInCaveRumor::
+	.string "A little girl from PEWTER walked\ninto DIGLETT'S CAVE on her own to\lsee the ships in VERMILION.$"
+
+HoennSeek_Text_JournalLostInCaveFoundText::
+	.string "A DUGTRIO kept a little girl from\ngetting through DIGLETT'S CAVE.\lShe saw the ships in the end.$"
+
+HoennSeek_Text_JournalLostInCaveStep1::
+	.string "A PEWTER mother's daughter went\ninto DIGLETT'S CAVE alone, heading\lfor VERMILION. Find her in\lthe tunnel.$"
+
+HoennSeek_Text_JournalLostInCaveStep2::
+	.string "You got her past the DUGTRIO.\nShe's waiting for you at\lVERMILION's POKéMON CENTER.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
