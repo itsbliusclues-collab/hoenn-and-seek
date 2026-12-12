@@ -1846,15 +1846,15 @@ HoennSeek_Text_RailsJumpWest:
 	.string "pink and blue blocks…\p"
 	.string "A PORYGON's face flashed up, and\n"
 	.string "it zipped down the line!\p"
-	.string "The screen says: NOW ARRIVING,\n"
-	.string "GOLDENROD.$"
+	.string "The screen now says:\n"
+	.string "NOW ARRIVING, GOLDENROD.$"
 
 HoennSeek_Text_RailsJumpEast:
 	.string "There it is, in GOLDENROD's gate!\p"
 	.string "PORYGON blinked at you and shot\n"
 	.string "back down the line.\p"
-	.string "The screen says: NOW ARRIVING,\n"
-	.string "SAFFRON.$"
+	.string "The screen now says:\n"
+	.string "NOW ARRIVING, SAFFRON.$"
 
 HoennSeek_Text_RailsCaught:
 	.string "PORYGON is back in SAFFRON's gate!\p"
@@ -1863,8 +1863,8 @@ HoennSeek_Text_RailsCaught:
 	.string "It popped out of the screen!$"
 
 HoennSeek_Text_RailsThanks:
-	.string "The trains are running on time\n"
-	.string "again.\p"
+	.string "The trains are running\n"
+	.string "on time again.\p"
 	.string "The station master stamped your\n"
 	.string "PASS: FREE RIDES, FOR LIFE.$"
 
@@ -1987,8 +1987,8 @@ HoennSeek_Text_DiglettTunnelPlain:
 	.string "Dig dig!$"
 
 HoennSeek_Text_DiglettTunnelAfter:
-	.string "The DIGLETT looks pleased with\n"
-	.string "itself.$"
+	.string "The DIGLETT looks very\n"
+	.string "pleased with itself.$"
 
 HoennSeek_Text_DiglettMuseum:
 	.string "A map of DIGLETT'S CAVE? We have\n"

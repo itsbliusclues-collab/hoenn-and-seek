@@ -1516,6 +1516,48 @@ HoennSeek_Text_JournalLostInCaveStep1::
 HoennSeek_Text_JournalLostInCaveStep2::
 	.string "You got her past the DUGTRIO.\nShe's waiting for you at\lVERMILION's POKéMON CENTER.$"
 
+HoennSeek_Text_JournalOffTheRailsHint::
+	.string "A stalled train?$"
+
+HoennSeek_Text_JournalOffTheRailsTitle::
+	.string "Off the rails$"
+
+HoennSeek_Text_JournalOffTheRailsRumor::
+	.string "The MAGNET TRAIN keeps stopping\nbetween stations. SILPH CO. calls\lit a software issue.$"
+
+HoennSeek_Text_JournalOffTheRailsFoundText::
+	.string "A SILPH CO. test PORYGON was\nhiding in the MAGNET TRAIN's\lticket gates. The trains run on\ltime again.$"
+
+HoennSeek_Text_JournalOffTheRailsStep1::
+	.string "SAFFRON station's engineer thinks\nsomething lives in the ticket\lgate's computer. Check the gate.$"
+
+HoennSeek_Text_JournalOffTheRailsStep2::
+	.string "A PORYGON zipped out of SAFFRON's\ngate and down the line. Last seen:\lGOLDENROD's station.$"
+
+HoennSeek_Text_JournalOffTheRailsStep3::
+	.string "PORYGON shot back down the line\nfrom GOLDENROD. Last seen:\lSAFFRON's station.$"
+
+HoennSeek_Text_JournalDiglettStandHint::
+	.string "Wrecked machines?$"
+
+HoennSeek_Text_JournalDiglettStandTitle::
+	.string "DIGLETT's stand$"
+
+HoennSeek_Text_JournalDiglettStandRumor::
+	.string "ROUTE 11's road crew finds their\nmachines wrecked every night, with\lholes all round the site.$"
+
+HoennSeek_Text_JournalDiglettStandFoundText::
+	.string "The DIGLETT were protecting the\nforest above their tunnels. The\lroad goes round it now.$"
+
+HoennSeek_Text_JournalDiglettStandStep1::
+	.string "ROUTE 11's crew keeps finding\ntheir machines broken. Find out\lwho's digging in DIGLETT'S CAVE.$"
+
+HoennSeek_Text_JournalDiglettStandStep2::
+	.string "The DIGLETT are protecting a\nforest above their tunnels. PEWTER\lMUSEUM's cave map would prove it.$"
+
+HoennSeek_Text_JournalDiglettStandStep3::
+	.string "You have PEWTER MUSEUM's cave map.\nShow it to the foreman on\lROUTE 11.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
