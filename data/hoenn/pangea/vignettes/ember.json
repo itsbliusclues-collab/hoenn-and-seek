@@ -276,7 +276,7 @@
           45
         ]
       ],
-      "line": "Wherever CHARIZARD goes, the little ones go too."
+      "line": "CHARMANDER follows CHARMELEON over the rocks. CHARIZARD circles above."
     },
     {
       "key": "CHARMANDER_PONYTA_PONYTA",
@@ -304,7 +304,7 @@
           "count": 2
         }
       ],
-      "line": "RAPIDASH pads about, curious about everything."
+      "line": "PONYTA and RAPIDASH trot over the hot rocks, manes blazing."
     },
     {
       "key": "VULPIX_TORCHIC_NINETALES",
@@ -331,7 +331,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "NINETALES keeps looking back to check nobody's been left behind."
+      "line": "NINETALES walks slowly so the little VULPIX can keep up."
     },
     {
       "key": "VULPIX_TORCHIC_COMBUSKEN",
@@ -367,7 +367,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with BLAZIKEN in front."
+      "line": "The TORCHIC hop after COMBUSKEN. BLAZIKEN watches over them."
     },
     {
       "key": "GROWLITHE_CYNDAQUIL_ARCANINE",
@@ -394,7 +394,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "ARCANINE leads the way. The little ones do their best to keep up."
+      "line": "ARCANINE leads the way, and GROWLITHE does its best to keep up."
     },
     {
       "key": "GROWLITHE_CYNDAQUIL_QUILAVA",
@@ -430,7 +430,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever TYPHLOSION goes, the little ones go too."
+      "line": "The CYNDAQUIL follow QUILAVA, flames flaring. TYPHLOSION keeps watch."
     },
     {
       "key": "KOFFING_SLUGMA_WEEZING",
@@ -461,7 +461,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "WEEZING keeps looking back to check nobody's been left behind."
+      "line": "WEEZING floats along with a KOFFING behind it. The air smells awful."
     },
     {
       "key": "KOFFING_SLUGMA_MAGCARGO",
@@ -493,7 +493,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with MAGCARGO in front."
+      "line": "The SLUGMA ooze along behind MAGCARGO, leaving warm trails."
     },
     {
       "key": "HOUNDOUR_MAGBY_HOUNDOOM",
@@ -520,7 +520,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "HOUNDOOM leads the way. The little ones do their best to keep up."
+      "line": "HOUNDOOM prowls the dark with a HOUNDOUR at its side."
     },
     {
       "key": "HOUNDOUR_MAGBY_MAGMAR",
@@ -556,7 +556,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever MAGMORTAR goes, the little ones go too."
+      "line": "The MAGBY toddle after MAGMAR. MAGMORTAR stands guard."
     },
     {
       "key": "NUMEL_TORKOAL_SPINDA_FLAREON_CAMERUPT",
@@ -583,7 +583,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "CAMERUPT keeps looking back to check nobody's been left behind."
+      "line": "CAMERUPT plods along with a NUMEL close behind it."
     },
     {
       "key": "NUMEL_TORKOAL_SPINDA_FLAREON_TORKOAL",
@@ -605,7 +605,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "TORKOAL is fast asleep. Best not to wake it."
+      "line": "TORKOAL is fast asleep, puffing smoke. Best not to wake it."
     },
     {
       "key": "NUMEL_TORKOAL_SPINDA_FLAREON_SPINDA",
@@ -628,7 +628,7 @@
           "count": 2
         }
       ],
-      "line": "SPINDA sniffs the air, then goes back to exploring."
+      "line": "The SPINDA totter around. Nobody can tell where they're going."
     },
     {
       "key": "NUMEL_TORKOAL_SPINDA_FLAREON_FLAREON",
@@ -651,7 +651,7 @@
           "count": 2
         }
       ],
-      "line": "FLAREON is in no hurry to be anywhere."
+      "line": "The FLAREON fluff up their fur against the night air."
     },
     {
       "key": "MOLTRES",
@@ -691,7 +691,7 @@
           23
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "MOLTRES flies from peak to peak. The sky glows wherever it lands."
     },
     {
       "key": "ENTEI",
@@ -713,7 +713,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "ENTEI pads about, curious about everything."
+      "line": "ENTEI roams the peaks. The ground grows warm where it walks."
     },
     {
       "key": "GROUDON",
@@ -735,7 +735,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "GROUDON is snoring softly."
+      "line": "GROUDON sleeps by the lava. The ground rumbles with every breath."
     }
   ]
 }

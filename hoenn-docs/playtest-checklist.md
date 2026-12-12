@@ -1247,6 +1247,24 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Make a base at ROUTE 27's stairs spot (147,22) and walk out of it: you land at its door.
 - [ ] Your own starter's scene (meadow, BURNED TOWER or the LAKE OF RAGE cove) is ticked in the journal once you've seen it.
 
+## Fossils (Dec 11, Bryan; CLAUDE.md "Fossils")
+- [ ] MT. MOON: walk up the opened stairs on the north side to the dig; the three GEODUDE each battle you, and running leaves that one there.
+- [ ] Pick HELIX or DOME from the scientist; he has the other one for you the next day, and the dug-out fossil on the floor is gone after.
+- [ ] PEWTER MUSEUM's scientist worries about the dig before, gives the OLD AMBER after.
+- [ ] The RUINS OF ALPH lab revives all of them (HELIX, DOME, OLD AMBER, ROOT, CLAW); PEWTER and DEVON send you there.
+- [ ] An old save with a revival in progress at PEWTER or DEVON still gets its Pokémon there.
+- [ ] RUINS OF ALPH B1F's two item balls give RARE BONES; the journal's "The MT. MOON dig" entry follows each step.
+
+## Dialogue pass (Dec 7, `dialogue-pass.md`)
+- [ ] Read a few PANGEA vignettes in each biome: each line should fit the Pokémon in front of you (202 were rewritten).
+- [ ] Talk to a few scenery Pokémon twice: the second box names the species (256 descriptions changed).
+- [ ] The cruise MEOWTH, GOLDENROD's standoff (ARCANINE, KOFFING) and SOOTOPOLIS's VIGOROTH now show a sound box, then a description.
+- [ ] Phone calls from BRENDAN/MAY read right for who their dads are (BIRCH, NORMAN), and say BILL lives in GOLDENROD.
+
+- **Dec 7 follow-ups:**
+  - [ ] CIANWOOD's hilltop lady reacts to a CLEAR BELL and to a TIDAL BELL on both story paths.
+  - [ ] A POKéMON CENTER hint NPC (Cherrygrove's gentleman, for example) eventually gives the morning/evening hours tip.
+
 ## 2.3 stories groundwork (Dec 11, Brock; `2.3-stories/`)
 
 - [ ] Load a 2.2/2.3 save made before this build: it loads, and everything you'd done is still there (the new story flags start empty).

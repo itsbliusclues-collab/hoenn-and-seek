@@ -390,8 +390,8 @@ HoennSeek_Text_RainbowHoOh:
 HoennSeek_Text_CallRainbow:
 	.string "Hi, {PLAYER}! It's BRENDAN.\p"
 	.string "The sages in ECRUTEAK reported to\n"
-	.string "the LEAGUE this morning, and Dad\l"
-	.string "read it to us.\p"
+	.string "the LEAGUE this morning, and\l"
+	.string "MAY's dad read it to us.\p"
 	.string "A rainbow over TIN TOWER at dawn,\n"
 	.string "and a bird of every color flying\l"
 	.string "into it!\p"

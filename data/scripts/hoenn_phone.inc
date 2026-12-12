@@ -412,8 +412,8 @@ HoennSeek_Text_BMBackCall::
 HoennSeek_Text_MayPhone0::
 	.string "MAY: Hi, it's MAY! We're in\n"
 	.string "KANTO, near MT. SILVER.\p"
-	.string "RED is up there somewhere.\n"
-	.string "BRENDAN says we need more\l"
+	.string "RED beat us both. BRENDAN\n"
+	.string "says we need more\l"
 	.string "training. I say we need\l"
 	.string "more snacks!$"
 
@@ -492,7 +492,7 @@ HoennSeek_Text_BrendanPhone3::
 	.string "Dad's doing fieldwork at the\n"
 	.string "SAFARI ZONE off ROUTE 121. He\l"
 	.string "says the north side has POKéMON\l"
-	.string "from JOHTO. Bring BLOCKS.\p"
+	.string "from JOHTO. Bring POKéBLOCKS.\p"
 	.string "We'll be home soon.$"
 
 HoennSeek_Text_BrendanPhone4::

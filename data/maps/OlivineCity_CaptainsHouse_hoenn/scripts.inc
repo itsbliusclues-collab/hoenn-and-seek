@@ -15,7 +15,7 @@ OlivineCity_CaptainsHouse_hoenn_Text_Npc1:
 	.string "My husband still tells the story\nof the night a LAPRAS led his ship\lthrough the fog off CIANWOOD.\pI've heard it three hundred times.\nI still like it.$"
 
 OlivineCity_CaptainsHouse_hoenn_Text_RateIntro::
-	.string "Forty years I captained ships out\nof this port. You learn to read\la crew.\pLet's have a look at\nyour {STR_VAR_1}...$"
+	.string "Forty years I captained ships out\nof this port. You learn to read\la crew.\pLet's have a look at\nyour {STR_VAR_1}…$"
 
 OlivineCity_CaptainsHouse_hoenn_Text_Rate0::
 	.string "Hmph. That one would mutiny the\nfirst chance it got. Treat it\lbetter, sailor.$"

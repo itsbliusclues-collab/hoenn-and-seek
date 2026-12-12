@@ -5,10 +5,10 @@ HoennSeek_Text_Dan_E0_P0::
 	.string "Picture a valley in JOHTO. Three\nthousand years ago, maybe more. No\lroads. No POKé BALLS.\pPeople come to the RUINS with\nchisels and lamps, and they carve\lthe same strange shapes into the\lwalls. Over and over.\pWhy? You don't spend a whole life\nin the dark on decoration.\pThey were writing something down.\nSomething they were afraid the\lworld would forget.$"
 
 HoennSeek_Text_Dan_E0_P1::
-	.string "Here's what keeps me up at night.\nThe shapes on those walls... move.\pThe UNOWN. Twenty-six of them,\nthen two more. Each one looks\lexactly like a letter on the wall.\pDid the people copy the POKéMON?\nOr did the POKéMON climb out of\lthe writing?\pThink about being the first person\nto watch a word peel itself off a\lstone and float away.$"
+	.string "Here's what keeps me up at night.\nThe shapes on those walls… move.\pThe UNOWN. Twenty-six of them,\nthen two more. Each one looks\lexactly like a letter on the wall.\pDid the people copy the POKéMON?\nOr did the POKéMON climb out of\lthe writing?\pThink about being the first person\nto watch a word peel itself off a\lstone and float away.$"
 
 HoennSeek_Text_Dan_E0_P2::
-	.string "Scholars spent a century on those\nwalls. The answer came from\lsomewhere nobody looked:\lthe radio.\pTune in near the RUINS and you\nhear a signal. It's the UNOWN.\lTalking. Or reading aloud.\pSome say the walls are a library,\nand the UNOWN are librarians who\lnever went home.\pAnd if they're still reading...\nwho are they reading to?$"
+	.string "Scholars spent a century on those\nwalls. The answer came from\lsomewhere nobody looked:\lthe radio.\pTune in near the RUINS and you\nhear a signal. It's the UNOWN.\lTalking. Or reading aloud.\pSome say the walls are a library,\nand the UNOWN are librarians who\lnever went home.\pAnd if they're still reading… who\nare they reading to?$"
 
 HoennSeek_Text_Dan_E1_P0::
 	.string "ECRUTEAK. Two towers, built to\nface each other across the town.\lThe BRASS TOWER and the TIN TOWER.\pThey weren't built for show. They\nwere meant as a meeting place\lbetween people and POKéMON.\pFor about a hundred and fifty\nyears, it worked. A great rainbow\lbird roosted on the BRASS TOWER.$"
@@ -80,7 +80,7 @@ HoennSeek_Text_Dan_NewEpisode::
 	.string "THE DEEP PAST, episode\n{STR_VAR_1}: {STR_VAR_2}.$"
 
 HoennSeek_Text_Dan_Continue::
-	.string "Back for more? Good. {STR_VAR_2},\npart {STR_VAR_3}. Now, where\lwere we...$"
+	.string "Back for more? Good. {STR_VAR_2},\npart {STR_VAR_3}. Now, where were we…$"
 
 HoennSeek_Text_Dan_Pause::
 	.string "Let's stop there. A story like\nthis needs room to breathe.\pCome back and I'll tell you what\nhappened next.$"

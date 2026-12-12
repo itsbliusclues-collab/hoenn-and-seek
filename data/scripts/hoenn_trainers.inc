@@ -2805,7 +2805,7 @@ HoennSeek_Text_Intro_hopeful_0:
 	.string "forgive myself if I didn't try!$"
 
 HoennSeek_Text_Intro_hopeful_1:
-	.string "They say you beat RED himself.\n"
+	.string "They say you beat LANCE himself.\n"
 	.string "I don't care! Battle me anyway!$"
 
 HoennSeek_Text_Intro_hopeful_2:

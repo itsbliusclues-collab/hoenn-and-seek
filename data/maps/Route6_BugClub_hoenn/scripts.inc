@@ -17,7 +17,7 @@ Route6_BugClub_hoenn_EventScript_Npc2::
 	end
 
 Route6_BugClub_hoenn_Text_Npc0:
-	.string "Welcome to the ROUTE 6 BUG CLUB!\nMembers only... but you can\llook around.\pOur club rule: never let a BUG\nPOKéMON go hungry!$"
+	.string "Welcome to the ROUTE 6 BUG CLUB!\nMembers only… but you can\llook around.\pOur club rule: never let a BUG\nPOKéMON go hungry!$"
 
 Route6_BugClub_hoenn_Text_Npc1:
 	.string "Bug POKéMON evolve fast. CATERPIE\nbecomes BUTTERFREE before you\lknow it!\pThat's why they're the best.$"
