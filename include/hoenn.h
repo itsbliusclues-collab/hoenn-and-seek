@@ -268,6 +268,8 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
 void HoennUpdateStories(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);
+bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_stories.c (K25)
+const u8 *HoennStoriesFollowerScript(void);
 u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)

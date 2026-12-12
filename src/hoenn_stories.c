@@ -25,6 +25,7 @@
 // Kanto line 4e (ROCKET's leftovers, continued): K2 a letter never sent.
 // Kanto line 4f (the SAFARI): K32 the WARDEN's teeth, K18 the legend of DRATINI.
 // Kanto line 4g: K23 the voice from the sea, K33 the ROUTE 3 rockslide.
+// Kanto line 4h: K25 JYNX's long way home.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -42,6 +43,7 @@
 #include "constants/hoenn_phone.h"
 #include "constants/event_objects.h"
 #include "constants/map_groups.h"
+#include "hoenn_time.h"
 
 #if IS_HNS
 
@@ -314,6 +316,34 @@ void HoennUpdateStories(void)
     // two-tile gap to MT. MOON and ROUTE 4) until you help BROCK's brothers
     // clear it. ROUTE 4 is still reachable from CERULEAN's side meanwhile.
     FlagSetTo(FLAG_HOENN_HIDE_ROCKSLIDE, !FlagGet(FLAG_DEFEATED_PEWTER_GYM) || FlagGet(FLAG_HOENN_ROCKSLIDE_DONE));
+
+    // K25: a JYNX is stranded in SEAFOAM on the SEAFOAM waters' fog day (the
+    // weather cycle of ROUTES 19 and 20; the game has no months, so this stands
+    // in for HGSS's "December"). While she follows you, a VERMILION sailor
+    // waits in FUCHSIA's ROUTE 19 gate to take her north.
+    FlagSetTo(FLAG_HOENN_HIDE_JYNX_SEAFOAM, !HoennIsSpecialWeatherDay(MAP_GROUP(MAP_ROUTE20_HNS), MAP_NUM(MAP_ROUTE20_HNS))
+                                            || FlagGet(FLAG_HOENN_JYNX_FOLLOWING) || FlagGet(FLAG_HOENN_JYNX_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_JYNX_SAILOR, !FlagGet(FLAG_HOENN_JYNX_FOLLOWING));
+}
+
+// K25: the JYNX walks behind you in place of your lead's follower Pokémon
+// (HoennFollowerOverride, src/hoenn_lane_b.c), until the sailor takes her.
+extern const u8 HoennSeek_EventScript_JynxFollower[];
+
+bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
+{
+    if (!FlagGet(FLAG_HOENN_JYNX_FOLLOWING))
+        return FALSE;
+    *species = SPECIES_JYNX;
+    *shiny = FALSE;
+    *female = FALSE; // JYNX is all female; its sprite has no female variant
+    return TRUE;
+}
+
+// Talking to her while she follows.
+const u8 *HoennStoriesFollowerScript(void)
+{
+    return FlagGet(FLAG_HOENN_JYNX_FOLLOWING) ? HoennSeek_EventScript_JynxFollower : NULL;
 }
 
 // specialvar: TRUE at night (K18's WARDEN only goes to the cove after dark).

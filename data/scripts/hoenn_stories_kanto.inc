@@ -3350,6 +3350,109 @@ HoennSeek_Text_RockslideAfter:
 	.string "FORREST: Don't tell BROCK we took\n"
 	.string "the ONIX ball out, okay?$"
 
+@ ---------------------------------------------------------------- K25
+@ K25 JYNX's long way home (from the anime's Holiday Hi-Jynx): on the SEAFOAM
+@ waters' fog day a JYNX is stranded in SEAFOAM 1F, pointing south. She walks
+@ behind you (in place of your follower, HoennStoriesFollowerOverride) to
+@ FUCHSIA's ROUTE 19 gate, where a VERMILION sailor's boat takes her north.
+@ RAZOR CLAW, TM117 ICE FANG. (The plan's melting timer was left out: walking
+@ her across ROUTE 20 by SURF is the journey.)
+HoennSeek_EventScript_JynxSeafoam::
+	lock
+	faceplayer
+	playmoncry SPECIES_JYNX, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_JynxSeafoam, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_JynxAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_JynxStays
+	msgbox HoennSeek_Text_JynxFollows, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_JYNX_FOLLOWING
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_JYNX
+	setflag FLAG_HOENN_HIDE_JYNX_SEAFOAM
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_JynxStays:
+	msgbox HoennSeek_Text_JynxStays, MSGBOX_DEFAULT
+	release
+	end
+
+@ Talking to her while she follows.
+HoennSeek_EventScript_JynxFollower::
+	lock
+	playmoncry SPECIES_JYNX, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_JynxFollower, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+@ The sailor in FUCHSIA's ROUTE 19 gate (only while she follows).
+HoennSeek_EventScript_JynxSailor::
+	lock
+	faceplayer
+	checkitemspace ITEM_TM117
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_JynxSailor, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	clearflag FLAG_HOENN_JYNX_FOLLOWING
+	setflag FLAG_HOENN_JYNX_DONE
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_JynxSailorThanks, MSGBOX_DEFAULT
+	giveitem ITEM_RAZOR_CLAW
+	giveitem ITEM_TM117
+	msgbox HoennSeek_Text_JynxSailorAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_JYNX_SAILOR
+	setflag FLAG_HOENN_HIDE_JYNX_SAILOR
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_Text_JynxSeafoam:
+	.string "A JYNX is huddled in the cold air\n"
+	.string "near the exit, looking lost.\p"
+	.string "She keeps pointing south, toward\n"
+	.string "FUCHSIA, then at you.$"
+
+HoennSeek_Text_JynxAsk:
+	.string "Take the JYNX with you?$"
+
+HoennSeek_Text_JynxFollows:
+	.string "The JYNX clapped her hands and\n"
+	.string "fell in step behind you!$"
+
+HoennSeek_Text_JynxStays:
+	.string "The JYNX sniffles and stays in\n"
+	.string "the cold.$"
+
+HoennSeek_Text_JynxFollower:
+	.string "The JYNX hums a tune and points\n"
+	.string "south, toward FUCHSIA's gate.$"
+
+HoennSeek_Text_JynxSailor:
+	.string "SAILOR: Well, I'll be! That's the\n"
+	.string "JYNX that missed my boat!\p"
+	.string "I carry them north from VERMILION\n"
+	.string "every year. She must have wandered\l"
+	.string "off at SEAFOAM.\p"
+	.string "Come on, lass. Home you go.$"
+
+HoennSeek_Text_JynxSailorThanks:
+	.string "The JYNX waved goodbye and\n"
+	.string "followed the SAILOR!\p"
+	.string "SAILOR: Thanks for walking her\n"
+	.string "all this way. These are yours.$"
+
+HoennSeek_Text_JynxSailorAfter:
+	.string "SAILOR: Next year I'll count them\n"
+	.string "twice before I cast off!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

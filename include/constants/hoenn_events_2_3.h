@@ -231,6 +231,12 @@
 #define FLAG_HOENN_HIDE_ROCKSLIDE       (HOENN_23_KANTO_FLAGS + 0x61) // the two boulders, the brothers and their GEODUDE
 #define FLAG_HOENN_ROCKSLIDE_DONE       (HOENN_23_KANTO_FLAGS + 0x62) // cleared: HARD STONE, WEAKNESS POLICY
 
+// K25: JYNX's long way home (SEAFOAM on ROUTE 20's fog day -> FUCHSIA's ROUTE 19 gate)
+#define FLAG_HOENN_JYNX_FOLLOWING       (HOENN_23_KANTO_FLAGS + 0x63) // the JYNX walks behind you (in place of your lead's follower)
+#define FLAG_HOENN_HIDE_JYNX_SEAFOAM    (HOENN_23_KANTO_FLAGS + 0x64) // the stranded JYNX in SEAFOAM 1F (the fog day)
+#define FLAG_HOENN_HIDE_JYNX_SAILOR     (HOENN_23_KANTO_FLAGS + 0x65) // the VERMILION sailor in the ROUTE 19 gate (while she follows)
+#define FLAG_HOENN_JYNX_DONE            (HOENN_23_KANTO_FLAGS + 0x66) // she sailed north: RAZOR CLAW, TM117
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

@@ -325,6 +325,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** follow code (KANGASKHAN baby), a timer, a sailor object.
 - **Decide:** the game has no month, so it can't be "December". **Use SEAFOAM's snow day** (default), or add a real-month check (more work).
 - **Needs from you:** nothing.
+- *Built (line 4h): she waits in SEAFOAM 1F (the B1F screens had no room) on ROUTE 20's fog day, the seafoam waters' special day. She takes your follower's place until the sailor in FUCHSIA's ROUTE 19 gate takes her home. The melting timer and the doll were left out: walking her across ROUTE 20 is the journey.*
 
 ### K26. BILL & LANETTE's link (M; ROUTE 25 + ROUTE 114)
 - **Where / who:** BILL, LANETTE in `Route114_LanettesHouse`.

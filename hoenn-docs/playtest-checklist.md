@@ -1307,3 +1307,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 - [ ] **Voice from the sea (K23):** talk to BILL's GRANDPA (ROUTE 25 house) at night. Check the tip of the cape (east end of ROUTE 25, facing the sea) on three different nights: a cry, a shape, then a DRAGONITE surfaces. Back to GRANDPA: RED CARD. The DRAGONITE is off the cape at night afterwards.
 - [ ] **ROUTE 3 rockslide (K33):** after beating PEWTER's GYM, two boulders block ROUTE 3's road north with BROCK's brothers beside them. Talk to them: their GEODUDE breaks one, you (ROCK SMASH) or BROCK's ONIX the other. HARD STONE + WEAKNESS POLICY; the road stays open.
+
+## 2.3 stories, Kanto line 4h: routes (Dec 12; `2.3-stories/kanto.md` K25)
+
+- [ ] **JYNX's way home (K25):** on ROUTE 20's fog day, a JYNX waits near SEAFOAM 1F's south exit. YES: she follows you in place of your Pokémon. Take her to the sailor in FUCHSIA's ROUTE 19 gate: RAZOR CLAW + TM117, and the sailor leaves with her. Your own follower comes back. On other days she isn't there, and she never comes back once she's home.

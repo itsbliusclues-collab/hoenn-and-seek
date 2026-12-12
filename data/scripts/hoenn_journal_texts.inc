@@ -1744,6 +1744,24 @@ HoennSeek_Text_JournalRoute3RockslideRumor::
 HoennSeek_Text_JournalRoute3RockslideFoundText::
 	.string "BROCK's brothers FORREST and TOMMY\ncleared ROUTE 3's rockslide with a\llittle help.$"
 
+HoennSeek_Text_JournalJynxHomeHint::
+	.string "Lost in the fog?$"
+
+HoennSeek_Text_JournalJynxHomeTitle::
+	.string "JYNX's way home$"
+
+HoennSeek_Text_JournalJynxHomeRumor::
+	.string "On the foggy day in the SEAFOAM\nwaters, they say a JYNX gets\lstranded in the islands, far\lfrom home.$"
+
+HoennSeek_Text_JournalJynxHomeFoundText::
+	.string "I walked a stranded JYNX from\nSEAFOAM to FUCHSIA's ROUTE 19\lgate, where a sailor took\lher north.$"
+
+HoennSeek_Text_JournalJynxHomeWhen::
+	.string "Fog day on the SEAFOAM waters.$"
+
+HoennSeek_Text_JournalJynxHomeStep1::
+	.string "A stranded JYNX is following me\nfrom SEAFOAM. She keeps pointing\lsouth, toward FUCHSIA's ROUTE\l19 gate.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
