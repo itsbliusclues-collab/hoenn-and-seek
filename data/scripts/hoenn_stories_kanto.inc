@@ -825,8 +825,7 @@ HoennSeek_Text_FamiliesAllHome:
 HoennSeek_Text_FamiliesGift:
 	.string "The POWER BAND helps a POKéMON grow\n"
 	.string "its ATTACK. And GRANDPA's favorite\l"
-	.string "doll. He says SLOWPOKE taught him\l"
-	.string "patience.$"
+	.string "doll. SLOWPOKE taught him patience.$"
 
 HoennSeek_Text_FamilyOldManIntro:
 	.string "OLD MAN: My wife and I always had\n"
@@ -859,8 +858,8 @@ HoennSeek_Text_FamilyOldManReact2:
 
 HoennSeek_Text_FamilyOldManHome2:
 	.string "OLD MAN: CHANSEY makes sure I eat\n"
-	.string "lunch. The house isn't quiet\l"
-	.string "anymore.$"
+	.string "lunch. The house isn't so quiet\l"
+	.string "these days.$"
 
 HoennSeek_Text_FamilyOldManPick3:
 	.string "PSYDUCK$"
@@ -910,13 +909,13 @@ HoennSeek_Text_FamilyMotherPick3:
 
 HoennSeek_Text_FamilyMotherReact3:
 	.string "PIKACHU! She has a PIKACHU doll\n"
-	.string "already. Now she'll have the real\l"
-	.string "one.$"
+	.string "already. Now she'll have the\l"
+	.string "real one.$"
 
 HoennSeek_Text_FamilyMotherHome3:
 	.string "MOTHER: PIKACHU and the doll sleep\n"
 	.string "side by side. She says they're\l"
-	.string "twins.$"
+	.string "the twins.$"
 
 HoennSeek_Text_FamilyRunnerIntro:
 	.string "RUNNER: I run on CYCLING ROAD\n"
@@ -945,9 +944,9 @@ HoennSeek_Text_FamilyRunnerReact2:
 	.string "I'll never stop trying!$"
 
 HoennSeek_Text_FamilyRunnerHome2:
-	.string "RUNNER: PONYTA wins every race. I\n"
-	.string "came second in the CELADON fun run,\l"
-	.string "though!$"
+	.string "RUNNER: PONYTA wins every race.\n"
+	.string "I still came second in the\l"
+	.string "CELADON fun run, though!$"
 
 HoennSeek_Text_FamilyRunnerPick3:
 	.string "DODUO$"
@@ -1300,8 +1299,8 @@ HoennSeek_Text_FujiMarowakTruth:
 	.string "I never found the words, so I said\n"
 	.string "nothing at all.\p"
 	.string "It found her anyway.\p"
-	.string "I'll carve her name on the stone\n"
-	.string "tomorrow.$"
+	.string "Tomorrow, I'll carve her name\n"
+	.string "on the stone.$"
 
 HoennSeek_Text_FujiMarowakArrives:
 	.string "MAROWAK walked in and stood\n"
@@ -1329,8 +1328,8 @@ HoennSeek_Text_FujiMarowakClub:
 HoennSeek_Text_FujiMarowakStays:
 	.string "MR. FUJI: Then we'll visit her\n"
 	.string "together on SUNDAYS.\p"
-	.string "Please, take this for your\n"
-	.string "trouble.$"
+	.string "Please, take this for all\n"
+	.string "your trouble.$"
 
 HoennSeek_Text_FujiMarowakHealBell:
 	.string "MR. FUJI: Play HEAL BELL when\n"
@@ -1356,8 +1355,8 @@ HoennSeek_Text_NamelessStone:
 	.string "It doesn't look up.$"
 
 HoennSeek_Text_PlainStone:
-	.string "An old stone. The name has worn\n"
-	.string "away.$"
+	.string "An old stone. The name on it\n"
+	.string "has worn away.$"
 
 HoennSeek_Text_NamedStone:
 	.string "“MAROWAK. A mother who stood her\n"
@@ -1393,8 +1392,8 @@ HoennSeek_Text_MaidenFirst:
 	.string "come in? A sailor's ship?\p"
 	.string "He promised he'd come back to this\n"
 	.string "pier. I said I'd wait for him.\p"
-	.string "I've been waiting such a long\n"
-	.string "time.$"
+	.string "I've been waiting such a\n"
+	.string "long time.$"
 
 HoennSeek_Text_MaidenAgain:
 	.string "He'll come. He promised.\p"
@@ -1457,8 +1456,8 @@ HoennSeek_Text_MaidenThanks:
 	.string "… … …\p"
 	.string "He told me not to wait.\n"
 	.string "And I waited anyway.\p"
-	.string "Thank you. I think I can rest\n"
-	.string "now.$"
+	.string "Thank you. I think I can\n"
+	.string "rest now.$"
 
 HoennSeek_Text_MaidenGone:
 	.string "She was gone. Where she stood,\n"
@@ -1470,8 +1469,8 @@ HoennSeek_Text_MaidenGifts:
 	.string "brought the letter, maybe.$"
 
 HoennSeek_Text_MaidenGastly:
-	.string "A GASTLY was floating where she'd\n"
-	.string "stood!$"
+	.string "A GASTLY was floating right\n"
+	.string "where she'd stood!$"
 
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its

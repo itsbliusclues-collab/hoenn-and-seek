@@ -1396,6 +1396,87 @@ HoennSeek_Text_JournalTwoSchoolsStep2::
 HoennSeek_Text_JournalTwoSchoolsStep3::
 	.string "You beat both sides. The KARATE\nKING and SABRINA want to talk at\lthe DOJO MASTER's house, near the\lPOKéMON CENTER.$"
 
+HoennSeek_Text_JournalFujiFamiliesHint::
+	.string "Sunday visitors?$"
+
+HoennSeek_Text_JournalFujiFamiliesTitle::
+	.string "Homes for everyone$"
+
+HoennSeek_Text_JournalFujiFamiliesRumor::
+	.string "On SUNDAYS, families come from\nCELADON to MR. FUJI's house in\lLAVENDER to adopt a POKéMON. They\lcan never decide.$"
+
+HoennSeek_Text_JournalFujiFamiliesFoundText::
+	.string "Four CELADON families each took\none of MR. FUJI's POKéMON home.\lEvery one of them was the\lright pick.$"
+
+HoennSeek_Text_JournalFujiFamiliesWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep1::
+	.string "On SUNDAYS, a family from CELADON\ncomes to MR. FUJI's house in\lLAVENDER to adopt. Help\lthem choose.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep2::
+	.string "One family has taken a POKéMON\nhome to CELADON. The next comes to\lMR. FUJI's house on SUNDAY.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep3::
+	.string "Two of the four families have\ntaken a POKéMON home. The next\lcomes to MR. FUJI's house\lon SUNDAY.$"
+
+HoennSeek_Text_JournalFujiFamiliesStep4::
+	.string "Three of the four families have\ntaken a POKéMON home. One more\lcomes to MR. FUJI's house\lon SUNDAY.$"
+
+HoennSeek_Text_JournalMarowakStoneHint::
+	.string "Out every night?$"
+
+HoennSeek_Text_JournalMarowakStoneTitle::
+	.string "MAROWAK's stone$"
+
+HoennSeek_Text_JournalMarowakStoneRumor::
+	.string "MR. FUJI's MAROWAK slips out of\nhis LAVENDER house every night and\lcomes back before dawn.$"
+
+HoennSeek_Text_JournalMarowakStoneFoundText::
+	.string "FUJI's MAROWAK visited its\nmother's grave every night. Now\lher stone has a name again.$"
+
+HoennSeek_Text_JournalMarowakStoneWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalMarowakStoneStep1::
+	.string "MR. FUJI's MAROWAK slips out of\nhis house in LAVENDER every night.\lFollow it after dark.$"
+
+HoennSeek_Text_JournalMarowakStoneStep2::
+	.string "MAROWAK walked off toward the SOUL\nHOUSE. Look for it there at night.$"
+
+HoennSeek_Text_JournalMarowakStoneStep3::
+	.string "MAROWAK sits at a stone with no\nname in the SOUL HOUSE. Someone\lwho works there may know whose\lit is.$"
+
+HoennSeek_Text_JournalMarowakStoneStep4::
+	.string "The graves' names wore off when\nthey were moved. The old tower's\lburial book went to LAVENDER's\lRADIO TOWER.$"
+
+HoennSeek_Text_JournalMarowakStoneStep5::
+	.string "The stone belongs to a MAROWAK,\nthe mother of FUJI's MAROWAK. MR.\lFUJI buried her. Tell him at the\lSOUL HOUSE.$"
+
+HoennSeek_Text_JournalWaitingMaidenHint::
+	.string "A pier at night?$"
+
+HoennSeek_Text_JournalWaitingMaidenTitle::
+	.string "The waiting maiden$"
+
+HoennSeek_Text_JournalWaitingMaidenRumor::
+	.string "They say a woman in a kimono waits\nat the end of ROUTE 12's pier\lat night.$"
+
+HoennSeek_Text_JournalWaitingMaidenFoundText::
+	.string "A woman waited fifty years for a\nsailor's ship. His last letter\lfinally reached her, and she\lcould rest.$"
+
+HoennSeek_Text_JournalWaitingMaidenWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalWaitingMaidenStep1::
+	.string "A woman waits on ROUTE 12's pier\nat night for a sailor's ship.\lLAVENDER's SOUL HOUSE might know\lher story.$"
+
+HoennSeek_Text_JournalWaitingMaidenStep2::
+	.string "Her sailor drowned fifty years\nago. His last letter never reached\lher. VERMILION's port office may\lstill have it.$"
+
+HoennSeek_Text_JournalWaitingMaidenStep3::
+	.string "You have the sailor's letter.\nBring it to the woman on ROUTE\l12's pier at night.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 
