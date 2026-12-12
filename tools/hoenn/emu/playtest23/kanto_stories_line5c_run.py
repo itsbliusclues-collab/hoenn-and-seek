@@ -66,7 +66,7 @@ E.run([f"loadstate {s}", "wait 30", f"shot {OUT}/lab_arrive.png"])
 # the scientists and ARIANA
 t, won = battle_npc(E, s, LAB, 1, 6, f"{OUT}/s1.ss", shots=f"{OUT}/sci1")
 show("scientist 1", t); check("beat scientist 1", won)
-t, won = battle_npc(E, f"{OUT}/s1.ss", LAB, 10, 13, f"{OUT}/s2.ss", shots=f"{OUT}/sci2")
+t, won = battle_npc(E, f"{OUT}/s1.ss", LAB, 14, 13, f"{OUT}/s2.ss", shots=f"{OUT}/sci2")
 show("scientist 2", t); check("beat scientist 2", won)
 t, won = battle_npc(E, f"{OUT}/s2.ss", LAB, 12, 10, f"{OUT}/a1.ss", post=12, shots=f"{OUT}/ariana")
 show("ARIANA", t); check("beat ARIANA", won)

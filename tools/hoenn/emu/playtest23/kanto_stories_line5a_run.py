@@ -18,7 +18,7 @@ V = C["VAR_HOENN_STORY_QUIZ"]
 ITEM_MAGMARIZER = 231
 PC = "CinnabarIsland_PokemonCenter_hns"
 SCROLLS = [("CinnabarIsland_hns", 37, 20, "RIGHT"), ("Route20_hns", 13, 6, "RIGHT"),
-           ("SeafoamIslands_1F_hns", 21, 46, "LEFT"), ("Route21_hns", 18, 50, "RIGHT")]
+           ("SeafoamIslands_1F_hns", 61, 38, "UP"), ("Route21_hns", 18, 50, "RIGHT")]
 FAIL = []
 
 

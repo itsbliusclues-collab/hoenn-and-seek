@@ -53,11 +53,11 @@ HoennSeek_EventScript_EeveeYoungest::
 	msgbox HoennSeek_Text_EeveeYoungestIntro, MSGBOX_DEFAULT
 	setvar VAR_HOENN_STORY_EEVEE, HOENN_EEVEE_ON_ROUTE7
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_EEVEE_YOUNGEST_HOME
 	removeobject LOCALID_HOENN_EEVEE_YOUNGEST_HOME_MON
 	setflag FLAG_HOENN_HIDE_EEVEE_YOUNGEST_HOME
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -112,7 +112,7 @@ HoennSeek_EventScript_EeveeRoute7Won:
 	setvar VAR_HOENN_STORY_EEVEE, HOENN_EEVEE_WON
 	msgbox HoennSeek_Text_EeveeRoute7Won, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_EEVEE_R7_YOUNGEST
 	removeobject LOCALID_HOENN_EEVEE_R7_EEVEE
 	removeobject LOCALID_HOENN_EEVEE_R7_JOLTEON_BRO
@@ -120,7 +120,7 @@ HoennSeek_EventScript_EeveeRoute7Won:
 	removeobject LOCALID_HOENN_EEVEE_R7_FLAREON_BRO
 	removeobject LOCALID_HOENN_EEVEE_R7_FLAREON
 	setflag FLAG_HOENN_HIDE_EEVEE_ROUTE7
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -356,9 +356,9 @@ HoennSeek_EventScript_HypnoKidCanWake:
 
 HoennSeek_EventScript_HypnoKidWoke:
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -386,11 +386,11 @@ HoennSeek_EventScript_HypnoFatherBeaten:
 	setflag FLAG_HOENN_HYPNO_DONE
 	msgbox HoennSeek_Text_HypnoFatherGoodnight, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_HYPNO_FATHER
 	removeobject LOCALID_HOENN_HYPNO_MON
 	setflag FLAG_HOENN_HIDE_HYPNO_FATHER
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -514,11 +514,11 @@ HoennSeek_EventScript_SchoolsMeeting::
 	setflag FLAG_HOENN_SCHOOLS_DONE
 	msgbox HoennSeek_Text_SchoolsGift, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_SCHOOLS_KING
 	removeobject LOCALID_HOENN_SCHOOLS_SABRINA
 	setflag FLAG_HOENN_HIDE_SCHOOLS_MEETING
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -704,10 +704,10 @@ HoennSeek_EventScript_FamilyAdoptLast:
 HoennSeek_EventScript_FamilyGoHome:
 	msgbox HoennSeek_Text_FamilyThanks, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special HoennFamilyAdopt
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	goto_if_lt VAR_HOENN_STORY_FAMILIES, 4, HoennSeek_EventScript_StoryRelease
 	msgbox HoennSeek_Text_FamiliesAllHome, MSGBOX_DEFAULT
 	giveitem ITEM_POWER_BAND
@@ -1218,11 +1218,11 @@ HoennSeek_EventScript_MaidenLetter:
 	waitmovement 0
 	msgbox HoennSeek_Text_MaidenThanks, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject LOCALID_HOENN_MAIDEN
 	setflag FLAG_HOENN_MAIDEN_DONE
 	setflag FLAG_HOENN_HIDE_MAIDEN
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	msgbox HoennSeek_Text_MaidenGone, MSGBOX_DEFAULT
 	giveitem ITEM_DUSK_STONE
 	giveitem ITEM_TM112
@@ -1679,10 +1679,10 @@ HoennSeek_EventScript_SilverLetterKept:
 HoennSeek_EventScript_SilverLetterReward:
 	giveitem ITEM_STAR_PIECE, 2
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_SILVER_LETTER
 	setflag FLAG_HOENN_HIDE_SILVER_LETTER
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -1823,11 +1823,11 @@ HoennSeek_EventScript_LostCave::
 	removeobject LOCALID_HOENN_LOST_DUGTRIO
 	msgbox HoennSeek_Text_LostThanks, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_LOST_CAVE
 	setflag FLAG_HOENN_LOST_FOUND
 	setflag FLAG_HOENN_HIDE_LOST_CAVE
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 
@@ -1841,10 +1841,10 @@ HoennSeek_EventScript_LostPhone::
 	setflag FLAG_HOENN_LOST_DONE
 	msgbox HoennSeek_Text_LostPhoneBye, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	setflag FLAG_HOENN_HIDE_LOST_PC
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -2323,11 +2323,11 @@ HoennSeek_EventScript_GordonLast:
 	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_RETIRED
 	msgbox HoennSeek_Text_GordonGoodbye, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_GORDON
 	removeobject LOCALID_HOENN_GORDON_TAUROS
 	setflag FLAG_HOENN_HIDE_GORDON_CAMP
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 HoennSeek_EventScript_GordonLastLater:
@@ -2664,11 +2664,11 @@ HoennSeek_EventScript_RobinPallet::
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_RobinMeetNo
 	msgbox HoennSeek_Text_RobinMeetYes, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_ROBIN
 	setflag FLAG_HOENN_HIDE_ROBIN_PALLET
 	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_MET
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 HoennSeek_EventScript_RobinMeetNo:
@@ -2734,11 +2734,11 @@ HoennSeek_EventScript_RobinRoute1::
 	waitfanfare
 	msgbox HoennSeek_Text_RobinCaughtAfter, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_ROBIN_R1
 	setflag FLAG_HOENN_HIDE_ROBIN_ROUTE1
 	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_CAUGHT
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -2889,11 +2889,11 @@ HoennSeek_EventScript_RobinTrainWon3:
 	setflag FLAG_HOENN_DAILY_ROBIN @ the INDIGO call waits a day
 	msgbox HoennSeek_Text_RobinTrainBye, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_ROBIN_R22
 	removeobject LOCALID_HOENN_SPAR_DREW
 	removeobject LOCALID_HOENN_SPAR_ELLE
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -3238,11 +3238,11 @@ HoennSeek_EventScript_DratiniCove::
 	trainerbattle_no_intro TRAINER_RICKY_5, HoennSeek_Text_DratiniPoacherDefeat
 	msgbox HoennSeek_Text_DratiniPoacherAfter, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_DRATINI_POACHER
 	setflag FLAG_HOENN_HIDE_DRATINI_POACHER
 	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_DONE
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_DratiniWait, MSGBOX_DEFAULT
 	closemessage
 	delay 30
@@ -3637,10 +3637,10 @@ HoennSeek_EventScript_JynxSailor::
 	giveitem ITEM_TM117
 	msgbox HoennSeek_Text_JynxSailorAfter, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_JYNX_SAILOR
 	setflag FLAG_HOENN_HIDE_JYNX_SAILOR
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -3710,7 +3710,7 @@ HoennSeek_EventScript_JanineNinjasDare:
 	setflag FLAG_HOENN_NINJA_TOLD
 	setflag FLAG_HOENN_WEEKLY_NINJA_RESET
 	setvar VAR_HOENN_STORY_NINJA, 0
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	clearflag FLAG_HOENN_HIDE_NINJA_3
 	clearflag FLAG_HOENN_HIDE_NINJA_4
 	clearflag FLAG_HOENN_HIDE_NINJA_5
@@ -3718,7 +3718,7 @@ HoennSeek_EventScript_JanineNinjasDare:
 	addobject LOCALID_HOENN_NINJA_4
 	addobject LOCALID_HOENN_NINJA_5
 	delay 30
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_JanineNinjasHidden, MSGBOX_DEFAULT
 	release
 	end
@@ -3774,9 +3774,9 @@ HoennSeek_EventScript_Ninja5::
 HoennSeek_EventScript_NinjaFound::
 	lock
 	playse SE_M_DOUBLE_TEAM
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	addvar VAR_HOENN_STORY_NINJA, 1
 	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_NinjaFoundAll
 	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
@@ -4106,9 +4106,9 @@ HoennSeek_EventScript_PuffAwake:
 	waitfanfare
 	waitmessage
 	setflag FLAG_HOENN_PUFF_DONE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_PuffSleepersWake, MSGBOX_DEFAULT
 	giveitem ITEM_TM108
 	release
@@ -4286,7 +4286,8 @@ HoennSeek_Text_QuizRiddle3:
 	.string "QUESTION THREE!\p"
 	.string "Cold enough to freeze a fire GYM\n"
 	.string "LEADER. I hid my GYM there once!\p"
-	.string "Find me where the ice meets the sea.$"
+	.string "Find me by its old door, where the\n"
+	.string "ice meets the sea.$"
 
 HoennSeek_Text_QuizRiddle4:
 	.string "QUESTION FOUR!\p"
@@ -4407,10 +4408,10 @@ HoennSeek_EventScript_ForemanDig:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	msgbox HoennSeek_Text_ForemanDig, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	clearflag FLAG_HOENN_HIDE_BRICKS_BLAINE
 	addobject LOCALID_BRICKS_BLAINE
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	applymovement LOCALID_BRICKS_FOREMAN, Common_Movement_FaceLeft
 	waitmovement 0
 	msgbox HoennSeek_Text_ForemanBlaine, MSGBOX_DEFAULT
@@ -4797,11 +4798,11 @@ HoennSeek_EventScript_LabArianaBeaten::
 	faceplayer
 	msgbox HoennSeek_Text_LabArianaAfter, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_HOENN_HIDE_LAB_ARIANA
 	removeobject LOCALID_LAB_ARIANA
 	setvar VAR_HOENN_STORY_LAB, HOENN_LAB_ADMIN
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_LabArianaCase, MSGBOX_DEFAULT
 	giveitem ITEM_STAR_PIECE, 3
 	release
@@ -4823,12 +4824,12 @@ HoennSeek_EventScript_LabMewtwo::
 	release
 	end
 HoennSeek_EventScript_LabMewtwoGone:
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_HOENN_HIDE_ARMORED_MEWTWO
 	removeobject LOCALID_LAB_MEWTWO
 	setflag FLAG_HOENN_ARMOR_BROKEN
 	setvar VAR_HOENN_STORY_LAB, HOENN_LAB_DONE
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_LabMewtwoShards, MSGBOX_DEFAULT
 	release
 	end
@@ -5010,7 +5011,7 @@ HoennSeek_EventScript_GardenErikaCount:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	msgbox HoennSeek_Text_GardenErikaReady, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setvar VAR_HOENN_STORY_GARDEN, HOENN_GARDEN_DONE
 	setberrytree BERRY_TREE_KELPSY_3, ITEM_TO_BERRY(ITEM_ORAN_BERRY), BERRY_STAGE_BERRIES
 	setberrytree BERRY_TREE_QUALOT_3, ITEM_TO_BERRY(ITEM_PECHA_BERRY), BERRY_STAGE_BERRIES
@@ -5024,7 +5025,7 @@ HoennSeek_EventScript_GardenErikaCount:
 	addobject LOCALID_GARDEN_TREE_4
 	special DrawWholeMapView
 	playse SE_M_SWEET_SCENT
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox HoennSeek_Text_GardenErikaThanks, MSGBOX_DEFAULT
 	giveitem ITEM_STAR_PIECE, 2
 	release

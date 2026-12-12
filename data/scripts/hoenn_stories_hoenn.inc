@@ -267,13 +267,13 @@ HoennSeek_EventScript_TwinsChallenge:
 	setflag FLAG_HOENN_DAILY_TWINS
 	msgbox HoennSeek_Text_TwinsBye, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_TWIN_MIA
 	removeobject LOCALID_HOENN_TWIN_PIA
 	removeobject LOCALID_HOENN_TWINS_WINGULL_1
 	removeobject LOCALID_HOENN_TWINS_WINGULL_2
 	setflag FLAG_HOENN_HIDE_TWINS_RACE
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 HoennSeek_EventScript_TwinsNeedTwo:
@@ -442,10 +442,10 @@ HoennSeek_EventScript_MaysMomRecipeCheck:
 	removeitem ITEM_LEPPA_BERRY
 	msgbox HoennSeek_Text_RecipeBlend, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playse SE_M_ATTRACT
 	waitse
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	checkitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_MaysMomRecipeBlocks
 	msgbox HoennSeek_Text_RecipeCase, MSGBOX_DEFAULT
@@ -560,10 +560,10 @@ HoennSeek_EventScript_ResearcherExit::
 	setflag FLAG_HOENN_RESEARCHER_DONE
 	msgbox HoennSeek_Text_ResearcherBye, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_RESEARCHER_EXIT
 	setflag FLAG_HOENN_HIDE_RESEARCHER_EXIT
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 @ Bag full: he waits at the exit, and the next step there tries again.
