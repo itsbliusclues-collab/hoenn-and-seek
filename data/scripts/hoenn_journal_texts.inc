@@ -1477,6 +1477,27 @@ HoennSeek_Text_JournalWaitingMaidenStep2::
 HoennSeek_Text_JournalWaitingMaidenStep3::
 	.string "You have the sailor's letter.\nBring it to the woman on ROUTE\l12's pier at night.$"
 
+HoennSeek_Text_JournalUnopenedSafeHint::
+	.string "A hidden safe?$"
+
+HoennSeek_Text_JournalUnopenedSafeTitle::
+	.string "The unopened safe$"
+
+HoennSeek_Text_JournalUnopenedSafeRumor::
+	.string "Builders found a safe in the back\nwall of VIRIDIAN's GYM. It\lwas GIOVANNI's.$"
+
+HoennSeek_Text_JournalUnopenedSafeFoundText::
+	.string "GIOVANNI's safe held an AMULET\nCOIN, a TM, a letter to his son\land a page about something called\lPROJECT: ARMOR.$"
+
+HoennSeek_Text_JournalUnopenedSafeStep1::
+	.string "The safe in BLUE's GYM takes three\nnumbers. JENNY thinks GIOVANNI hid\lthem at his GYM, SILPH CO. and the\lGAME CORNER.$"
+
+HoennSeek_Text_JournalUnopenedSafeStep2::
+	.string "You have {STR_VAR_1} of the safe's\nthree numbers\l({STR_VAR_2}).\lStill to find:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalUnopenedSafeStep3::
+	.string "You have all three numbers. Open\nthe safe behind the loose panel in\lVIRIDIAN GYM's back wall.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

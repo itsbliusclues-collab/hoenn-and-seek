@@ -1607,8 +1607,8 @@ HoennSeek_Text_SafeCounter:
 	.string "“3rd: 33. Never forget it.”$"
 
 HoennSeek_Text_SafeCounterPlain:
-	.string "The prize counter's glass. It's\n"
-	.string "spotless.$"
+	.string "The prize counter's glass.\n"
+	.string "It's been polished spotless.$"
 
 HoennSeek_Text_SafeWallLocked:
 	.string "A safe behind a loose panel. It\n"
@@ -1630,8 +1630,8 @@ HoennSeek_Text_SafeOpens:
 
 HoennSeek_Text_SafeLetter:
 	.string "The page says PROJECT: ARMOR,\n"
-	.string "CINNABAR. JENNY will want it as\l"
-	.string "evidence.\p"
+	.string "CINNABAR. JENNY will want it\l"
+	.string "as her evidence.\p"
 	.string "The letter is addressed “To my\n"
 	.string "son.” It was never sent.$"
 
