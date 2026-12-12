@@ -1942,6 +1942,24 @@ HoennSeek_Text_JournalArmorLabStep3::
 HoennSeek_Text_JournalArmorLabStep4::
 	.string "MEWTWO's armor broke and it\nteleported away. Somewhere no one\lcan find it…$"
 
+HoennSeek_Text_JournalErikaGardenHint::
+	.string "A garden?$"
+
+HoennSeek_Text_JournalErikaGardenTitle::
+	.string "ERIKA's garden$"
+
+HoennSeek_Text_JournalErikaGardenRumor::
+	.string "ERIKA stands in the hedged lot\neast of CELADON. She'd like it to\lbe a garden.$"
+
+HoennSeek_Text_JournalErikaGardenFoundText::
+	.string "The lot east of CELADON is ERIKA's\ncommunity garden: ORAN, PECHA,\lCHERI and SITRUS trees that anyone\lmay pick.$"
+
+HoennSeek_Text_JournalErikaGardenStep1::
+	.string "ERIKA needs ten names from CELADON\nand SAFFRON, and seeds from the\lCELADON florist, the SAFARI's\lWARDEN and an old lady\lin CERULEAN.$"
+
+HoennSeek_Text_JournalErikaGardenStep2::
+	.string "The garden is planted. Its berries\ngrow back every few days.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

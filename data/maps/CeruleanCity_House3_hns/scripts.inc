@@ -2,6 +2,8 @@ CeruleanCity_House3_hns_MapScripts::
 	.byte 0
 
 CeruleanCity_House3_EventScript_Granny::
+	setvar VAR_0x8004, HOENN_GARDEN_SEED_GRANNY @ 2.3 K34: a seed for ERIKA's garden
+	call HoennSeek_EventScript_GardenSeed
 	msgbox CeruleanHouse_Text_Granny, MSGBOX_NPC
 	end
 CeruleanCity_House3_EventScript_Gramps::

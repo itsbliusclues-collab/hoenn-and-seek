@@ -329,6 +329,17 @@ static void UpdateBricks(void)
     FlagSetTo(FLAG_HOENN_HIDE_ARMORED_MEWTWO, FlagGet(FLAG_HOENN_ARMOR_BROKEN)
                                              || FlagGet(FLAG_HOENN_CAUGHT_MEWTWO));
     FlagSetTo(FLAG_HOENN_HIDE_LAB_ARIANA, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_ADMIN);
+
+    // K34: ERIKA waits in the lot once JENNY's CELADON case is solved, and tends
+    // the garden after; the berry trees are there once it's planted. HnS's own
+    // ERIKA by the fountain moves to the FIGHTING DOJO then, so there's one ERIKA.
+    FlagSetTo(FLAG_HOENN_HIDE_GARDEN_ERIKA, VarGet(VAR_HOENN_JENNY_KANTO) < HOENN_GARDEN_JENNY_DONE);
+    FlagSetTo(FLAG_HOENN_HIDE_GARDEN_TREES, VarGet(VAR_HOENN_STORY_GARDEN) != HOENN_GARDEN_DONE);
+    if (!FlagGet(FLAG_HOENN_HIDE_GARDEN_ERIKA) && !FlagGet(FLAG_HIDE_FOUNTAIN_ERIKA))
+    {
+        FlagSet(FLAG_HIDE_FOUNTAIN_ERIKA);
+        FlagClear(FLAG_HIDE_DOJO_ERIKA);
+    }
     // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
     // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.
     if (!FlagGet(FLAG_HOENN_HIDE_LAB_BLAINE) && !FlagGet(FLAG_HIDE_CINNABAR_BLAINE))
@@ -670,4 +681,81 @@ void HoennSetupArmoredMewtwo(void)
     CreateScriptedWildMon(SPECIES_MEWTWO_ARMORED, level, ITEM_NONE);
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(&gEnemyParty[0], sMoves[i], i);
+}
+
+// ---------------------------------------------------------------------------
+// K34: ERIKA's garden.
+
+static u32 CountFlags(u32 first, u32 count)
+{
+    u32 i, n = 0;
+
+    for (i = 0; i < count; i++)
+        n += FlagGet(first + i);
+    return n;
+}
+
+// specialvar VAR_RESULT, HoennGardenSign: VAR_0x8004 = the signer (0-9). While ERIKA
+// collects names, a new signer signs: returns the names so far (1-10). Otherwise 0
+// (not collecting, or already signed), and the NPC says their usual line.
+u16 HoennGardenSign(void)
+{
+    u32 who = gSpecialVar_0x8004;
+
+    if (VarGet(VAR_HOENN_STORY_GARDEN) != HOENN_GARDEN_ASKED || who >= HOENN_GARDEN_SIGNS
+     || FlagGet(FLAG_HOENN_GARDEN_SIGN_1 + who))
+        return 0;
+    FlagSet(FLAG_HOENN_GARDEN_SIGN_1 + who);
+    return CountFlags(FLAG_HOENN_GARDEN_SIGN_1, HOENN_GARDEN_SIGNS);
+}
+
+// specialvar VAR_RESULT, HoennGardenSeed: VAR_0x8004 = the giver (HOENN_GARDEN_SEED_*).
+// TRUE if they hand over their seed now (ERIKA is collecting, not given yet).
+bool16 HoennGardenSeed(void)
+{
+    u32 who = gSpecialVar_0x8004;
+
+    if (VarGet(VAR_HOENN_STORY_GARDEN) != HOENN_GARDEN_ASKED || who >= HOENN_GARDEN_SEEDS
+     || FlagGet(FLAG_HOENN_GARDEN_SEED_1 + who))
+        return FALSE;
+    FlagSet(FLAG_HOENN_GARDEN_SEED_1 + who);
+    return TRUE;
+}
+
+// specialvar VAR_RESULT, HoennGardenCounts: names in VAR_RESULT, seeds in VAR_0x8005;
+// both buffered in STR_VAR_1 / STR_VAR_2.
+u16 HoennGardenCounts(void)
+{
+    u32 names = CountFlags(FLAG_HOENN_GARDEN_SIGN_1, HOENN_GARDEN_SIGNS);
+    u32 seeds = CountFlags(FLAG_HOENN_GARDEN_SEED_1, HOENN_GARDEN_SEEDS);
+
+    gSpecialVar_0x8005 = seeds;
+    ConvertIntToDecimalStringN(gStringVar1, names, STR_CONV_MODE_LEFT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gStringVar2, seeds, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return names;
+}
+
+// special HoennCeladonGarden (CELADON's ON_LOAD): once planted, the lot's two outer
+// rows get soil under the 4 berry trees and flowers elsewhere, kept off the big
+// tree's tiles and the grass right above and below it (Brock, Dec 12).
+#define GARDEN_SOIL   0x042E // the soil under CELADON's own berry tree (55,30), collision on
+#define GARDEN_FLOWER (0x004 | (3 << MAPGRID_ELEVATION_SHIFT))
+static const struct { u8 x, y; } sGardenSoil[] = {{54, 23}, {56, 23}, {56, 26}, {54, 28}};
+void HoennCeladonGarden(void)
+{
+    u32 x, y, i;
+
+    if (VarGet(VAR_HOENN_STORY_GARDEN) != HOENN_GARDEN_DONE)
+        return;
+    for (y = 22; y <= 29; y++)
+    {
+        for (x = 54; x <= 56; x += 2)
+        {
+            if (x == 54 && y >= 24 && y <= 27) // the tree (53-54, 25-26) and a grass row each side
+                continue;
+            MapGridSetMetatileEntryAt(x + MAP_OFFSET, y + MAP_OFFSET, GARDEN_FLOWER);
+        }
+    }
+    for (i = 0; i < ARRAY_COUNT(sGardenSoil); i++)
+        MapGridSetMetatileEntryAt(sGardenSoil[i].x + MAP_OFFSET, sGardenSoil[i].y + MAP_OFFSET, GARDEN_SOIL);
 }

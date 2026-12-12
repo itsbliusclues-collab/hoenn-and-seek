@@ -862,6 +862,7 @@
           "y": 4,
           "facing": "down",
           "daily_gift": {
+            "first_call": ["setvar VAR_0x8004, HOENN_GARDEN_SEED_FLORIST", "call HoennSeek_EventScript_GardenSeed"],
             "flag": "FLAG_HOENN_DAILY_FLORIST_GIFT",
             "items": [
               "LUM_BERRY",

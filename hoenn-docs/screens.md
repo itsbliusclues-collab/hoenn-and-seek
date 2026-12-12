@@ -121,12 +121,12 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | LavenderTown_hns | 13 | 9 | 560 | (11, 12), (11, 12) |
 | OlivineCity_hns | 13 | 9 | 624 | (16, 25), (16, 25) |
 | Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
+| CeladonCity_hns | 12 | 9 | 520 | (46, 21), (33, 15) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
 | NationalPark_Normal_hns | 12 | 9 | 620 | (32, 8), (16, 42) |
 | Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
-| CeladonCity_hns | 11 | 9 | 520 | (16, 18), (33, 15) |
 | SaffronCity_hns | 11 | 9 | 548 | (24, 31), (24, 31) |
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |

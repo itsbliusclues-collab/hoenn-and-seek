@@ -322,6 +322,27 @@
 #define HOENN_LAB_DONE      4 // the armor broke and MEWTWO teleported away
 #define HOENN_ARMORED_MEWTWO_MIN_LEVEL 70
 
+// K34 ERIKA's garden: after JENNY's CELADON case (VAR_HOENN_JENNY_KANTO past BACK_ROOM),
+// ERIKA stands in the hedged lot east of CELADON and wants it as a community garden:
+// 10 names on her petition (CELADON and SAFFRON NPCs, HoennGardenSign) and 3 seeds
+// (the CELADON florist, the SAFARI's WARDEN, CERULEAN's granny). Then the lot gets soil
+// and flowers (HoennCeladonGarden on load) and 4 berry trees (berry tree slots HnS
+// plants on a new game but never places).
+#define FLAG_HOENN_GARDEN_SIGN_1        (HOENN_23_KANTO_FLAGS + 0x85) // +0..+9: who signed
+#define FLAG_HOENN_GARDEN_SEED_1        (HOENN_23_KANTO_FLAGS + 0x8F) // +0..+2: the seeds
+#define FLAG_HOENN_HIDE_GARDEN_ERIKA    (HOENN_23_KANTO_FLAGS + 0x92) // ERIKA in the lot
+#define FLAG_HOENN_HIDE_GARDEN_TREES    (HOENN_23_KANTO_FLAGS + 0x93) // the garden's 4 berry trees
+#define VAR_HOENN_STORY_GARDEN          (HOENN_23_KANTO_VARS + 0x0F)
+#define HOENN_GARDEN_NONE    0
+#define HOENN_GARDEN_ASKED   1 // collecting names and seeds
+#define HOENN_GARDEN_DONE    2 // the garden is planted
+#define HOENN_GARDEN_SIGNS   10
+#define HOENN_GARDEN_SEEDS   3
+#define HOENN_GARDEN_SEED_FLORIST 0
+#define HOENN_GARDEN_SEED_SAFARI  1
+#define HOENN_GARDEN_SEED_GRANNY  2
+#define HOENN_GARDEN_JENNY_DONE   12 // VAR_HOENN_JENNY_KANTO once BACK_ROOM (KANTO's 3rd case) is solved
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

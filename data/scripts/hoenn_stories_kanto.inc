@@ -2938,6 +2938,8 @@ HoennSeek_Text_RobinHomeAfter:
 @ Called from the WARDEN's script (hoenn_safari_classic.inc) after the
 @ POKéBLOCK CASE: ends the talk when a story speaks, returns otherwise.
 HoennSeek_EventScript_WardenStories::
+	setvar VAR_0x8004, HOENN_GARDEN_SEED_SAFARI @ K34: a seed for ERIKA's garden
+	call HoennSeek_EventScript_GardenSeed
 	goto_if_unset FLAG_HOENN_TEETH_DONE, HoennSeek_EventScript_WardenTeeth
 	goto_if_eq VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_NONE, HoennSeek_EventScript_WardenDratiniTell
 	goto_if_eq VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_TOLD, HoennSeek_EventScript_WardenDratiniNight
@@ -4754,6 +4756,168 @@ HoennSeek_Text_LabPod:
 HoennSeek_Text_LabMachine:
 	.string "The screen shows a heartbeat.\n"
 	.string "It's very, very slow.$"
+
+@ ================================================================ ERIKA's garden (line 5d)
+@ K34 ERIKA's garden: after JENNY's CELADON case (the GAME CORNER's back door), ERIKA
+@ stands in the hedged lot east of CELADON. She wants it as a community garden: ten
+@ names on her petition (seven people in CELADON, three in SAFFRON: their own scripts
+@ call HoennSeek_EventScript_GardenSign first) and three seeds (the CELADON florist,
+@ the SAFARI's WARDEN, the granny in CERULEAN's house with the KANGASKHAN). Then the
+@ lot is dug, planted and fenced with flowers (HoennCeladonGarden), with 4 berry trees.
+
+HoennSeek_EventScript_GardenErika::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_GARDEN, HOENN_GARDEN_DONE, HoennSeek_EventScript_GardenErikaDone
+	goto_if_eq VAR_HOENN_STORY_GARDEN, HOENN_GARDEN_ASKED, HoennSeek_EventScript_GardenErikaCount
+	msgbox HoennSeek_Text_GardenErikaAsk, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_GARDEN, HOENN_GARDEN_ASKED
+	release
+	end
+HoennSeek_EventScript_GardenErikaCount:
+	specialvar VAR_RESULT, HoennGardenCounts
+	goto_if_ne VAR_RESULT, HOENN_GARDEN_SIGNS, HoennSeek_EventScript_GardenErikaNotYet
+	goto_if_ne VAR_0x8005, HOENN_GARDEN_SEEDS, HoennSeek_EventScript_GardenErikaNotYet
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_GardenErikaReady, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setvar VAR_HOENN_STORY_GARDEN, HOENN_GARDEN_DONE
+	setberrytree BERRY_TREE_KELPSY_3, ITEM_TO_BERRY(ITEM_ORAN_BERRY), BERRY_STAGE_BERRIES
+	setberrytree BERRY_TREE_QUALOT_3, ITEM_TO_BERRY(ITEM_PECHA_BERRY), BERRY_STAGE_BERRIES
+	setberrytree BERRY_TREE_HONDEW_3, ITEM_TO_BERRY(ITEM_CHERI_BERRY), BERRY_STAGE_BERRIES
+	setberrytree BERRY_TREE_GREPA_3, ITEM_TO_BERRY(ITEM_SITRUS_BERRY), BERRY_STAGE_BERRIES
+	special HoennCeladonGarden @ soil and flowers (the map's ON_LOAD draws them from now on)
+	clearflag FLAG_HOENN_HIDE_GARDEN_TREES
+	addobject LOCALID_GARDEN_TREE_1
+	addobject LOCALID_GARDEN_TREE_2
+	addobject LOCALID_GARDEN_TREE_3
+	addobject LOCALID_GARDEN_TREE_4
+	special DrawWholeMapView
+	playse SE_M_SWEET_SCENT
+	fadescreen FADE_FROM_BLACK
+	msgbox HoennSeek_Text_GardenErikaThanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
+	release
+	end
+HoennSeek_EventScript_GardenErikaNotYet:
+	msgbox HoennSeek_Text_GardenErikaCount, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GardenErikaDone:
+	msgbox HoennSeek_Text_GardenErikaDone, MSGBOX_DEFAULT
+	release
+	end
+
+@ Called first by ten CELADON and SAFFRON NPCs (VAR_0x8004 = which one): ends the
+@ talk with a signature while ERIKA collects names, otherwise returns.
+HoennSeek_EventScript_GardenSign::
+	specialvar VAR_RESULT, HoennGardenSign
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_ErikaGardenReturn
+	lock
+	faceplayer
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	goto_if_eq VAR_RESULT, HOENN_GARDEN_SIGNS, HoennSeek_EventScript_GardenSignLast
+	msgbox HoennSeek_Text_GardenSign, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GardenSignLast:
+	msgbox HoennSeek_Text_GardenSignLast, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ErikaGardenReturn:
+	return
+
+@ Called first by the three seed givers (VAR_0x8004 = HOENN_GARDEN_SEED_*).
+HoennSeek_EventScript_GardenSeed::
+	copyvar VAR_0x8006, VAR_0x8004
+	specialvar VAR_RESULT, HoennGardenSeed
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ErikaGardenReturn
+	lock
+	faceplayer
+	switch VAR_0x8006
+	case HOENN_GARDEN_SEED_FLORIST, HoennSeek_EventScript_GardenSeedFlorist
+	case HOENN_GARDEN_SEED_SAFARI, HoennSeek_EventScript_GardenSeedSafari
+	msgbox HoennSeek_Text_GardenSeedGranny, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_GardenSeedGot
+HoennSeek_EventScript_GardenSeedFlorist:
+	msgbox HoennSeek_Text_GardenSeedFlorist, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_GardenSeedGot
+HoennSeek_EventScript_GardenSeedSafari:
+	msgbox HoennSeek_Text_GardenSeedSafari, MSGBOX_DEFAULT
+HoennSeek_EventScript_GardenSeedGot:
+	specialvar VAR_RESULT, HoennGardenCounts
+	msgbox HoennSeek_Text_GardenSeedGot, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_GardenErikaAsk:
+	.string "ERIKA: Oh, {PLAYER}. JENNY told me\n"
+	.string "about the GAME CORNER's back door.\p"
+	.string "I've had enough of that place.\n"
+	.string "CELADON needs something that grows.\p"
+	.string "This lot could be a garden for\n"
+	.string "everyone. The city wants a petition\l"
+	.string "first: ten names, from people in\l"
+	.string "CELADON and SAFFRON.\p"
+	.string "And seeds. The florist here, the\n"
+	.string "SAFARI's WARDEN and an old lady in\l"
+	.string "CERULEAN all promised me some.\p"
+	.string "Would you gather them for me?$"
+
+HoennSeek_Text_GardenErikaCount:
+	.string "ERIKA: Names on the petition: {STR_VAR_1}\n"
+	.string "of ten. Seeds: {STR_VAR_2} of three.\p"
+	.string "Ask the people of CELADON and\n"
+	.string "SAFFRON. They're kinder than the\l"
+	.string "GAME CORNER makes them look.$"
+
+HoennSeek_Text_GardenErikaReady:
+	.string "ERIKA: Ten names and three seeds!\n"
+	.string "Then let's begin.$"
+
+HoennSeek_Text_GardenErikaThanks:
+	.string "ERIKA: Oh, look at it…\p"
+	.string "ORAN, PECHA, CHERI and SITRUS.\n"
+	.string "Anyone may pick them.\p"
+	.string "Thank you, {PLAYER}. Please take\n"
+	.string "these. A garden should give back.$"
+
+HoennSeek_Text_GardenErikaDone:
+	.string "ERIKA: The berries come back\n"
+	.string "every few days. Help yourself.\p"
+	.string "The children of CELADON come here\n"
+	.string "now, instead of the GAME CORNER.$"
+
+HoennSeek_Text_GardenSign:
+	.string "A garden from ERIKA?\n"
+	.string "Of course I'll sign!\p"
+	.string "That's {STR_VAR_1} of ten names on\n"
+	.string "her petition now.$"
+
+HoennSeek_Text_GardenSignLast:
+	.string "A garden from ERIKA?\n"
+	.string "Of course I'll sign!\p"
+	.string "That makes ten names.\n"
+	.string "Go and tell her!$"
+
+HoennSeek_Text_GardenSeedFlorist:
+	.string "Seeds for ERIKA's garden? Of\n"
+	.string "course! Here, my best ones.$"
+
+HoennSeek_Text_GardenSeedSafari:
+	.string "WARDEN: For ERIKA? Here, take 'em!\n"
+	.string "They grow on any old dirt.$"
+
+HoennSeek_Text_GardenSeedGranny:
+	.string "Seeds for ERIKA? I've grown berries\n"
+	.string "on my windowsill for fifty years.\p"
+	.string "Take some of mine, dear.$"
+
+HoennSeek_Text_GardenSeedGot:
+	.string "You got seeds for ERIKA's garden!\n"
+	.string "That's {STR_VAR_2} of three.$"
 
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its

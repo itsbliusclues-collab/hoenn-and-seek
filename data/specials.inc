@@ -922,5 +922,9 @@ gSpecials::
 	def_special HoennLeadStaysAwake         @ 2.3 K16
 	def_special HoennCinnabarStages         @ 2.3 K4
 	def_special HoennSetupArmoredMewtwo     @ 2.3 K5
+	def_special HoennGardenSign             @ 2.3 K34
+	def_special HoennGardenSeed
+	def_special HoennGardenCounts
+	def_special HoennCeladonGarden
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9

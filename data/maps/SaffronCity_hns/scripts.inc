@@ -21,6 +21,8 @@ SaffronCity_Text_Baoba:
 	.string "see you soon!$"
 
 SaffronCity_EventScript_Lass1A::
+	setvar VAR_0x8004, 7 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCity_EventScript_Lass1B
 	msgbox SaffronCity_Text_Lass1, MSGBOX_NPC
 	end
@@ -34,6 +36,8 @@ SaffronCity_EventScript_Lass2::
 	end
 
 SaffronCity_EventScript_PokefanM::
+	setvar VAR_0x8004, 8 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	goto_if_set FLAG_RETURNED_MACHINE_PART, SaffronCity_EventScript_PokefanM2
 	msgbox SaffronCity_Text_PokefanM, MSGBOX_NPC
 	end
@@ -91,6 +95,8 @@ SaffronCity_EventScript_MagnetTrainSign::
 	end
 
 SaffronCity_EventScript_Elli::
+	setvar VAR_0x8004, 9 @ 2.3 K34: ERIKA's petition
+	call HoennSeek_EventScript_GardenSign
 	msgbox SaffronCity_Text_Elli, MSGBOX_NPC
 	end
 
