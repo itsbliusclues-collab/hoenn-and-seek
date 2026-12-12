@@ -699,3 +699,523 @@ HoennSeek_Text_ShroomishTurned:
 HoennSeek_Text_RingShroomish:
 	.string "Shroo! It's busy standing in its\n"
 	.string "ring in the rain.$"
+
+@ ================================================================= Line H-2
+@ PETALBURG, RUSTBORO, ROUTE 116 and VERDANTURF: H27 the GYM trainer who
+@ wanted to breed, H30 the lost DEVON courier, H31 the class that wouldn't
+@ listen, H32 WANDA's tunnel.
+
+@ ---------------------------------------------------------------- H27
+@ H27 The GYM trainer who wanted to breed: RANDALL (NORMAN's speed room) wants
+@ to quit and breed Pokémon, and is scared to tell NORMAN. Show NORMAN a
+@ Pokémon of yours at max friendship (your lead, GetLeadMonFriendshipScore 6)
+@ and NORMAN lets him go; RANDALL opens a shop in PETALBURG's house 1 that
+@ sells all six POWER items. HoennUpdateStoriesHoenn moves him.
+
+@ RANDALL's GYM script calls this after his battle: returns unless NORMAN's
+@ been beaten (then it ends the talk itself).
+HoennSeek_EventScript_RandallBreeder::
+	goto_if_unset FLAG_HOENN_STAMP_GYM_5, HoennSeek_EventScript_RandallReturn
+	goto_if_set FLAG_HOENN_BREEDER_BLESSED, HoennSeek_EventScript_RandallReturn
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_BREEDER_NORMAN_NEED, HoennSeek_EventScript_RandallNeed
+	goto_if_set FLAG_HOENN_BREEDER_TOLD, HoennSeek_EventScript_RandallWaiting
+	msgbox HoennSeek_Text_RandallConfides, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BREEDER_TOLD
+	release
+	end
+HoennSeek_EventScript_RandallWaiting:
+	msgbox HoennSeek_Text_RandallWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RandallNeed:
+	msgbox HoennSeek_Text_RandallNeed, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RandallReturn:
+	return
+
+@ NORMAN's script calls this after his BADGE gate (he's already locked and
+@ facing you): returns unless RANDALL has asked you.
+HoennSeek_EventScript_NormanBreeder::
+	goto_if_unset FLAG_HOENN_BREEDER_TOLD, HoennSeek_EventScript_RandallReturn
+	goto_if_set FLAG_HOENN_BREEDER_BLESSED, HoennSeek_EventScript_RandallReturn
+	goto_if_unset FLAG_HOENN_STAMP_GYM_5, HoennSeek_EventScript_RandallReturn
+	msgbox HoennSeek_Text_NormanBreederAsk, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetLeadMonFriendshipScore
+	goto_if_eq VAR_RESULT, FRIENDSHIP_MAX, HoennSeek_EventScript_NormanBlesses
+	setflag FLAG_HOENN_BREEDER_NORMAN_NEED
+	msgbox HoennSeek_Text_NormanNotYet, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NormanBlesses:
+	msgbox HoennSeek_Text_NormanBlesses, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BREEDER_BLESSED
+	clearflag FLAG_HOENN_BREEDER_NORMAN_NEED
+	removeobject LOCALID_HOENN_GYM_RANDALL
+	setflag FLAG_HOENN_HIDE_RANDALL_GYM
+	clearflag FLAG_HOENN_HIDE_RANDALL_SHOP
+	release
+	end
+
+@ His shop in PETALBURG's house 1.
+HoennSeek_EventScript_RandallShop::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_RandallShop, MSGBOX_DEFAULT
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart HoennSeek_RandallShop_Items
+	msgbox HoennSeek_Text_RandallShopBye, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+HoennSeek_RandallShop_Items:
+	.2byte ITEM_POWER_WEIGHT
+	.2byte ITEM_POWER_BRACER
+	.2byte ITEM_POWER_BELT
+	.2byte ITEM_POWER_LENS
+	.2byte ITEM_POWER_BAND
+	.2byte ITEM_POWER_ANKLET
+	pokemartlistend
+
+HoennSeek_Text_RandallConfides:
+	.string "Can I tell you something? Keep it\n"
+	.string "down, NORMAN might hear…\p"
+	.string "I don't want to battle anymore.\n"
+	.string "I want to breed Pokémon.\p"
+	.string "Raising them from EGGS, finding\n"
+	.string "out what each one is good at…\l"
+	.string "That's what I love.\p"
+	.string "But NORMAN took me in. How do I\n"
+	.string "tell him I'm quitting?\p"
+	.string "He'd listen to you. Show him a\n"
+	.string "Pokémon that trusts you all the\l"
+	.string "way, and tell him about me.\p"
+	.string "Then he'll know raising Pokémon\n"
+	.string "well is a TRAINER's work too.$"
+
+HoennSeek_Text_RandallWaiting:
+	.string "Have you talked to NORMAN yet?\p"
+	.string "Lead with a Pokémon that loves\n"
+	.string "you completely. Please!$"
+
+HoennSeek_Text_RandallNeed:
+	.string "NORMAN wasn't convinced…\p"
+	.string "It has to be a Pokémon that\n"
+	.string "trusts you all the way. Lead with\l"
+	.string "one like that and try again!$"
+
+HoennSeek_Text_NormanBreederAsk:
+	.string "NORMAN: RANDALL wants to breed\n"
+	.string "Pokémon? And he sent you to\l"
+	.string "tell me?\p"
+	.string "Hm. Then show me your partner.$"
+
+HoennSeek_Text_NormanNotYet:
+	.string "That Pokémon still holds back a\n"
+	.string "little with you.\p"
+	.string "If raising Pokémon is the work\n"
+	.string "he wants, show me what that work\l"
+	.string "looks like. Come back when your\l"
+	.string "partner trusts you completely.$"
+
+HoennSeek_Text_NormanBlesses:
+	.string "NORMAN: …That Pokémon would follow\n"
+	.string "you anywhere. I can see it.\p"
+	.string "Tell RANDALL to come see me\n"
+	.string "himself. He's free to go.\p"
+	.string "A good TRAINER knows when he's\n"
+	.string "found something better to do.$"
+
+HoennSeek_Text_RandallShop:
+	.string "RANDALL: {PLAYER}! NORMAN shook my\n"
+	.string "hand and wished me luck!\p"
+	.string "I'm a breeder now. These help a\n"
+	.string "Pokémon grow the way you want.$"
+
+HoennSeek_Text_RandallShopBye:
+	.string "Raise them well!$"
+
+@ ---------------------------------------------------------------- H30
+@ H30 The lost DEVON courier: an homage to Emerald's opening. A DEVON courier on
+@ ROUTE 116 dropped a package in the tall grass at the route's west end (a bg
+@ event that only works once he's asked). Bring it back: 2 STAR PIECES and a
+@ SCOPE LENS, then he goes back to RUSTBORO (removeobject sets his flag).
+HoennSeek_EventScript_Courier::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_COURIER_PACKAGE, HoennSeek_EventScript_CourierThanks
+	goto_if_set FLAG_HOENN_COURIER_TOLD, HoennSeek_EventScript_CourierWaiting
+	msgbox HoennSeek_Text_CourierLost, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_COURIER_TOLD
+	release
+	end
+HoennSeek_EventScript_CourierWaiting:
+	msgbox HoennSeek_Text_CourierWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CourierThanks:
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	checkitemspace ITEM_SCOPE_LENS
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_CourierThanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_CourierPrototype, MSGBOX_DEFAULT
+	giveitem ITEM_SCOPE_LENS
+	setflag FLAG_HOENN_COURIER_DONE
+	msgbox HoennSeek_Text_CourierBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_COURIER
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ The package, in the grass at the west end.
+HoennSeek_EventScript_CourierPackage::
+	goto_if_unset FLAG_HOENN_COURIER_TOLD, HoennSeek_EventScript_CourierNone
+	goto_if_set FLAG_HOENN_COURIER_PACKAGE, HoennSeek_EventScript_CourierNone
+	lockall
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_CourierFound
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_HOENN_COURIER_PACKAGE
+	releaseall
+HoennSeek_EventScript_CourierNone:
+	end
+
+HoennSeek_Text_CourierLost:
+	.string "Oh no, oh no, oh no…\p"
+	.string "I'm a DEVON courier. I was taking\n"
+	.string "a package to the TUNNELER's house\l"
+	.string "and a ZIGZAGOON jumped out at me.\p"
+	.string "I ran all the way here, and now\n"
+	.string "the package is gone!\p"
+	.string "It must be in the tall grass at\n"
+	.string "the west end, near RUSTBORO.\p"
+	.string "Could you look? I'm not going\n"
+	.string "back in that grass!$"
+
+HoennSeek_Text_CourierWaiting:
+	.string "The tall grass at the west end of\n"
+	.string "the route, near RUSTBORO… It's a\l"
+	.string "box with the DEVON logo on it.$"
+
+HoennSeek_Text_CourierFound:
+	.string "{PLAYER} found a box with the\n"
+	.string "DEVON logo in the grass!$"
+
+HoennSeek_Text_CourierThanks:
+	.string "My package! You found it!\p"
+	.string "It's a prototype TM case. If I'd\n"
+	.string "lost it, MR. STONE would have\l"
+	.string "sent me to sort mail forever.\p"
+	.string "Please, take these for\n"
+	.string "your trouble.$"
+
+HoennSeek_Text_CourierPrototype:
+	.string "And this was in the box too. A\n"
+	.string "spare from the lab. Don't tell\l"
+	.string "anyone it came from me!$"
+
+HoennSeek_Text_CourierBye:
+	.string "Funny… Years ago, a kid got some\n"
+	.string "stolen DEVON GOODS back on this\l"
+	.string "same route. Maybe it's you\l"
+	.string "TRAINERS who keep DEVON running.$"
+
+@ ---------------------------------------------------------------- H31
+@ H31 The class that wouldn't listen: from the anime's "Gonna Rule the School!".
+@ On TUESDAY mornings after her BADGE, ROXANNE teaches at RUSTBORO's TRAINER'S
+@ SCHOOL (her GYM object is hidden meanwhile, HoennUpdateStoriesHoenn). A
+@ show-off student thinks battles are type charts. Battle him leading a
+@ Pokémon his ROCK/GROUND team should beat (HoennLeadWeakToStudent) and win
+@ anyway: an EXPERT BELT. TRAINER_NICOLAS_2 (progress ladder).
+HoennSeek_EventScript_ClassRoxanne::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CLASS_DONE, HoennSeek_EventScript_ClassRoxanneDone
+	msgbox HoennSeek_Text_ClassRoxanne, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CLASS_TOLD
+	specialvar VAR_RESULT, HoennLeadWeakToStudent
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ClassRoxanneGo
+	msgbox HoennSeek_Text_ClassRoxanneLead, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassRoxanneGo:
+	msgbox HoennSeek_Text_ClassRoxanneGo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassRoxanneDone:
+	msgbox HoennSeek_Text_ClassRoxanneBye, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_ClassStudent::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CLASS_DONE, HoennSeek_EventScript_ClassStudentHumbled
+	goto_if_unset FLAG_HOENN_CLASS_TOLD, HoennSeek_EventScript_ClassStudentBrag
+	specialvar VAR_RESULT, HoennLeadWeakToStudent
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ClassStudentScoff
+	checkitemspace ITEM_EXPERT_BELT
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ClassStudentChallenge, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_NICOLAS_2
+	trainerbattle_no_intro TRAINER_NICOLAS_2, HoennSeek_Text_ClassStudentDefeat
+	msgbox HoennSeek_Text_ClassStudentAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_CLASS_ROXANNE, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox HoennSeek_Text_ClassRoxanneThanks, MSGBOX_DEFAULT
+	giveitem ITEM_EXPERT_BELT
+	setflag FLAG_HOENN_CLASS_DONE
+	msgbox HoennSeek_Text_ClassRoxanneBye, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassStudentHumbled:
+	msgbox HoennSeek_Text_ClassStudentHumbled, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassStudentBrag:
+	msgbox HoennSeek_Text_ClassStudentBrag, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ClassStudentScoff:
+	msgbox HoennSeek_Text_ClassStudentScoff, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_ClassRoxanne:
+	.string "ROXANNE: Oh, {PLAYER}! Welcome to\n"
+	.string "my TUESDAY class.\p"
+	.string "One of my students has learned\n"
+	.string "the type chart by heart… and now\l"
+	.string "he thinks that's all a battle is.\p"
+	.string "He uses ROCK and GROUND types.\n"
+	.string "Would you battle him with a\l"
+	.string "Pokémon his chart says will lose?\p"
+	.string "Win anyway, and he'll learn what\n"
+	.string "no chart can teach.$"
+
+HoennSeek_Text_ClassRoxanneLead:
+	.string "Your lead Pokémon isn't weak to\n"
+	.string "ROCK or GROUND moves, though.\p"
+	.string "Put one that is at the front of\n"
+	.string "your party, then talk to him.$"
+
+HoennSeek_Text_ClassRoxanneGo:
+	.string "Your lead is perfect. On paper,\n"
+	.string "it doesn't stand a chance.\p"
+	.string "Go on, talk to him!$"
+
+HoennSeek_Text_ClassStudentBrag:
+	.string "Battles are easy. You just look\n"
+	.string "at the type chart.\p"
+	.string "Super effective wins. Not very\n"
+	.string "effective loses. Done!$"
+
+HoennSeek_Text_ClassStudentScoff:
+	.string "Your lead isn't even weak to my\n"
+	.string "types. That's no test.\p"
+	.string "Bring one the chart says loses,\n"
+	.string "then we'll see.$"
+
+HoennSeek_Text_ClassStudentChallenge:
+	.string "ROXANNE wants me to battle you?\n"
+	.string "With that Pokémon?\p"
+	.string "The chart says I win! This won't\n"
+	.string "take long!$"
+
+HoennSeek_Text_ClassStudentDefeat:
+	.string "But… the chart said…$"
+
+HoennSeek_Text_ClassStudentAfter:
+	.string "How did I lose? The types were\n"
+	.string "on my side!$"
+
+HoennSeek_Text_ClassStudentHumbled:
+	.string "I'm going to write down why I\n"
+	.string "lost. Every single reason.\p"
+	.string "It's a long list. None of it is\n"
+	.string "on the type chart.$"
+
+HoennSeek_Text_ClassRoxanneThanks:
+	.string "ROXANNE: The chart is only where a\n"
+	.string "battle starts. Level, moves,\l"
+	.string "speed, and how well a TRAINER and\l"
+	.string "Pokémon know each other: those\l"
+	.string "are written nowhere.\p"
+	.string "Thank you, {PLAYER}. Here, take\n"
+	.string "this. It suits a TRAINER who\l"
+	.string "plays to strengths.$"
+
+HoennSeek_Text_ClassRoxanneBye:
+	.string "Let's take a short break,\n"
+	.string "everyone. Then I'll have some\l"
+	.string "very good questions for you.$"
+
+@ ---------------------------------------------------------------- H32
+@ H32 WANDA's tunnel: once RUSTURF TUNNEL is open, WANDA's boyfriend (in her
+@ house; he dug the tunnel by hand to reach her) wants to propose, and lost the
+@ ring in the rubble. Three rocks appear in the tunnel's south side; the ring
+@ is under the third, where a WHISMUR naps (talk to it first). A slice of the
+@ wedding cake: a RARE CANDY. (WALLY at the wedding waits for H18.)
+HoennSeek_EventScript_WandasBoyfriend::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_RING_DONE, HoennSeek_EventScript_RingEngaged
+	goto_if_set FLAG_HOENN_RING_FOUND, HoennSeek_EventScript_RingReturn
+	goto_if_set FLAG_HOENN_RING_TOLD, HoennSeek_EventScript_RingWaiting
+	msgbox HoennSeek_Text_RingLost, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RING_TOLD
+	clearflag FLAG_HOENN_HIDE_RING_ROCK_1
+	clearflag FLAG_HOENN_HIDE_RING_ROCK_2
+	clearflag FLAG_HOENN_HIDE_RING_ROCK_3
+	clearflag FLAG_HOENN_HIDE_RING_WHISMUR
+	release
+	end
+HoennSeek_EventScript_RingWaiting:
+	msgbox HoennSeek_Text_RingWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RingReturn:
+	checkitemspace ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_RingReturn, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	setflag FLAG_HOENN_RING_DONE
+	msgbox HoennSeek_Text_RingCake, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RingEngaged:
+	msgbox HoennSeek_Text_RingEngaged, MSGBOX_DEFAULT
+	release
+	end
+
+@ The three rubble rocks (one script; the ring is under rock 3). ROCK SMASH as
+@ in EventScript_RockSmash, without its wild encounter.
+HoennSeek_EventScript_RingRock::
+	goto_if_ne VAR_LAST_TALKED, LOCALID_HOENN_RING_ROCK_3, HoennSeek_EventScript_RingRockSmash
+	goto_if_unset FLAG_HOENN_HIDE_RING_WHISMUR, HoennSeek_EventScript_RingRockNapping
+HoennSeek_EventScript_RingRockSmash:
+	lockall
+	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
+	setfieldeffectargument 0, VAR_RESULT
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	buffermovename STR_VAR_2, MOVE_ROCK_SMASH
+	msgbox Text_WantToSmash, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
+	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
+	closemessage
+	isfollowerfieldmoveuser VAR_0x8004
+	setfieldeffectargument 3, VAR_0x8004
+	dofieldeffect FLDEFF_USE_ROCK_SMASH
+	waitstate
+	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	call_if_eq VAR_0x8004, TRUE, EventScript_FollowerFieldMove
+	applymovement VAR_LAST_TALKED, Movement_SmashRock
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	goto_if_eq VAR_LAST_TALKED, LOCALID_HOENN_RING_ROCK_3, HoennSeek_EventScript_RingFound
+	msgbox HoennSeek_Text_RingGravel, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_RingFound:
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_RingFound
+	waitfanfare
+	waitmessage
+	waitbuttonpress
+	setflag FLAG_HOENN_RING_FOUND
+	releaseall
+	end
+HoennSeek_EventScript_RingRockNapping:
+	msgbox HoennSeek_Text_RingNapping, MSGBOX_SIGN
+	end
+
+@ The WHISMUR napping against the third rock: talk to it and it wanders off.
+HoennSeek_EventScript_RingWhismur::
+	lock
+	faceplayer
+	playmoncry SPECIES_WHISMUR, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_RingWhismurSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_RingWhismur, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_RING_WHISMUR, HoennSeek_Movement_WhismurLeave
+	waitmovement 0
+	removeobject LOCALID_HOENN_RING_WHISMUR
+	release
+	end
+
+HoennSeek_Movement_WhismurLeave:
+	jump_in_place_down
+	walk_right
+	walk_right
+	walk_down
+	step_end
+
+HoennSeek_Text_RingLost:
+	.string "Can you keep a secret?\p"
+	.string "I dug RUSTURF TUNNEL by hand,\n"
+	.string "just to see WANDA every day.\p"
+	.string "Now I'm going to ask her to marry\n"
+	.string "me! I bought a ring and…\p"
+	.string "…and I dropped it in the tunnel.\n"
+	.string "It fell in the rubble by the\l"
+	.string "VERDANTURF end.\p"
+	.string "There are three rocks there. I'd\n"
+	.string "smash them myself, but WANDA\l"
+	.string "would ask what I'm doing!\p"
+	.string "Could you look under them? Please\n"
+	.string "don't tell her!$"
+
+HoennSeek_Text_RingWaiting:
+	.string "Any luck with the ring? The rocks\n"
+	.string "by the VERDANTURF end of the\l"
+	.string "tunnel… Shh, here she comes!$"
+
+HoennSeek_Text_RingReturn:
+	.string "That's it! That's the ring!\p"
+	.string "I can't wait another day.\n"
+	.string "WANDA! Could you turn around?\p"
+	.string "…\p"
+	.string "…\p"
+	.string "She said yes! WANDA said yes!$"
+
+HoennSeek_Text_RingCake:
+	.string "We're having the cake right now.\n"
+	.string "You get the first slice!$"
+
+HoennSeek_Text_RingEngaged:
+	.string "WANDA and I are getting married!\p"
+	.string "Thank you for finding the ring.\n"
+	.string "She still doesn't know it was\l"
+	.string "lost. Let's keep it that way.$"
+
+HoennSeek_Text_RingGravel:
+	.string "Just gravel under this one.$"
+
+HoennSeek_Text_RingFound:
+	.string "{PLAYER} found a ring in the\n"
+	.string "rubble! It's sparkling!$"
+
+HoennSeek_Text_RingNapping:
+	.string "A WHISMUR is napping against the\n"
+	.string "rock. Smashing it now would scare\l"
+	.string "the poor thing.$"
+
+HoennSeek_Text_RingWhismurSound:
+	.string "Whis… WHISMUUUR!$"
+
+HoennSeek_Text_RingWhismur:
+	.string "The WHISMUR woke up with a huge\n"
+	.string "yawn and wandered off.$"

@@ -240,4 +240,33 @@
 #define FLAG_HOENN_SHROOMISH_FOUND      (HOENN_23_HOENN_FLAGS + 0x13) // you've stood in the ring once
 #define FLAG_HOENN_DAILY_SHROOMISH      (HOENN_23_HOENN_DAILY + 0x01) // today's mushroom is picked
 
+// Line H-2 (PETALBURG, RUSTBORO, ROUTE 116 and VERDANTURF)
+
+// H27: the GYM trainer who wanted to breed (RANDALL, NORMAN's GYM; his shop in PETALBURG)
+#define FLAG_HOENN_BREEDER_TOLD         (HOENN_23_HOENN_FLAGS + 0x14) // RANDALL asked you to show NORMAN a Pokémon at max friendship
+#define FLAG_HOENN_BREEDER_NORMAN_NEED  (HOENN_23_HOENN_FLAGS + 0x15) // NORMAN wasn't convinced by your lead
+#define FLAG_HOENN_BREEDER_BLESSED      (HOENN_23_HOENN_FLAGS + 0x16) // NORMAN let him go: he sells the POWER items
+#define FLAG_HOENN_HIDE_RANDALL_GYM     (HOENN_23_HOENN_FLAGS + 0x17) // RANDALL in the GYM's speed room (gone once blessed)
+#define FLAG_HOENN_HIDE_RANDALL_SHOP    (HOENN_23_HOENN_FLAGS + 0x18) // RANDALL in PETALBURG's house 1 (until blessed)
+
+// H30: the lost DEVON courier (ROUTE 116)
+#define FLAG_HOENN_COURIER_TOLD         (HOENN_23_HOENN_FLAGS + 0x19) // he asked you to look for his package
+#define FLAG_HOENN_COURIER_PACKAGE      (HOENN_23_HOENN_FLAGS + 0x1A) // you found it in the west grass
+#define FLAG_HOENN_COURIER_DONE         (HOENN_23_HOENN_FLAGS + 0x1B) // handed back: 2 STAR PIECES, SCOPE LENS
+#define FLAG_HOENN_HIDE_COURIER         (HOENN_23_HOENN_FLAGS + 0x1C) // him (once he's gone back to RUSTBORO)
+
+// H31: the class that wouldn't listen (RUSTBORO's TRAINER'S SCHOOL, TUESDAY mornings)
+#define FLAG_HOENN_HIDE_CLASS           (HOENN_23_HOENN_FLAGS + 0x1D) // ROXANNE and her student (TUESDAY mornings after her BADGE)
+#define FLAG_HOENN_CLASS_TOLD           (HOENN_23_HOENN_FLAGS + 0x1E) // she explained what she wants
+#define FLAG_HOENN_CLASS_DONE           (HOENN_23_HOENN_FLAGS + 0x1F) // you won with a Pokémon his chart says loses: EXPERT BELT
+
+// H32: WANDA's tunnel (WANDA's house, RUSTURF TUNNEL)
+#define FLAG_HOENN_RING_TOLD            (HOENN_23_HOENN_FLAGS + 0x20) // her boyfriend told you he dropped the ring
+#define FLAG_HOENN_RING_FOUND           (HOENN_23_HOENN_FLAGS + 0x21) // under the third rock
+#define FLAG_HOENN_RING_DONE            (HOENN_23_HOENN_FLAGS + 0x22) // given back: a slice of wedding cake (RARE CANDY)
+#define FLAG_HOENN_HIDE_RING_ROCK_1     (HOENN_23_HOENN_FLAGS + 0x23) // the three rubble rocks (smashed = set, by removeobject)
+#define FLAG_HOENN_HIDE_RING_ROCK_2     (HOENN_23_HOENN_FLAGS + 0x24)
+#define FLAG_HOENN_HIDE_RING_ROCK_3     (HOENN_23_HOENN_FLAGS + 0x25)
+#define FLAG_HOENN_HIDE_RING_WHISMUR    (HOENN_23_HOENN_FLAGS + 0x26) // the WHISMUR napping by the third rock
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
