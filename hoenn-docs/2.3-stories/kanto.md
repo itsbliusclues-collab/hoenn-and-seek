@@ -201,6 +201,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** 4 objects on flags, 3 trainer slots (new, appended to `LATE_TRAINERS`), one event call. Teams scaled low on purpose (they're beginners; it's a soft battle).
 - **Decide:** **the kid's gender: follows the player's opposite**, or fixed; **their partner: PIDGEY**.
 - **Needs from you:** nothing.
+- **Built (line 4d, Dec 12):** the kid is **ROBIN** (a name for either gender). ROUTE 1's catch is a watched scene (three throws, the third works). Teams: PIDGEY 30; PIDGEOTTO 34 + RATTATA 32; PIDGEOTTO 38, RATICATE 36 and a NIDORINO/NIDORINA 36. The call comes the day after CERULEAN; the PIDGEOT ending (and the RARE CANDY) is on ROUTE 1, "where it all began", since PALLET's screen has no palette for it.
 
 ### K12. The perennial challenger (M)
 - **Where / who:** a VETERAN-type trainer camping by `Route23_hns` (VICTORY ROAD's gate side); `IndigoPlateau_PokemonCenter_hns`'s guard.

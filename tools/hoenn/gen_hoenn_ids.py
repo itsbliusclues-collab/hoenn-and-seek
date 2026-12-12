@@ -94,6 +94,13 @@ LATE_TRAINERS = [
     "TRAINER_DUSTY_2",
     "TRAINER_DUSTY_3",
     "TRAINER_LOLA_2",
+    # 2.3 stories, Kanto line 4d
+    "TRAINER_LOLA_3",               # K11: ROBIN as a boy: VIRIDIAN, PEWTER, CERULEAN
+    "TRAINER_LOLA_4",
+    "TRAINER_ROSE_4",
+    "TRAINER_RICKY_2",              # K11: ROBIN as a girl: VIRIDIAN, PEWTER, CERULEAN
+    "TRAINER_RICKY_3",
+    "TRAINER_RICKY_4",
 ]
 
 def rd(p):

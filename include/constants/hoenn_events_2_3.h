@@ -177,6 +177,25 @@
 #define FLAG_HOENN_WEEKLY_NUGGET_RESET  (HOENN_23_KANTO_WEEKLY + 0x02) // this SATURDAY's line-up is back (their trainer flags cleared)
 #define FLAG_HOENN_WEEKLY_NUGGET_PRIZE  (HOENN_23_KANTO_WEEKLY + 0x03) // this week's NUGGET is given
 
+// K11: a kid from PALLET (ROBIN; PALLET, ROUTE 1, VIRIDIAN, PEWTER, CERULEAN)
+// ROBIN is the other gender from the player: VAR_OBJ_GFX_ID_D, set by HoennUpdateStories.
+#define FLAG_HOENN_HIDE_ROBIN_PALLET    (HOENN_23_KANTO_FLAGS + 0x51) // ROBIN by OAK's lab (until you say you'll watch)
+#define FLAG_HOENN_HIDE_ROBIN_ROUTE1    (HOENN_23_KANTO_FLAGS + 0x52) // ROBIN and the wild PIDGEY in ROUTE 1's grass
+#define FLAG_HOENN_HIDE_ROBIN_VIRIDIAN  (HOENN_23_KANTO_FLAGS + 0x53) // ROBIN at VIRIDIAN's south road
+#define FLAG_HOENN_HIDE_ROBIN_PEWTER    (HOENN_23_KANTO_FLAGS + 0x54) // ROBIN at PEWTER's GYM door
+#define FLAG_HOENN_HIDE_ROBIN_CERULEAN  (HOENN_23_KANTO_FLAGS + 0x55) // ROBIN by CERULEAN's GYM
+#define FLAG_HOENN_HIDE_ROBIN_PIDGEOT   (HOENN_23_KANTO_FLAGS + 0x56) // ROBIN and their PIDGEOT back on ROUTE 1, at the end
+#define FLAG_HOENN_DAILY_ROBIN          (HOENN_23_KANTO_DAILY + 0x00) // you battled ROBIN in CERULEAN today (the call waits a day)
+#define VAR_HOENN_STORY_ROBIN           (HOENN_23_KANTO_VARS + 0x05)
+#define HOENN_ROBIN_NONE     0
+#define HOENN_ROBIN_MET      1 // ROBIN asked you to watch on ROUTE 1
+#define HOENN_ROBIN_CAUGHT   2 // you watched them catch their PIDGEY
+#define HOENN_ROBIN_VIRIDIAN 3 // battled in VIRIDIAN (1 Pokémon)
+#define HOENN_ROBIN_PEWTER   4 // battled at PEWTER's GYM door (2)
+#define HOENN_ROBIN_CERULEAN 5 // battled in CERULEAN (3, a BADGE); POWER ANKLET, their number
+#define HOENN_ROBIN_CALLED   6 // they called from INDIGO PLATEAU; they're back on ROUTE 1
+#define HOENN_ROBIN_DONE     7 // the RARE CANDY on ROUTE 1
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

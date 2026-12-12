@@ -2498,6 +2498,284 @@ HoennSeek_Text_NuggetRecruiterDone:
 	.string "That's this week's NUGGET.\n"
 	.string "See you next SATURDAY!$"
 
+@ ---------------------------------------------------------------- K11
+@ K11 A kid from PALLET: ROBIN (the other gender from the player; the objects
+@ use VAR_OBJ_GFX_ID_D, set by HoennUpdateStories) wants to be a trainer but
+@ PROF. OAK has no POKéMON left. You watch them catch a PIDGEY on ROUTE 1,
+@ then they're a step ahead of you: VIRIDIAN (a battle, 1 POKéMON), PEWTER's
+@ GYM door (2), CERULEAN (3, a BADGE: POWER ANKLET and their number). The day
+@ after, they call from INDIGO PLATEAU (HoennStoriesDueCall); then they're home
+@ on ROUTE 1 with a PIDGEOT and a RARE CANDY for you. VAR_HOENN_STORY_ROBIN is
+@ HOENN_ROBIN_*. Their teams stay low on purpose: soft battles (Brock, Dec 11).
+HoennSeek_EventScript_RobinPallet::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_RobinMeet, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_RobinMeetNo
+	msgbox HoennSeek_Text_RobinMeetYes, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_ROBIN
+	setflag FLAG_HOENN_HIDE_ROBIN_PALLET
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_MET
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_RobinMeetNo:
+	msgbox HoennSeek_Text_RobinMeetNo, MSGBOX_DEFAULT
+	release
+	end
+
+@ The end: back on ROUTE 1 with their PIDGEOT.
+HoennSeek_EventScript_RobinHome::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_DONE, HoennSeek_EventScript_RobinHomeAfter
+	checkitemspace ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_RobinHome, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_DONE
+	msgbox HoennSeek_Text_RobinHomeGive, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RobinHomeAfter:
+	msgbox HoennSeek_Text_RobinHomeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ROUTE 1: talk to ROBIN or the PIDGEY and you watch the catch.
+HoennSeek_EventScript_RobinRoute1::
+	lock
+	msgbox HoennSeek_Text_RobinWatch, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_ROBIN_R1, Common_Movement_FaceRight
+	waitmovement 0
+	playse SE_BALL_THROW
+	msgbox HoennSeek_Text_RobinThrow1, MSGBOX_DEFAULT
+	playse SE_BALL_OPEN
+	waitse
+	msgbox HoennSeek_Text_RobinBroke1, MSGBOX_DEFAULT
+	playse SE_BALL_THROW
+	msgbox HoennSeek_Text_RobinThrow2, MSGBOX_DEFAULT
+	playse SE_BALL_OPEN
+	waitse
+	msgbox HoennSeek_Text_RobinBroke2, MSGBOX_DEFAULT
+	playse SE_BALL_THROW
+	msgbox HoennSeek_Text_RobinThrow3, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_HOENN_ROBIN_PIDGEY
+	playfanfare MUS_LEVEL_UP
+	msgbox HoennSeek_Text_RobinCaught, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox HoennSeek_Text_RobinCaughtAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_ROBIN_R1
+	setflag FLAG_HOENN_HIDE_ROBIN_ROUTE1
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_CAUGHT
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+@ VIRIDIAN, PEWTER and CERULEAN: one battle each (the girl's slots for a boy
+@ player, the boy's for a girl).
+HoennSeek_EventScript_RobinViridian::
+	lock
+	faceplayer
+	goto_if_ne VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_CAUGHT, HoennSeek_EventScript_RobinViridianAfter
+	msgbox HoennSeek_Text_RobinViridian, MSGBOX_DEFAULT
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, HoennSeek_EventScript_RobinViridianGirl
+	trainerbattle_no_intro TRAINER_LOLA_3, HoennSeek_Text_RobinViridianDefeat
+	goto HoennSeek_EventScript_RobinViridianWon
+HoennSeek_EventScript_RobinViridianGirl:
+	trainerbattle_no_intro TRAINER_RICKY_2, HoennSeek_Text_RobinViridianDefeat
+HoennSeek_EventScript_RobinViridianWon:
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_VIRIDIAN
+HoennSeek_EventScript_RobinViridianAfter:
+	msgbox HoennSeek_Text_RobinViridianAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinPewter::
+	lock
+	faceplayer
+	goto_if_ne VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_VIRIDIAN, HoennSeek_EventScript_RobinPewterAfter
+	msgbox HoennSeek_Text_RobinPewter, MSGBOX_DEFAULT
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, HoennSeek_EventScript_RobinPewterGirl
+	trainerbattle_no_intro TRAINER_LOLA_4, HoennSeek_Text_RobinPewterDefeat
+	goto HoennSeek_EventScript_RobinPewterWon
+HoennSeek_EventScript_RobinPewterGirl:
+	trainerbattle_no_intro TRAINER_RICKY_3, HoennSeek_Text_RobinPewterDefeat
+HoennSeek_EventScript_RobinPewterWon:
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_PEWTER
+HoennSeek_EventScript_RobinPewterAfter:
+	msgbox HoennSeek_Text_RobinPewterAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinCerulean::
+	lock
+	faceplayer
+	goto_if_ne VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_PEWTER, HoennSeek_EventScript_RobinCeruleanAfter
+	checkitemspace ITEM_POWER_ANKLET
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_RobinCerulean, MSGBOX_DEFAULT
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, HoennSeek_EventScript_RobinCeruleanGirl
+	trainerbattle_no_intro TRAINER_ROSE_4, HoennSeek_Text_RobinCeruleanDefeat
+	goto HoennSeek_EventScript_RobinCeruleanWon
+HoennSeek_EventScript_RobinCeruleanGirl:
+	trainerbattle_no_intro TRAINER_RICKY_4, HoennSeek_Text_RobinCeruleanDefeat
+HoennSeek_EventScript_RobinCeruleanWon:
+	msgbox HoennSeek_Text_RobinCeruleanGift, MSGBOX_DEFAULT
+	giveitem ITEM_POWER_ANKLET
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_CERULEAN
+	setflag FLAG_HOENN_DAILY_ROBIN
+	msgbox HoennSeek_Text_RobinCeruleanNumber, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RobinCeruleanAfter:
+	msgbox HoennSeek_Text_RobinCeruleanAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ The POKéGEAR call (HOENN_CALL_ROBIN), the day after CERULEAN.
+HoennSeek_EventScript_CallRobin::
+	setvar VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_CALLED
+	setspeaker HoennSeek_Text_NameRobin
+	pokenavcall HoennSeek_Text_CallRobin
+	goto HoennSeek_EventScript_CallEnd
+
+@ The 2.3 stories' event calls (after 2.2 lane B's, the end of the chain).
+HoennSeek_EventScript_PhoneEventStories::
+	switch VAR_0x8004
+	case HOENN_CALL_ROBIN, HoennSeek_EventScript_CallRobin
+	releaseall @ no call matched: the end of the chain
+	end
+
+HoennSeek_Text_NameRobin::
+	.string "ROBIN$"
+
+HoennSeek_Text_RobinMeet:
+	.string "PROF. OAK gave his last POKéMON\n"
+	.string "away. To kids like you, I bet.\p"
+	.string "That's okay! I'll catch my own.\n"
+	.string "I've got three POKé BALLS!\p"
+	.string "I'm ROBIN. Will you come and\n"
+	.string "watch? It's just on ROUTE 1!$"
+
+HoennSeek_Text_RobinMeetYes:
+	.string "Yes! Meet me in the tall grass\n"
+	.string "just outside town!$"
+
+HoennSeek_Text_RobinMeetNo:
+	.string "Oh. Maybe later, then.\n"
+	.string "I'm not going anywhere. Yet!$"
+
+HoennSeek_Text_RobinWatch:
+	.string "ROBIN: There's one! A PIDGEY!\n"
+	.string "Okay. Okay. Here goes!$"
+
+HoennSeek_Text_RobinThrow1:
+	.string "ROBIN threw a POKé BALL!$"
+
+HoennSeek_Text_RobinBroke1:
+	.string "Aww, it broke free!$"
+
+HoennSeek_Text_RobinThrow2:
+	.string "ROBIN threw another POKé BALL!$"
+
+HoennSeek_Text_RobinBroke2:
+	.string "No! So close!\n"
+	.string "Last one…$"
+
+HoennSeek_Text_RobinThrow3:
+	.string "ROBIN threw the last POKé BALL!$"
+
+HoennSeek_Text_RobinCaught:
+	.string "Gotcha! PIDGEY was caught!$"
+
+HoennSeek_Text_RobinCaughtAfter:
+	.string "I did it! My very first POKéMON!\p"
+	.string "Thanks for watching. Next stop,\n"
+	.string "VIRIDIAN! See you there!$"
+
+HoennSeek_Text_RobinViridian:
+	.string "ROBIN: My PIDGEY's been training\n"
+	.string "all morning. Battle us, please!$"
+
+HoennSeek_Text_RobinViridianDefeat:
+	.string "PIDGEY did its best!$"
+
+HoennSeek_Text_RobinViridianAfter:
+	.string "I'm going through VIRIDIAN FOREST\n"
+	.string "next. PEWTER has a GYM!$"
+
+HoennSeek_Text_RobinPewter:
+	.string "ROBIN: Oh! It's you!\n"
+	.string "I'm about to go into the GYM…\p"
+	.string "Will you battle me first?\n"
+	.string "For practice. I'm a bit nervous.$"
+
+HoennSeek_Text_RobinPewterDefeat:
+	.string "Okay. Okay! I'm ready now.$"
+
+HoennSeek_Text_RobinPewterAfter:
+	.string "BROCK's ONIX is so big. But my\n"
+	.string "PIDGEOTTO is fast. I can do this!$"
+
+HoennSeek_Text_RobinCerulean:
+	.string "ROBIN: Look! My first BADGE!\n"
+	.string "I beat BROCK on my third try!\p"
+	.string "I've got three POKéMON now.\n"
+	.string "Let's battle, for real this time!$"
+
+HoennSeek_Text_RobinCeruleanDefeat:
+	.string "Still not as good as you!$"
+
+HoennSeek_Text_RobinCeruleanGift:
+	.string "My mom said to give you this\n"
+	.string "for helping me get started.$"
+
+HoennSeek_Text_RobinCeruleanNumber:
+	.string "Let's swap POKéGEAR numbers!\n"
+	.string "I'll call when I get to the LEAGUE.\p"
+	.string "That's going to take a while,\n"
+	.string "isn't it? Bye!$"
+
+HoennSeek_Text_RobinCeruleanAfter:
+	.string "MISTY next! Then the LEAGUE,\n"
+	.string "someday. I'll call you!$"
+
+HoennSeek_Text_CallRobin:
+	.string "Hi! It's ROBIN, from PALLET!\p"
+	.string "Guess where I am? INDIGO PLATEAU!\n"
+	.string "I didn't get in. Not yet!\p"
+	.string "But I got here. My PIDGEY's a\n"
+	.string "PIDGEOT now!\p"
+	.string "I'm going home to train. Come see\n"
+	.string "us on ROUTE 1, where it started.\l"
+	.string "I've got something for you!$"
+
+HoennSeek_Text_RobinHome:
+	.string "ROBIN: You came! Meet PIDGEOT!\n"
+	.string "Remember that tiny PIDGEY?\p"
+	.string "I wanted to say thanks for\n"
+	.string "watching that day. Here!$"
+
+HoennSeek_Text_RobinHomeGive:
+	.string "PROF. OAK says I can help out at\n"
+	.string "the lab while I train.\p"
+	.string "One day I'll be the kid from PALLET\n"
+	.string "everyone talks about. You'll see!$"
+
+HoennSeek_Text_RobinHomeAfter:
+	.string "PIDGEOT and I train here every\n"
+	.string "day. This is where it all began!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

@@ -20,7 +20,8 @@
 // Kanto line 2 (LAVENDER): K8 a home for everyone, K9 the CUBONE who waited,
 // K10 the ghost of the waiting maiden.
 // Kanto line 4 (routes and side towns): K14 lost in DIGLETT'S CAVE, K13 off the
-// rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion.
+// rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger, K31 the NUGGET BRIDGE reunion,
+// K11 a kid from PALLET.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -35,6 +36,9 @@
 #include "constants/species.h"
 #include "constants/opponents.h"
 #include "constants/hoenn_events_2_3.h"
+#include "constants/hoenn_phone.h"
+#include "constants/event_objects.h"
+#include "constants/map_groups.h"
 
 #if IS_HNS
 
@@ -61,6 +65,8 @@
 #define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
 #define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
+// K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
+// low levels too: a beginner's soft battles.
 
 // Story trainers follow the progress ladder (the cap you'd have with LEVEL CAP
 // on), never below their own levels, like OFFICER JENNY's grunts.
@@ -205,6 +211,40 @@ static void UpdateNuggetBridge(void)
     FlagSetTo(FLAG_HOENN_HIDE_NUGGET_FIVE, !saturday || GetTimeOfDay() == TIME_EVENING || IsNight());
 }
 
+// K11: ROBIN, the kid from PALLET, is a step ahead of you: PALLET (before it
+// starts), ROUTE 1's grass, VIRIDIAN, PEWTER's GYM door, CERULEAN, then back
+// on ROUTE 1 with a PIDGEOT once they've called from INDIGO PLATEAU (Brock:
+// "see them in the overworld afterwards with a PIDGEOT"; ROUTE 1, not PALLET,
+// whose screen has no palette left for the PIDGEOT). They're
+// the other gender from the player (VAR_OBJ_GFX_ID_D, only set on their maps:
+// secret bases use it too).
+static void UpdateRobin(void)
+{
+    u16 robin = VarGet(VAR_HOENN_STORY_ROBIN);
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (map == MAP_PALLET_TOWN_HNS || map == MAP_ROUTE1_HNS || map == MAP_VIRIDIAN_CITY_HNS
+     || map == MAP_PEWTER_CITY_HNS || map == MAP_CERULEAN_CITY_HNS)
+        VarSet(VAR_OBJ_GFX_ID_D, gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_LASS : OBJ_EVENT_GFX_YOUNGSTER);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PALLET, robin != HOENN_ROBIN_NONE);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_ROUTE1, robin != HOENN_ROBIN_MET);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_VIRIDIAN, robin != HOENN_ROBIN_CAUGHT);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PEWTER, robin != HOENN_ROBIN_VIRIDIAN);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_CERULEAN, robin != HOENN_ROBIN_PEWTER);
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PIDGEOT, robin < HOENN_ROBIN_CALLED);
+}
+
+// The 2.3 stories' POKéGEAR calls: the last link of the event-call chain
+// (after Hoenn22LaneBDueCall). K11: ROBIN calls from INDIGO PLATEAU the day
+// after your CERULEAN battle, once you've left CERULEAN.
+u16 HoennStoriesDueCall(void)
+{
+    if (VarGet(VAR_HOENN_STORY_ROBIN) == HOENN_ROBIN_CERULEAN && !FlagGet(FLAG_HOENN_DAILY_ROBIN)
+     && ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum) != MAP_CERULEAN_CITY_HNS)
+        return HOENN_CALL_ROBIN;
+    return HOENN_CALL_NONE;
+}
+
 void HoennUpdateStories(void)
 {
     u16 eevee = VarGet(VAR_HOENN_STORY_EEVEE);
@@ -244,6 +284,7 @@ void HoennUpdateStories(void)
 
     UpdateGordon();
     UpdateNuggetBridge();
+    UpdateRobin();
 }
 
 // TRUE once all four K22 students have lost to you.

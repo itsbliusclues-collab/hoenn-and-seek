@@ -120,4 +120,9 @@
 #define HOENN_CALL_22_LANE_B_LAST  199
 // (2.2 lane B's calls)
 
+// ---- Hoenn & Seek 2.3 stories (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc) ----
+#define HOENN_CALL_23_STORIES_FIRST 200
+#define HOENN_CALL_23_STORIES_LAST  229
+#define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
+
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

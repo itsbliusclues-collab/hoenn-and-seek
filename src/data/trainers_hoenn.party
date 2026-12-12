@@ -7373,3 +7373,153 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Punch
 - Bulk Up
 
+=== TRAINER_LOLA_3 ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 30
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+=== TRAINER_LOLA_4 ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 34
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Gust
+
+Rattata
+Level: 32
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Tail Whip
+
+=== TRAINER_ROSE_4 ===
+Name: ROBIN
+Class: Youngster Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Feather Dance
+
+Raticate
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Focus Energy
+
+Nidorino
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Kick
+- Poison Sting
+- Horn Attack
+- Fury Attack
+
+=== TRAINER_RICKY_2 ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgey
+Level: 30
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Gust
+- Quick Attack
+- Sand Attack
+- Tackle
+
+=== TRAINER_RICKY_3 ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 34
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Sand Attack
+- Gust
+
+Rattata
+Level: 32
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Tail Whip
+
+=== TRAINER_RICKY_4 ===
+Name: ROBIN
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Basic Trainer
+
+Pidgeotto
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wing Attack
+- Quick Attack
+- Twister
+- Feather Dance
+
+Raticate
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Hyper Fang
+- Quick Attack
+- Bite
+- Focus Energy
+
+Nidorina
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Kick
+- Poison Sting
+- Bite
+- Fury Swipes
+

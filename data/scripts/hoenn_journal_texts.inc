@@ -1621,6 +1621,36 @@ HoennSeek_Text_JournalNuggetReunionWhen::
 HoennSeek_Text_JournalNuggetReunionStep1::
 	.string "On SATURDAYS the NUGGET BRIDGE\nfive line up on ROUTE 24. Beat all\lfive, then see the man at the end.$"
 
+HoennSeek_Text_JournalPalletKidHint::
+	.string "Kid by OAK's lab?$"
+
+HoennSeek_Text_JournalPalletKidTitle::
+	.string "Kid from PALLET$"
+
+HoennSeek_Text_JournalPalletKidRumor::
+	.string "A kid in PALLET TOWN wants to be a\ntrainer, but PROF. OAK has given\lall his POKéMON away.$"
+
+HoennSeek_Text_JournalPalletKidFoundText::
+	.string "ROBIN caught a PIDGEY on ROUTE 1\nand made it all the way to INDIGO\lPLATEAU. Now they train on ROUTE 1\lwith their PIDGEOT.$"
+
+HoennSeek_Text_JournalPalletKidStep1::
+	.string "ROBIN, a kid from PALLET with no\nPOKéMON, wants me to watch them\lcatch one in ROUTE 1's tall grass.$"
+
+HoennSeek_Text_JournalPalletKidStep2::
+	.string "ROBIN caught a PIDGEY on the third\ntry! They ran off to VIRIDIAN.$"
+
+HoennSeek_Text_JournalPalletKidStep3::
+	.string "ROBIN is on their way. Last seen:\nVIRIDIAN, heading for\lPEWTER's GYM.$"
+
+HoennSeek_Text_JournalPalletKidStep4::
+	.string "ROBIN is on their way. Last seen:\nPEWTER's GYM, heading\lfor CERULEAN.$"
+
+HoennSeek_Text_JournalPalletKidStep5::
+	.string "ROBIN has a BADGE now. They'll\ncall when they reach the LEAGUE.$"
+
+HoennSeek_Text_JournalPalletKidStep6::
+	.string "ROBIN made it to INDIGO PLATEAU!\nThey're back on ROUTE 1 with\lsomething for me.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

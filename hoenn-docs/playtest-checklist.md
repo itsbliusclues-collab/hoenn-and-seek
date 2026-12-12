@@ -1289,3 +1289,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4c: routes, third batch (Dec 12; `2.3-stories/kanto.md` K31)
 
 - [ ] **The NUGGET BRIDGE reunion (K31):** on SATURDAY mornings and days, five trainers stand on ROUTE 24's bridge (CALE, ALI, TIMMY, RELI, SHANE). Beat all five, then talk to the man at the north end: a NUGGET, once a week. Next SATURDAY they're all back for a rematch; they've gone home by evening.
+
+## 2.3 stories, Kanto line 4d: routes, fourth batch (Dec 12; `2.3-stories/kanto.md` K11)
+
+- [ ] **A kid from PALLET (K11):** ROBIN (the other gender from you) stands by OAK's lab. Say YES, then talk to them in ROUTE 1's grass: three throws, a PIDGEY. Battle them in VIRIDIAN (south road), at PEWTER's GYM door and by CERULEAN's GYM (POWER ANKLET). The next day, away from CERULEAN, they call from INDIGO PLATEAU; then they're on ROUTE 1 with a PIDGEOT and a RARE CANDY. The journal entry "Kid from PALLET" follows each step.
