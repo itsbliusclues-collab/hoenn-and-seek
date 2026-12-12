@@ -1315,3 +1315,12 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
 
 - [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.
+
+## ROBIN's training (Dec 12, Bryan; CLAUDE.md "ROBIN's training")
+- [ ] After beating ROBIN in CERULEAN, ROBIN, DREW and ELLE are in the yard in front of ROUTE 22's LEAGUE gate; the walk from the fence gap to the gate is still open.
+- [ ] The tag battle: pick three, ROBIN brings three (PIDGEOTTO, RATICATE, NIDORINO or NIDORINA); DREW and ELLE are about ROBIN's level, so ROBIN's Pokémon stay in the fight.
+- [ ] Once a day: a second talk the same day says ROBIN's team is worn out.
+- [ ] After the second win, PIDGEOTTO evolves (cry, fanfare) and ROBIN gives a SHARP BEAK; the third battle has PIDGEOT.
+- [ ] After the third, the yard is empty; the INDIGO call comes the next day away from ROUTE 22, then ROBIN is home on ROUTE 1 with PIDGEOT.
+- [ ] The journal's "Kid from PALLET" counts the sessions.
+

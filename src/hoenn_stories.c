@@ -65,6 +65,8 @@
 #define HOENN_STORY_TRAINER_NUGGET_3      TRAINER_DUSTY_2
 #define HOENN_STORY_TRAINER_NUGGET_4      TRAINER_DUSTY_3
 #define HOENN_STORY_TRAINER_NUGGET_5      TRAINER_LOLA_2
+#define HOENN_STORY_TRAINER_SPAR_1        TRAINER_JESSICA_2  // K11: DREW and ELLE, ROBIN's sparring
+#define HOENN_STORY_TRAINER_SPAR_2        TRAINER_WINSTON_2  // partners on ROUTE 22 (at ROBIN's level)
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -88,6 +90,8 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NUGGET_3,
     HOENN_STORY_TRAINER_NUGGET_4,
     HOENN_STORY_TRAINER_NUGGET_5,
+    HOENN_STORY_TRAINER_SPAR_1,          // K11 (HoennRobinSparAce: ROBIN's level, not yours)
+    HOENN_STORY_TRAINER_SPAR_2,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -100,13 +104,54 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
     return FALSE;
 }
 
+// K11's training (Bryan, Dec 12: "the kid should be weak... double battles with
+// him to help train him"): after CERULEAN, ROBIN trains by the LEAGUE gate on
+// ROUTE 22 in tag battles, you and ROBIN against two LEAGUE hopefuls. The
+// hopefuls are pitched at ROBIN's level, not yours, so ROBIN's Pokémon can keep
+// up while yours carry the fight. Each session won adds 3 levels to ROBIN's team
+// (Lv 38 in CERULEAN: 38, 41, 44 across the three sessions, never past 45), and
+// the PIDGEOTTO is a PIDGEOT from the third.
+#define ROBIN_ACE_IN_FILE    38 // ROBIN's PIDGEOTTO in CERULEAN and in the partner file
+#define ROBIN_LEVELS_PER_SESSION 3
+#define ROBIN_LEVEL_CAP      45
+#define ROBIN_EVOLVES_AFTER  2  // sessions won before the PIDGEOTTO evolves
+
+static s32 RobinLevelBonus(void)
+{
+    s32 bonus = (s32)VarGet(VAR_HOENN_ROBIN_TRAINED) * ROBIN_LEVELS_PER_SESSION;
+
+    if (ROBIN_ACE_IN_FILE + bonus > ROBIN_LEVEL_CAP)
+        bonus = ROBIN_LEVEL_CAP - ROBIN_ACE_IN_FILE;
+    return bonus;
+}
+
+// The hopefuls' ace is ROBIN's ace today (their own gaps kept); 0 = not a hopeful.
+s32 HoennRobinSparAce(const struct Trainer *trainer)
+{
+    if (GetTrainerStructFromId(HOENN_STORY_TRAINER_SPAR_1) != trainer
+     && GetTrainerStructFromId(HOENN_STORY_TRAINER_SPAR_2) != trainer)
+        return 0;
+    return ROBIN_ACE_IN_FILE + RobinLevelBonus();
+}
+
+u16 HoennPartnerMonSpecies(u16 partnerId, u16 species)
+{
+    if ((partnerId == PARTNER_ROBIN_BOY || partnerId == PARTNER_ROBIN_GIRL)
+     && species == SPECIES_PIDGEOTTO && VarGet(VAR_HOENN_ROBIN_TRAINED) >= ROBIN_EVOLVES_AFTER)
+        return SPECIES_PIDGEOT;
+    return species;
+}
+
 // A story partner's Pokémon (K17's youngest brother): the progress ace minus
-// the gap his party file gives below its strongest (his EEVEE, Lv 50).
+// the gap his party file gives below its strongest (his EEVEE, Lv 50). ROBIN's
+// grow with training instead (above).
 #define PARTNER_EEVEE_ACE_IN_FILE 50
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
 {
     s32 scaled;
 
+    if (partnerId == PARTNER_ROBIN_BOY || partnerId == PARTNER_ROBIN_GIRL)
+        return level + RobinLevelBonus();
     if (partnerId != PARTNER_EEVEE_BROTHER)
         return level;
     scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 2 - (PARTNER_EEVEE_ACE_IN_FILE - (s32)level);
@@ -225,7 +270,7 @@ static void UpdateRobin(void)
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
 
     if (map == MAP_PALLET_TOWN_HNS || map == MAP_ROUTE1_HNS || map == MAP_VIRIDIAN_CITY_HNS
-     || map == MAP_PEWTER_CITY_HNS || map == MAP_CERULEAN_CITY_HNS)
+     || map == MAP_PEWTER_CITY_HNS || map == MAP_CERULEAN_CITY_HNS || map == MAP_ROUTE22_HNS)
         VarSet(VAR_OBJ_GFX_ID_D, gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_LASS : OBJ_EVENT_GFX_YOUNGSTER);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PALLET, robin != HOENN_ROBIN_NONE);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_ROUTE1, robin != HOENN_ROBIN_MET);
@@ -233,15 +278,20 @@ static void UpdateRobin(void)
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PEWTER, robin != HOENN_ROBIN_VIRIDIAN);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_CERULEAN, robin != HOENN_ROBIN_PEWTER);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PIDGEOT, robin < HOENN_ROBIN_CALLED);
+    // Training by the LEAGUE gate: from CERULEAN until the third session is won.
+    FlagSetTo(FLAG_HOENN_HIDE_ROBIN_ROUTE22, robin != HOENN_ROBIN_CERULEAN
+                                          || VarGet(VAR_HOENN_ROBIN_TRAINED) >= HOENN_ROBIN_SESSIONS);
 }
 
 // The 2.3 stories' POKéGEAR calls: the last link of the event-call chain
 // (after Hoenn22LaneBDueCall). K11: ROBIN calls from INDIGO PLATEAU the day
-// after your CERULEAN battle, once you've left CERULEAN.
+// after your third training session (the last session sets the daily flag),
+// once you've left ROUTE 22.
 u16 HoennStoriesDueCall(void)
 {
     if (VarGet(VAR_HOENN_STORY_ROBIN) == HOENN_ROBIN_CERULEAN && !FlagGet(FLAG_HOENN_DAILY_ROBIN)
-     && ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum) != MAP_CERULEAN_CITY_HNS)
+     && VarGet(VAR_HOENN_ROBIN_TRAINED) >= HOENN_ROBIN_SESSIONS
+     && ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum) != MAP_ROUTE22_HNS)
         return HOENN_CALL_ROBIN;
     return HOENN_CALL_NONE;
 }

@@ -101,6 +101,9 @@ LATE_TRAINERS = [
     "TRAINER_RICKY_2",              # K11: ROBIN as a girl: VIRIDIAN, PEWTER, CERULEAN
     "TRAINER_RICKY_3",
     "TRAINER_RICKY_4",
+    # ROBIN's training (Dec 12)
+    "TRAINER_JESSICA_2",            # K11: DREW, a LEAGUE hopeful on ROUTE 22
+    "TRAINER_WINSTON_2",            # K11: ELLE, his training partner
 ]
 
 def rd(p):

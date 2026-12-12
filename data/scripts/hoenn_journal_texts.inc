@@ -1673,9 +1673,15 @@ HoennSeek_Text_JournalPalletKidStep4::
 	.string "ROBIN is on their way. Last seen:\nPEWTER's GYM, heading\lfor CERULEAN.$"
 
 HoennSeek_Text_JournalPalletKidStep5::
-	.string "ROBIN has a BADGE now. They'll\ncall when they reach the LEAGUE.$"
+	.string "ROBIN has a BADGE now! They're\ntraining by the LEAGUE gate on\lROUTE 22 and want my help.$"
 
 HoennSeek_Text_JournalPalletKidStep6::
+	.string "ROBIN and I have trained together\non ROUTE 22: {STR_VAR_1} of 3\lsessions. Once a day.$"
+
+HoennSeek_Text_JournalPalletKidStep7::
+	.string "ROBIN is ready for VICTORY ROAD.\nThey'll call when they reach\lthe LEAGUE.$"
+
+HoennSeek_Text_JournalPalletKidStep8::
 	.string "ROBIN made it to INDIGO PLATEAU!\nThey're back on ROUTE 1 with\lsomething for me.$"
 
 HoennSeek_Text_JournalLetterUnsentHint::

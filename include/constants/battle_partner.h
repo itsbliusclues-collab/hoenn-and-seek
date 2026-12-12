@@ -10,7 +10,9 @@
 #define PARTNER_SILVER_FERALIGATR_HNS 5
 #define PARTNER_DUMMY 6
 #define PARTNER_EEVEE_BROTHER 7 // Hoenn & Seek 2.3 K17: the youngest EEVEE brother (src/hoenn_stories.c scales him)
-#define PARTNER_COUNT 8
+#define PARTNER_ROBIN_BOY 8  // Hoenn & Seek 2.3 K11: ROBIN as a boy (a girl player), training on ROUTE 22
+#define PARTNER_ROBIN_GIRL 9 // ROBIN as a girl (a boy player)
+#define PARTNER_COUNT 10
 //Tests need PARTNER_COUNT to be at least 3 so we add a dummy partner
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

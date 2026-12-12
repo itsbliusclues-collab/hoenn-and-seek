@@ -7523,3 +7523,70 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Bite
 - Fury Swipes
 
+=== TRAINER_JESSICA_2 ===
+Name: DREW
+Class: Camper Hns
+Pic: Camper
+Gender: Male
+Music: Hg Boy 1
+Double Battle: No
+AI: Basic Trainer
+
+Sandslash
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Slash
+- Rapid Spin
+- Fury Swipes
+- Sand Attack
+
+Primeape
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Karate Chop
+- Low Kick
+- Fury Swipes
+- Leer
+
+Arcanine
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Fang
+- Take Down
+- Bite
+- Roar
+
+=== TRAINER_WINSTON_2 ===
+Name: ELLE
+Class: Picnicker Hns
+Pic: Picnicker
+Gender: Female
+Music: Hg Girl 1
+Items: Full Restore
+Double Battle: No
+AI: Basic Trainer
+
+Clefairy
+Level: 36
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Double Slap
+- Sing
+- Minimize
+- Metronome
+
+Butterfree
+Level: 37
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Confusion
+- Sleep Powder
+- Gust
+- Supersonic
+
+Rapidash
+Level: 38
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Stomp
+- Fire Spin
+- Take Down
+- Agility
+
