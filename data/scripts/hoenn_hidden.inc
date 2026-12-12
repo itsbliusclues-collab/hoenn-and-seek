@@ -642,7 +642,7 @@ HoennSeek_Text_OrchardTreeBare:
 
 HoennSeek_Text_OrchardTreeLater:
 	.string "The fruit is still up in the\n"
-	.string "branches. It falls in the morning,\p"
+	.string "branches. It falls in the morning,\l"
 	.string "when the first sun warms it.$"
 
 HoennSeek_Text_MirrorPool:
@@ -684,7 +684,7 @@ HoennSeek_Text_FeudTurn:
 
 HoennSeek_Text_FeudAfter:
 	.string "The rivals slipped off into the\n"
-	.string "dark. Same island next Sunday?$"
+	.string "dark. Same island next SUNDAY?$"
 
 HoennSeek_Text_CallTropius:
 	.string "{PLAYER}! It's BRENDAN!\p"
@@ -710,7 +710,7 @@ HoennSeek_Text_CallFeud:
 	.string "from the METEOR FALLS side.\p"
 	.string "They told Dad a ZANGOOSE and a\n"
 	.string "SEVIPER fight on the lake island\l"
-	.string "every Sunday night.\p"
+	.string "every SUNDAY night.\p"
 	.string "And you jumped right into the\n"
 	.string "middle of their fight!\p"
 	.string "Those two have hated each other\n"
@@ -2243,8 +2243,7 @@ HoennSeek_Text_ChimeFades:
 
 HoennSeek_Text_ChimeTowerGone:
 	.string "The sand hums back faintly, but\n"
-	.string "nothing rises from the dunes\l"
-	.string "any more.$"
+	.string "nothing rises from the dunes now.$"
 
 HoennSeek_Text_ChimeTowerStands:
 	.string "The MIRAGE TOWER shimmers in\n"
@@ -2717,13 +2716,13 @@ HoennSeek_Text_PearlBedShut:
 HoennSeek_Text_CallTrenchDoor:
 	.string "{PLAYER}! It's MAY!\p"
 	.string "That diver from MOSSDEEP came by\n"
-	.string "the lab again. He talks to PROF.\l"
-	.string "BIRCH about everything he sees!\p"
+	.string "PROF. BIRCH's lab again. He tells\l"
+	.string "the PROF everything he sees!\p"
 	.string "He says the big POKéMON in the\n"
 	.string "ROUTE 124 trench are all gone,\l"
 	.string "and the seabed shook last night.\p"
 	.string "You caught all three, didn't you?\n"
-	.string "Brendan owes me a lunch. Bye!$"
+	.string "BRENDAN owes me a lunch. Bye!$"
 
 @ =============================================================================
 @ Part 26a: Ice chamber A (ShoalCave_LowTideIceRoom, ShoalCave_IceChamber_hoenn)
@@ -3048,13 +3047,13 @@ HoennSeek_Text_IceFeatherGot:
 HoennSeek_Text_CallFrostFeather:
 	.string "Hi, {PLAYER}! It's MAY.\p"
 	.string "The SHELL BELL man from SHOAL\n"
-	.string "CAVE was at the lab again.\p"
+	.string "CAVE was at PROF. BIRCH's lab again.\p"
 	.string "He says you went down to the ice\n"
 	.string "at night and came back with a\l"
 	.string "blue feather that won't melt!\p"
-	.string "The PROF thinks it's ARTICUNO's.\n"
+	.string "PROF. BIRCH thinks it's ARTICUNO's.\n"
 	.string "It flew over our sea years ago.\p"
-	.string "BILL in CERULEAN collects stories\n"
+	.string "BILL in GOLDENROD collects stories\n"
 	.string "about the legendary birds.\l"
 	.string "He'd love to hear about this!\p"
 	.string "Keep it safe, okay? Bye!$"

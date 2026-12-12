@@ -68,7 +68,7 @@ static const struct HoennFestival sFestivals[HOENN_FESTIVAL_COUNT] =
         .byNight = TRUE,
         .hideFlag = FLAG_HOENN_FESTIVAL_HIDE_DANCE,
         .heardFlag = FLAG_HOENN_HEARD_FESTIVAL_DANCE,
-        .radioLine = COMPOUND_STRING("ECRUTEAK dances from 6 PM!"),
+        .radioLine = COMPOUND_STRING("ECRUTEAK dances this evening!"),
     },
     [HOENN_FESTIVAL_LANTERNS] =
     {
@@ -85,7 +85,7 @@ static const struct HoennFestival sFestivals[HOENN_FESTIVAL_COUNT] =
         .times = TIMES(TIME_MORNING),
         .hideFlag = FLAG_HOENN_FESTIVAL_HIDE_FISH,
         .heardFlag = FLAG_HOENN_HEARD_FESTIVAL_FISH,
-        .radioLine = COMPOUND_STRING("SLATEPORT fish, 6 to 10 AM!"),
+        .radioLine = COMPOUND_STRING("SLATEPORT fish this morning!"),
     },
 };
 

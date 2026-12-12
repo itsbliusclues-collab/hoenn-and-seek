@@ -182,7 +182,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever ALAKAZAM goes, the little ones go too."
+      "line": "The ABRA follow KADABRA, teleporting to keep up. ALAKAZAM watches."
     },
     {
       "key": "GRIMER_GASTLY_MUK",
@@ -209,7 +209,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "MUK keeps looking back to check nobody's been left behind."
+      "line": "GRIMER oozes after MUK. The smell is something else."
     },
     {
       "key": "GRIMER_GASTLY_HAUNTER",
@@ -245,7 +245,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with GENGAR in front."
+      "line": "The GASTLY float after HAUNTER. GENGAR grins from the shadows."
     },
     {
       "key": "DROWZEE_DUSKULL_HYPNO",
@@ -272,7 +272,7 @@
           "behaviour": "follow"
         }
       ],
-      "line": "HYPNO leads the way. The little ones do their best to keep up."
+      "line": "DROWZEE follows HYPNO. Don't look at the coin."
     },
     {
       "key": "DROWZEE_DUSKULL_DUSCLOPS",
@@ -308,7 +308,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "Wherever DUSKNOIR goes, the little ones go too."
+      "line": "The DUSKULL drift after DUSCLOPS. DUSKNOIR watches from the dark."
     },
     {
       "key": "NATU_MURKROW_NATU",
@@ -357,7 +357,7 @@
           4
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "NATU and the XATU hop from perch to perch, staring at nothing."
     },
     {
       "key": "NATU_MURKROW_MURKROW",
@@ -411,7 +411,7 @@
           8
         ]
       ],
-      "line": "HONCHKROW watches from up high, ready to take off."
+      "line": "The MURKROW flap from ledge to ledge. The HONCHKROW watch over them."
     },
     {
       "key": "MISDREAVUS_SHUPPET_MISMAGIUS",
@@ -442,7 +442,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "MISMAGIUS keeps looking back to check nobody's been left behind."
+      "line": "MISDREAVUS follows MISMAGIUS, whispering."
     },
     {
       "key": "MISDREAVUS_SHUPPET_BANETTE",
@@ -474,7 +474,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with BANETTE in front."
+      "line": "The SHUPPET float after BANETTE, looking for a grudge to nibble."
     },
     {
       "key": "UNOWN_SMEARGLE_CHINGLING_UNOWN",
@@ -497,7 +497,7 @@
           "count": 3
         }
       ],
-      "line": "UNOWN pads about, curious about everything."
+      "line": "The UNOWN drift past the old walls, as if they're reading them."
     },
     {
       "key": "UNOWN_SMEARGLE_CHINGLING_SMEARGLE",
@@ -519,7 +519,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "SMEARGLE is nibbling at the grass, quite at ease."
+      "line": "SMEARGLE is painting the ruins, one stroke at a time."
     },
     {
       "key": "UNOWN_SMEARGLE_CHINGLING_CHIMECHO",
@@ -547,7 +547,7 @@
           "count": 2
         }
       ],
-      "line": "CHIMECHO leads the way. The little ones do their best to keep up."
+      "line": "The CHINGLING jingle along behind CHIMECHO."
     },
     {
       "key": "REGI_TRIO_REGIROCK",
@@ -591,7 +591,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "REGICE is snoring softly."
+      "line": "REGICE sleeps, still as ice. The air around it is freezing."
     },
     {
       "key": "REGI_TRIO_REGISTEEL",
@@ -613,7 +613,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "REGISTEEL is fast asleep. Best not to wake it."
+      "line": "REGISTEEL is fast asleep. Its body is cold to the touch."
     },
     {
       "key": "REGIGIGAS",
@@ -635,7 +635,7 @@
           "behaviour": "doze"
         }
       ],
-      "line": "REGIGIGAS is snoring softly."
+      "line": "REGIGIGAS is asleep. Even so, the ground hums under it."
     }
   ]
 }

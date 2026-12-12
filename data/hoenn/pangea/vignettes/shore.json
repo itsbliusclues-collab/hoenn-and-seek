@@ -179,7 +179,7 @@
           "water": true
         }
       ],
-      "line": "BLASTOISE swims round and round without a care."
+      "line": "SQUIRTLE, WARTORTLE and BLASTOISE swim round and round without a care."
     },
     {
       "key": "SQUIRTLE_TENTACOOL_TENTACOOL",
@@ -207,7 +207,7 @@
           "count": 2
         }
       ],
-      "line": "Splash! Splash! TENTACRUEL is having a great time."
+      "line": "Splash! Splash! The TENTACOOL and TENTACRUEL bob in the waves."
     },
     {
       "key": "SHELLDER_KRABBY_SHELLDER",
@@ -236,7 +236,7 @@
           "count": 2
         }
       ],
-      "line": "CLOYSTER glides through the water in lazy circles."
+      "line": "SHELLDER and the CLOYSTER glide through the water in lazy circles."
     },
     {
       "key": "SHELLDER_KRABBY_KRABBY",
@@ -264,7 +264,7 @@
           "count": 2
         }
       ],
-      "line": "KINGLER pads about, curious about everything."
+      "line": "KRABBY and KINGLER scuttle sideways across the sand."
     },
     {
       "key": "EXEGGCUTE_WINGULL_EXEGGUTOR",
@@ -295,7 +295,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "Wherever EXEGGUTOR goes, the little ones go too."
+      "line": "EXEGGCUTE rolls along after EXEGGUTOR, under the palms."
     },
     {
       "key": "EXEGGCUTE_WINGULL_WINGULL",
@@ -349,7 +349,7 @@
           25
         ]
       ],
-      "line": "They hop from perch to perch, keeping an eye on you."
+      "line": "WINGULL and PELIPPER hop from perch to perch, crying at the sea."
     },
     {
       "key": "STARYU_MANTYKE_STARYU",
@@ -378,7 +378,7 @@
           "count": 2
         }
       ],
-      "line": "STARMIE swims round and round without a care."
+      "line": "STARYU and the STARMIE swim in circles, their cores glowing."
     },
     {
       "key": "STARYU_MANTYKE_MANTYKE",
@@ -432,7 +432,7 @@
           34
         ]
       ],
-      "line": "MANTINE watches from up high, ready to take off."
+      "line": "MANTYKE and MANTINE glide over the waves."
     },
     {
       "key": "QWILFISH_CARVANHA_WAILMER_QWILFISH",
@@ -455,7 +455,7 @@
           "water": true
         }
       ],
-      "line": "QWILFISH glides through the water in lazy circles."
+      "line": "QWILFISH glides through the water in lazy circles, spikes out."
     },
     {
       "key": "QWILFISH_CARVANHA_WAILMER_CARVANHA",
@@ -487,7 +487,7 @@
           "behaviour": "splash"
         }
       ],
-      "line": "Splash! Splash! SHARPEDO is having a great time."
+      "line": "CARVANHA and SHARPEDO cut through the water. Splash!"
     },
     {
       "key": "QWILFISH_CARVANHA_WAILMER_WAILMER",
@@ -513,7 +513,7 @@
           "behaviour": "splash"
         }
       ],
-      "line": "Splash! Splash! WAILORD is having a great time."
+      "line": "Splash! Splash! WAILMER and WAILORD are having a great time."
     },
     {
       "key": "ANCIENT_SEABED_CRADILY",
@@ -544,7 +544,7 @@
           "behaviour": "graze"
         }
       ],
-      "line": "CRADILY keeps looking back to check nobody's been left behind."
+      "line": "LILEEP sways after CRADILY, as if they're still at the bottom of the sea."
     },
     {
       "key": "ANCIENT_SEABED_ARMALDO",
@@ -576,7 +576,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "A family out for a walk, with ARMALDO in front."
+      "line": "The ANORITH follow ARMALDO along the shore, claws raised."
     },
     {
       "key": "LATIAS",
@@ -598,7 +598,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "LATIAS sniffs the air, then goes back to exploring."
+      "line": "LATIAS wanders the shore. It seems curious about you."
     },
     {
       "key": "LATIOS",
@@ -620,7 +620,7 @@
           "behaviour": "wander"
         }
       ],
-      "line": "LATIOS is in no hurry to be anywhere."
+      "line": "LATIOS wanders the shore alone, watching the sea."
     }
   ]
 }

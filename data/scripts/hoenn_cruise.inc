@@ -294,6 +294,7 @@ HoennSeek_EventScript_CruiseMeowth::
 	lock
 	faceplayer
 	playmoncry SPECIES_MEOWTH, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_CruiseMeowthSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_CruiseMeowth, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -487,9 +488,11 @@ HoennSeek_Text_CruiseLeonard:
 	.string "Weekends to JOHTO suit me fine.\n"
 	.string "The rest of the week, I fish!$"
 
+HoennSeek_Text_CruiseMeowthSound:
+	.string "Meowth, meowth!$"
+
 HoennSeek_Text_CruiseMeowth:
-	.string "MEOWTH: Meowth, meowth!\p"
-	.string "It's been nibbling the cargo.\n"
+	.string "MEOWTH has been nibbling the cargo.\n"
 	.string "A stowaway from OLIVINE, maybe?$"
 
 HoennSeek_Text_CallCruise:
