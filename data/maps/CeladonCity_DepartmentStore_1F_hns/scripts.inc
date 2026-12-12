@@ -3,6 +3,7 @@ CeladonCity_DepartmentStore_1F_hns_MapScripts::
 	.byte 0
 
 CeladonDept1_EventScript_Receptionsit::
+	goto_if_eq VAR_HOENN_STORY_BRICKS, HOENN_BRICKS_TIMBER, HoennSeek_EventScript_TimberOrder @ 2.3 K4
     msgbox CeladonDeptStore_Text_1FReceptionist, MSGBOX_NPC
     end
 

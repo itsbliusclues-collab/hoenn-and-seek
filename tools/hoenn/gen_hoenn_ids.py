@@ -101,6 +101,17 @@ LATE_TRAINERS = [
     "TRAINER_RICKY_2",              # K11: ROBIN as a girl: VIRIDIAN, PEWTER, CERULEAN
     "TRAINER_RICKY_3",
     "TRAINER_RICKY_4",
+    # 2.3 stories, Kanto line 4f
+    "TRAINER_RICKY_5",              # K18: the SAFARI cove's poacher
+    # 2.3 stories, Kanto line 4i
+    "TRAINER_ABIGAIL_2",            # K6: JANINE's five students
+    "TRAINER_ABIGAIL_3",
+    "TRAINER_ABIGAIL_4",
+    "TRAINER_ABIGAIL_5",
+    "TRAINER_CAMERON_2",
+    # 2.3 stories, Kanto line 4j
+    "TRAINER_CAMERON_3",            # K21: DUKE, the CYCLING ROAD gang's leader
+    "TRAINER_DALTON_2",             # K4: the VERMILION dockers' boss
 ]
 
 def rd(p):
