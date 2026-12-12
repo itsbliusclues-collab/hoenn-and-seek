@@ -491,8 +491,12 @@ HoennSeek_EventScript_SchoolsAfter:
 	release
 	end
 
+@ The student turns to look toward the DOJO MASTER's house (south). Moving the one
+@ you talked to also keeps gen_hoenn_peoples_pokemon.py from giving them a pet.
 HoennSeek_EventScript_SchoolsAllBeaten:
 	msgbox HoennSeek_Text_SchoolsAllBeaten, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceDown
+	waitmovement 0
 	release
 	end
 

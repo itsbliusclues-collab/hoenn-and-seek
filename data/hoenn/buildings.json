@@ -1939,6 +1939,28 @@
           "x": 8,
           "y": 6,
           "facing": "look"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_BLACK_BELT_HNS",
+          "x": 5,
+          "y": 3,
+          "facing": "down",
+          "local_id": "LOCALID_HOENN_SCHOOLS_KING",
+          "flag": "FLAG_HOENN_HIDE_SCHOOLS_MEETING",
+          "script": "HoennSeek_EventScript_SchoolsMeeting",
+          "_comment": "2.3 K22: the KARATE KING, here for the meeting once the four students are beaten"
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_SABRINA_HNS",
+          "x": 6,
+          "y": 3,
+          "facing": "down",
+          "local_id": "LOCALID_HOENN_SCHOOLS_SABRINA",
+          "flag": "FLAG_HOENN_HIDE_SCHOOLS_MEETING",
+          "script": "HoennSeek_EventScript_SchoolsMeeting",
+          "_comment": "2.3 K22: SABRINA, at the same meeting"
         }
       ],
       "signs": [],
