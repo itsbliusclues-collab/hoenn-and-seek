@@ -922,3 +922,4 @@ gSpecials::
 	def_special HoennTwinsRaceWinner        @ H25
 	def_special HoennGiveRecipePokeblocks   @ H26
 	def_special HoennShroomishFacingIn      @ H29
+	def_special HoennLeadWeakToStudent      @ H31

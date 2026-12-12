@@ -1,6 +1,6 @@
 # Hoenn stories, in depth (v4)
 
-Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
 
 **Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
 
@@ -181,6 +181,8 @@ May's mother (NORMAN's house in LITTLEROOT) is making POKéBLOCKS for MAY's retu
 - **Decide:** **sell the POWER items** (default) or give them away one a week.
 - **Needs from you:** a yes on the shop room if it's a new one.
 
+**Built (Hoenn 2):** RANDALL, the GYM's 1F trainer, once you have NORMAN's BADGE; NORMAN checks your lead's friendship (max). His shop is PETALBURG's house 1 (an existing room, so no new interior); he sells all six POWER items.
+
 ### H28. The DEVON researcher, lost again (S)
 The researcher from Emerald's opening is back in PETALBURG WOODS studying SLAKOTH, and lost. Walk him out (follow code). **Reward:** QUICK CLAW; he goes back to DEVON and mentions you there.
 **Built (Hoenn 1):** NPC followers are off in this save layout, so he follows unseen and catches up at the north exit; another exit loses him. The DEVON mention is left for RUSTBORO's line.
@@ -195,14 +197,18 @@ After rain, SHROOMISH stand in a ring in a clearing. Step into the middle at the
 
 ### H30. The lost DEVON courier (S)
 An homage to Emerald's opening: a DEVON courier dropped a package on ROUTE 116. Inside: a prototype TM case. **Reward:** 2 STAR PIECES and a DEVON prototype: a SCOPE LENS.
+**Built (Hoenn 2):** the courier waits on ROUTE 116 by the TUNNELER's house; the package is a search spot in the west grass (press A). The case isn't a key item: the reward is given on the spot.
 
 ### H31. The class that wouldn't listen (S–M)
 From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHOOL (`RustboroCity_PokemonSchool`) on a weekday. A show-off student thinks battles are type charts. She asks you to battle him with a Pokémon his type chart says should lose; win anyway. **Reward:** an EXPERT BELT.
+**Built (Hoenn 2):** TUESDAY mornings after ROXANNE's BADGE (her GYM stands empty then). "Should lose" = your lead is weak to ROCK or GROUND; the student (NICOLAS) has a GOLEM and a RHYDON.
 
 ### H32. WANDA's tunnel ⭐ (S–M)
 - **Where / who:** WANDA and her boyfriend (`VerdanturfTown_WandasHouse` and RUSTURF TUNNEL); WALLY is WANDA's cousin.
 - **Story:** her boyfriend dug RUSTURF by hand to reach her. Now he wants to propose and dropped the ring in the tunnel's rubble. ROCK SMASH the right rocks (three rocks; WHISMUR in the way).
 - **Reward:** a slice of wedding cake (a RARE CANDY); WALLY's at the wedding if H18 is done.
+
+**Built (Hoenn 2):** the three rocks show in RUSTURF's east end once he's asked; the WHISMUR naps against the third (talk to it first). He proposes on the spot. The WALLY line waits for H18.
 
 ---
 

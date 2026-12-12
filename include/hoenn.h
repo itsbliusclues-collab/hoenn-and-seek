@@ -278,6 +278,7 @@ u16 HoennPagesFound(void);                // H24
 u16 HoennTwinsRaceWinner(void);           // H25
 void HoennGiveRecipePokeblocks(void);     // H26
 u16 HoennShroomishFacingIn(void);         // H29
+u16 HoennLeadWeakToStudent(void);         // H31
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }

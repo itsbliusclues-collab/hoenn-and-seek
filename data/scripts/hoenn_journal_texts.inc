@@ -2470,3 +2470,75 @@ HoennSeek_Text_JournalShroomishRingFoundText::
 HoennSeek_Text_JournalShroomishRingWhen::
 	.string "When it rains on ROUTE 104.$"
 
+HoennSeek_Text_JournalBreederRandallHint::
+	.string "Quitting the GYM?$"
+
+HoennSeek_Text_JournalBreederRandallTitle::
+	.string "RANDALL's new path$"
+
+HoennSeek_Text_JournalBreederRandallRumor::
+	.string "RANDALL, one of NORMAN's GYM\nTRAINERS, reads about EGGS between\lbattles. They say he wants to\lquit, but he's scared to\ltell NORMAN.$"
+
+HoennSeek_Text_JournalBreederRandallFoundText::
+	.string "NORMAN let RANDALL go. He breeds\nPokémon now, and sells the POWER\litems in PETALBURG.$"
+
+HoennSeek_Text_JournalBreederRandallStep1::
+	.string "RANDALL wants to quit NORMAN's GYM\nand breed Pokémon. I should show\lNORMAN a Pokémon that trusts\lme completely.$"
+
+HoennSeek_Text_JournalBreederRandallStep2::
+	.string "NORMAN wasn't convinced. The\nPokémon I lead with has to trust\lme completely.$"
+
+HoennSeek_Text_JournalDevonCourierHint::
+	.string "A lost package?$"
+
+HoennSeek_Text_JournalDevonCourierTitle::
+	.string "The DEVON courier$"
+
+HoennSeek_Text_JournalDevonCourierRumor::
+	.string "A DEVON courier on ROUTE 116 lost\na package when a ZIGZAGOON scared\lhim. He won't go back in\lthe grass.$"
+
+HoennSeek_Text_JournalDevonCourierFoundText::
+	.string "I found the DEVON courier's\npackage, a prototype TM case. He\lgave me 2 STAR PIECES and a\lSCOPE LENS.$"
+
+HoennSeek_Text_JournalDevonCourierStep1::
+	.string "The DEVON courier's package is in\nthe tall grass at ROUTE 116's west\lend, near RUSTBORO.$"
+
+HoennSeek_Text_JournalDevonCourierStep2::
+	.string "I found the package. The courier\nis waiting on ROUTE 116, near\lRUSTURF TUNNEL.$"
+
+HoennSeek_Text_JournalRoxanneClassHint::
+	.string "A lesson to teach?$"
+
+HoennSeek_Text_JournalRoxanneClassTitle::
+	.string "ROXANNE's class$"
+
+HoennSeek_Text_JournalRoxanneClassRumor::
+	.string "On TUESDAY mornings ROXANNE\nteaches at RUSTBORO's TRAINER'S\lSCHOOL. One student thinks the\ltype chart is all there is.$"
+
+HoennSeek_Text_JournalRoxanneClassFoundText::
+	.string "I beat ROXANNE's show-off student\nwith a Pokémon his type chart said\lwould lose. ROXANNE gave me an\lEXPERT BELT.$"
+
+HoennSeek_Text_JournalRoxanneClassWhen::
+	.string "TUESDAY mornings, once\nROXANNE's beaten.$"
+
+HoennSeek_Text_JournalRoxanneClassStep1::
+	.string "ROXANNE's student uses ROCK and\nGROUND types. I need to beat him\lleading with a Pokémon weak\lto them.$"
+
+HoennSeek_Text_JournalWandaRingHint::
+	.string "A lost ring?$"
+
+HoennSeek_Text_JournalWandaRingTitle::
+	.string "WANDA's tunnel$"
+
+HoennSeek_Text_JournalWandaRingRumor::
+	.string "WANDA's boyfriend dug RUSTURF\nTUNNEL by hand to see her. He's\lbeen acting nervous lately…$"
+
+HoennSeek_Text_JournalWandaRingFoundText::
+	.string "I found the ring in RUSTURF\nTUNNEL's rubble. WANDA said yes,\land I got the first slice of cake.$"
+
+HoennSeek_Text_JournalWandaRingStep1::
+	.string "WANDA's boyfriend dropped a ring\nunder one of three rocks at\lRUSTURF TUNNEL's VERDANTURF end.\lDon't tell WANDA!$"
+
+HoennSeek_Text_JournalWandaRingStep2::
+	.string "I found the ring. Her boyfriend is\nin WANDA's house in VERDANTURF.$"
+

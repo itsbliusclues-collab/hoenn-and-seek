@@ -7553,3 +7553,31 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Roost
 - Wide Guard
 
+=== TRAINER_NICOLAS_2 ===
+Name: NICOLAS
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Golem @ Soft Sand
+Level: 48
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Stone Edge
+- Earthquake
+- Rock Slide
+- Explosion
+
+Rhydon @ Hard Stone
+Level: 50
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Rock Slide
+- Earthquake
+- Megahorn
+- Hammer Arm
+

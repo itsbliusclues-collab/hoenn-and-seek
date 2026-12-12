@@ -16,7 +16,13 @@
 // Line H-1 (LITTLEROOT and PETALBURG WOODS): H24 BIRCH's lost pages, H25 the
 // twins' race, H26 MAY's mother's recipe, H28 the DEVON researcher, lost again,
 // H29 the SHROOMISH ring.
+//
+// Line H-2 (PETALBURG, RUSTBORO, ROUTE 116, VERDANTURF): H27 the GYM trainer
+// who wanted to breed, H30 the lost DEVON courier, H31 the class that wouldn't
+// listen, H32 WANDA's tunnel.
 #include "global.h"
+#include "battle_util.h"
+#include "field_specials.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
@@ -32,6 +38,9 @@
 #include "constants/map_groups.h"
 #include "constants/event_object_movement.h"
 #include "constants/map_event_ids.h"
+#include "constants/hoenn_custom.h"
+#include "constants/hoenn_events.h"
+#include "constants/hoenn_weekends.h"
 #include "hoenn_time.h"
 
 #if IS_HNS
@@ -42,9 +51,11 @@
 // renamed in data/hoenn/trainer_parties.party and listed in LATE_TRAINERS
 // (tools/hoenn/gen_hoenn_ids.py).
 #define HOENN_STORY_TRAINER_TWINS TRAINER_MADELINE_2 // H25: the twins' double
+#define HOENN_STORY_TRAINER_CLASS TRAINER_NICOLAS_2  // H31: ROXANNE's show-off student
 
 static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_TWINS,   // H25
+    HOENN_STORY_TRAINER_CLASS,   // H31
 };
 
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)
@@ -87,6 +98,38 @@ void HoennUpdateStoriesHoenn(void)
     // woods' east clearing, until you've had today's mushroom.
     FlagSetTo(FLAG_HOENN_HIDE_SHROOMISH_RING, !HoennIsSpecialWeatherDay(MAP_GROUP(MAP_ROUTE104), MAP_NUM(MAP_ROUTE104))
                                               || FlagGet(FLAG_HOENN_DAILY_SHROOMISH));
+
+    // H27: RANDALL is in NORMAN's GYM until NORMAN lets him go, then in his
+    // shop in PETALBURG's house 1.
+    FlagSetTo(FLAG_HOENN_HIDE_RANDALL_GYM, FlagGet(FLAG_HOENN_BREEDER_BLESSED));
+    FlagSetTo(FLAG_HOENN_HIDE_RANDALL_SHOP, !FlagGet(FLAG_HOENN_BREEDER_BLESSED));
+
+    // H30: the DEVON courier waits on ROUTE 116 until he has his package back.
+    FlagSetTo(FLAG_HOENN_HIDE_COURIER, FlagGet(FLAG_HOENN_COURIER_DONE));
+
+    // H31: ROXANNE's TUESDAY morning class, once she's given you her BADGE and
+    // until her student has learned his lesson. While she teaches, her GYM
+    // object (and its follower, which shares the flag) is hidden; this runs
+    // after the weekend update, so it has the last word.
+    {
+        bool32 classOn = FlagGet(FLAG_HOENN_STAMP_GYM_1) && !FlagGet(FLAG_HOENN_CLASS_DONE)
+                      && GetDayOfWeek() == HOENN_TUESDAY && GetTimeOfDay() == TIME_MORNING;
+
+        FlagSetTo(FLAG_HOENN_HIDE_CLASS, !classOn);
+        if (classOn)
+            FlagSet(FLAG_HOENN_WEEKEND_GYM_ROXANNE);
+    }
+
+    // H32: the rubble rocks and the WHISMUR are only in RUSTURF TUNNEL while
+    // you're looking for the ring (smashing a rock, or the WHISMUR wandering
+    // off, sets its flag through removeobject).
+    if (!FlagGet(FLAG_HOENN_RING_TOLD) || FlagGet(FLAG_HOENN_RING_DONE))
+    {
+        FlagSet(FLAG_HOENN_HIDE_RING_ROCK_1);
+        FlagSet(FLAG_HOENN_HIDE_RING_ROCK_2);
+        FlagSet(FLAG_HOENN_HIDE_RING_ROCK_3);
+        FlagSet(FLAG_HOENN_HIDE_RING_WHISMUR);
+    }
 }
 
 // ---- Specials ---------------------------------------------------------------
@@ -147,6 +190,17 @@ u16 HoennShroomishFacingIn(void)
             in++;
     }
     return in >= 2;
+}
+
+// H31: specialvar VAR_RESULT, HoennLeadWeakToStudent: TRUE if ROCK or GROUND
+// moves are super effective on your lead Pokémon (the student's team is ROCK
+// and GROUND), so his type chart says he wins.
+u16 HoennLeadWeakToStudent(void)
+{
+    struct Pokemon *mon = &gPlayerParty[GetLeadMonIndex()];
+
+    return GetOverworldTypeEffectiveness(mon, TYPE_ROCK) > UQ_4_12(1.0)
+        || GetOverworldTypeEffectiveness(mon, TYPE_GROUND) > UQ_4_12(1.0);
 }
 
 #endif // IS_HNS

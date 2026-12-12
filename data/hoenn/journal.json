@@ -1068,6 +1068,38 @@
      "found_text": "The SHROOMISH ring bounced away and left a mushroom behind. It happens again on ROUTE 104's rain days.",
      "found": [{"flag": "FLAG_HOENN_SHROOMISH_FOUND"}],
      "heard": {"lines": ["STORY_SHROOMISH_RING"]},
-     "when": {"weather": ["Route104"], "repeat": true, "text": "When it rains on ROUTE 104."}}
+     "when": {"weather": ["Route104"], "repeat": true, "text": "When it rains on ROUTE 104."}},
+    {"key": "BREEDER_RANDALL", "page": "hoenn", "hint": "Quitting the GYM?", "title": "RANDALL's new path",
+     "rumor": "RANDALL, one of NORMAN's GYM TRAINERS, reads about EGGS between battles. They say he wants to quit, but he's scared to tell NORMAN.",
+     "found_text": "NORMAN let RANDALL go. He breeds Pokémon now, and sells the POWER items in PETALBURG.",
+     "found": [{"flag": "FLAG_HOENN_BREEDER_BLESSED"}],
+     "heard": {"lines": ["STORY_BREEDER"], "if": [{"flag": "FLAG_HOENN_BREEDER_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_BREEDER_TOLD"}], "text": "RANDALL wants to quit NORMAN's GYM and breed Pokémon. I should show NORMAN a Pokémon that trusts me completely."},
+       {"if": [{"flag": "FLAG_HOENN_BREEDER_NORMAN_NEED"}], "text": "NORMAN wasn't convinced. The Pokémon I lead with has to trust me completely."}]},
+    {"key": "DEVON_COURIER", "page": "hoenn", "hint": "A lost package?", "title": "The DEVON courier",
+     "rumor": "A DEVON courier on ROUTE 116 lost a package when a ZIGZAGOON scared him. He won't go back in the grass.",
+     "found_text": "I found the DEVON courier's package, a prototype TM case. He gave me 2 STAR PIECES and a SCOPE LENS.",
+     "found": [{"flag": "FLAG_HOENN_COURIER_DONE"}],
+     "heard": {"lines": ["STORY_COURIER"], "if": [{"flag": "FLAG_HOENN_COURIER_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_COURIER_TOLD"}], "text": "The DEVON courier's package is in the tall grass at ROUTE 116's west end, near RUSTBORO."},
+       {"if": [{"flag": "FLAG_HOENN_COURIER_PACKAGE"}], "text": "I found the package. The courier is waiting on ROUTE 116, near RUSTURF TUNNEL."}]},
+    {"key": "ROXANNE_CLASS", "page": "hoenn", "hint": "A lesson to teach?", "title": "ROXANNE's class",
+     "rumor": "On TUESDAY mornings ROXANNE teaches at RUSTBORO's TRAINER'S SCHOOL. One student thinks the type chart is all there is.",
+     "found_text": "I beat ROXANNE's show-off student with a Pokémon his type chart said would lose. ROXANNE gave me an EXPERT BELT.",
+     "found": [{"flag": "FLAG_HOENN_CLASS_DONE"}],
+     "heard": {"lines": ["STORY_ROXANNE_CLASS"], "if": [{"flag": "FLAG_HOENN_CLASS_TOLD"}]},
+     "when": {"days": ["TUE"], "times": ["morning"], "text": "TUESDAY mornings, once ROXANNE's beaten."},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_CLASS_TOLD"}], "text": "ROXANNE's student uses ROCK and GROUND types. I need to beat him leading with a Pokémon weak to them."}]},
+    {"key": "WANDA_RING", "page": "hoenn", "hint": "A lost ring?", "title": "WANDA's tunnel",
+     "rumor": "WANDA's boyfriend dug RUSTURF TUNNEL by hand to see her. He's been acting nervous lately…",
+     "found_text": "I found the ring in RUSTURF TUNNEL's rubble. WANDA said yes, and I got the first slice of cake.",
+     "found": [{"flag": "FLAG_HOENN_RING_DONE"}],
+     "heard": {"lines": ["STORY_WANDA_RING"], "if": [{"flag": "FLAG_HOENN_RING_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_RING_TOLD"}], "text": "WANDA's boyfriend dropped a ring under one of three rocks at RUSTURF TUNNEL's VERDANTURF end. Don't tell WANDA!"},
+       {"if": [{"flag": "FLAG_HOENN_RING_FOUND"}], "text": "I found the ring. Her boyfriend is in WANDA's house in VERDANTURF."}]}
   ]
 }
