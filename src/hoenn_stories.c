@@ -172,6 +172,12 @@ void HoennUpdateStories(void)
     UpdateFamilies();
     UpdateMarowak();
 
+    // K14: the girl is in DIGLETT'S CAVE once her mother has asked, in
+    // VERMILION's POKéMON CENTER after the DUGTRIO, and home once she's phoned.
+    FlagSetTo(FLAG_HOENN_HIDE_LOST_CAVE, !FlagGet(FLAG_HOENN_LOST_TOLD) || FlagGet(FLAG_HOENN_LOST_FOUND));
+    FlagSetTo(FLAG_HOENN_HIDE_LOST_PC, !FlagGet(FLAG_HOENN_LOST_FOUND) || FlagGet(FLAG_HOENN_LOST_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_LOST_HOME, !FlagGet(FLAG_HOENN_LOST_DONE));
+
     // K10: the waiting maiden stands on ROUTE 12's pier all night (Brock,
     // Dec 11: "let's do all night") until she's read the sailor's letter.
     FlagSetTo(FLAG_HOENN_HIDE_MAIDEN, !IsNight() || FlagGet(FLAG_HOENN_MAIDEN_DONE));

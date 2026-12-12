@@ -1635,6 +1635,122 @@ HoennSeek_Text_SafeLetter:
 	.string "The letter is addressed “To my\n"
 	.string "son.” It was never sent.$"
 
+@ ================================================================ routes and side towns (line 4)
+@ K14 Lost in DIGLETT'S CAVE: a PEWTER mother's daughter walked into the cave
+@ to see the ships at VERMILION. Halfway through, a DUGTRIO keeps popping up in
+@ front of her (a scaled wild battle you can catch); then she goes on to
+@ VERMILION and phones home from the POKéMON CENTER. TM106 SUPER FANG.
+HoennSeek_EventScript_LostMother::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_LOST_DONE, HoennSeek_EventScript_LostMotherAfter
+	goto_if_set FLAG_HOENN_LOST_TOLD, HoennSeek_EventScript_LostMotherWaiting
+	msgbox HoennSeek_Text_LostMother, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_LOST_TOLD
+	release
+	end
+HoennSeek_EventScript_LostMotherWaiting:
+	msgbox HoennSeek_Text_LostMotherWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_LostMotherAfter:
+	msgbox HoennSeek_Text_LostMotherAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_LostCave::
+	lockall
+	applymovement LOCALID_HOENN_LOST_CAVE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HoennSeek_Text_LostCave, MSGBOX_DEFAULT
+	playmoncry SPECIES_DUGTRIO, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_LostDugtrio, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setvar VAR_0x8004, SPECIES_DUGTRIO
+	special HoennSetupScaledWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	removeobject LOCALID_HOENN_LOST_DUGTRIO
+	msgbox HoennSeek_Text_LostThanks, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_LOST_CAVE
+	setflag FLAG_HOENN_LOST_FOUND
+	setflag FLAG_HOENN_HIDE_LOST_CAVE
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+HoennSeek_EventScript_LostPhone::
+	lock
+	faceplayer
+	checkitemspace ITEM_TM106
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_LostPhone, MSGBOX_DEFAULT
+	giveitem ITEM_TM106
+	setflag FLAG_HOENN_LOST_DONE
+	msgbox HoennSeek_Text_LostPhoneBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HOENN_HIDE_LOST_PC
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_EventScript_LostHome::
+	msgbox HoennSeek_Text_LostHome, MSGBOX_NPC
+	end
+
+HoennSeek_Text_LostMother:
+	.string "My daughter went off to see the\n"
+	.string "big ships in VERMILION.\p"
+	.string "Through DIGLETT'S CAVE! On her own!\n"
+	.string "She's only seven!\p"
+	.string "Please, if you're going that way,\n"
+	.string "would you look for her?$"
+
+HoennSeek_Text_LostMotherWaiting:
+	.string "She took the cave east of here.\n"
+	.string "Please find her!$"
+
+HoennSeek_Text_LostMotherAfter:
+	.string "She called me from VERMILION!\n"
+	.string "Thank you for getting her there.\p"
+	.string "She still talks about the ships.$"
+
+HoennSeek_Text_LostCave:
+	.string "That DUGTRIO won't let me past!\n"
+	.string "Every time I move, it pops up\l"
+	.string "right in front of me!$"
+
+HoennSeek_Text_LostDugtrio:
+	.string "DUGTRIO popped up again!$"
+
+HoennSeek_Text_LostThanks:
+	.string "You did it! I can see the light\n"
+	.string "at the end from here.\p"
+	.string "I'll call Mom from VERMILION's\n"
+	.string "POKéMON CENTER. Meet me there!$"
+
+HoennSeek_Text_LostPhone:
+	.string "I called Mom! She was really mad,\n"
+	.string "and then really happy.\p"
+	.string "She said to give you this. It was\n"
+	.string "hers, from when she was a TRAINER.$"
+
+HoennSeek_Text_LostPhoneBye:
+	.string "SUPER FANG cuts anything's HP in\n"
+	.string "half. Mom says it's not fair.\p"
+	.string "I saw the ships! Now I'm going\n"
+	.string "home the long way round.$"
+
+HoennSeek_Text_LostHome:
+	.string "I'm not allowed in the cave anymore.\n"
+	.string "But I saw the ships!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

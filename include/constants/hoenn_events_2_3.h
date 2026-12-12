@@ -130,6 +130,16 @@
 #define FLAG_HOENN_SAFE_NUM_3           (HOENN_23_KANTO_FLAGS + 0x3A) // the GAME CORNER's back counter
 #define FLAG_HOENN_SAFE_OPEN            (HOENN_23_KANTO_FLAGS + 0x3B) // opened: AMULET COIN, TM115, the letter (K2), the lab page (K5)
 
+// ---- Line 4: routes and side towns (src/hoenn_stories.c, data/scripts/hoenn_stories_kanto.inc)
+
+// K14: lost in DIGLETT'S CAVE (PEWTER's mother; her daughter in the tunnel; VERMILION's POKéMON CENTER)
+#define FLAG_HOENN_LOST_TOLD            (HOENN_23_KANTO_FLAGS + 0x3C) // the mother asked you to find her
+#define FLAG_HOENN_LOST_FOUND           (HOENN_23_KANTO_FLAGS + 0x3D) // you beat the DUGTRIO; she went on to VERMILION
+#define FLAG_HOENN_LOST_DONE            (HOENN_23_KANTO_FLAGS + 0x3E) // she phoned home; TM106 given
+#define FLAG_HOENN_HIDE_LOST_CAVE       (HOENN_23_KANTO_FLAGS + 0x3F) // the girl in the tunnel
+#define FLAG_HOENN_HIDE_LOST_PC         (HOENN_23_KANTO_FLAGS + 0x40) // the girl in VERMILION's POKéMON CENTER
+#define FLAG_HOENN_HIDE_LOST_HOME       (HOENN_23_KANTO_FLAGS + 0x41) // the girl back home in PEWTER
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 
