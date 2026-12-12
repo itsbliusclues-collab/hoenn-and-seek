@@ -2924,6 +2924,720 @@ HoennSeek_Text_RobinHomeAfter:
 	.string "PIDGEOT and I train here every\n"
 	.string "day. This is where it all began!$"
 
+@ ---------------------------------------------------------------- K32, K18
+@ K32 The WARDEN's teeth (an homage to RED and BLUE's WARDEN): FUCHSIA's SAFARI
+@ WARDEN lost his teeth; the BRUSH area's KANGASKHAN mother (2.0 part 30a) has
+@ them in her pouch. POWER BRACER.
+@ K18 The legend of DRATINI: then the WARDEN tells you someone fishes the
+@ BEACH's cove at night with a net. At night he takes you in after closing (a
+@ warp, no SAFARI game): the poacher is there, you battle him, and a DRATINI and
+@ a DRAGONAIR surface. DRAGON SCALE, TM100 OUTRAGE. The family is there at night
+@ afterwards (not catchable: Brock's default, Dec 11). VAR_HOENN_STORY_DRATINI
+@ is HOENN_DRATINI_*.
+
+@ Called from the WARDEN's script (hoenn_safari_classic.inc) after the
+@ POKéBLOCK CASE: ends the talk when a story speaks, returns otherwise.
+HoennSeek_EventScript_WardenStories::
+	goto_if_unset FLAG_HOENN_TEETH_DONE, HoennSeek_EventScript_WardenTeeth
+	goto_if_eq VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_NONE, HoennSeek_EventScript_WardenDratiniTell
+	goto_if_eq VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_TOLD, HoennSeek_EventScript_WardenDratiniNight
+	return
+HoennSeek_EventScript_WardenTeeth:
+	goto_if_set FLAG_HOENN_TEETH_FOUND, HoennSeek_EventScript_WardenTeethBack
+	msgbox HoennSeek_Text_WardenTeethLost, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_TEETH_TOLD
+	release
+	end
+HoennSeek_EventScript_WardenTeethBack:
+	checkitemspace ITEM_POWER_BRACER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_WardenTeethBack, MSGBOX_DEFAULT
+	giveitem ITEM_POWER_BRACER
+	setflag FLAG_HOENN_TEETH_DONE
+	msgbox HoennSeek_Text_WardenTeethAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_WardenDratiniTell:
+	msgbox HoennSeek_Text_WardenDratiniTell, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_TOLD
+	release
+	end
+HoennSeek_EventScript_WardenDratiniNight:
+	specialvar VAR_RESULT, HoennStoryIsNight
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_WardenDratiniDay
+	msgbox HoennSeek_Text_WardenDratiniGo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_WardenDratiniLater
+	msgbox HoennSeek_Text_WardenDratiniFollow, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_STAKEOUT
+	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH_HNS, 33, 40
+	waitstate
+	release
+	end
+HoennSeek_EventScript_WardenDratiniDay:
+	msgbox HoennSeek_Text_WardenDratiniDay, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_WardenDratiniLater:
+	msgbox HoennSeek_Text_WardenDratiniLater, MSGBOX_DEFAULT
+	release
+	end
+
+@ Called first from the BRUSH area's KANGASKHAN mother (hoenn_lane_b.inc).
+HoennSeek_EventScript_TeethKanga::
+	goto_if_unset FLAG_HOENN_TEETH_TOLD, HoennSeek_EventScript_TeethKangaReturn
+	goto_if_set FLAG_HOENN_TEETH_FOUND, HoennSeek_EventScript_TeethKangaReturn
+	waitmoncry
+	msgbox HoennSeek_Text_TeethKanga, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_TEETH_FOUND
+	release
+	end
+HoennSeek_EventScript_TeethKangaReturn:
+	return
+
+@ The cove, on arrival (the BEACH's ON_FRAME table, state STAKEOUT).
+HoennSeek_EventScript_DratiniCove::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_DratiniCoveWarden, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_DRATINI_POACHER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_DratiniPoacher, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_RICKY_5, HoennSeek_Text_DratiniPoacherDefeat
+	msgbox HoennSeek_Text_DratiniPoacherAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_DRATINI_POACHER
+	setflag FLAG_HOENN_HIDE_DRATINI_POACHER
+	setvar VAR_HOENN_STORY_DRATINI, HOENN_DRATINI_DONE
+	fadescreen FADE_FROM_BLACK
+	msgbox HoennSeek_Text_DratiniWait, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	clearflag FLAG_HOENN_HIDE_DRATINI_FAMILY
+	addobject LOCALID_HOENN_DRAGONAIR
+	playmoncry SPECIES_DRAGONAIR, CRY_MODE_NORMAL
+	waitmoncry
+	delay 20
+	addobject LOCALID_HOENN_DRATINI
+	playmoncry SPECIES_DRATINI, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_DratiniFamily, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM100
+	call_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_DratiniReward
+	msgbox HoennSeek_Text_DratiniBack, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE_HNS, 12, 6
+	waitstate
+	releaseall
+	end
+HoennSeek_EventScript_DratiniReward:
+	giveitem ITEM_DRAGON_SCALE
+	giveitem ITEM_TM100
+	return
+
+@ (The poacher and the WARDEN are only there during the scene above.)
+HoennSeek_EventScript_DratiniPoacher::
+	end
+
+HoennSeek_Text_WardenTeethLost:
+	.string "WARDEN: Mmf! Ah'm tho thorry,\n"
+	.string "ah can't thpeak properly!\p"
+	.string "Ah lotht my teeth! My gold teeth!\n"
+	.string "Thomewhere in the THAFARI…\p"
+	.string "The KANGATHKHAN wath thniffing\n"
+	.string "around me thith morning…$"
+
+HoennSeek_Text_TeethKanga:
+	.string "The KANGASKHAN reached into her\n"
+	.string "pouch and pulled out…\p"
+	.string "…a set of gold teeth!\n"
+	.string "She looks very pleased with herself.$"
+
+HoennSeek_Text_WardenTeethBack:
+	.string "WARDEN: My teeth! The KANGATHKHAN\n"
+	.string "had them? Hold on…\p"
+	.string "…There! Much better!\p"
+	.string "I've been mumbling all week. Nobody\n"
+	.string "understood a word. Take this!$"
+
+HoennSeek_Text_WardenTeethAfter:
+	.string "Every SAFARI WARDEN loses his teeth\n"
+	.string "at least once. It's tradition!$"
+
+HoennSeek_Text_WardenDratiniTell:
+	.string "WARDEN: Now that I can talk again,\n"
+	.string "something's been bothering me.\p"
+	.string "Someone's been fishing the BEACH's\n"
+	.string "cove after closing. With a net.\p"
+	.string "There's something in that cove\n"
+	.string "worth protecting. Come back tonight\l"
+	.string "and I'll let you in.$"
+
+HoennSeek_Text_WardenDratiniDay:
+	.string "WARDEN: Not now. Whoever it is\n"
+	.string "only comes after dark.$"
+
+HoennSeek_Text_WardenDratiniGo:
+	.string "WARDEN: It's dark. The SAFARI's\n"
+	.string "closed. Shall we go to the cove?$"
+
+HoennSeek_Text_WardenDratiniFollow:
+	.string "Quietly, now. Follow me.$"
+
+HoennSeek_Text_WardenDratiniLater:
+	.string "Don't wait too long. Every night\n"
+	.string "that net goes back in the water.$"
+
+HoennSeek_Text_DratiniCoveWarden:
+	.string "WARDEN: Look! At the water's edge!\n"
+	.string "Stop right there!$"
+
+HoennSeek_Text_DratiniPoacher:
+	.string "Huh? Nobody's supposed to be here\n"
+	.string "after dark!\p"
+	.string "Do you know what's in this cove?\n"
+	.string "Collectors pay a fortune for them.\l"
+	.string "Get lost, kid!$"
+
+HoennSeek_Text_DratiniPoacherDefeat:
+	.string "Fine! Fine! Keep your cove!$"
+
+HoennSeek_Text_DratiniPoacherAfter:
+	.string "I'm going! Take the stupid net!$"
+
+HoennSeek_Text_DratiniWait:
+	.string "WARDEN: Wait. Don't move.\n"
+	.string "Watch the water.$"
+
+HoennSeek_Text_DratiniFamily:
+	.string "A DRAGONAIR and a little DRATINI\n"
+	.string "surfaced in the moonlight!\p"
+	.string "WARDEN: There's been a DRAGONAIR\n"
+	.string "in this cove since before I was\l"
+	.string "WARDEN. Now she has a little one.\p"
+	.string "That's who the net was for.\n"
+	.string "Thank you. Please, take these.$"
+
+HoennSeek_Text_DratiniBack:
+	.string "WARDEN: They come up most nights.\n"
+	.string "Come and see them, but let them be.$"
+
+@ ---------------------------------------------------------------- K23
+@ K23 The voice from the sea (from the anime's lighthouse DRAGONITE): BILL's
+@ GRANDPA plays a call BILL recorded years ago out to sea at night. Something
+@ answers. Three nights at ROUTE 25's cape (a bg event at its tip, one night a
+@ step: FLAG_HOENN_DAILY_DRAGONITE): a cry, a shape, then a DRAGONITE surfaces,
+@ the last of its group, hoping for others. No battle, no catch (Brock's
+@ default). GRANDPA gives a RED CARD; the DRAGONITE comes back some nights.
+@ VAR_HOENN_STORY_DRAGONITE is HOENN_DRAGONITE_*.
+
+@ GRANDPA's hint wrapper calls this first (npc_hints.json "first"): ends the
+@ talk when it speaks, returns otherwise. Tells the story at night; the reward
+@ after the third night.
+HoennSeek_EventScript_GrampsDragonite::
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_SURFACED, HoennSeek_EventScript_GrampsDragoniteReward
+	goto_if_ne VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NONE, HoennSeek_EventScript_GrampsDragoniteReturn
+	specialvar VAR_RESULT, HoennStoryIsNight
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_GrampsDragoniteReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_GrampsDragonite, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_TOLD
+	release
+	end
+HoennSeek_EventScript_GrampsDragoniteReward:
+	lock
+	faceplayer
+	checkitemspace ITEM_RED_CARD
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_GrampsDragoniteSaw, MSGBOX_DEFAULT
+	giveitem ITEM_RED_CARD
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_DONE
+	msgbox HoennSeek_Text_GrampsDragoniteAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrampsDragoniteReturn:
+	return
+
+@ The cape's tip (a bg event facing the sea).
+HoennSeek_EventScript_CapeSea::
+	lockall
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NONE, HoennSeek_EventScript_CapeSeaPlain
+	goto_if_ge VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_SURFACED, HoennSeek_EventScript_CapeSeaAfter
+	specialvar VAR_RESULT, HoennStoryIsNight
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CapeSeaDay
+	goto_if_set FLAG_HOENN_DAILY_DRAGONITE, HoennSeek_EventScript_CapeSeaTonight
+	setflag FLAG_HOENN_DAILY_DRAGONITE
+	msgbox HoennSeek_Text_CapeSeaCall, MSGBOX_DEFAULT
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_1, HoennSeek_EventScript_CapeSeaNight2
+	goto_if_eq VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_2, HoennSeek_EventScript_CapeSeaNight3
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_WEAK
+	waitmoncry
+	msgbox HoennSeek_Text_CapeSeaNight1, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_1
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaNight2:
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_CapeSeaNight2, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_NIGHT_2
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaNight3:
+	msgbox HoennSeek_Text_CapeSeaNight3Wait, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	clearflag FLAG_HOENN_HIDE_SEA_DRAGONITE
+	addobject LOCALID_HOENN_SEA_DRAGONITE
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_CapeSeaNight3, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_DRAGONITE, HOENN_DRAGONITE_SURFACED
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaDay:
+	msgbox HoennSeek_Text_CapeSeaDay, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaTonight:
+	msgbox HoennSeek_Text_CapeSeaTonight, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaAfter:
+	msgbox HoennSeek_Text_CapeSeaAfter, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_CapeSeaPlain:
+	msgbox HoennSeek_Text_CapeSeaPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_GrampsDragonite:
+	.string "Oh, you're up late too?\p"
+	.string "Years ago, BILL recorded the call\n"
+	.string "of a wild DRAGONITE for his work.\p"
+	.string "I play it out to sea at night, from\n"
+	.string "the tip of the cape. Lately…\l"
+	.string "something has been answering.\p"
+	.string "My old ears can't be sure. Would\n"
+	.string "you go and listen for me? It only\l"
+	.string "answers after dark.$"
+
+HoennSeek_Text_GrampsDragoniteSaw:
+	.string "A DRAGONITE? Out there?\p"
+	.string "Then it's been answering BILL's\n"
+	.string "recording all this time, hoping\l"
+	.string "it was one of its own…\p"
+	.string "Thank you for listening for me.\n"
+	.string "BILL found this in a box. Take it.$"
+
+HoennSeek_Text_GrampsDragoniteAfter:
+	.string "I'll keep playing it music at night.\n"
+	.string "Something nicer than a recording.$"
+
+HoennSeek_Text_CapeSeaCall:
+	.string "From BILL's house, the recorded\n"
+	.string "call drifts out over the dark sea…$"
+
+HoennSeek_Text_CapeSeaNight1:
+	.string "…Far away, something answered!\n"
+	.string "Come back tomorrow night.$"
+
+HoennSeek_Text_CapeSeaNight2:
+	.string "The answer is closer tonight.\p"
+	.string "Something huge moved under the\n"
+	.string "waves, then it was gone.\l"
+	.string "Come back tomorrow night.$"
+
+HoennSeek_Text_CapeSeaNight3Wait:
+	.string "The call drifts out. This time,\n"
+	.string "the water starts to churn…$"
+
+HoennSeek_Text_CapeSeaNight3:
+	.string "A DRAGONITE surfaced!\p"
+	.string "It looked at the cape, at the\n"
+	.string "house, then out to sea…\p"
+	.string "It's alone. It was hoping the call\n"
+	.string "was one of its own.\p"
+	.string "Better tell BILL's GRANDPA.$"
+
+HoennSeek_Text_CapeSeaDay:
+	.string "The sea is calm. The call only\n"
+	.string "gets an answer after dark.$"
+
+HoennSeek_Text_CapeSeaTonight:
+	.string "Nothing more tonight. Come back\n"
+	.string "tomorrow night.$"
+
+HoennSeek_Text_CapeSeaAfter:
+	.string "The sea at the end of the cape.\n"
+	.string "Some nights, a DRAGONITE comes\l"
+	.string "to listen to the music.$"
+
+HoennSeek_Text_CapeSeaPlain:
+	.string "The sea stretches away from the\n"
+	.string "tip of the cape.$"
+
+@ ---------------------------------------------------------------- K33
+@ K33 The ROUTE 3 rockslide: after PEWTER's GYM, two boulders block ROUTE 3's
+@ narrow road north. GYM LEADER BROCK's little brothers FORREST and TOMMY
+@ (canon siblings) are clearing it with their GEODUDE: theirs breaks the first;
+@ the last needs ROCK SMASH (or their big brother's ONIX, if you haven't got
+@ it). HARD STONE, WEAKNESS POLICY. Talking to either brother or a boulder
+@ runs it.
+HoennSeek_EventScript_Rockslide::
+	lock
+	faceplayer
+	checkitemspace ITEM_WEAKNESS_POLICY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_Rockslide1, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_GEODUDE, CRY_MODE_NORMAL
+	waitmoncry
+	playse SE_M_ROCK_THROW
+	removeobject LOCALID_HOENN_ROCKSLIDE_1
+	waitse
+	msgbox HoennSeek_Text_Rockslide2, MSGBOX_DEFAULT
+	checkfieldmove FIELD_MOVE_ROCK_SMASH, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, HoennSeek_EventScript_RockslideOnix
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_RockslideSmash, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_RockslideClear
+HoennSeek_EventScript_RockslideOnix:
+	msgbox HoennSeek_Text_RockslideOnix, MSGBOX_DEFAULT
+HoennSeek_EventScript_RockslideClear:
+	closemessage
+	playse SE_M_ROCK_THROW
+	removeobject LOCALID_HOENN_ROCKSLIDE_2
+	waitse
+	setflag FLAG_HOENN_ROCKSLIDE_DONE
+	msgbox HoennSeek_Text_RockslideThanks, MSGBOX_DEFAULT
+	giveitem ITEM_HARD_STONE
+	giveitem ITEM_WEAKNESS_POLICY
+	msgbox HoennSeek_Text_RockslideAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_Rockslide1:
+	.string "FORREST: A rockslide came down\n"
+	.string "last night! Nobody can get through\l"
+	.string "to MT. MOON!\p"
+	.string "TOMMY: Our big brother runs the GYM\n"
+	.string "in PEWTER. We're helping!\p"
+	.string "FORREST: Okay, GEODUDE! Smash it!$"
+
+HoennSeek_Text_Rockslide2:
+	.string "TOMMY: One down! But this one's\n"
+	.string "too big for our GEODUDE…$"
+
+HoennSeek_Text_RockslideSmash:
+	.string "{STR_VAR_1} used ROCK SMASH!$"
+
+HoennSeek_Text_RockslideOnix:
+	.string "FORREST: Don't worry, I've got\n"
+	.string "BROCK's spare ONIX ball. Go!$"
+
+HoennSeek_Text_RockslideThanks:
+	.string "TOMMY: The road's clear!\p"
+	.string "FORREST: BROCK says always pay back\n"
+	.string "a favor. Here, from his collection!$"
+
+HoennSeek_Text_RockslideAfter:
+	.string "FORREST: Don't tell BROCK we took\n"
+	.string "the ONIX ball out, okay?$"
+
+@ ---------------------------------------------------------------- K25
+@ K25 JYNX's long way home (from the anime's Holiday Hi-Jynx): on the SEAFOAM
+@ waters' fog day a JYNX is stranded in SEAFOAM 1F, pointing south. She walks
+@ behind you (in place of your follower, HoennStoriesFollowerOverride) to
+@ FUCHSIA's ROUTE 19 gate, where a VERMILION sailor's boat takes her north.
+@ RAZOR CLAW, TM117 ICE FANG. (The plan's melting timer was left out: walking
+@ her across ROUTE 20 by SURF is the journey.)
+HoennSeek_EventScript_JynxSeafoam::
+	lock
+	faceplayer
+	playmoncry SPECIES_JYNX, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_JynxSeafoam, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_JynxAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_JynxStays
+	msgbox HoennSeek_Text_JynxFollows, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_JYNX_FOLLOWING
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_JYNX
+	setflag FLAG_HOENN_HIDE_JYNX_SEAFOAM
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_JynxStays:
+	msgbox HoennSeek_Text_JynxStays, MSGBOX_DEFAULT
+	release
+	end
+
+@ Talking to her while she follows.
+HoennSeek_EventScript_JynxFollower::
+	lock
+	playmoncry SPECIES_JYNX, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_JynxFollower, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+@ The sailor in FUCHSIA's ROUTE 19 gate (only while she follows).
+HoennSeek_EventScript_JynxSailor::
+	lock
+	faceplayer
+	checkitemspace ITEM_TM117
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_JynxSailor, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	clearflag FLAG_HOENN_JYNX_FOLLOWING
+	setflag FLAG_HOENN_JYNX_DONE
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_JynxSailorThanks, MSGBOX_DEFAULT
+	giveitem ITEM_RAZOR_CLAW
+	giveitem ITEM_TM117
+	msgbox HoennSeek_Text_JynxSailorAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_JYNX_SAILOR
+	setflag FLAG_HOENN_HIDE_JYNX_SAILOR
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_Text_JynxSeafoam:
+	.string "A JYNX is huddled in the cold air\n"
+	.string "near the exit, looking lost.\p"
+	.string "She keeps pointing south, toward\n"
+	.string "FUCHSIA, then at you.$"
+
+HoennSeek_Text_JynxAsk:
+	.string "Take the JYNX with you?$"
+
+HoennSeek_Text_JynxFollows:
+	.string "The JYNX clapped her hands and\n"
+	.string "fell in step behind you!$"
+
+HoennSeek_Text_JynxStays:
+	.string "The JYNX sniffles and stays in\n"
+	.string "the cold.$"
+
+HoennSeek_Text_JynxFollower:
+	.string "The JYNX hums a tune and points\n"
+	.string "south, toward FUCHSIA's gate.$"
+
+HoennSeek_Text_JynxSailor:
+	.string "SAILOR: Well, I'll be! That's the\n"
+	.string "JYNX that missed my boat!\p"
+	.string "I carry them north from VERMILION\n"
+	.string "every year. She must have wandered\l"
+	.string "off at SEAFOAM.\p"
+	.string "Come on, lass. Home you go.$"
+
+HoennSeek_Text_JynxSailorThanks:
+	.string "The JYNX waved goodbye and\n"
+	.string "followed the SAILOR!\p"
+	.string "SAILOR: Thanks for walking her\n"
+	.string "all this way. These are yours.$"
+
+HoennSeek_Text_JynxSailorAfter:
+	.string "SAILOR: Next year I'll count them\n"
+	.string "twice before I cast off!$"
+
+@ K6 The hidden students: after FUCHSIA's GYM, JANINE (her ROUTE 15 weekend
+@ spot) dares you to find her five students. They hide in disguise around
+@ FUCHSIA and ROUTE 15: a statue in the garden, a fisherman at its pond, a box
+@ with feet, a tree on the wrong tile, a boulder that blinks. Each one is a
+@ talk-to trainer (her weekend spot's "chain" in leader_weekends.json runs
+@ HoennSeek_EventScript_JanineNinjas first); beaten, it's "found" for the week (HoennUpdateStories hides
+@ beaten ones and brings them all back each week). The first full find gives
+@ TM107 BATON PASS, later weeks a SMOKE BALL or a POISON BARB. (The plan's five
+@ weekly layouts were cut to one: the spots stay, the students come back.)
+HoennSeek_EventScript_JanineNinjas::
+	goto_if_unset FLAG_DEFEATED_FUCHSIA_GYM, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_unset FLAG_HOENN_NINJA_TOLD, HoennSeek_EventScript_JanineNinjasDare
+	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_JanineNinjasAll
+	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasNone
+	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
+	msgbox HoennSeek_Text_JanineNinjasCount, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JanineNinjasNone:
+	setvar VAR_RESULT, FALSE
+	return
+HoennSeek_EventScript_JanineNinjasDare:
+	msgbox HoennSeek_Text_JanineNinjasDare, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_NINJA_TOLD
+	setflag FLAG_HOENN_WEEKLY_NINJA_RESET
+	setvar VAR_HOENN_STORY_NINJA, 0
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_HOENN_HIDE_NINJA_3
+	clearflag FLAG_HOENN_HIDE_NINJA_4
+	clearflag FLAG_HOENN_HIDE_NINJA_5
+	addobject LOCALID_HOENN_NINJA_3
+	addobject LOCALID_HOENN_NINJA_4
+	addobject LOCALID_HOENN_NINJA_5
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	msgbox HoennSeek_Text_JanineNinjasHidden, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JanineNinjasAll:
+	goto_if_set FLAG_HOENN_WEEKLY_NINJA_PRIZE, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasWeekly
+	checkitemspace ITEM_TM107
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_JanineNinjasFirst, MSGBOX_DEFAULT
+	giveitem ITEM_TM107
+	setflag FLAG_HOENN_NINJA_DONE
+	setflag FLAG_HOENN_WEEKLY_NINJA_PRIZE
+	msgbox HoennSeek_Text_JanineNinjasAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_JanineNinjasWeekly:
+	msgbox HoennSeek_Text_JanineNinjasAgain, MSGBOX_DEFAULT
+	random 2
+	goto_if_eq VAR_RESULT, 1, HoennSeek_EventScript_JanineNinjasBarb
+	giveitem ITEM_SMOKE_BALL
+	goto HoennSeek_EventScript_JanineNinjasGiven
+HoennSeek_EventScript_JanineNinjasBarb:
+	giveitem ITEM_POISON_BARB
+HoennSeek_EventScript_JanineNinjasGiven:
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	setflag FLAG_HOENN_WEEKLY_NINJA_PRIZE
+	msgbox HoennSeek_Text_JanineNinjasAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Ninja1::
+	trainerbattle_single TRAINER_ABIGAIL_2, HoennSeek_Text_Ninja1Seen, HoennSeek_Text_Ninja1Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja2::
+	trainerbattle_single TRAINER_ABIGAIL_3, HoennSeek_Text_Ninja2Seen, HoennSeek_Text_Ninja2Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja3::
+	trainerbattle_single TRAINER_ABIGAIL_4, HoennSeek_Text_Ninja3Seen, HoennSeek_Text_Ninja3Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja4::
+	trainerbattle_single TRAINER_ABIGAIL_5, HoennSeek_Text_Ninja4Seen, HoennSeek_Text_Ninja4Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+HoennSeek_EventScript_Ninja5::
+	trainerbattle_single TRAINER_CAMERON_2, HoennSeek_Text_Ninja5Seen, HoennSeek_Text_Ninja5Beaten, HoennSeek_EventScript_NinjaFound
+	release
+	end
+
+@ After each battle: a puff of smoke and the student is gone for the week.
+HoennSeek_EventScript_NinjaFound::
+	lock
+	playse SE_M_DOUBLE_TEAM
+	fadescreen FADE_TO_WHITE
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_WHITE
+	addvar VAR_HOENN_STORY_NINJA, 1
+	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_NinjaFoundAll
+	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
+	msgbox HoennSeek_Text_NinjaFound, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_NinjaFoundAll:
+	msgbox HoennSeek_Text_NinjaFoundAll, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_JanineNinjasDare:
+	.string "JANINE: My students say no outsider\n"
+	.string "could ever find them.\p"
+	.string "Want to prove them wrong? All five\n"
+	.string "are hiding between here and FUCHSIA.$"
+
+HoennSeek_Text_JanineNinjasHidden:
+	.string "JANINE: There. They're in place.\n"
+	.string "Look for what doesn't belong!$"
+
+HoennSeek_Text_JanineNinjasCount:
+	.string "JANINE: You've found {STR_VAR_1} of my\n"
+	.string "five students. Keep looking!$"
+
+HoennSeek_Text_JanineNinjasFirst:
+	.string "JANINE: All five? Even the boulder?\n"
+	.string "Father will laugh at us for weeks.\p"
+	.string "Here, you've earned a ninja's move.$"
+
+HoennSeek_Text_JanineNinjasAgain:
+	.string "JANINE: All five again! My students\n"
+	.string "have a lot to learn. Take this.$"
+
+HoennSeek_Text_JanineNinjasAfter:
+	.string "JANINE: They'll be hiding again next\n"
+	.string "week. Better hiding, I promise.$"
+
+HoennSeek_Text_Ninja1Seen:
+	.string "This statue wasn't here yesterday.\n"
+	.string "Is it... breathing?\p"
+	.string "KOJI: You saw through me? Then you\n"
+	.string "will battle me!$"
+
+HoennSeek_Text_Ninja1Beaten:
+	.string "KOJI: I held still for six hours!$"
+
+HoennSeek_Text_Ninja2Seen:
+	.string "This fisherman's line isn't even in\n"
+	.string "the water...\p"
+	.string "AYA: Not one bite all morning. Mine\n"
+	.string "will be on you instead!$"
+
+HoennSeek_Text_Ninja2Beaten:
+	.string "AYA: I should have used real bait.$"
+
+HoennSeek_Text_Ninja3Seen:
+	.string "This cardboard box has feet. And\n"
+	.string "it's shuffling away...\p"
+	.string "HANZO: No one ever looks in boxes!\n"
+	.string "Why did you look in me?$"
+
+HoennSeek_Text_Ninja3Beaten:
+	.string "HANZO: Next time I'll be a much\n"
+	.string "smaller box.$"
+
+HoennSeek_Text_Ninja4Seen:
+	.string "This tree is on the wrong tile.\n"
+	.string "Trees don't move...\p"
+	.string "SHIZUKA: This one does! Hyaah!$"
+
+HoennSeek_Text_Ninja4Beaten:
+	.string "SHIZUKA: I was leaning on purpose.$"
+
+HoennSeek_Text_Ninja5Seen:
+	.string "The boulder blinked.\p"
+	.string "RYUJI: I did not blink! You blinked!\n"
+	.string "Have at you!$"
+
+HoennSeek_Text_Ninja5Beaten:
+	.string "RYUJI: My eyes were so dry...$"
+
+HoennSeek_Text_NinjaFound:
+	.string "The student vanished in a puff of\n"
+	.string "smoke! Found: {STR_VAR_1} of 5.$"
+
+HoennSeek_Text_NinjaFoundAll:
+	.string "The student vanished in a puff of\n"
+	.string "smoke! That's all five.\p"
+	.string "Better go tell JANINE on ROUTE 15.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py
