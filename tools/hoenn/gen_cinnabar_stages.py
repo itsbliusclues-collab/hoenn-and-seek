@@ -8,10 +8,13 @@ CINNABAR (x, y, full block value: metatile, collision and elevation), copied fro
 tiles HnS already has (Brock approved the mockup, Dec 12):
   1 the crew's camp: the beach boulders cleared
   2 the pier: VERMILION port's dock tiles, south of the beach (the boat lands here)
-  3 a house: ROUTE 2's blue-roof house in the south grass (door at 40,30)
-  4 the MART: VIRIDIAN's MART on the west ledge (door at 29,28)
+  3 a house: ROUTE 2's blue-roof house on the north plateau (door at 33,21)
+  4 the MART: VIRIDIAN's MART in the south grass, next to the POKéMON CENTER (door at 41,30)
 Stages add up (stage 3 shows 1-3). HoennCinnabarStages (src/hoenn_stories.c) applies
-them on map load. --png also renders each stage (render_layout.py) to check by eye.
+them on map load. Every stage is walked (check_reach.py's rules, from the POKéMON CENTER's
+door): nothing you could reach before a stage may be cut off by it, and each new door
+must be reachable (Brock, Dec 12: you must be able to walk into every building); the
+tool exits 1 if not. --png also renders each stage (render_layout.py) to check by eye.
 Run by tools/hoenn/regen_all.sh.
 """
 import json, os, struct, sys
@@ -57,18 +60,18 @@ def stage2(b, W):
 
 
 def stage3(b, W):
-    put(b, W, 37, 28, raw("LAYOUT_ROUTE2_HNS", 14, 20, 5, 3))
+    put(b, W, 30, 19, on_rock(raw("LAYOUT_ROUTE2_HNS", 14, 20, 5, 3)))
 
 
-# The MART's metatiles draw grass under the building (their bottom layer), so
-# stage 4 uses copies in CINNABAR's secondary tileset with CINNABAR's ground
+# The house's metatiles draw grass under the building (their bottom layer), so
+# stage 3 uses copies in CINNABAR's secondary tileset with CINNABAR's ground
 # (metatile 0x28C's top layer, the rock) underneath. The tileset keeps its own first
 # ORIG_SECONDARY metatiles; the copies are rewritten after them on every run.
 SEC_DIR = "data/tilesets/secondary/lavaridge_hns"
 PRIM_DIR = "data/tilesets/primary/kanto_general_hns"
 ORIG_SECONDARY = 100
 GROUND = 0x28C
-GRASS = {(0x026C, 0x026D, 0x0013, 0x027D)}  # the bottom layer under the MART's walls and roof
+GRASS = {(0x026C, 0x026D, 0x027C, 0x027D), (0x026C, 0x026D, 0x0001, 0x027D)}  # the grass under the house's roof corners and walls
 NUM_PRIMARY = 640
 
 
@@ -77,10 +80,9 @@ def u16s(path):
     return list(struct.unpack("<%dH" % (len(d) // 2), d))
 
 
-def rock_mart():
-    """The MART's 4x4 blocks, on copies of its metatiles with rock ground under them;
-    writes the copies into the secondary tileset."""
-    rows = raw("LAYOUT_VIRIDIAN_CITY_HNS", 38, 24, 4, 4)
+def on_rock(rows):
+    """A building's blocks, on copies of its metatiles with rock ground under them
+    (where they have grass); writes the copies into the secondary tileset."""
     pm, pa = u16s(PRIM_DIR + "/metatiles.bin"), u16s(PRIM_DIR + "/metatile_attributes.bin")
     sm, sa = u16s(SEC_DIR + "/metatiles.bin")[:ORIG_SECONDARY * 8], u16s(SEC_DIR + "/metatile_attributes.bin")[:ORIG_SECONDARY]
     g = GROUND - NUM_PRIMARY
@@ -103,10 +105,44 @@ def rock_mart():
 
 
 def stage4(b, W):
-    put(b, W, 27, 25, rock_mart())
+    put(b, W, 39, 27, raw("LAYOUT_VIRIDIAN_CITY_HNS", 38, 24, 4, 4))
 
 
 STAGES = [stage1, stage2, stage3, stage4]
+DOORS = {3: (33, 21), 4: (41, 30)}  # stage -> its building's door (buildings.json)
+
+
+def check_walks(stage_blocks):
+    """Walk each stage from the POKéMON CENTER's door: nothing reachable before a stage
+    may be cut off by it (except under its own new blocks), and its door must be reachable."""
+    import tempfile
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import check_reach as C
+    m = json.load(open(P("data/maps/CinnabarIsland_hns/map.json")))
+    m = dict(m, connections=[], object_events=[],
+             warp_events=[w for w in m["warp_events"] if "POKEMON_CENTER" in w["dest_map"]])
+    lay = C.F.LAYOUTS[LAY]
+    orig = lay["blockdata_filepath"]
+    tmp = os.path.join(tempfile.gettempdir(), "cinnabar_stage.bin")
+    bad, prev = [], None
+    try:
+        for k, b in enumerate(stage_blocks):
+            open(tmp, "wb").write(struct.pack("<%dH" % len(b), *b))
+            lay["blockdata_filepath"] = tmp
+            seen = C.reachable(C.F.grid(LAY), m)
+            if prev is not None:
+                pb, ps = prev
+                lost = sorted(p for p in ps if p not in seen and b[p[1] * 72 + p[0]] == pb[p[1] * 72 + p[0]])
+                if lost:
+                    bad.append("stage %d cuts off %d tiles (first %s)" % (k, len(lost), lost[0]))
+            if k in DOORS:
+                x, y = DOORS[k]
+                if (x, y + 1) not in seen:
+                    bad.append("stage %d: the door at %d,%d can't be reached" % (k, x, y))
+            prev = (b, seen)
+    finally:
+        lay["blockdata_filepath"] = orig
+    return bad
 
 
 def main():
@@ -127,6 +163,9 @@ def main():
             lines.append("    {%d, %d, 0x%04X}," % (x, y, v))
         lines += ["};", ""]
         imgs.append(list(cur))
+    bad = check_walks([list(base)] + imgs)
+    if bad:
+        sys.exit("gen_cinnabar_stages: " + "; ".join(bad))
     lines.append("static const struct HoennStage sCinnabarStages[] = {")
     for name, n in names:
         lines.append("    {%s, %d}," % (name, n))

@@ -104,7 +104,7 @@ t = talk_to(E, s, CIN, "EventScript_Foreman", f"{OUT}/f3.ss", presses=9, shots=f
 E.run([f"loadstate {OUT}/f3.ss", "wait 120", f"savestate {OUT}/f3.ss"])
 show("FOREMAN, the stones", t)
 check("job 4: the house is up, the WEEZING", E.getvar(f"{OUT}/f3.ss", V) == 5)
-shot_at(f"{OUT}/f3.ss", 34, 27, "stage3")
+shot_at(f"{OUT}/f3.ss", 34, 24, "stage3")
 
 s = E.give_item(f"{OUT}/f3.ss", f"{OUT}/_6.ss", ITEM_SMOKE_BALL, 1, pocket=0)
 t = talk_to(E, s, CIN, "EventScript_Squatter", f"{OUT}/w1.ss", presses=5, shots=f"{OUT}/weezing")
@@ -114,14 +114,14 @@ t = talk_to(E, f"{OUT}/w1.ss", CIN, "EventScript_Foreman", f"{OUT}/f4.ss", press
 E.run([f"loadstate {OUT}/f4.ss", "wait 120", f"savestate {OUT}/f4.ss"])
 show("FOREMAN, the stairs", t)
 check("PROTECTOR, done", E.getvar(f"{OUT}/f4.ss", V) == 7 and E.has_item(f"{OUT}/f4.ss", ITEM_PROTECTOR))
-shot_at(f"{OUT}/f4.ss", 34, 27, "stage4")
+shot_at(f"{OUT}/f4.ss", 36, 25, "stage4")
 
 # The new doors.
-m = E.go(f"{OUT}/f4.ss", g, n, 29, 29, f"{OUT}/m0.ss")
+m = E.go(f"{OUT}/f4.ss", g, n, 41, 31, f"{OUT}/m0.ss")
 E.run([f"loadstate {m}", "press UP 16", "wait 120", f"savestate {OUT}/m1.ss", f"shot {OUT}/mart.png"])
 w = E.where(f"{OUT}/m1.ss")
 check(f"the MART's door ({w[0]})", w[0] == "CinnabarIsland_Mart_hoenn")
-h = E.go(f"{OUT}/f4.ss", g, n, 40, 31, f"{OUT}/h0.ss")
+h = E.go(f"{OUT}/f4.ss", g, n, 33, 22, f"{OUT}/h0.ss")
 E.run([f"loadstate {h}", "press UP 16", "wait 120", f"savestate {OUT}/h1.ss", f"shot {OUT}/house_in.png"])
 w = E.where(f"{OUT}/h1.ss")
 check(f"the house's door ({w[0]})", w[0] == "CinnabarIsland_House_hoenn")

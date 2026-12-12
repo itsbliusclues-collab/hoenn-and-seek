@@ -136,7 +136,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | GoldenrodCity_TrainStation_hns | 9 | 9 | 240 | (11, 17), (11, 17) |
 | LakeOfRage_hns | 9 | 9 | 432 | (37, 29), (37, 29) |
 | NewSinjoh_HotSprings_hns | 9 | 9 | 592 | (25, 18), (38, 14) |
-| CinnabarIsland_hns | 6 | 6 | 640 | (49, 16), (49, 16) |
+| CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (9, 12), (9, 12) |
 | Route22_hns | 11 | 8 | 620 | (21, 10), (24, 10) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |

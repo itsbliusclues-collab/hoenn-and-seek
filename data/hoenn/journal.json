@@ -836,7 +836,7 @@
        {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 2}], "text": "The dockers camp on CINNABAR's beach. Next, timber: ask at CELADON DEPT. STORE's front desk for the CINNABAR order."},
        {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 3}], "text": "The timber ships from VERMILION. Give the order slip to the dockers' boss."},
        {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 4}], "text": "CINNABAR has a pier, and a boat runs from VERMILION. The FOREMAN needs 5 HARD STONES for a house."},
-       {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 5}], "text": "A house stands on CINNABAR. A WEEZING nests on the west ledge, where the MART goes: get it to move on."},
+       {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 5}], "text": "A house stands on CINNABAR. A WEEZING nests in the grass by the POKéMON CENTER, where the MART goes: get it to move on."},
        {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 6}], "text": "The WEEZING has gone. Tell the FOREMAN."},
        {"if": [{"var": "VAR_HOENN_STORY_BRICKS", "min": 7}], "text": "The crew found stairs under CINNABAR. BLAINE knows where they go."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",

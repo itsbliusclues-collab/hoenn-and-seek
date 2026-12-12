@@ -2082,8 +2082,8 @@
       "purpose": "2.3 K4: the foreman's house, built in job 3 (its door appears with the house tiles).",
       "door": {
         "map": "CinnabarIsland_hns",
-        "x": 40,
-        "y": 30
+        "x": 33,
+        "y": 21
       },
       "template": "house_a",
       "objects": [
@@ -2110,8 +2110,8 @@
       "purpose": "2.3 K4: CINNABAR's new MART, opened at the end of the foreman's jobs.",
       "door": {
         "map": "CinnabarIsland_hns",
-        "x": 29,
-        "y": 28
+        "x": 41,
+        "y": 30
       },
       "template": "mart_viridian",
       "signs": [],

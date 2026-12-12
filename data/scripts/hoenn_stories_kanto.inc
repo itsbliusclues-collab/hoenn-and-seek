@@ -4385,12 +4385,12 @@ HoennSeek_Text_ForemanHouse:
 	.string "moving in.\p"
 	.string "Next is the MART. But a WEEZING has\n"
 	.string "made a nest right where it goes.\p"
-	.string "It's on the west ledge. Get it to\n"
-	.string "move on, will you?$"
+	.string "It's in the grass by the POKéMON\n"
+	.string "CENTER. Get it to move on, will you?$"
 
 HoennSeek_Text_ForemanSquatter:
-	.string "That WEEZING is still on the west\n"
-	.string "ledge, where the MART goes.\p"
+	.string "That WEEZING is still in the grass\n"
+	.string "by the POKéMON CENTER.\p"
 	.string "Battle it, or lure it away. They\n"
 	.string "say WEEZING love a SMOKE BALL.$"
 

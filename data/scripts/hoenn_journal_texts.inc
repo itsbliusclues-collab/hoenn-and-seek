@@ -1910,7 +1910,7 @@ HoennSeek_Text_JournalCinnabarBricksStep4::
 	.string "CINNABAR has a pier, and a boat\nruns from VERMILION. The FOREMAN\lneeds 5 HARD STONES for a house.$"
 
 HoennSeek_Text_JournalCinnabarBricksStep5::
-	.string "A house stands on CINNABAR. A\nWEEZING nests on the west ledge,\lwhere the MART goes: get it to\lmove on.$"
+	.string "A house stands on CINNABAR. A\nWEEZING nests in the grass by the\lPOKéMON CENTER, where the MART\lgoes: get it to move on.$"
 
 HoennSeek_Text_JournalCinnabarBricksStep6::
 	.string "The WEEZING has gone. Tell\nthe FOREMAN.$"
