@@ -4358,3 +4358,55 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Shadow Ball
 - Toxic Spikes
+
+=== TRAINER_CAMERON_3 ===
+Name: DUKE
+Class: Biker Hns
+Pic: Biker Hns
+Gender: Male
+Music: Hg Suspicious 2
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Weezing @ Black Sludge
+Level: 57
+Ability: Levitate
+Nature: Bold
+EVs: 252 HP / 252 Def / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+- Pain Split
+
+Arcanine
+Level: 58
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Close Combat
+
+Houndoom
+Level: 58
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Fire Blast
+- Sludge Bomb
+- Nasty Plot
+
+Muk @ Leftovers
+Level: 59
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Knock Off
+- Ice Punch
+- Shadow Sneak

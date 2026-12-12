@@ -27,6 +27,7 @@
 // Kanto line 4g: K23 the voice from the sea, K33 the ROUTE 3 rockslide.
 // Kanto line 4h: K25 JYNX's long way home.
 // Kanto line 4i: K6 the hidden students.
+// Kanto line 4j: K21 the CYCLING ROAD gang.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -40,6 +41,7 @@
 #include "constants/vars.h"
 #include "constants/species.h"
 #include "constants/opponents.h"
+#include "constants/characters.h"
 #include "constants/hoenn_events_2_3.h"
 #include "constants/hoenn_phone.h"
 #include "constants/event_objects.h"
@@ -76,6 +78,7 @@
 #define HOENN_STORY_TRAINER_NINJA_3       TRAINER_ABIGAIL_4
 #define HOENN_STORY_TRAINER_NINJA_4       TRAINER_ABIGAIL_5
 #define HOENN_STORY_TRAINER_NINJA_5       TRAINER_CAMERON_2
+#define HOENN_STORY_TRAINER_CYCLE_LEADER  TRAINER_CAMERON_3  // K21: DUKE
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -105,6 +108,7 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_NINJA_3,
     HOENN_STORY_TRAINER_NINJA_4,
     HOENN_STORY_TRAINER_NINJA_5,
+    HOENN_STORY_TRAINER_CYCLE_LEADER,    // K21
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -330,6 +334,9 @@ void HoennUpdateStories(void)
     UpdateRobin();
     UpdateNinjas();
 
+    // K21: the CYCLING ROAD gang hangs around both gates on weekends.
+    FlagSetTo(FLAG_HOENN_HIDE_CYCLE_GANG, GetDayOfWeek() != WEEKDAY_SAT && GetDayOfWeek() != WEEKDAY_SUN);
+
     // K2: SILVER waits on ROUTE 22 at night once K1's safe is open, until the
     // letter is settled; then some nights (MON, WED, FRI) he stands outside
     // VIRIDIAN's GYM. HoennNightWeekday: a night counts from its evening.
@@ -472,3 +479,77 @@ u16 HoennStoryGiftLevel(void)
 }
 
 #endif // IS_HNS
+
+// ---- K21: the CYCLING ROAD time trial --------------------------------------
+// The clock is the play time (it runs in battles too, so the road's own bikers
+// cost time: the gang says so). The start is stored as seconds mod 32768 plus
+// the frame, so a run is timed right across any hour; times are in tenths.
+#define CYCLE_SECONDS_WRAP 32768
+
+static u32 CyclePlaySeconds(void)
+{
+    return ((u32)gSaveBlock2Ptr->playTimeHours * 3600 + gSaveBlock2Ptr->playTimeMinutes * 60
+            + gSaveBlock2Ptr->playTimeSeconds) % CYCLE_SECONDS_WRAP;
+}
+
+// Which CYCLING ROAD gate you're in (the two gates share their trigger script).
+u16 HoennCyclingGate(void)
+{
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GATE_CELADON_CITY_ROUTE16_HNS)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GATE_CELADON_CITY_ROUTE16_HNS))
+        return HOENN_CYCLE_GATE_START;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_GATE_FUCHSIA_CITY_ROUTE18_HNS)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_GATE_FUCHSIA_CITY_ROUTE18_HNS))
+        return HOENN_CYCLE_GATE_FINISH;
+    return HOENN_CYCLE_GATE_NONE;
+}
+
+// The target, in tenths: a minute until the leader is beaten, then the weekly
+// board's time (45, 50, 55 or 60 seconds, by the week).
+static u16 CycleTarget(void)
+{
+    static const u16 sWeekly[] = {450, 550, 500, 600};
+
+    if (!FlagGet(FLAG_HOENN_CYCLE_DONE))
+        return HOENN_CYCLE_FIRST_TARGET;
+    return sWeekly[VarGet(VAR_HOENN_WEEK_SEEN) % ARRAY_COUNT(sWeekly)];
+}
+
+static void BufferTenths(u8 *dest, u16 tenths)
+{
+    u8 *end = ConvertIntToDecimalStringN(dest, tenths / 10, STR_CONV_MODE_LEFT_ALIGN, 4);
+    *end++ = CHAR_PERIOD;
+    ConvertIntToDecimalStringN(end, tenths % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+}
+
+void HoennCyclingStart(void)
+{
+    VarSet(VAR_HOENN_CYCLE_START, CyclePlaySeconds());
+    VarSet(VAR_HOENN_CYCLE_START_VB, gSaveBlock2Ptr->playTimeVBlanks);
+}
+
+// Puts the target in STR_VAR_1 (for the gang's challenge line).
+void HoennCyclingBufferTarget(void)
+{
+    BufferTenths(gStringVar1, CycleTarget());
+}
+
+// Stops the clock: STR_VAR_1 = your time, STR_VAR_2 = the target, STR_VAR_3 =
+// your best. Returns TRUE if you beat the target.
+u16 HoennCyclingFinish(void)
+{
+    s32 frames = (s32)((CyclePlaySeconds() + CYCLE_SECONDS_WRAP - VarGet(VAR_HOENN_CYCLE_START)) % CYCLE_SECONDS_WRAP) * 60
+               + (s32)gSaveBlock2Ptr->playTimeVBlanks - (s32)VarGet(VAR_HOENN_CYCLE_START_VB);
+    u32 tenths = frames < 0 ? 0 : (u32)frames / 6;
+    u16 target = CycleTarget();
+
+    if (tenths > 9999)
+        tenths = 9999;
+    if (VarGet(VAR_HOENN_CYCLE_BEST) == 0 || tenths < VarGet(VAR_HOENN_CYCLE_BEST))
+        VarSet(VAR_HOENN_CYCLE_BEST, tenths);
+    BufferTenths(gStringVar1, tenths);
+    BufferTenths(gStringVar2, target);
+    BufferTenths(gStringVar3, VarGet(VAR_HOENN_CYCLE_BEST));
+    return tenths <= target;
+}
+

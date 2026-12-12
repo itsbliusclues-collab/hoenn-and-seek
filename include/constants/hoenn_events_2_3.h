@@ -250,6 +250,20 @@
 #define VAR_HOENN_STORY_NINJA           (HOENN_23_KANTO_VARS + 0x08) // students found this week, 0-5
 #define HOENN_NINJA_COUNT        5
 
+// K21: the CYCLING ROAD gang (a time trial from ROUTE 16's gate down ROUTE 17 to ROUTE 18's gate)
+#define FLAG_HOENN_HIDE_CYCLE_GANG      (HOENN_23_KANTO_FLAGS + 0x6E) // the gang in both CYCLING ROAD gates (weekends)
+#define FLAG_HOENN_CYCLE_ARMED          (HOENN_23_KANTO_FLAGS + 0x6F) // you took the challenge: the clock starts at the ROUTE 16 gate's road side
+#define FLAG_HOENN_CYCLE_RUNNING        (HOENN_23_KANTO_FLAGS + 0x70) // the clock is running
+#define FLAG_HOENN_CYCLE_DONE           (HOENN_23_KANTO_FLAGS + 0x71) // beat the target, then the leader: POWER WEIGHT
+#define FLAG_HOENN_WEEKLY_CYCLE_PRIZE   (HOENN_23_KANTO_WEEKLY + 0x06) // beat this week's target time
+#define VAR_HOENN_CYCLE_START           (HOENN_23_KANTO_VARS + 0x09) // play time at the start, in seconds (mod 32768)
+#define VAR_HOENN_CYCLE_START_VB        (HOENN_23_KANTO_VARS + 0x0A) // ...and its frame (0-59)
+#define VAR_HOENN_CYCLE_BEST            (HOENN_23_KANTO_VARS + 0x0B) // best time in tenths of a second (0 = none)
+#define HOENN_CYCLE_FIRST_TARGET 600 // tenths: one minute
+#define HOENN_CYCLE_GATE_NONE    0
+#define HOENN_CYCLE_GATE_START   1 // Gate_CeladonCity_Route16_hns
+#define HOENN_CYCLE_GATE_FINISH  2 // Gate_FuchsiaCity_Route18_hns
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

@@ -268,6 +268,10 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
 void HoennUpdateStories(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);
+u16 HoennCyclingGate(void);
+void HoennCyclingStart(void);
+void HoennCyclingBufferTarget(void);
+u16 HoennCyclingFinish(void);
 bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_stories.c (K25)
 const u8 *HoennStoriesFollowerScript(void);
 u16 HoennDittoShowFace(void);

@@ -293,6 +293,8 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** a timer from frame counts (the step hook), checked at the far gate. **Hoenn's ROUTE 110 (H41) uses the same code.**
 - **Decide:** **target time** (to be tuned); **does running count** (no bike)? (Default: bike only.)
 - **Needs from you:** nothing.
+- *Built (line 4j): the gang is in both CYCLING ROAD gates on weekends. Their starter (ROUTE 16's gate) arms the clock; it starts when you ride out onto the road and stops when you ride into ROUTE 18's gate, where DUKE waits. The gates already make you ride, so the bike rule comes free. The clock is the play time, so battles on the way count. First target 60 s; after DUKE, a weekly target of 45, 50, 55 or 60 s and a prize (CARBOS, PP UP or STAR PIECE) once a week. **The 60 s was estimated from the road's length (about 220 tiles), not timed on a real ride: tune it after a playtest.***
+
 
 ### K22. Two schools, one street (S–M)
 - **Where / who:** `SaffronCity_FightingDojo_hns` (the KARATE KING), `SaffronCity_Gym_hns` students, `SaffronCity_DojoMaster_hoenn`.

@@ -1792,6 +1792,24 @@ HoennSeek_Text_JournalHiddenStudentsStep5::
 HoennSeek_Text_JournalHiddenStudentsStep6::
 	.string "I found all five of JANINE's\nstudents! Tell her on ROUTE 15.$"
 
+HoennSeek_Text_JournalCyclingGangHint::
+	.string "Bikers' time?$"
+
+HoennSeek_Text_JournalCyclingGangTitle::
+	.string "CYCLING ROAD gang$"
+
+HoennSeek_Text_JournalCyclingGangRumor::
+	.string "On weekends a biker gang takes\nover the CYCLING ROAD. They only\lrespect riders who beat\ltheir time.$"
+
+HoennSeek_Text_JournalCyclingGangFoundText::
+	.string "I beat the CYCLING ROAD gang's\ntime and their leader DUKE. They\lpost a new time every week.$"
+
+HoennSeek_Text_JournalCyclingGangWhen::
+	.string "Weekends at the CYCLING\nROAD gates.$"
+
+HoennSeek_Text_JournalCyclingGangStep1::
+	.string "The CYCLING ROAD gang times riders\nfrom the ROUTE 16 gate to the\lROUTE 18 gate. I need under\la minute.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

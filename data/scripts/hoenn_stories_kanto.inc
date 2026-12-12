@@ -3638,6 +3638,204 @@ HoennSeek_Text_NinjaFoundAll:
 	.string "smoke! That's all five.\p"
 	.string "Better go tell JANINE on ROUTE 15.$"
 
+@ K21 The CYCLING ROAD gang: on weekends a biker gang hangs around both
+@ CYCLING ROAD gates. Their starter at ROUTE 16's gate times you from the gate's
+@ road side (the shared gate trigger, Gate_CeladonCity_Route16_EnterCyclingRoad,
+@ calls HoennSeek_EventScript_CycleEnter) to ROUTE 18's gate (..._ExitCyclingRoad
+@ calls HoennSeek_EventScript_CycleExit). Under a minute, and their leader DUKE
+@ battles you for a POWER WEIGHT. After that, the weekly board: a new target each
+@ week (45-60 s), and beating it gives a prize once a week. The clock is the play
+@ time, so battles on the way count (the road's own bikers cost time).
+HoennSeek_EventScript_CycleStarter::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CYCLE_RUNNING, HoennSeek_EventScript_CycleStarterGo
+	special HoennCyclingBufferTarget
+	goto_if_set FLAG_HOENN_CYCLE_DONE, HoennSeek_EventScript_CycleStarterBoard
+	msgbox HoennSeek_Text_CycleStarterIntro, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_CycleStarterAsk
+HoennSeek_EventScript_CycleStarterBoard:
+	msgbox HoennSeek_Text_CycleStarterBoard, MSGBOX_DEFAULT
+HoennSeek_EventScript_CycleStarterAsk:
+	msgbox HoennSeek_Text_CycleStarterAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_CycleStarterNo
+	setflag FLAG_HOENN_CYCLE_ARMED
+	msgbox HoennSeek_Text_CycleStarterArmed, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CycleStarterNo:
+	clearflag FLAG_HOENN_CYCLE_ARMED
+	msgbox HoennSeek_Text_CycleStarterNo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CycleStarterGo:
+	msgbox HoennSeek_Text_CycleStarterGo, MSGBOX_DEFAULT
+	release
+	end
+
+@ Riding out onto the road (either gate). From ROUTE 16's, the clock starts
+@ if you took the challenge; from ROUTE 18's, a run in progress is off.
+HoennSeek_EventScript_CycleEnter::
+	specialvar VAR_RESULT, HoennCyclingGate
+	goto_if_eq VAR_RESULT, HOENN_CYCLE_GATE_FINISH, HoennSeek_EventScript_CycleVoid
+	goto_if_unset FLAG_HOENN_CYCLE_ARMED, HoennSeek_EventScript_CycleNothing
+	clearflag FLAG_HOENN_CYCLE_ARMED
+	setflag FLAG_HOENN_CYCLE_RUNNING
+	msgbox HoennSeek_Text_CycleGo, MSGBOX_DEFAULT
+	closemessage
+	special HoennCyclingStart
+	return
+HoennSeek_EventScript_CycleVoid:
+	clearflag FLAG_HOENN_CYCLE_RUNNING
+HoennSeek_EventScript_CycleNothing:
+	return
+
+@ Riding off the road (either gate). Into ROUTE 18's: the clock stops.
+HoennSeek_EventScript_CycleExit::
+	goto_if_unset FLAG_HOENN_CYCLE_RUNNING, HoennSeek_EventScript_CycleNothing
+	clearflag FLAG_HOENN_CYCLE_RUNNING
+	specialvar VAR_RESULT, HoennCyclingGate
+	goto_if_ne VAR_RESULT, HOENN_CYCLE_GATE_FINISH, HoennSeek_EventScript_CycleTurnedBack
+	specialvar VAR_RESULT, HoennCyclingFinish
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CycleSlow
+	goto_if_unset FLAG_HOENN_CYCLE_DONE, HoennSeek_EventScript_CycleLeader
+	msgbox HoennSeek_Text_CycleBoardBeat, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_WEEKLY_CYCLE_PRIZE, HoennSeek_EventScript_CycleNothing
+	call HoennSeek_EventScript_CyclePrize
+	return
+HoennSeek_EventScript_CycleSlow:
+	msgbox HoennSeek_Text_CycleSlow, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_CycleTurnedBack:
+	msgbox HoennSeek_Text_CycleTurnedBack, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_CycleLeader:
+	msgbox HoennSeek_Text_CycleFast, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_CycleDukeBattle
+	return
+
+@ DUKE's battle, from the finish line or by talking to him afterwards.
+HoennSeek_EventScript_CycleDukeBattle:
+	msgbox HoennSeek_Text_CycleDukeIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_CAMERON_3, HoennSeek_Text_CycleDukeDefeat
+	msgbox HoennSeek_Text_CycleDukeWon, MSGBOX_DEFAULT
+	giveitem ITEM_POWER_WEIGHT
+	setflag FLAG_HOENN_CYCLE_DONE
+	setflag FLAG_HOENN_WEEKLY_CYCLE_PRIZE
+	msgbox HoennSeek_Text_CycleDukeBoard, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_CyclePrize:
+	random 3
+	switch VAR_RESULT
+	case 0, HoennSeek_EventScript_CyclePrizeCarbos
+	case 1, HoennSeek_EventScript_CyclePrizePPUp
+	giveitem ITEM_STAR_PIECE
+	goto HoennSeek_EventScript_CyclePrizeGiven
+HoennSeek_EventScript_CyclePrizeCarbos:
+	giveitem ITEM_CARBOS
+	goto HoennSeek_EventScript_CyclePrizeGiven
+HoennSeek_EventScript_CyclePrizePPUp:
+	giveitem ITEM_PP_UP
+HoennSeek_EventScript_CyclePrizeGiven:
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CycleNothing
+	setflag FLAG_HOENN_WEEKLY_CYCLE_PRIZE
+	return
+
+@ DUKE himself, in ROUTE 18's gate.
+HoennSeek_EventScript_CycleDuke::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_CYCLE_DONE, HoennSeek_EventScript_CycleDukeAfter
+	goto_if_eq VAR_HOENN_CYCLE_BEST, 0, HoennSeek_EventScript_CycleDukeNotYet
+	goto_if_gt VAR_HOENN_CYCLE_BEST, HOENN_CYCLE_FIRST_TARGET, HoennSeek_EventScript_CycleDukeNotYet
+	call HoennSeek_EventScript_CycleDukeBattle
+	release
+	end
+HoennSeek_EventScript_CycleDukeNotYet:
+	msgbox HoennSeek_Text_CycleDukeNotYet, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CycleDukeAfter:
+	special HoennCyclingBufferTarget
+	msgbox HoennSeek_Text_CycleDukeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CycleStarterIntro:
+	.string "This road's ours on weekends. You\n"
+	.string "want down it? Beat our time.\p"
+	.string "Ride from here to the FUCHSIA gate in\n"
+	.string "{STR_VAR_1} seconds. DUKE waits there.\p"
+	.string "The clock doesn't stop for battles,\n"
+	.string "so watch out for the road's bikers.$"
+
+HoennSeek_Text_CycleStarterBoard:
+	.string "This week's time on the board:\n"
+	.string "{STR_VAR_1} seconds. Think you can?$"
+
+HoennSeek_Text_CycleStarterAsk:
+	.string "Want me to start the clock when\n"
+	.string "you ride out of the gate?$"
+
+HoennSeek_Text_CycleStarterArmed:
+	.string "Get on your bike. The clock starts\n"
+	.string "the moment you hit the road!$"
+
+HoennSeek_Text_CycleStarterNo:
+	.string "Then stay off our road, slowpoke.$"
+
+HoennSeek_Text_CycleStarterGo:
+	.string "What are you doing back here?\n"
+	.string "The clock's running! Go, go!$"
+
+HoennSeek_Text_CycleGo:
+	.string "BIKER: Three, two, one... GO!$"
+
+HoennSeek_Text_CycleSlow:
+	.string "BIKER: {STR_VAR_1} seconds. The time to\n"
+	.string "beat is {STR_VAR_2}. Too slow!\p"
+	.string "Your best is {STR_VAR_3}. Try again from\n"
+	.string "the ROUTE 16 gate.$"
+
+HoennSeek_Text_CycleTurnedBack:
+	.string "You turned back? The clock's off.\n"
+	.string "No time for you.$"
+
+HoennSeek_Text_CycleFast:
+	.string "BIKER: {STR_VAR_1} seconds! Under\n"
+	.string "{STR_VAR_2}! DUKE, this one's fast!$"
+
+HoennSeek_Text_CycleDukeIntro:
+	.string "DUKE: Fast on wheels, huh? Let's see\n"
+	.string "if your POKéMON keep up!$"
+
+HoennSeek_Text_CycleDukeDefeat:
+	.string "Eating my own dust...$"
+
+HoennSeek_Text_CycleDukeWon:
+	.string "DUKE: Fine, fine. The road's yours\n"
+	.string "too. Take this, it builds legs.$"
+
+HoennSeek_Text_CycleDukeBoard:
+	.string "DUKE: We put a new time on the board\n"
+	.string "every week. Beat it for a prize!$"
+
+HoennSeek_Text_CycleDukeNotYet:
+	.string "DUKE: Nobody battles me till they\n"
+	.string "beat our time down the road.\p"
+	.string "Talk to my buddy at the ROUTE 16\n"
+	.string "gate. He'll time you.$"
+
+HoennSeek_Text_CycleDukeAfter:
+	.string "DUKE: This week's time is {STR_VAR_1}\n"
+	.string "seconds. Start at the ROUTE 16 gate!$"
+
+HoennSeek_Text_CycleBoardBeat:
+	.string "BIKER: {STR_VAR_1} seconds! That beats\n"
+	.string "this week's {STR_VAR_2}!\p"
+	.string "Here's your prize.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

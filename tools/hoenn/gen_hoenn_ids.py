@@ -109,6 +109,8 @@ LATE_TRAINERS = [
     "TRAINER_ABIGAIL_4",
     "TRAINER_ABIGAIL_5",
     "TRAINER_CAMERON_2",
+    # 2.3 stories, Kanto line 4j
+    "TRAINER_CAMERON_3",            # K21: DUKE, the CYCLING ROAD gang's leader
 ]
 
 def rd(p):

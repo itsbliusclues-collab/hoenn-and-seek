@@ -1315,3 +1315,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 4i: routes (Dec 12; `2.3-stories/kanto.md` K6)
 
 - [ ] **The hidden students (K6):** after FUCHSIA's GYM, talk to JANINE at her ROUTE 15 weekend spot. Five students appear in disguise: a statue in FUCHSIA's garden (east, by the pond), a fisherman at that pond, a cardboard box on ROUTE 15's west path, a tree in ROUTE 15's middle field, a boulder at ROUTE 15's east end. Talk to each: a battle, then a puff of smoke ("Found: N of 5"). JANINE gives TM107 for all five. Next week they're back; all five again gives a SMOKE BALL or a POISON BARB. The journal counts them.
+
+## 2.3 stories, Kanto line 4j: routes (Dec 12; `2.3-stories/kanto.md` K21)
+
+- [ ] **CYCLING ROAD gang (K21):** on a weekend, talk to the biker in the ROUTE 16 gate (west of CELADON) and say YES. Ride out onto the road ("GO!"), down ROUTE 17 and into the ROUTE 18 gate. Under 60 seconds: DUKE battles you, POWER WEIGHT. Over: your time, the target and your best. **Is 60 seconds fair on a real ride?** (It's an estimate: the test warps instead of riding.) After DUKE, the starter shows the week's time; beating it gives a CARBOS, PP UP or STAR PIECE once a week.

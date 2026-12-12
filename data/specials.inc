@@ -915,5 +915,9 @@ gSpecials::
 	def_special HoennDittoFacesSeen
 	def_special HoennSchoolsAllBeaten       @ 2.3 K22
 	def_special HoennStoryIsNight           @ 2.3 K18
+	def_special HoennCyclingGate            @ 2.3 K21
+	def_special HoennCyclingStart           @ 2.3 K21
+	def_special HoennCyclingBufferTarget    @ 2.3 K21
+	def_special HoennCyclingFinish          @ 2.3 K21
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9
