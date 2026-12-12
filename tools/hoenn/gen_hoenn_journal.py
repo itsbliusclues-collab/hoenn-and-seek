@@ -43,6 +43,7 @@ def when_text(w):
     if "hour" in w:
         parts.append("at noon" if w["hour"] == 12 else "at %d o'clock" % w["hour"])
     if w.get("times"):
+        # Journal when-lines name the hours (Aidan, Dec 11; TIP_TIMES explains them elsewhere).
         # Evening is a single hour in this build (EVENING_HOUR_BEGIN/END in
         # include/constants/rtc.h: 6 to 7 PM), easy to miss, so those lines name the hours.
         if w["times"] == ["evening"]:

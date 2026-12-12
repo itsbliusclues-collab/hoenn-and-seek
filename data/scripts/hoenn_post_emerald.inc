@@ -103,6 +103,7 @@ HoennSeek_EventScript_SootopolisMover::
 	lock
 	faceplayer
 	playmoncry SPECIES_VIGOROTH, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SootopolisMoverSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_SootopolisMover, MSGBOX_DEFAULT
 	waitmoncry
 	release
@@ -113,7 +114,7 @@ HoennSeek_Text_SootopolisWorkerM:
 	.string "rain came down so hard it cracked\l"
 	.string "the stone.\p"
 	.string "We're fixing the walls one block at\n"
-	.string "a time. Sootopolis stone, cut from\l"
+	.string "a time. SOOTOPOLIS stone, cut from\l"
 	.string "the crater itself.\p"
 	.string "It took a thousand years to build\n"
 	.string "this city. It can take us a few to\l"
@@ -125,9 +126,11 @@ HoennSeek_Text_SootopolisWorkerF:
 	.string "We hired VIGOROTH movers from\n"
 	.string "LITTLEROOT to carry the stone. They\l"
 	.string "never get tired.\p"
-	.string "...I do, though.$"
+	.string "…I do, though.$"
+
+HoennSeek_Text_SootopolisMoverSound:
+	.string "Vigo! Vigo!$"
 
 HoennSeek_Text_SootopolisMover:
-	.string "VIGOROTH: Vigo! Vigo!\p"
-	.string "It's carrying a block of white\n"
-	.string "stone twice its size, and grinning.$"
+	.string "VIGOROTH grins as it carries a\n"
+	.string "block of white stone twice its size.$"

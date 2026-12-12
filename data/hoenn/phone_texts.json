@@ -4,7 +4,7 @@
    [
     "Hello, {PLAYER}! It's ROSE.",
     "My {STR_VAR_3}'s petals smell sweeter every day.",
-    "Hoenn's flowers agree with it."
+    "HOENN's flowers agree with it."
    ],
    [
     "{PLAYER}, hello! The flowers on ROUTE 118 are blooming.",
@@ -70,7 +70,7 @@
     "My {STR_VAR_3} barely blinks at sand now."
    ],
    [
-    "BROOKE here. I've been studying the JOHTO champion's style. Yours.",
+    "BROOKE here. I've been studying the JOHTO CHAMPION's style. Yours.",
     "It's educational."
    ]
   ],
@@ -331,7 +331,7 @@
  "TRAINER_ROBERT_1": {
   "general": [
    [
-    "ROBERT here! My {STR_VAR_3} flew all the way to Fortree and back!"
+    "ROBERT here! My {STR_VAR_3} flew all the way to FORTREE and back!"
    ],
    [
     "It's ROBERT! The winds on ROUTE 120 are perfect today."

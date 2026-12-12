@@ -269,7 +269,7 @@ HoennSeek_Text_GauntletGruntIntro:
 	.string "GRUNT: You think I'm scared of one\nkid? I've got six POKéMON and\lnowhere else to be!$"
 
 HoennSeek_Text_GauntletGruntLose:
-	.string "Six wasn't enough...$"
+	.string "Six wasn't enough…$"
 
 HoennSeek_Text_GauntletJennyAfter2:
 	.string "That's the grunts. Now the ones\nwho ran from me. Look sharp.$"
@@ -284,7 +284,7 @@ HoennSeek_Text_GauntletPetrelLose:
 	.string "Unmasked AND beaten. Again.$"
 
 HoennSeek_Text_GauntletJennyAfter3:
-	.string "PROTON, PETREL. Stay where I can\nsee you. ...And here's the\lfront row.$"
+	.string "PROTON, PETREL. Stay where I can\nsee you. …And here's the\lfront row.$"
 
 HoennSeek_Text_GauntletArianaIntro:
 	.string "ARIANA: The kid from GOLDENROD.\nOf course.$"
@@ -296,22 +296,22 @@ HoennSeek_Text_GauntletJennySplit:
 	.string "JENNY: ARIANA's mine.\nGo, ARCANINE!\p{PLAYER}, ARCHER's all yours. Don't\nhold back.$"
 
 HoennSeek_Text_GauntletArcherLose:
-	.string "...So that's how it ends.$"
+	.string "…So that's how it ends.$"
 
 HoennSeek_Text_GauntletArbokDown:
 	.string "JENNY: ARBOK's down, ARIANA.\nIt's over.$"
 
 HoennSeek_Text_GauntletArianaAfter:
-	.string "ARIANA: ...He's not coming.$"
+	.string "ARIANA: …He's not coming.$"
 
 HoennSeek_Text_GauntletArcherLetter:
-	.string "ARCHER: ...I wrote you a letter,\nyou know. After the TOWER. I meant\lto leave it here for when you'd\lbeaten every GYM in KANTO.\pNo grudges, it said. I'd leave\nKANTO, build a stronger ROCKET\lsomewhere he'd be proud of, and\lyou'd hear of it one day.$"
+	.string "ARCHER: …I wrote you a letter,\nyou know. After the TOWER. I meant\lto leave it here for when you'd\lbeaten every GYM in KANTO.\pNo grudges, it said. I'd leave\nKANTO, build a stronger ROCKET\lsomewhere he'd be proud of, and\lyou'd hear of it one day.$"
 
 HoennSeek_Text_GauntletArcherTears:
 	.string "ARCHER tore the letter\ninto pieces.$"
 
 HoennSeek_Text_GauntletArcherLast:
-	.string "ARCHER: What did I even want you\nto think of me?\p...Even his own son wants nothing\nto do with us.$"
+	.string "ARCHER: What did I even want you\nto think of me?\p…Even his own son wants nothing\nto do with us.$"
 
 HoennSeek_Text_GauntletJennyTakesIn:
 	.string "JENNY: That's all of them. My\nofficers are coming up the\lroad now.\pARCHER went quietly. First time\nhe's ever not argued.$"
