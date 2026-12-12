@@ -269,6 +269,20 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species);
 s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 u16 HoennSchoolsAllBeaten(void);
+u16 HoennStoryIsNight(void);
+u16 HoennCyclingGate(void);
+void HoennCyclingStart(void);
+void HoennCyclingBufferTarget(void);
+u16 HoennCyclingFinish(void);
+u16 HoennLeadStaysAwake(void);
+void HoennCinnabarStages(void);             // 2.3 K4: CINNABAR's ON_LOAD
+void HoennSetupArmoredMewtwo(void);         // 2.3 K5: the lab's armored MEWTWO
+u16 HoennGardenSign(void);                  // 2.3 K34: ERIKA's garden
+bool16 HoennGardenSeed(void);
+u16 HoennGardenCounts(void);
+void HoennCeladonGarden(void);
+bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_stories.c (K25)
+const u8 *HoennStoriesFollowerScript(void);
 u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)

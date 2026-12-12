@@ -12,6 +12,9 @@ VermilionCity_Bunkhouse_hoenn_EventScript_Npc2::
 	msgbox VermilionCity_Bunkhouse_hoenn_Text_Npc2, MSGBOX_NPC
 	end
 
+VermilionCity_Bunkhouse_hoenn_EventScript_Npc3::
+	goto HoennSeek_EventScript_DockBoss
+
 VermilionCity_Bunkhouse_hoenn_Text_Npc0:
 	.string "Sailors sleep here between\nvoyages. The bunks are hard, but\lthey don't rock.\pThirty years on the sea, and I\nstill get seasick on land!$"
 

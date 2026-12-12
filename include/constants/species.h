@@ -1688,7 +1688,10 @@
 #define SPECIES_TATSUGIRI_STRETCHY_MEGA                 1571
 #define SPECIES_GLIMMORA_MEGA                           1572
 
-#define SPECIES_EGG                                     (SPECIES_GLIMMORA_MEGA + 1)
+// Hoenn & Seek 2.3 (K5): the armored MEWTWO of CINNABAR's lab. Battle only (it can't be caught).
+#define SPECIES_MEWTWO_ARMORED                          (SPECIES_GLIMMORA_MEGA + 1)
+
+#define SPECIES_EGG                                     (SPECIES_MEWTWO_ARMORED + 1)
 
 #define NUM_SPECIES SPECIES_EGG
 

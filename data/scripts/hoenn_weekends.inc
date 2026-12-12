@@ -260,7 +260,10 @@ HoennSeek_EventScript_Weekend_JANINE::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_JANINE @ 2.3 P1: the journal's LEADER_JANINE row is found
+	call HoennSeek_EventScript_JanineNinjas
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_JANINE_Rematch
 	msgbox HoennSeek_Text_Weekend_JANINE, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_JANINE_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_JANINE, SaffronCity_FightingDojoVIP_EventScript_Janine
 	closemessage
 	release
@@ -310,7 +313,10 @@ HoennSeek_EventScript_Weekend_BLAINE::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_BLAINE @ 2.3 P1: the journal's LEADER_BLAINE row is found
+	call HoennSeek_EventScript_BlaineQuiz
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_BLAINE_Rematch
 	msgbox HoennSeek_Text_Weekend_BLAINE, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_BLAINE_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_BLAINE, SaffronCity_FightingDojoVIP_EventScript_Blaine
 	closemessage
 	release

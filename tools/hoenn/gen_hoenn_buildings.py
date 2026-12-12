@@ -88,8 +88,11 @@ def daily_gift(name, k, g):
     base = "%s_EventScript_Npc%d" % (name, k)
     tb = "%s_Text_Npc%d" % (name, k)
     items = list(dict.fromkeys(g["items"]))  # one giveitem label per distinct item
-    sc = ["%s::" % base, "\tlock", "\tfaceplayer",
-          "\tgoto_if_set %s, %s_Done" % (g["flag"], base),
+    sc = ["%s::" % base, "\tlock", "\tfaceplayer"]
+    # "first_call" (2.3 K34): a story script called first; it ends the script itself
+    # when it has something to say, or returns to the gift.
+    sc += ["\t%s" % line for line in g.get("first_call", [])]
+    sc += ["\tgoto_if_set %s, %s_Done" % (g["flag"], base),
           "\tmsgbox %s_Intro, MSGBOX_DEFAULT" % tb,
           "\tspecialvar VAR_RESULT, GetDayOfWeek",
           "\tswitch VAR_RESULT"]

@@ -7,6 +7,8 @@ CeladonCity_FloristsHouse_hoenn_MapScripts::
 CeladonCity_FloristsHouse_hoenn_EventScript_Npc0::
 	lock
 	faceplayer
+	setvar VAR_0x8004, HOENN_GARDEN_SEED_FLORIST
+	call HoennSeek_EventScript_GardenSeed
 	goto_if_set FLAG_HOENN_DAILY_FLORIST_GIFT, CeladonCity_FloristsHouse_hoenn_EventScript_Npc0_Done
 	msgbox CeladonCity_FloristsHouse_hoenn_Text_Npc0_Intro, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, GetDayOfWeek

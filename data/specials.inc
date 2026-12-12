@@ -914,5 +914,17 @@ gSpecials::
 	def_special HoennDittoShowFace          @ 2.3 K19 (src/hoenn_stories.c)
 	def_special HoennDittoFacesSeen
 	def_special HoennSchoolsAllBeaten       @ 2.3 K22
+	def_special HoennStoryIsNight           @ 2.3 K18
+	def_special HoennCyclingGate            @ 2.3 K21
+	def_special HoennCyclingStart           @ 2.3 K21
+	def_special HoennCyclingBufferTarget    @ 2.3 K21
+	def_special HoennCyclingFinish          @ 2.3 K21
+	def_special HoennLeadStaysAwake         @ 2.3 K16
+	def_special HoennCinnabarStages         @ 2.3 K4
+	def_special HoennSetupArmoredMewtwo     @ 2.3 K5
+	def_special HoennGardenSign             @ 2.3 K34
+	def_special HoennGardenSeed
+	def_special HoennGardenCounts
+	def_special HoennCeladonGarden
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9

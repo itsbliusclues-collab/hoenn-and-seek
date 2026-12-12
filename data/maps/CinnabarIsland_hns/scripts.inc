@@ -1,9 +1,15 @@
 CinnabarIsland_hns_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, CinnabarIsland_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, CinnabarIsland_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SetTimeEncounters
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, HoennSeek_CinnabarOnFrame
 	.byte 0
 	
+@ 2.3 K4: the island's rebuild so far (camp, pier, house, MART)
+CinnabarIsland_OnLoad:
+	special HoennCinnabarStages
+	end
+
 CinnabarIsland_OnTransition:
 	setflag FLAG_VISITED_CINNABAR_ISLAND
 	callnative SetTimeBasedEncounters

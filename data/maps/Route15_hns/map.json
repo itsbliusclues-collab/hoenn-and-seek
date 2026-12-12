@@ -286,6 +286,48 @@
       "flag": "FLAG_TEMP_1"
     },
     {
+      "local_id": "LOCALID_HOENN_NINJA_3",
+      "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
+      "x": 25,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Ninja3",
+      "flag": "FLAG_HOENN_HIDE_NINJA_3"
+    },
+    {
+      "local_id": "LOCALID_HOENN_NINJA_4",
+      "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE_HNS",
+      "x": 66,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Ninja4",
+      "flag": "FLAG_HOENN_HIDE_NINJA_4"
+    },
+    {
+      "local_id": "LOCALID_HOENN_NINJA_5",
+      "graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK_HNS",
+      "x": 90,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Ninja5",
+      "flag": "FLAG_HOENN_HIDE_NINJA_5"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_JANINE_HNS",
       "x": 36,
       "y": 14,

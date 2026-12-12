@@ -104,6 +104,20 @@ LATE_TRAINERS = [
     # ROBIN's training (Dec 12)
     "TRAINER_JESSICA_2",            # K11: DREW, a LEAGUE hopeful on ROUTE 22
     "TRAINER_WINSTON_2",            # K11: ELLE, his training partner
+    # 2.3 stories, Kanto line 4f
+    "TRAINER_RICKY_5",              # K18: the SAFARI cove's poacher
+    # 2.3 stories, Kanto line 4i
+    "TRAINER_ABIGAIL_2",            # K6: JANINE's five students
+    "TRAINER_ABIGAIL_3",
+    "TRAINER_ABIGAIL_4",
+    "TRAINER_ABIGAIL_5",
+    "TRAINER_CAMERON_2",
+    # 2.3 stories, Kanto line 4j
+    "TRAINER_CAMERON_3",            # K21: DUKE, the CYCLING ROAD gang's leader
+    "TRAINER_DALTON_2",             # K4: the VERMILION dockers' boss
+    "TRAINER_DALTON_3",             # K5: the CINNABAR lab's first scientist
+    "TRAINER_DALTON_4",             # K5: the second scientist
+    "TRAINER_DALTON_5",             # K5: ARIANA, at the lab's gate
 ]
 
 def rd(p):
