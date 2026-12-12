@@ -151,6 +151,16 @@ class Emu:
                   f"w16 {slots + 4 * k + 2:x} {qty ^ key}", "wait 2", f"savestate {state_out}"])
         return state_out
 
+    def has_item(self, state, item, pockets=8):
+        """TRUE if any bag pocket (gBagPockets[0..pockets-1]) holds item id `item`."""
+        for k in range(pockets):
+            slots, cap = self.read_words(state, self.s("gBagPockets") + 8 * k, 2)
+            if not slots:
+                continue
+            if any(w & 0xFFFF == item for w in self.read_words(state, slots, cap & 0x3FF)):
+                return True
+        return False
+
     def callback2(self, state):
         a = self.read_words(state, self.s("gMain") + 4, 1)[0] & ~1
         return self.addr2sym.get(a, hex(a))
@@ -350,9 +360,10 @@ class Emu:
         self.log.append((state_in, texts))
         return texts
 
-    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None):
+    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False):
         """Auto-win the current battle: foe battlers get HP 1 and Atk/SpA 1, then A is mashed.
-        Returns (texts, still_in_battle)."""
+        guard=True also puts our battlers back at 200 HP every round
+        (stay under max HP: long battles against strong teams of six). Returns (texts, still_in_battle)."""
         bm, main = self.s("gBattleMons"), self.s("gMain")
         cmds = [f"loadstate {state_in}"]
         for i in range(rounds):
@@ -363,6 +374,8 @@ class Emu:
                 base = bm + 136 * b
                 cmds += [f"w16 {base + 2:x} 999", f"w16 {base + 6:x} 999", f"w16 {base + 8:x} 999"]
                 cmds += [f"w8 {base + 37 + m:x} 20" for m in range(4)]  # PP never runs out
+                if guard:  # HP (+42)
+                    cmds += [f"w16 {base + 42:x} 200"]
             if i % 2 == 0:  # pick a move explicitly: FIGHT, then rotate through moves 1-3
                 extra = [[], ["RIGHT"], ["DOWN"], ["DOWN", "RIGHT"]][(i // 2) % 4]
                 cmds += ["press UP 2", "wait 3", "press LEFT 2", "wait 3", "press A 4", "wait 20",

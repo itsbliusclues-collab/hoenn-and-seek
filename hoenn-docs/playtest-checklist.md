@@ -1279,3 +1279,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **Off the rails (K13):** once the MAGNET TRAIN runs, SAFFRON station's engineer talks about the stops. Check SAFFRON's right ticket gate, then GOLDENROD's, then SAFFRON's again: a PORYGON battle (holding an UP-GRADE, catchable).
 - [ ] **DIGLETT's last stand (K15):** ROUTE 11's ENGINEER (the foreman) asks who's wrecking his machines. A DIGLETT in the cave's tunnel shows you; PEWTER MUSEUM's receptionist lends the cave map; the foreman reroutes: ROCKY HELMET + SOFT SAND.
 - [ ] **ROUTE 12:** the two fishermen, a TENTACRUEL and the fishing sign are on the pier again (they'd been pushed off the map).
+
+## 2.3 stories, Kanto line 4b: routes, second batch (Dec 12; `2.3-stories/kanto.md` K12, K24)
+
+- [ ] **The CLEFAIRY's ship (K24):** on a MONDAY night, a CLEFAIRY stands in the sand south of MT. MOON's square, beside a pile of rocks. Talk to it, then check the pile: without a MOON STONE it says what's missing; with one, STARDUST ×3 and a CLEFAIRY DOLL (to the PC).
+- [ ] **The old challenger (K12):** with 8 KANTO BADGES, GORDON and his TAUROS camp by the small cave east of VICTORY ROAD's entrance on ROUTE 23. He battles on SATURDAYS only, once a week, three times (teams of 4, 5, 6). The week after the third, INDIGO's POKéMON CENTER COOLTRAINER says he reached AGATHA; that SATURDAY he's back at camp: one last battle, TM122 DOUBLE-EDGE. He then lives in ROUTE 2's house with his TAUROS; his granddaughter NELL battles you once.
+- [ ] Do GORDON's levels feel right? He follows the progress ladder like the other story trainers (his teams are written at 58–66 and never go below that).

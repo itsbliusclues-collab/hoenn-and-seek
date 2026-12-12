@@ -83,6 +83,12 @@ LATE_TRAINERS = [
     "TRAINER_BERNIE_2",
     "TRAINER_BERNIE_3",             # K22: the GYM's PSYCHICs
     "TRAINER_BROOKE_2",
+    # 2.3 stories, Kanto line 4b
+    "TRAINER_BROOKE_3",             # K12: GORDON's three SATURDAYS
+    "TRAINER_BROOKE_4",
+    "TRAINER_CALVIN_2",
+    "TRAINER_CALVIN_3",             # K12: GORDON's last battle
+    "TRAINER_CALVIN_4",             # K12: his granddaughter NELL
 ]
 
 def rd(p):

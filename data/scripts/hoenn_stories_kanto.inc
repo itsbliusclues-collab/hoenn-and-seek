@@ -2104,6 +2104,266 @@ HoennSeek_Text_ShipPileDone:
 	.string "The CLEFAIRY's ship, with a MOON\n"
 	.string "STONE shining on top.$"
 
+@ ---------------------------------------------------------------- K12
+@ K12 The old challenger: GORDON, a veteran with a TAUROS, camps by VICTORY
+@ ROAD's side cave on ROUTE 23 once you have 8 KANTO BADGES. Eleven times he's
+@ walked into the LEAGUE and out again. Three SATURDAYS he battles you, each
+@ team stronger (BROOKE_3, BROOKE_4, CALVIN_2); then he's gone. The next week
+@ INDIGO's POKéMON CENTER says he got to AGATHA, and on SATURDAY he's back at
+@ camp, packing, for one last battle (CALVIN_3): TM122 DOUBLE-EDGE. He retires
+@ to his daughter's house on ROUTE 2, where his granddaughter NELL battles you
+@ once with the young TAUROS he gave her (CALVIN_4).
+HoennSeek_EventScript_GordonCamp::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_GORDON, HOENN_GORDON_HEARD, HoennSeek_EventScript_GordonLast
+	goto_if_ge VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_3, HoennSeek_EventScript_GordonGone
+	goto_if_ne VAR_HOENN_STORY_GORDON, HOENN_GORDON_NONE, HoennSeek_EventScript_GordonCheckDay
+	msgbox HoennSeek_Text_GordonMeet, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_MET
+HoennSeek_EventScript_GordonCheckDay:
+	specialvar VAR_RESULT, GetDayOfWeek
+	goto_if_ne VAR_RESULT, HOENN_SATURDAY, HoennSeek_EventScript_GordonNotSaturday
+	goto_if_set FLAG_HOENN_WEEKLY_GORDON, HoennSeek_EventScript_GordonNextWeek
+	goto_if_eq VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_1, HoennSeek_EventScript_GordonBattle2
+	goto_if_eq VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_2, HoennSeek_EventScript_GordonBattle3
+	msgbox HoennSeek_Text_GordonRule1, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_BROOKE_3, HoennSeek_Text_GordonDefeat1
+	setflag FLAG_HOENN_WEEKLY_GORDON
+	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_1
+	msgbox HoennSeek_Text_GordonAfter1, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonBattle2:
+	msgbox HoennSeek_Text_GordonRule2, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_BROOKE_4, HoennSeek_Text_GordonDefeat2
+	setflag FLAG_HOENN_WEEKLY_GORDON
+	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_2
+	msgbox HoennSeek_Text_GordonAfter2, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonBattle3:
+	msgbox HoennSeek_Text_GordonRule3, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_CALVIN_2, HoennSeek_Text_GordonDefeat3
+	setflag FLAG_HOENN_WEEKLY_GORDON
+	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_3
+	msgbox HoennSeek_Text_GordonAfter3, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonNotSaturday:
+	msgbox HoennSeek_Text_GordonNotSaturday, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonNextWeek:
+	msgbox HoennSeek_Text_GordonNextWeek, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonGone:
+	msgbox HoennSeek_Text_GordonAfter3Again, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonLast:
+	msgbox HoennSeek_Text_GordonBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_GordonLastLater
+	checkitemspace ITEM_TM122
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_GordonLastRule, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_CALVIN_3, HoennSeek_Text_GordonDefeatLast
+	msgbox HoennSeek_Text_GordonLastAfter, MSGBOX_DEFAULT
+	giveitem ITEM_TM122
+	setflag FLAG_HOENN_WEEKLY_GORDON
+	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_RETIRED
+	msgbox HoennSeek_Text_GordonGoodbye, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_HOENN_GORDON
+	removeobject LOCALID_HOENN_GORDON_TAUROS
+	setflag FLAG_HOENN_HIDE_GORDON_CAMP
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_GordonLastLater:
+	msgbox HoennSeek_Text_GordonLastLater, MSGBOX_DEFAULT
+	release
+	end
+
+@ The INDIGO POKéMON CENTER's COOLTRAINER (map.json script unchanged, one goto).
+HoennSeek_EventScript_GordonIndigo::
+	goto_if_ne VAR_HOENN_STORY_GORDON, HOENN_GORDON_WON_3, IndigoPlateau_EventScript_CooltrainerPlain
+	goto_if_set FLAG_HOENN_WEEKLY_GORDON, IndigoPlateau_EventScript_CooltrainerPlain
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_GordonIndigo, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_GORDON, HOENN_GORDON_HEARD
+	release
+	end
+
+@ ROUTE 2's house, once he's retired.
+HoennSeek_EventScript_GordonHome::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_GordonHomeChampion
+	goto_if_set FLAG_IS_KANTO_CHAMPION, HoennSeek_EventScript_GordonHomeKanto
+	msgbox HoennSeek_Text_GordonHome, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonHomeKanto:
+	msgbox HoennSeek_Text_GordonHomeKanto, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonHomeChampion:
+	msgbox HoennSeek_Text_GordonHomeChampion, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_GordonGranddaughter::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_CALVIN_4, HoennSeek_EventScript_GordonGranddaughterAfter
+	msgbox HoennSeek_Text_NellIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_CALVIN_4, HoennSeek_Text_NellDefeat
+	msgbox HoennSeek_Text_NellAfterBattle, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GordonGranddaughterAfter:
+	msgbox HoennSeek_Text_NellAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_GordonMeet:
+	.string "Eleven times I've walked into that\n"
+	.string "LEAGUE. Eleven times I've walked out.\p"
+	.string "Name's GORDON. Me and my TAUROS\n"
+	.string "have been camping here a long while.\p"
+	.string "You've got eight BADGES, I can tell.\n"
+	.string "Battle me on SATURDAYS, would you?\p"
+	.string "One day a week, I need someone to\n"
+	.string "show me what I'm doing wrong.$"
+
+HoennSeek_Text_GordonNotSaturday:
+	.string "SATURDAYS, kid. The rest of the week\n"
+	.string "I think about what went wrong.$"
+
+HoennSeek_Text_GordonNextWeek:
+	.string "That's enough for one week.\n"
+	.string "Same time next SATURDAY.$"
+
+HoennSeek_Text_GordonRule1:
+	.string "SATURDAY! Good.\p"
+	.string "This week's rule: I don't switch.\n"
+	.string "I always pull out too early. Not today.$"
+
+HoennSeek_Text_GordonDefeat1:
+	.string "Stayed in, and lost anyway.\n"
+	.string "Still, it felt more honest.$"
+
+HoennSeek_Text_GordonAfter1:
+	.string "One of three, I figure. Come back\n"
+	.string "next SATURDAY. I'll be ready.$"
+
+HoennSeek_Text_GordonRule2:
+	.string "This week, hit my weaknesses. Every\n"
+	.string "one. LANCE won't go easy on them.$"
+
+HoennSeek_Text_GordonDefeat2:
+	.string "So that's what they look like from\n"
+	.string "the other side.$"
+
+HoennSeek_Text_GordonAfter2:
+	.string "Two of three. Next SATURDAY,\n"
+	.string "don't hold anything back.$"
+
+HoennSeek_Text_GordonRule3:
+	.string "Last one. Go all out, kid.\n"
+	.string "My TAUROS never learned to wait.\l"
+	.string "Same as me.$"
+
+HoennSeek_Text_GordonDefeat3:
+	.string "Ha! Now THAT was a battle.$"
+
+HoennSeek_Text_GordonAfter3:
+	.string "That's it. I'm going in again.\n"
+	.string "Twelfth time.\p"
+	.string "If you're up at INDIGO next week,\n"
+	.string "ask around. Somebody will know\l"
+	.string "how far I got.$"
+
+HoennSeek_Text_GordonAfter3Again:
+	.string "Twelfth time's the charm.\n"
+	.string "Or it's the last. One or the other.$"
+
+HoennSeek_Text_GordonIndigo:
+	.string "The old guy with the TAUROS?\n"
+	.string "GORDON? He came through last week.\p"
+	.string "He got to AGATHA this time. Furthest\n"
+	.string "he's ever gone, he said.\p"
+	.string "He asked me to tell you. Said he'd be\n"
+	.string "at his camp on SATURDAY, packing up.$"
+
+HoennSeek_Text_GordonBack:
+	.string "AGATHA. Twelve tries, and I got to\n"
+	.string "AGATHA. She's something else.\p"
+	.string "I'm done, kid. I'm too old to keep\n"
+	.string "sleeping in a tent.\p"
+	.string "But I've got my best team with me.\n"
+	.string "One last battle?$"
+
+HoennSeek_Text_GordonLastLater:
+	.string "No rush. I'll be packing all day.$"
+
+HoennSeek_Text_GordonLastRule:
+	.string "No rules this time.\n"
+	.string "Just the two of us. Let's go!$"
+
+HoennSeek_Text_GordonDefeatLast:
+	.string "...Thank you, kid. That's how I\n"
+	.string "wanted to finish.$"
+
+HoennSeek_Text_GordonLastAfter:
+	.string "Here. My TAUROS's favourite move.\n"
+	.string "It's never once held back.$"
+
+HoennSeek_Text_GordonGoodbye:
+	.string "My daughter's got a house on ROUTE 2.\n"
+	.string "She's kept a room for me for years.\p"
+	.string "Drop by sometime. My granddaughter's\n"
+	.string "going to want to meet you.$"
+
+HoennSeek_Text_GordonHome:
+	.string "GORDON: You found the place!\p"
+	.string "From this window you can see the\n"
+	.string "road to the LEAGUE. I like knowing\l"
+	.string "it's there. I don't need to walk it.$"
+
+HoennSeek_Text_GordonHomeKanto:
+	.string "GORDON: The CHAMPION of KANTO, in my\n"
+	.string "daughter's kitchen!\p"
+	.string "You got further in one try than I did\n"
+	.string "in twelve. I couldn't be prouder.$"
+
+HoennSeek_Text_GordonHomeChampion:
+	.string "GORDON: I read about HOENN's LEAGUE\n"
+	.string "in the paper. Two regions, kid!\p"
+	.string "You got further than I ever did.\n"
+	.string "I tell everyone I battled you first.$"
+
+HoennSeek_Text_NellIntro:
+	.string "You're the trainer Grandpa talks\n"
+	.string "about! He gave me his TAUROS's calf.\p"
+	.string "I'm going to the LEAGUE one day.\n"
+	.string "Battle me!$"
+
+HoennSeek_Text_NellDefeat:
+	.string "Aw... Grandpa said you'd be tough.$"
+
+HoennSeek_Text_NellAfterBattle:
+	.string "I'll train every day. Not just on\n"
+	.string "SATURDAYS, like Grandpa did!$"
+
+HoennSeek_Text_NellAfter:
+	.string "My TAUROS charges at everything.\n"
+	.string "Grandpa says it's a family thing.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

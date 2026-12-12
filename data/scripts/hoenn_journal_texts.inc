@@ -1573,6 +1573,36 @@ HoennSeek_Text_JournalClefairyShipFoundText::
 HoennSeek_Text_JournalClefairyShipStep1::
 	.string "A CLEFAIRY in MT. MOON showed you\nits ship of rocks and scrap.\lThere's a gap on top for something\lthat shines like the moon.$"
 
+HoennSeek_Text_JournalOldChallengerHint::
+	.string "A roadside camp?$"
+
+HoennSeek_Text_JournalOldChallengerTitle::
+	.string "The old challenger$"
+
+HoennSeek_Text_JournalOldChallengerRumor::
+	.string "An old trainer with a TAUROS camps\nby VICTORY ROAD. They say he's\lwalked into the LEAGUE\leleven times.$"
+
+HoennSeek_Text_JournalOldChallengerFoundText::
+	.string "GORDON reached AGATHA on his\ntwelfth try, battled you one last\ltime and retired to his daughter's\lhouse on ROUTE 2.$"
+
+HoennSeek_Text_JournalOldChallengerWhen::
+	.string "All day.$"
+
+HoennSeek_Text_JournalOldChallengerStep1::
+	.string "GORDON, an old challenger camping\nby VICTORY ROAD on ROUTE 23,\lbattles on SATURDAYS: 0 of 3.$"
+
+HoennSeek_Text_JournalOldChallengerStep2::
+	.string "GORDON battles by VICTORY ROAD on\nSATURDAYS: 1 of 3.$"
+
+HoennSeek_Text_JournalOldChallengerStep3::
+	.string "GORDON battles by VICTORY ROAD on\nSATURDAYS: 2 of 3.$"
+
+HoennSeek_Text_JournalOldChallengerStep4::
+	.string "GORDON has gone to try the LEAGUE\nagain. Ask at INDIGO PLATEAU's\lPOKéMON CENTER next week.$"
+
+HoennSeek_Text_JournalOldChallengerStep5::
+	.string "GORDON got as far as AGATHA. He's\nback at his camp on SATURDAY,\lpacking up.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

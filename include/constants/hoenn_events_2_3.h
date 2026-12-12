@@ -156,6 +156,20 @@
 #define FLAG_HOENN_SHIP_TOLD            (HOENN_23_KANTO_FLAGS + 0x4A) // a CLEFAIRY showed you its pile
 #define FLAG_HOENN_SHIP_DONE            (HOENN_23_KANTO_FLAGS + 0x4B) // you gave it a MOON STONE
 
+// K12: the old challenger (GORDON's camp by VICTORY ROAD's side cave on ROUTE 23;
+// INDIGO's POKéMON CENTER; his daughter's house on ROUTE 2)
+#define FLAG_HOENN_HIDE_GORDON_CAMP     (HOENN_23_KANTO_FLAGS + 0x4C) // GORDON and his TAUROS at the camp
+#define FLAG_HOENN_HIDE_GORDON_HOME     (HOENN_23_KANTO_FLAGS + 0x4D) // GORDON, his TAUROS, his granddaughter and hers on ROUTE 2
+#define FLAG_HOENN_WEEKLY_GORDON        (HOENN_23_KANTO_WEEKLY + 0x01) // battled GORDON this week
+#define VAR_HOENN_STORY_GORDON          (HOENN_23_KANTO_VARS + 0x04)
+#define HOENN_GORDON_NONE    0 // not met (he camps there once you have 8 KANTO BADGES)
+#define HOENN_GORDON_MET     1 // he asked for SATURDAY battles
+#define HOENN_GORDON_WON_1   2
+#define HOENN_GORDON_WON_2   3
+#define HOENN_GORDON_WON_3   4 // he's gone to try the LEAGUE again
+#define HOENN_GORDON_HEARD   5 // INDIGO's CENTER says he reached AGATHA; he's back at camp on SATURDAY
+#define HOENN_GORDON_RETIRED 6 // the last battle; he lives on ROUTE 2 now
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

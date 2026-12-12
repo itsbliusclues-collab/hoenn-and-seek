@@ -3473,3 +3473,287 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Reflect
 - Light Screen
+
+=== TRAINER_BROOKE_3 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Kangaskhan
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio
+Level: 57
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon
+Level: 58
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Tauros @ Life Orb
+Level: 60
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Zen Headbutt
+- Rock Slide
+
+=== TRAINER_BROOKE_4 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Kangaskhan
+Level: 60
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio
+Level: 59
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon
+Level: 60
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Lapras
+Level: 60
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Tauros @ Life Orb
+Level: 62
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Zen Headbutt
+- Rock Slide
+
+=== TRAINER_CALVIN_2 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Kangaskhan @ Silk Scarf
+Level: 62
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio @ Sharp Beak
+Level: 61
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon @ Soft Sand
+Level: 62
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Lapras @ Leftovers
+Level: 62
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Exeggutor @ Miracle Seed
+Level: 61
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Psychic
+- Sleep Powder
+- Leech Seed
+
+Tauros @ Life Orb
+Level: 64
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Zen Headbutt
+- Rock Slide
+
+=== TRAINER_CALVIN_3 ===
+Name: GORDON
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Kangaskhan @ Silk Scarf
+Level: 64
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- Earthquake
+- Sucker Punch
+- Fake Out
+
+Dodrio @ Choice Band
+Level: 63
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Drill Run
+- Quick Attack
+- Knock Off
+
+Rhydon @ Leftovers
+Level: 64
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Megahorn
+- Hammer Arm
+
+Lapras @ Leftovers
+Level: 64
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Psychic
+
+Exeggutor @ Sitrus Berry
+Level: 63
+Nature: Quiet
+EVs: 252 HP / 252 SpA / 4 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Psychic
+- Sleep Powder
+- Leech Seed
+
+Tauros @ Choice Band
+Level: 66
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Earthquake
+- Close Combat
+- Rock Slide
+
+=== TRAINER_CALVIN_4 ===
+Name: NELL
+Class: Lass Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Smart Trainer
+
+Ponyta
+Level: 40
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flame Charge
+- Stomp
+- Double Kick
+- Agility
+
+Tauros
+Level: 42
+Ability: Intimidate
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Take Down
+- Zen Headbutt
+- Rock Tomb
+- Scary Face

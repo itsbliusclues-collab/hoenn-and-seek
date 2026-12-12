@@ -19,6 +19,8 @@
 // DITTO, K20 the night the town fell asleep, K22 two schools, one street.
 // Kanto line 2 (LAVENDER): K8 a home for everyone, K9 the CUBONE who waited,
 // K10 the ghost of the waiting maiden.
+// Kanto line 4 (routes and side towns): K14 lost in DIGLETT'S CAVE, K13 off the
+// rails, K15 DIGLETT's last stand, K24 the CLEFAIRY's ship, K12 the old challenger.
 #include "global.h"
 #include "battle_setup.h"
 #include "data.h"
@@ -49,6 +51,11 @@
 #define HOENN_STORY_TRAINER_DOJO_2        TRAINER_BERNIE_2
 #define HOENN_STORY_TRAINER_GYM_1         TRAINER_BERNIE_3   // K22: the GYM's two PSYCHICs
 #define HOENN_STORY_TRAINER_GYM_2         TRAINER_BROOKE_2
+#define HOENN_STORY_TRAINER_GORDON_1      TRAINER_BROOKE_3   // K12: GORDON's three SATURDAYS
+#define HOENN_STORY_TRAINER_GORDON_2      TRAINER_BROOKE_4
+#define HOENN_STORY_TRAINER_GORDON_3      TRAINER_CALVIN_2
+#define HOENN_STORY_TRAINER_GORDON_LAST   TRAINER_CALVIN_3   // K12: his last battle
+// (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 
 // Story trainers follow the progress ladder (the cap you'd have with LEVEL CAP
 // on), never below their own levels, like OFFICER JENNY's grunts.
@@ -60,6 +67,10 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_DOJO_2,
     HOENN_STORY_TRAINER_GYM_1,
     HOENN_STORY_TRAINER_GYM_2,
+    HOENN_STORY_TRAINER_GORDON_1,        // K12
+    HOENN_STORY_TRAINER_GORDON_2,
+    HOENN_STORY_TRAINER_GORDON_3,
+    HOENN_STORY_TRAINER_GORDON_LAST,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -145,6 +156,21 @@ static void UpdateMarowak(void)
     FlagSetTo(FLAG_HOENN_HIDE_MAROWAK_GRAVE, !(out && state >= HOENN_MAROWAK_FOLLOW));
 }
 
+// K12: GORDON camps by VICTORY ROAD once you have 8 KANTO BADGES, until his
+// third SATURDAY battle sends him back to the LEAGUE. Once INDIGO's CENTER
+// has told you he reached AGATHA, he's back at camp on SATURDAY, packing up,
+// for one last battle; then he lives in his daughter's house on ROUTE 2.
+static void UpdateGordon(void)
+{
+    u16 gordon = VarGet(VAR_HOENN_STORY_GORDON);
+    bool32 camp = FlagGet(FLAG_BADGE16_GET) && gordon <= HOENN_GORDON_WON_2;
+
+    if (gordon == HOENN_GORDON_HEARD && GetDayOfWeek() == WEEKDAY_SAT)
+        camp = TRUE;
+    FlagSetTo(FLAG_HOENN_HIDE_GORDON_CAMP, !camp);
+    FlagSetTo(FLAG_HOENN_HIDE_GORDON_HOME, gordon < HOENN_GORDON_RETIRED);
+}
+
 void HoennUpdateStories(void)
 {
     u16 eevee = VarGet(VAR_HOENN_STORY_EEVEE);
@@ -181,6 +207,8 @@ void HoennUpdateStories(void)
     // K10: the waiting maiden stands on ROUTE 12's pier all night (Brock,
     // Dec 11: "let's do all night") until she's read the sailor's letter.
     FlagSetTo(FLAG_HOENN_HIDE_MAIDEN, !IsNight() || FlagGet(FLAG_HOENN_MAIDEN_DONE));
+
+    UpdateGordon();
 }
 
 // TRUE once all four K22 students have lost to you.

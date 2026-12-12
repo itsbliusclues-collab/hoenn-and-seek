@@ -9,7 +9,9 @@ K15 DIGLETT: ROUTE 11 foreman -> tunnel DIGLETT -> museum receptionist -> forema
     ROCKY HELMET + SOFT SAND.
 ROUTE 12: the two fishermen are back on the pier.
 K24 CLEFAIRY's ship (line 4b): MONDAY night CLEFAIRY -> the pile without a MOON STONE
-    (needs line) -> with one: STARDUST x3 + CLEFAIRY DOLL. Screenshots + log in ~/emu/k4/."""
+    (needs line) -> with one: STARDUST x3 + CLEFAIRY DOLL.
+K12 old challenger (line 4b): ROUTE 23 camp, three SATURDAY battles a week apart ->
+    INDIGO's COOLTRAINER -> last battle on SATURDAY (TM122) -> ROUTE 2 house, NELL. Screenshots + log in ~/emu/k4/."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
@@ -22,9 +24,12 @@ C = resolve("FLAG_HOENN_LOST_TOLD", "FLAG_HOENN_LOST_FOUND", "FLAG_HOENN_LOST_DO
             "FLAG_HOENN_HIDE_LOST_PC", "FLAG_HOENN_HIDE_LOST_HOME", "FLAG_HOENN_RAILS_TOLD", "FLAG_HOENN_RAILS_CHASE_1",
             "FLAG_HOENN_RAILS_CHASE_2", "FLAG_HOENN_RAILS_DONE", "FLAG_RETURNED_MACHINE_PART",
             "FLAG_HOENN_DIGLETT_TOLD", "FLAG_HOENN_DIGLETT_SEEN", "FLAG_HOENN_DIGLETT_MAP", "FLAG_HOENN_DIGLETT_DONE",
-            "FLAG_HOENN_SHIP_TOLD", "FLAG_HOENN_SHIP_DONE")
+            "FLAG_HOENN_SHIP_TOLD", "FLAG_HOENN_SHIP_DONE",
+            "FLAG_BADGE16_GET", "FLAG_HOENN_WEEKLY_GORDON", "VAR_HOENN_STORY_GORDON",
+            "FLAG_HOENN_HIDE_GORDON_CAMP", "FLAG_HOENN_HIDE_GORDON_HOME")
 FAIL = []
 ITEM_MOON_STONE = 217  # include/constants/items.h
+ITEM_TM122 = 935
 
 
 def check(what, ok):
@@ -131,8 +136,92 @@ def ship():
     check("STARDUST", any("STARDUST" in x for x in t))
 
 
+def win(state, out, rounds=40):
+    """E.fight until the battle is over (a team of six can take more than one go)."""
+    texts, cur = [], state
+    for k in range(12):
+        bt, still = E.fight(cur, f"{out}.{k}", rounds=rounds, hp=1, guard=True)
+        texts += bt
+        print(f"    (fight {k}: still={still}, {len(bt)} texts, last: {bt[-1][:60] if bt else ''})")
+        cur = f"{out}.{k}"
+        if not still:
+            break
+    E.run([f"loadstate {cur}", f"savestate {out}"])
+    return texts, still
+
+
+def ready(state, out, swap=False):
+    """Heal; with swap, put the base save's MACHAMP (slot 2) in the lead: GORDON's LAPRAS
+    absorbs the lead LAPRAS's water moves. Swaps the two 100-byte party structs."""
+    s = E.heal(state, out + ".h")
+    if not swap:
+        return s
+    p = E.s("gPlayerParty")
+    a, b = E.read_words(s, p, 25), E.read_words(s, p + 100, 25)
+    cmds = [f"loadstate {s}"]
+    cmds += [f"w32 {p + 4 * i:x} {w}" for i, w in enumerate(b)] + [f"w32 {p + 100 + 4 * i:x} {w}" for i, w in enumerate(a)]
+    E.run(cmds + ["wait 2", f"savestate {out}"])
+    return out
+
+
+def saturday(state, out):
+    s = E.next_week(state, f"{OUT}/_nw.ss")
+    g, m = map_of("Route23_hns")
+    s = E.go(s, g, m, 21, 19, f"{OUT}/_nw2.ss")  # a map load runs the weekly reset
+    check("weekly reset", not E.getflag(s, C["FLAG_HOENN_WEEKLY_GORDON"]))
+    s = E.set_weekday(s, f"{OUT}/_sat.ss", 6)
+    return E.set_hour(s, out, 12)
+
+
+def gordon():
+    """Each step starts from its own poked state (the story var and weekday), so one
+    long auto-battle doesn't decide the rest; the weekly reset is checked once."""
+    V, W = C["VAR_HOENN_STORY_GORDON"], C["FLAG_HOENN_WEEKLY_GORDON"]
+    s = E.poke(base(), f"{OUT}/g0.ss", flags_on=[C["FLAG_BADGE16_GET"]])
+    s = ready(E.set_battle_style(s, f"{OUT}/g0s.ss"), f"{OUT}/g0m.ss", swap=True)  # SET: no switch prompts
+    sat = E.set_weekday(s, f"{OUT}/g0sat.ss", 6)
+    t = at("Route23_hns", 19, 22, E.set_weekday(s, f"{OUT}/g0tue.ss", 2), f"{OUT}/g0t.ss", "DOWN", 9)
+    show("GORDON on a TUESDAY", t)
+    check("met", E.getvar(f"{OUT}/g0t.ss", V) == 1)
+    check("SATURDAYS only", any("SATURDAYS, kid" in x for x in t))
+    for n in (1, 2, 3):
+        st = E.poke(sat, f"{OUT}/g{n}p.ss", flags_off=[W], vars_={V: n})
+        t = at("Route23_hns", 19, 22, st, f"{OUT}/g{n}a.ss", "DOWN", 5, f"{OUT}/gordon{n}")
+        show(f"GORDON {n}", t)
+        bt, still = win(f"{OUT}/g{n}a.ss", f"{OUT}/g{n}b.ss")
+        t = E.talk(f"{OUT}/g{n}b.ss", f"{OUT}/g{n}c.ss", presses=6)
+        show(f"after {n}", t)
+        check(f"won {n}", E.getvar(f"{OUT}/g{n}c.ss", V) == 1 + n)
+        check(f"weekly {n}", E.getflag(f"{OUT}/g{n}c.ss", W))
+    t = at("Route23_hns", 19, 22, f"{OUT}/g1c.ss", f"{OUT}/g1d.ss", "DOWN", 4)
+    check("one battle a week", any("next SATURDAY" in x for x in t))
+    s = saturday(f"{OUT}/g3c.ss", f"{OUT}/g3s.ss")
+    check("gone after the third", E.getflag(s, C["FLAG_HOENN_HIDE_GORDON_CAMP"]))
+    t = talk_to(E, s, "IndigoPlateau_PokemonCenter_hns", "IndigoPlateau_EventScript_Cooltrainer", f"{OUT}/g5.ss", presses=8, shots=f"{OUT}/gordon_indigo")
+    show("INDIGO", t)
+    check("AGATHA", any("AGATHA" in x for x in t))
+    check("heard", E.getvar(f"{OUT}/g5.ss", V) == 5)
+    st = E.poke(sat, f"{OUT}/g6p.ss", flags_off=[W], vars_={V: 5})
+    t = at("Route23_hns", 19, 22, st, f"{OUT}/g6a.ss", "DOWN", 10, f"{OUT}/gordon_last")
+    show("GORDON back", t)
+    bt, still = win(f"{OUT}/g6a.ss", f"{OUT}/g6b.ss")
+    t = E.talk(f"{OUT}/g6b.ss", f"{OUT}/g6c.ss", presses=10, shots=f"{OUT}/gordon_end")
+    show("after the last", t)
+    check("TM122", E.has_item(f"{OUT}/g6c.ss", ITEM_TM122))
+    check("retired", E.getvar(f"{OUT}/g6c.ss", V) == 6)
+    t = talk_to(E, f"{OUT}/g6c.ss", "Route2_House_hns", "GordonHome", f"{OUT}/g7.ss", presses=5, shots=f"{OUT}/gordon_home")
+    show("GORDON at home", t)
+    check("home", any("GORDON" in x for x in t))
+    t = talk_to(E, ready(f"{OUT}/g7.ss", f"{OUT}/g7r.ss"), "Route2_House_hns", "GordonGranddaughter", f"{OUT}/g8a.ss", presses=5, shots=f"{OUT}/nell")
+    show("NELL", t)
+    bt, still = win(f"{OUT}/g8a.ss", f"{OUT}/g8b.ss")
+    t = E.talk(f"{OUT}/g8b.ss", f"{OUT}/g8c.ss", presses=4)
+    show("NELL after", t)
+    check("NELL battled", any("NELL" in x for x in bt) and not still)
+
+
 which = sys.argv[1] if len(sys.argv) > 1 else "all"
-for name, fn in (("lost", lost), ("rails", rails), ("diglett", diglett), ("route12", route12), ("ship", ship)):
+for name, fn in (("lost", lost), ("rails", rails), ("diglett", diglett), ("route12", route12), ("ship", ship), ("gordon", gordon)):
     if which in (name, "all"):
         fn()
 print("FAILURES:", FAIL or "none")
