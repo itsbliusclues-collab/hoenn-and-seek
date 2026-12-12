@@ -152,6 +152,10 @@
 #define FLAG_HOENN_DIGLETT_MAP          (HOENN_23_KANTO_FLAGS + 0x48) // PEWTER MUSEUM lent you the cave map
 #define FLAG_HOENN_DIGLETT_DONE         (HOENN_23_KANTO_FLAGS + 0x49) // the foreman rerouted; ROCKY HELMET + SOFT SAND
 
+// K24: the CLEFAIRY's ship (MT. MOON's square, on a dance night)
+#define FLAG_HOENN_SHIP_TOLD            (HOENN_23_KANTO_FLAGS + 0x4A) // a CLEFAIRY showed you its pile
+#define FLAG_HOENN_SHIP_DONE            (HOENN_23_KANTO_FLAGS + 0x4B) // you gave it a MOON STONE
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here)
 

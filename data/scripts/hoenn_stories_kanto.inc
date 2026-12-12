@@ -1997,6 +1997,113 @@ HoennSeek_Text_DiglettMuseum:
 	.string "Take it to the crew, by all means.\n"
 	.string "Just bring it back!$"
 
+@ ---------------------------------------------------------------- K24
+@ K24 The CLEFAIRY's ship (the anime's "Clefairy Tales"): on a dance night
+@ (Monday, FLAG_HOENN_HIDE_CLEFAIRY_DANCE clear), a CLEFAIRY in MT. MOON's
+@ square tugs at you and shows you the pile of rocks and scrap they've stacked
+@ for years: their ship home. It needs something that shines like the moon: a
+@ MOON STONE on top. STARDUST and a CLEFAIRY DOLL.
+HoennSeek_EventScript_ShipClefairy::
+	lock
+	faceplayer
+	playmoncry SPECIES_CLEFAIRY, CRY_MODE_NORMAL
+	waitmoncry
+	goto_if_set FLAG_HOENN_SHIP_DONE, HoennSeek_EventScript_ShipClefairyAfter
+	goto_if_set FLAG_HOENN_HIDE_CLEFAIRY_DANCE, HoennSeek_EventScript_StoryRelease
+	goto_if_set FLAG_HOENN_SHIP_TOLD, HoennSeek_EventScript_ShipClefairyWaiting
+	msgbox HoennSeek_Text_ShipClefairy, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SHIP_TOLD
+	release
+	end
+HoennSeek_EventScript_ShipClefairyWaiting:
+	msgbox HoennSeek_Text_ShipClefairyWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ShipClefairyAfter:
+	msgbox HoennSeek_Text_ShipClefairyAfter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_ShipPile::
+	lockall
+	goto_if_set FLAG_HOENN_SHIP_DONE, HoennSeek_EventScript_ShipPileDone
+	goto_if_unset FLAG_HOENN_SHIP_TOLD, HoennSeek_EventScript_ShipPilePlain
+	checkitem ITEM_MOON_STONE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ShipPileNeeds
+	msgbox HoennSeek_Text_ShipPileAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StoryReleaseAll
+	checkitemspace ITEM_STARDUST, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	removeitem ITEM_MOON_STONE
+	playse SE_SHINY
+	msgbox HoennSeek_Text_ShipPileStone, MSGBOX_DEFAULT
+	playmoncry SPECIES_CLEFAIRY, CRY_MODE_NORMAL
+	waitmoncry
+	giveitem ITEM_STARDUST, 3
+	givedecoration DECOR_CLEFAIRY_DOLL
+	setflag FLAG_HOENN_SHIP_DONE
+	msgbox HoennSeek_Text_ShipPileThanks, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_ShipPileNeeds:
+	msgbox HoennSeek_Text_ShipPileNeeds, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_ShipPilePlain:
+	msgbox HoennSeek_Text_ShipPilePlain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_ShipPileDone:
+	msgbox HoennSeek_Text_ShipPileDone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_StoryReleaseAll::
+	releaseall
+	end
+
+HoennSeek_Text_ShipClefairy:
+	.string "CLEFAIRY tugged at your sleeve and\n"
+	.string "pointed at a pile of rocks and scrap\l"
+	.string "by the wall.\p"
+	.string "It waved its arms at the ceiling.\n"
+	.string "Up! Up, toward the moon!$"
+
+HoennSeek_Text_ShipClefairyWaiting:
+	.string "CLEFAIRY keeps pointing at its pile,\n"
+	.string "then at the moon.$"
+
+HoennSeek_Text_ShipClefairyAfter:
+	.string "CLEFAIRY is polishing the MOON\n"
+	.string "STONE on top of its ship.$"
+
+HoennSeek_Text_ShipPilePlain:
+	.string "A pile of rocks and old scrap,\n"
+	.string "stacked very carefully.$"
+
+HoennSeek_Text_ShipPileNeeds:
+	.string "The CLEFAIRY's ship. There's a\n"
+	.string "round gap right on top.\p"
+	.string "Something that shines like the moon\n"
+	.string "would fit there.$"
+
+HoennSeek_Text_ShipPileAsk:
+	.string "The CLEFAIRY's ship. There's a\n"
+	.string "round gap right on top.\p"
+	.string "Put a MOON STONE there?$"
+
+HoennSeek_Text_ShipPileStone:
+	.string "The MOON STONE fit perfectly. The\n"
+	.string "whole pile seemed to glow!$"
+
+HoennSeek_Text_ShipPileThanks:
+	.string "The CLEFAIRY danced around their\n"
+	.string "ship and left gifts at your feet.$"
+
+HoennSeek_Text_ShipPileDone:
+	.string "The CLEFAIRY's ship, with a MOON\n"
+	.string "STONE shining on top.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

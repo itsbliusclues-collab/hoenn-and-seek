@@ -689,6 +689,13 @@
        {"if": [{"flag": "FLAG_HOENN_DIGLETT_TOLD"}], "text": "ROUTE 11's crew keeps finding their machines broken. Find out who's digging in DIGLETT'S CAVE."},
        {"if": [{"flag": "FLAG_HOENN_DIGLETT_SEEN"}], "text": "The DIGLETT are protecting a forest above their tunnels. PEWTER MUSEUM's cave map would prove it."},
        {"if": [{"flag": "FLAG_HOENN_DIGLETT_MAP"}], "text": "You have PEWTER MUSEUM's cave map. Show it to the foreman on ROUTE 11."}]},
+    {"key": "CLEFAIRY_SHIP", "page": "kanto", "hint": "A rock pile?", "title": "The CLEFAIRY's ship",
+     "rumor": "On dance nights, the CLEFAIRY in MT. MOON's square tend a pile of rocks and scrap.",
+     "found_text": "The CLEFAIRY in MT. MOON built a ship to the moon out of rocks. A MOON STONE finished it.",
+     "found": [{"flag": "FLAG_HOENN_SHIP_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_SHIP_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_SHIP_TOLD"}], "text": "A CLEFAIRY in MT. MOON showed you its ship of rocks and scrap. There's a gap on top for something that shines like the moon."}]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",
