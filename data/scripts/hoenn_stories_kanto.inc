@@ -2659,6 +2659,7 @@ HoennSeek_Text_NuggetRecruiterDone:
 HoennSeek_EventScript_RobinPallet::
 	lock
 	faceplayer
+	goto_if_eq VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_DONE, HoennSeek_EventScript_RobinEvening
 	msgbox HoennSeek_Text_RobinMeet, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_RobinMeetNo
 	msgbox HoennSeek_Text_RobinMeetYes, MSGBOX_DEFAULT
@@ -2690,6 +2691,20 @@ HoennSeek_EventScript_RobinHome::
 	end
 HoennSeek_EventScript_RobinHomeAfter:
 	msgbox HoennSeek_Text_RobinHomeAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ROBIN's schedule once it's over (src/hoenn_stories.c, RobinPlace): OAK's lab on
+@ MONDAY, WEDNESDAY and FRIDAY days, PALLET in the evening on the way home.
+HoennSeek_EventScript_RobinLab::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_RobinLab, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_RobinEvening:
+	msgbox HoennSeek_Text_RobinEvening, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3117,7 +3132,25 @@ HoennSeek_Text_RobinHomeGive:
 
 HoennSeek_Text_RobinHomeAfter:
 	.string "PIDGEOT and I train here every\n"
-	.string "day. This is where it all began!$"
+	.string "morning. This is where it all began!\p"
+	.string "MONDAYS, WEDNESDAYS and FRIDAYS,\n"
+	.string "I help at PROF. OAK's lab after.\l"
+	.string "The other days we stay out here!$"
+
+HoennSeek_Text_RobinLab:
+	.string "ROBIN: Oh, hi! PROF. OAK has me\n"
+	.string "sorting field notes today.\p"
+	.string "He says good trainers know how\n"
+	.string "their POKéMON live, not just how\l"
+	.string "they battle.\p"
+	.string "PIDGEOT is napping in its BALL.\n"
+	.string "We'll be back on ROUTE 1 tomorrow!$"
+
+HoennSeek_Text_RobinEvening:
+	.string "ROBIN: Heading home for dinner!\n"
+	.string "PIDGEOT is resting in its BALL.\p"
+	.string "See you on ROUTE 1 in the\n"
+	.string "morning, {PLAYER}!$"
 
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
