@@ -1101,6 +1101,11 @@ HoennSeek_Movement_MarowakLeaves:
 	walk_right
 	walk_right
 	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
 	walk_down
 	walk_down
 	step_end
