@@ -344,8 +344,10 @@ const u8 *HoennJournalPageName(u32 page)
     return (page == HOENN_JOURNAL_PAGE_TODAY) ? sText_Today : sJournalPageNames[page];
 }
 
-// The heard flags are 2.1's generated journal block (HOENN_21_JOURNAL_FLAGS).
+// The heard flags are 2.1's generated journal block (HOENN_21_JOURNAL_FLAGS), then 2.3's.
 STATIC_ASSERT(HOENN_JOURNAL_FLAGS + HOENN_JOURNAL_FLAGS_COUNT <= HOENN_21_JOURNAL_FLAGS + HOENN_21_JOURNAL_FLAGS_COUNT, JournalFlagsFit);
+// Keys 128 and up take the 2.3 stories' second block (constants/hoenn_events_2_3.h).
+STATIC_ASSERT(HOENN_JOURNAL_FLAGS_2 + HOENN_JOURNAL_FLAGS_2_COUNT <= HOENN_23_JOURNAL_FLAGS + HOENN_23_JOURNAL_FLAGS_COUNT, JournalFlags2Fit);
 STATIC_ASSERT(FLAG_HOENN_GOT_SEEKERS_JOURNAL >= HOENN_21_LANE_A_FLAGS && FLAG_HOENN_GOT_SEEKERS_JOURNAL < HOENN_21_LANE_A_FLAGS + HOENN_21_LANE_A_FLAGS_COUNT, JournalGotFlagInLaneA);
 
 #endif // IS_HNS

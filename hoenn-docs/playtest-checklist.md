@@ -1246,3 +1246,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Walk from MAHOGANY onto ROUTE 44 with a base on ROUTE 44: no black squares in the tree line.
 - [ ] Make a base at ROUTE 27's stairs spot (147,22) and walk out of it: you land at its door.
 - [ ] Your own starter's scene (meadow, BURNED TOWER or the LAKE OF RAGE cove) is ticked in the journal once you've seen it.
+
+## 2.3 stories groundwork (Dec 11, Brock; `2.3-stories/`)
+
+- [ ] Load a 2.2/2.3 save made before this build: it loads, and everything you'd done is still there (the new story flags start empty).
+- [ ] Save and reload once on this build: nothing changes.
+- [ ] Nothing gives TM100–TM123 yet. If you have one through the debug menu, the bag lists it as No100–No123 with the move name lined up with TM01–TM99's.

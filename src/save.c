@@ -1043,6 +1043,15 @@ u8 LoadGameSave(u8 saveType)
 #endif
         gSaveBlock1Ptr->saveVersion = 8;
     }
+    if (gSaveBlock1Ptr->saveVersion < 10)
+    {
+#if IS_HNS
+        // Hoenn & Seek 2.3: the Kanto and Hoenn stories' flags and vars at the
+        // end of SaveBlock3, never written by an older save (src/hoenn_flags.c).
+        Hoenn23ClearFlagsAndVars();
+#endif
+        gSaveBlock1Ptr->saveVersion = 10;
+    }
 
     // Add version migration steps here:
     // if (gSaveBlock1Ptr->saveVersion < 1)

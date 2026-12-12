@@ -4,8 +4,12 @@
 #ifndef GUARD_CONSTANTS_HOENN_JOURNAL_H
 #define GUARD_CONSTANTS_HOENN_JOURNAL_H
 
+#include "constants/hoenn_events_2_3.h" // the second block (2.3 stories)
+
 #define HOENN_JOURNAL_FLAGS        HOENN_21_JOURNAL_FLAGS
 #define HOENN_JOURNAL_FLAGS_COUNT  0x80
+#define HOENN_JOURNAL_FLAGS_2      HOENN_23_JOURNAL_FLAGS // keys numbered 0x80 and up
+#define HOENN_JOURNAL_FLAGS_2_COUNT 0x80
 
 #define HOENN_JOURNAL_PAGE_JOHTO  0
 #define HOENN_JOURNAL_PAGE_KANTO  1

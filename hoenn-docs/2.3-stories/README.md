@@ -1,0 +1,36 @@
+# 2.3 stories: Kanto and Hoenn (Dec 11, Brock)
+
+Brock: "Kanto and Hoenn feel empty and lifeless." These are small story lines in the spirit of OSRS quests (some connect to each other, some draw on the anime, manga and movies), told through the SEEKER'S JOURNAL. Nothing in the game calls them quests and there are no points.
+
+- `overview.md`: how a story works in the journal, the three reward pools (MAHOGANY's shop items, TM100–TM123, items for raising Pokémon), every decision with its default, and what Brock provides.
+- `kanto.md`: K1–K34, with Brock's answers at the top (Dec 11, 7:51 PM CT).
+- `hoenn.md`: H1–H68.
+- `hoenn-teams.md`: the AQUA/MAGMA stories H69–H76. Brock picked option C (8:27 PM CT): H69 is the KYOGRE/GROUDON story, the MANAPHY sea temple is a smaller AQUA story after it (H76), no HEATRAN for now.
+
+## Standing rules (Brock)
+
+- **Never put his own characters in these stories:** ATHLETE BROCK, ANAMARIA, BRIDGETTE, AIDAN, DAN, RYAN. Canon Pokémon characters are fine.
+- **Defaults stand unless he says otherwise**, and "if I don't say anything, just keep going forward".
+- Show him before building: GIOVANNI's letter (K2), the CUBONE scene (K9) and the map mockups listed in `overview.md`.
+- Armored MEWTWO (K5): all othienka's art, credited.
+
+## Build order and status
+
+Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
+
+| Step | What | Status |
+|---|---|---|
+| Groundwork | 2.3 save range (flags 0x2700–0x2AFF, vars 0x7140–0x717F, save version 10), the journal's second heard-flag block, TM100–TM123 | PR open |
+| Kanto 1 | CELADON/SAFFRON: K6, K16, K17, K19, K22 | next |
+| Kanto 2 | LAVENDER: K8, K9, K10 | |
+| Kanto 3 | ROCKET's leftovers: K1, K2, K7 | |
+| Kanto 4 | Routes and side towns: K11–K15, K18, K20, K21, K23–K25, K31–K34 | |
+| Kanto 5 | CINNABAR: K3, K4, K5 | |
+| Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
+
+## How a story is built (groundwork)
+
+- **Flags and vars:** `include/constants/hoenn_events_2_3.h` (its header has the layout and rules). Kanto stories take `HOENN_23_KANTO_FLAGS + n`, Hoenn stories `HOENN_23_HOENN_FLAGS + n`, in build order; daily and weekly flags have their own Kanto and Hoenn slices.
+- **Journal:** each story is an entry in `data/hoenn/journal.json` with `progress` steps (2.3 P18). Keys numbered 128 and up get their heard flag from the second block automatically.
+- **"You still need X":** the person who tells you sets a `..._TOLD_NEED` flag, and a progress step on that flag shows the requirement. So the journal only names a requirement once you've heard it.
+- **TMs:** TM100–TM123 are in the TM list (`include/constants/tms_hms.h`) and the bag, but nothing gives them until their story is built. The randomizer's TM balls only draw TM01–TM99.
