@@ -89,7 +89,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewSinjoh_hns | 15 ⚠ | 12 ⚠ | 536 | (20, 23), (20, 20) |
 | Route123 | 16 ⚠ | 7 | 496 | (17, 9), (56, 10) |
 | SlateportCity | 16 ⚠ | 5 | 312 | (23, 28), (10, 42) |
-| SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | 776 ⚠ | (13, 7), (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
 | EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
 | UnionCave_B1F_hns | 8 | 5 | 784 ⚠ | (13, 19), (13, 24) |
@@ -100,6 +99,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route117 | 15 ⚠ | 6 | 120 | (41, 7), (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | 580 | (21, 21), (25, 8) |
 | MelemeleIsle_hns | 10 | 8 | 736 ⚠ | (22, 11), (22, 11) |
+| SlowpokeWell_B1F_hns | 14 ⚠ | 9 | 728 ⚠ | (13, 7), (13, 7) |
 | FuchsiaCity_SafariZoneBeach_hns | 9 | 8 | 704 ⚠ | (17, 24), (17, 24) |
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | 224 | (16, 2), (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | 192 | (7, 11), (7, 11) |
@@ -129,10 +129,10 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
 | SaffronCity_hns | 11 | 9 | 548 | (24, 31), (24, 31) |
+| AzaleaTown_hns | 10 | 9 | 528 | (17, 17), (17, 17) |
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | 160 | (8, 2), (8, 2) |
-| AzaleaTown_hns | 9 | 9 | 528 | (17, 14), (17, 16) |
 | BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | 144 | (7, 4), (7, 4) |
 | GoldenrodCity_TrainStation_hns | 9 | 9 | 240 | (11, 17), (11, 17) |
 | LakeOfRage_hns | 9 | 9 | 432 | (37, 29), (37, 29) |

@@ -164,6 +164,14 @@ EXCLUSIVE = [
     # 2.3 stories K7: the SAFARI BEACH's two EXEGGCUTE keep off while the KOFFING
     # trail is there (HoennUpdateStories sets one flag as it clears the other).
     ({"FLAG_HOENN_HIDE_KOFFING_BEACH"}, {"FLAG_HOENN_KOFFING_SCARE_BEACH"}),
+    # AZALEA (Dec 13): the grunt at the GYM door (shown from the first visit until the
+    # SLOWPOKE WELL is cleared) never shares the town with the tailless SLOWPOKE (shown
+    # by the WELL's end), the tailed ones (Hall of Fame), SILVER (his scene after BUGSY)
+    # or KURT outside (the GS BALL, state 8).
+    ({"FLAG_HIDE_AZALEA_TOWN_ROCKETS"}, {"FLAG_HIDE_AZALEA_TOWN_SLOWPOKE", "FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES",
+                                          "FLAG_HIDE_AZALEA_TOWN_SILVER", "FLAG_HIDE_AZALEA_TOWN_KURT"}),
+    # The Hall of Fame hides the tailless SLOWPOKE as it shows the tailed ones.
+    ({"FLAG_HIDE_AZALEA_TOWN_SLOWPOKE"}, {"FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They
