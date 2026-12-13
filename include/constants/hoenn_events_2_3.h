@@ -359,6 +359,43 @@
 #define HOENN_GARDEN_SEED_GRANNY  2
 #define HOENN_GARDEN_JENNY_DONE   12 // VAR_HOENN_JENNY_KANTO once BACK_ROOM (KANTO's 3rd case) is solved
 
+// K7: KOGA's study (FUCHSIA's house by the pond: a hidden stair behind the
+// cabinet, a study upstairs, a KOFFING's trail through the SAFARI)
+#define FLAG_HOENN_HIDE_STUDY_JANINE    (HOENN_23_KANTO_FLAGS + 0x9B) // JANINE in the study (only with the whole scroll)
+#define FLAG_HOENN_HIDE_KOFFING_BEACH   (HOENN_23_KANTO_FLAGS + 0x9C) // the KOFFING on the trail, one per area
+#define FLAG_HOENN_HIDE_KOFFING_MOUNTAIN (HOENN_23_KANTO_FLAGS + 0x9D)
+#define FLAG_HOENN_HIDE_KOFFING_CAVE    (HOENN_23_KANTO_FLAGS + 0x9E)
+#define FLAG_HOENN_HIDE_KOFFING_LAIR    (HOENN_23_KANTO_FLAGS + 0x9F) // ... and where it turns on you (CAVE, by the tunnel)
+#define FLAG_HOENN_STUDY_CASE_SEEN      (HOENN_23_KANTO_FLAGS + 0xA0) // you've looked in the empty scroll case
+#define FLAG_HOENN_STUDY_WALL_OPEN      (HOENN_23_KANTO_FLAGS + 0xA1) // the painting's switch moved the false wall
+#define FLAG_HOENN_KOFFING_SCARE_BEACH  (HOENN_23_KANTO_FLAGS + 0xA2) // the BEACH's two EXEGGCUTE keep off while the KOFFING is out (screen budget)
+#define VAR_HOENN_STORY_STUDY           (HOENN_23_VARS_SPARE + 0x01) // Kanto block full
+#define HOENN_STUDY_NONE      0
+#define HOENN_STUDY_TOLD      1 // JANINE: someone's been in Father's study
+#define HOENN_STUDY_OPEN      2 // the cabinet slid aside: the stairs up
+#define HOENN_STUDY_TRAIL     3 // the false wall is open: the KOFFING's haze leads into the SAFARI (BEACH)
+#define HOENN_STUDY_BEACH     4 // piece 1; the KOFFING went on to the MOUNTAIN
+#define HOENN_STUDY_MOUNTAIN  5 // piece 2; into the CAVE
+#define HOENN_STUDY_CAVE      6 // piece 3; it waits by the tunnel
+#define HOENN_STUDY_SCROLL    7 // piece 4: the whole scroll; KOGA's tunnel is open, JANINE waits in the study
+#define HOENN_STUDY_DONE      8 // RAZOR FANG
+#define HOENN_STUDY_PIECES    4
+
+// K28: the blackout bet (LT. SURGE and WATTSON; starts once WATTSON's lights are back,
+// FLAG_HOENN_LIGHTS_DONE from the Hoenn thread's H39). Kanto var block full: a spare var.
+#define FLAG_HOENN_BET_DONE             (HOENN_23_KANTO_FLAGS + 0xA3) // both "lost": ELECTIRIZER (Hoenn's H23 reads this for WATTSON's battery)
+#define VAR_HOENN_STORY_BET             (HOENN_23_VARS_SPARE + 0x02)
+#define HOENN_BET_TOLD        1 // SURGE: go look at WATTSON's generator
+#define HOENN_BET_SPIED       2 // NEW MAUVILLE's generator runs on a cracked coil
+#define HOENN_BET_WATTSON     3 // WATTSON: go look at SURGE's
+#define HOENN_BET_PLANT       4 // the POWER PLANT's generator has a worn belt
+#define HOENN_BET_COIL        5 // SURGE, quietly: fit this coil at NEW MAUVILLE
+#define HOENN_BET_FIXED_NM    6 // coil fitted
+#define HOENN_BET_BELT        7 // WATTSON, quietly: fit this belt at the POWER PLANT
+#define HOENN_BET_FIXED_PP    8 // belt fitted; SURGE's finale next
+#define HOENN_BET_DONE        9
+#define HOENN_BET_WATTSON_SAID 10 // WATTSON said his part once; his own talk (rematch) comes back
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here; src/hoenn_stories_hoenn.c,
 // data/scripts/hoenn_stories_hoenn.inc. The Kanto thread and the Hoenn thread
@@ -507,6 +544,10 @@
 #define FLAG_HOENN_COZMO_TRIP           (HOENN_23_HOENN_FLAGS + 0x50) // COZMO left for MT. MOON (Kanto: he's lost in MT. MOON)
 #define FLAG_HOENN_COZMO_HOME           (HOENN_23_HOENN_FLAGS + 0x51) // set by Kanto: you walked him to the CLEFAIRY square
 #define FLAG_HOENN_COZMO_DONE           (HOENN_23_HOENN_FLAGS + 0x52) // back home: display built, COMET SHARD + MOON STONE given
+// K29's Kanto end (COZMO lost in MT. MOON, walked to the CLEFAIRY square) isn't
+// built yet. Until it is, COZMO stays home (Dec 13 merge): without it he'd leave
+// for MT. MOON and never come back. Set TRUE in the part that builds the Kanto end.
+#define HOENN_K29_KANTO_BUILT           FALSE
 
 #define VAR_HOENN_FEUD                  (HOENN_23_HOENN_VARS + 0x04)
 #define VAR_HOENN_FEUD_MON_LO           (HOENN_23_HOENN_VARS + 0x05) // personality of the Pokémon SLATEPORT's chairman saw

@@ -161,6 +161,9 @@ EXCLUSIVE = [
     # 2.3 stories K31: ROUTE 24's NUGGET BRIDGE five are out on SATURDAY mornings and
     # days only (HoennUpdateStories); the CHARMANDER on the cape only in the evening.
     ({"FLAG_HOENN_HIDE_NUGGET_FIVE"}, {"FLAG_HOENN_HIDE_CHARMANDER"}),
+    # 2.3 stories K7: the SAFARI BEACH's two EXEGGCUTE keep off while the KOFFING
+    # trail is there (HoennUpdateStories sets one flag as it clears the other).
+    ({"FLAG_HOENN_HIDE_KOFFING_BEACH"}, {"FLAG_HOENN_KOFFING_SCARE_BEACH"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They

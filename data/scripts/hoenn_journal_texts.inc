@@ -1996,6 +1996,78 @@ HoennSeek_Text_JournalErikaGardenStep1::
 HoennSeek_Text_JournalErikaGardenStep2::
 	.string "The garden is planted. Its berries\ngrow back every few days.$"
 
+HoennSeek_Text_JournalKogaStudyHint::
+	.string "KOGA's study?$"
+
+HoennSeek_Text_JournalKogaStudyTitle::
+	.string "The stolen scroll$"
+
+HoennSeek_Text_JournalKogaStudyRumor::
+	.string "JANINE says her father kept a\nstudy in FUCHSIA, above the house\lby the pond. Someone has been\lin it.$"
+
+HoennSeek_Text_JournalKogaStudyFoundText::
+	.string "KOGA's scroll is back in its case.\nIt was his map of a secret path\lout of the SAFARI, and JANINE gave\lyou his RAZOR FANG.$"
+
+HoennSeek_Text_JournalKogaStudyStep1::
+	.string "JANINE: Father's study is above\nthe house by the pond. The stairs\lare hidden somewhere downstairs.$"
+
+HoennSeek_Text_JournalKogaStudyStep2::
+	.string "A cabinet slid aside to stairs.\nKOGA's scroll case upstairs is\lempty and smells of poison ink.$"
+
+HoennSeek_Text_JournalKogaStudyStep3::
+	.string "A KOFFING took KOGA's scroll out\nof the window and into the SAFARI.\lPieces found: 0 of 4.$"
+
+HoennSeek_Text_JournalKogaStudyStep4::
+	.string "Pieces found: 1 of 4. The KOFFING\nwent on to the MOUNTAIN.$"
+
+HoennSeek_Text_JournalKogaStudyStep5::
+	.string "Pieces found: 2 of 4. The KOFFING\nwent into a cave behind a rock.$"
+
+HoennSeek_Text_JournalKogaStudyStep6::
+	.string "Pieces found: 3 of 4. The KOFFING\nstill has the last one, up by a\ltunnel in the CAVE.$"
+
+HoennSeek_Text_JournalKogaStudyStep7::
+	.string "Pieces found: 4 of 4. The scroll\nis a map of a tunnel back to\lFUCHSIA. JANINE is waiting in\lthe study.$"
+
+HoennSeek_Text_JournalKogaStudyStep8::
+	.string "JANINE gave you KOGA's RAZOR FANG.\nHis tunnel in the CAVE leads back\lto the study.$"
+
+HoennSeek_Text_JournalBlackoutBetHint::
+	.string "SURGE's bet?$"
+
+HoennSeek_Text_JournalBlackoutBetTitle::
+	.string "The blackout bet$"
+
+HoennSeek_Text_JournalBlackoutBetRumor::
+	.string "LT. SURGE and WATTSON have a bet\non: whose city keeps its lights\lon longer.$"
+
+HoennSeek_Text_JournalBlackoutBetFoundText::
+	.string "VERMILION and MAUVILLE went dark\nfor one hour on the same night.\lBoth leaders say they lost first.\lLT. SURGE gave you an ELECTIRIZER.$"
+
+HoennSeek_Text_JournalBlackoutBetStep1::
+	.string "LT. SURGE wants you to look at\nWATTSON's generator in\lNEW MAUVILLE.$"
+
+HoennSeek_Text_JournalBlackoutBetStep2::
+	.string "WATTSON's generator runs on a\ncracked coil. WATTSON should hear\labout this.$"
+
+HoennSeek_Text_JournalBlackoutBetStep3::
+	.string "WATTSON wants you to look at LT.\nSURGE's generator in the POWER\lPLANT on ROUTE 10.$"
+
+HoennSeek_Text_JournalBlackoutBetStep4::
+	.string "The POWER PLANT's generator has a\nworn belt. Tell LT. SURGE at the\lVERMILION docks on a weekend.$"
+
+HoennSeek_Text_JournalBlackoutBetStep5::
+	.string "LT. SURGE gave you a spare coil\nfor WATTSON's generator. Don't\ltell WATTSON.$"
+
+HoennSeek_Text_JournalBlackoutBetStep6::
+	.string "WATTSON's generator has SURGE's\ncoil now. Go and see WATTSON.$"
+
+HoennSeek_Text_JournalBlackoutBetStep7::
+	.string "WATTSON gave you a belt for\nSURGE's generator at the POWER\lPLANT. It's a secret.$"
+
+HoennSeek_Text_JournalBlackoutBetStep8::
+	.string "SURGE's generator has WATTSON's\nbelt now. LT. SURGE is at the\ldocks on weekends.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

@@ -158,6 +158,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** a new small room (P4 interiors generator), trick tiles (holes = warps, the false wall = a bg event that removes a block), a light path, a gate object. SAFARI step limits: the light path should not count against your safari steps, or stay short.
 - **Decide:** **does the KOFFING trail count SAFARI steps?** (Default: no; you walk it after you leave, from the new gate side.)
 - **Needs from you:** a yes on the study room mockup.
+- *Built (line 5e; Brock approved the study Dec 12, "if you can make the transition good"): JANINE's weekend talk tells you once K6 is done. The secret door is the cabinet in the house's NE corner (`FuchsiaCity_House1_hns`, 8-10,1): a latch under the lamp, YES, and the cabinet scrapes left one column at a time (3 steps, one STRENGTH sound) over the window and uncovers stairs; the rug moved one column left so the stairs don't cut it. The study (`FuchsiaCity_House1_2F_hoenn`, composed from RED's 2F) has a crooked painting, the empty scroll case on the table (smudges lead to the painting), and the painting's switch slides the bookshelf off an open window (2 steps): a purple haze drifts toward the SAFARI. The loose board at (3,6) drops you to 1F. The trail is three light paths (BEACH (20,33) to its NW corner, MOUNTAIN to the ROCK SMASH cave, CAVE to the ledge); each end gives a piece. **SAFARI steps don't count while you follow the trail** (default). Last piece: a wild KOFFING (Lv. 30+, scaled) on the CAVE ledge (14,5); in a SAFARI game it's a normal SAFARI encounter, so catching it is allowed. The shortcut is KOGA's tunnel on the ledge: it ends your SAFARI game and drops you into the study, where JANINE gives the RAZOR FANG. `VAR_HOENN_STORY_STUDY` (spare var 0x7169), flags Kanto +0x96..0x9D. Pictures: `hoenn-2.3/k7-study/k7-study.png`.*
 
 ---
 
@@ -366,6 +367,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Twist:** they both lose on purpose, so neither has to admit anything.
 - **Reward:** ELECTIRIZER; WATTSON's battery (needed for H23).
 - **Decide / needs:** nothing.
+- *Built (line 6a, Dec 13): starts once WATTSON's lights are back (`FLAG_HOENN_LIGHTS_DONE`, the Hoenn thread's H39). SURGE talks at his weekend spot (VERMILION's docks, a `chain`), WATTSON in his GYM on weekdays (one call after H39's). The spying shows a cracked coil in NEW MAUVILLE's generator (the pack chewed it) and a worn belt on the POWER PLANT's (back room, read from below). SURGE quietly sends a spare coil to MAUVILLE, WATTSON a belt to the POWER PLANT, each "not like THAT". The ending is told by SURGE: both cities went dark for one hour on the same night and each says he lost first. ELECTIRIZER from SURGE; WATTSON's battery is a line (it goes to MOSSDEEP's SPACE CENTER), and Hoenn's H23 reads `FLAG_HOENN_BET_DONE`. `VAR_HOENN_STORY_BET` (spare var 0x716A).*
 
 ### K29. COZMO's moon rock (M; FALLARBOR + MT. MOON)
 - **Where / who:** PROF. COZMO (`FallarborTown_CozmosHouse`), `MtMoon_Cave_hns`.

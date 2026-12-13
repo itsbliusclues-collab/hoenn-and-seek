@@ -112,6 +112,10 @@ bool8 SafariZoneTakeStep(void)
         return FALSE;
     }
 
+#if IS_HNS
+    if (HoennKogaTrailPausesSafari()) // 2.3 K7: the KOFFING trail is free
+        return FALSE;
+#endif
     pokeblockRanOut = DecrementFeederStepCounters();
     gSafariZoneStepCounter--;
     if (gSafariZoneStepCounter == 0)

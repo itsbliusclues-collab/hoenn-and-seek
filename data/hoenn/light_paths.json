@@ -26,6 +26,45 @@
    "water_only": true,
    "avoid_objects": true,
    "end_script": "HoennSeek_EventScript_LanturnLightsEnd"
+  },
+  {
+   "name": "KOFFING_BEACH",
+   "map": "FuchsiaCity_SafariZoneBeach_hns",
+   "local_id": "LOCALID_HOENN_KOFFING_BEACH",
+   "start": [20, 33],
+   "end": [6, 1],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_7",
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_KoffingBeachEnd"
+  },
+  {
+   "name": "KOFFING_MOUNTAIN",
+   "map": "FuchsiaCity_SafariZoneMountain_hns",
+   "local_id": "LOCALID_HOENN_KOFFING_MOUNTAIN",
+   "start": [55, 17],
+   "end": [32, 11],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_8",
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_KoffingMountainEnd"
+  },
+  {
+   "name": "KOFFING_CAVE",
+   "map": "FuchsiaCity_SafariZoneCave_hns",
+   "local_id": "LOCALID_HOENN_KOFFING_CAVE",
+   "start": [20, 18],
+   "end": [14, 6],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_9",
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_KoffingCaveEnd"
   }
  ]
 }

@@ -928,6 +928,9 @@ gSpecials::
 	def_special HoennGardenSeed
 	def_special HoennGardenCounts
 	def_special HoennCeladonGarden
+	def_special HoennKogaSlide
+	def_special HoennKogaStudyOnLoad
+	def_special HoennKogaPieces
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9
 
