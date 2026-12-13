@@ -1235,6 +1235,7 @@
   "VAR_DEX_UPGRADE_JOHTO_STARTER_STATE": "kept: engine var HnS deliberately shares (0x40d3)",
   "VAR_ELITE_4_STATE": "kept: engine var HnS deliberately shares (0x409c)",
   "VAR_ENIGMA_BERRY_AVAILABLE": "remapped: Emerald-only slot 0x402d",
+  "VAR_FAN_CLUB_GUY": "kept: HnS owns or uses this name (0x4066)",
   "VAR_FOSSIL_MANIAC_STATE": "kept: engine var HnS deliberately shares (0x40cc)",
   "VAR_FOSSIL_RESURRECTION_STATE": "kept: HnS owns or uses this name (0x40c4)",
   "VAR_GLASS_WORKSHOP_STATE": "remapped: aliased onto ['VAR_SHUCKIE']",

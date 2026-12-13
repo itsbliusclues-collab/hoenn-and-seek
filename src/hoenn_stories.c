@@ -461,6 +461,10 @@ static void UpdateBricks(void)
         FlagSetTo(FLAG_HOENN_HIDE_KOFFING_CAVE, study != HOENN_STUDY_MOUNTAIN);
         FlagSetTo(FLAG_HOENN_HIDE_KOFFING_LAIR, study != HOENN_STUDY_CAVE);
     }
+    // K27: VERMILION's chairman leaves his club for the port while the two
+    // chairmen meet there (VAR_HOENN_FEUD is shared with the Hoenn end).
+    FlagSetTo(FLAG_HOENN_HIDE_FEUD_PORT, VarGet(VAR_HOENN_FEUD) != HOENN_FEUD_SPEECHLESS);
+    FlagSetTo(FLAG_HOENN_HIDE_FEUD_CLUB, VarGet(VAR_HOENN_FEUD) == HOENN_FEUD_SPEECHLESS);
     // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
     // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.
     if (!FlagGet(FLAG_HOENN_HIDE_LAB_BLAINE) && !FlagGet(FLAG_HIDE_CINNABAR_BLAINE))

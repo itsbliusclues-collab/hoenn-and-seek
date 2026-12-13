@@ -2068,6 +2068,57 @@ HoennSeek_Text_JournalBlackoutBetStep7::
 HoennSeek_Text_JournalBlackoutBetStep8::
 	.string "SURGE's generator has WATTSON's\nbelt now. LT. SURGE is at the\ldocks on weekends.$"
 
+HoennSeek_Text_JournalPcLinkHint::
+	.string "BILL's link?$"
+
+HoennSeek_Text_JournalPcLinkTitle::
+	.string "Two PCs, one DITTO$"
+
+HoennSeek_Text_JournalPcLinkRumor::
+	.string "BILL wants his PC linked to\nLANETTE's in HOENN. A SILPH\lengineer gave him the idea.$"
+
+HoennSeek_Text_JournalPcLinkFoundText::
+	.string "BILL's PC and LANETTE's are\nlinked. The DITTO stuck between\lthem is free, LANETTE gave you a\lDUBIOUS DISC and BILL made the\lLINKED wallpaper.$"
+
+HoennSeek_Text_JournalPcLinkStep1::
+	.string "BILL gave you a link disk for\nLANETTE, on ROUTE 114 in HOENN.$"
+
+HoennSeek_Text_JournalPcLinkStep2::
+	.string "A DITTO got stuck halfway between\nthe PCs. Its back half is in\lBILL's PC in GOLDENROD.$"
+
+HoennSeek_Text_JournalPcLinkStep3::
+	.string "BILL's half of the DITTO is out.\nThe other half is in LANETTE's PC.$"
+
+HoennSeek_Text_JournalPcLinkStep4::
+	.string "Both halves of the DITTO are out.\nThe link works. BILL wants to\lsay thanks.$"
+
+HoennSeek_Text_JournalFanFeudHint::
+	.string "Fan club feud?$"
+
+HoennSeek_Text_JournalFanFeudTitle::
+	.string "The fan club feud$"
+
+HoennSeek_Text_JournalFanFeudRumor::
+	.string "VERMILION's FAN CLUB chairman and\nSLATEPORT's were pen pals once.\lNow each says his club is the\lreal one.$"
+
+HoennSeek_Text_JournalFanFeudFoundText::
+	.string "The two chairmen met on\nVERMILION's port and swapped\lportraits. Friends again: a SOOTHE\lBELL, and SLATEPORT's scarves are\lon offer again.$"
+
+HoennSeek_Text_JournalFanFeudStep1::
+	.string "VERMILION's chairman gave you a\nletter for SLATEPORT's FAN\lCLUB chairman.$"
+
+HoennSeek_Text_JournalFanFeudStep2::
+	.string "SLATEPORT's chairman wrote back:\nhis members are better groomed.\lTake it to VERMILION.$"
+
+HoennSeek_Text_JournalFanFeudStep3::
+	.string "VERMILION's chairman answered.\nSLATEPORT's will want to see the\lPOKéMON you care for most.$"
+
+HoennSeek_Text_JournalFanFeudStep4::
+	.string "SLATEPORT's chairman saw your\nPOKéMON. Show the same one to\lVERMILION's chairman.$"
+
+HoennSeek_Text_JournalFanFeudStep5::
+	.string "Both chairmen are speechless.\nThey're meeting on\lVERMILION's port.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

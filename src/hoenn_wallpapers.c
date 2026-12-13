@@ -28,6 +28,7 @@
 #include "string_util.h"
 #include "constants/hoenn_events_2_1.h"
 #include "constants/hoenn_events_2_2.h"
+#include "constants/hoenn_events_2_3.h"
 #include "constants/hoenn_wallpapers.h"
 
 #if IS_HNS
@@ -63,6 +64,9 @@ bool32 HoennWallpaperUnlocked(u32 wallpaper)
     // 2.2-37: HOENN's fifth, once the heart's gate in SUNKEN RUINS has opened.
     case HOENN_WALLPAPER_PANGEA:
         return FlagGet(FLAG_HOENN_PANGEA_GATE_OPENED);
+    // 2.3 K26: BILL makes it once his PC and LANETTE's are linked.
+    case HOENN_WALLPAPER_LINKED:
+        return FlagGet(FLAG_HOENN_LINK_THANKS);
     default:
         return TRUE;
     }

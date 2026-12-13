@@ -6185,6 +6185,296 @@ HoennSeek_Text_BetPlantFixed:
 	.string "The squeal is gone. The generator\n"
 	.string "hums smoothly.$"
 
+@ ---------------------------------------------------------------- K26
+@ BILL & LANETTE's link (Kanto end; the Hoenn end is in hoenn_stories_hoenn.inc).
+@ After K13 (the SILPH engineer named LANETTE), BILL in GOLDENROD gives you a
+@ link disk (FLAG_HOENN_LINK_DISK). LANETTE's test traps a DITTO halfway
+@ (FLAG_HOENN_LINK_TESTED): BILL's half is in his PC (top-left of his house),
+@ a scaled wild DITTO (FLAG_HOENN_LINK_BILL_HALF). Once LANETTE's half is out
+@ (FLAG_HOENN_LINK_DONE), BILL thanks you: the LINKED box wallpaper.
+@ Hook: one call in HoennSeek_EventScript_BillBirds after faceplayer.
+HoennSeek_EventScript_BillLink::
+	goto_if_unset FLAG_HOENN_RAILS_DONE, HoennSeek_EventScript_BillLinkReturn
+	goto_if_set FLAG_HOENN_LINK_THANKS, HoennSeek_EventScript_BillLinkReturn
+	goto_if_set FLAG_HOENN_LINK_DONE, HoennSeek_EventScript_BillLinkThanks
+	goto_if_set FLAG_HOENN_LINK_BILL_HALF, HoennSeek_EventScript_BillLinkHerHalf
+	goto_if_set FLAG_HOENN_LINK_TESTED, HoennSeek_EventScript_BillLinkStuck
+	goto_if_set FLAG_HOENN_LINK_DISK, HoennSeek_EventScript_BillLinkWaiting
+	msgbox HoennSeek_Text_BillLinkDisk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_LINK_DISK
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HoennSeek_Text_BillLinkGotDisk, MSGBOX_DEFAULT
+	waitfanfare
+	msgbox HoennSeek_Text_BillLinkWhere, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BillLinkReturn:
+	return
+HoennSeek_EventScript_BillLinkWaiting:
+	msgbox HoennSeek_Text_BillLinkWhere, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BillLinkStuck:
+	msgbox HoennSeek_Text_BillLinkStuck, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BillLinkHerHalf:
+	msgbox HoennSeek_Text_BillLinkHerHalf, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BillLinkThanks:
+	msgbox HoennSeek_Text_BillLinkThanks, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_LINK_THANKS
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HoennSeek_Text_BillLinkWallpaper, MSGBOX_DEFAULT
+	waitfanfare
+	release
+	end
+
+@ BILL's PC (bg event at (0,1)): his half of the DITTO while it's stuck.
+HoennSeek_EventScript_BillPC::
+	lockall
+	goto_if_unset FLAG_HOENN_LINK_TESTED, HoennSeek_EventScript_BillPCPlain
+	goto_if_set FLAG_HOENN_LINK_BILL_HALF, HoennSeek_EventScript_BillPCPlain
+	msgbox HoennSeek_Text_BillPCDitto, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_DITTO, CRY_MODE_NORMAL
+	waitmoncry
+	setvar VAR_0x8004, SPECIES_DITTO
+	special HoennSetupScaledWildBattle
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_BillPCDittoOut
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_BillPCDittoOut
+	msgbox HoennSeek_Text_BillPCDittoStays, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_BillPCDittoOut:
+	setflag FLAG_HOENN_LINK_BILL_HALF
+	msgbox HoennSeek_Text_BillPCDittoOut, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_BillPCPlain:
+	msgbox HoennSeek_Text_BillPCPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_BillLinkDisk:
+	.string "BILL: Hey! I heard you caught that\n"
+	.string "PORYGON in the MAGNET TRAIN's PCs.\p"
+	.string "The SILPH engineer told me about\n"
+	.string "LANETTE. She runs HOENN's PC boxes!\p"
+	.string "I've always wanted to link my\n"
+	.string "system with hers. Imagine it!\l"
+	.string "One box, two regions!\p"
+	.string "I wrote a link program. Would you\n"
+	.string "take this disk to her?$"
+
+HoennSeek_Text_BillLinkGotDisk:
+	.string "{PLAYER} got BILL's link disk!$"
+
+HoennSeek_Text_BillLinkWhere:
+	.string "BILL: LANETTE lives on ROUTE 114,\n"
+	.string "north of FALLARBOR in HOENN.\p"
+	.string "Give her the disk. She'll know\n"
+	.string "what to do with it!$"
+
+HoennSeek_Text_BillLinkStuck:
+	.string "BILL: A DITTO, stuck halfway?\n"
+	.string "LANETTE wrote me about it.\p"
+	.string "Its back half is in my PC right\n"
+	.string "now. You can see it wobbling!\p"
+	.string "Could you get it out? The PC's in\n"
+	.string "the corner.$"
+
+HoennSeek_Text_BillLinkHerHalf:
+	.string "BILL: My half's out! Now LANETTE\n"
+	.string "has the other half in her PC.\p"
+	.string "Go and help her out on ROUTE 114!$"
+
+HoennSeek_Text_BillLinkThanks:
+	.string "BILL: The link works! I opened one\n"
+	.string "of LANETTE's boxes from right here.\p"
+	.string "She says hi, by the way. And that\n"
+	.string "DITTO is fine. Both halves of it!\p"
+	.string "Here, I made a box wallpaper for\n"
+	.string "the occasion.$"
+
+HoennSeek_Text_BillLinkWallpaper:
+	.string "The LINKED wallpaper can now be\n"
+	.string "used in the PC's JOHTO-KANTO list!$"
+
+HoennSeek_Text_BillPCDitto:
+	.string "BILL's PC. The screen is bulging\n"
+	.string "like a balloon…\p"
+	.string "Half a DITTO squeezes out!$"
+
+HoennSeek_Text_BillPCDittoStays:
+	.string "The DITTO slipped back into the PC.$"
+
+HoennSeek_Text_BillPCDittoOut:
+	.string "The screen is flat again. BILL's\n"
+	.string "half of the DITTO is out!$"
+
+HoennSeek_Text_BillPCPlain:
+	.string "BILL's PC. Its screen is full of\n"
+	.string "notes about storage boxes.$"
+
+@ ---------------------------------------------------------------- K27
+@ The fan club feud (Kanto end; SLATEPORT's end is in hoenn_stories_hoenn.inc).
+@ VAR_HOENN_FEUD is shared: VERMILION's chairman writes letter 1 (0->1) once
+@ you've been to SLATEPORT, answers SLATEPORT's reply (2->3), and at 4 looks at
+@ your lead: the same POKeMON SLATEPORT's chairman saw (specialvar
+@ HoennFeudSameMon) leaves him speechless (4->5). Then both chairmen meet on
+@ VERMILION's port, swap portraits and give the SOOTHE BELL (5->6).
+@ Hook: one call in VERMILION's chairman script after faceplayer, once he's told
+@ his RAPIDASH story (VAR_FAN_CLUB_GUY 1). Returns unless he spoke.
+HoennSeek_EventScript_VermilionFeud::
+	goto_if_ne VAR_FAN_CLUB_GUY, 1, HoennSeek_EventScript_VermilionFeudReturn
+	goto_if_unset FLAG_VISITED_SLATEPORT_CITY, HoennSeek_EventScript_VermilionFeudReturn
+	switch VAR_HOENN_FEUD
+	case HOENN_FEUD_NONE, HoennSeek_EventScript_VermilionFeudLetter1
+	case HOENN_FEUD_LETTER_1, HoennSeek_EventScript_VermilionFeudWaiting
+	case HOENN_FEUD_REPLY_1, HoennSeek_EventScript_VermilionFeudLetter2
+	case HOENN_FEUD_LETTER_2, HoennSeek_EventScript_VermilionFeudWaiting
+	case HOENN_FEUD_SHOWN, HoennSeek_EventScript_VermilionFeudShow
+HoennSeek_EventScript_VermilionFeudReturn:
+	return
+HoennSeek_EventScript_VermilionFeudLetter1:
+	msgbox HoennSeek_Text_VermilionFeudLetter1, MSGBOX_DEFAULT
+	setvar VAR_HOENN_FEUD, HOENN_FEUD_LETTER_1
+	release
+	end
+HoennSeek_EventScript_VermilionFeudWaiting:
+	msgbox HoennSeek_Text_VermilionFeudWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_VermilionFeudLetter2:
+	msgbox HoennSeek_Text_VermilionFeudLetter2, MSGBOX_DEFAULT
+	setvar VAR_HOENN_FEUD, HOENN_FEUD_LETTER_2
+	release
+	end
+HoennSeek_EventScript_VermilionFeudShow:
+	msgbox HoennSeek_Text_VermilionFeudLook, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, HoennFeudSameMon
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_VermilionFeudOther
+	msgbox HoennSeek_Text_VermilionFeudSpeechless, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_HOENN_FEUD, HOENN_FEUD_SPEECHLESS
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HOENN_HIDE_FEUD_CLUB
+	clearflag FLAG_HOENN_HIDE_FEUD_PORT
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_VermilionFeudOther:
+	msgbox HoennSeek_Text_VermilionFeudOther, MSGBOX_DEFAULT
+	release
+	end
+
+@ Either chairman on VERMILION's port (while SPEECHLESS): the meeting.
+HoennSeek_EventScript_FeudPort::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_FeudPortMeet, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_FEUD_VERMILION, Common_Movement_FaceRight
+	applymovement LOCALID_HOENN_FEUD_SLATEPORT, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox HoennSeek_Text_FeudPortSwap, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	msgbox HoennSeek_Text_FeudPortThanks, MSGBOX_DEFAULT
+	giveitem ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_FeudPortBagFull
+	setvar VAR_HOENN_FEUD, HOENN_FEUD_DONE
+	msgbox HoennSeek_Text_FeudPortBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_FEUD_VERMILION
+	removeobject LOCALID_HOENN_FEUD_SLATEPORT
+	setflag FLAG_HOENN_HIDE_FEUD_PORT
+	clearflag FLAG_HOENN_HIDE_FEUD_CLUB
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_FeudPortBagFull:
+	msgbox HoennSeek_Text_FeudPortBagFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_VermilionFeudLetter1:
+	.string "CHAIRMAN: You've been to SLATEPORT?\n"
+	.string "Then you've seen their so-called\l"
+	.string "fan club!\p"
+	.string "Their chairman and I were pen pals\n"
+	.string "once. Now he claims HIS club is the\l"
+	.string "real one. Preposterous!\p"
+	.string "Take him this letter. It says ours\n"
+	.string "is the oldest and the best!$"
+
+HoennSeek_Text_VermilionFeudWaiting:
+	.string "CHAIRMAN: Have you delivered my\n"
+	.string "letter to SLATEPORT yet?$"
+
+HoennSeek_Text_VermilionFeudLetter2:
+	.string "CHAIRMAN: His reply? Let me see…\p"
+	.string "“Our members are better groomed.”\n"
+	.string "Better groomed! Hah!\p"
+	.string "My members groom their POKéMON\n"
+	.string "best, and everyone knows it!\p"
+	.string "Here, take my answer to him.$"
+
+HoennSeek_Text_VermilionFeudLook:
+	.string "CHAIRMAN: So he's seen the POKéMON\n"
+	.string "you care for most, has he?\p"
+	.string "Well, let me see it too!$"
+
+HoennSeek_Text_VermilionFeudSpeechless:
+	.string "………\p"
+	.string "That coat… that shine… The way it\n"
+	.string "looks at you…\p"
+	.string "And he saw this very POKéMON? Then\n"
+	.string "we've both seen the same thing.\p"
+	.string "…I have nothing to say. Perhaps he\n"
+	.string "doesn't either.\p"
+	.string "I'll be at the port. I think it's\n"
+	.string "time we met.$"
+
+HoennSeek_Text_VermilionFeudOther:
+	.string "A fine POKéMON! But is this the one\n"
+	.string "SLATEPORT's chairman saw?\p"
+	.string "Bring me the very same one, and\n"
+	.string "we'll settle this.$"
+
+HoennSeek_Text_FeudPortMeet:
+	.string "CHAIRMAN: Ah, there you are! He\n"
+	.string "came all the way on the ferry.$"
+
+HoennSeek_Text_FeudPortSwap:
+	.string "SLATEPORT: …It's been thirty years.\n"
+	.string "VERMILION: Thirty-one.\p"
+	.string "SLATEPORT: I brought you a portrait\n"
+	.string "of our members.\p"
+	.string "VERMILION: And I brought you ours.\p"
+	.string "The two chairmen swapped portraits!$"
+
+HoennSeek_Text_FeudPortThanks:
+	.string "VERMILION: Two fan clubs, one\n"
+	.string "friendship again. Thanks to you!\p"
+	.string "Take this. A POKéMON that loves you\n"
+	.string "that much deserves it.$"
+
+HoennSeek_Text_FeudPortBye:
+	.string "SLATEPORT: Come and see my club's\n"
+	.string "scarves again. We'll be giving\l"
+	.string "them out once more!$"
+
+HoennSeek_Text_FeudPortBagFull:
+	.string "VERMILION: Your bag's too full!\n"
+	.string "We'll wait right here.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

@@ -394,6 +394,13 @@
 #define HOENN_BET_BELT        7 // WATTSON, quietly: fit this belt at the POWER PLANT
 #define HOENN_BET_FIXED_PP    8 // belt fitted; SURGE's finale next
 #define HOENN_BET_DONE        9
+
+// K26: BILL & LANETTE's link (Kanto end: BILL in GOLDENROD; Hoenn end: FLAG_HOENN_LINK_*).
+#define FLAG_HOENN_LINK_THANKS          (HOENN_23_KANTO_FLAGS + 0xA4) // BILL thanked you: the LINKED wallpaper
+
+// K27: the fan club feud (Kanto end: VERMILION's chairman; VAR_HOENN_FEUD is shared).
+#define FLAG_HOENN_HIDE_FEUD_PORT       (HOENN_23_KANTO_FLAGS + 0xA5) // both chairmen on VERMILION's port (only while SPEECHLESS)
+#define FLAG_HOENN_HIDE_FEUD_CLUB       (HOENN_23_KANTO_FLAGS + 0xA6) // VERMILION's chairman is out at the port
 #define HOENN_BET_WATTSON_SAID 10 // WATTSON said his part once; his own talk (rematch) comes back
 
 // ==== Hoenn stories ======================================================

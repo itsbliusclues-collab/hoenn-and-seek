@@ -123,6 +123,14 @@ static const u16 sWallpaperPalettes_HoennPangea[][16] =
 static const u32 sWallpaperTiles_HoennPangea[] = INCBIN_U32("graphics/pokemon_storage/wallpapers/hoenn/pangea/tiles.4bpp.smol");
 static const u32 sWallpaperTilemap_HoennPangea[] = INCBIN_U32("graphics/pokemon_storage/wallpapers/hoenn/pangea/tilemap.bin.smolTM");
 
+static const u16 sWallpaperPalettes_HoennLinked[][16] =
+{
+    INCBIN_U16("graphics/pokemon_storage/wallpapers/hoenn/linked/frame.gbapal"),
+    INCBIN_U16("graphics/pokemon_storage/wallpapers/hoenn/linked/bg.gbapal"),
+};
+static const u32 sWallpaperTiles_HoennLinked[] = INCBIN_U32("graphics/pokemon_storage/wallpapers/hoenn/linked/tiles.4bpp.smol");
+static const u32 sWallpaperTilemap_HoennLinked[] = INCBIN_U32("graphics/pokemon_storage/wallpapers/hoenn/linked/tilemap.bin.smolTM");
+
 #define HOENN_WALLPAPER_ENTRIES \
     [WALLPAPER_HOENN_RUINS] = WALLPAPER_ENTRY(HoennRuins), \
     [WALLPAPER_HOENN_TIN_TOWER] = WALLPAPER_ENTRY(HoennTinTower), \
@@ -139,6 +147,7 @@ static const u32 sWallpaperTilemap_HoennPangea[] = INCBIN_U32("graphics/pokemon_
     [WALLPAPER_HOENN_SALAMENCE] = WALLPAPER_ENTRY(HoennSalamence), \
     [WALLPAPER_HOENN_MACHAMP] = WALLPAPER_ENTRY(HoennMachamp), \
     [WALLPAPER_HOENN_PANGEA] = WALLPAPER_ENTRY(HoennPangea), \
+    [WALLPAPER_HOENN_LINKED] = WALLPAPER_ENTRY(HoennLinked), \
 
 #define HOENN_WALLPAPER_TITLE_COLORS \
     [WALLPAPER_HOENN_RUINS] = {RGB(7, 7, 7), RGB_WHITE}, \
@@ -156,6 +165,7 @@ static const u32 sWallpaperTilemap_HoennPangea[] = INCBIN_U32("graphics/pokemon_
     [WALLPAPER_HOENN_SALAMENCE] = {RGB(7, 7, 7), RGB_WHITE}, \
     [WALLPAPER_HOENN_MACHAMP] = {RGB(7, 7, 7), RGB_WHITE}, \
     [WALLPAPER_HOENN_PANGEA] = {RGB(7, 7, 7), RGB_WHITE}, \
+    [WALLPAPER_HOENN_LINKED] = {RGB(7, 7, 7), RGB_WHITE}, \
 
 #define HOENN_WALLPAPER_MENU_TEXTS \
     [MENU_HOENN_WP_FRIENDS] = COMPOUND_STRING("FRIENDS"), \
@@ -174,6 +184,7 @@ static const u32 sWallpaperTilemap_HoennPangea[] = INCBIN_U32("graphics/pokemon_
     [MENU_HOENN_WP_SALAMENCE] = COMPOUND_STRING("SALAMENCE"), \
     [MENU_HOENN_WP_MACHAMP] = COMPOUND_STRING("MACHAMP"), \
     [MENU_HOENN_WP_PANGEA] = COMPOUND_STRING("PANGEA"), \
+    [MENU_HOENN_WP_LINKED] = COMPOUND_STRING("LINKED"), \
     [MENU_HOENN_SET_JOHTO_KANTO] = COMPOUND_STRING("JOHTO-KANTO"), \
     [MENU_HOENN_SET_HOENN] = COMPOUND_STRING("HOENN"), \
     [MENU_HOENN_SET_AWARDS] = COMPOUND_STRING("AWARDS"), \
@@ -182,7 +193,7 @@ static const u32 sWallpaperTilemap_HoennPangea[] = INCBIN_U32("graphics/pokemon_
 
 #ifdef HOENN_WALLPAPER_SETS
 // Each set's wallpapers, in menu order (src/hoenn_wallpapers.c decides which are shown).
-static const u8 sHoennWallpaperSet_JohtoKanto[] = {HOENN_WALLPAPER_RUINS, HOENN_WALLPAPER_TIN_TOWER, HOENN_WALLPAPER_ILEX, HOENN_WALLPAPER_LAVENDER};
+static const u8 sHoennWallpaperSet_JohtoKanto[] = {HOENN_WALLPAPER_RUINS, HOENN_WALLPAPER_TIN_TOWER, HOENN_WALLPAPER_ILEX, HOENN_WALLPAPER_LAVENDER, HOENN_WALLPAPER_LINKED};
 static const u8 sHoennWallpaperSet_Hoenn[] = {HOENN_WALLPAPER_SKY_PILLAR, HOENN_WALLPAPER_CLIFFTOP, HOENN_WALLPAPER_DUNES, HOENN_WALLPAPER_STRAIT, HOENN_WALLPAPER_PANGEA};
 static const u8 sHoennWallpaperSet_Awards[] = {HOENN_WALLPAPER_ONIX, HOENN_WALLPAPER_STARMIE, HOENN_WALLPAPER_PIDGEOT, HOENN_WALLPAPER_GARCHOMP, HOENN_WALLPAPER_SALAMENCE, HOENN_WALLPAPER_MACHAMP};
 
@@ -218,6 +229,7 @@ static const u8 *const sHoennWallpaperNames[HOENN_WALLPAPER_COUNT] =
     [HOENN_WALLPAPER_SALAMENCE - HOENN_WALLPAPER_FIRST] = COMPOUND_STRING("SALAMENCE"),
     [HOENN_WALLPAPER_MACHAMP - HOENN_WALLPAPER_FIRST] = COMPOUND_STRING("MACHAMP"),
     [HOENN_WALLPAPER_PANGEA - HOENN_WALLPAPER_FIRST] = COMPOUND_STRING("PANGEA"),
+    [HOENN_WALLPAPER_LINKED - HOENN_WALLPAPER_FIRST] = COMPOUND_STRING("LINKED"),
 };
 
 #endif // HOENN_WALLPAPER_SETS
