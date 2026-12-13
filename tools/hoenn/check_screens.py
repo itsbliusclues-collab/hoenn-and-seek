@@ -172,6 +172,9 @@ EXCLUSIVE = [
                                           "FLAG_HIDE_AZALEA_TOWN_SILVER", "FLAG_HIDE_AZALEA_TOWN_KURT"}),
     # The Hall of Fame hides the tailless SLOWPOKE as it shows the tailed ones.
     ({"FLAG_HIDE_AZALEA_TOWN_SLOWPOKE"}, {"FLAG_HIDE_AZALEA_TOWN_TAILED_SLOWPOKES"}),
+    # 2.3 P6: ECRUTEAK's lass and her EEVEE step away while the KIMONO GIRLS dance on
+    # their tiles (HoennUpdateFestivals sets one flag as it clears the other).
+    ({"FLAG_HOENN_FESTIVAL_AWAY_DANCE"}, {"FLAG_HOENN_FESTIVAL_HIDE_DANCE"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They

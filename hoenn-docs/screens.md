@@ -90,7 +90,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route123 | 16 ⚠ | 7 | 496 | (17, 9), (56, 10) |
 | SlateportCity | 16 ⚠ | 5 | 312 | (23, 28), (10, 42) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
-| EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
+| EcruteakCity_hns | 13 | 11 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
 | UnionCave_B1F_hns | 8 | 5 | 784 ⚠ | (13, 19), (13, 24) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (9, 2), (9, 2) |
 | GoldenrodCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (8, 2), (8, 2) |

@@ -422,15 +422,6 @@
     },
     {
       "type": "trigger",
-      "x": 41,
-      "y": 25,
-      "elevation": 0,
-      "var": "VAR_TEMP_1",
-      "var_value": "1",
-      "script": "HoennSeek_EventScript_Route6Pitfall"
-    },
-    {
-      "type": "trigger",
       "x": 40,
       "y": 26,
       "elevation": 0,

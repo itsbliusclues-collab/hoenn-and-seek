@@ -442,8 +442,12 @@ static void UpdateBricks(void)
     // stands beside KESSLER until its armor breaks (and never once it's caught:
     // a save that caught it before 2.3 reads on the terminal how it got away).
     // KESSLER stays until JENNY takes him; JENNY is only out for the arrest.
+    // He stands on BLUE's tile (40,21), where BLUE looks over the burned GYM until
+    // you talk to him with 15 BADGES; K5 needs the KANTO title, so BLUE is long gone,
+    // but the check keeps the two apart whatever the order (check_stacking.py).
     FlagSetTo(FLAG_HOENN_HIDE_LAB_BLAINE, bricks != HOENN_BRICKS_DONE
-                                         || VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_OPEN);
+                                         || VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_OPEN
+                                         || !FlagGet(FLAG_HIDE_CINNABAR_BLUE));
     FlagSetTo(FLAG_HOENN_HIDE_ARMORED_MEWTWO, FlagGet(FLAG_HOENN_ARMOR_BROKEN)
                                              || FlagGet(FLAG_HOENN_CAUGHT_MEWTWO));
     FlagSetTo(FLAG_HOENN_HIDE_LAB_CHIEF, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_DONE);
