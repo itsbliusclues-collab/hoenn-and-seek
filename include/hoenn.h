@@ -316,6 +316,10 @@ void HoennRydelRunDone(u32 frames, u8 hits); // H41 (hook in FinishCyclingRoadCh
 void HoennRydelBufferBoard(void);         // H41
 u16 HoennRydelWeeklyItem(void);           // H41
 u16 HoennRydelJudge(void);                // H41
+void HoennVolbeatShowPrepare(void);       // H43
+u16 HoennVolbeatShowRole(void);           // H43
+bool16 HoennVolbeatShowIsOn(void);        // H43
+bool16 HoennIsCableCarClosed(void);       // H46
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

@@ -1,5 +1,5 @@
 {
- "_comment": "Hoenn & Seek 2.0 part 25a: follow-the-lights paths. tools/hoenn/gen_hoenn_lights.py finds the shortest walkable route from start to end on the layout and puts a stop every `spacing` steps (and one at the end); it writes src/data/hoenn_light_paths.h for src/hoenn_lights.c, which explains the mechanic. The light is the map object `local_id` (placed at `start` in its map.json). `near`: how close (in tiles, any direction) the player must come before the light drifts on; `lost`: how far away the player may get once it has started before the lights scatter back to the start. `stage_var` is a VAR_TEMP_* the map's own scripts don't use. Keep `spacing` at 6 or less so the next stop is on screen. Optional: \"water_only\" keeps the route on surf water (elevation 1), \"avoid_objects\" keeps it off the tiles of the map's other objects. LANTURN_LIGHTS (part 32) is the Lugia chain's path on Route 41's surface.",
+ "_comment": "Hoenn & Seek 2.0 part 25a: follow-the-lights paths. tools/hoenn/gen_hoenn_lights.py finds the shortest walkable route from start to end on the layout and puts a stop every `spacing` steps (and one at the end); it writes src/data/hoenn_light_paths.h for src/hoenn_lights.c, which explains the mechanic. The light is the map object `local_id` (placed at `start` in its map.json). `near`: how close (in tiles, any direction) the player must come before the light drifts on; `lost`: how far away the player may get once it has started before the lights scatter back to the start. `stage_var` is a VAR_TEMP_* the map's own scripts don't use. Keep `spacing` at 6 or less so the next stop is on screen. Optional: \"water_only\" keeps the route on surf water (elevation 1), \"avoid_objects\" keeps it off the tiles of the map's other objects. \"scatter_script\" names the script run when the player falls behind (default HoennSeek_EventScript_LightsScatter); NUMEL_CARAVAN (2.3 H44) is a NUMEL, not a light. LANTURN_LIGHTS (part 32) is the Lugia chain's path on Route 41's surface.",
  "paths": [
   {
    "name": "NIGHT_DIVE",
@@ -65,6 +65,20 @@
    "stage_var": "VAR_TEMP_9",
    "avoid_objects": true,
    "end_script": "HoennSeek_EventScript_KoffingCaveEnd"
+  },
+  {
+   "name": "NUMEL_CARAVAN",
+   "map": "Route111",
+   "local_id": "LOCALID_HOENN_CARAVAN_NUMEL",
+   "start": [27, 66],
+   "end": [33, 102],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_7",
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_CaravanEnd",
+   "scatter_script": "HoennSeek_EventScript_CaravanScatter"
   }
  ]
 }

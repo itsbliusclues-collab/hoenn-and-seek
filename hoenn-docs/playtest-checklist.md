@@ -1451,3 +1451,19 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## SILVER on VERMILION's pier (Dec 13, Bryan)
 - [ ] On your first trip to KANTO, stepping off the S.S. AQUA onto VERMILION's pier: SILVER (with his starter) is at the west end of the crossbar, notices you, walks over, talks (no battle) and leaves up the pier. Emulator-checked from all three pier columns (`playtest23/silver_port_run.py`); check the timing and the lines feel right in a real run.
 - [ ] At MT. MOON afterwards, his opening line picks up from the port ("At the port, I told you I'd find my answer.").
+## 2.3 stories, Hoenn line 6 (Dec 13; `2.3-stories/hoenn.md` H43, H45, H46)
+- [ ] ROUTE 117 on a FRIDAY night: do the dancers over the pond read as a light show? (Two of them stand on water tiles.)
+- [ ] The WINSTRATES' weekly match: four teams of three at the progress ladder; too easy or too hard back to back?
+- [ ] ROUTE 112's rain day: ride the staff car up (YES), then walk the family down JAGGED PASS on foot (its ledges only go down).
+- [ ] ROUTE 112's new rain day: its rain wild table and the rain over the cable car's stations.
+
+## 2.3 stories, Hoenn line 7 (Dec 13; `2.3-stories/hoenn.md` H44)
+- [ ] ROUTE 111 on a morning: follow the NUMEL from the rest stop through the sandstorm with GO-GOGGLES; is the pace easy to keep up with?
+- [ ] The oasis: does the crack in the cliff read as a way in, and the oasis as hidden and quiet? Its wild table (rare TRAPINCH, CACTURNE at night).
+- [ ] Walking out of the oasis puts you beside the crack, not inside the cliff.
+
+## 2.3 stories, Hoenn line 8 (Dec 13; `2.3-stories/hoenn.md` H47–H49)
+- [ ] The glassblower's orders over a few real weeks: is one order a week and 100 ash a delivery worth the trip? Do the five customers' thank-you lines fit them?
+- [ ] COZMO's meteorite: does the story start at the right time (first talk after the SPACE CENTER delivery)? Read both endings (take it, leave it).
+- [ ] METEOR FALLS 1F: is the crater stone sign easy to find? The crater is walkable, so you have to face it from beside it.
+- [ ] ROXANNE's field trip: her student is only there on her weekends; is that clear from her lines?

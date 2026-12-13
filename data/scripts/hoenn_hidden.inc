@@ -24,6 +24,7 @@
 	.set GLASS_FLUTE_PRICE, 500
 
 HoennSeek_EventScript_GlassWorker::
+	call HoennSeek_EventScript_GlassOrders @ 2.3 H47
 	goto_if_set FLAG_HOENN_GOT_SINGING_SAND, HoennSeek_EventScript_GlassWorkerSand @ part 24b
 HoennSeek_EventScript_GlassWorkerFlute::
 	goto_if_set FLAG_HOENN_GOT_GLASS_FLUTE, Route113_GlassWorkshop_EventScript_GlassWorker

@@ -1383,6 +1383,74 @@
      "found": [{"flag": "FLAG_HOENN_BARD_DONE"}],
      "heard": {"lines": ["STORY_BARD_SONG"], "if": [{"flag": "FLAG_HOENN_BARD_TOLD"}]},
      "progress": [
-       {"if": [{"flag": "FLAG_HOENN_BARD_TOLD"}], "text": "Read the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE. One word each for the bard."}]}
+       {"if": [{"flag": "FLAG_HOENN_BARD_TOLD"}], "text": "Read the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE. One word each for the bard."}]},
+    {"key": "VOLBEAT_SHOW", "page": "hoenn", "hint": "A dark tail?", "title": "The light show",
+     "rumor": "On FRIDAY nights VOLBEAT and ILLUMISE dance over ROUTE 117's pond, but one VOLBEAT can't light up.",
+     "found_text": "A flower dusted with SILVERPOWDER lit the last VOLBEAT's tail. The PRETTY PETAL gave me TM114 BUG BUZZ. They dance every FRIDAY night.",
+     "found": [{"flag": "FLAG_HOENN_VOLBEAT_REWARD"}],
+     "when": {"days": ["FRI"], "times": ["night"], "repeat": true},
+     "heard": {"lines": ["STORY_VOLBEAT_SHOW"], "if": [{"flag": "FLAG_HOENN_VOLBEAT_MET"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_VOLBEAT_MET"}], "text": "One VOLBEAT by ROUTE 117's pond can't light its tail. Maybe the PRETTY PETAL FLOWER SHOP knows something that could help."},
+       {"if": [{"flag": "FLAG_HOENN_VOLBEAT_FLOWER"}], "text": "The PRETTY PETAL dusted a flower with SILVERPOWDER. Hold it out to the VOLBEAT on a FRIDAY night."},
+       {"if": [{"flag": "FLAG_HOENN_VOLBEAT_DONE"}], "text": "The VOLBEAT's tail lit up! I should tell the PRETTY PETAL's owner."}
+     ]},
+    {"key": "WINSTRATE_LETTER", "page": "hoenn", "hint": "A lost letter?", "title": "The anniversary",
+     "rumor": "The WINSTRATES of ROUTE 111 are waiting for a letter from their son in KANTO.",
+     "found_text": "I brought the WINSTRATES their son's letter from VERMILION. VICTOR gave me a WIDE LENS, and the whole family takes me on once a week.",
+     "found": [{"flag": "FLAG_HOENN_WINSTRATE_DONE"}],
+     "heard": {"lines": ["STORY_WINSTRATE_LETTER"], "if": [{"flag": "FLAG_HOENN_WINSTRATE_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_WINSTRATE_TOLD"}], "text": "The WINSTRATES' anniversary letter went to VERMILION's port in KANTO. Ask at the port for it."},
+       {"if": [{"flag": "FLAG_HOENN_WINSTRATE_LETTER"}], "text": "I have the WINSTRATES' letter. Take it to VICTOR on ROUTE 111."}
+     ]},
+    {"key": "CABLE_CAR", "page": "hoenn", "hint": "Stuck up top?", "title": "The cable car",
+     "rumor": "When it rains on ROUTE 112, the cable car stops, and people get stuck on MT. CHIMNEY.",
+     "found_text": "I led a mother and her daughter down JAGGED PASS on ROUTE 112's rain day. They gave me LAVA COOKIES.",
+     "found": [{"flag": "FLAG_HOENN_CABLE_DONE"}],
+     "when": {"weather": ["Route112"], "text": "Rain day on ROUTE 112: the cable car is closed."},
+     "heard": {"lines": ["STORY_CABLE_CAR"], "if": [{"flag": "FLAG_HOENN_CABLE_LEADING"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_CABLE_LEADING"}], "text": "A family is following me down JAGGED PASS. They'll wait in ROUTE 112's cable car station."}
+     ]},
+    {"key": "NUMEL_CARAVAN", "page": "hoenn", "hint": "A lost NUMEL?", "title": "The caravan",
+     "rumor": "In the mornings a NUMEL wanders out into ROUTE 111's desert, the last of a caravan heading for water.",
+     "found_text": "I followed the NUMEL through the sandstorm to a hidden oasis below ROUTE 111's cliffs. The caravan's CAMERUPT gave me SOFT SAND and a HEAT ROCK.",
+     "found": [{"flag": "FLAG_HOENN_OASIS_FOUND"}],
+     "when": {"times": ["morning"], "repeat": true, "text": "Mornings: the NUMEL waits in ROUTE 111's desert."},
+     "heard": {"lines": ["STORY_NUMEL_CARAVAN"]}},
+    {"key": "GLASS_ORDERS", "page": "hoenn", "hint": "Fragile cargo?", "title": "Glass orders",
+     "rumor": "ROUTE 113's glassblower sends his flutes all over HOENN, and he needs someone to carry them.",
+     "found_text": "I carried a flute to each of the glassblower's five customers. He gave me a GLASS ORNAMENT, and he still has an order for me every week.",
+     "found": [{"flag": "FLAG_HOENN_GLASS_ORNAMENT"}],
+     "heard": {"lines": ["STORY_GLASS_ORDERS"], "if": [{"var": "VAR_HOENN_GLASS_DONE", "min": 1}]},
+     "progress": [
+       {"if": [{"var": "VAR_HOENN_GLASS_DONE", "min": 1}], "text": "I'm carrying the glassblower's orders to his five customers. He has a new one each week."},
+       {"if": [{"var": "VAR_HOENN_GLASS_ORDER", "min": 1}, {"var": "VAR_HOENN_GLASS_ORDER", "below": 6}], "text": "I'm carrying a flute for the glassblower. His order slip says which town it's for."},
+       {"if": [{"var": "VAR_HOENN_GLASS_ORDER", "min": 16}], "text": "The flute is delivered. The glassblower on ROUTE 113 owes me ash."}
+     ]},
+    {"key": "METEOR_THIEF", "page": "hoenn", "hint": "A missing rock?", "title": "Meteorite thief",
+     "rumor": "PROF. COZMO's new meteorite vanished from his shelf. FALLARBOR blames TEAM MAGMA.",
+     "found_text": "A SOLROCK had taken COZMO's meteorite to METEOR FALLS. COZMO gave me TM121 and a COMET SHARD.",
+     "found": [{"var": "VAR_HOENN_STORY_METEOR", "min": 4}],
+     "heard": {"lines": ["STORY_METEOR_BLAME", "STORY_METEOR_MAGMA"], "if": [{"var": "VAR_HOENN_STORY_METEOR", "min": 1}]},
+     "progress": [
+       {"if": [{"var": "VAR_HOENN_STORY_METEOR", "min": 1}], "text": "PROF. COZMO's new meteorite is gone. TEAM MAGMA's camp on MT. CHIMNEY might know where it went."},
+       {"if": [{"var": "VAR_HOENN_STORY_METEOR", "min": 2}, {"var": "VAR_HOENN_STORY_METEOR", "below": 3}], "text": "A SOLROCK in METEOR FALLS had the meteorite. I'm taking it back to COZMO in FALLARBOR."},
+       {"if": [{"var": "VAR_HOENN_STORY_METEOR", "min": 3}, {"var": "VAR_HOENN_STORY_METEOR", "below": 4}], "text": "I left the meteorite with the SOLROCK in METEOR FALLS. I should tell COZMO."}
+     ]},
+    {"key": "ROXANNE_TRIP", "page": "hoenn", "hint": "Rock samples?", "title": "The field trip",
+     "rumor": "On weekends ROXANNE takes her rock club to ROUTE 114, and she wants samples from METEOR FALLS.",
+     "found_text": "I found ROXANNE's class a crater stone, a smooth pebble and a crystal in METEOR FALLS. She gave me a HARD STONE and a SMOOTH ROCK.",
+     "found": [{"flag": "FLAG_HOENN_TRIP_DONE"}],
+     "when": {"days": ["SAT", "SUN"], "text": "Weekends: ROXANNE is on ROUTE 114."},
+     "heard": {"lines": ["STORY_ROXANNE_TRIP"], "if": [{"flag": "FLAG_HOENN_TRIP_TOLD"}]},
+     "progress": [
+       {"list": [{"if": {"flag": "FLAG_HOENN_TRIP_ROCK_1"}, "name": "CRATER"}, {"if": {"flag": "FLAG_HOENN_TRIP_ROCK_1 + 1"}, "name": "PEBBLE"}, {"if": {"flag": "FLAG_HOENN_TRIP_ROCK_1 + 2"}, "name": "CRYSTAL"}], "list_min": 0,
+        "if": [{"flag": "FLAG_HOENN_TRIP_TOLD"}],
+        "text": "ROXANNE wants three rock samples from METEOR FALLS 1F. Still to find: {STR_VAR_3}."},
+       {"list": [{"if": {"flag": "FLAG_HOENN_TRIP_ROCK_1"}, "name": "CRATER"}, {"if": {"flag": "FLAG_HOENN_TRIP_ROCK_1 + 1"}, "name": "PEBBLE"}, {"if": {"flag": "FLAG_HOENN_TRIP_ROCK_1 + 2"}, "name": "CRYSTAL"}], "list_min": 3,
+        "text": "I have all three samples. ROXANNE waits on ROUTE 114 on weekends."}
+     ]}
   ]
 }

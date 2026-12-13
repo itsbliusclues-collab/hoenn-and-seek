@@ -600,4 +600,64 @@
 #define VAR_HOENN_RYDEL_TIME            (HOENN_23_HOENN_VARS + 0x07) // your last run not yet shown to RYDEL, in tenths of a second (0 = none)
 #define VAR_HOENN_RYDEL_HITS            (HOENN_23_HOENN_VARS + 0x08) // and its bumps
 
+// ---- Hoenn line 6 (VERDANTURF, ROUTES 111-112, 117) -----------------------
+// H43: the VOLBEAT light show (FRIDAY nights over ROUTE 117's north pond; the
+// day-care yard's four Pokémon objects become the dancers, see HoennVolbeatShowPrepare)
+#define FLAG_HOENN_VOLBEAT_MET          (HOENN_23_HOENN_FLAGS + 0x59) // you met the VOLBEAT that can't light up
+#define FLAG_HOENN_VOLBEAT_FLOWER       (HOENN_23_HOENN_FLAGS + 0x5A) // the PRETTY PETAL dusted a flower with SILVERPOWDER for it
+#define FLAG_HOENN_VOLBEAT_DONE         (HOENN_23_HOENN_FLAGS + 0x5B) // its tail lit
+#define FLAG_HOENN_VOLBEAT_REWARD       (HOENN_23_HOENN_FLAGS + 0x63) // the PRETTY PETAL gave TM114
+#define HOENN_VOLBEAT_ROLE_NONE         0 // specialvar HoennVolbeatShowRole: the yard Pokémon is itself tonight
+#define HOENN_VOLBEAT_ROLE_DANCER       1 // a dancer over the pond
+#define HOENN_VOLBEAT_ROLE_DIM          2 // the VOLBEAT that can't light up
+// H45: the WINSTRATES' anniversary (VICTOR's son writes from KANTO)
+#define FLAG_HOENN_WINSTRATE_TOLD       (HOENN_23_HOENN_FLAGS + 0x5C) // VICTOR told you about the letter
+#define FLAG_HOENN_WINSTRATE_LETTER     (HOENN_23_HOENN_FLAGS + 0x5D) // VERMILION's port office gave it to you
+#define FLAG_HOENN_WINSTRATE_DONE       (HOENN_23_HOENN_FLAGS + 0x5E) // delivered: WIDE LENS, the weekly family match from now on
+#define FLAG_HOENN_WEEKLY_WINSTRATES    (HOENN_23_HOENN_WEEKLY + 0x02) // this week's family match is won
+// H46: the cable car's day off (ROUTE 112's rain day)
+#define FLAG_HOENN_CABLE_LEADING        (HOENN_23_HOENN_FLAGS + 0x5F) // the stranded family follows you down JAGGED PASS
+#define FLAG_HOENN_CABLE_DONE           (HOENN_23_HOENN_FLAGS + 0x60) // they're down: LAVA COOKIES
+#define FLAG_HOENN_HIDE_CABLE_TOP       (HOENN_23_HOENN_FLAGS + 0x61) // the family in MT. CHIMNEY's station (rain days, until led)
+#define FLAG_HOENN_HIDE_CABLE_BOTTOM    (HOENN_23_HOENN_FLAGS + 0x62) // the family in ROUTE 112's station (while you lead them)
+
+// H44, the NUMEL caravan (Hoenn line 7): a NUMEL lagging behind its caravan
+// crosses ROUTE 111's desert in the morning; follow it (src/hoenn_lights.c,
+// path NUMEL_CARAVAN) to a crevice in the rocks south of the DESERT RUINS and
+// ROUTE111_OASIS_HOENN behind it.
+#define FLAG_HOENN_HIDE_CARAVAN_NUMEL   (HOENN_23_HOENN_FLAGS + 0x64) // the guide NUMEL (shown mornings until the oasis is found)
+#define FLAG_HOENN_OASIS_FOUND          (HOENN_23_HOENN_FLAGS + 0x65) // the crevice is open (ROUTE 111's ON_LOAD draws it)
+#define FLAG_HOENN_OASIS_GIFT           (HOENN_23_HOENN_FLAGS + 0x66) // the herd's CAMERUPT gave SOFT SAND and a HEAT ROCK
+// The crevice into the oasis: General's desert-ruins doorway (MB_NON_ANIMATED_DOOR).
+#define HOENN_METATILE_OASIS_CREVICE    0x0A7
+
+// H47, the glassblower's orders (Hoenn line 8): once a week the ROUTE 113
+// glassblower has a flute to deliver; the five customers take turns (the next
+// one is VAR_HOENN_GLASS_DONE % 5). He pays 100 ash a delivery and gives a
+// GLASS ORNAMENT after the fifth.
+#define FLAG_HOENN_WEEKLY_GLASS_ORDER   (HOENN_23_HOENN_WEEKLY + 0x03) // this week's order is taken
+#define VAR_HOENN_GLASS_ORDER           (HOENN_23_HOENN_VARS + 0x09)   // 0 none, 1-5 carrying that customer's flute, HOENN_GLASS_DELIVERED
+#define VAR_HOENN_GLASS_DONE            (HOENN_23_HOENN_VARS + 0x0A)   // deliveries paid for
+#define FLAG_HOENN_GLASS_ORNAMENT       (HOENN_23_HOENN_FLAGS + 0x67)  // the fifth delivery's GLASS ORNAMENT is given
+#define HOENN_GLASS_DELIVERED           0x10                            // delivered, not yet paid
+#define HOENN_GLASS_CUSTOMERS           5
+
+// H48, the meteorite thief (Hoenn line 8): COZMO's new meteorite goes missing,
+// FALLARBOR blames MAGMA, and a SOLROCK has it in METEOR FALLS (the hidden
+// MAGMA grunt object at (14,21), turned into the SOLROCK).
+#define VAR_HOENN_STORY_METEOR          (HOENN_23_HOENN_VARS + 0x0B)
+#define HOENN_METEOR_MISSING            1 // COZMO told you; the SOLROCK is in METEOR FALLS
+#define HOENN_METEOR_TAKEN              2 // you took it back from the SOLROCK
+#define HOENN_METEOR_LEFT               3 // you left it with the SOLROCK
+#define HOENN_METEOR_DONE_TAKEN         4 // COZMO paid; the meteorite is back in his house
+#define HOENN_METEOR_DONE_LEFT          5 // COZMO paid; the SOLROCK keeps it
+#define FLAG_HOENN_HIDE_METEOR_SOLROCK  (HOENN_23_HOENN_FLAGS + 0x68)
+
+// H49, ROXANNE's field trip (Hoenn line 8): on her ROUTE 114 weekends she sends
+// you to METEOR FALLS for three kinds of rock; her student waits there.
+#define FLAG_HOENN_TRIP_TOLD            (HOENN_23_HOENN_FLAGS + 0x69)
+#define FLAG_HOENN_TRIP_ROCK_1          (HOENN_23_HOENN_FLAGS + 0x6A) // +0..+2: the crater stone, the smooth pebble, the crystal
+#define FLAG_HOENN_TRIP_DONE            (HOENN_23_HOENN_FLAGS + 0x6D) // HARD STONE and SMOOTH ROCK given
+#define FLAG_HOENN_HIDE_TRIP_STUDENT    (HOENN_23_HOENN_FLAGS + 0x6E)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

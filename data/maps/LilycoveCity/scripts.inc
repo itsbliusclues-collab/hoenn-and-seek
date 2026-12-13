@@ -85,6 +85,8 @@ LilycoveCity_EventScript_Sailor2AquaGone::
 	end
 
 LilycoveCity_EventScript_Woman2::
+	setvar VAR_0x8004, 1
+	call HoennSeek_EventScript_GlassDelivery @ 2.3 H47
 	lock
 	faceplayer
 	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Woman2AquaGone

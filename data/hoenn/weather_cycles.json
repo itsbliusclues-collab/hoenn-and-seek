@@ -35,6 +35,7 @@
     {"name": "Hoenn: Dewford seas",         "weather": "RAIN",              "offset": 2, "maps": ["Route105", "Route106", "Route107", "Route108", "Route109"]},
     {"name": "Hoenn: Seaside and Route 118", "weather": "RAIN",             "offset": 3, "maps": ["Route110", "Route118"]},
     {"name": "Hoenn: Route 115 coast",      "weather": "RAIN",              "offset": 0, "maps": ["Route115"]},
+    {"name": "Hoenn: Route 112 (2.3 H46: the cable car's day off)", "weather": "RAIN", "offset": 2, "maps": ["Route112"]},
     {"name": "Hoenn: Route 120 (Absol's storm day)", "weather": "RAIN_THUNDERSTORM", "offset": 1, "maps": ["Route120"]},
     {"name": "Hoenn: Safari and Mt. Pyre",  "weather": "RAIN",              "offset": 1, "maps": ["Route121"]},
     {"name": "Hoenn: Mt. Pyre's sea",       "weather": "FOG_HORIZONTAL",    "offset": 3, "maps": ["Route122"]},

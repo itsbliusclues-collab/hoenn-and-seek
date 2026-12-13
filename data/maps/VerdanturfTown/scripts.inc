@@ -8,6 +8,8 @@ VerdanturfTown_OnTransition:
 	end
 
 VerdanturfTown_EventScript_Twin::
+	setvar VAR_0x8004, 3
+	call HoennSeek_EventScript_GlassDelivery @ 2.3 H47
 	lock
 	faceplayer
 	goto_if_set FLAG_RUSTURF_TUNNEL_OPENED, VerdanturfTown_EventScript_TwinTunnelOpen

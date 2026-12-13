@@ -11,6 +11,8 @@
 // finds each route on the map's layout and writes src/data/hoenn_light_paths.h.
 // The Night Dive on Underwater Route 124 (part 25a) is the first path; the
 // Lanturn lights on Route 41 (part 32, the Lugia chain) are the second.
+// A path may be a Pokémon that isn't a light at all (2.3 H44: a NUMEL that
+// leads you to the oasis); such a path names its own scatter script.
 //
 // State:
 // - The path's stage var (a VAR_TEMP_*, so it resets on every map load, like
@@ -60,9 +62,9 @@ struct HoennLightPath
     u8 lost;      // the lights scatter when the player is farther than this
     u16 stageVar; // current stop index
     const u8 *endScript;
+    const u8 *scatterScript; // what the player is told when the lights scatter
 };
 
-extern const u8 HoennSeek_EventScript_LightsScatter[];
 
 #include "data/hoenn_light_paths.h"
 
@@ -187,7 +189,7 @@ bool32 HoennLightsOnStep(void)
         TryMoveObjectEventToMapCoords(path->localId, gSaveBlock1Ptr->location.mapNum,
                                       gSaveBlock1Ptr->location.mapGroup, path->stops[0].x, path->stops[0].y);
         gSpecialVar_0x8005 = path->localId;
-        ScriptContext_SetupScript(HoennSeek_EventScript_LightsScatter);
+        ScriptContext_SetupScript(path->scatterScript);
         return TRUE;
     }
     return FALSE;

@@ -281,6 +281,8 @@ MAUVILLE's old bard (Emerald's `mauville_old_man.c`) writes a song about you fro
 ### H43. The VOLBEAT light show ⭐ (S)
 FRIDAY nights, VOLBEAT and ILLUMISE dance over ROUTE 117's pond. One VOLBEAT can't light up. Find it a flower dusted with SILVERPOWDER (from the PRETTY PETAL). **Reward:** TM114 BUG BUZZ; the show is on every week. *Screen budget:* ROUTE 117 is over, so the show uses the route's existing night objects (Emerald's twins and day-care area are gone; checked at build).
 
+**Built (Hoenn 6):** ROUTE 117 was over its object budget, so the show takes no new objects: on FRIDAY nights (dusk to dawn) the four Pokémon in the day-care yard are redrawn and moved for the night (`HoennVolbeatShowPrepare` rewrites the map's RAM templates before they spawn). A VOLBEAT and two ILLUMISE dance over the north pond; the fourth, a VOLBEAT, sits on the bank at (21,3). Talking to it sends you to the PRETTY PETAL, whose owner dusts a flower (no item: a flag). Held out on a FRIDAY night, its tail lights; the owner then gives TM114 BUG BUZZ. Other nights the yard Pokémon are themselves.
+
 (WANDA's tunnel is H32; WALLY's story starts here too.)
 
 ---
@@ -295,11 +297,17 @@ FRIDAY nights, VOLBEAT and ILLUMISE dance over ROUTE 117's pond. One VOLBEAT can
 - **Decide:** **the oasis's wild Pokémon** (Claude picks, keeping the 2.0 distribution rules).
 - **Needs from you:** a yes on the oasis map mockup.
 
+**Built (Hoenn 7):** the oasis is built as the mockup shows (Brock's default). One NUMEL waits by the old lady's rest stop on mornings until the oasis is found, and walks the follow-the-lights engine south through the sandstorm (44 steps, 8 stops). Fall more than 11 tiles behind and it plods back to its start. At the end it scrapes open a crack in the cliff at (34,102), which stays open; the crack warps into `Route111_Oasis_hoenn` (28x22, composed from ROUTE 111's tiles). Inside: CAMERUPT gives SOFT SAND and a HEAT ROCK once, three NUMEL drink at the pool. Wild Pokémon Lv 42–48: NUMEL, CACNEA, SANDSHREW, CAMERUPT, TRAPINCH (rare), CACTURNE at night; BARBOACH/WHISCASH in the pool. Hint: the rest stop's old lady.
+
 ### H45. The WINSTRATES' anniversary (S)
 The WINSTRATES (`Route111_WinstrateFamilysHouse`) are celebrating. Their daughter VICTORIA has been training in Kanto; bring her letter from VERMILION's port. **Reward:** a weekly four-battle family rematch; a WIDE LENS.
 
+**Built (Hoenn 6):** VICTORIA is the mother in Emerald, and VICTOR says his son took the LEAGUE challenge, so the letter is from their son. VICTOR asks once you've beaten the four on ROUTE 111; VERMILION port's woman has the letter; VICTOR gives a WIDE LENS. The weekly match is four back-to-back battles (story trainers, the progress ladder) once a week.
+
 ### H46. The cable car's day off (S)
 On ROUTE 112's rain day the cable car (`Route112_CableCarStation`) stops, and a family is stuck at the top. Walk them down JAGGED PASS. **Reward:** LAVA COOKIES.
+
+**Built (Hoenn 6):** ROUTE 112 got a weather cycle for this (rain, offset 2, `weather_cycles.json`), so it also has its rain wild tables. On that day both attendants say the cable car is closed; ROUTE 112's lets you ride the staff car up while the family (a mother and daughter) is still stuck. Say YES and they follow you (a flag: NPC followers are off); they wait in ROUTE 112's station and give 6 LAVA COOKIES. Leave the way down (MT. CHIMNEY, its station, JAGGED PASS, ROUTE 112 and its station) and they go back up.
 
 ---
 
@@ -313,6 +321,8 @@ From *Fight for the Meteorite*: COZMO's new meteorite goes missing; people blame
 
 ### H49. ROXANNE's field trip (S)
 On her ROUTE 114 weekend, ROXANNE takes students to METEOR FALLS. Help them find three kinds of rock (three bg events). **Reward:** HARD STONE, SMOOTH ROCK.
+
+**Built (Hoenn 8):** H47: with the SOOT SACK, the glassblower has one order a week; the five customers take turns (LILYCOVE's woman by the DEPT. STORE, WHITE FLUTE; FALLARBOR's girl, BLUE; VERDANTURF's twin, YELLOW; FORTREE's man, RED; MOSSDEEP's woman by the SPACE CENTER rock, BLACK). The flute isn't an item: the order is a var. Each delivery pays 100 ash into the SOOT SACK; the fifth also gives a GLASS ORNAMENT. Hint: the workshop's boy. H48: starts on your first talk with COZMO after the meteorite reached the SPACE CENTER. FALLARBOR's expert blames MAGMA; MAGMA's camp scientist on MT. CHIMNEY saw a SOLROCK float toward METEOR FALLS. The SOLROCK sits by the crater in METEOR FALLS 1F (14,21). Take the meteorite (the SOLROCK floats off) or leave it (it stays there for good); COZMO gives TM121 and a COMET SHARD either way. H49: ROXANNE asks at her ROUTE 114 weekend spot; her student waits by the crater on her weekends; the three rocks are signs on the crater (12,21), a boulder by the falls (3,22) and a pillar (9,24). Reward HARD STONE and SMOOTH ROCK. Hint: RUSTBORO school's lass.
 
 (COZMO's moon rock is K29; LANETTE's link is K26.)
 

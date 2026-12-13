@@ -369,7 +369,10 @@ HoennSeek_EventScript_Weekend_ROXANNE::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_ROXANNE @ 2.3 P1: the journal's LEADER_ROXANNE row is found
+	call HoennSeek_EventScript_RoxanneFieldTrip
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_ROXANNE_Rematch
 	msgbox HoennSeek_Text_Weekend_ROXANNE, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_ROXANNE_Rematch:
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchRoxanne
 	closemessage
 	release

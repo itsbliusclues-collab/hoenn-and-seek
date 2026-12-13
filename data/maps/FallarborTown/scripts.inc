@@ -22,6 +22,8 @@ FallarborTown_EventScript_ExpertMNormal::
 	end
 
 FallarborTown_EventScript_Girl::
+	setvar VAR_0x8004, 2
+	call HoennSeek_EventScript_GlassDelivery @ 2.3 H47
 	msgbox FallarborTown_Text_MyPreciousAzurill, MSGBOX_NPC
 	end
 
