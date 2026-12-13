@@ -3709,7 +3709,7 @@ HoennSeek_EventScript_JanineNinjas::
 	goto_if_unset FLAG_DEFEATED_FUCHSIA_GYM, HoennSeek_EventScript_JanineNinjasNone
 	goto_if_unset FLAG_HOENN_NINJA_TOLD, HoennSeek_EventScript_JanineNinjasDare
 	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_JanineNinjasAll
-	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineStudy @ K7
 	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
 	msgbox HoennSeek_Text_JanineNinjasCount, MSGBOX_DEFAULT
 	release
@@ -3736,7 +3736,7 @@ HoennSeek_EventScript_JanineNinjasDare:
 	release
 	end
 HoennSeek_EventScript_JanineNinjasAll:
-	goto_if_set FLAG_HOENN_WEEKLY_NINJA_PRIZE, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_set FLAG_HOENN_WEEKLY_NINJA_PRIZE, HoennSeek_EventScript_JanineStudy @ K7 (returns when it has nothing to say)
 	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasWeekly
 	checkitemspace ITEM_TM107
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
@@ -5467,6 +5467,723 @@ HoennSeek_Text_GardenSeedGranny:
 HoennSeek_Text_GardenSeedGot:
 	.string "You got seeds for ERIKA's garden!\n"
 	.string "That's {STR_VAR_2} of three.$"
+
+@ K7 The stolen scroll: after K6, JANINE (her weekend chain) says her father
+@ kept a study above FUCHSIA's house by the pond. A latch under the lamp
+@ slides the cabinet over the window and uncovers stairs (special
+@ HoennKogaSlide, one column a step). Upstairs (FuchsiaCity_House1_2F_hoenn):
+@ the scroll case is empty, purple smudges lead to the painting, its switch
+@ slides a false wall off an open window, and a loose board drops you back
+@ downstairs. A KOFFING took the scroll: follow it (src/hoenn_lights.c paths
+@ KOFFING_BEACH / _MOUNTAIN / _CAVE; SAFARI steps don't count on the trail) to
+@ a ledge in the CAVE, where it's a Safari encounter for the last piece. The
+@ pieces are KOGA's map of a tunnel back to the study; JANINE waits there with
+@ his RAZOR FANG. VAR_HOENN_STORY_STUDY is HOENN_STUDY_*.
+HoennSeek_EventScript_JanineStudy::
+	goto_if_ne VAR_HOENN_STORY_STUDY, HOENN_STUDY_NONE, HoennSeek_EventScript_JanineStudyLater
+	msgbox HoennSeek_Text_JanineStudyTell, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_TOLD
+	release
+	end
+HoennSeek_EventScript_JanineStudyLater:
+	goto_if_ge VAR_HOENN_STORY_STUDY, HOENN_STUDY_SCROLL, HoennSeek_EventScript_JanineNinjasNone
+	msgbox HoennSeek_Text_JanineStudyAgain, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_KogaStudyOnLoad::
+	special HoennKogaStudyOnLoad
+	end
+
+@ FUCHSIA house 1F: the cabinet and lamp (8-10, 1).
+HoennSeek_EventScript_StudyCabinet::
+	lockall
+	goto_if_ge VAR_HOENN_STORY_STUDY, HOENN_STUDY_OPEN, HoennSeek_EventScript_StudyStairs
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_NONE, HoennSeek_EventScript_StudyCabinetPlain
+	msgbox HoennSeek_Text_StudyCabinetDraft, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StudyRelease
+	closemessage
+	playse SE_CLICK
+	waitse
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_StudyStepBack
+	waitmovement 0
+	setvar VAR_0x8004, 0
+	call HoennSeek_EventScript_StudySlide3
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_OPEN
+	msgbox HoennSeek_Text_StudyCabinetSlid, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyCabinetPlain:
+	msgbox HoennSeek_Text_StudyCabinetPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyStairs:
+	msgbox HoennSeek_Text_StudyStairs, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyRelease:
+	releaseall
+	end
+
+@ The slide: one column a step under one long scrape (VAR_0x8004 = the piece).
+HoennSeek_EventScript_StudySlide3::
+	playse SE_M_STRENGTH
+	setvar VAR_0x8005, 1
+	special HoennKogaSlide
+	special DrawWholeMapView
+	delay 12
+	setvar VAR_0x8005, 2
+	special HoennKogaSlide
+	special DrawWholeMapView
+	delay 12
+	goto_if_ne VAR_0x8004, 0, HoennSeek_EventScript_StudySlideEnd
+	setvar VAR_0x8005, 3
+	special HoennKogaSlide
+	special DrawWholeMapView
+HoennSeek_EventScript_StudySlideEnd:
+	waitse
+	return
+
+HoennSeek_Movement_StudyStepBack:
+	lock_facing_direction
+	walk_down
+	unlock_facing_direction
+	step_end
+
+@ KOGA's study (2F).
+HoennSeek_EventScript_StudyShelf::
+	msgbox HoennSeek_Text_StudyShelf, MSGBOX_SIGN
+	end
+
+HoennSeek_EventScript_StudyWallLeft::
+	goto_if_set FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyMovedShelf
+	msgbox HoennSeek_Text_StudyBareWall, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_StudyMovedShelf:
+	msgbox HoennSeek_Text_StudyMovedShelf, MSGBOX_SIGN
+	end
+
+HoennSeek_EventScript_StudyFalseWall::
+	goto_if_unset FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyShelf
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_TRAIL, HoennSeek_EventScript_StudyWindowHaze
+	msgbox HoennSeek_Text_StudyWindow, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_StudyWindowHaze:
+	msgbox HoennSeek_Text_StudyHaze, MSGBOX_SIGN
+	end
+
+HoennSeek_EventScript_StudyPainting::
+	lockall
+	goto_if_set FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyPaintingUsed
+	goto_if_unset FLAG_HOENN_STUDY_CASE_SEEN, HoennSeek_EventScript_StudyPaintingPlain
+	msgbox HoennSeek_Text_StudySwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StudyRelease
+	closemessage
+	playse SE_CLICK
+	waitse
+	delay 8
+	setvar VAR_0x8004, 1
+	call HoennSeek_EventScript_StudySlide3
+	setflag FLAG_HOENN_STUDY_WALL_OPEN
+	msgbox HoennSeek_Text_StudyWallSlid, MSGBOX_DEFAULT
+	goto_if_ne VAR_HOENN_STORY_STUDY, HOENN_STUDY_OPEN, HoennSeek_EventScript_StudyRelease
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_TRAIL
+	msgbox HoennSeek_Text_StudyHaze, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyPaintingPlain:
+	msgbox HoennSeek_Text_StudyPainting, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyPaintingUsed:
+	msgbox HoennSeek_Text_StudyPaintingUsed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_StudyCase::
+	lockall
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_DONE, HoennSeek_EventScript_StudyCaseFull
+	setflag FLAG_HOENN_STUDY_CASE_SEEN
+	msgbox HoennSeek_Text_StudyCaseEmpty, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyRelease
+	msgbox HoennSeek_Text_StudyCaseSmudges, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyCaseFull:
+	msgbox HoennSeek_Text_StudyCaseFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The loose board (3,6): a fall back to 1F (the trick room from "The Ninja
+@ Poké-Showdown").
+HoennSeek_EventScript_StudyTrapdoor::
+	lockall
+	playse SE_CLICK
+	msgbox HoennSeek_Text_StudyTrapdoor, MSGBOX_DEFAULT
+	closemessage
+	warphole MAP_FUCHSIA_CITY_HOUSE1_HNS
+	waitstate
+	releaseall
+	end
+
+HoennSeek_EventScript_StudyJanine::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_DONE, HoennSeek_EventScript_StudyJanineAfter
+	checkitemspace ITEM_RAZOR_FANG
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_StudyJanine, MSGBOX_DEFAULT
+	giveitem ITEM_RAZOR_FANG
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_DONE
+	msgbox HoennSeek_Text_StudyJanineAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_StudyJanineAfter:
+	msgbox HoennSeek_Text_StudyJanineAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ The trail (light objects; their talk script).
+HoennSeek_EventScript_TrailKoffing::
+	lock
+	playmoncry SPECIES_KOFFING, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_TrailKoffing, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_EventScript_KoffingBeachEnd::
+	lockall
+	call HoennSeek_EventScript_KoffingPiece
+	removeobject LOCALID_HOENN_KOFFING_BEACH
+	setflag FLAG_HOENN_HIDE_KOFFING_BEACH
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_BEACH
+	clearflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
+	msgbox HoennSeek_Text_KoffingToMountain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_KoffingMountainEnd::
+	lockall
+	call HoennSeek_EventScript_KoffingPiece
+	removeobject LOCALID_HOENN_KOFFING_MOUNTAIN
+	setflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_MOUNTAIN
+	clearflag FLAG_HOENN_HIDE_KOFFING_CAVE
+	msgbox HoennSeek_Text_KoffingToCave, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_KoffingCaveEnd::
+	lockall
+	call HoennSeek_EventScript_KoffingPiece
+	removeobject LOCALID_HOENN_KOFFING_CAVE
+	setflag FLAG_HOENN_HIDE_KOFFING_CAVE
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_CAVE
+	clearflag FLAG_HOENN_HIDE_KOFFING_LAIR
+	addobject LOCALID_HOENN_KOFFING_LAIR
+	msgbox HoennSeek_Text_KoffingToLedge, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ A piece drops where the KOFFING stopped: the cry, then the count.
+HoennSeek_EventScript_KoffingPiece:
+	playmoncry SPECIES_KOFFING, CRY_MODE_NORMAL
+	waitmoncry
+	playfanfare MUS_OBTAIN_ITEM
+	specialvar VAR_RESULT, HoennKogaPieces
+	addvar VAR_RESULT, 1
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_KoffingPiece, MSGBOX_DEFAULT
+	waitfanfare
+	return
+
+@ The ledge by the tunnel (CAVE (14,5)): the KOFFING won't give up the last
+@ piece. A Safari encounter (no battles with your own Pokémon in the SAFARI);
+@ caught or fled, it lets the piece go. Outside SAFARI mode (tests) a wild battle.
+HoennSeek_EventScript_KoffingLair::
+	lock
+	faceplayer
+	playmoncry SPECIES_KOFFING, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_KoffingLair, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setvar VAR_0x8004, SPECIES_KOFFING
+	setvar VAR_0x8005, 30
+	special HoennSetupProgressWildBattle
+	goto_if_unset FLAG_IN_KANTO_SAFARI_ZONE, HoennSeek_EventScript_KoffingLairWild
+	special HoennStartScriptedSafariBattle
+	waitstate
+	goto HoennSeek_EventScript_KoffingLairEnd
+HoennSeek_EventScript_KoffingLairWild:
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+HoennSeek_EventScript_KoffingLairEnd:
+	specialvar VAR_0x8006, GetBattleOutcome
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_KOFFING_LAIR
+	setflag FLAG_HOENN_HIDE_KOFFING_LAIR
+	fadescreenswapbuffers FADE_FROM_BLACK
+	goto_if_eq VAR_0x8006, B_OUTCOME_CAUGHT, HoennSeek_EventScript_KoffingLairCaught
+	msgbox HoennSeek_Text_KoffingLairFled, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_KoffingLairPiece
+HoennSeek_EventScript_KoffingLairCaught:
+	msgbox HoennSeek_Text_KoffingLairCaught, MSGBOX_DEFAULT
+HoennSeek_EventScript_KoffingLairPiece:
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HoennSeek_Text_KoffingLastPiece, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_SCROLL
+	msgbox HoennSeek_Text_KoffingScrollMap, MSGBOX_DEFAULT
+	release
+	@ Caught with the last Safari Ball: now the Safari ends, as it would have.
+	goto_if_unset FLAG_IN_KANTO_SAFARI_ZONE, HoennSeek_EventScript_StudyEnd
+	specialvar VAR_RESULT, HoennSafariBallsLeft
+	goto_if_eq VAR_RESULT, 0, SafariZone_EventScript_OutOfBalls
+HoennSeek_EventScript_StudyEnd:
+	end
+
+@ The ledge's wall (CAVE (14,4)): the dark tunnel above it, KOGA's way home.
+HoennSeek_EventScript_KogaTunnel::
+	lockall
+	goto_if_lt VAR_HOENN_STORY_STUDY, HOENN_STUDY_SCROLL, HoennSeek_EventScript_KogaTunnelHigh
+	msgbox HoennSeek_Text_KogaTunnelClimb, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StudyRelease
+	closemessage
+	goto_if_unset FLAG_IN_KANTO_SAFARI_ZONE, HoennSeek_EventScript_KogaTunnelGo
+	clearflag FLAG_IN_KANTO_SAFARI_ZONE
+	special ExitSafariMode
+	setvar VAR_SAFARI_ZONE_STATE, 1
+HoennSeek_EventScript_KogaTunnelGo:
+	playse SE_EXIT
+	warp MAP_FUCHSIA_CITY_HOUSE1_2F_HOENN, 5, 2
+	waitstate
+	releaseall
+	end
+HoennSeek_EventScript_KogaTunnelHigh:
+	msgbox HoennSeek_Text_KogaTunnelHigh, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_JanineStudyTell:
+	.string "JANINE: You found all of my\n"
+	.string "students. I owe you a secret, then.\p"
+	.string "Father kept a study above the house\n"
+	.string "by FUCHSIA's pond. The stairs are\l"
+	.string "hidden. Only he and I knew.\p"
+	.string "I went up yesterday, and…\n"
+	.string "someone's been in it.\p"
+	.string "Look under the lamp downstairs.\n"
+	.string "Tell me what you find.$"
+
+HoennSeek_Text_JanineStudyAgain:
+	.string "JANINE: Father's study is above the\n"
+	.string "house by the pond. Look under the\l"
+	.string "lamp, then follow whatever you find.$"
+
+HoennSeek_Text_StudyCabinetPlain:
+	.string "A heavy cabinet. The lamp on top\n"
+	.string "of it is warm.$"
+
+HoennSeek_Text_StudyCabinetDraft:
+	.string "A cold draft comes from behind the\n"
+	.string "cabinet… There's a latch under\l"
+	.string "the lamp!\p"
+	.string "Pull it?$"
+
+HoennSeek_Text_StudyCabinetSlid:
+	.string "The cabinet slid aside on a hidden\n"
+	.string "track! Stairs lead up.$"
+
+HoennSeek_Text_StudyStairs:
+	.string "The stairs up to KOGA's study.$"
+
+HoennSeek_Text_StudyShelf:
+	.string "Books on poison, on smoke,\n"
+	.string "and on patience.$"
+
+HoennSeek_Text_StudyBareWall:
+	.string "A bare stretch of wall. The floor\n"
+	.string "in front of it is scuffed.$"
+
+HoennSeek_Text_StudyMovedShelf:
+	.string "A bookshelf on a hidden track.\n"
+	.string "It hides the window when it's shut.$"
+
+HoennSeek_Text_StudyWindow:
+	.string "An open window over the\n"
+	.string "roofs of FUCHSIA.$"
+
+HoennSeek_Text_StudyHaze:
+	.string "A thin purple haze drifts out over\n"
+	.string "the roofs, toward the SAFARI ZONE.\p"
+	.string "Whatever took the scroll went\n"
+	.string "that way.$"
+
+HoennSeek_Text_StudyPainting:
+	.string "A painting of FUCHSIA's pond.\n"
+	.string "It hangs a little crooked.$"
+
+HoennSeek_Text_StudySwitch:
+	.string "The purple smudges stop at the\n"
+	.string "painting. There's a switch behind it!\p"
+	.string "Press it?$"
+
+HoennSeek_Text_StudyWallSlid:
+	.string "The bookshelf slid aside!\n"
+	.string "Behind it is an open window.$"
+
+HoennSeek_Text_StudyPaintingUsed:
+	.string "A painting of FUCHSIA's pond, with\n"
+	.string "a switch behind it.$"
+
+HoennSeek_Text_StudyCaseEmpty:
+	.string "KOGA's scroll case. It's empty.\n"
+	.string "It smells of poison ink.$"
+
+HoennSeek_Text_StudyCaseSmudges:
+	.string "Purple smudges lead from the case\n"
+	.string "across the floor to the painting.$"
+
+HoennSeek_Text_StudyCaseFull:
+	.string "KOGA's scroll is back in its case.$"
+
+HoennSeek_Text_StudyTrapdoor:
+	.string "Click! The floor tips!$"
+
+HoennSeek_Text_StudyJanine:
+	.string "JANINE: I heard you on the roof.\n"
+	.string "Is that… Father's scroll!\p"
+	.string "A KOFFING took it? It must have\n"
+	.string "liked the poison ink. Father\l"
+	.string "always said it smelled of home.\p"
+	.string "And it's a map. A way out of the\n"
+	.string "SAFARI, all the way to this room.\l"
+	.string "So that's how he always beat me back!\p"
+	.string "Here. He'd want you to have this.$"
+
+HoennSeek_Text_StudyJanineAfter:
+	.string "JANINE: The tunnel is yours to use.\n"
+	.string "Just don't tell my students.$"
+
+HoennSeek_Text_TrailKoffing:
+	.string "The KOFFING puffs purple smoke and\n"
+	.string "drifts away from you.$"
+
+HoennSeek_Text_KoffingPiece:
+	.string "The KOFFING dropped a piece of\n"
+	.string "KOGA's scroll! That's {STR_VAR_1} of 4.$"
+
+HoennSeek_Text_KoffingLastPiece:
+	.string "You picked up the last piece of\n"
+	.string "KOGA's scroll! That's 4 of 4.$"
+
+HoennSeek_Text_KoffingToMountain:
+	.string "The KOFFING floats off north,\n"
+	.string "toward the MOUNTAIN.$"
+
+HoennSeek_Text_KoffingToCave:
+	.string "The KOFFING squeezed behind the\n"
+	.string "rock, into the cave!$"
+
+HoennSeek_Text_KoffingToLedge:
+	.string "The KOFFING floats up onto the\n"
+	.string "ledge. It still has the last piece!$"
+
+HoennSeek_Text_KoffingLair:
+	.string "KOFFING: Kofff!\p"
+	.string "It won't give up the last piece!$"
+
+HoennSeek_Text_KoffingLairFled:
+	.string "The KOFFING fled into the dark\n"
+	.string "and let go of the last piece.$"
+
+HoennSeek_Text_KoffingLairCaught:
+	.string "The KOFFING still had the last\n"
+	.string "piece of the scroll.$"
+
+HoennSeek_Text_KoffingScrollMap:
+	.string "The pieces fit together: it's a\n"
+	.string "map! A tunnel runs from this ledge\l"
+	.string "back to the study in FUCHSIA.$"
+
+HoennSeek_Text_KogaTunnelClimb:
+	.string "KOGA's map marks footholds up to the\n"
+	.string "dark tunnel.\p"
+	.string "Follow it back to FUCHSIA?$"
+
+HoennSeek_Text_KogaTunnelHigh:
+	.string "A dark tunnel high up in the rock.\n"
+	.string "There's no way up.$"
+
+@ ---------------------------------------------------------------- K28
+@ The blackout bet. Once WATTSON's lights are back (FLAG_HOENN_LIGHTS_DONE, the
+@ Hoenn thread's H39), LT. SURGE (weekend spot, VERMILION's port) and WATTSON
+@ bet whose city keeps its lights on longer. Each sends you to look at the
+@ other's generator, then each quietly sends you to fix it ("not like THAT"),
+@ and in the end both cities go dark for an hour on the same night: they both
+@ lose on purpose. Hooks: SURGE's weekend "chain", one call in WATTSON's talk
+@ (after the H39 call), one call in NEW MAUVILLE's generator, two bg events on
+@ the POWER PLANT's generator. VAR_HOENN_STORY_BET (spare var +2).
+
+@ SURGE's weekend spot. VAR_RESULT FALSE: not his turn, his usual line follows.
+HoennSeek_EventScript_SurgeBet::
+	goto_if_unset FLAG_HOENN_LIGHTS_DONE, HoennSeek_EventScript_BetNone
+	switch VAR_HOENN_STORY_BET
+	case 0, HoennSeek_EventScript_SurgeBetStart
+	case HOENN_BET_TOLD, HoennSeek_EventScript_SurgeBetWaiting
+	case HOENN_BET_SPIED, HoennSeek_EventScript_SurgeBetWaiting
+	case HOENN_BET_WATTSON, HoennSeek_EventScript_SurgeBetWaiting
+	case HOENN_BET_PLANT, HoennSeek_EventScript_SurgeBetCoil
+	case HOENN_BET_COIL, HoennSeek_EventScript_SurgeBetCoilAgain
+	case HOENN_BET_FIXED_PP, HoennSeek_EventScript_SurgeBetEnd
+	case HOENN_BET_DONE, HoennSeek_EventScript_BetNone
+	case HOENN_BET_WATTSON_SAID, HoennSeek_EventScript_BetNone
+	msgbox HoennSeek_Text_SurgeBetMid, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_BetNone:
+	setvar VAR_RESULT, FALSE
+	return
+HoennSeek_EventScript_SurgeBetStart:
+	msgbox HoennSeek_Text_SurgeBetStart, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_TOLD
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetWaiting:
+	msgbox HoennSeek_Text_SurgeBetWaiting, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetCoil:
+	msgbox HoennSeek_Text_SurgeBetCoil, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_COIL
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetCoilAgain:
+	msgbox HoennSeek_Text_SurgeBetCoilAgain, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetEnd:
+	msgbox HoennSeek_Text_SurgeBetEnd, MSGBOX_DEFAULT
+	giveitem ITEM_ELECTIRIZER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SurgeBetBagFull
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_DONE
+	setflag FLAG_HOENN_BET_DONE
+	msgbox HoennSeek_Text_SurgeBetAfter, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetBagFull:
+	msgbox HoennSeek_Text_SurgeBetBagFull, MSGBOX_DEFAULT
+HoennSeek_EventScript_BetRelease:
+	release
+	end
+
+@ WATTSON, after the H39 call (which returns silently once its story is done).
+@ Returns to his own talk when the bet has nothing to say.
+HoennSeek_EventScript_WattsonBet::
+	goto_if_unset FLAG_HOENN_LIGHTS_DONE, HoennSeek_EventScript_WattsonBetReturn
+	switch VAR_HOENN_STORY_BET
+	case HOENN_BET_TOLD, HoennSeek_EventScript_WattsonBetTold
+	case HOENN_BET_SPIED, HoennSeek_EventScript_WattsonBetSpied
+	case HOENN_BET_WATTSON, HoennSeek_EventScript_WattsonBetWaiting
+	case HOENN_BET_PLANT, HoennSeek_EventScript_WattsonBetWaiting
+	case HOENN_BET_COIL, HoennSeek_EventScript_WattsonBetWaiting
+	case HOENN_BET_FIXED_NM, HoennSeek_EventScript_WattsonBetBelt
+	case HOENN_BET_BELT, HoennSeek_EventScript_WattsonBetBeltAgain
+	case HOENN_BET_FIXED_PP, HoennSeek_EventScript_WattsonBetBeltAgain
+	case HOENN_BET_DONE, HoennSeek_EventScript_WattsonBetDone
+HoennSeek_EventScript_WattsonBetReturn:
+	return
+HoennSeek_EventScript_WattsonBetTold:
+	msgbox HoennSeek_Text_WattsonBetTold, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetSpied:
+	msgbox HoennSeek_Text_WattsonBetSpied, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_WATTSON
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetWaiting:
+	msgbox HoennSeek_Text_WattsonBetWaiting, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetBelt:
+	msgbox HoennSeek_Text_WattsonBetBelt, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_BELT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetBeltAgain:
+	msgbox HoennSeek_Text_WattsonBetBeltAgain, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetDone:
+	@ Said once: after this his own talk (and his rematch after WALLACE) comes back.
+	msgbox HoennSeek_Text_WattsonBetDone, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_WATTSON_SAID
+	goto HoennSeek_EventScript_BetRelease
+
+@ NEW MAUVILLE's generator (Emerald's bg events). Returns when there's nothing to do.
+HoennSeek_EventScript_BetMauvilleGenerator::
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_TOLD, HoennSeek_EventScript_BetMauvilleSpy
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_COIL, HoennSeek_EventScript_BetMauvilleFix
+	return
+HoennSeek_EventScript_BetMauvilleSpy:
+	msgbox HoennSeek_Text_BetMauvilleSpy, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_SPIED
+	releaseall
+	end
+HoennSeek_EventScript_BetMauvilleFix:
+	msgbox HoennSeek_Text_BetFitCoil, MSGBOX_DEFAULT
+	playse SE_PIN
+	waitse
+	playse SE_M_THUNDER_WAVE
+	waitse
+	msgbox HoennSeek_Text_BetMauvilleFixed, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_FIXED_NM
+	releaseall
+	end
+
+@ The POWER PLANT's generator (back room, (10,4) and (12,4), read from below).
+HoennSeek_EventScript_BetPlantGenerator::
+	lockall
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_WATTSON, HoennSeek_EventScript_BetPlantSpy
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_BELT, HoennSeek_EventScript_BetPlantFix
+	msgbox HoennSeek_Text_BetPlantHum, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_BetPlantSpy:
+	msgbox HoennSeek_Text_BetPlantSpy, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_PLANT
+	releaseall
+	end
+HoennSeek_EventScript_BetPlantFix:
+	msgbox HoennSeek_Text_BetFitBelt, MSGBOX_DEFAULT
+	playse SE_PIN
+	waitse
+	playse SE_M_THUNDER_WAVE
+	waitse
+	msgbox HoennSeek_Text_BetPlantFixed, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_FIXED_PP
+	releaseall
+	end
+
+HoennSeek_Text_SurgeBetStart:
+	.string "LT. SURGE: Hey, kid! Guess who\n"
+	.string "called me. WATTSON!\p"
+	.string "Says MAUVILLE's lights are back on,\n"
+	.string "and they'll stay on longer than\l"
+	.string "VERMILION's. Ha!\p"
+	.string "So we made a bet. Whoever's city\n"
+	.string "goes dark first loses.\p"
+	.string "Do me a favor. Go take a look at\n"
+	.string "his generator in NEW MAUVILLE.\l"
+	.string "Just a look. Recon!$"
+
+HoennSeek_Text_SurgeBetWaiting:
+	.string "LT. SURGE: How's WATTSON's generator\n"
+	.string "holding up, kid? Go see for me.$"
+
+HoennSeek_Text_SurgeBetMid:
+	.string "LT. SURGE: Our bet's still on, kid.\n"
+	.string "VERMILION's lights are holding!$"
+
+HoennSeek_Text_SurgeBetCoil:
+	.string "LT. SURGE: A cracked coil, huh?\n"
+	.string "Then MAUVILLE's on borrowed time.\p"
+	.string "…Listen, kid. Keep your voice down.\p"
+	.string "If MAUVILLE goes dark because of a\n"
+	.string "busted coil, I didn't win anything.\l"
+	.string "I don't want to win like THAT.\p"
+	.string "Here. A spare coil from my old\n"
+	.string "unit. Fit it in his generator.\p"
+	.string "And don't tell WATTSON it was me!$"
+
+HoennSeek_Text_SurgeBetCoilAgain:
+	.string "LT. SURGE: The coil goes in\n"
+	.string "NEW MAUVILLE's generator, kid.\l"
+	.string "And not a word to WATTSON!$"
+
+HoennSeek_Text_SurgeBetEnd:
+	.string "LT. SURGE: Kid! Funny thing.\p"
+	.string "VERMILION went dark for an hour\n"
+	.string "last night. Just one hour.\l"
+	.string "Guess I lost the bet.\p"
+	.string "Then WATTSON calls. MAUVILLE went\n"
+	.string "dark too. Same night, same hour!\l"
+	.string "He says he lost first. Ha!\p"
+	.string "Nobody won, nobody has to say\n"
+	.string "thanks. That's how it should be.\p"
+	.string "Here. For all that running around.$"
+
+HoennSeek_Text_SurgeBetAfter:
+	.string "LT. SURGE: Next bet, I'm picking\n"
+	.string "something I can actually lose!$"
+
+HoennSeek_Text_SurgeBetBagFull:
+	.string "LT. SURGE: Your bag's full, kid!\n"
+	.string "Make room, then come see me.$"
+
+HoennSeek_Text_WattsonBetTold:
+	.string "WATTSON: Wahahah! SURGE sent you,\n"
+	.string "didn't he? Go on, have a look!\p"
+	.string "My generator's in NEW MAUVILLE.\n"
+	.string "It'll outlast his any day!$"
+
+HoennSeek_Text_WattsonBetSpied:
+	.string "WATTSON: A cracked coil? Bah, it'll\n"
+	.string "hold! Wahahah!\p"
+	.string "Now then. Fair's fair. Go peek at\n"
+	.string "SURGE's generator for me.\p"
+	.string "It's in KANTO's POWER PLANT, on\n"
+	.string "ROUTE 10. I'll bet it's older than me!$"
+
+HoennSeek_Text_WattsonBetWaiting:
+	.string "WATTSON: Wahahah! How's that bet\n"
+	.string "going? Keep me posted!$"
+
+HoennSeek_Text_WattsonBetBelt:
+	.string "WATTSON: My coil… was fixed? By a\n"
+	.string "mystery helper? Wahahah! Imagine!\p"
+	.string "And SURGE's belt is worn, you say?\p"
+	.string "…Hm. If VERMILION goes dark on a\n"
+	.string "worn belt, that's no win for me.\l"
+	.string "I don't want to win like THAT.\p"
+	.string "Take this belt. Fit it on his\n"
+	.string "generator at the POWER PLANT.\p"
+	.string "And not a word to SURGE!$"
+
+HoennSeek_Text_WattsonBetBeltAgain:
+	.string "WATTSON: The belt goes on the POWER\n"
+	.string "PLANT's generator, on ROUTE 10.\l"
+	.string "Shh! Wahahah!$"
+
+HoennSeek_Text_WattsonBetDone:
+	.string "WATTSON: I lost the bet! MAUVILLE\n"
+	.string "went dark first! Wahahah!\p"
+	.string "My best battery is going to\n"
+	.string "MOSSDEEP's SPACE CENTER. They asked\l"
+	.string "for one for their next launch!$"
+
+HoennSeek_Text_BetMauvilleSpy:
+	.string "The generator hums along, but one\n"
+	.string "coil has a crack in it. The pack\l"
+	.string "must have chewed on it.\p"
+	.string "It works, for now.$"
+
+HoennSeek_Text_BetFitCoil:
+	.string "You fit SURGE's spare coil in place\n"
+	.string "of the cracked one…$"
+
+HoennSeek_Text_BetMauvilleFixed:
+	.string "The generator's hum is steady now.$"
+
+HoennSeek_Text_BetPlantHum:
+	.string "A huge generator. It hums so loud\n"
+	.string "you can feel it in your feet.$"
+
+HoennSeek_Text_BetPlantSpy:
+	.string "The generator runs, but its belt\n"
+	.string "is worn thin. Now and then it\l"
+	.string "lets out a squeal.\p"
+	.string "It works, for now.$"
+
+HoennSeek_Text_BetFitBelt:
+	.string "You fit WATTSON's belt in place of\n"
+	.string "the worn one…$"
+
+HoennSeek_Text_BetPlantFixed:
+	.string "The squeal is gone. The generator\n"
+	.string "hums smoothly.$"
 
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its

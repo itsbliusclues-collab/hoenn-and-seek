@@ -12,6 +12,7 @@ MauvilleCity_PokemonCenter_1F_EventScript_MauvilleOldMan::
 MauvilleCity_PokemonCenter_1F_EventScript_Bard::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_BardStory  @ Hoenn & Seek 2.3 stories H42
 	msgbox MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, MauvilleCity_PokemonCenter_1F_EventScript_PlaySong
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_PokemonCenter_1F_EventScript_DeclineSong

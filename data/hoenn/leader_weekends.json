@@ -213,6 +213,7 @@
       "key": "SURGE", "slot": 10, "part": "2.1-19",
       "gym": "VermilionCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_SURGE_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_VERMILION_GYM", "guide": "VermilionCity_Gym_EventScript_GymGuy", "dojo": "FLAG_HIDE_DOJO_SURGE", "cameo": "FLAG_HIDE_PLANT_SURGE",
+      "chain": "HoennSeek_EventScript_SurgeBet",
       "spot": {"map": "VermilionCity_PortOutside_hns", "x": 16, "y": 6, "facing": "DOWN", "elevation": 3},
       "line": [
         "Hey, kid! At ease! It's the weekend!",

@@ -28,6 +28,8 @@
      "heard": "FLAG_HOENN_HEARD_DAN_SHOW",
      "_note": "2.1-31: DAN's history show THE DEEP PAST, this week's episode (src/hoenn_dan.c)"},
     {"key": "FESTIVALS", "station": "places", "native": "HoennRadioFestivals", "lines": 3,
-     "_note": "2.3 P6: today's festival days; sets each one's journal heard flag (src/hoenn_festivals.c)"}
+     "_note": "2.3 P6: today's festival days; sets each one's journal heard flag (src/hoenn_festivals.c)"},
+    {"key": "BARD_SONG", "station": "hoenn_sound", "native": "HoennRadioBardSong", "lines": 7, "buffers": 6,
+     "_note": "2.3 stories H42: MAUVILLE's bard's song about you, once (src/hoenn_stories_hoenn.c)"}
   ]
 }

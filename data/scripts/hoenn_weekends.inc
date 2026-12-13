@@ -234,7 +234,10 @@ HoennSeek_EventScript_Weekend_SURGE::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_SURGE @ 2.3 P1: the journal's LEADER_SURGE row is found
+	call HoennSeek_EventScript_SurgeBet
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_SURGE_Rematch
 	msgbox HoennSeek_Text_Weekend_SURGE, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_SURGE_Rematch:
 	goto_if_unset FLAG_HIDE_DOJO_SURGE, SaffronCity_FightingDojoVIP_EventScript_Surge
 	closemessage
 	release

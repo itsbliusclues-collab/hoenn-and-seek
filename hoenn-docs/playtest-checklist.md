@@ -1367,6 +1367,15 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 5d: ERIKA's garden (Dec 12; `2.3-stories/kanto.md` K34)
 
 - [ ] **ERIKA's garden (K34):** after JENNY's GAME CORNER back-room case, ERIKA stands in the lot east of CELADON (south end, next to the berry tree). She asks for ten names and three seeds and tells you the count each time. Talk to CELADON's and SAFFRON's townspeople: each signs once, then says their usual line. Seeds: the CELADON florist, CERULEAN's granny (the house with the berry windowsill) and the SAFARI WARDEN. Back at ERIKA: the screen fades and the lot is a garden (flowers on both sides, not touching the big tree; 4 berry trees with ORAN/PECHA/CHERI/SITRUS); 2 STAR PIECES. Check the journal entry at each step and that the garden is still there after leaving and coming back.
+
+## 2.3 stories, Kanto line 5e: KOGA's study (Dec 13; `2.3-stories/kanto.md` K7)
+
+- [ ] **KOGA's study (K7):** after JANINE's ninjas (K6), talk to her on a weekend: she tells you about her father's study. In FUCHSIA's house by the pond, check the cabinet in the top-right corner: pull the latch and watch the cabinet slide aside (does the slide look smooth?), then take the stairs. Upstairs: the painting is only crooked until you've looked at the empty scroll case on the table; then its switch slides the bookshelf off a window. Step on the loose board near the stairs: you drop to 1F. In the SAFARI ZONE, follow the KOFFING through the BEACH (from the grass by the entrance), the MOUNTAIN and the CAVE: it drifts ahead as you get close, each end gives a piece, and your SAFARI steps don't go down while you follow it. On the CAVE ledge, battle the KOFFING for the last piece, then use KOGA's tunnel: the SAFARI game ends and you're in the study, where JANINE gives the RAZOR FANG. Check the journal at each step, and that the stairs and the open window stay after leaving and coming back.
+
+
+## 2.3 stories, Kanto line 6a: the blackout bet (Dec 13; `2.3-stories/kanto.md` K28)
+
+- [ ] **The blackout bet (K28):** after WATTSON's lights are back (H39), see LT. SURGE at the VERMILION docks on a weekend: he and WATTSON have a bet. Check NEW MAUVILLE's generator (a cracked coil), talk to WATTSON in his GYM on a weekday (he sends you to SURGE's generator), check the POWER PLANT's generator in the back room (a worn belt), back to SURGE (a spare coil, secretly), fit it at NEW MAUVILLE, WATTSON (a belt, secretly), fit it at the POWER PLANT, then SURGE: both cities went dark the same night, ELECTIRIZER. Check the journal at each step, and that each leader's normal lines come back after.
 ## 2.3 stories, Hoenn line 1: LITTLEROOT to PETALBURG WOODS (Dec 12; `2.3-stories/hoenn.md` H24, H25, H26, H28, H29)
 
 - [ ] **BIRCH's lost pages (H24):** after MUDKIP, BIRCH asks you to look for six pages of his notes: two on ROUTE 101, two on ROUTE 102, two on ROUTE 103 (nothing shows on the ground: press A on the spot; a page before he asks does nothing; check they're findable from the journal's hint). Bring them all back: MACHO BRACE.
@@ -1393,3 +1402,21 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **The trendy phrase (H35):** DEWFORD's trend boy (above the POKéMON CENTER) says this week's phrase. YES opens EASY CHAT; set your own. Then in SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE one person says it on every other talk. Next week a new phrase rolls and he asks again. Check DEWFORD's HALL board and the TV still behave.
 - [ ] **The name mix-up (H37):** the NAME RATER asks; the sailor in the POKéMON CENTER and the gentleman in the house by the shipyard give clues; pick WINGULL for BREEZE: RARE CANDY. A wrong pick just asks again. The NAME RATER rates names as usual afterwards.
 - [ ] **The yarn thief (H38):** the market's doll clerk asks; look at the SKITTY by the stalls and it bolts south. It waits on the beach by the steps; search the crate beside it: SILK SCARF. Tell the clerk; the SKITTY is back at the market. Does the bolt look right on real hardware timing?
+
+## 2.3 stories, Hoenn line 5a: MAUVILLE and NEW MAUVILLE (Dec 13; `2.3-stories/hoenn.md` H39, H40)
+
+- [ ] **The lights (H39):** with three Hoenn BADGES and WATTSON beaten, he asks about the blackouts. Walk to NEW MAUVILLE's generator room through the switch doors the normal way (the emulator test warped there) and battle MANECTRIC; it can't be caught. A win takes you to ROUTE 118 with the pack; WATTSON gives TM119. Does the pack read well in ROUTE 118's grass?
+- [ ] **The apprentice (H40):** in NEW MAUVILLE's entrance afterwards. Re-wire the three panels by flipping the colour switches on the way, as a player would; each panel sparks on a dead circuit. Then AIR BALLOON and CELL BATTERY, and he's gone.
+
+## 2.3 stories, Hoenn ends of K26, K27, K29 (Dec 13; `2.3-stories/kanto.md`)
+
+- [ ] **K26, LANETTE:** with BILL's link disk (Kanto end), LANETTE's test; once BILL's half is out, her PC's DITTO (catch it or knock it out), then the DUBIOUS DISC. Play it with the Kanto end once it's merged.
+- [ ] **K27, SLATEPORT's chairman:** both letters from VERMILION; your best-groomed lead (max friendship) shown in SLATEPORT, then VERMILION; after the port scene he offers the scarves again and assesses as usual.
+- [ ] **K29, COZMO:** (held back in the Dec 13 merge: he stays home until K29's Kanto end is built, `HOENN_K29_KANTO_BUILT`) after the meteorite he leaves for MT. MOON (gone from the house, his wife says so); after the Kanto end he's back: COMET SHARD, MOON STONE, the display on the cabinet.
+
+## 2.3 stories, Hoenn line 5b (Dec 13; `2.3-stories/hoenn.md` H41, H42)
+- [ ] Ride the CYCLING ROAD for real (north gate, R gear, to the man at the south end), then show RYDEL: the time he reads matches the gate man's.
+- [ ] RYDEL's records (11.0 s, and 14.0 s with no bumps) and the four weekly targets: too easy or too hard?
+- [ ] The PONYTA DOLL lands in the PC and can go on a mat in your base.
+- [ ] The bard's song plays once on HOENN SOUND (POKéGEAR radio, outside Johto) after he sings it.
+

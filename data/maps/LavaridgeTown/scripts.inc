@@ -262,6 +262,7 @@ LavaridgeTown_EventScript_DeclineEgg::
 	end
 
 LavaridgeTown_EventScript_TownSign::
+	call HoennSeek_EventScript_BardSignLavaridge  @ Hoenn & Seek 2.3 stories H42
 	msgbox LavaridgeTown_Text_TownSign, MSGBOX_SIGN
 	end
 
