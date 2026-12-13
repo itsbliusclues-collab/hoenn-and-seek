@@ -742,8 +742,9 @@ u16 HoennEnigmaShardCount(void)
 
 // ---------------------------------------------------------------------------
 // Part 35a: Mewtwo and Mew. Mewtwo keeps HnS's islet on Cerulean Cave B2F and
-// its Lv 80 battle; six pages of the burned MANSION's journal decide when it's
-// there. Mew keeps HnS's Faraway Island chase; three dawn sightings make the
+// its Lv 80 battle; since 2.3 K5 it's there once its armor is broken in
+// CINNABAR's lab, and the six pages of the burned MANSION's journal tell its
+// story. Mew keeps HnS's Faraway Island chase; three dawn sightings make the
 // OLD SEA MAP the ferry needs. HnS's FLAG_HIDE_MEWTWO is cleared by its Hall of
 // Fame and S.S. Aqua scripts, so the cave's object takes a lane B flag instead.
 
@@ -757,26 +758,27 @@ u16 HoennJournalPageCount(void)
     return count;
 }
 
-// specialvar VAR_RESULT, HoennMewtwoCameoDue: four pages and the crater scene
-// not seen yet (and Mewtwo still free). Cinnabar's OnTransition arms the scene
-// from this; the page script asks again right after a pickup. The cameo's
-// object stays hidden until the scene teleports it in.
+// specialvar VAR_RESULT, HoennMewtwoCameoDue: 2.3 K5 (one MEWTWO, Bryan Dec 12):
+// MEWTWO has just broken its armor in the lab under the crater, and the scene
+// over the crater hasn't played yet (it was four pages before 2.3, so a save
+// that saw that one still gets this, under its own flag). Cinnabar's
+// OnTransition arms the scene from this. The cameo's object stays hidden until
+// the scene teleports it in.
 bool16 HoennMewtwoCameoDue(void)
 {
     FlagSet(FLAG_HOENN_HIDE_CINNABAR_MEWTWO);
-    return HoennJournalPageCount() >= HOENN_JOURNAL_CAMEO_PAGES
-        && !FlagGet(FLAG_HOENN_MEWTWO_CAMEO)
+    return FlagGet(FLAG_HOENN_ARMOR_BROKEN)
+        && !FlagGet(FLAG_HOENN_MEWTWO_FREED_SEEN)
         && !FlagGet(FLAG_HOENN_CAUGHT_MEWTWO);
 }
 
 // specialvar VAR_RESULT, HoennMewtwoState: Cerulean Cave B2F's OnTransition.
-// Mewtwo is on its islet once all six pages are found, until it's caught; a
-// knocked-out Mewtwo is back the next day.
+// 2.3 K5: MEWTWO hides there once its armor is broken in CINNABAR's lab (the
+// pages are its story, no longer the gate), until it's caught; a knocked-out
+// MEWTWO is back the next day.
 bool16 HoennMewtwoState(void)
 {
-    // 2.3 K5: and only once its armor is broken in CINNABAR's lab.
-    bool32 here = HoennJournalPageCount() == HOENN_JOURNAL_PAGES
-               && FlagGet(FLAG_HOENN_ARMOR_BROKEN)
+    bool32 here = FlagGet(FLAG_HOENN_ARMOR_BROKEN)
                && !FlagGet(FLAG_HOENN_CAUGHT_MEWTWO)
                && !FlagGet(FLAG_HOENN_DAILY_MEWTWO_GONE);
 

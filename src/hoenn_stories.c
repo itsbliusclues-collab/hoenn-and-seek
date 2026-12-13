@@ -31,12 +31,15 @@
 // Kanto line 4k: K16 the song of JIGGLYPUFF.
 // Kanto line 5 (CINNABAR): K3 BLAINE's lost quiz, K4 bricks for CINNABAR.
 #include "global.h"
+#include "battle.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
 #include "hoenn.h"
+#include "palette.h"
 #include "pokemon.h"
 #include "rtc.h"
+#include "script.h"
 #include "string_util.h"
 #include "constants/battle_partner.h"
 #include "constants/flags.h"
@@ -412,14 +415,22 @@ static void UpdateBricks(void)
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_CINNABAR, bricks < HOENN_BRICKS_STONE);
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_VERMILION, bricks < HOENN_BRICKS_STONE);
 
-    // K5: BLAINE waits at the top of the stairs until he lets you down; the
-    // armored MEWTWO is in its pod until its armor breaks (and never once the
-    // real MEWTWO is caught: the terminal tells that save the story instead).
+    // K5: BLAINE waits at the top of the stairs until he lets you down; MEWTWO
+    // is in its pod until its armor breaks (and never once it's caught: a save
+    // that caught it before 2.3 reads on the terminal how it got away). KESSLER
+    // stays by the pod until JENNY takes him; JENNY is only out for the arrest.
     FlagSetTo(FLAG_HOENN_HIDE_LAB_BLAINE, bricks != HOENN_BRICKS_DONE
                                          || VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_OPEN);
     FlagSetTo(FLAG_HOENN_HIDE_ARMORED_MEWTWO, FlagGet(FLAG_HOENN_ARMOR_BROKEN)
                                              || FlagGet(FLAG_HOENN_CAUGHT_MEWTWO));
-    FlagSetTo(FLAG_HOENN_HIDE_LAB_ARIANA, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_ADMIN);
+    FlagSetTo(FLAG_HOENN_HIDE_LAB_CHIEF, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_DONE);
+    FlagSet(FLAG_HOENN_HIDE_LAB_JENNY);
+    FlagSet(FLAG_HOENN_HIDE_LAB_MEWTWO_FREE);
+
+    // A MEWTWO caught before 2.3 (it never wore the armor here) obeys as it did:
+    // it counts as trusting you (HoennMewtwoDisobeys, the journal's entry).
+    if (FlagGet(FLAG_HOENN_CAUGHT_MEWTWO) && !FlagGet(FLAG_HOENN_ARMOR_BROKEN))
+        FlagSet(FLAG_HOENN_MEWTWO_TRUSTS);
 
     // K34: ERIKA waits in the lot once JENNY's CELADON case is solved, and tends
     // the garden after; the berry trees are there once it's planted. HnS's own
@@ -851,4 +862,90 @@ void HoennCeladonGarden(void)
     }
     for (i = 0; i < ARRAY_COUNT(sGardenSoil); i++)
         MapGridSetMetatileEntryAt(sGardenSoil[i].x + MAP_OFFSET, sGardenSoil[i].y + MAP_OFFSET, GARDEN_SOIL);
+}
+
+// ---------------------------------------------------------------------------
+// K5's follow-up (Bryan, Dec 12): the MEWTWO you catch in CERULEAN CAVE doesn't
+// trust you yet. Until MR. FUJI has met it and it has chosen you on CINNABAR
+// (FLAG_HOENN_MEWTWO_TRUSTS), it ignores orders far more than the badge rule
+// would (battle_util.c asks HoennMewtwoDisobeys), and after every battle it took
+// part in, even one it didn't finish, you say what to do about it (a script from
+// the overworld frame). Only your own MEWTWO counts: a traded one, a partner's
+// or one at the BATTLE FRONTIER doesn't. A MEWTWO caught before 2.3 never wore
+// the armor and trusts you already (HoennUpdateStories).
+
+extern const u8 HoennSeek_EventScript_MewtwoWontListen[];
+
+static EWRAM_DATA bool8 sMewtwoFought = FALSE;
+
+static bool32 MewtwoQuestOpen(void)
+{
+    return FlagGet(FLAG_HOENN_CAUGHT_MEWTWO)
+        && FlagGet(FLAG_HOENN_ARMOR_BROKEN)
+        && !FlagGet(FLAG_HOENN_MEWTWO_TRUSTS);
+}
+
+static bool32 IsOwnMewtwo(struct Pokemon *mon)
+{
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+
+    if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_MEWTWO)
+        return FALSE;
+    GetMonData(mon, MON_DATA_OT_NAME, otName);
+    return !IsOtherTrainer(GetMonData(mon, MON_DATA_OT_ID), otName);
+}
+
+bool32 HoennMewtwoDisobeys(u32 battler)
+{
+    if (!MewtwoQuestOpen())
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED))
+        return FALSE;
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)
+        return FALSE;
+    return IsOwnMewtwo(&gPlayerParty[gBattlerPartyIndexes[battler]]);
+}
+
+// Every battle frame (BattleMainCB2): was your MEWTWO out at any point?
+void HoennMewtwoNoteBattle(void)
+{
+    u32 battler;
+
+    if (sMewtwoFought || !MewtwoQuestOpen())
+        return;
+    for (battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (HoennMewtwoDisobeys(battler))
+        {
+            sMewtwoFought = TRUE;
+            return;
+        }
+    }
+}
+
+// Every overworld frame: once the battle's own scripts are done, say it.
+void HoennMewtwoAfterBattleUpdate(void)
+{
+    if (!sMewtwoFought)
+        return;
+    if (ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked() || gPaletteFade.active)
+        return;
+    sMewtwoFought = FALSE;
+    if (!MewtwoQuestOpen())
+        return;
+    ScriptContext_SetupScript(HoennSeek_EventScript_MewtwoWontListen);
+}
+
+// specialvar VAR_RESULT, HoennMewtwoInParty: your own MEWTWO is in the party
+// (FUJI and CINNABAR's scene need it with you, not in a box).
+bool16 HoennMewtwoInParty(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (IsOwnMewtwo(&gPlayerParty[i]))
+            return TRUE;
+    return FALSE;
 }

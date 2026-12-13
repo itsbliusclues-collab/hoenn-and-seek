@@ -312,22 +312,30 @@
 #define HOENN_BRICKS_DIG      6 // the WEEZING's gone; the foreman's crew digs the MART's foundation
 #define HOENN_BRICKS_DONE     7 // the MART is open; the crew found stairs; BLAINE knows (PROTECTOR)
 
-// K5 Under the MANSION: the stairs the crew found in CINNABAR's crater go down to
-// ROCKET's old lab (CinnabarIsland_Lab_hoenn), where an armored MEWTWO is kept.
-// BLAINE guards the stairs until you're KANTO's champion. The lab's terminal holds
-// FUJI's first journal page (moved there from the crater), and CERULEAN CAVE's
-// MEWTWO waits only once the armor is broken (src/hoenn_lane_b.c).
+// K5 Under the MANSION (one MEWTWO, Bryan Dec 12): the stairs the crew found in
+// CINNABAR's crater go down to ROCKET's old lab (CinnabarIsland_Lab_hoenn), where
+// ROCKET has kept MEWTWO in armor since the night the MANSION burned (PROJECT: M).
+// BLAINE guards the stairs until you're KANTO's champion and have the PROJECT: M
+// page from GIOVANNI's safe (K1). ROCKET's chief scientist KESSLER wakes MEWTWO
+// against you; its armor breaks, it teleports away, JENNY arrests him. Then the
+// cameo over the crater, and CERULEAN CAVE (src/hoenn_lane_b.c). The MEWTWO you
+// catch there doesn't obey until it trusts you (MR. FUJI, then CINNABAR at night).
 #define FLAG_HOENN_HIDE_LAB_BLAINE      (HOENN_23_KANTO_FLAGS + 0x80) // BLAINE at the top of the stairs
 #define FLAG_HOENN_HIDE_ARMORED_MEWTWO  (HOENN_23_KANTO_FLAGS + 0x81) // the lab's MEWTWO object
 #define FLAG_HOENN_ARMOR_BROKEN         (HOENN_23_KANTO_FLAGS + 0x82) // MEWTWO's armor broke; it teleported away
 #define FLAG_HOENN_LAB_TERMINAL         (HOENN_23_KANTO_FLAGS + 0x83) // the terminal's story was read
-#define FLAG_HOENN_HIDE_LAB_ARIANA      (HOENN_23_KANTO_FLAGS + 0x84) // ARIANA at the lab's gate (gone once beaten)
+#define FLAG_HOENN_HIDE_LAB_CHIEF       (HOENN_23_KANTO_FLAGS + 0x84) // KESSLER by the pod (gone once JENNY takes him)
+#define FLAG_HOENN_HIDE_LAB_JENNY       (HOENN_23_KANTO_FLAGS + 0x96) // JENNY in the lab (only during the arrest)
+#define FLAG_HOENN_MEWTWO_FREED_SEEN    (HOENN_23_KANTO_FLAGS + 0x97) // the cameo over the crater after the lab
+#define FLAG_HOENN_MEWTWO_FUJI          (HOENN_23_KANTO_FLAGS + 0x98) // FUJI met your MEWTWO: take it home
+#define FLAG_HOENN_MEWTWO_TRUSTS        (HOENN_23_KANTO_FLAGS + 0x99) // MEWTWO chose you on CINNABAR: it obeys
+#define FLAG_HOENN_HIDE_LAB_MEWTWO_FREE (HOENN_23_KANTO_FLAGS + 0x9A) // MEWTWO out of its armor (only during the scene)
 #define VAR_HOENN_STORY_LAB             (HOENN_23_KANTO_VARS + 0x0E)
 #define HOENN_LAB_NONE      0
-#define HOENN_LAB_WAIT      1 // BLAINE: not until you're KANTO's champion
+#define HOENN_LAB_WAIT      1 // BLAINE: not until you're KANTO's champion (and have the page)
 #define HOENN_LAB_OPEN      2 // BLAINE stepped aside; go down
-#define HOENN_LAB_ADMIN     3 // ARIANA beaten; MEWTWO's pod is cracking
-#define HOENN_LAB_DONE      4 // the armor broke and MEWTWO teleported away
+#define HOENN_LAB_ADMIN     3 // KESSLER beaten; MEWTWO is awake in its cracked pod
+#define HOENN_LAB_DONE      4 // the armor broke, MEWTWO teleported away, JENNY took KESSLER
 #define HOENN_ARMORED_MEWTWO_MIN_LEVEL 70
 
 // K34 ERIKA's garden: after JENNY's CELADON case (VAR_HOENN_JENNY_KANTO past BACK_ROOM),
