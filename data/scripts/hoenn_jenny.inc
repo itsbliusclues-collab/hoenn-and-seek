@@ -366,3 +366,22 @@ HoennSeek_Text_JennyPhoneReport::
 	.string "You found something?\n"
 	.string "Good work! Come and tell me.\l"
 	.string "I'm in {STR_VAR_1}.$"
+
+@ AZALEA (Dec 13, Bryan): while OFFICER JENNY is in AZALEA (JOHTO tracker 4-7), she stands
+@ below the grunt blocking the GYM door, so he has a line for her. One `call` in
+@ AzaleaTown_EventScript_Rocket2, after its faceplayer; returns when she isn't there.
+HoennSeek_EventScript_JennyGymGrunt::
+	goto_if_lt VAR_HOENN_JENNY_JOHTO, 4, HoennSeek_EventScript_JennyGymGruntNone
+	goto_if_ge VAR_HOENN_JENNY_JOHTO, 8, HoennSeek_EventScript_JennyGymGruntNone
+	msgbox HoennSeek_Text_JennyGymGrunt, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_SOUTH
+	release
+	end
+HoennSeek_EventScript_JennyGymGruntNone:
+	return
+
+HoennSeek_Text_JennyGymGrunt:
+	.string "Hey, I'm just standing here!\n"
+	.string "That OFFICER can't arrest a guy\l"
+	.string "for standing. …Right?$"
