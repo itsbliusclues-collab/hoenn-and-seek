@@ -1,5 +1,8 @@
 #include "global.h"
 #include "dma3.h"
+#if IS_HNS
+#include "hoenn.h" // SPEED UP
+#endif
 
 #define MAX_DMA_REQUESTS 128
 
@@ -100,6 +103,24 @@ s16 RequestDma3Copy(const void *src, void *dest, u16 size, u32 mode)
 
     sDma3ManagerLocked = TRUE;
     cursor = sDma3RequestCursor;
+
+#if IS_HNS
+    // Hoenn & Seek (SPEED UP, src/hoenn_speedup.c): an extra pass doesn't queue a
+    // copy that's already waiting (it copies the same buffer at VBlank anyway).
+    if (gHoennSpeedUpPass)
+    {
+        for (i = 0; i < MAX_DMA_REQUESTS; i++)
+        {
+            if (sDma3Requests[i].size == size && sDma3Requests[i].src == src && sDma3Requests[i].dest == dest
+             && sDma3Requests[i].mode == (mode == 1 ? DMA_REQUEST_COPY32 : DMA_REQUEST_COPY16))
+            {
+                sDma3ManagerLocked = FALSE;
+                return i;
+            }
+        }
+        i = 0;
+    }
+#endif
 
     while (i < MAX_DMA_REQUESTS)
     {

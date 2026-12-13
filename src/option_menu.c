@@ -40,6 +40,7 @@ enum {
 
 enum {
     ITEM_MAIN_TEXTSPEED,
+    ITEM_MAIN_SPEED_UP, // Hoenn & Seek (src/hoenn_speedup.c)
     ITEM_MAIN_BATTLESCENE,
     ITEM_MAIN_BATTLESTYLE,
     ITEM_MAIN_BUTTONMODE,
@@ -227,6 +228,12 @@ static const u8 *const sChoices_TextSpeed[] = {
     COMPOUND_STRING("FASTER"),
 };
 
+static const u8 *const sChoices_SpeedUp[] = {
+    COMPOUND_STRING("OFF"),
+    COMPOUND_STRING("x2"),
+    COMPOUND_STRING("x3"),
+};
+
 static const u8 *const sChoices_MetricImperial[] = {
     COMPOUND_STRING("METRIC"),
     COMPOUND_STRING("IMPERIAL"),
@@ -303,6 +310,11 @@ static const u8 *const sDesc_Fishing[] = {
     COMPOUND_STRING("Automatically reel while fishing."),
     COMPOUND_STRING("Manually reel while fishing.\nFish like you always fished!"),
 };
+static const u8 *const sDesc_SpeedUp[] = {
+    COMPOUND_STRING("The game runs at its normal speed."),
+    COMPOUND_STRING("Runs up to twice as fast. Press L\nin the field to turn it off or on."),
+    COMPOUND_STRING("Runs up to 3 times as fast. Press L\nin the field to turn it off or on."),
+};
 static const u8 *const sDesc_FasterJoy[] = {
     COMPOUND_STRING("NURSE JOY heals you faster."),
     COMPOUND_STRING("NURSE JOY heals you with the\nusual animation."),
@@ -375,6 +387,12 @@ static const struct OptionMenuItem sTabItems_Main[] = {
         .descriptions = sDesc_TextSpeed,
         .numChoices   = 4,
         .choiceNames  = sChoices_TextSpeed,
+    },
+    [ITEM_MAIN_SPEED_UP] = {
+        .name         = COMPOUND_STRING("SPEED UP"),
+        .descriptions = sDesc_SpeedUp,
+        .numChoices   = 3,
+        .choiceNames  = sChoices_SpeedUp,
     },
     [ITEM_MAIN_BATTLESCENE] = {
         .name         = COMPOUND_STRING("BATTLE SCENE"),
@@ -1064,6 +1082,9 @@ static void Task_Save(u8 taskId)
 {
     // SaveBlock2 — original options
     gSaveBlock2Ptr->optionsTextSpeed        = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TEXTSPEED);
+    if (gSaveBlock2Ptr->optionsGameSpeed != *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_SPEED_UP))
+        gSaveBlock2Ptr->optionsGameSpeedPaused = FALSE; // a new speed starts switched on
+    gSaveBlock2Ptr->optionsGameSpeed        = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_SPEED_UP);
     gSaveBlock2Ptr->optionsBattleSceneOff   = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_BATTLESCENE);
     gSaveBlock2Ptr->optionsBattleStyle      = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_BATTLESTYLE);
     gSaveBlock2Ptr->optionsButtonMode       = *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_BUTTONMODE);
@@ -1176,6 +1197,7 @@ void CB2_InitOptionMenu(void)
 
         // Load SaveBlock2 options
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_TEXTSPEED)    = gSaveBlock2Ptr->optionsTextSpeed;
+        *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_SPEED_UP)     = gSaveBlock2Ptr->optionsGameSpeed;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_BATTLESCENE)  = gSaveBlock2Ptr->optionsBattleSceneOff;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_BATTLESTYLE)  = gSaveBlock2Ptr->optionsBattleStyle;
         *GetSelectionPtr(TAB_MAIN, ITEM_MAIN_BUTTONMODE)   = gSaveBlock2Ptr->optionsButtonMode;

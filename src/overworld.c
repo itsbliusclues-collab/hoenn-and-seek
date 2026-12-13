@@ -1715,6 +1715,9 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     CancelSignPostMessageBox(&inputStruct);
     if (!ArePlayerFieldControlsLocked())
     {
+#if IS_HNS
+        HoennSpeedUpFieldInput(newKeys); // Hoenn & Seek: L switches SPEED UP off and on
+#endif
         if (ProcessPlayerFieldInput(&inputStruct) == 1)
         {
             LockPlayerFieldControls();

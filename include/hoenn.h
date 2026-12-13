@@ -330,4 +330,13 @@ static inline void HoennRoamerBattleEnded(u32 roamerIndex) { }
 #define HOENN_TRAINER_MON_LEVEL(trainer, level) (level)
 #endif
 
+
+// SPEED UP (OPTIONS, src/hoenn_speedup.c)
+struct SpriteFrameImage;
+extern bool8 gHoennSpeedUpPass; // TRUE during an extra callback pass
+void HoennSpeedUpFrameStart(void);
+void HoennSpeedUpExtraPasses(void (*callbacks)(void));
+void HoennSpeedUpFieldInput(u16 newKeys);
+bool32 HoennSpeedUpReplaceSpriteCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images);
+
 #endif // GUARD_HOENN_H

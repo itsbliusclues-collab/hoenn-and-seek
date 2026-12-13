@@ -1420,3 +1420,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The PONYTA DOLL lands in the PC and can go on a mat in your base.
 - [ ] The bard's song plays once on HOENN SOUND (POKéGEAR radio, outside Johto) after he sings it.
 
+## SPEED UP (Dec 13, Bryan: OPTIONS → SPEED UP, L in the field)
+- [ ] Set x2 and x3 in OPTIONS: walking, surfing, biking, battles, menus and text all run faster; music and cries stay normal.
+- [ ] L in the field switches it off (a click) and on (a chime); it stays as you left it after saving and loading. In L=A mode, L stays A.
+- [ ] Watch for flicker or one-frame glitches in busy places (GOLDENROD, SAFFRON, PANGEA) and in battle animations; these are the risky spots.
+- [ ] One press still does one thing at x3 (text pages, menu cursors, the battle menu).
+- [ ] It's off by itself in the Bug-Catching Contest, TRAINER HILL and the CYCLING ROAD time trial, and during the credits.
