@@ -54,6 +54,8 @@ static EWRAM_DATA u8 sFirstPassStart = 0;
 static EWRAM_DATA u8 sLongestPass = 0; // scanlines, the longest pass of recent frames
 
 bool32 HoennCreditsRolling(void); // src/credits_hns.c
+bool32 HoennIntroRunning(void); // src/intro_hns.c
+bool32 HoennTitleScreenRunning(void); // src/title_screen.c
 
 static u32 LinesBetween(u32 from, u32 to)
 {
@@ -81,6 +83,10 @@ static u32 SpeedUpPasses(void)
     if (FlagGet(FLAG_SYS_BUG_CONTEST_MODE) || FlagGet(FLAG_HOENN_CYCLE_RUNNING))
         return 1;
     if (HoennCreditsRolling() || gTrainerHillVBlankCounter != NULL)
+        return 1;
+    // The intro and title screen are timed to their music, and the save (with
+    // its speed setting) is loaded before them at boot.
+    if (HoennIntroRunning() || HoennTitleScreenRunning())
         return 1;
     return speed + 1;
 }

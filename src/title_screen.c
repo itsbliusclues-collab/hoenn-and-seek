@@ -692,6 +692,14 @@ void CB2_InitTitleScreen(void)
     }
 }
 
+#if IS_HNS
+// Hoenn & Seek: SPEED UP (src/hoenn_speedup.c) leaves the title screen alone.
+bool32 HoennTitleScreenRunning(void)
+{
+    return gMain.callback2 == MainCB2;
+}
+#endif
+
 static void MainCB2(void)
 {
     RunTasks();
