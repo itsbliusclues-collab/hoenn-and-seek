@@ -602,6 +602,7 @@ HoennSeek_EventScript_BillBirds::
 	goto_if_unset FLAG_GOT_EEVEE, GoldenrodCity_BillsHouse_EventScript_Bill
 	lock
 	faceplayer
+	call HoennSeek_EventScript_BillLink @ Hoenn & Seek 2.3 K26
 	goto_if_set FLAG_HOENN_BILL_BIRDS, HoennSeek_EventScript_BillBirdsStatus
 	msgbox HoennSeek_Text_BillBirdsIntro, MSGBOX_DEFAULT
 	setflag FLAG_HOENN_BILL_BIRDS

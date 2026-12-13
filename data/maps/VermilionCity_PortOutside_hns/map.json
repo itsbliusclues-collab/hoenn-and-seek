@@ -48,6 +48,34 @@
       "flag": "FLAG_HOENN_HIDE_PORT_SILVER"
     },
     {
+      "local_id": "LOCALID_HOENN_FEUD_VERMILION",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
+      "x": 19,
+      "y": 5,
+      "elevation": 3,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "script": "HoennSeek_EventScript_FeudPort",
+      "flag": "FLAG_HOENN_HIDE_FEUD_PORT"
+    },
+    {
+      "local_id": "LOCALID_HOENN_FEUD_SLATEPORT",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 20,
+      "y": 5,
+      "elevation": 3,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "script": "HoennSeek_EventScript_FeudPort",
+      "flag": "FLAG_HOENN_HIDE_FEUD_PORT"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_SURGE_HNS",
       "x": 16,
       "y": 6,
