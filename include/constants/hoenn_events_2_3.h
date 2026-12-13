@@ -459,4 +459,28 @@
 #define FLAG_HOENN_SKITTY_DONE          (HOENN_23_HOENN_FLAGS + 0x3A) // told the stall keeper: the SKITTY stays as the stall's pet
 #define FLAG_HOENN_HIDE_MARKET_SKITTY   (HOENN_23_HOENN_FLAGS + 0x3B) // cleared on every load (removeobject sets it when it runs)
 
+// ---- Line H-5: MAUVILLE and NEW MAUVILLE
+
+// H39: the lights go out in MAUVILLE (an ELECTRIKE pack in NEW MAUVILLE's generator room)
+#define FLAG_HOENN_LIGHTS_TOLD          (HOENN_23_HOENN_FLAGS + 0x3C) // WATTSON laughed about the nightly blackouts
+#define FLAG_HOENN_LIGHTS_BEAT          (HOENN_23_HOENN_FLAGS + 0x3D) // the pack's MANECTRIC beaten: the pack moved to ROUTE 118
+#define FLAG_HOENN_LIGHTS_DONE          (HOENN_23_HOENN_FLAGS + 0x3E) // told WATTSON: TM119 (Kanto's K28 waits on this)
+#define FLAG_HOENN_HIDE_PACK            (HOENN_23_HOENN_FLAGS + 0x3F) // the pack by the generator (told, not yet beaten)
+#define FLAG_HOENN_HIDE_PACK_118        (HOENN_23_HOENN_FLAGS + 0x40) // the pack in ROUTE 118's grass (once beaten)
+
+// H40: WATTSON's apprentice (NEW MAUVILLE's chewed wiring)
+#define FLAG_HOENN_POWER_TOLD           (HOENN_23_HOENN_FLAGS + 0x41) // the apprentice gave you his wiring note
+#define FLAG_HOENN_POWER_PANEL_1        (HOENN_23_HOENN_FLAGS + 0x42) // west office panel (on BLUE)
+#define FLAG_HOENN_POWER_PANEL_2        (HOENN_23_HOENN_FLAGS + 0x43) // middle lab panel (on GREEN)
+#define FLAG_HOENN_POWER_PANEL_3        (HOENN_23_HOENN_FLAGS + 0x44) // entrance hall panel (on BLUE)
+#define FLAG_HOENN_POWER_DONE           (HOENN_23_HOENN_FLAGS + 0x45) // told him: AIR BALLOON + CELL BATTERY
+#define FLAG_HOENN_HIDE_APPRENTICE      (HOENN_23_HOENN_FLAGS + 0x46) // he waits at NEW MAUVILLE's entrance once the pack is gone
+
+// H42: the bard's new song (MAUVILLE's old man; a word from each of six towns)
+#define FLAG_HOENN_BARD_TOLD            (HOENN_23_HOENN_FLAGS + 0x47) // he wants a word from six towns' signs
+#define FLAG_HOENN_BARD_DONE            (HOENN_23_HOENN_FLAGS + 0x48) // he sang it: TM111
+#define FLAG_HOENN_BARD_RADIO           (HOENN_23_HOENN_FLAGS + 0x49) // the song played once on PLACES AND PEOPLE
+#define VAR_HOENN_BARD_WORDS            (HOENN_23_HOENN_VARS + 0x03) // 2 bits a town (0 none, 1-3 the word), towns in HOENN_BARD_TOWN_* order
+#define HOENN_BARD_TOWN_COUNT           6
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

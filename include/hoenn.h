@@ -299,6 +299,7 @@ void HoennTrendSubmitted(const u16 *phrase); // H35 (easy_chat.c hook)
 void HoennTrendStart(void);               // H35
 void HoennTrendUpdate(void);              // H35 (also dewford_trend.c's daily update)
 u16 HoennTrendTurn(void);                 // H35
+u16 HoennPowerPanelsDone(void);           // H40
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }

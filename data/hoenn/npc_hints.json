@@ -128,6 +128,8 @@
     "STORY_SURF_SCHOOL": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_2"}, {"not_flag": "FLAG_HOENN_SURF_DONE"}], "text": ["On weekends BRAWLY teaches surfing right here on the beach!", "Last week one of his students drifted way out past the point. BRAWLY was frantic."]},
     "STORY_TRENDY": {"kind": "story", "text": ["In DEWFORD, a new phrase catches on every week. By the weekend all of HOENN is saying it!", "Most of them start with the boy outside DEWFORD HALL."]},
     "STORY_NAME_MIXUP": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_NAMES_DONE"}], "text": ["The NAME RATER came by earlier, looking very flustered.", "Something about two nicknames on the wrong files. Poor man!"]},
+    "STORY_LIGHTS_OUT": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_3"}, {"not_flag": "FLAG_HOENN_LIGHTS_DONE"}], "text": ["The whole city goes dark every night!", "WATTSON thinks it's hilarious. Something in NEW MAUVILLE is eating the power, if you ask me."]},
+    "STORY_NEW_MAUVILLE_WIRING": {"kind": "story", "if": [{"flag": "FLAG_HOENN_LIGHTS_BEAT"}, {"not_flag": "FLAG_HOENN_POWER_DONE"}], "text": ["WATTSON's apprentice went down to NEW MAUVILLE.", "He says ELECTRIKE chewed up all the wiring. Poor kid looked ready to cry."]},
     "STORY_MARKET_SKITTY": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SKITTY_DONE"}], "text": ["The doll stall at the market keeps losing its yarn.", "And I keep seeing that SKITTY sneak off toward the beach. Funny, isn't it?"]},
     "STORY_SEASHORE_DRINK": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DRINK_DONE"}], "text": ["The SEASHORE HOUSE man wants to make a new summer drink.", "His regulars are tough critics, though. They want a battle with every glass!"]},
     "STORY_RESEARCHER_BACK": {"kind": "story", "if": [{"flag": "FLAG_HOENN_RESEARCHER_DONE"}], "text": ["One of our researchers got lost in PETALBURG WOODS again. A TRAINER led him out.", "Now he writes up his SLAKOTH notes at his desk. Indoors."]},
@@ -640,7 +642,8 @@
     {"map": "DewfordTown_House2", "script": "DewfordTown_House2_EventScript_Man", "key": "H33_DewfordMan", "lines": ["STORY_CAVE_TOUR"]},
     {"map": "Route109", "script": "Route109_EventScript_Woman", "key": "H34_BeachWoman", "lines": ["STORY_SURF_SCHOOL"]},
     {"map": "Route109", "script": "Route109_EventScript_SeashoreHouseGirl", "key": "H36_SeashoreGirl", "lines": ["STORY_SEASHORE_DRINK"]},
-    {"map": "SlateportCity", "script": "SlateportCity_EventScript_OldWoman", "key": "H38_SlateportOldWoman", "lines": ["STORY_MARKET_SKITTY"]}
+    {"map": "SlateportCity", "script": "SlateportCity_EventScript_OldWoman", "key": "H38_SlateportOldWoman", "lines": ["STORY_MARKET_SKITTY"]},
+    {"map": "MauvilleCity", "script": "MauvilleCity_EventScript_Woman", "key": "H39_MauvilleWoman", "lines": ["STORY_LIGHTS_OUT", "STORY_NEW_MAUVILLE_WIRING"]}
   ],
 
   "reactions": {
