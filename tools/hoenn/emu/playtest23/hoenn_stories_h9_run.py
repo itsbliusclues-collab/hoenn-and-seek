@@ -102,7 +102,7 @@ def talk_flannery(s, tag, presses=8):
 
 
 def talk_grandpa(s, tag, presses=8):
-    g = at(s, GYM, 16, 15, tag + "g")
+    g = at(s, GYM, 16, 16, tag + "g")
     t = E.talk(g, f"{OUT}/{tag}.ss", face="RIGHT", presses=presses, shots=f"{OUT}/{tag}")
     show(tag, t)
     return f"{OUT}/{tag}.ss", t
@@ -110,10 +110,10 @@ def talk_grandpa(s, tag, presses=8):
 
 def grandpa():
     s = base()
-    g = at(s, GYM, 16, 15, "p0g")
+    g = at(s, GYM, 16, 16, "p0g")
     check("no BLAISE before FLANNERY's BADGE", E.getflag(g, C["FLAG_HOENN_HIDE_GRANDPA"]))
     s = E.poke(s, f"{OUT}/p1.ss", flags_on=[C["FLAG_HOENN_STAMP_GYM_4"], C["FLAG_RECEIVED_TM_OVERHEAT"], FLANNERY_BEATEN])
-    g = at(s, GYM, 16, 15, "p1g")
+    g = at(s, GYM, 16, 16, "p1g")
     check("BLAISE in the GYM", not E.getflag(g, C["FLAG_HOENN_HIDE_GRANDPA"]))
     E.run([f"loadstate {g}", "wait 30", f"shot {OUT}/blaise.png"])
     st, t = talk_grandpa(s, "p1b", presses=6)
