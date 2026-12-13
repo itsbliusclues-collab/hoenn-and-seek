@@ -157,10 +157,12 @@ class Emu:
                   f"w16 {slots + 4 * k + 2:x} {qty ^ key}", "wait 2", f"savestate {state_out}"])
         return state_out
 
-    def has_item(self, state, item, pockets=8):
+    def has_item(self, state, item, pockets=6):
         """TRUE if any bag pocket (gBagPockets[0..pockets-1]) holds item id `item`
         with a quantity above 0 (removeitem can leave the id with a raw quantity of 0 until the bag
-        is compacted)."""
+        is compacted). HnS combines the bag into 6 pockets (I_COMBINE_BAG_POCKETS):
+        gBagPockets[6..7] are past the array and can point at battle memory that
+        happens to hold the item id (a false TRUE)."""
         sb2 = self.read_words(state, self.s("gSaveBlock2Ptr"), 1)[0]
         key = self.read_words(state, sb2 + SB2_ENCRYPTION_KEY, 1)[0] & 0xFFFF
         for k in range(pockets):
