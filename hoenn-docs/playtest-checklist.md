@@ -1433,3 +1433,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## ELM's escapee call (Dec 13, Bryan)
 - [ ] After your first badge, ELM's "one of my lab's POKéMON got out" call no longer rings right after his EGG call: it waits until you have his EGG from VIOLET's POKéMON CENTER and have left VIOLET (or until your second badge). Emulator-checked (`playtest23/elm_escapee_call_run.py`); check it feels right in a real run.
 - [ ] Once he's called, the escapee's journal row (CHIKORITA's meadow for a CYNDAQUIL starter, the tower's embers for a TOTODILE starter, the lake's cove for a CHIKORITA starter) shows on the JOHTO page with what he said, even if no one has told you the rumor yet. Saves where the call already rang get the row on their own.
+
+## SILVER on VERMILION's pier (Dec 13, Bryan)
+- [ ] On your first trip to KANTO, stepping off the S.S. AQUA onto VERMILION's pier: SILVER (with his starter) is at the west end of the crossbar, notices you, walks over, talks (no battle) and leaves up the pier. Emulator-checked from all three pier columns (`playtest23/silver_port_run.py`); check the timing and the lines feel right in a real run.
+- [ ] At MT. MOON afterwards, his opening line picks up from the port ("At the port, I told you I'd find my answer.").
