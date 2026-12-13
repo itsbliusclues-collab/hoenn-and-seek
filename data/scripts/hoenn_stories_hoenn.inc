@@ -2733,7 +2733,7 @@ HoennSeek_Text_LanetteLinkStuck:
 	.string "Then we can coax mine out.$"
 HoennSeek_Text_LanetteLinkWaiting:
 	.string "LANETTE: Half a DITTO is still\n"
-	.string "in BILL's PC in KANTO.\p"
+	.string "in BILL's PC in GOLDENROD.\p"
 	.string "Once his half is free, come back\n"
 	.string "and we'll get the rest out of mine.$"
 HoennSeek_Text_LanetteLinkHerHalf:

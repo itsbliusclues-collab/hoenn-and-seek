@@ -16,6 +16,9 @@ HoennSeek_Text_JournalChikoritaMeadowFoundText::
 HoennSeek_Text_JournalChikoritaMeadowWhen::
 	.string "In the morning or by day.$"
 
+HoennSeek_Text_JournalChikoritaMeadowStep1::
+	.string "PROF. ELM's CHIKORITA got out of\nhis lab! His aide saw it heading\lup ROUTE 46 after a sweet smell.\lLook there by day.$"
+
 HoennSeek_Text_JournalCyndaquilTowerHint::
 	.string "Embers at night?$"
 
@@ -31,6 +34,9 @@ HoennSeek_Text_JournalCyndaquilTowerFoundText::
 HoennSeek_Text_JournalCyndaquilTowerWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalCyndaquilTowerStep1::
+	.string "PROF. ELM's CYNDAQUIL got out of\nhis lab! Someone saw a little\lflame near ECRUTEAK's BURNED TOWER\lat night.$"
+
 HoennSeek_Text_JournalTotodileCoveHint::
 	.string "A bait thief?$"
 
@@ -45,6 +51,9 @@ HoennSeek_Text_JournalTotodileCoveFoundText::
 
 HoennSeek_Text_JournalTotodileCoveWhen::
 	.string "In the morning, by day or in\nthe evening.$"
+
+HoennSeek_Text_JournalTotodileCoveStep1::
+	.string "PROF. ELM's TOTODILE got out of\nhis lab! Something keeps stealing\la fisherman's bait at the LAKE\lOF RAGE.$"
 
 HoennSeek_Text_JournalLaprasSongHint::
 	.string "A cave song?$"
@@ -2067,6 +2076,105 @@ HoennSeek_Text_JournalBlackoutBetStep7::
 
 HoennSeek_Text_JournalBlackoutBetStep8::
 	.string "SURGE's generator has WATTSON's\nbelt now. LT. SURGE is at the\ldocks on weekends.$"
+
+HoennSeek_Text_JournalPcLinkHint::
+	.string "BILL's link?$"
+
+HoennSeek_Text_JournalPcLinkTitle::
+	.string "Two PCs, one DITTO$"
+
+HoennSeek_Text_JournalPcLinkRumor::
+	.string "BILL wants his PC linked to\nLANETTE's in HOENN. A SILPH\lengineer gave him the idea.$"
+
+HoennSeek_Text_JournalPcLinkFoundText::
+	.string "BILL's PC and LANETTE's are\nlinked. The DITTO stuck between\lthem is free, LANETTE gave you a\lDUBIOUS DISC and BILL made the\lLINKED wallpaper.$"
+
+HoennSeek_Text_JournalPcLinkStep1::
+	.string "BILL gave you a link disk for\nLANETTE, on ROUTE 114 in HOENN.$"
+
+HoennSeek_Text_JournalPcLinkStep2::
+	.string "A DITTO got stuck halfway between\nthe PCs. Its back half is in\lBILL's PC in GOLDENROD.$"
+
+HoennSeek_Text_JournalPcLinkStep3::
+	.string "BILL's half of the DITTO is out.\nThe other half is in LANETTE's PC.$"
+
+HoennSeek_Text_JournalPcLinkStep4::
+	.string "Both halves of the DITTO are out.\nThe link works. BILL wants to\lsay thanks.$"
+
+HoennSeek_Text_JournalFanFeudHint::
+	.string "Fan club feud?$"
+
+HoennSeek_Text_JournalFanFeudTitle::
+	.string "The fan club feud$"
+
+HoennSeek_Text_JournalFanFeudRumor::
+	.string "VERMILION's FAN CLUB chairman and\nSLATEPORT's were pen pals once.\lNow each says his club is the\lreal one.$"
+
+HoennSeek_Text_JournalFanFeudFoundText::
+	.string "The two chairmen met on\nVERMILION's port and swapped\lportraits. Friends again: a SOOTHE\lBELL, and SLATEPORT's scarves are\lon offer again.$"
+
+HoennSeek_Text_JournalFanFeudStep1::
+	.string "VERMILION's chairman gave you a\nletter for SLATEPORT's FAN\lCLUB chairman.$"
+
+HoennSeek_Text_JournalFanFeudStep2::
+	.string "SLATEPORT's chairman wrote back:\nhis members are better groomed.\lTake it to VERMILION.$"
+
+HoennSeek_Text_JournalFanFeudStep3::
+	.string "VERMILION's chairman answered.\nSLATEPORT's will want to see the\lPOKéMON you care for most.$"
+
+HoennSeek_Text_JournalFanFeudStep4::
+	.string "SLATEPORT's chairman saw your\nPOKéMON. Show the same one to\lVERMILION's chairman.$"
+
+HoennSeek_Text_JournalFanFeudStep5::
+	.string "Both chairmen are speechless.\nThey're meeting on\lVERMILION's port.$"
+
+HoennSeek_Text_JournalCozmoMoonHint::
+	.string "COZMO in KANTO?$"
+
+HoennSeek_Text_JournalCozmoMoonTitle::
+	.string "COZMO's moon rock$"
+
+HoennSeek_Text_JournalCozmoMoonRumor::
+	.string "PROF. COZMO of FALLARBOR went to\nMT. MOON in KANTO to compare its\lrocks with METEOR FALLS'.$"
+
+HoennSeek_Text_JournalCozmoMoonFoundText::
+	.string "COZMO saw the CLEFAIRY dance and\nwent home to FALLARBOR, where he\lbuilt a display of both rocks. He\lgave you a COMET SHARD and a\lMOON STONE.$"
+
+HoennSeek_Text_JournalCozmoMoonStep1::
+	.string "COZMO left FALLARBOR for MT. MOON\nin KANTO. His wife hasn't heard\lfrom him.$"
+
+HoennSeek_Text_JournalCozmoMoonStep2::
+	.string "COZMO is lost in MT. MOON's cave.\nHe wants to see the CLEFAIRY dance\lon a MONDAY night.$"
+
+HoennSeek_Text_JournalCozmoMoonStep3::
+	.string "COZMO is waiting by the CLEFAIRY's\nring for the dance.$"
+
+HoennSeek_Text_JournalCozmoMoonStep4::
+	.string "COZMO saw the dance and went home\nto FALLARBOR to build something.$"
+
+HoennSeek_Text_JournalBmKantoHint::
+	.string "Friends in KANTO?$"
+
+HoennSeek_Text_JournalBmKantoTitle::
+	.string "BRENDAN & MAY away$"
+
+HoennSeek_Text_JournalBmKantoRumor::
+	.string "On weekends, two trainers from\nHOENN train in KANTO: a girl at\lthe CERULEAN CAPE and a boy at\lSAFFRON's DOJO.$"
+
+HoennSeek_Text_JournalBmKantoFoundText::
+	.string "You teamed up with MAY at the\nCERULEAN CAPE and BRENDAN at\lSAFFRON's DOJO. MAY gave you a\lDESTINY KNOT.$"
+
+HoennSeek_Text_JournalBmKantoStep1::
+	.string "MAY trains at the CERULEAN CAPE on\nweekends. She wants a partner for\la double battle.$"
+
+HoennSeek_Text_JournalBmKantoStep2::
+	.string "BRENDAN trains at SAFFRON's DOJO\non weekends. He wants a partner\lfor a double battle too.$"
+
+HoennSeek_Text_JournalBmKantoStep3::
+	.string "You and MAY won at the\nCERULEAN CAPE.$"
+
+HoennSeek_Text_JournalBmKantoStep4::
+	.string "You and BRENDAN won at\nSAFFRON's DOJO.$"
 
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"

@@ -304,8 +304,8 @@ HoennSeek_Text_CallBadge8::
 
 HoennSeek_Text_CallElmChikorita::
 	.string "Hello, {PLAYER}! It's PROF. ELM!\p"
-	.string "Congratulations on your first\n"
-	.string "BADGE! But I have bad news, too.\p"
+	.string "I hear your GYM challenge is\n"
+	.string "going well! But I have bad news.\p"
 	.string "One of my lab's POKéMON got out!\n"
 	.string "A CHIKORITA I was raising for\l"
 	.string "the next new TRAINER.\p"
@@ -319,8 +319,8 @@ HoennSeek_Text_CallElmChikorita::
 
 HoennSeek_Text_CallElmCyndaquil::
 	.string "Hello, {PLAYER}! It's PROF. ELM!\p"
-	.string "Congratulations on your first\n"
-	.string "BADGE! But I have bad news, too.\p"
+	.string "I hear your GYM challenge is\n"
+	.string "going well! But I have bad news.\p"
 	.string "One of my lab's POKéMON got out!\n"
 	.string "A CYNDAQUIL I was raising for\l"
 	.string "the next new TRAINER.\p"
@@ -334,8 +334,8 @@ HoennSeek_Text_CallElmCyndaquil::
 
 HoennSeek_Text_CallElmTotodile::
 	.string "Hello, {PLAYER}! It's PROF. ELM!\p"
-	.string "Congratulations on your first\n"
-	.string "BADGE! But I have bad news, too.\p"
+	.string "I hear your GYM challenge is\n"
+	.string "going well! But I have bad news.\p"
 	.string "One of my lab's POKéMON got out!\n"
 	.string "A TOTODILE I was raising for\l"
 	.string "the next new TRAINER.\p"

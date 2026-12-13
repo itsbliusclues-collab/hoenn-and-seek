@@ -60,6 +60,7 @@ AzaleaTown_EventScript_Rocket1::
 AzaleaTown_EventScript_Rocket2::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_JennyGymGrunt
 	msgbox AzaleaTown_Text_Rocket2, MSGBOX_DEFAULT
 	closemessage
 	release

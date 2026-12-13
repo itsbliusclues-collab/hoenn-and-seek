@@ -1534,4 +1534,11 @@ static void DeterminePokemonToShow(void)
     sCreditsData->numMonToShow = NUM_MON_SLIDES;
 }
 
+// Hoenn & Seek: SPEED UP stays off while the credits roll (they keep time with
+// the music; src/hoenn_speedup.c).
+bool32 HoennCreditsRolling(void)
+{
+    return gMain.callback2 == CB2_Credits;
+}
+
 #endif // IS_HNS

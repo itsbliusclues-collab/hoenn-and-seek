@@ -12,7 +12,9 @@
 #define PARTNER_EEVEE_BROTHER 7 // Hoenn & Seek 2.3 K17: the youngest EEVEE brother (src/hoenn_stories.c scales him)
 #define PARTNER_ROBIN_BOY 8  // Hoenn & Seek 2.3 K11: ROBIN as a boy (a girl player), training on ROUTE 22
 #define PARTNER_ROBIN_GIRL 9 // ROBIN as a girl (a boy player)
-#define PARTNER_COUNT 10
+#define PARTNER_BRENDAN_KANTO 10 // Hoenn & Seek 2.3 K30: BRENDAN at SAFFRON's DOJO (src/hoenn_stories.c scales him)
+#define PARTNER_MAY_KANTO 11     // MAY at the CERULEAN CAPE
+#define PARTNER_COUNT 12
 //Tests need PARTNER_COUNT to be at least 3 so we add a dummy partner
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

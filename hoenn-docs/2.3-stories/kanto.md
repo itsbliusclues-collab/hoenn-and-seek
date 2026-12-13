@@ -350,6 +350,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Reward:** DUBIOUS DISC; a box wallpaper ("LINKED").
 **Hoenn end built (Dec 13, Hoenn thread):** LANETTE runs the test once `FLAG_HOENN_LINK_DISK` is set (BILL's disk), the DITTO is stuck (`FLAG_HOENN_LINK_TESTED`); once BILL's half is out (`FLAG_HOENN_LINK_BILL_HALF`), her PC holds the other half (a scaled wild DITTO), then `FLAG_HOENN_LINK_DONE` and she gives the DUBIOUS DISC. The wallpaper is the Kanto end's.
 - **Decide / needs:** nothing.
+- *Built (line 6b, Dec 13): HnS's BILL lives in GOLDENROD, so the Kanto end is his house there (LANETTE's line now says GOLDENROD). After K13 (`FLAG_HOENN_RAILS_DONE`) BILL gives the disk (no item, a flag). His PC is the computer in the top-left corner (a new bg event); its half of the DITTO is a scaled wild battle like LANETTE's. Once both halves are out, BILL makes the LINKED box wallpaper (DITTO, PORYGON, PORYGON2 on a city pattern; in the JOHTO-KANTO list once `FLAG_HOENN_LINK_THANKS` is set).*
 
 ### K27. The fan club feud ⭐ (M; VERMILION + SLATEPORT)
 - **Where / who:** `VermilionCity_FanClub_hns` chairman, `SlateportCity_PokemonFanClub` chairman.
@@ -357,6 +358,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Ending:** they meet halfway, on the ferry (a scene on the VERMILION port), and swap portraits.
 - **Reward:** SOOTHE BELL; SLATEPORT's scarves (Emerald's contest scarves) are given out again.
 **Hoenn end built (Dec 13, Hoenn thread):** `VAR_HOENN_FEUD` (`HOENN_FEUD_*`); SLATEPORT reads letter 1 (1→2) and letter 2, then wants your lead at max friendship and records it (3→4; `specialvar HoennFeudSameMon` checks it in VERMILION); at 6 the scarves are on offer again.
+- *Built (line 6b, Dec 13): VERMILION's chairman starts it after his own RAPIDASH talk, once you've been to SLATEPORT. At 4 he looks at your lead: another POKéMON gets "bring me the very same one", the same one leaves him speechless, and he leaves for the port. On the port's pier (19,5)/(20,5) the two chairmen swap portraits and VERMILION gives the SOOTHE BELL; then both go home.*
 - **Build:** letters are key-item-free (flags only). VERMILION is over its screen budget: everything happens indoors and on the port map.
 - **Decide / needs:** nothing.
 
@@ -374,6 +376,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Story:** COZMO goes to compare MT. MOON's rocks with METEOR FALLS'. He gets lost; find him and walk him to the CLEFAIRY square on a Monday night. Back in FALLARBOR, he's built a little display.
 - **Reward:** COMET SHARD, MOON STONE.
 **Hoenn end built (Dec 13, Hoenn thread):** after the meteorite, COZMO leaves (`FLAG_HOENN_COZMO_TRIP`; hidden, his wife says he's at MT. MOON); once `FLAG_HOENN_COZMO_HOME` is set he's back with the display and gives the COMET SHARD and MOON STONE (`FLAG_HOENN_COZMO_DONE`).
+- *Built (line 6c, Dec 13): COZMO is lost in the east pocket of MT. MOON's cave (46,28). On any other day he asks you to come back on a MONDAY night. On a MONDAY night he follows you out: a fade, and you're both by the CLEFAIRY's ring (he waits at (13,17) if you leave). Talking to him there during the dance: he watches, then heads home. HnS has no follower code for people, so "walking him" is the fade, not a follow. `HOENN_K29_KANTO_BUILT` is 1 now (the Hoenn end checked it to keep him home).*
 - **Decide / needs:** nothing.
 
 ### K30. BRENDAN & MAY in Kanto ⭐ (M)
@@ -384,6 +387,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Build:** partner doubles with BRENDAN/MAY as partners: needs their **back sprites**, which HnS has (Emerald's BRENDAN and MAY back sprites are in the tree).
 - **Decide:** **partner doubles** (default) or singles against them.
 - **Needs from you:** nothing.
+- *Built (line 6d, Dec 13): partner doubles (default). Both are in KANTO on weekends once BIRCH has given you their numbers (`FLAG_HOENN_BM_PHONE`), with no WALLACE limit: the plan's "before WALLACE" would let the story be missed, so it's dropped. MAY stands at the cape's north end (97,13) with REID and TESSA (COOLTRAINERS), BRENDAN on the DOJO mat (12,11) with KOJI (BLACK BELT) and MIKA (BATTLE GIRL). You pick three POKéMON (the EEVEE brothers' menu). New partners `PARTNER_BRENDAN_KANTO`/`PARTNER_MAY_KANTO` carry their LILYCOVE teams (SCEPTILE/MANECTRIC/ABSOL, BLAZIKEN/GLACEON/BLASTOISE), scaled with your progress like the opponents. MAY gives the DESTINY KNOT; each leaves after their battle, and each goodbye knows whether you've helped the other. BRENDAN's line: his dad calls every week to ask if he's eaten, then NORMAN gets on to ask about his training (in HnS his dad is NORMAN's neighbour, not NORMAN himself). After WALLACE they're back in LITTLEROOT, so on the weekends a tag battle is still to do they're away from LITTLEROOT (merge review): never in two places.*
 
 ### K31–K34. Small ones (S each)
 - **K31 The NUGGET BRIDGE reunion:** every SATURDAY the five bridge trainers (`Route24_hns`) line up again, back to back. The man at the end recruits for the FAN CLUB now. Weekly NUGGET. *Decide:* **SATURDAY.**

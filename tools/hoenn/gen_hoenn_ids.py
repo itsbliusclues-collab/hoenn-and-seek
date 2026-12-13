@@ -126,6 +126,11 @@ LATE_TRAINERS = [
     "TRAINER_NICOLAS_3",            # H36: the SEASHORE HOUSE tasters (DWAYNE)
     "TRAINER_MADELINE_3",           # H36: JOHANNA
     "TRAINER_NICOLAS_4",            # H36: SIMON
+    # 2.3 stories, Kanto line 6d (appended after the Hoenn lines: never sorted in)
+    "TRAINER_CRISTIN_2",            # K30: REID, at the CERULEAN CAPE (with TESSA, vs you and MAY)
+    "TRAINER_CRISTIN_3",            # K30: TESSA
+    "TRAINER_DYLAN_2",              # K30: KOJI, at SAFFRON's DOJO (with MIKA, vs you and BRENDAN)
+    "TRAINER_DYLAN_3",              # K30: MIKA
     # 2.3 stories, Hoenn line H-6
     "TRAINER_PABLO_2",              # H45: the WINSTRATES' weekly family match (VICTOR)
     "TRAINER_PABLO_3",              # H45: VICTORIA

@@ -106,8 +106,12 @@ static u16 GetDueEventCall(void)
             return HOENN_CALL_BADGE1;
     }
     // 2.0 part 17r: one of Elm's lab starters got loose. He calls after your first
-    // Johto badge (the scenes have no gate any more).
-    if (FlagGet(FLAG_BADGE01_GET) && !FlagGet(FLAG_HOENN_CALL_ELM))
+    // Johto badge (the scenes have no gate any more). Since Dec 13 (Bryan) it
+    // waits until you have his EGG and have left VIOLET, so it doesn't ring
+    // straight after his own EGG call; the second badge rings it regardless.
+    if (FlagGet(FLAG_BADGE01_GET) && !FlagGet(FLAG_HOENN_CALL_ELM)
+     && (FlagGet(FLAG_BADGE02_GET)
+      || (FlagGet(FLAG_RECEIVED_TOGEPI_EGG) && gMapHeader.regionMapSectionId != MAPSEC_VIOLET_CITY)))
         return HOENN_CALL_ELM;
     if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_HOENN_TEAMS_DOUBLE_WON) && !FlagGet(FLAG_HOENN_CALL_TEAMS))
         return HOENN_CALL_TEAMS;

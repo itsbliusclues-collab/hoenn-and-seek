@@ -1,4 +1,7 @@
 #include "global.h"
+#if IS_HNS
+#include "hoenn.h" // SPEED UP
+#endif
 #include "sprite.h"
 #include "main.h"
 #include "palette.h"
@@ -751,6 +754,10 @@ void ProcessSpriteCopyRequests(void)
 
 void RequestSpriteFrameImageCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images)
 {
+#if IS_HNS
+    if (gHoennSpeedUpPass && HoennSpeedUpReplaceSpriteCopy(index, tileNum, images))
+        return; // Hoenn & Seek: SPEED UP's extra pass replaced the copy already queued
+#endif
     if (sSpriteCopyRequestCount < MAX_SPRITE_COPY_REQUESTS)
     {
         if (!images[0].relativeFrames)
@@ -767,6 +774,35 @@ void RequestSpriteFrameImageCopy(u16 index, u16 tileNum, const struct SpriteFram
         sSpriteCopyRequestCount++;
     }
 }
+
+#if IS_HNS
+// Hoenn & Seek (SPEED UP, src/hoenn_speedup.c): during an extra pass, a frame copy
+// to tiles that already have one queued replaces it (the last frame wins, as it
+// would at VBlank), so three passes don't fill the queue.
+bool32 HoennSpeedUpReplaceSpriteCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images)
+{
+    u8 *dest = (u8 *)OBJ_VRAM0 + TILE_SIZE_4BPP * tileNum;
+    u32 i;
+
+    for (i = 0; i < sSpriteCopyRequestCount; i++)
+    {
+        if (sSpriteCopyRequests[i].dest != dest)
+            continue;
+        if (!images[0].relativeFrames)
+        {
+            sSpriteCopyRequests[i].src = images[index].data;
+            sSpriteCopyRequests[i].size = images[index].size;
+        }
+        else
+        {
+            sSpriteCopyRequests[i].src = images[0].data + images[0].size * index;
+            sSpriteCopyRequests[i].size = images[0].size;
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif
 
 void RequestSpriteCopy(const u8 *src, u8 *dest, u16 size)
 {

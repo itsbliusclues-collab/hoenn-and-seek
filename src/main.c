@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h" // Hoenn & Seek: SPEED UP
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -155,7 +156,13 @@ void AgbMainLoop(void)
         else
         {
             gLinkTransferringData = FALSE;
+#if IS_HNS
+            HoennSpeedUpFrameStart();
             UpdateLinkAndCallCallbacks();
+            HoennSpeedUpExtraPasses(UpdateLinkAndCallCallbacks); // Hoenn & Seek: SPEED UP
+#else
+            UpdateLinkAndCallCallbacks();
+#endif
 
             if (Overworld_RecvKeysFromLinkIsRunning() == TRUE)
             {

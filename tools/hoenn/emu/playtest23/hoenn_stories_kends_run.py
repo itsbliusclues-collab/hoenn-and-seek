@@ -8,7 +8,7 @@ K27: VERMILION's letter -> reply; second letter -> lead at max friendship record
 K29: COZMO leaves for MT. MOON (gone, his wife says so) -> (walked to the square) -> back,
      COMET SHARD + MOON STONE, the display.
 Screenshots + log in ~/emu/kends/."""
-import os, sys
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 from pt import Emu, map_of, resolve, talk_to
@@ -23,7 +23,7 @@ C = resolve("FLAG_HOENN_LINK_DISK", "FLAG_HOENN_LINK_TESTED", "FLAG_HOENN_LINK_B
             "FLAG_HOENN_COZMO_TRIP", "FLAG_HOENN_COZMO_HOME", "FLAG_HOENN_COZMO_DONE",
             "FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO", "FLAG_HIDE_LANETTES_HOUSE_LANETTE", "FLAG_HOENN_METEORITE_DELIVERED",
             "FLAG_RECEIVED_RED_SCARF", "VAR_SLATEPORT_FAN_CLUB_STATE",
-            "VAR_HOENN_FEUD", "VAR_HOENN_FEUD_MON_LO", "VAR_HOENN_FEUD_MON_HI")
+            "VAR_HOENN_FEUD", "VAR_HOENN_FEUD_MON_LO", "VAR_HOENN_FEUD_MON_HI", "VAR_HOENN_STORY_METEOR")
 C.update(item_ids("ITEM_DUBIOUS_DISC", "ITEM_COMET_SHARD", "ITEM_MOON_STONE"))
 FAIL = []
 
@@ -136,7 +136,8 @@ def feud():
 
 
 def cozmo():
-    s = E.poke(base(), f"{OUT}/c0p.ss", flags_on=[C["FLAG_HOENN_METEORITE_DELIVERED"]])
+    s = E.poke(base(), f"{OUT}/c0p.ss", flags_on=[C["FLAG_HOENN_METEORITE_DELIVERED"]],
+               vars_={C["VAR_HOENN_STORY_METEOR"]: 4})  # H48 settled: it comes first in COZMO's talk
     g = E.go(s, *COZMO, 1, 2, f"{OUT}/c0g.ss")
     t = E.talk(g, f"{OUT}/c0.ss", face="UP", presses=2)
     check("display before", any("handwriting" in x for x in t))
@@ -149,7 +150,7 @@ def cozmo():
             break
     # Until K29's Kanto end is built (HOENN_K29_KANTO_BUILT), COZMO stays home;
     # the rest is tested with the trip flag poked on.
-    built = "HOENN_K29_KANTO_BUILT           TRUE" in open(os.path.join(HERE, "../../../../include/constants/hoenn_events_2_3.h")).read()
+    built = re.search(r"HOENN_K29_KANTO_BUILT\s+(1|TRUE)\b", open(os.path.join(HERE, "../../../../include/constants/hoenn_events_2_3.h")).read()) is not None
     if built:
         check("trip started", E.getflag(st, C["FLAG_HOENN_COZMO_TRIP"]))
     else:

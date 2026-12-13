@@ -89,9 +89,8 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewSinjoh_hns | 15 ⚠ | 12 ⚠ | 536 | (20, 23), (20, 20) |
 | Route123 | 16 ⚠ | 7 | 496 | (17, 9), (56, 10) |
 | SlateportCity | 16 ⚠ | 5 | 312 | (23, 28), (10, 42) |
-| SlowpokeWell_B1F_hns | 14 ⚠ | 12 ⚠ | 776 ⚠ | (13, 7), (13, 7) |
 | VioletCity_hns | 16 ⚠ | 10 ⚠ | 628 | (38, 39), (37, 32) |
-| EcruteakCity_hns | 13 | 10 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
+| EcruteakCity_hns | 13 | 11 ⚠ | 820 ⚠ | (43, 38), (16, 46) |
 | UnionCave_B1F_hns | 8 | 5 | 784 ⚠ | (13, 19), (13, 24) |
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (9, 2), (9, 2) |
 | GoldenrodCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (8, 2), (8, 2) |
@@ -100,6 +99,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route117 | 15 ⚠ | 6 | 120 | (41, 7), (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | 580 | (21, 21), (25, 8) |
 | MelemeleIsle_hns | 10 | 8 | 736 ⚠ | (22, 11), (22, 11) |
+| SlowpokeWell_B1F_hns | 14 ⚠ | 9 | 728 ⚠ | (13, 7), (13, 7) |
 | FuchsiaCity_SafariZoneBeach_hns | 9 | 8 | 704 ⚠ | (17, 24), (17, 24) |
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | 224 | (16, 2), (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | 192 | (7, 11), (7, 11) |
@@ -109,7 +109,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | BattleFrontier_BattlePalaceCorridor_hns | 7 | 7 | 688 ⚠ | (6, 3), (6, 3) |
 | MtSilver_MountainSide_hns | 10 | 7 | 688 ⚠ | (21, 35), (23, 34) |
 | SeafoamIslands_1F_hns | 7 | 4 | 688 ⚠ | (17, 9), (17, 9) |
-| MtMoon_Outside_hns | 11 | 5 | 676 ⚠ | (15, 17), (30, 17) |
+| MtMoon_Outside_hns | 12 | 6 | 676 ⚠ | (15, 17), (30, 17) |
 | SafariZone_Top_Mid_hns | 7 | 6 | 672 ⚠ | (10, 17), (10, 7) |
 
 ## Busiest screens within budget (top 20 by palettes, then top 20 by tiles)
@@ -128,14 +128,14 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
+| Route25_hns | 11 | 9 | 440 | (90, 16), (90, 15) |
 | SaffronCity_hns | 11 | 9 | 548 | (24, 31), (24, 31) |
+| AzaleaTown_hns | 10 | 9 | 528 | (17, 17), (17, 17) |
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | 160 | (8, 2), (8, 2) |
-| AzaleaTown_hns | 9 | 9 | 528 | (17, 14), (17, 16) |
+| SaffronCity_FightingDojo_hns | 10 | 9 | 536 | (12, 5), (12, 5) |
 | BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | 144 | (7, 4), (7, 4) |
-| GoldenrodCity_TrainStation_hns | 9 | 9 | 240 | (11, 17), (11, 17) |
-| LakeOfRage_hns | 9 | 9 | 432 | (37, 29), (37, 29) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (9, 12), (9, 12) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |

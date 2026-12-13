@@ -144,9 +144,9 @@
       "region": "JOHTO",
       "city": {
         "map": "AzaleaTown_hns",
-        "x": 51,
-        "y": 12,
-        "facing": "down"
+        "x": 23,
+        "y": 26,
+        "facing": "up"
       },
       "gate": [
         {
@@ -186,10 +186,19 @@
                 "min": 3
               }
             ],
-            "text": "It's OFFICER JENNY, in AZALEA TOWN. KURT told me who cleared ROCKET out of the WELL. Thank you! One of them got away, though. Come see me when you're by."
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. KURT told me who cleared ROCKET out of the WELL. Thank you! One of them got away, though. I'm still on his trail."
           },
           {
-            "text": "It's OFFICER JENNY, in AZALEA TOWN. The WELL is full of TEAM ROCKET! KURT went in alone. If you come this way, help him!"
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 2
+              }
+            ],
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. KURT went down the SLOWPOKE WELL alone! I can't leave the ROCKET I'm watching. If you're nearby, please help him!"
+          },
+          {
+            "text": "It's OFFICER JENNY, in AZALEA TOWN. TEAM ROCKET is here! One's blocking the GYM, and I'm watching him. The rest are in the SLOWPOKE WELL. Be careful if you come this way."
           }
         ],
         "wait": [
@@ -201,21 +210,36 @@
               }
             ],
             "text": [
-              "You cleared ROCKET out of the WELL before I even got here! KURT can't stop talking about it.",
-              "One of them got away, though. Take on BUGSY's GYM first, then come find me. I may need you."
+              "You cleared ROCKET out of the WELL! KURT can't stop talking about it.",
+              "When the others came running out, the one at the GYM door ran with them. I caught two, but he got away.",
+              "I'm still trying to track him down. Come back to me later."
+            ]
+          },
+          {
+            "if": [
+              {
+                "var": "VAR_AZALEA_TOWN_STATE",
+                "min": 2
+              }
+            ],
+            "text": [
+              "KURT's gone down the SLOWPOKE WELL alone! ROCKET's down there, cutting off SLOWPOKETAILS.",
+              "I can't take my eyes off this one. The moment I do, he'll run and warn the rest.",
+              "Please, go after KURT!"
             ]
           },
           {
             "text": [
-              "TEAM ROCKET is cutting off SLOWPOKETAILS down in the WELL to sell them. KURT's gone after them.",
-              "I'm on my own here until backup comes. Once the WELL is clear and the GYM is safe, come find me."
+              "TEAM ROCKET's in AZALEA. This one's been blocking the GYM door all day, and I'm not letting him out of my sight.",
+              "The rest are down in the SLOWPOKE WELL, cutting off SLOWPOKETAILS. Another one is guarding the way in.",
+              "If you want to help, KURT, the BALL maker, knows that WELL better than anyone."
             ]
           }
         ],
         "brief": [
-          "You cleared out the WELL! And beat BUGSY, too. AZALEA owes you.",
-          "But one grunt got away. Travelers say a man in black on ROUTE 33 is still selling SLOWPOKETAILS.",
-          "I can't leave the WELL unguarded. Would you go and stop him?"
+          "You cleared the WELL and beat BUGSY! AZALEA owes you.",
+          "And I've found the one who got away. Travelers say a man in black on ROUTE 33 is still selling SLOWPOKETAILS.",
+          "If I walk up there in uniform, he'll be gone before I'm close. He won't run from a TRAINER. Would you go and stop him?"
         ],
         "remind": "The tail seller is on ROUTE 33, between here and UNION CAVE. Careful, he's still a ROCKET.",
         "lead": [
@@ -272,8 +296,8 @@
         }
       ],
       "texts": {
-        "call": "OFFICER JENNY here, in OLIVINE. People are paying a fortune for some “SECRETPOTION” by the beach. Come by when you can.",
-        "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. Come back once you've earned a few more BADGES, and I may have work for you.",
+        "call": "OFFICER JENNY here, in OLIVINE. People are paying a fortune for some “SECRETPOTION” by the beach. I'm trying to find out who sells it.",
+        "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. I'm still asking around the docks, and nobody's talking yet. Check back with me later.",
         "brief": [
           "{PLAYER}! Good timing. You've heard the LIGHTHOUSE's AMPHAROS is sick?",
           "Someone on ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
@@ -382,7 +406,7 @@
           {
             "text": [
               "It's OFFICER JENNY. I'm watching the RADIO TOWER from down here. That grunt in OLIVINE said “a radio thing”.",
-              "Nothing yet. If ROCKET makes a move on GOLDENROD, I'll be the first to know. Keep earning those BADGES."
+              "Nothing yet. If ROCKET makes a move on GOLDENROD, I'll be the first to know."
             ]
           }
         ],
@@ -451,7 +475,7 @@
       ],
       "texts": {
         "call": "OFFICER JENNY, in BLACKTHORN. Brr! CLAIR says the ICE PATH thief isn't ROCKET at all. Come see me when you're up here.",
-        "wait": "It's OFFICER JENNY. The ICE PATH is closed to anyone without the right BADGES. Come back once you can get through it.",
+        "wait": "It's OFFICER JENNY. The ICE PATH's thief only comes out on the coldest nights, and I haven't seen a sign of it yet. Check back with me later.",
         "brief": [
           "{PLAYER}! Things keep vanishing off the ICE PATH's ice, but only at night. I thought it was ROCKET's leftovers.",
           "CLAIR thinks it's a POKéMON. Claws, not boots, she says. Would you go and see, some night?",
@@ -805,10 +829,10 @@
         }
       ],
       "texts": {
-        "call": "OFFICER JENNY, in CELADON. Somebody's trying the GAME CORNER's back door at night. Come by when you've a few KANTO BADGES.",
+        "call": "OFFICER JENNY, in CELADON. Somebody's trying the GAME CORNER's back door at night. Come by when you're in town.",
         "wait": [
-          "You're new to KANTO, aren't you? This one's rough.",
-          "Come back with a few more KANTO BADGES."
+          "Somebody's been trying the GAME CORNER's back door at night, but never two nights running.",
+          "I'm still going through the staff's statements. Check back with me later."
         ],
         "brief": [
           "The GAME CORNER was ROCKET's front three years ago, with their hideout right under it. Sealed tight now.",
@@ -867,10 +891,10 @@
         }
       ],
       "texts": {
-        "call": "It's OFFICER JENNY, in LAVENDER. People say their shadows grin at them at night. Come by once you've a few more BADGES.",
+        "call": "It's OFFICER JENNY, in LAVENDER. People say their shadows grin at them at night. Come by when you're in town.",
         "wait": [
           "LAVENDER's a quiet town. Something here isn't, at night.",
-          "Come back with a couple more KANTO BADGES. This one needs a steady TRAINER."
+          "I'm sitting up with the families who've seen it. Once I know where it starts, I'll need you."
         ],
         "brief": [
           "People here say their shadows grin at them at night. I came thinking ROCKET was spooking the town again.",
@@ -930,10 +954,10 @@
         }
       ],
       "texts": {
-        "call": "OFFICER JENNY. I'm in VIRIDIAN, outside the GYM. Everyone ROCKET has left is gathering here. Come when you can walk into that GYM.",
+        "call": "OFFICER JENNY. I'm in VIRIDIAN, outside the GYM. Everyone ROCKET has left is gathering here. I'm keeping count.",
         "wait": [
           "ROCKET's old boss ran this GYM. Everyone they've got left is drifting back here.",
-          "Come back once you've earned the right to walk in. Seven KANTO BADGES."
+          "I'm counting who comes and goes. Once they're all here, I'll need you. Check back with me later."
         ],
         "brief": [
           "The GYM's leader was ROCKET's boss once. Everyone ROCKET has left in KANTO is gathering at his door tonight.",
@@ -1043,7 +1067,7 @@
       ],
       "texts": {
         "call": "It's OFFICER JENNY! I'm in DEWFORD now. Somebody squashes the kids' sandcastles every night. This town needs us!",
-        "wait": "It's OFFICER JENNY! DEWFORD's kids are upset, but I need a partner who knows HOENN. Come back once you've earned two HOENN BADGES!",
+        "wait": "It's OFFICER JENNY! DEWFORD's kids are upset, and I still don't know when the castles get squashed. Give me a little time to watch the beach!",
         "brief": [
           "{PLAYER}! Every morning, the sandcastles on DEWFORD's beach are flat. Squashed right in the middle, like a giant hand!",
           "The kids are heartbroken. Someone was seen on ROUTE 106's beach at dawn. Could you go and ask around?"
@@ -1100,7 +1124,7 @@
       ],
       "texts": {
         "call": "OFFICER JENNY, in MAUVILLE! Things vanish off the MART's shelves with nobody in the shop. I stayed up all night and saw nothing!",
-        "wait": "It's OFFICER JENNY. I'm staking out the MART, but it's slow going. Come back once you've earned three HOENN BADGES!",
+        "wait": "It's OFFICER JENNY. I'm staking out the MART, but it's slow going. Nothing yet! Check back with me later.",
         "brief": [
           "{PLAYER}! POKéBLOCKS, BERRIES, a whole box of LAVA COOKIES… all gone from the MART, and nobody was inside!",
           "But there's a trail of crumbs heading east, toward ROUTE 118. Would you follow it? I'll keep an eye on the shelves."
@@ -1157,7 +1181,7 @@
       ],
       "texts": {
         "call": "It's OFFICER JENNY, up in FORTREE! A boy here won't leave his treehouse. He says a white POKéMON on ROUTE 120 brings disasters!",
-        "wait": "OFFICER JENNY here! FORTREE's so pretty. The trees! But ROUTE 120 is rough for a rookie. Come back with five HOENN BADGES.",
+        "wait": "OFFICER JENNY here! FORTREE's so pretty. The trees! I'm still trying to get the boy in the treehouse to talk to me. Come back later?",
         "brief": [
           "{PLAYER}! People say a white POKéMON with a black horn stands on ROUTE 120's ridge, and then something bad happens.",
           "A little boy here is too scared to go outside. I don't do scared. Or rumors.",
@@ -1216,7 +1240,7 @@
       ],
       "texts": {
         "call": "OFFICER JENNY, in PACIFIDLOG! The rafts rock all night, and there's a low rumble from the west. Is that… snoring?",
-        "wait": "OFFICER JENNY! PACIFIDLOG floats, did you know? The rocking keeps everyone up. Come back with seven HOENN BADGES and help me listen.",
+        "wait": "OFFICER JENNY! PACIFIDLOG floats, did you know? The rocking keeps everyone up. I'm still working out where that rumble comes from. Come back later and help me listen!",
         "brief": [
           "{PLAYER}! Every night the rafts rock, and there's a deep rumble from the west. Brrrrr… Brrrrr…",
           "The old folks say the sea is snoring. The sea doesn't snore. Something IN the sea does.",

@@ -1376,6 +1376,20 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 6a: the blackout bet (Dec 13; `2.3-stories/kanto.md` K28)
 
 - [ ] **The blackout bet (K28):** after WATTSON's lights are back (H39), see LT. SURGE at the VERMILION docks on a weekend: he and WATTSON have a bet. Check NEW MAUVILLE's generator (a cracked coil), talk to WATTSON in his GYM on a weekday (he sends you to SURGE's generator), check the POWER PLANT's generator in the back room (a worn belt), back to SURGE (a spare coil, secretly), fit it at NEW MAUVILLE, WATTSON (a belt, secretly), fit it at the POWER PLANT, then SURGE: both cities went dark the same night, ELECTIRIZER. Check the journal at each step, and that each leader's normal lines come back after.
+
+## 2.3 stories, Kanto line 6b: BILL & LANETTE, the fan club feud (Dec 13; `2.3-stories/kanto.md` K26, K27)
+
+- [ ] **BILL & LANETTE's link (K26):** after the MAGNET TRAIN's PORYGON (K13), talk to BILL in GOLDENROD: he gives you a link disk for LANETTE. LANETTE's test traps a DITTO halfway. BILL's PC (top-left corner of his house) holds his half: a wild DITTO. Then LANETTE's PC holds hers. Back at BILL: the LINKED wallpaper shows in the PC's JOHTO-KANTO list. Check the journal at each step.
+- [ ] **The fan club feud (K27):** after you've been to SLATEPORT, VERMILION's FAN CLUB chairman (once he's told his RAPIDASH story) gives you a letter for SLATEPORT's chairman. Carry the reply back, then the second letter. SLATEPORT's chairman wants a lead at max friendship. Show VERMILION's chairman a different lead first (he asks for the same one), then the same one: he heads for the port. On VERMILION's port pier both chairmen swap portraits and give a SOOTHE BELL; SLATEPORT's scarves are on offer again. Check the journal at each step, and that VERMILION's chairman is back in his club afterwards.
+
+## 2.3 stories, Kanto line 6d: BRENDAN & MAY in KANTO (Dec 13; `2.3-stories/kanto.md` K30)
+
+- [ ] **BRENDAN & MAY in KANTO (K30):** after BIRCH gives you their numbers, on a SATURDAY or SUNDAY: MAY at the north end of the CERULEAN CAPE (with two COOLTRAINERS), BRENDAN on SAFFRON DOJO's mat (with a BLACK BELT and a BATTLE GIRL). Weekdays: neither is there. Say NO once, then YES: pick three POKéMON, tag battle. Are the partners' levels right for where you are? MAY gives a DESTINY KNOT (full bag: she keeps it for your next talk). Each leaves after their battle; their goodbye mentions the other. Check the journal (KANTO page) after each step. During the SUICUNE chase on the cape, does the scene look crowded?
+- [ ] **…and not in LITTLEROOT at the same time:** after WALLACE (MAY's call), with a KANTO tag battle still to do, BRENDAN & MAY are outside LITTLEROOT (or at home, once beaten) on weekdays only; on a SATURDAY or SUNDAY LITTLEROOT is empty and they're in KANTO.
+
+## 2.3 stories, Kanto line 6c: COZMO in MT. MOON (Dec 13; `2.3-stories/kanto.md` K29)
+
+- [ ] **COZMO's moon rock (K29):** after the METEORITE is delivered, talk to COZMO in FALLARBOR: he leaves for MT. MOON (his wife says so). In MT. MOON's cave (the east pocket) he's lost: on a weekday he asks you to come back on a MONDAY night. On a MONDAY night he follows you out to the CLEFAIRY's square; talk to him there while they dance. Then FALLARBOR: his display, a COMET SHARD and a MOON STONE. Check the journal at each step.
 ## 2.3 stories, Hoenn line 1: LITTLEROOT to PETALBURG WOODS (Dec 12; `2.3-stories/hoenn.md` H24, H25, H26, H28, H29)
 
 - [ ] **BIRCH's lost pages (H24):** after MUDKIP, BIRCH asks you to look for six pages of his notes: two on ROUTE 101, two on ROUTE 102, two on ROUTE 103 (nothing shows on the ground: press A on the spot; a page before he asks does nothing; check they're findable from the journal's hint). Bring them all back: MACHO BRACE.
@@ -1420,6 +1434,23 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The PONYTA DOLL lands in the PC and can go on a mat in your base.
 - [ ] The bard's song plays once on HOENN SOUND (POKéGEAR radio, outside Johto) after he sings it.
 
+## SPEED UP (Dec 13, Bryan: OPTIONS → SPEED UP, L in the field)
+- [ ] Set x2 and x3 in OPTIONS: walking, surfing, biking, battles, menus and text all run faster; music and cries stay normal.
+- [ ] L in the field switches it off (a click) and on (a chime); it stays as you left it after saving and loading. In L=A mode, L stays A.
+- [ ] Watch for flicker or one-frame glitches in busy places (GOLDENROD, SAFFRON, PANGEA) and in battle animations; these are the risky spots.
+- [ ] One press still does one thing at x3 (text pages, menu cursors, the battle menu).
+- [ ] It's off by itself in the Bug-Catching Contest, TRAINER HILL and the CYCLING ROAD time trial, and during the credits.
+
+## Open report: the screen stays darker after a fade (Dec 13, Bryan; not reproduced)
+- [ ] **Watch for it again.** Bryan's report: at night, with SPEED UP on (x2 or x3), on a new save, the screen went darker after the black fade when OFFICER JENNY's SENTRET went back to town (ROUTE 30), and was back to normal after walking onto another map. In the emulator (mGBA harness) the SENTRET lead at night with SPEED UP off, x2 and x3 ends with exactly the palettes of a fresh load of ROUTE 30, and walking in from CHERRYGROVE gives the same palettes too, so it isn't reproduced. The last two plain same-map fades on outdoor maps (every JENNY lead ending, ROUTE 120's DEVON tester) were switched to `fadescreenswapbuffers` anyway (#329). If it happens again, note the event, the time, the weather and SPEED UP, and take a screenshot before the fade and after; then check whether it also happens with SPEED UP off (L in the field).
+
+## ELM's escapee call (Dec 13, Bryan)
+- [ ] After your first badge, ELM's "one of my lab's POKéMON got out" call no longer rings right after his EGG call: it waits until you have his EGG from VIOLET's POKéMON CENTER and have left VIOLET (or until your second badge). Emulator-checked (`playtest23/elm_escapee_call_run.py`); check it feels right in a real run.
+- [ ] Once he's called, the escapee's journal row (CHIKORITA's meadow for a CYNDAQUIL starter, the tower's embers for a TOTODILE starter, the lake's cove for a CHIKORITA starter) shows on the JOHTO page with what he said, even if no one has told you the rumor yet. Saves where the call already rang get the row on their own.
+
+## SILVER on VERMILION's pier (Dec 13, Bryan)
+- [ ] On your first trip to KANTO, stepping off the S.S. AQUA onto VERMILION's pier: SILVER (with his starter) is at the west end of the crossbar, notices you, walks over, talks (no battle) and leaves up the pier. Emulator-checked from all three pier columns (`playtest23/silver_port_run.py`); check the timing and the lines feel right in a real run.
+- [ ] At MT. MOON afterwards, his opening line picks up from the port ("At the port, I told you I'd find my answer.").
 ## 2.3 stories, Hoenn line 6 (Dec 13; `2.3-stories/hoenn.md` H43, H45, H46)
 - [ ] ROUTE 117 on a FRIDAY night: do the dancers over the pond read as a light show? (Two of them stand on water tiles.)
 - [ ] The WINSTRATES' weekly match: four teams of three at the progress ladder; too easy or too hard back to back?
