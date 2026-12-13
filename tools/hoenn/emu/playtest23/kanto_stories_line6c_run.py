@@ -16,7 +16,7 @@ E = Emu("pt.gba", "pt.elf")
 C = resolve("FLAG_HOENN_METEORITE_DELIVERED", "FLAG_HOENN_COZMO_GAVE_METEORITE", "FLAG_HOENN_COZMO_TRIP",
             "FLAG_HOENN_COZMO_FOUND", "FLAG_HOENN_COZMO_LEADING", "FLAG_HOENN_COZMO_HOME", "FLAG_HOENN_COZMO_DONE",
             "FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO", "FLAG_HOENN_HIDE_COZMO_CAVE", "FLAG_HOENN_HIDE_COZMO_SQUARE",
-            "FLAG_HIDE_MTMOON_SILVER", "VAR_PEWTER_CITY_STATE")
+            "FLAG_HIDE_MTMOON_SILVER", "VAR_PEWTER_CITY_STATE", "VAR_HOENN_STORY_METEOR")
 C.update(item_ids("ITEM_COMET_SHARD", "ITEM_MOON_STONE"))
 FAIL = []
 
@@ -46,7 +46,8 @@ def talk_at(state, mapname, x, y, face, name, presses=10):
 s = E.start_clock(E.menu("pt/base.ss", f"{OUT}/_0.ss"), f"{OUT}/_1.ss")
 s = E.set_weekday(E.set_hour(s, f"{OUT}/_2.ss", 12), f"{OUT}/_3.ss", "WED")
 s = E.poke(s, f"{OUT}/_4.ss", flags_on=[C["FLAG_HOENN_METEORITE_DELIVERED"], C["FLAG_HOENN_COZMO_GAVE_METEORITE"], C["FLAG_HIDE_MTMOON_SILVER"]],
-           flags_off=[C["FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO"]], vars_={C["VAR_PEWTER_CITY_STATE"]: 2})  # SILVER's MT. MOON battle done
+           flags_off=[C["FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO"]], vars_={C["VAR_PEWTER_CITY_STATE"]: 2,  # SILVER's MT. MOON battle done
+                  C["VAR_HOENN_STORY_METEOR"]: 4})  # H48 (the stolen meteorite) settled: it comes first in COZMO's talk
 
 s, t = talk_at(s, "FallarborTown_CozmosHouse", 6, 5, "UP", "cozmo_off", presses=14)
 check("COZMO leaves for MT. MOON (Hoenn end)", E.getflag(s, C["FLAG_HOENN_COZMO_TRIP"]))
