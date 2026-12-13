@@ -603,4 +603,33 @@
 // The crevice into the oasis: General's desert-ruins doorway (MB_NON_ANIMATED_DOOR).
 #define HOENN_METATILE_OASIS_CREVICE    0x0A7
 
+// H47, the glassblower's orders (Hoenn line 8): once a week the ROUTE 113
+// glassblower has a flute to deliver; the five customers take turns (the next
+// one is VAR_HOENN_GLASS_DONE % 5). He pays 100 ash a delivery and gives a
+// GLASS ORNAMENT after the fifth.
+#define FLAG_HOENN_WEEKLY_GLASS_ORDER   (HOENN_23_HOENN_WEEKLY + 0x03) // this week's order is taken
+#define VAR_HOENN_GLASS_ORDER           (HOENN_23_HOENN_VARS + 0x09)   // 0 none, 1-5 carrying that customer's flute, HOENN_GLASS_DELIVERED
+#define VAR_HOENN_GLASS_DONE            (HOENN_23_HOENN_VARS + 0x0A)   // deliveries paid for
+#define FLAG_HOENN_GLASS_ORNAMENT       (HOENN_23_HOENN_FLAGS + 0x67)  // the fifth delivery's GLASS ORNAMENT is given
+#define HOENN_GLASS_DELIVERED           0x10                            // delivered, not yet paid
+#define HOENN_GLASS_CUSTOMERS           5
+
+// H48, the meteorite thief (Hoenn line 8): COZMO's new meteorite goes missing,
+// FALLARBOR blames MAGMA, and a SOLROCK has it in METEOR FALLS (the hidden
+// MAGMA grunt object at (14,21), turned into the SOLROCK).
+#define VAR_HOENN_STORY_METEOR          (HOENN_23_HOENN_VARS + 0x0B)
+#define HOENN_METEOR_MISSING            1 // COZMO told you; the SOLROCK is in METEOR FALLS
+#define HOENN_METEOR_TAKEN              2 // you took it back from the SOLROCK
+#define HOENN_METEOR_LEFT               3 // you left it with the SOLROCK
+#define HOENN_METEOR_DONE_TAKEN         4 // COZMO paid; the meteorite is back in his house
+#define HOENN_METEOR_DONE_LEFT          5 // COZMO paid; the SOLROCK keeps it
+#define FLAG_HOENN_HIDE_METEOR_SOLROCK  (HOENN_23_HOENN_FLAGS + 0x68)
+
+// H49, ROXANNE's field trip (Hoenn line 8): on her ROUTE 114 weekends she sends
+// you to METEOR FALLS for three kinds of rock; her student waits there.
+#define FLAG_HOENN_TRIP_TOLD            (HOENN_23_HOENN_FLAGS + 0x69)
+#define FLAG_HOENN_TRIP_ROCK_1          (HOENN_23_HOENN_FLAGS + 0x6A) // +0..+2: the crater stone, the smooth pebble, the crystal
+#define FLAG_HOENN_TRIP_DONE            (HOENN_23_HOENN_FLAGS + 0x6D) // HARD STONE and SMOOTH ROCK given
+#define FLAG_HOENN_HIDE_TRIP_STUDENT    (HOENN_23_HOENN_FLAGS + 0x6E)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

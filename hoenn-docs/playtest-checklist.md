@@ -1430,3 +1430,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] ROUTE 111 on a morning: follow the NUMEL from the rest stop through the sandstorm with GO-GOGGLES; is the pace easy to keep up with?
 - [ ] The oasis: does the crack in the cliff read as a way in, and the oasis as hidden and quiet? Its wild table (rare TRAPINCH, CACTURNE at night).
 - [ ] Walking out of the oasis puts you beside the crack, not inside the cliff.
+
+## 2.3 stories, Hoenn line 8 (Dec 13; `2.3-stories/hoenn.md` H47–H49)
+- [ ] The glassblower's orders over a few real weeks: is one order a week and 100 ash a delivery worth the trip? Do the five customers' thank-you lines fit them?
+- [ ] COZMO's meteorite: does the story start at the right time (first talk after the SPACE CENTER delivery)? Read both endings (take it, leave it).
+- [ ] METEOR FALLS 1F: is the crater stone sign easy to find? The crater is walkable, so you have to face it from beside it.
+- [ ] ROXANNE's field trip: her student is only there on her weekends; is that clear from her lines?

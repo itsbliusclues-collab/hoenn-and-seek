@@ -49,6 +49,8 @@ MossdeepCity_EventScript_Girl::
 	end
 
 MossdeepCity_EventScript_Woman::
+	setvar VAR_0x8004, 5
+	call HoennSeek_EventScript_GlassDelivery @ 2.3 H47
 	msgbox MossdeepCity_Text_SpecialSpaceCenterRock, MSGBOX_NPC
 	end
 

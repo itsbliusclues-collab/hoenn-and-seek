@@ -329,6 +329,7 @@
       "beaten": "FLAG_HOENN_STAMP_GYM_1", "guide": "RustboroCity_Gym_EventScript_GymGuide", "dojo": null, "cameo": null,
       "rematch": {"if_set": "FLAG_HOENN_STAMP_WALLACE", "script": "HoennSeek_EventScript_RematchRoxanne"},
       "spot": {"map": "Route114", "x": 28, "y": 9, "facing": "DOWN", "elevation": 3},
+      "chain": "HoennSeek_EventScript_RoxanneFieldTrip",
       "line": [
         "Oh! Hello, {PLAYER}. I'm on a field trip of my own today.",
         "On weekends I visit the FOSSIL MANIAC here on ROUTE 114. He has dug up more than any textbook shows!",

@@ -12,6 +12,8 @@ FortreeCity_OnResume:
 	end
 
 FortreeCity_EventScript_Man::
+	setvar VAR_0x8004, 4
+	call HoennSeek_EventScript_GlassDelivery @ 2.3 H47
 	msgbox FortreeCity_Text_SawGiganticPokemonInSky, MSGBOX_NPC
 	end
 

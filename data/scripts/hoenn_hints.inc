@@ -1764,6 +1764,18 @@ HoennSeek_Text_Hint_LineStoryCableCar::
 HoennSeek_Text_Hint_LineStoryNumelCaravan::
 	.string "NUMEL cross the desert every\nmorning on their way to water. One\lalways lags behind.\pIf you follow it, they say it\nknows a way through the cliffs to\lthe south.$"
 
+HoennSeek_Text_Hint_LineStoryGlassOrders::
+	.string "My boss's glass flutes go all over\nHOENN. Somebody has to carry them!\pIf you have a SOOT SACK, ask him\nfor an order. He pays in ash.$"
+
+HoennSeek_Text_Hint_LineStoryMeteorBlame::
+	.string "PROF. COZMO's new meteorite went\nmissing. It must be TEAM\lMAGMA again!\pThey say they do research now.\nHmph. Research into what, I'd like\lto know.$"
+
+HoennSeek_Text_Hint_LineStoryMeteorMagma::
+	.string "A stolen meteorite? It wasn't us.\nBut last night a SOLROCK floated\lpast the camp.\pIt was carrying something warm and\nglowing, toward METEOR FALLS.$"
+
+HoennSeek_Text_Hint_LineStoryRoxanneTrip::
+	.string "On weekends ROXANNE takes her rock\nclub out to ROUTE 114.\pShe wants rock samples from METEOR\nFALLS. The craters there come\lfrom space!$"
+
 HoennSeek_Text_Hint_LineStoryBardSong::
 	.string "An old bard has been moping\naround here.\pHe says he needs words from six\ntowns for a new song. Their\lwelcome signs, I think?$"
 

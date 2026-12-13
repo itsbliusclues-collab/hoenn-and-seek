@@ -337,6 +337,19 @@ void HoennUpdateStoriesHoenn(void)
     FlagSetTo(FLAG_HOENN_HIDE_CABLE_TOP, !HoennIsCableCarClosed() || FlagGet(FLAG_HOENN_CABLE_LEADING)
                                          || FlagGet(FLAG_HOENN_CABLE_DONE));
     FlagSetTo(FLAG_HOENN_HIDE_CABLE_BOTTOM, !FlagGet(FLAG_HOENN_CABLE_LEADING) || FlagGet(FLAG_HOENN_CABLE_DONE));
+
+    // H48: the SOLROCK sits by METEOR FALLS' crater with COZMO's meteorite
+    // while it's missing, and for good if you left it the meteorite.
+    {
+        u16 meteor = VarGet(VAR_HOENN_STORY_METEOR);
+        FlagSetTo(FLAG_HOENN_HIDE_METEOR_SOLROCK, meteor != HOENN_METEOR_MISSING && meteor != HOENN_METEOR_LEFT
+                                                  && meteor != HOENN_METEOR_DONE_LEFT);
+    }
+
+    // H49: ROXANNE's student waits in METEOR FALLS while ROXANNE is at her
+    // weekend spot (so on weekends only), until the three rocks are found.
+    FlagSetTo(FLAG_HOENN_HIDE_TRIP_STUDENT, !FlagGet(FLAG_HOENN_TRIP_TOLD) || FlagGet(FLAG_HOENN_TRIP_DONE)
+                                            || FlagGet(FLAG_HOENN_WEEKEND_SPOT_ROXANNE));
 }
 
 // ---- Specials ---------------------------------------------------------------

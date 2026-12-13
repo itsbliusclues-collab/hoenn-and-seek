@@ -72,6 +72,7 @@ HoennSeek_EventScript_CozmoRemind::
 	release
 	end
 HoennSeek_EventScript_CozmoThanks::
+	call HoennSeek_EventScript_CozmoMeteor @ 2.3 H48
 	call HoennSeek_EventScript_CozmoMoonRock @ 2.3 K29
 	msgbox HoennSeek_Text_CozmoThanks, MSGBOX_DEFAULT
 	release

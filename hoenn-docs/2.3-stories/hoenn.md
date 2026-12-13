@@ -322,6 +322,8 @@ From *Fight for the Meteorite*: COZMO's new meteorite goes missing; people blame
 ### H49. ROXANNE's field trip (S)
 On her ROUTE 114 weekend, ROXANNE takes students to METEOR FALLS. Help them find three kinds of rock (three bg events). **Reward:** HARD STONE, SMOOTH ROCK.
 
+**Built (Hoenn 8):** H47: with the SOOT SACK, the glassblower has one order a week; the five customers take turns (LILYCOVE's woman by the DEPT. STORE, WHITE FLUTE; FALLARBOR's girl, BLUE; VERDANTURF's twin, YELLOW; FORTREE's man, RED; MOSSDEEP's woman by the SPACE CENTER rock, BLACK). The flute isn't an item: the order is a var. Each delivery pays 100 ash into the SOOT SACK; the fifth also gives a GLASS ORNAMENT. Hint: the workshop's boy. H48: starts on your first talk with COZMO after the meteorite reached the SPACE CENTER. FALLARBOR's expert blames MAGMA; MAGMA's camp scientist on MT. CHIMNEY saw a SOLROCK float toward METEOR FALLS. The SOLROCK sits by the crater in METEOR FALLS 1F (14,21). Take the meteorite (the SOLROCK floats off) or leave it (it stays there for good); COZMO gives TM121 and a COMET SHARD either way. H49: ROXANNE asks at her ROUTE 114 weekend spot; her student waits by the crater on her weekends; the three rocks are signs on the crater (12,21), a boulder by the falls (3,22) and a pillar (9,24). Reward HARD STONE and SMOOTH ROCK. Hint: RUSTBORO school's lass.
+
 (COZMO's moon rock is K29; LANETTE's link is K26.)
 
 ---

@@ -3175,3 +3175,66 @@ HoennSeek_Text_JournalNumelCaravanFoundText::
 HoennSeek_Text_JournalNumelCaravanWhen::
 	.string "Mornings: the NUMEL waits in ROUTE\n111's desert.$"
 
+HoennSeek_Text_JournalGlassOrdersHint::
+	.string "Fragile cargo?$"
+
+HoennSeek_Text_JournalGlassOrdersTitle::
+	.string "Glass orders$"
+
+HoennSeek_Text_JournalGlassOrdersRumor::
+	.string "ROUTE 113's glassblower sends his\nflutes all over HOENN, and he\lneeds someone to carry them.$"
+
+HoennSeek_Text_JournalGlassOrdersFoundText::
+	.string "I carried a flute to each of the\nglassblower's five customers. He\lgave me a GLASS ORNAMENT, and he\lstill has an order for me\levery week.$"
+
+HoennSeek_Text_JournalGlassOrdersStep1::
+	.string "I'm carrying the glassblower's\norders to his five customers. He\lhas a new one each week.$"
+
+HoennSeek_Text_JournalGlassOrdersStep2::
+	.string "I'm carrying a flute for the\nglassblower. His order slip says\lwhich town it's for.$"
+
+HoennSeek_Text_JournalGlassOrdersStep3::
+	.string "The flute is delivered. The\nglassblower on ROUTE 113 owes\lme ash.$"
+
+HoennSeek_Text_JournalMeteorThiefHint::
+	.string "A missing rock?$"
+
+HoennSeek_Text_JournalMeteorThiefTitle::
+	.string "Meteorite thief$"
+
+HoennSeek_Text_JournalMeteorThiefRumor::
+	.string "PROF. COZMO's new meteorite\nvanished from his shelf. FALLARBOR\lblames TEAM MAGMA.$"
+
+HoennSeek_Text_JournalMeteorThiefFoundText::
+	.string "A SOLROCK had taken COZMO's\nmeteorite to METEOR FALLS. COZMO\lgave me TM121 and a COMET SHARD.$"
+
+HoennSeek_Text_JournalMeteorThiefStep1::
+	.string "PROF. COZMO's new meteorite is\ngone. TEAM MAGMA's camp on MT.\lCHIMNEY might know where it went.$"
+
+HoennSeek_Text_JournalMeteorThiefStep2::
+	.string "A SOLROCK in METEOR FALLS had the\nmeteorite. I'm taking it back to\lCOZMO in FALLARBOR.$"
+
+HoennSeek_Text_JournalMeteorThiefStep3::
+	.string "I left the meteorite with the\nSOLROCK in METEOR FALLS. I should\ltell COZMO.$"
+
+HoennSeek_Text_JournalRoxanneTripHint::
+	.string "Rock samples?$"
+
+HoennSeek_Text_JournalRoxanneTripTitle::
+	.string "The field trip$"
+
+HoennSeek_Text_JournalRoxanneTripRumor::
+	.string "On weekends ROXANNE takes her rock\nclub to ROUTE 114, and she wants\lsamples from METEOR FALLS.$"
+
+HoennSeek_Text_JournalRoxanneTripFoundText::
+	.string "I found ROXANNE's class a crater\nstone, a smooth pebble and a\lcrystal in METEOR FALLS. She gave\lme a HARD STONE and a SMOOTH ROCK.$"
+
+HoennSeek_Text_JournalRoxanneTripWhen::
+	.string "Weekends: ROXANNE is on ROUTE 114.$"
+
+HoennSeek_Text_JournalRoxanneTripStep1::
+	.string "ROXANNE wants three rock samples\nfrom METEOR FALLS 1F. Still to\lfind: {STR_VAR_3}.$"
+
+HoennSeek_Text_JournalRoxanneTripStep2::
+	.string "I have all three samples. ROXANNE\nwaits on ROUTE 114 on weekends.$"
+
