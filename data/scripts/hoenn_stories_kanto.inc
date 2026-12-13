@@ -5597,6 +5597,271 @@ HoennSeek_Text_KogaTunnelHigh:
 	.string "A dark tunnel high up in the rock.\n"
 	.string "There's no way up.$"
 
+@ ---------------------------------------------------------------- K28
+@ The blackout bet. Once WATTSON's lights are back (FLAG_HOENN_LIGHTS_DONE, the
+@ Hoenn thread's H39), LT. SURGE (weekend spot, VERMILION's port) and WATTSON
+@ bet whose city keeps its lights on longer. Each sends you to look at the
+@ other's generator, then each quietly sends you to fix it ("not like THAT"),
+@ and in the end both cities go dark for an hour on the same night: they both
+@ lose on purpose. Hooks: SURGE's weekend "chain", one call in WATTSON's talk
+@ (after the H39 call), one call in NEW MAUVILLE's generator, two bg events on
+@ the POWER PLANT's generator. VAR_HOENN_STORY_BET (spare var +2).
+
+@ SURGE's weekend spot. VAR_RESULT FALSE: not his turn, his usual line follows.
+HoennSeek_EventScript_SurgeBet::
+	goto_if_unset FLAG_HOENN_LIGHTS_DONE, HoennSeek_EventScript_BetNone
+	switch VAR_HOENN_STORY_BET
+	case 0, HoennSeek_EventScript_SurgeBetStart
+	case HOENN_BET_TOLD, HoennSeek_EventScript_SurgeBetWaiting
+	case HOENN_BET_SPIED, HoennSeek_EventScript_SurgeBetWaiting
+	case HOENN_BET_WATTSON, HoennSeek_EventScript_SurgeBetWaiting
+	case HOENN_BET_PLANT, HoennSeek_EventScript_SurgeBetCoil
+	case HOENN_BET_COIL, HoennSeek_EventScript_SurgeBetCoilAgain
+	case HOENN_BET_FIXED_PP, HoennSeek_EventScript_SurgeBetEnd
+	case HOENN_BET_DONE, HoennSeek_EventScript_BetNone
+	msgbox HoennSeek_Text_SurgeBetMid, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_BetNone:
+	setvar VAR_RESULT, FALSE
+	return
+HoennSeek_EventScript_SurgeBetStart:
+	msgbox HoennSeek_Text_SurgeBetStart, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_TOLD
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetWaiting:
+	msgbox HoennSeek_Text_SurgeBetWaiting, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetCoil:
+	msgbox HoennSeek_Text_SurgeBetCoil, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_COIL
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetCoilAgain:
+	msgbox HoennSeek_Text_SurgeBetCoilAgain, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetEnd:
+	msgbox HoennSeek_Text_SurgeBetEnd, MSGBOX_DEFAULT
+	giveitem ITEM_ELECTIRIZER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SurgeBetBagFull
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_DONE
+	setflag FLAG_HOENN_BET_DONE
+	msgbox HoennSeek_Text_SurgeBetAfter, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_SurgeBetBagFull:
+	msgbox HoennSeek_Text_SurgeBetBagFull, MSGBOX_DEFAULT
+HoennSeek_EventScript_BetRelease:
+	release
+	end
+
+@ WATTSON, after the H39 call (which returns silently once its story is done).
+@ Returns to his own talk when the bet has nothing to say.
+HoennSeek_EventScript_WattsonBet::
+	goto_if_unset FLAG_HOENN_LIGHTS_DONE, HoennSeek_EventScript_WattsonBetReturn
+	switch VAR_HOENN_STORY_BET
+	case HOENN_BET_TOLD, HoennSeek_EventScript_WattsonBetTold
+	case HOENN_BET_SPIED, HoennSeek_EventScript_WattsonBetSpied
+	case HOENN_BET_WATTSON, HoennSeek_EventScript_WattsonBetWaiting
+	case HOENN_BET_PLANT, HoennSeek_EventScript_WattsonBetWaiting
+	case HOENN_BET_COIL, HoennSeek_EventScript_WattsonBetWaiting
+	case HOENN_BET_FIXED_NM, HoennSeek_EventScript_WattsonBetBelt
+	case HOENN_BET_BELT, HoennSeek_EventScript_WattsonBetBeltAgain
+	case HOENN_BET_FIXED_PP, HoennSeek_EventScript_WattsonBetBeltAgain
+	case HOENN_BET_DONE, HoennSeek_EventScript_WattsonBetDone
+HoennSeek_EventScript_WattsonBetReturn:
+	return
+HoennSeek_EventScript_WattsonBetTold:
+	msgbox HoennSeek_Text_WattsonBetTold, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetSpied:
+	msgbox HoennSeek_Text_WattsonBetSpied, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_WATTSON
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetWaiting:
+	msgbox HoennSeek_Text_WattsonBetWaiting, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetBelt:
+	msgbox HoennSeek_Text_WattsonBetBelt, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_BELT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetBeltAgain:
+	msgbox HoennSeek_Text_WattsonBetBeltAgain, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+HoennSeek_EventScript_WattsonBetDone:
+	msgbox HoennSeek_Text_WattsonBetDone, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_BetRelease
+
+@ NEW MAUVILLE's generator (Emerald's bg events). Returns when there's nothing to do.
+HoennSeek_EventScript_BetMauvilleGenerator::
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_TOLD, HoennSeek_EventScript_BetMauvilleSpy
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_COIL, HoennSeek_EventScript_BetMauvilleFix
+	return
+HoennSeek_EventScript_BetMauvilleSpy:
+	msgbox HoennSeek_Text_BetMauvilleSpy, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_SPIED
+	releaseall
+	end
+HoennSeek_EventScript_BetMauvilleFix:
+	msgbox HoennSeek_Text_BetFitCoil, MSGBOX_DEFAULT
+	playse SE_PIN
+	waitse
+	playse SE_M_THUNDER_WAVE
+	waitse
+	msgbox HoennSeek_Text_BetMauvilleFixed, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_FIXED_NM
+	releaseall
+	end
+
+@ The POWER PLANT's generator (back room, (10,4) and (12,4), read from below).
+HoennSeek_EventScript_BetPlantGenerator::
+	lockall
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_WATTSON, HoennSeek_EventScript_BetPlantSpy
+	goto_if_eq VAR_HOENN_STORY_BET, HOENN_BET_BELT, HoennSeek_EventScript_BetPlantFix
+	msgbox HoennSeek_Text_BetPlantHum, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_BetPlantSpy:
+	msgbox HoennSeek_Text_BetPlantSpy, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_PLANT
+	releaseall
+	end
+HoennSeek_EventScript_BetPlantFix:
+	msgbox HoennSeek_Text_BetFitBelt, MSGBOX_DEFAULT
+	playse SE_PIN
+	waitse
+	playse SE_M_THUNDER_WAVE
+	waitse
+	msgbox HoennSeek_Text_BetPlantFixed, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_BET, HOENN_BET_FIXED_PP
+	releaseall
+	end
+
+HoennSeek_Text_SurgeBetStart:
+	.string "LT. SURGE: Hey, kid! Guess who\n"
+	.string "called me. WATTSON!\p"
+	.string "Says MAUVILLE's lights are back on,\n"
+	.string "and they'll stay on longer than\l"
+	.string "VERMILION's. Ha!\p"
+	.string "So we made a bet. Whoever's city\n"
+	.string "goes dark first loses.\p"
+	.string "Do me a favor. Go take a look at\n"
+	.string "his generator in NEW MAUVILLE.\l"
+	.string "Just a look. Recon!$"
+
+HoennSeek_Text_SurgeBetWaiting:
+	.string "LT. SURGE: How's WATTSON's generator\n"
+	.string "holding up, kid? Go see for me.$"
+
+HoennSeek_Text_SurgeBetMid:
+	.string "LT. SURGE: Our bet's still on, kid.\n"
+	.string "VERMILION's lights are holding!$"
+
+HoennSeek_Text_SurgeBetCoil:
+	.string "LT. SURGE: A cracked coil, huh?\n"
+	.string "Then MAUVILLE's on borrowed time.\p"
+	.string "…Listen, kid. Keep your voice down.\p"
+	.string "If MAUVILLE goes dark because of a\n"
+	.string "busted coil, I didn't win anything.\l"
+	.string "I don't want to win like THAT.\p"
+	.string "Here. A spare coil from my old\n"
+	.string "unit. Fit it in his generator.\p"
+	.string "And don't tell WATTSON it was me!$"
+
+HoennSeek_Text_SurgeBetCoilAgain:
+	.string "LT. SURGE: The coil goes in\n"
+	.string "NEW MAUVILLE's generator, kid.\l"
+	.string "And not a word to WATTSON!$"
+
+HoennSeek_Text_SurgeBetEnd:
+	.string "LT. SURGE: Kid! Funny thing.\p"
+	.string "VERMILION went dark for an hour\n"
+	.string "last night. Just one hour.\l"
+	.string "Guess I lost the bet.\p"
+	.string "Then WATTSON calls. MAUVILLE went\n"
+	.string "dark too. Same night, same hour!\l"
+	.string "He says he lost first. Ha!\p"
+	.string "Nobody won, nobody has to say\n"
+	.string "thanks. That's how it should be.\p"
+	.string "Here. For all that running around.$"
+
+HoennSeek_Text_SurgeBetAfter:
+	.string "LT. SURGE: Next bet, I'm picking\n"
+	.string "something I can actually lose!$"
+
+HoennSeek_Text_SurgeBetBagFull:
+	.string "LT. SURGE: Your bag's full, kid!\n"
+	.string "Make room, then come see me.$"
+
+HoennSeek_Text_WattsonBetTold:
+	.string "WATTSON: Wahahah! SURGE sent you,\n"
+	.string "didn't he? Go on, have a look!\p"
+	.string "My generator's in NEW MAUVILLE.\n"
+	.string "It'll outlast his any day!$"
+
+HoennSeek_Text_WattsonBetSpied:
+	.string "WATTSON: A cracked coil? Bah, it'll\n"
+	.string "hold! Wahahah!\p"
+	.string "Now then. Fair's fair. Go peek at\n"
+	.string "SURGE's generator for me.\p"
+	.string "It's in KANTO's POWER PLANT, on\n"
+	.string "ROUTE 10. I'll bet it's older than me!$"
+
+HoennSeek_Text_WattsonBetWaiting:
+	.string "WATTSON: Wahahah! How's that bet\n"
+	.string "going? Keep me posted!$"
+
+HoennSeek_Text_WattsonBetBelt:
+	.string "WATTSON: My coil… was fixed? By a\n"
+	.string "mystery helper? Wahahah! Imagine!\p"
+	.string "And SURGE's belt is worn, you say?\p"
+	.string "…Hm. If VERMILION goes dark on a\n"
+	.string "worn belt, that's no win for me.\l"
+	.string "I don't want to win like THAT.\p"
+	.string "Take this belt. Fit it on his\n"
+	.string "generator at the POWER PLANT.\p"
+	.string "And not a word to SURGE!$"
+
+HoennSeek_Text_WattsonBetBeltAgain:
+	.string "WATTSON: The belt goes on the POWER\n"
+	.string "PLANT's generator, on ROUTE 10.\l"
+	.string "Shh! Wahahah!$"
+
+HoennSeek_Text_WattsonBetDone:
+	.string "WATTSON: I lost the bet! MAUVILLE\n"
+	.string "went dark first! Wahahah!\p"
+	.string "My best battery is going to\n"
+	.string "MOSSDEEP's SPACE CENTER. They asked\l"
+	.string "for one for their next launch!$"
+
+HoennSeek_Text_BetMauvilleSpy:
+	.string "The generator hums along, but one\n"
+	.string "coil has a crack in it. The pack\l"
+	.string "must have chewed on it.\p"
+	.string "It works, for now.$"
+
+HoennSeek_Text_BetFitCoil:
+	.string "You fit SURGE's spare coil in place\n"
+	.string "of the cracked one…$"
+
+HoennSeek_Text_BetMauvilleFixed:
+	.string "The generator's hum is steady now.$"
+
+HoennSeek_Text_BetPlantHum:
+	.string "A huge generator. It hums so loud\n"
+	.string "you can feel it in your feet.$"
+
+HoennSeek_Text_BetPlantSpy:
+	.string "The generator runs, but its belt\n"
+	.string "is worn thin. Now and then it\l"
+	.string "lets out a squeal.\p"
+	.string "It works, for now.$"
+
+HoennSeek_Text_BetFitBelt:
+	.string "You fit WATTSON's belt in place of\n"
+	.string "the worn one…$"
+
+HoennSeek_Text_BetPlantFixed:
+	.string "The squeal is gone. The generator\n"
+	.string "hums smoothly.$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

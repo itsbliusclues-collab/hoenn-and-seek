@@ -2002,6 +2002,42 @@ HoennSeek_Text_JournalKogaStudyStep7::
 HoennSeek_Text_JournalKogaStudyStep8::
 	.string "JANINE gave you KOGA's RAZOR FANG.\nHis tunnel in the CAVE leads back\lto the study.$"
 
+HoennSeek_Text_JournalBlackoutBetHint::
+	.string "SURGE's bet?$"
+
+HoennSeek_Text_JournalBlackoutBetTitle::
+	.string "The blackout bet$"
+
+HoennSeek_Text_JournalBlackoutBetRumor::
+	.string "LT. SURGE and WATTSON have a bet\non: whose city keeps its lights\lon longer.$"
+
+HoennSeek_Text_JournalBlackoutBetFoundText::
+	.string "VERMILION and MAUVILLE went dark\nfor one hour on the same night.\lBoth leaders say they lost first.\lLT. SURGE gave you an ELECTIRIZER.$"
+
+HoennSeek_Text_JournalBlackoutBetStep1::
+	.string "LT. SURGE wants you to look at\nWATTSON's generator in\lNEW MAUVILLE.$"
+
+HoennSeek_Text_JournalBlackoutBetStep2::
+	.string "WATTSON's generator runs on a\ncracked coil. WATTSON should hear\labout this.$"
+
+HoennSeek_Text_JournalBlackoutBetStep3::
+	.string "WATTSON wants you to look at LT.\nSURGE's generator in the POWER\lPLANT on ROUTE 10.$"
+
+HoennSeek_Text_JournalBlackoutBetStep4::
+	.string "The POWER PLANT's generator has a\nworn belt. Tell LT. SURGE at the\lVERMILION docks on a weekend.$"
+
+HoennSeek_Text_JournalBlackoutBetStep5::
+	.string "LT. SURGE gave you a spare coil\nfor WATTSON's generator. Don't\ltell WATTSON.$"
+
+HoennSeek_Text_JournalBlackoutBetStep6::
+	.string "WATTSON's generator has SURGE's\ncoil now. Go and see WATTSON.$"
+
+HoennSeek_Text_JournalBlackoutBetStep7::
+	.string "WATTSON gave you a belt for\nSURGE's generator at the POWER\lPLANT. It's a secret.$"
+
+HoennSeek_Text_JournalBlackoutBetStep8::
+	.string "SURGE's generator has WATTSON's\nbelt now. LT. SURGE is at the\ldocks on weekends.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

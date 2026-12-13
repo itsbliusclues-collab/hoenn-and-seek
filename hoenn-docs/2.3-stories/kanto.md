@@ -362,6 +362,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Twist:** they both lose on purpose, so neither has to admit anything.
 - **Reward:** ELECTIRIZER; WATTSON's battery (needed for H23).
 - **Decide / needs:** nothing.
+- *Built (line 6a, Dec 13): starts once WATTSON's lights are back (`FLAG_HOENN_LIGHTS_DONE`, the Hoenn thread's H39). SURGE talks at his weekend spot (VERMILION's docks, a `chain`), WATTSON in his GYM on weekdays (one call after H39's). The spying shows a cracked coil in NEW MAUVILLE's generator (the pack chewed it) and a worn belt on the POWER PLANT's (back room, read from below). SURGE quietly sends a spare coil to MAUVILLE, WATTSON a belt to the POWER PLANT, each "not like THAT". The ending is told by SURGE: both cities went dark for one hour on the same night and each says he lost first. ELECTIRIZER from SURGE; WATTSON's battery is a line (it goes to MOSSDEEP's SPACE CENTER), and Hoenn's H23 reads `FLAG_HOENN_BET_DONE`. `VAR_HOENN_STORY_BET` (spare var 0x716A).*
 
 ### K29. COZMO's moon rock (M; FALLARBOR + MT. MOON)
 - **Where / who:** PROF. COZMO (`FallarborTown_CozmosHouse`), `MtMoon_Cave_hns`.

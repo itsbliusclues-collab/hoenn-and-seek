@@ -373,6 +373,20 @@
 #define HOENN_STUDY_DONE      8 // RAZOR FANG
 #define HOENN_STUDY_PIECES    4
 
+// K28: the blackout bet (LT. SURGE and WATTSON; starts once WATTSON's lights are back,
+// FLAG_HOENN_LIGHTS_DONE from the Hoenn thread's H39). Kanto var block full: a spare var.
+#define FLAG_HOENN_BET_DONE             (HOENN_23_KANTO_FLAGS + 0x9E) // both "lost": ELECTIRIZER (Hoenn's H23 reads this for WATTSON's battery)
+#define VAR_HOENN_STORY_BET             (HOENN_23_VARS_SPARE + 0x02)
+#define HOENN_BET_TOLD        1 // SURGE: go look at WATTSON's generator
+#define HOENN_BET_SPIED       2 // NEW MAUVILLE's generator runs on a cracked coil
+#define HOENN_BET_WATTSON     3 // WATTSON: go look at SURGE's
+#define HOENN_BET_PLANT       4 // the POWER PLANT's generator has a worn belt
+#define HOENN_BET_COIL        5 // SURGE, quietly: fit this coil at NEW MAUVILLE
+#define HOENN_BET_FIXED_NM    6 // coil fitted
+#define HOENN_BET_BELT        7 // WATTSON, quietly: fit this belt at the POWER PLANT
+#define HOENN_BET_FIXED_PP    8 // belt fitted; SURGE's finale next
+#define HOENN_BET_DONE        9
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here; src/hoenn_stories_hoenn.c,
 // data/scripts/hoenn_stories_hoenn.inc. The Kanto thread and the Hoenn thread

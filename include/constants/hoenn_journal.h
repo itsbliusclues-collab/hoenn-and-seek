@@ -16,7 +16,7 @@
 #define HOENN_JOURNAL_PAGE_HOENN  2
 #define HOENN_JOURNAL_PAGE_COUNT  3
 #define HOENN_JOURNAL_PAGE_TODAY  3 // 2.1-06: the TODAY page (the first tab; its id comes after the regions)
-#define HOENN_JOURNAL_ENTRIES     168 // 2.1-06b: all entries; the POKéGEAR page keeps their ids in a u8
+#define HOENN_JOURNAL_ENTRIES     169 // 2.1-06b: all entries; the POKéGEAR page keeps their ids in a u8
 
 #define FLAG_HOENN_HEARD_CHIKORITA_MEADOW        (HOENN_JOURNAL_FLAGS + 0x00)
 #define FLAG_HOENN_HEARD_CYNDAQUIL_TOWER         (HOENN_JOURNAL_FLAGS + 0x01)
@@ -124,6 +124,7 @@
 #define FLAG_HOENN_HEARD_ARMOR_LAB               (HOENN_JOURNAL_FLAGS_2 + 0x15)
 #define FLAG_HOENN_HEARD_ERIKA_GARDEN            (HOENN_JOURNAL_FLAGS_2 + 0x16)
 #define FLAG_HOENN_HEARD_KOGA_STUDY              (HOENN_JOURNAL_FLAGS_2 + 0x17)
+#define FLAG_HOENN_HEARD_BLACKOUT_BET            (HOENN_JOURNAL_FLAGS_2 + 0x18)
 #define FLAG_HOENN_HEARD_MUDKIP_POND             (HOENN_JOURNAL_FLAGS + 0x26)
 #define FLAG_HOENN_HEARD_RALTS_GUARD             (HOENN_JOURNAL_FLAGS + 0x27)
 #define FLAG_HOENN_HEARD_MUNCHLAX_NAP            (HOENN_JOURNAL_FLAGS + 0x28)
