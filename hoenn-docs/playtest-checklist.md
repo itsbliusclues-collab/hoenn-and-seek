@@ -1403,3 +1403,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **K26, LANETTE:** with BILL's link disk (Kanto end), LANETTE's test; once BILL's half is out, her PC's DITTO (catch it or knock it out), then the DUBIOUS DISC. Play it with the Kanto end once it's merged.
 - [ ] **K27, SLATEPORT's chairman:** both letters from VERMILION; your best-groomed lead (max friendship) shown in SLATEPORT, then VERMILION; after the port scene he offers the scarves again and assesses as usual.
 - [ ] **K29, COZMO:** after the meteorite he leaves for MT. MOON (gone from the house, his wife says so); after the Kanto end he's back: COMET SHARD, MOON STONE, the display on the cabinet.
+
+## 2.3 stories, Hoenn line 5b (Dec 13; `2.3-stories/hoenn.md` H41, H42)
+- [ ] Ride the CYCLING ROAD for real (north gate, R gear, to the man at the south end), then show RYDEL: the time he reads matches the gate man's.
+- [ ] RYDEL's records (11.0 s, and 14.0 s with no bumps) and the four weekly targets: too easy or too hard?
+- [ ] The PONYTA DOLL lands in the PC and can go on a mat in your base.
+- [ ] The bard's song plays once on HOENN SOUND (POKéGEAR radio, outside Johto) after he sings it.
+

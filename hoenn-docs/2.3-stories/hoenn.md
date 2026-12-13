@@ -267,8 +267,12 @@ A young engineer wants to run NEW MAUVILLE one day. The switch puzzle is miswire
 ### H41. RYDEL's record (S)
 RYDEL (`MauvilleCity_BikeShop`) keeps a time-trial board for ROUTE 110's CYCLING ROAD. Same timer as K21. **Reward:** weekly item; a bike decoration for beating both records.
 
+**Built (Hoenn 5b):** RYDEL tells you about the board once you have three Hoenn BADGES. The timer is Emerald's own ROUTE 110 challenge (the north gate starts it on a bike in R gear, the man at the south end times it), not K21's play-time clock: the gates already ran it. A finished run goes on RYDEL's board (`HoennRydelRunDone`, a hook in `FinishCyclingRoadChallenge`) until you show him. The weekly target turns over four (time, bumps, prize: 20.0 s/10 CARBOS, 16.0 s/5 PP UP, 25.0 s/0 CARBOS, 14.0 s/20 STAR PIECE). His records, 11.0 s flat out and 14.0 s with no bumps, are guesses for the playtest. The "bike decoration" is a PONYTA DOLL (dolls are the decoration a story can give).
+
 ### H42. The bard's new song (S–M)
 MAUVILLE's old bard (Emerald's `mauville_old_man.c`) writes a song about you from a word you pick in each of six towns (a list menu of words tied to each town). He sings it next time; it plays once on the radio. **Reward:** TM111 ENCORE.
+
+**Built (Hoenn 5b):** the words come from the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE (three words a town, a menu at the sign). Emerald's old man is the bard for only one player in five (his job comes from the trainer ID), so anyone else meets a visiting bard in MAUVILLE's POKéMON CENTER; there's never two. The song is two verses with the SING sound; HOENN SOUND plays it once on the POKéGEAR radio (segment `BARD_SONG`).
 
 ---
 

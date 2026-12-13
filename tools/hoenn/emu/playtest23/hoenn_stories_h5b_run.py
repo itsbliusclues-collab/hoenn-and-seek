@@ -75,8 +75,9 @@ def talk_at(state, mp, x, y, face, out, presses=8, shots=None, keys=None):
 def ride(state, out, frames, hits):
     """Finish a ROUTE 110 challenge run: the end trigger at (28-29,92), entered from (28,91),
     with the timer set `frames` back and `hits` collisions."""
-    s = E.poke(state, out.replace(".ss", "p.ss"), vars_={C["VAR_CYCLING_CHALLENGE_STATE"]: 2})
-    g = E.go(s, *R110, 28, 91, out.replace(".ss", "g.ss"))
+    g = E.go(state, *R110, 28, 91, out.replace(".ss", "g0.ss"))
+    # poked after the warp: the map load clears it
+    g = E.poke(g, out.replace(".ss", "g.ss"), vars_={C["VAR_CYCLING_CHALLENGE_STATE"]: 2})
     now = E.read_words(g, E.s("gMain") + 32, 1)[0]
     E.run([f"loadstate {g}", f"w32 {E.s('sBikeCyclingTimer'):x} {(now - frames) & 0xFFFFFFFF}",
            f"w8 {E.s('gBikeCollisions'):x} {hits}", "press DOWN 6", "wait 60",
@@ -161,9 +162,9 @@ def bard():
     E.run([f"loadstate {st}", f"w8 {sb1 + OLD_MAN_SB1:x} 0", "wait 2", f"savestate {OUT}/b4q.ss"])
     g = E.go(f"{OUT}/b4q.ss", *PC, 4, 6, f"{OUT}/b4g.ss")
     check("no visiting bard when the old man is one", E.getflag(g, C["FLAG_HOENN_HIDE_STORY_BARD"]))
-    t = talk_at(g, PC, 2, 4, "UP", f"{OUT}/b4.ss", presses=3, shots=f"{OUT}/oldman_bard")
+    t = talk_at(g, PC, 2, 4, "UP", f"{OUT}/b4.ss", presses=6, shots=f"{OUT}/oldman_bard")
     show("the old man bard", t)
-    check("he asks for words", E.getflag(f"{OUT}/b4.ss", C["FLAG_HOENN_BARD_TOLD"]))
+    check("he asks for words", E.getflag(settle(f"{OUT}/b4.ss"), C["FLAG_HOENN_BARD_TOLD"]))
 
 
 which = sys.argv[1] if len(sys.argv) > 1 else "all"
