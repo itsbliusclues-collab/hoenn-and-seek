@@ -119,6 +119,12 @@ python3 tools/hoenn/check_screens.py --report hoenn-docs/screens.md
 echo "== check_blockers"
 python3 tools/hoenn/check_blockers.py
 
+# 2.3 (Dec 13): no two events stacked on one tile (objects, triggers, warps,
+# signs) unless the story keeps them apart; exceptions with their reasons are in
+# data/hoenn/stack_exceptions.json. Stops the run.
+echo "== check_stacking"
+python3 tools/hoenn/check_stacking.py
+
 # 2.3 map fit: Johto's and Kanto's connections add up around every loop and
 # no two maps overlap. Stops the run.
 echo "== check_map_loops"
