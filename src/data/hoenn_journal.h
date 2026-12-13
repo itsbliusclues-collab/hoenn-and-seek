@@ -6,16 +6,19 @@ extern const u8 HoennSeek_Text_JournalChikoritaMeadowTitle[];
 extern const u8 HoennSeek_Text_JournalChikoritaMeadowRumor[];
 extern const u8 HoennSeek_Text_JournalChikoritaMeadowFoundText[];
 extern const u8 HoennSeek_Text_JournalChikoritaMeadowWhen[];
+extern const u8 HoennSeek_Text_JournalChikoritaMeadowStep1[];
 extern const u8 HoennSeek_Text_JournalCyndaquilTowerHint[];
 extern const u8 HoennSeek_Text_JournalCyndaquilTowerTitle[];
 extern const u8 HoennSeek_Text_JournalCyndaquilTowerRumor[];
 extern const u8 HoennSeek_Text_JournalCyndaquilTowerFoundText[];
 extern const u8 HoennSeek_Text_JournalCyndaquilTowerWhen[];
+extern const u8 HoennSeek_Text_JournalCyndaquilTowerStep1[];
 extern const u8 HoennSeek_Text_JournalTotodileCoveHint[];
 extern const u8 HoennSeek_Text_JournalTotodileCoveTitle[];
 extern const u8 HoennSeek_Text_JournalTotodileCoveRumor[];
 extern const u8 HoennSeek_Text_JournalTotodileCoveFoundText[];
 extern const u8 HoennSeek_Text_JournalTotodileCoveWhen[];
+extern const u8 HoennSeek_Text_JournalTotodileCoveStep1[];
 extern const u8 HoennSeek_Text_JournalLaprasSongHint[];
 extern const u8 HoennSeek_Text_JournalLaprasSongTitle[];
 extern const u8 HoennSeek_Text_JournalLaprasSongRumor[];
@@ -1042,9 +1045,9 @@ static const u8 *const sJournalPageNames[] = {
 };
 
 static const struct HoennJournalEntry sJournalEntries[] = {
-    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CHIKORITA_DONE, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x3, 255, 0, FALSE, HoennSeek_Text_JournalChikoritaMeadowWhen }, HoennSeek_Text_JournalChikoritaMeadowHint, HoennSeek_Text_JournalChikoritaMeadowTitle, HoennSeek_Text_JournalChikoritaMeadowRumor, HoennSeek_Text_JournalChikoritaMeadowFoundText, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, HOENN_JOURNAL_PAGE_JOHTO, NULL, 0 }, // CHIKORITA_MEADOW
-    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CYNDAQUIL_DONE, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x8, 255, 0, FALSE, HoennSeek_Text_JournalCyndaquilTowerWhen }, HoennSeek_Text_JournalCyndaquilTowerHint, HoennSeek_Text_JournalCyndaquilTowerTitle, HoennSeek_Text_JournalCyndaquilTowerRumor, HoennSeek_Text_JournalCyndaquilTowerFoundText, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, HOENN_JOURNAL_PAGE_JOHTO, NULL, 0 }, // CYNDAQUIL_TOWER
-    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_TOTODILE_DONE, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x7, 255, 0, FALSE, HoennSeek_Text_JournalTotodileCoveWhen }, HoennSeek_Text_JournalTotodileCoveHint, HoennSeek_Text_JournalTotodileCoveTitle, HoennSeek_Text_JournalTotodileCoveRumor, HoennSeek_Text_JournalTotodileCoveFoundText, FLAG_HOENN_HEARD_TOTODILE_COVE, HOENN_JOURNAL_PAGE_JOHTO, NULL, 0 }, // TOTODILE_COVE
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CHIKORITA_DONE, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x3, 255, 0, FALSE, HoennSeek_Text_JournalChikoritaMeadowWhen }, HoennSeek_Text_JournalChikoritaMeadowHint, HoennSeek_Text_JournalChikoritaMeadowTitle, HoennSeek_Text_JournalChikoritaMeadowRumor, HoennSeek_Text_JournalChikoritaMeadowFoundText, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, HOENN_JOURNAL_PAGE_JOHTO, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CALL_ELM, 0}, {HINT_IF_VAR_MIN, VAR_STARTER_MON, 1}, {HINT_IF_VAR_BELOW, VAR_STARTER_MON, 2}}, 3, 0, NULL, 0, HoennSeek_Text_JournalChikoritaMeadowStep1}}, 1 }, // CHIKORITA_MEADOW
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CYNDAQUIL_DONE, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x8, 255, 0, FALSE, HoennSeek_Text_JournalCyndaquilTowerWhen }, HoennSeek_Text_JournalCyndaquilTowerHint, HoennSeek_Text_JournalCyndaquilTowerTitle, HoennSeek_Text_JournalCyndaquilTowerRumor, HoennSeek_Text_JournalCyndaquilTowerFoundText, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, HOENN_JOURNAL_PAGE_JOHTO, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CALL_ELM, 0}, {HINT_IF_VAR_MIN, VAR_STARTER_MON, 2}}, 2, 0, NULL, 0, HoennSeek_Text_JournalCyndaquilTowerStep1}}, 1 }, // CYNDAQUIL_TOWER
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_TOTODILE_DONE, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x7, 255, 0, FALSE, HoennSeek_Text_JournalTotodileCoveWhen }, HoennSeek_Text_JournalTotodileCoveHint, HoennSeek_Text_JournalTotodileCoveTitle, HoennSeek_Text_JournalTotodileCoveRumor, HoennSeek_Text_JournalTotodileCoveFoundText, FLAG_HOENN_HEARD_TOTODILE_COVE, HOENN_JOURNAL_PAGE_JOHTO, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CALL_ELM, 0}, {HINT_IF_VAR_BELOW, VAR_STARTER_MON, 1}}, 2, 0, NULL, 0, HoennSeek_Text_JournalTotodileCoveStep1}}, 1 }, // TOTODILE_COVE
     { (const struct HoennHintCond[]){{HINT_IF_CAUGHT, SPECIES_LAPRAS, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x20, 0x0, 255, 0, TRUE, HoennSeek_Text_JournalLaprasSongWhen }, HoennSeek_Text_JournalLaprasSongHint, HoennSeek_Text_JournalLaprasSongTitle, HoennSeek_Text_JournalLaprasSongRumor, HoennSeek_Text_JournalLaprasSongFoundText, FLAG_HOENN_HEARD_LAPRAS_SONG, HOENN_JOURNAL_PAGE_JOHTO, NULL, 0 }, // LAPRAS_SONG
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_KIYO_BLACK_BELT, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x1, 255, 0, TRUE, HoennSeek_Text_JournalKiyoMachampWhen }, HoennSeek_Text_JournalKiyoMachampHint, HoennSeek_Text_JournalKiyoMachampTitle, HoennSeek_Text_JournalKiyoMachampRumor, HoennSeek_Text_JournalKiyoMachampFoundText, FLAG_HOENN_HEARD_KIYO_MACHAMP, HOENN_JOURNAL_PAGE_JOHTO, NULL, 0 }, // KIYO_MACHAMP
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SCIZOR_QUICK_CLAW, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x54, 0x4, 255, 0, TRUE, HoennSeek_Text_JournalScizorDuelWhen }, HoennSeek_Text_JournalScizorDuelHint, HoennSeek_Text_JournalScizorDuelTitle, HoennSeek_Text_JournalScizorDuelRumor, HoennSeek_Text_JournalScizorDuelFoundText, FLAG_HOENN_HEARD_SCIZOR_DUEL, HOENN_JOURNAL_PAGE_JOHTO, NULL, 0 }, // SCIZOR_DUEL
