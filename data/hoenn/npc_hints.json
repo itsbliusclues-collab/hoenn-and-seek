@@ -571,7 +571,7 @@
     {"map": "MtPyre_Summit",                     "script": "MtPyre_Summit_EventScript_OldLady",                    "lines": ["STORY_CHIMECHO"]},
     {"map": "Route115",                          "script": "Route115_EventScript_Woman",                           "lines": ["STORY_CHORUS"]},
     {"map": "FallarborTown",                     "script": "FallarborTown_EventScript_Gentleman",                  "lines": ["STORY_DESERT_ELDER", "STORY_BAGON"]},
-    {"map": "FallarborTown_CozmosHouse",         "script": "FallarborTown_CozmosHouse_EventScript_CozmosWife",     "lines": ["STORY_METAGROSS"]},
+    {"map": "FallarborTown_CozmosHouse",         "script": "FallarborTown_CozmosHouse_EventScript_CozmosWife", "first": "HoennSeek_EventScript_CozmoWifeTrip", "lines": ["STORY_METAGROSS"]},
     {"map": "Route111",                          "script": "Route111_EventScript_Hiker",                           "lines": ["STORY_DESERT_SONG", "STORY_DESERT_TRACKS"]},
     {"map": "FallarborTown_CozmosHouse",         "script": "HoennSeek_EventScript_Cozmo",                          "lines": ["STORY_DESERT_COZMO"]},
     {"map": "VerdanturfTown_PokemonCenter_1F",   "script": "VerdanturfTown_PokemonCenter_1F_EventScript_Gentleman", "lines": ["TIP_TIMES", "RUMOR_DESERT_SONG", "RUMOR_MIRAGE_TOWER"]},

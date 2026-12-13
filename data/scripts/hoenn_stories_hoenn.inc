@@ -2196,3 +2196,264 @@ HoennSeek_Text_PanelAllDone:
 
 HoennSeek_Text_PanelFixed:
 	.string "The panel hums. Its wiring is new.$"
+
+@ =============================================================================
+@ Hoenn ends of the Kanto stories K26, K27 and K29 (Dec 13). The Kanto thread
+@ builds the Kanto ends in hoenn_stories_kanto.inc; the hand-off flags are in
+@ hoenn_events_2_3.h ("set by Kanto" marks the ones its scripts set).
+@ =============================================================================
+
+@ ---- K26: BILL & LANETTE's link ---------------------------------------------
+@ One `call` in LANETTE's script after faceplayer; it returns unless she spoke.
+HoennSeek_EventScript_LanetteLink::
+	goto_if_unset FLAG_HOENN_LINK_DISK, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_LINK_REWARD, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_LINK_DONE, HoennSeek_EventScript_LanetteLinkReward
+	goto_if_set FLAG_HOENN_LINK_BILL_HALF, HoennSeek_EventScript_LanetteLinkHerHalf
+	goto_if_set FLAG_HOENN_LINK_TESTED, HoennSeek_EventScript_LanetteLinkWaiting
+	msgbox HoennSeek_Text_LanetteLinkDisk, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PC_LOGIN
+	waitse
+	playse SE_PC_OFF
+	waitse
+	msgbox HoennSeek_Text_LanetteLinkStuck, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_LINK_TESTED
+	release
+	end
+HoennSeek_EventScript_LanetteLinkWaiting:
+	msgbox HoennSeek_Text_LanetteLinkWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_LanetteLinkHerHalf:
+	msgbox HoennSeek_Text_LanetteLinkHerHalf, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_LanetteLinkReward:
+	msgbox HoennSeek_Text_LanetteLinkThanks, MSGBOX_DEFAULT
+	giveitem ITEM_DUBIOUS_DISC
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_HOENN_LINK_REWARD
+	msgbox HoennSeek_Text_LanetteLinkAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ LANETTE's PC (both bg events): the DITTO's second half, once BILL's half is out.
+HoennSeek_EventScript_LanettePC::
+	goto_if_unset FLAG_HOENN_LINK_BILL_HALF, Route114_LanettesHouse_EventScript_PC
+	goto_if_set FLAG_HOENN_LINK_DONE, Route114_LanettesHouse_EventScript_PC
+	lockall
+	msgbox HoennSeek_Text_LanettePCDitto, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_DITTO, CRY_MODE_NORMAL
+	waitmoncry
+	setvar VAR_0x8004, SPECIES_DITTO
+	special HoennSetupScaledWildBattle
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_LanettePCDittoOut
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_LanettePCDittoOut
+	msgbox HoennSeek_Text_LanettePCDittoStays, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_LanettePCDittoOut:
+	setflag FLAG_HOENN_LINK_DONE
+	msgbox HoennSeek_Text_LanettePCDittoOut, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---- K27: the fan club feud (SLATEPORT's side) -------------------------------
+@ One `call` in SLATEPORT's chairman's script after faceplayer, before his
+@ contest check; it returns unless he spoke about the feud.
+HoennSeek_EventScript_ChairmanFeud::
+	switch VAR_HOENN_FEUD
+	case HOENN_FEUD_LETTER_1, HoennSeek_EventScript_ChairmanFeudLetter1
+	case HOENN_FEUD_REPLY_1, HoennSeek_EventScript_ChairmanFeudWaiting
+	case HOENN_FEUD_LETTER_2, HoennSeek_EventScript_ChairmanFeudLetter2
+	case HOENN_FEUD_SHOWN, HoennSeek_EventScript_ChairmanFeudWaiting
+	case HOENN_FEUD_SPEECHLESS, HoennSeek_EventScript_ChairmanFeudWaiting
+	case HOENN_FEUD_DONE, HoennSeek_EventScript_ChairmanFeudDone
+	return
+HoennSeek_EventScript_ChairmanFeudLetter1:
+	msgbox HoennSeek_Text_ChairmanFeudLetter1, MSGBOX_DEFAULT
+	setvar VAR_HOENN_FEUD, HOENN_FEUD_REPLY_1
+	release
+	end
+HoennSeek_EventScript_ChairmanFeudWaiting:
+	msgbox HoennSeek_Text_ChairmanFeudWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ChairmanFeudLetter2:
+	msgbox HoennSeek_Text_ChairmanFeudLetter2, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetLeadMonFriendshipScore
+	goto_if_ne VAR_RESULT, FRIENDSHIP_MAX, HoennSeek_EventScript_ChairmanFeudNotYet
+	special HoennFeudRecordLead
+	msgbox HoennSeek_Text_ChairmanFeudShown, MSGBOX_DEFAULT
+	setvar VAR_HOENN_FEUD, HOENN_FEUD_SHOWN
+	release
+	end
+HoennSeek_EventScript_ChairmanFeudNotYet:
+	msgbox HoennSeek_Text_ChairmanFeudNotYet, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ChairmanFeudDone:
+	goto_if_set FLAG_HOENN_FEUD_SCARVES, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_ChairmanFeudDone, MSGBOX_DEFAULT
+	clearflag FLAG_RECEIVED_YELLOW_SCARF
+	clearflag FLAG_RECEIVED_GREEN_SCARF
+	clearflag FLAG_RECEIVED_PINK_SCARF
+	clearflag FLAG_RECEIVED_BLUE_SCARF
+	clearflag FLAG_RECEIVED_RED_SCARF
+	setvar VAR_SLATEPORT_FAN_CLUB_STATE, 1
+	setflag FLAG_HOENN_FEUD_SCARVES
+	release
+	end
+
+@ ---- K29: COZMO's moon rock (FALLARBOR's side) ------------------------------
+@ One `call` in COZMO's after-meteorite talk (hoenn_gyms.inc); returns unless he spoke.
+HoennSeek_EventScript_CozmoMoonRock::
+	goto_if_set FLAG_HOENN_COZMO_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_COZMO_HOME, HoennSeek_EventScript_CozmoMoonRockHome
+	goto_if_set FLAG_HOENN_COZMO_TRIP, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_CozmoMoonRockOff, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_COZMO_TRIP
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_CozmoMoonRockHome:
+	msgbox HoennSeek_Text_CozmoMoonRockHome, MSGBOX_DEFAULT
+	giveitem ITEM_COMET_SHARD
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	giveitem ITEM_MOON_STONE
+	setflag FLAG_HOENN_COZMO_DONE
+	msgbox HoennSeek_Text_CozmoMoonRockAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ COZMO's wife (her hint wrapper's `first`): while he's away.
+HoennSeek_EventScript_CozmoWifeTrip::
+	goto_if_unset FLAG_HOENN_COZMO_TRIP, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_COZMO_HOME, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_CozmoWifeTrip, MSGBOX_NPC
+	end
+
+@ The display cabinet in COZMO's house.
+HoennSeek_EventScript_CozmoDisplay::
+	goto_if_set FLAG_HOENN_COZMO_DONE, HoennSeek_EventScript_CozmoDisplayBuilt
+	msgbox HoennSeek_Text_CozmoDisplayBefore, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_CozmoDisplayBuilt:
+	msgbox HoennSeek_Text_CozmoDisplayBuilt, MSGBOX_SIGN
+	end
+
+HoennSeek_Text_LanetteLinkDisk:
+	.string "LANETTE: Is that BILL's link disk?\n"
+	.string "He really sent it all this way!\p"
+	.string "If this works, a box stored in KANTO\n"
+	.string "could be opened right here in HOENN.\p"
+	.string "Let's try a test transfer.$"
+HoennSeek_Text_LanetteLinkStuck:
+	.string "…Oh, no. Something went in, but\n"
+	.string "only half of it came out.\p"
+	.string "It's a DITTO! It crawled into the\n"
+	.string "machine and got stuck halfway.\p"
+	.string "Half of it is still in BILL's PC.\n"
+	.string "Could you get BILL to free his half?\p"
+	.string "Then we can coax mine out.$"
+HoennSeek_Text_LanetteLinkWaiting:
+	.string "LANETTE: Half a DITTO is still\n"
+	.string "in BILL's PC in KANTO.\p"
+	.string "Once his half is free, come back\n"
+	.string "and we'll get the rest out of mine.$"
+HoennSeek_Text_LanetteLinkHerHalf:
+	.string "LANETTE: BILL wrote! His half is out.\p"
+	.string "The other half is in my PC now.\n"
+	.string "Go ahead and check it.$"
+HoennSeek_Text_LanettePCDitto:
+	.string "The screen is wobbling…\p"
+	.string "Half a DITTO squeezes out of the PC!$"
+HoennSeek_Text_LanettePCDittoStays:
+	.string "The DITTO slipped back into the PC.$"
+HoennSeek_Text_LanettePCDittoOut:
+	.string "The PC's screen settles down.\n"
+	.string "The link between the two PCs is clear.$"
+HoennSeek_Text_LanetteLinkThanks:
+	.string "LANETTE: The link works! I can see\n"
+	.string "BILL's boxes from here.\p"
+	.string "That DITTO left this behind in the\n"
+	.string "machine. I think you should have it.$"
+HoennSeek_Text_LanetteLinkAfter:
+	.string "BILL says it's a DUBIOUS DISC.\n"
+	.string "With PORYGON2, it does something odd.$"
+
+HoennSeek_Text_ChairmanFeudLetter1:
+	.string "CHAIRMAN: A letter from VERMILION's\n"
+	.string "fan club? Let me see…\p"
+	.string "“Our club is the oldest and the best.”\n"
+	.string "Hmph! The nerve of that man!\p"
+	.string "We were pen pals once, you know.\n"
+	.string "Now he thinks his club is the real one.\p"
+	.string "Take my reply back to him. I've told\n"
+	.string "him our members are better groomed!$"
+HoennSeek_Text_ChairmanFeudWaiting:
+	.string "CHAIRMAN: Has VERMILION's chairman\n"
+	.string "come to his senses yet? Hmph!$"
+HoennSeek_Text_ChairmanFeudLetter2:
+	.string "CHAIRMAN: Another letter? He says his\n"
+	.string "members groom their POKéMON best.\p"
+	.string "Then show me! Let me see the POKéMON\n"
+	.string "you care for most.$"
+HoennSeek_Text_ChairmanFeudNotYet:
+	.string "Hmm… It likes you, but not with all\n"
+	.string "its heart yet.\p"
+	.string "Come back with a POKéMON that would\n"
+	.string "follow you anywhere.$"
+HoennSeek_Text_ChairmanFeudShown:
+	.string "Magnificent! A coat like that only\n"
+	.string "comes from real devotion.\p"
+	.string "Let VERMILION's chairman see THIS\n"
+	.string "and tell me he has better!$"
+HoennSeek_Text_ChairmanFeudDone:
+	.string "CHAIRMAN: We met on the ferry, and\n"
+	.string "swapped portraits. Old friends again!\p"
+	.string "In that spirit, my scarves are on\n"
+	.string "offer again. Show me how your\l"
+	.string "POKéMON are growing!$"
+
+HoennSeek_Text_CozmoMoonRockOff:
+	.string "COZMO: Oh, {PLAYER}! I've been reading\n"
+	.string "about MT. MOON in KANTO.\p"
+	.string "They say its rocks fell from the sky,\n"
+	.string "just like METEOR FALLS'.\p"
+	.string "I simply have to compare them!\n"
+	.string "I'm off to KANTO right away!$"
+HoennSeek_Text_CozmoWifeTrip:
+	.string "My husband went off to MT. MOON in\n"
+	.string "KANTO. He hasn't written since.\p"
+	.string "I do hope he hasn't gotten lost in\n"
+	.string "a cave again…$"
+HoennSeek_Text_CozmoMoonRockHome:
+	.string "COZMO: {PLAYER}! Thanks to you,\n"
+	.string "I saw the CLEFAIRY dance!\p"
+	.string "And look, I've built a little display\n"
+	.string "of both kinds of rock.\p"
+	.string "Please take these, with my thanks.$"
+HoennSeek_Text_CozmoMoonRockAfter:
+	.string "COZMO: The MOON STONE came from\n"
+	.string "the CLEFAIRY's square. Fitting, no?$"
+HoennSeek_Text_CozmoDisplayBefore:
+	.string "Rock samples, each one labeled in\n"
+	.string "COZMO's tidy handwriting.$"
+HoennSeek_Text_CozmoDisplayBuilt:
+	.string "“METEOR FALLS” and “MT. MOON”\n"
+	.string "rocks sit side by side.\p"
+	.string "The label says: “Same sky,\n"
+	.string "different landings.”$"
+
+@ A `goto` target that returns from the `call` that got here.
+HoennSeek_EventScript_StoryReturn::
+	return

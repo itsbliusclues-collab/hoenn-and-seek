@@ -344,6 +344,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Needs:** K13 (the hook) and Hoenn access.
 - **Story:** BILL wants Kanto's PC joined to LANETTE's. Carry the link disk by ferry. The test goes wrong: something gets stuck halfway. A DITTO crawled into the machine and got half-transferred. Catch it in BILL's PC, then LANETTE's.
 - **Reward:** DUBIOUS DISC; a box wallpaper ("LINKED").
+**Hoenn end built (Dec 13, Hoenn thread):** LANETTE runs the test once `FLAG_HOENN_LINK_DISK` is set (BILL's disk), the DITTO is stuck (`FLAG_HOENN_LINK_TESTED`); once BILL's half is out (`FLAG_HOENN_LINK_BILL_HALF`), her PC holds the other half (a scaled wild DITTO), then `FLAG_HOENN_LINK_DONE` and she gives the DUBIOUS DISC. The wallpaper is the Kanto end's.
 - **Decide / needs:** nothing.
 
 ### K27. The fan club feud ⭐ (M; VERMILION + SLATEPORT)
@@ -351,6 +352,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Story:** old pen pals, now each sure his club is the real one. Carry letters both ways (each one pettier). Each asks to see your best-groomed follower (high friendship, a ribbon if it has one). Bring the same Pokémon to both: both are speechless.
 - **Ending:** they meet halfway, on the ferry (a scene on the VERMILION port), and swap portraits.
 - **Reward:** SOOTHE BELL; SLATEPORT's scarves (Emerald's contest scarves) are given out again.
+**Hoenn end built (Dec 13, Hoenn thread):** `VAR_HOENN_FEUD` (`HOENN_FEUD_*`); SLATEPORT reads letter 1 (1→2) and letter 2, then wants your lead at max friendship and records it (3→4; `specialvar HoennFeudSameMon` checks it in VERMILION); at 6 the scarves are on offer again.
 - **Build:** letters are key-item-free (flags only). VERMILION is over its screen budget: everything happens indoors and on the port map.
 - **Decide / needs:** nothing.
 
@@ -366,6 +368,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Where / who:** PROF. COZMO (`FallarborTown_CozmosHouse`), `MtMoon_Cave_hns`.
 - **Story:** COZMO goes to compare MT. MOON's rocks with METEOR FALLS'. He gets lost; find him and walk him to the CLEFAIRY square on a Monday night. Back in FALLARBOR, he's built a little display.
 - **Reward:** COMET SHARD, MOON STONE.
+**Hoenn end built (Dec 13, Hoenn thread):** after the meteorite, COZMO leaves (`FLAG_HOENN_COZMO_TRIP`; hidden, his wife says he's at MT. MOON); once `FLAG_HOENN_COZMO_HOME` is set he's back with the display and gives the COMET SHARD and MOON STONE (`FLAG_HOENN_COZMO_DONE`).
 - **Decide / needs:** nothing.
 
 ### K30. BRENDAN & MAY in Kanto ⭐ (M)

@@ -383,6 +383,7 @@ HoennSeek_EventScript_HintNpc46::
 
 @ FallarborTown_CozmosHouse
 HoennSeek_EventScript_HintNpc47::
+	call HoennSeek_EventScript_CozmoWifeTrip
 	callnative HoennSeek_NpcHint
 	.2byte 47
 	goto_if_eq VAR_RESULT, FALSE, FallarborTown_CozmosHouse_EventScript_CozmosWife

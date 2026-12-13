@@ -483,4 +483,32 @@
 #define VAR_HOENN_BARD_WORDS            (HOENN_23_HOENN_VARS + 0x03) // 2 bits a town (0 none, 1-3 the word), towns in HOENN_BARD_TOWN_* order
 #define HOENN_BARD_TOWN_COUNT           6
 
+// Hoenn ends of the Kanto stories K26, K27 and K29 (Dec 13; split agreed with the Kanto
+// thread). The Kanto thread builds the Kanto ends; a flag marked "set by Kanto" is set by
+// its scripts, every other flag here by the Hoenn end. See hoenn-docs/2.3-stories/kanto.md.
+// K26, BILL & LANETTE's link:
+#define FLAG_HOENN_LINK_DISK            (HOENN_23_HOENN_FLAGS + 0x4A) // set by Kanto: BILL gave you the link disk
+#define FLAG_HOENN_LINK_TESTED          (HOENN_23_HOENN_FLAGS + 0x4B) // LANETTE ran the test: a DITTO is stuck halfway (Kanto: BILL's PC half next)
+#define FLAG_HOENN_LINK_BILL_HALF       (HOENN_23_HOENN_FLAGS + 0x4C) // set by Kanto: BILL's half of the DITTO is out
+#define FLAG_HOENN_LINK_DONE            (HOENN_23_HOENN_FLAGS + 0x4D) // LANETTE's half is out too: the link works (Kanto: wallpaper, BILL's thanks)
+#define FLAG_HOENN_LINK_REWARD          (HOENN_23_HOENN_FLAGS + 0x4E) // LANETTE gave the DUBIOUS DISC
+// K27, the fan club feud (VAR_HOENN_FEUD = HOENN_FEUD_*):
+#define FLAG_HOENN_FEUD_SCARVES         (HOENN_23_HOENN_FLAGS + 0x4F) // after the feud: SLATEPORT's scarves were put back on offer
+// K29, COZMO's moon rock:
+#define FLAG_HOENN_COZMO_TRIP           (HOENN_23_HOENN_FLAGS + 0x50) // COZMO left for MT. MOON (Kanto: he's lost in MT. MOON)
+#define FLAG_HOENN_COZMO_HOME           (HOENN_23_HOENN_FLAGS + 0x51) // set by Kanto: you walked him to the CLEFAIRY square
+#define FLAG_HOENN_COZMO_DONE           (HOENN_23_HOENN_FLAGS + 0x52) // back home: display built, COMET SHARD + MOON STONE given
+
+#define VAR_HOENN_FEUD                  (HOENN_23_HOENN_VARS + 0x04)
+#define VAR_HOENN_FEUD_MON_LO           (HOENN_23_HOENN_VARS + 0x05) // personality of the Pokémon SLATEPORT's chairman saw
+#define VAR_HOENN_FEUD_MON_HI           (HOENN_23_HOENN_VARS + 0x06)
+#define HOENN_FEUD_NONE                 0 // Kanto: VERMILION's chairman gives his first letter -> 1
+#define HOENN_FEUD_LETTER_1             1 // carrying VERMILION's letter; SLATEPORT reads it, answers -> 2
+#define HOENN_FEUD_REPLY_1              2 // carrying SLATEPORT's reply; Kanto: VERMILION answers -> 3
+#define HOENN_FEUD_LETTER_2             3 // carrying VERMILION's second letter; SLATEPORT wants to see your
+                                          // best-groomed Pokémon (lead at max friendship), records it -> 4
+#define HOENN_FEUD_SHOWN                4 // Kanto: VERMILION sees your lead (specialvar HoennFeudSameMon) -> 5
+#define HOENN_FEUD_SPEECHLESS           5 // Kanto: the meeting on VERMILION's port -> 6
+#define HOENN_FEUD_DONE                 6 // SLATEPORT's chairman gives the scarves out again
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

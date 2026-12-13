@@ -276,6 +276,10 @@ void HoennUpdateStoriesHoenn(void)
     // H40: WATTSON's apprentice waits in NEW MAUVILLE's entrance hall once the
     // pack is gone, until the wiring is fixed.
     FlagSetTo(FLAG_HOENN_HIDE_APPRENTICE, !FlagGet(FLAG_HOENN_LIGHTS_BEAT) || FlagGet(FLAG_HOENN_POWER_DONE));
+
+    // K29 (Hoenn end): COZMO is away from FALLARBOR while he's off to MT. MOON
+    // and not yet walked to the CLEFAIRY square (the Kanto end sets HOME).
+    FlagSetTo(FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO, FlagGet(FLAG_HOENN_COZMO_TRIP) && !FlagGet(FLAG_HOENN_COZMO_HOME));
 }
 
 // ---- Specials ---------------------------------------------------------------
@@ -287,6 +291,47 @@ u16 HoennPowerPanelsDone(void)
 
     ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 1);
     return count;
+}
+
+// K27: your lead Pokémon (the first one that isn't an Egg and can still
+// battle: the one that follows you), or NULL.
+static struct Pokemon *FeudLeadMon(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
+         && GetMonData(mon, MON_DATA_HP) != 0)
+            return mon;
+    }
+    return NULL;
+}
+
+// K27: SLATEPORT's chairman remembers the Pokémon he saw (its personality),
+// so VERMILION's chairman can tell whether you brought him the same one.
+void HoennFeudRecordLead(void)
+{
+    struct Pokemon *mon = FeudLeadMon();
+    u32 personality = mon ? GetMonData(mon, MON_DATA_PERSONALITY) : 0;
+
+    VarSet(VAR_HOENN_FEUD_MON_LO, personality & 0xFFFF);
+    VarSet(VAR_HOENN_FEUD_MON_HI, personality >> 16);
+}
+
+// K27 (for the Kanto end): specialvar VAR_RESULT, HoennFeudSameMon is TRUE when
+// your lead is the Pokémon SLATEPORT's chairman saw.
+u16 HoennFeudSameMon(void)
+{
+    struct Pokemon *mon = FeudLeadMon();
+    u32 personality;
+
+    if (mon == NULL)
+        return FALSE;
+    personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    return (personality & 0xFFFF) == VarGet(VAR_HOENN_FEUD_MON_LO)
+        && (personality >> 16) == VarGet(VAR_HOENN_FEUD_MON_HI);
 }
 
 // H24: specialvar VAR_RESULT, HoennPagesFound: how many of BIRCH's six pages

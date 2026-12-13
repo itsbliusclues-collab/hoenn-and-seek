@@ -1397,3 +1397,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 - [ ] **The lights (H39):** with three Hoenn BADGES and WATTSON beaten, he asks about the blackouts. Walk to NEW MAUVILLE's generator room through the switch doors the normal way (the emulator test warped there) and battle MANECTRIC; it can't be caught. A win takes you to ROUTE 118 with the pack; WATTSON gives TM119. Does the pack read well in ROUTE 118's grass?
 - [ ] **The apprentice (H40):** in NEW MAUVILLE's entrance afterwards. Re-wire the three panels by flipping the colour switches on the way, as a player would; each panel sparks on a dead circuit. Then AIR BALLOON and CELL BATTERY, and he's gone.
+
+## 2.3 stories, Hoenn ends of K26, K27, K29 (Dec 13; `2.3-stories/kanto.md`)
+
+- [ ] **K26, LANETTE:** with BILL's link disk (Kanto end), LANETTE's test; once BILL's half is out, her PC's DITTO (catch it or knock it out), then the DUBIOUS DISC. Play it with the Kanto end once it's merged.
+- [ ] **K27, SLATEPORT's chairman:** both letters from VERMILION; your best-groomed lead (max friendship) shown in SLATEPORT, then VERMILION; after the port scene he offers the scarves again and assesses as usual.
+- [ ] **K29, COZMO:** after the meteorite he leaves for MT. MOON (gone from the house, his wife says so); after the Kanto end he's back: COMET SHARD, MOON STONE, the display on the cabinet.

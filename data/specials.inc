@@ -938,3 +938,5 @@ gSpecials::
 	def_special HoennTrendStart             @ H35
 	def_special HoennTrendTurn              @ H35
 	def_special HoennPowerPanelsDone        @ H40
+	def_special HoennFeudRecordLead         @ K27, Hoenn end
+	def_special HoennFeudSameMon            @ K27, for the Kanto end
