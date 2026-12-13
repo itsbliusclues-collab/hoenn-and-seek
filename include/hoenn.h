@@ -170,6 +170,11 @@ u16 HoennSilverTierForScript(void); // specialvar
 void HoennSilverStarterUpdate(void);
 // 2.3 P17 (src/hoenn_cruise.c): the S.S. TIDAL's weekend cruise.
 void HoennCruiseUpdate(void);
+// 2.3 K5 (src/hoenn_stories.c): your MEWTWO doesn't obey until it trusts you.
+bool32 HoennMewtwoDisobeys(u32 battler);
+void HoennMewtwoNoteBattle(void);
+void HoennMewtwoAfterBattleUpdate(void);
+bool16 HoennMewtwoInParty(void); // specialvar
 void HoennUpdateCruise(void);
 u16 HoennSilverStarterSpecies(void);
 u16 HoennSilverStarterForScript(void); // specialvar

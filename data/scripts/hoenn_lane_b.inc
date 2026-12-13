@@ -2466,18 +2466,22 @@ HoennSeek_Text_CallRayquaza:
 @ ==========================================================================
 @ Part 35a: Mewtwo and Mew
 @ ==========================================================================
-@ - Mewtwo: six pages of the burned Cinnabar MANSION's journal, each signed
+@ - Mewtwo: six pages (page 1: MEW's DNA from an eyelash, not MEW itself; Bryan, Dec 12) of the burned Cinnabar MANSION's journal, each signed
 @   FUJI. Five are sign bg events: CINNABAR's crater (39-41,20), SILPH CO.'s
 @   lobby painting (15-16,3), the CELADON GAME CORNER's plant by the door
 @   (0,10), GIOVANNI's desk in the Mahogany hideout (B3F 10-11,2) and a crate
 @   in Goldenrod's underground warehouse (17-18,15). MR. FUJI (Lavender's Soul
 @   House, object script swap) says where the missing ones went and gives the
 @   sixth once you have the other five.
-@ - After four pages, the next arrival on Cinnabar (or the crater page itself)
-@   pans to the crater: MEWTWO teleports in over it, stares, and teleports toward
-@   CERULEAN (VAR_TEMP_5 1 = Cinnabar's ON_FRAME plays it).
-@ - With all six, MEWTWO waits on CERULEAN CAVE B2F's islet (HnS's object and
-@   Lv 80 battle; HoennMewtwoState on every arrival). Caught: gone for good.
+@ - 2.3 K5 (one MEWTWO, Bryan Dec 12): ROCKET kept MEWTWO in armor under
+@   CINNABAR (hoenn_stories_kanto.inc). Once its armor breaks there, the next
+@   arrival on Cinnabar pans to the crater: MEWTWO teleports in over it, stares,
+@   and teleports toward CERULEAN (VAR_TEMP_5 1 = Cinnabar's ON_FRAME plays it).
+@   The pages tell its story; they no longer open the cave.
+@ - Once the armor is broken, MEWTWO waits on CERULEAN CAVE B2F's islet (HnS's
+@   object and Lv 80 battle; HoennMewtwoState on every arrival). Caught: gone for
+@   good, and it won't obey you until it trusts you (VAR_TEMP_5 2 = it chooses you
+@   on Cinnabar at night, after MR. FUJI has met it).
 @   Knocked out: back tomorrow. Ran: it stays. Brendan calls once it's yours.
 @ - Mew: at dawn (4:00-7:59) a pink blur sits in three meadows (Route 1 at
 @   19,12; Route 22 at 28,17, below the pond; Hoenn's Route 101 at 8,3). A ring
@@ -2566,6 +2570,7 @@ HoennSeek_EventScript_FujiJournal::
 	faceplayer
 	call HoennSeek_EventScript_JennyMention_SHADOWS_0 @ Hoenn & Seek 2.3 P11b: JENNY's KANTO case
 	call HoennSeek_EventScript_FujiMarowak @ 2.3 K9: takes over when his MAROWAK's story has a step for him
+	call HoennSeek_EventScript_FujiMewtwo @ 2.3 K5: he meets the MEWTWO you caught
 	goto_if_set FLAG_HOENN_JOURNAL_PAGE_6, HoennSeek_EventScript_FujiAfter
 	specialvar VAR_RESULT, HoennJournalPageCount
 	goto_if_eq VAR_RESULT, 0, LavenderTownSoulHouse_EventScript_MrFuji
@@ -2612,24 +2617,39 @@ HoennSeek_EventScript_FujiLastPage:
 
 HoennSeek_EventScript_FujiAfter:
 	goto_if_set FLAG_HOENN_CAUGHT_MEWTWO, HoennSeek_EventScript_FujiThanks
+	call_if_set FLAG_HOENN_ARMOR_BROKEN, HoennSeek_EventScript_FujiAlive
 	msgbox HoennSeek_Text_FujiGoGently, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_LaneBRelease
+HoennSeek_EventScript_FujiAlive:
+	msgbox HoennSeek_Text_FujiAlive, MSGBOX_DEFAULT
+	return
 HoennSeek_EventScript_FujiThanks:
 	msgbox HoennSeek_Text_FujiThanks, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_LaneBRelease
 
 @ ---- The cameo over Cinnabar's crater ---------------------------------------------
 
-@ Called from Cinnabar's OnTransition.
+@ Called from Cinnabar's OnTransition. 1: the cameo after the lab; 2: (2.3 K5)
+@ your MEWTWO chooses you, at night once FUJI has met it, with it in the party.
 HoennSeek_EventScript_CinnabarMewtwoOnTransition::
 	setvar VAR_TEMP_5, 0
 	specialvar VAR_RESULT, HoennMewtwoCameoDue
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBReturn
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CinnabarMewtwoTrust
 	setvar VAR_TEMP_5, 1
+	return
+HoennSeek_EventScript_CinnabarMewtwoTrust:
+	goto_if_set FLAG_HOENN_MEWTWO_TRUSTS, HoennSeek_EventScript_LaneBReturn
+	goto_if_unset FLAG_HOENN_MEWTWO_FUJI, HoennSeek_EventScript_LaneBReturn
+	gettimeofday
+	goto_if_ne VAR_0x8000, HOENN_TIME_NIGHT, HoennSeek_EventScript_LaneBReturn
+	specialvar VAR_RESULT, HoennMewtwoInParty
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBReturn
+	setvar VAR_TEMP_5, 2
 	return
 
 HoennSeek_CinnabarOnFrame::
 	map_script_2 VAR_TEMP_5, 1, HoennSeek_EventScript_MewtwoCameo
+	map_script_2 VAR_TEMP_5, 2, HoennSeek_EventScript_MewtwoChooses
 	.2byte 0
 
 HoennSeek_EventScript_MewtwoCameo::
@@ -2637,6 +2657,7 @@ HoennSeek_EventScript_MewtwoCameo::
 HoennSeek_EventScript_MewtwoCameoScene:
 	setvar VAR_TEMP_5, 0
 	setflag FLAG_HOENN_MEWTWO_CAMEO
+	setflag FLAG_HOENN_MEWTWO_FREED_SEEN
 	msgbox HoennSeek_Text_MewtwoCameoChill, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_0x8008, 40
@@ -2686,6 +2707,8 @@ HoennSeek_EventScript_CeruleanMewtwo::
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_CERULEANCAVE_MEWTWO
 	fadescreenswapbuffers FADE_FROM_BLACK
+	goto_if_unset FLAG_HOENN_CAUGHT_MEWTWO, HoennSeek_EventScript_LaneBRelease
+	msgbox HoennSeek_Text_MewtwoCaughtAway, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_LaneBRelease
 
 @ ---- Mew: the dawn blurs ---------------------------------------------------------
@@ -2882,15 +2905,16 @@ HoennSeek_Text_JournalWarehouseDone:
 	.string "radio parts.$"
 
 HoennSeek_Text_JournalPage1:
-	.string "“JULY 5. We brought the pink one\n"
-	.string "home from the southern jungle.\p"
-	.string "It barely eats. It only watches\n"
-	.string "the sea, as if it misses an\l"
-	.string "island somewhere out there.”$"
+	.string "“JULY 5. Deep in the southern\n"
+	.string "jungle, we found a single eyelash.\p"
+	.string "It came from MEW, the POKéMON\n"
+	.string "said to hold the DNA of all others.\p"
+	.string "We never saw MEW itself. But its\n"
+	.string "DNA is all we need.”$"
 
 HoennSeek_Text_JournalPage2:
-	.string "“FEB. 6. The child grown from its\n"
-	.string "cells opened its eyes today.\p"
+	.string "“FEB. 6. The child grown from\n"
+	.string "MEW's DNA opened its eyes today.\p"
 	.string "We have named it MEWTWO.”$"
 
 HoennSeek_Text_JournalPage3:
@@ -2908,13 +2932,15 @@ HoennSeek_Text_JournalPage4:
 HoennSeek_Text_JournalPage5:
 	.string "“SEPT. 1. It broke its bonds and\n"
 	.string "the MANSION burned.\p"
-	.string "I watched it fly away to the\n"
-	.string "north-east, toward CERULEAN.”$"
+	.string "Men in black came through the\n"
+	.string "smoke with chains of steel. I ran.\p"
+	.string "I don't know what became of it.”$"
 
 HoennSeek_Text_JournalPage6:
-	.string "“The last page. It found a quiet\n"
-	.string "place under CERULEAN's cave,\l"
-	.string "across the black water.\p"
+	.string "“The last page. If it lives, and\n"
+	.string "is ever free, it will hide where\l"
+	.string "no one goes: under CERULEAN's\l"
+	.string "cave, across the black water.\p"
 	.string "Let no one go there who wants a\n"
 	.string "weapon. Go only if you would\l"
 	.string "respect it.”$"
@@ -2978,6 +3004,12 @@ HoennSeek_Text_FujiGoGently:
 	.string "If you go to it, go as a trainer,\n"
 	.string "not as one of those men.$"
 
+HoennSeek_Text_FujiAlive:
+	.string "MR. FUJI: BLAINE called me.\n"
+	.string "It's alive… and it's free.\p"
+	.string "All these years I thought it\n"
+	.string "had died in the fire.$"
+
 HoennSeek_Text_FujiThanks:
 	.string "MR. FUJI: So it chose to go\n"
 	.string "with you…\p"
@@ -2989,16 +3021,22 @@ HoennSeek_Text_MewtwoCameoChill:
 	.string "the crater…$"
 
 HoennSeek_Text_MewtwoCameoStare:
-	.string "A pale POKéMON floats over the\n"
-	.string "ruins. It stares at {PLAYER}.$"
+	.string "MEWTWO floats over the crater. It\n"
+	.string "looks at {PLAYER} for a long time.$"
 
 HoennSeek_Text_MewtwoCameoGone:
-	.string "It turned to the north-east,\n"
+	.string "Then it turned to the north-east,\n"
 	.string "toward CERULEAN, and vanished.$"
 
 HoennSeek_Text_MewtwoWaits:
-	.string "MEWTWO opens its eyes. It seems\n"
-	.string "to know why {PLAYER} has come.$"
+	.string "MEWTWO opens its eyes.\p"
+	.string "It knows {PLAYER} is the one who\n"
+	.string "broke its armor.$"
+
+HoennSeek_Text_MewtwoCaughtAway:
+	.string "MEWTWO is in the POKé BALL…\p"
+	.string "But it never once looked at\n"
+	.string "{PLAYER}.$"
 
 HoennSeek_Text_MewBlurGone:
 	.string "A pink blur shot off through\n"
@@ -3023,13 +3061,12 @@ HoennSeek_Text_SeaMapIsland:
 HoennSeek_Text_CallMewtwo:
 	.string "Hey, {PLAYER}! It's BRENDAN.\p"
 	.string "PROF. OAK just called my dad.\n"
-	.string "CERULEAN CAVE's guard phoned him.\p"
-	.string "He says the cave has gone quiet,\n"
-	.string "like something in there finally\l"
-	.string "got some rest.\p"
-	.string "And you're the one who came out\n"
-	.string "with it. MEWTWO!\l"
-	.string "Dad's going to flip!$"
+	.string "BLAINE told him everything.\p"
+	.string "The lab under CINNABAR, the\n"
+	.string "armor… and that you went down\l"
+	.string "there and set MEWTWO free.\p"
+	.string "And now you've caught it! Dad\n"
+	.string "says to be patient with it.$"
 
 HoennSeek_Text_CallMew:
 	.string "{PLAYER}! It's MAY!\p"

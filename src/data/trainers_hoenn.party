@@ -8045,80 +8045,80 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dark Pulse
 
 === TRAINER_DALTON_5 ===
-Name: ARIANA
-Class: Rocket Admin Hns
-Pic: Ariana Hns
-Gender: Female
+Name: KESSLER
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
 Music: Rocket
 Double Battle: No
 AI: Smart Trainer
 Items: Full Restore / Full Restore
 
-Arbok @ Black Sludge
+Hypno @ Leftovers
 Level: 63
-Ability: Intimidate
-Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Gunk Shot
-- Sucker Punch
-- Coil
-- Earthquake
-
-Vileplume @ Leftovers
-Level: 63
-Ability: Chlorophyll
+Ability: Insomnia
 Nature: Calm
+EVs: 252 HP / 252 SpD / 4 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Thunder Wave
+- Hypnosis
+
+Mr. Mime @ Light Clay
+Level: 63
+Ability: Filter
+Nature: Timid
+EVs: 252 HP / 252 Spe / 4 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Reflect
+- Light Screen
+- Dazzling Gleam
+
+Exeggutor @ Sitrus Berry
+Level: 63
+Ability: Harvest
+Nature: Quiet
 EVs: 252 HP / 252 SpA / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
 - Giga Drain
-- Sludge Bomb
-- Moonblast
 - Sleep Powder
+- Leech Seed
 
-Murkrow @ Eviolite
-Level: 63
-Ability: Prankster
-Nature: Impish
-EVs: 252 HP / 252 Def / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Foul Play
-- Roost
-- Haze
-- Taunt
-
-Houndoom @ Life Orb
+Starmie @ Life Orb
 Level: 64
-Ability: Flash Fire
+Ability: Analytic
 Nature: Timid
 EVs: 252 HP / 252 SpA / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dark Pulse
-- Fire Blast
-- Sludge Bomb
-- Nasty Plot
+- Hydro Pump
+- Thunderbolt
+- Ice Beam
+- Recover
 
-Crobat @ Sitrus Berry
+Alakazam @ Focus Sash
 Level: 64
-Ability: Inner Focus
-Nature: Jolly
-EVs: 252 HP / 252 Atk / 4 SpD
+Ability: Magic Guard
+Nature: Timid
+EVs: 252 HP / 252 SpA / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Cross Poison
-- U-turn
-- Roost
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Calm Mind
 
-Honchkrow @ Life Orb
+Porygon Z @ Choice Specs
 Level: 65
-Ability: Moxie
-Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
+Ability: Adaptability
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Sucker Punch
-- Night Slash
-- Heat Wave
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
 
 === TRAINER_MADELINE_2 ===
 Name: MIA & PIA
