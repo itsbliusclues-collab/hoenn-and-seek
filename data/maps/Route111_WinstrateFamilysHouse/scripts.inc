@@ -5,6 +5,7 @@ Route111_WinstrateFamilysHouse_EventScript_Victor::
 	lock
 	faceplayer
 	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICTOR
+	call HoennSeek_EventScript_WinstrateVictor @ Hoenn & Seek 2.3 H45: the anniversary letter, the weekly family match
 	msgbox Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou, MSGBOX_DEFAULT
 	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
 	end

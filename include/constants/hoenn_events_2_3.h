@@ -523,4 +523,25 @@
 #define VAR_HOENN_RYDEL_TIME            (HOENN_23_HOENN_VARS + 0x07) // your last run not yet shown to RYDEL, in tenths of a second (0 = none)
 #define VAR_HOENN_RYDEL_HITS            (HOENN_23_HOENN_VARS + 0x08) // and its bumps
 
+// ---- Hoenn line 6 (VERDANTURF, ROUTES 111-112, 117) -----------------------
+// H43: the VOLBEAT light show (FRIDAY nights over ROUTE 117's north pond; the
+// day-care yard's four Pokémon objects become the dancers, see HoennVolbeatShowPrepare)
+#define FLAG_HOENN_VOLBEAT_MET          (HOENN_23_HOENN_FLAGS + 0x59) // you met the VOLBEAT that can't light up
+#define FLAG_HOENN_VOLBEAT_FLOWER       (HOENN_23_HOENN_FLAGS + 0x5A) // the PRETTY PETAL dusted a flower with SILVERPOWDER for it
+#define FLAG_HOENN_VOLBEAT_DONE         (HOENN_23_HOENN_FLAGS + 0x5B) // its tail lit
+#define FLAG_HOENN_VOLBEAT_REWARD       (HOENN_23_HOENN_FLAGS + 0x63) // the PRETTY PETAL gave TM114
+#define HOENN_VOLBEAT_ROLE_NONE         0 // specialvar HoennVolbeatShowRole: the yard Pokémon is itself tonight
+#define HOENN_VOLBEAT_ROLE_DANCER       1 // a dancer over the pond
+#define HOENN_VOLBEAT_ROLE_DIM          2 // the VOLBEAT that can't light up
+// H45: the WINSTRATES' anniversary (VICTOR's son writes from KANTO)
+#define FLAG_HOENN_WINSTRATE_TOLD       (HOENN_23_HOENN_FLAGS + 0x5C) // VICTOR told you about the letter
+#define FLAG_HOENN_WINSTRATE_LETTER     (HOENN_23_HOENN_FLAGS + 0x5D) // VERMILION's port office gave it to you
+#define FLAG_HOENN_WINSTRATE_DONE       (HOENN_23_HOENN_FLAGS + 0x5E) // delivered: WIDE LENS, the weekly family match from now on
+#define FLAG_HOENN_WEEKLY_WINSTRATES    (HOENN_23_HOENN_WEEKLY + 0x02) // this week's family match is won
+// H46: the cable car's day off (ROUTE 112's rain day)
+#define FLAG_HOENN_CABLE_LEADING        (HOENN_23_HOENN_FLAGS + 0x5F) // the stranded family follows you down JAGGED PASS
+#define FLAG_HOENN_CABLE_DONE           (HOENN_23_HOENN_FLAGS + 0x60) // they're down: LAVA COOKIES
+#define FLAG_HOENN_HIDE_CABLE_TOP       (HOENN_23_HOENN_FLAGS + 0x61) // the family in MT. CHIMNEY's station (rain days, until led)
+#define FLAG_HOENN_HIDE_CABLE_BOTTOM    (HOENN_23_HOENN_FLAGS + 0x62) // the family in ROUTE 112's station (while you lead them)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

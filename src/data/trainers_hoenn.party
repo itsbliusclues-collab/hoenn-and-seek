@@ -8262,3 +8262,151 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Defense Curl
 - Charm
 
+=== TRAINER_PABLO_2 ===
+Name: VICTOR
+Class: Winstrate
+Pic: Pokefan M
+Gender: Male
+Music: Twins
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Swellow @ Sharp Beak
+Level: 46
+Nature: Jolly
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Brave Bird
+- Facade
+- Quick Attack
+- U-turn
+
+Linoone @ Silk Scarf
+Level: 46
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Extreme Speed
+- Belly Drum
+- Shadow Claw
+- Seed Bomb
+
+Ludicolo @ Leftovers
+Level: 47
+Nature: Modest
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Giga Drain
+- Ice Beam
+- Rain Dance
+
+=== TRAINER_PABLO_3 ===
+Name: VICTORIA
+Class: Winstrate
+Pic: Pokefan F
+Gender: Female
+Music: Twins
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Roserade @ Miracle Seed
+Level: 47
+Nature: Timid
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Giga Drain
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+Altaria @ Leftovers
+Level: 47
+Nature: Calm
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Pulse
+- Moonblast
+- Roost
+- Cotton Guard
+
+Manectric @ Magnet
+Level: 48
+Nature: Timid
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Thunder Wave
+
+=== TRAINER_PABLO_4 ===
+Name: VIVI
+Class: Winstrate
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Azumarill @ Sitrus Berry
+Level: 46
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Play Rough
+- Aqua Jet
+- Belly Drum
+
+Breloom @ Focus Sash
+Level: 47
+Nature: Jolly
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Spore
+- Mach Punch
+- Seed Bomb
+- Rock Tomb
+
+Camerupt @ Charcoal
+Level: 48
+Nature: Quiet
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earth Power
+- Flamethrower
+- Rock Slide
+- Yawn
+
+=== TRAINER_PABLO_5 ===
+Name: VICKY
+Class: Winstrate
+Pic: Expert F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Hariyama @ Black Belt
+Level: 48
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Close Combat
+- Knock Off
+- Bullet Punch
+- Heavy Slam
+
+Gardevoir @ Twisted Spoon
+Level: 48
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Moonblast
+- Thunderbolt
+- Calm Mind
+
+Medicham @ Leftovers
+Level: 50
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+

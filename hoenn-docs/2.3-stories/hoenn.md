@@ -281,6 +281,8 @@ MAUVILLE's old bard (Emerald's `mauville_old_man.c`) writes a song about you fro
 ### H43. The VOLBEAT light show ⭐ (S)
 FRIDAY nights, VOLBEAT and ILLUMISE dance over ROUTE 117's pond. One VOLBEAT can't light up. Find it a flower dusted with SILVERPOWDER (from the PRETTY PETAL). **Reward:** TM114 BUG BUZZ; the show is on every week. *Screen budget:* ROUTE 117 is over, so the show uses the route's existing night objects (Emerald's twins and day-care area are gone; checked at build).
 
+**Built (Hoenn 6):** ROUTE 117 was over its object budget, so the show takes no new objects: on FRIDAY nights (dusk to dawn) the four Pokémon in the day-care yard are redrawn and moved for the night (`HoennVolbeatShowPrepare` rewrites the map's RAM templates before they spawn). A VOLBEAT and two ILLUMISE dance over the north pond; the fourth, a VOLBEAT, sits on the bank at (21,3). Talking to it sends you to the PRETTY PETAL, whose owner dusts a flower (no item: a flag). Held out on a FRIDAY night, its tail lights; the owner then gives TM114 BUG BUZZ. Other nights the yard Pokémon are themselves.
+
 (WANDA's tunnel is H32; WALLY's story starts here too.)
 
 ---
@@ -298,8 +300,12 @@ FRIDAY nights, VOLBEAT and ILLUMISE dance over ROUTE 117's pond. One VOLBEAT can
 ### H45. The WINSTRATES' anniversary (S)
 The WINSTRATES (`Route111_WinstrateFamilysHouse`) are celebrating. Their daughter VICTORIA has been training in Kanto; bring her letter from VERMILION's port. **Reward:** a weekly four-battle family rematch; a WIDE LENS.
 
+**Built (Hoenn 6):** VICTORIA is the mother in Emerald, and VICTOR says his son took the LEAGUE challenge, so the letter is from their son. VICTOR asks once you've beaten the four on ROUTE 111; VERMILION port's woman has the letter; VICTOR gives a WIDE LENS. The weekly match is four back-to-back battles (story trainers, the progress ladder) once a week.
+
 ### H46. The cable car's day off (S)
 On ROUTE 112's rain day the cable car (`Route112_CableCarStation`) stops, and a family is stuck at the top. Walk them down JAGGED PASS. **Reward:** LAVA COOKIES.
+
+**Built (Hoenn 6):** ROUTE 112 got a weather cycle for this (rain, offset 2, `weather_cycles.json`), so it also has its rain wild tables. On that day both attendants say the cable car is closed; ROUTE 112's lets you ride the staff car up while the family (a mother and daughter) is still stuck. Say YES and they follow you (a flag: NPC followers are off); they wait in ROUTE 112's station and give 6 LAVA COOKIES. Leave the way down (MT. CHIMNEY, its station, JAGGED PASS, ROUTE 112 and its station) and they go back up.
 
 ---
 

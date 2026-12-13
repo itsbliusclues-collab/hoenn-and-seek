@@ -48,6 +48,7 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Hoenn 5a | MAUVILLE and NEW MAUVILLE: H39, H40 (H41, H42 in 5b) | built (Hoenn thread, branch `v2.3-stories-hoenn-5`, Dec 13; H39 unlocks K28) |
 | Hoenn ends of K26, K27, K29 | LANETTE's link, SLATEPORT's chairman, COZMO's trip (the Kanto thread builds the Kanto ends and K28 whole) | built (Hoenn thread, branch `v2.3-stories-hoenn-k-ends`, stacked on Hoenn 5a; hand-off flags in `hoenn_events_2_3.h`) |
 | Hoenn 5b | MAUVILLE: H41, H42 | built (Hoenn thread, branch `v2.3-stories-hoenn-5b`, stacked on the K ends) |
+| Hoenn 6 | VERDANTURF, ROUTES 111, 112, 117: H43, H45, H46 (H44, the oasis, comes next) | built (Hoenn thread, branch `v2.3-stories-hoenn-6`, stacked on 5b) |
 
 **Kanto and Hoenn are built by two threads at once (Dec 12).** The split: Hoenn takes only the `HOENN_23_HOENN_*` flag, daily, weekly and var slices; spare flags 0x2980–0x29BF are Kanto's and 0x29C0–0x29FF Hoenn's, spare vars 0x7168–0x716F Kanto's and 0x7170–0x717F Hoenn's; journal heard numbers up to 163 are Kanto's, 164 on Hoenn's (pin them in `journal_flags.json`: the generator would hand out the lowest free one); `LATE_TRAINERS` names A–L are Kanto's, M–Z Hoenn's (no leader, WALLY or TATE slots); event calls 200–214 Kanto, 215–229 Hoenn. Hoenn's code is in `src/hoenn_stories_hoenn.c` and `data/scripts/hoenn_stories_hoenn.inc`. Where both touch a shared file (specials, `hoenn.h`, CLAUDE.md, the checklist), a merge keeps both sides.
 

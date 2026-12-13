@@ -131,6 +131,9 @@
     "STORY_LIGHTS_OUT": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_3"}, {"not_flag": "FLAG_HOENN_LIGHTS_DONE"}], "text": ["The whole city goes dark every night!", "WATTSON thinks it's hilarious. Something in NEW MAUVILLE is eating the power, if you ask me."]},
     "STORY_NEW_MAUVILLE_WIRING": {"kind": "story", "if": [{"flag": "FLAG_HOENN_LIGHTS_BEAT"}, {"not_flag": "FLAG_HOENN_POWER_DONE"}], "text": ["WATTSON's apprentice went down to NEW MAUVILLE.", "He says ELECTRIKE chewed up all the wiring. Poor kid looked ready to cry."]},
     "STORY_RYDEL_BOARD": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_3"}, {"not_flag": "FLAG_HOENN_RYDEL_DOLL"}], "text": ["RYDEL keeps a board of CYCLING ROAD times.", "Ride it fast from the north gate and he'll judge your run. There's a prize every week!"]},
+    "STORY_VOLBEAT_SHOW": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_VOLBEAT_DONE"}], "text": ["On FRIDAY nights VOLBEAT and ILLUMISE dance over the pond up north. It's beautiful!", "But there's always one VOLBEAT sitting on the bank. Its tail never lights up."]},
+    "STORY_WINSTRATE_LETTER": {"kind": "story", "if": [{"defeated": "TRAINER_VICKY"}, {"not_flag": "FLAG_HOENN_WINSTRATE_DONE"}], "text": ["It's Mom and Dad's anniversary! My big brother always writes from KANTO.", "Dad keeps asking if the mail came. Go and ask him about it!"]},
+    "STORY_CABLE_CAR": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CABLE_DONE"}], "text": ["When it rains on ROUTE 112, the cable car stops running.", "Last time, a mother and her little girl were stuck at the top all day!"]},
     "STORY_BARD_SONG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BARD_DONE"}], "text": ["An old bard has been moping around here.", "He says he needs words from six towns for a new song. Their welcome signs, I think?"]},
     "STORY_MARKET_SKITTY": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SKITTY_DONE"}], "text": ["The doll stall at the market keeps losing its yarn.", "And I keep seeing that SKITTY sneak off toward the beach. Funny, isn't it?"]},
     "STORY_SEASHORE_DRINK": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DRINK_DONE"}], "text": ["The SEASHORE HOUSE man wants to make a new summer drink.", "His regulars are tough critics, though. They want a battle with every glass!"]},
@@ -646,7 +649,10 @@
     {"map": "Route109", "script": "Route109_EventScript_SeashoreHouseGirl", "key": "H36_SeashoreGirl", "lines": ["STORY_SEASHORE_DRINK"]},
     {"map": "SlateportCity", "script": "SlateportCity_EventScript_OldWoman", "key": "H38_SlateportOldWoman", "lines": ["STORY_MARKET_SKITTY"]},
     {"map": "MauvilleCity", "script": "MauvilleCity_EventScript_Woman", "key": "H39_MauvilleWoman", "lines": ["STORY_LIGHTS_OUT", "STORY_NEW_MAUVILLE_WIRING"]},
-    {"map": "MauvilleCity_BikeShop", "script": "MauvilleCity_BikeShop_EventScript_Assistant", "key": "H41_BikeShopAssistant", "lines": ["STORY_RYDEL_BOARD"]}
+    {"map": "MauvilleCity_BikeShop", "script": "MauvilleCity_BikeShop_EventScript_Assistant", "key": "H41_BikeShopAssistant", "lines": ["STORY_RYDEL_BOARD"]},
+    {"map": "Route117", "script": "Route117_EventScript_Woman", "key": "H43_Route117Woman", "lines": ["STORY_VOLBEAT_SHOW"]},
+    {"map": "Route111_WinstrateFamilysHouse", "script": "Route111_WinstrateFamilysHouse_EventScript_Vivi", "key": "H45_WinstrateVivi", "lines": ["STORY_WINSTRATE_LETTER"]},
+    {"map": "LavaridgeTown_PokemonCenter_1F", "script": "LavaridgeTown_PokemonCenter_1F_EventScript_Woman", "key": "H46_LavaridgeWoman", "lines": ["STORY_CABLE_CAR"]}
   ],
 
   "reactions": {

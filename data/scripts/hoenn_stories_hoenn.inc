@@ -2819,5 +2819,372 @@ HoennSeek_Text_CozmoDisplayBuilt:
 	.string "different landings.”$"
 
 @ A `goto` target that returns from the `call` that got here.
+@ ================================================================ Line H-6
+@ VERDANTURF, ROUTES 111-112, 117: H43 the VOLBEAT light show, H45 the
+@ WINSTRATES' anniversary, H46 the cable car's day off (Dec 13). Code in
+@ src/hoenn_stories_hoenn.c (H43 / H46 sections).
+
+@ ---------------------------------------------------------------- H43
+@ FRIDAY nights over ROUTE 117's north pond. The day-care yard's four
+@ Pokémon objects become the dancers (HoennVolbeatShowPrepare); the fourth is
+@ the VOLBEAT on the bank that can't light up. The PRETTY PETAL's owner dusts
+@ a flower with SILVERPOWDER for it; once its tail is lit she gives TM114.
+@ Hooks: ROUTE 117's yard objects run Route117YardMon (their usual talk when
+@ the show isn't on); one call in the PRETTY PETAL owner's script.
+
+HoennSeek_EventScript_Route117YardMon::
+	specialvar VAR_RESULT, HoennVolbeatShowRole
+	goto_if_eq VAR_RESULT, HOENN_VOLBEAT_ROLE_NONE, HoennSeek_EventScript_OWMon
+	goto_if_eq VAR_RESULT, HOENN_VOLBEAT_ROLE_DIM, HoennSeek_EventScript_VolbeatDim
+	lock
+	special HoennOWMonCry
+	msgbox HoennSeek_Text_VolbeatDancerSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_VolbeatDancer, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_VolbeatDim:
+	lock
+	faceplayer
+	special HoennOWMonCry
+	goto_if_set FLAG_HOENN_VOLBEAT_DONE, HoennSeek_EventScript_VolbeatLit
+	msgbox HoennSeek_Text_VolbeatDimSound, MSGBOX_DEFAULT
+	waitmoncry
+	setflag FLAG_HOENN_VOLBEAT_MET
+	goto_if_set FLAG_HOENN_VOLBEAT_FLOWER, HoennSeek_EventScript_VolbeatGiveFlower
+	msgbox HoennSeek_Text_VolbeatDim, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_VolbeatGiveFlower:
+	msgbox HoennSeek_Text_VolbeatHoldFlower, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_VolbeatNotYet
+	msgbox HoennSeek_Text_VolbeatSniffs, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_WHITE
+	setflag FLAG_HOENN_VOLBEAT_DONE
+	setobjectmovementtype LOCALID_HOENN_YARD_MON_4, MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT
+	delay 30
+	fadescreenswapbuffers FADE_FROM_WHITE
+	playmoncry SPECIES_VOLBEAT, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_VolbeatLitUp, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_VolbeatNotYet:
+	msgbox HoennSeek_Text_VolbeatNotYet, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_VolbeatLit:
+	msgbox HoennSeek_Text_VolbeatDancerSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_VolbeatLit, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_EventScript_PetalVolbeatFlower::
+	goto_if_set FLAG_HOENN_VOLBEAT_REWARD, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_VOLBEAT_DONE, HoennSeek_EventScript_PetalVolbeatReward
+	goto_if_set FLAG_HOENN_VOLBEAT_FLOWER, HoennSeek_EventScript_PetalVolbeatWaiting
+	goto_if_unset FLAG_HOENN_VOLBEAT_MET, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_PetalVolbeatAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VOLBEAT_FLOWER
+	msgbox HoennSeek_Text_PetalVolbeatFlower, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PetalVolbeatWaiting:
+	msgbox HoennSeek_Text_PetalVolbeatWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PetalVolbeatReward:
+	msgbox HoennSeek_Text_PetalVolbeatThanks, MSGBOX_DEFAULT
+	giveitem ITEM_TM114
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	setflag FLAG_HOENN_VOLBEAT_REWARD
+	msgbox HoennSeek_Text_PetalVolbeatAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------- H45
+@ The WINSTRATES' anniversary. Once you've beaten the four on ROUTE 111,
+@ VICTOR says their son (training in KANTO) wrote, but the letter went to
+@ VERMILION's port; the office's woman gives it to you, VICTOR reads it and
+@ gives a WIDE LENS. From then on the family takes you on, all four back to
+@ back, once a week (story trainers PABLO_2..5, progress ladder).
+@ Hooks: one call in VICTOR's script (VAR_0x8008 is his local ID, which
+@ Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection uses), one
+@ in the VERMILION port woman's script, before her own.
+
+HoennSeek_EventScript_WinstrateVictor::
+	goto_if_not_defeated TRAINER_VICKY, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_WINSTRATE_DONE, HoennSeek_EventScript_WinstrateMatch
+	goto_if_set FLAG_HOENN_WINSTRATE_LETTER, HoennSeek_EventScript_WinstrateDeliver
+	goto_if_set FLAG_HOENN_WINSTRATE_TOLD, HoennSeek_EventScript_WinstrateWaiting
+	msgbox HoennSeek_Text_WinstrateTold, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_WINSTRATE_TOLD
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+HoennSeek_EventScript_WinstrateWaiting:
+	msgbox HoennSeek_Text_WinstrateWaiting, MSGBOX_DEFAULT
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+HoennSeek_EventScript_WinstrateDeliver:
+	msgbox HoennSeek_Text_WinstrateRead, MSGBOX_DEFAULT
+	checkitemspace ITEM_WIDE_LENS
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem ITEM_WIDE_LENS
+	setflag FLAG_HOENN_WINSTRATE_DONE
+	msgbox HoennSeek_Text_WinstrateAfter, MSGBOX_DEFAULT
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+HoennSeek_EventScript_WinstrateMatch:
+	goto_if_set FLAG_HOENN_WEEKLY_WINSTRATES, HoennSeek_EventScript_WinstrateNextWeek
+	msgbox HoennSeek_Text_WinstrateAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_WinstrateDecline
+	msgbox HoennSeek_Text_WinstrateVictor, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_PABLO_2
+	trainerbattle_no_intro TRAINER_PABLO_2, HoennSeek_Text_WinstrateVictorDefeat
+	msgbox HoennSeek_Text_WinstrateVictoria, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_PABLO_3
+	trainerbattle_no_intro TRAINER_PABLO_3, HoennSeek_Text_WinstrateVictoriaDefeat
+	msgbox HoennSeek_Text_WinstrateVivi, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_PABLO_4
+	trainerbattle_no_intro TRAINER_PABLO_4, HoennSeek_Text_WinstrateViviDefeat
+	msgbox HoennSeek_Text_WinstrateVicky, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_PABLO_5
+	trainerbattle_no_intro TRAINER_PABLO_5, HoennSeek_Text_WinstrateVickyDefeat
+	setflag FLAG_HOENN_WEEKLY_WINSTRATES
+	setvar VAR_0x8008, LOCALID_WINSTRATE_HOUSE_VICTOR
+	msgbox HoennSeek_Text_WinstrateWon, MSGBOX_DEFAULT
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+HoennSeek_EventScript_WinstrateDecline:
+	msgbox HoennSeek_Text_WinstrateDecline, MSGBOX_DEFAULT
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+HoennSeek_EventScript_WinstrateNextWeek:
+	msgbox HoennSeek_Text_WinstrateNextWeek, MSGBOX_DEFAULT
+	goto Route111_WinstrateFamilysHouse_EventScript_FaceOriginalDirection
+
+HoennSeek_EventScript_PortWinstrateLetter::
+	goto_if_unset FLAG_HOENN_WINSTRATE_TOLD, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_WINSTRATE_LETTER, HoennSeek_EventScript_StoryReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_PortWinstrate, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message HoennSeek_Text_PortWinstrateGot
+	waitfanfare
+	waitmessage
+	setflag FLAG_HOENN_WINSTRATE_LETTER
+	msgbox HoennSeek_Text_PortWinstrateAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------- H46
+@ On ROUTE 112's rain day (weather_cycles.json) the cable car stops. A
+@ mother and daughter wait in MT. CHIMNEY's station; ROUTE 112's attendant
+@ lets you ride the staff car up to them. They follow you down JAGGED PASS
+@ (FLAG_HOENN_CABLE_LEADING; HoennUpdateStoriesHoenn shows them in ROUTE
+@ 112's station, or sends them back up if you leave the way down) and give
+@ LAVA COOKIES. Hooks: one call in each station attendant's script.
+
+HoennSeek_EventScript_CableCarClosedBottom::
+	specialvar VAR_RESULT, HoennIsCableCarClosed
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_CABLE_DONE, HoennSeek_EventScript_CableClosedBottom
+	goto_if_set FLAG_HOENN_CABLE_LEADING, HoennSeek_EventScript_CableClosedBottom
+	msgbox HoennSeek_Text_CableStaffCar, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Route112_CableCarStation_EventScript_RideCableCar
+	msgbox HoennSeek_Text_CableStaffCarNo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CableClosedBottom:
+	msgbox HoennSeek_Text_CableClosedBottom, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CableCarClosedTop::
+	specialvar VAR_RESULT, HoennIsCableCarClosed
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_CableClosedTop, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CableFamilyTop::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_CableFamilyAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_CableFamilyWait
+	msgbox HoennSeek_Text_CableFamilyFollow, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_CABLE_LEADING
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_CABLE_MOM_TOP
+	removeobject LOCALID_HOENN_CABLE_KID_TOP
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_CableFamilyBehind, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CableFamilyWait:
+	msgbox HoennSeek_Text_CableFamilyWait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CableFamilyBottom::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_CableFamilyThanks, MSGBOX_DEFAULT
+	checkitemspace ITEM_LAVA_COOKIE, 6
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem ITEM_LAVA_COOKIE, 6
+	setflag FLAG_HOENN_CABLE_DONE
+	clearflag FLAG_HOENN_CABLE_LEADING
+	msgbox HoennSeek_Text_CableFamilyBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_CABLE_MOM_BOTTOM
+	removeobject LOCALID_HOENN_CABLE_KID_BOTTOM
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_Text_VolbeatDancerSound:
+	.string "Bzzt! Bzzzt!$"
+HoennSeek_Text_VolbeatDancer:
+	.string "{STR_VAR_1} traces bright loops over\n"
+	.string "the pond, in time with the others.$"
+HoennSeek_Text_VolbeatDimSound:
+	.string "Bzz…$"
+HoennSeek_Text_VolbeatDim:
+	.string "The VOLBEAT watches the others dance.\n"
+	.string "Its tail stays dark, however hard it\l"
+	.string "tries to light it.$"
+HoennSeek_Text_VolbeatHoldFlower:
+	.string "The VOLBEAT watches the others dance.\n"
+	.string "Hold out the PRETTY PETAL's flower?$"
+HoennSeek_Text_VolbeatNotYet:
+	.string "You keep the flower for now.$"
+HoennSeek_Text_VolbeatSniffs:
+	.string "The VOLBEAT sniffs the flower. The\n"
+	.string "SILVERPOWDER on it glitters…$"
+HoennSeek_Text_VolbeatLitUp:
+	.string "The VOLBEAT's tail lit up!\p"
+	.string "It flashes in time with the dancers\n"
+	.string "over the pond.$"
+HoennSeek_Text_VolbeatLit:
+	.string "The VOLBEAT's tail glows as bright as\n"
+	.string "any over the pond.$"
+
+HoennSeek_Text_PetalVolbeatAsk:
+	.string "A VOLBEAT that can't light up? Oh,\n"
+	.string "the poor thing!\p"
+	.string "Sometimes they only need a little\n"
+	.string "something sweet to get going.$"
+HoennSeek_Text_PetalVolbeatFlower:
+	.string "Here, I'll dust one of my flowers with\n"
+	.string "a pinch of SILVERPOWDER.\p"
+	.string "Hold it out to the VOLBEAT on a FRIDAY\n"
+	.string "night, when they all come out to dance.$"
+HoennSeek_Text_PetalVolbeatWaiting:
+	.string "Did the VOLBEAT like the flower?\p"
+	.string "They only dance over ROUTE 117's pond\n"
+	.string "on FRIDAY nights, you know.$"
+HoennSeek_Text_PetalVolbeatThanks:
+	.string "It lit up? I'm so glad!\p"
+	.string "A customer left this with me. It\n"
+	.string "suits someone who helps BUG POKéMON.$"
+HoennSeek_Text_PetalVolbeatAfter:
+	.string "The VOLBEAT will be dancing every\n"
+	.string "FRIDAY now. Go and watch them!$"
+
+HoennSeek_Text_WinstrateTold:
+	.string "Our son wrote from KANTO for our\n"
+	.string "anniversary! At least, he says he did.\p"
+	.string "The letter went to VERMILION's port\n"
+	.string "instead of here. Ah, the sea mail…\p"
+	.string "If you're ever in VERMILION, could you\n"
+	.string "ask at the port for it?$"
+HoennSeek_Text_WinstrateWaiting:
+	.string "Our son's letter is waiting at\n"
+	.string "VERMILION's port, in KANTO.$"
+HoennSeek_Text_WinstrateRead:
+	.string "Our son's letter! Thank you!\p"
+	.string "“Happy anniversary! I made it into the\n"
+	.string "POKéMON LEAGUE's top hundred!\p"
+	.string "Tell VICKY I still use the move she\n"
+	.string "taught me. See you all this summer.”\p"
+	.string "That boy! Here, please take this.$"
+HoennSeek_Text_WinstrateAfter:
+	.string "Come by once a week, and the whole\n"
+	.string "family will take you on, one after\l"
+	.string "another. Our son would like that!$"
+HoennSeek_Text_WinstrateAsk:
+	.string "This week's family match? All four of\n"
+	.string "us, back to back!$"
+HoennSeek_Text_WinstrateDecline:
+	.string "Ready when you are!$"
+HoennSeek_Text_WinstrateNextWeek:
+	.string "You beat the whole family this week!\n"
+	.string "Come back next week for another go.$"
+HoennSeek_Text_WinstrateVictor:
+	.string "VICTOR: I'll start!$"
+HoennSeek_Text_WinstrateVictorDefeat:
+	.string "Still as strong as ever!$"
+HoennSeek_Text_WinstrateVictoria:
+	.string "VICTORIA: My turn, dear!$"
+HoennSeek_Text_WinstrateVictoriaDefeat:
+	.string "My, my!$"
+HoennSeek_Text_WinstrateVivi:
+	.string "VIVI: I've been practicing!$"
+HoennSeek_Text_WinstrateViviDefeat:
+	.string "Aww, not again!$"
+HoennSeek_Text_WinstrateVicky:
+	.string "VICKY: Now for the old pro!$"
+HoennSeek_Text_WinstrateVickyDefeat:
+	.string "Hah! You're the real thing!$"
+HoennSeek_Text_WinstrateWon:
+	.string "You beat all four of us again!\n"
+	.string "Next week we'll be stronger!$"
+
+HoennSeek_Text_PortWinstrate:
+	.string "A letter for the WINSTRATES of ROUTE\n"
+	.string "111 in HOENN? It came here by mistake.\p"
+	.string "You'll take it to them? Thank you!$"
+HoennSeek_Text_PortWinstrateGot:
+	.string "{PLAYER} got the WINSTRATES' letter!$"
+HoennSeek_Text_PortWinstrateAfter:
+	.string "HOENN mail and KANTO mail get mixed up\n"
+	.string "all the time. The ships look alike!$"
+
+HoennSeek_Text_CableStaffCar:
+	.string "The cable car is closed in this rain.\p"
+	.string "But a family is stuck at the top, and\n"
+	.string "the staff car is going up to see them.\p"
+	.string "Would you like to ride along?$"
+HoennSeek_Text_CableStaffCarNo:
+	.string "We'll run again once the rain stops.$"
+HoennSeek_Text_CableClosedBottom:
+	.string "The cable car is closed in this rain.\n"
+	.string "We'll run again tomorrow.$"
+HoennSeek_Text_CableClosedTop:
+	.string "The cable car is closed in this rain.\p"
+	.string "The only way down today is JAGGED\n"
+	.string "PASS, down to ROUTE 112.$"
+HoennSeek_Text_CableFamilyAsk:
+	.string "We came up to see the crater, and\n"
+	.string "then the rain stopped the cable car!\p"
+	.string "Do you know the way down? Could we\n"
+	.string "follow you?$"
+HoennSeek_Text_CableFamilyFollow:
+	.string "Thank you! Come on, sweetie. Stay\n"
+	.string "close to the TRAINER.$"
+HoennSeek_Text_CableFamilyBehind:
+	.string "The family will follow you down\n"
+	.string "JAGGED PASS to ROUTE 112's station.$"
+HoennSeek_Text_CableFamilyWait:
+	.string "We'll wait here, then. I hope the rain\n"
+	.string "stops soon…$"
+HoennSeek_Text_CableFamilyThanks:
+	.string "We made it down! My daughter even\n"
+	.string "liked the ash. Please, take these.$"
+HoennSeek_Text_CableFamilyBye:
+	.string "Next time we'll check the weather\n"
+	.string "before we go anywhere!$"
+
 HoennSeek_EventScript_StoryReturn::
 	return

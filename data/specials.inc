@@ -947,3 +947,7 @@ gSpecials::
 	def_special HoennBardSetWord            @ H42
 	def_special HoennBardWordCount          @ H42
 	def_special HoennBardBufferVerse        @ H42
+	def_special HoennVolbeatShowPrepare     @ H43
+	def_special HoennVolbeatShowRole        @ H43
+	def_special HoennVolbeatShowIsOn        @ H43
+	def_special HoennIsCableCarClosed       @ H46

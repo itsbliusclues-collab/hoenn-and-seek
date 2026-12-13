@@ -6,6 +6,7 @@ Route117_MapScripts::
 	.byte 0
 
 Route117_OnTransition:
+	special HoennVolbeatShowPrepare @ Hoenn & Seek 2.3 H43: FRIDAY night's light show
 	call Route117_EventScript_TryMoveDayCareMan
 	@ set flags for OW daycare mons
 	setflag FLAG_TEMP_1

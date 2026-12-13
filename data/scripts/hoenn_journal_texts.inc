@@ -2998,3 +2998,63 @@ HoennSeek_Text_JournalBardSongFoundText::
 HoennSeek_Text_JournalBardSongStep1::
 	.string "Read the welcome signs of\nRUSTBORO, DEWFORD, SLATEPORT,\lLAVARIDGE, FORTREE and LILYCOVE.\lOne word each for the bard.$"
 
+HoennSeek_Text_JournalVolbeatShowHint::
+	.string "A dark tail?$"
+
+HoennSeek_Text_JournalVolbeatShowTitle::
+	.string "The light show$"
+
+HoennSeek_Text_JournalVolbeatShowRumor::
+	.string "On FRIDAY nights VOLBEAT and\nILLUMISE dance over ROUTE 117's\lpond, but one VOLBEAT can't\llight up.$"
+
+HoennSeek_Text_JournalVolbeatShowFoundText::
+	.string "A flower dusted with SILVERPOWDER\nlit the last VOLBEAT's tail. The\lPRETTY PETAL gave me TM114 BUG\lBUZZ. They dance every\lFRIDAY night.$"
+
+HoennSeek_Text_JournalVolbeatShowWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalVolbeatShowStep1::
+	.string "One VOLBEAT by ROUTE 117's pond\ncan't light its tail. Maybe the\lPRETTY PETAL FLOWER SHOP knows\lsomething that could help.$"
+
+HoennSeek_Text_JournalVolbeatShowStep2::
+	.string "The PRETTY PETAL dusted a flower\nwith SILVERPOWDER. Hold it out to\lthe VOLBEAT on a FRIDAY night.$"
+
+HoennSeek_Text_JournalVolbeatShowStep3::
+	.string "The VOLBEAT's tail lit up! I\nshould tell the PRETTY\lPETAL's owner.$"
+
+HoennSeek_Text_JournalWinstrateLetterHint::
+	.string "A lost letter?$"
+
+HoennSeek_Text_JournalWinstrateLetterTitle::
+	.string "The anniversary$"
+
+HoennSeek_Text_JournalWinstrateLetterRumor::
+	.string "The WINSTRATES of ROUTE 111 are\nwaiting for a letter from their\lson in KANTO.$"
+
+HoennSeek_Text_JournalWinstrateLetterFoundText::
+	.string "I brought the WINSTRATES their\nson's letter from VERMILION.\lVICTOR gave me a WIDE LENS, and\lthe whole family takes me on once\la week.$"
+
+HoennSeek_Text_JournalWinstrateLetterStep1::
+	.string "The WINSTRATES' anniversary letter\nwent to VERMILION's port in KANTO.\lAsk at the port for it.$"
+
+HoennSeek_Text_JournalWinstrateLetterStep2::
+	.string "I have the WINSTRATES' letter.\nTake it to VICTOR on ROUTE 111.$"
+
+HoennSeek_Text_JournalCableCarHint::
+	.string "Stuck up top?$"
+
+HoennSeek_Text_JournalCableCarTitle::
+	.string "The cable car$"
+
+HoennSeek_Text_JournalCableCarRumor::
+	.string "When it rains on ROUTE 112, the\ncable car stops, and people get\lstuck on MT. CHIMNEY.$"
+
+HoennSeek_Text_JournalCableCarFoundText::
+	.string "I led a mother and her daughter\ndown JAGGED PASS on ROUTE 112's\lrain day. They gave me\lLAVA COOKIES.$"
+
+HoennSeek_Text_JournalCableCarWhen::
+	.string "Rain day on ROUTE 112: the cable\ncar is closed.$"
+
+HoennSeek_Text_JournalCableCarStep1::
+	.string "A family is following me down\nJAGGED PASS. They'll wait in ROUTE\l112's cable car station.$"
+

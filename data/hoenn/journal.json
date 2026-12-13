@@ -1294,6 +1294,35 @@
      "found": [{"flag": "FLAG_HOENN_BARD_DONE"}],
      "heard": {"lines": ["STORY_BARD_SONG"], "if": [{"flag": "FLAG_HOENN_BARD_TOLD"}]},
      "progress": [
-       {"if": [{"flag": "FLAG_HOENN_BARD_TOLD"}], "text": "Read the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE. One word each for the bard."}]}
+       {"if": [{"flag": "FLAG_HOENN_BARD_TOLD"}], "text": "Read the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE. One word each for the bard."}]},
+    {"key": "VOLBEAT_SHOW", "page": "hoenn", "hint": "A dark tail?", "title": "The light show",
+     "rumor": "On FRIDAY nights VOLBEAT and ILLUMISE dance over ROUTE 117's pond, but one VOLBEAT can't light up.",
+     "found_text": "A flower dusted with SILVERPOWDER lit the last VOLBEAT's tail. The PRETTY PETAL gave me TM114 BUG BUZZ. They dance every FRIDAY night.",
+     "found": [{"flag": "FLAG_HOENN_VOLBEAT_REWARD"}],
+     "when": {"days": ["FRI"], "times": ["night"], "repeat": true},
+     "heard": {"lines": ["STORY_VOLBEAT_SHOW"], "if": [{"flag": "FLAG_HOENN_VOLBEAT_MET"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_VOLBEAT_MET"}], "text": "One VOLBEAT by ROUTE 117's pond can't light its tail. Maybe the PRETTY PETAL FLOWER SHOP knows something that could help."},
+       {"if": [{"flag": "FLAG_HOENN_VOLBEAT_FLOWER"}], "text": "The PRETTY PETAL dusted a flower with SILVERPOWDER. Hold it out to the VOLBEAT on a FRIDAY night."},
+       {"if": [{"flag": "FLAG_HOENN_VOLBEAT_DONE"}], "text": "The VOLBEAT's tail lit up! I should tell the PRETTY PETAL's owner."}
+     ]},
+    {"key": "WINSTRATE_LETTER", "page": "hoenn", "hint": "A lost letter?", "title": "The anniversary",
+     "rumor": "The WINSTRATES of ROUTE 111 are waiting for a letter from their son in KANTO.",
+     "found_text": "I brought the WINSTRATES their son's letter from VERMILION. VICTOR gave me a WIDE LENS, and the whole family takes me on once a week.",
+     "found": [{"flag": "FLAG_HOENN_WINSTRATE_DONE"}],
+     "heard": {"lines": ["STORY_WINSTRATE_LETTER"], "if": [{"flag": "FLAG_HOENN_WINSTRATE_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_WINSTRATE_TOLD"}], "text": "The WINSTRATES' anniversary letter went to VERMILION's port in KANTO. Ask at the port for it."},
+       {"if": [{"flag": "FLAG_HOENN_WINSTRATE_LETTER"}], "text": "I have the WINSTRATES' letter. Take it to VICTOR on ROUTE 111."}
+     ]},
+    {"key": "CABLE_CAR", "page": "hoenn", "hint": "Stuck up top?", "title": "The cable car",
+     "rumor": "When it rains on ROUTE 112, the cable car stops, and people get stuck on MT. CHIMNEY.",
+     "found_text": "I led a mother and her daughter down JAGGED PASS on ROUTE 112's rain day. They gave me LAVA COOKIES.",
+     "found": [{"flag": "FLAG_HOENN_CABLE_DONE"}],
+     "when": {"weather": ["Route112"], "text": "Rain day on ROUTE 112: the cable car is closed."},
+     "heard": {"lines": ["STORY_CABLE_CAR"], "if": [{"flag": "FLAG_HOENN_CABLE_LEADING"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_CABLE_LEADING"}], "text": "A family is following me down JAGGED PASS. They'll wait in ROUTE 112's cable car station."}
+     ]}
   ]
 }

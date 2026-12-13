@@ -1410,3 +1410,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The PONYTA DOLL lands in the PC and can go on a mat in your base.
 - [ ] The bard's song plays once on HOENN SOUND (POKéGEAR radio, outside Johto) after he sings it.
 
+## 2.3 stories, Hoenn line 6 (Dec 13; `2.3-stories/hoenn.md` H43, H45, H46)
+- [ ] ROUTE 117 on a FRIDAY night: do the dancers over the pond read as a light show? (Two of them stand on water tiles.)
+- [ ] The WINSTRATES' weekly match: four teams of three at the progress ladder; too easy or too hard back to back?
+- [ ] ROUTE 112's rain day: ride the staff car up (YES), then walk the family down JAGGED PASS on foot (its ledges only go down).
+- [ ] ROUTE 112's new rain day: its rain wild table and the rain over the cable car's stations.
+

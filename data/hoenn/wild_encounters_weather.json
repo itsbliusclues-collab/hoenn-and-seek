@@ -7610,6 +7610,75 @@
       }
     },
     {
+      "map": "MAP_ROUTE112",
+      "base_label": "gHoenn_Route112_hns_Rain",
+      "land_mons": {
+        "encounter_rate": 20,
+        "mons": [
+          {
+            "min_level": 44,
+            "max_level": 44,
+            "species": "SPECIES_AZUMARILL"
+          },
+          {
+            "min_level": 44,
+            "max_level": 44,
+            "species": "SPECIES_AZUMARILL"
+          },
+          {
+            "min_level": 44,
+            "max_level": 44,
+            "species": "SPECIES_AZUMARILL"
+          },
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "species": "SPECIES_CAMERUPT"
+          },
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "species": "SPECIES_AZUMARILL"
+          },
+          {
+            "min_level": 42,
+            "max_level": 42,
+            "species": "SPECIES_CAMERUPT"
+          },
+          {
+            "min_level": 47,
+            "max_level": 47,
+            "species": "SPECIES_AZUMARILL"
+          },
+          {
+            "min_level": 47,
+            "max_level": 47,
+            "species": "SPECIES_CAMERUPT"
+          },
+          {
+            "min_level": 47,
+            "max_level": 47,
+            "species": "SPECIES_LOMBRE"
+          },
+          {
+            "min_level": 47,
+            "max_level": 47,
+            "species": "SPECIES_MASQUERAIN"
+          },
+          {
+            "min_level": 47,
+            "max_level": 47,
+            "species": "SPECIES_CASTFORM"
+          },
+          {
+            "min_level": 47,
+            "max_level": 47,
+            "species": "SPECIES_AZUMARILL"
+          }
+        ]
+      }
+    },
+    {
       "map": "MAP_ROUTE120",
       "base_label": "gHoenn_Route120_hns_Storm",
       "land_mons": {

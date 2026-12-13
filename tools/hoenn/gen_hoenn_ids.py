@@ -126,6 +126,11 @@ LATE_TRAINERS = [
     "TRAINER_NICOLAS_3",            # H36: the SEASHORE HOUSE tasters (DWAYNE)
     "TRAINER_MADELINE_3",           # H36: JOHANNA
     "TRAINER_NICOLAS_4",            # H36: SIMON
+    # 2.3 stories, Hoenn line H-6
+    "TRAINER_PABLO_2",              # H45: the WINSTRATES' weekly family match (VICTOR)
+    "TRAINER_PABLO_3",              # H45: VICTORIA
+    "TRAINER_PABLO_4",              # H45: VIVI
+    "TRAINER_PABLO_5",              # H45: VICKY
 ]
 
 def rd(p):

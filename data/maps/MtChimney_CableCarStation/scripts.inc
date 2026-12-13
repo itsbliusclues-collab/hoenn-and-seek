@@ -30,6 +30,7 @@ MtChimney_CableCarStation_EventScript_ExitCableCar::
 MtChimney_CableCarStation_EventScript_Attendant::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_CableCarClosedTop @ Hoenn & Seek 2.3 H46: no rides on ROUTE 112's rain day
 	msgbox MtChimney_CableCarStation_Text_CableCarReadyGetOn, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, MtChimney_CableCarStation_EventScript_RideCableCar
 	goto_if_eq VAR_RESULT, NO, MtChimney_CableCarStation_EventScript_DeclineRide

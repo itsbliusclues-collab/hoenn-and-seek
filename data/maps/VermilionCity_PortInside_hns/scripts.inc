@@ -2,6 +2,7 @@ VermilionCity_PortInside_hns_MapScripts::
 	.byte 0
 
 VermilionPortIndoor_EventScript_Teacher::
+	call HoennSeek_EventScript_PortWinstrateLetter @ Hoenn & Seek 2.3 H45: the WINSTRATES' letter
 	goto HoennSeek_EventScript_PortLetter @ Hoenn & Seek 2.3 K10: the sailor's letter
 VermilionPortIndoor_EventScript_TeacherPlain::
 	msgbox VermilionPortPassage_Text_Teacher, MSGBOX_DEFAULT

@@ -31,6 +31,7 @@ Route112_CableCarStation_EventScript_ExitCableCar::
 Route112_CableCarStation_EventScript_Attendant::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_CableCarClosedBottom @ Hoenn & Seek 2.3 H46: no rides on ROUTE 112's rain day
 	msgbox Route112_CableCarStation_Text_CableCarReadyGetOn, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route112_CableCarStation_EventScript_RideCableCar
 	goto_if_eq VAR_RESULT, NO, Route112_CableCarStation_EventScript_DeclineRide
