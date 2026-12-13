@@ -940,3 +940,4 @@ gSpecials::
 	def_special HoennLeadWeakToStudent      @ H31
 	def_special HoennTrendStart             @ H35
 	def_special HoennTrendTurn              @ H35
+	def_special HoennPowerPanelsDone        @ H40

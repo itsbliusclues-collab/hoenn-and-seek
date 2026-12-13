@@ -1397,3 +1397,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **The trendy phrase (H35):** DEWFORD's trend boy (above the POKéMON CENTER) says this week's phrase. YES opens EASY CHAT; set your own. Then in SLATEPORT, MAUVILLE, RUSTBORO, FORTREE and LILYCOVE one person says it on every other talk. Next week a new phrase rolls and he asks again. Check DEWFORD's HALL board and the TV still behave.
 - [ ] **The name mix-up (H37):** the NAME RATER asks; the sailor in the POKéMON CENTER and the gentleman in the house by the shipyard give clues; pick WINGULL for BREEZE: RARE CANDY. A wrong pick just asks again. The NAME RATER rates names as usual afterwards.
 - [ ] **The yarn thief (H38):** the market's doll clerk asks; look at the SKITTY by the stalls and it bolts south. It waits on the beach by the steps; search the crate beside it: SILK SCARF. Tell the clerk; the SKITTY is back at the market. Does the bolt look right on real hardware timing?
+
+## 2.3 stories, Hoenn line 5a: MAUVILLE and NEW MAUVILLE (Dec 13; `2.3-stories/hoenn.md` H39, H40)
+
+- [ ] **The lights (H39):** with three Hoenn BADGES and WATTSON beaten, he asks about the blackouts. Walk to NEW MAUVILLE's generator room through the switch doors the normal way (the emulator test warped there) and battle MANECTRIC; it can't be caught. A win takes you to ROUTE 118 with the pack; WATTSON gives TM119. Does the pack read well in ROUTE 118's grass?
+- [ ] **The apprentice (H40):** in NEW MAUVILLE's entrance afterwards. Re-wire the three panels by flipping the colour switches on the way, as a player would; each panel sparks on a dead circuit. Then AIR BALLOON and CELL BATTERY, and he's gone.

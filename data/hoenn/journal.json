@@ -1273,6 +1273,24 @@
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_SKITTY_TOLD"}], "text": "The doll stall's yarn keeps vanishing, and the market's SKITTY looks guilty."},
        {"if": [{"flag": "FLAG_HOENN_SKITTY_RAN"}], "text": "The SKITTY ran off with the yarn, south toward the beach."},
-       {"if": [{"flag": "FLAG_HOENN_SKITTY_FOUND"}], "text": "I found the yarn in a crate on the beach. I should tell the doll stall."}]}
+       {"if": [{"flag": "FLAG_HOENN_SKITTY_FOUND"}], "text": "I found the yarn in a crate on the beach. I should tell the doll stall."}]},
+    {"key": "LIGHTS_OUT", "page": "hoenn", "hint": "Dark nights?", "title": "Lights out",
+     "rumor": "MAUVILLE goes dark every night, and WATTSON just laughs about it. Something's eating NEW MAUVILLE's power.",
+     "found_text": "An ELECTRIKE pack was living off NEW MAUVILLE's generator. I calmed its MANECTRIC and the pack moved to ROUTE 118. WATTSON gave me TM119 THUNDER FANG.",
+     "found": [{"flag": "FLAG_HOENN_LIGHTS_DONE"}],
+     "heard": {"lines": ["STORY_LIGHTS_OUT"], "if": [{"flag": "FLAG_HOENN_LIGHTS_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_LIGHTS_TOLD"}], "text": "WATTSON wants me to look in NEW MAUVILLE's generator room. The power there goes every night."},
+       {"if": [{"flag": "FLAG_HOENN_LIGHTS_BEAT"}], "text": "The ELECTRIKE pack lives in ROUTE 118's grass now. I should tell WATTSON."}]},
+    {"key": "NEW_MAUVILLE_WIRING", "page": "hoenn", "hint": "Chewed wires?", "title": "The apprentice",
+     "rumor": "WATTSON's apprentice dreams of running NEW MAUVILLE, but the ELECTRIKE left its wiring in shreds.",
+     "found_text": "I re-wired NEW MAUVILLE's three panels for WATTSON's apprentice. He gave me an AIR BALLOON and a CELL BATTERY.",
+     "found": [{"flag": "FLAG_HOENN_POWER_DONE"}],
+     "heard": {"lines": ["STORY_NEW_MAUVILLE_WIRING"], "if": [{"flag": "FLAG_HOENN_POWER_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_POWER_TOLD"}], "text": "The ELECTRIKE chewed three panels in NEW MAUVILLE. West office and entrance hall on BLUE, the middle lab on GREEN."},
+       {"if": [{"flag": "FLAG_HOENN_POWER_TOLD"}], "list": [{"if": {"flag": "FLAG_HOENN_POWER_PANEL_1"}, "name": "WEST OFFICE"}, {"if": {"flag": "FLAG_HOENN_POWER_PANEL_2"}, "name": "MIDDLE LAB"}, {"if": {"flag": "FLAG_HOENN_POWER_PANEL_3"}, "name": "ENTRANCE"}],
+        "text": "Re-wired: {STR_VAR_2}. Still to do: {STR_VAR_3}."},
+       {"if": [{"flag": "FLAG_HOENN_POWER_PANEL_1"}, {"flag": "FLAG_HOENN_POWER_PANEL_2"}, {"flag": "FLAG_HOENN_POWER_PANEL_3"}], "text": "All three panels hum again. The apprentice is in NEW MAUVILLE's entrance hall."}]}
   ]
 }

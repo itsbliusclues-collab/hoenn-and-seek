@@ -1925,3 +1925,274 @@ HoennSeek_Text_SkittyBoxEmpty:
 HoennSeek_Text_SkittyBoxFull:
 	.string "There's something silky in the crate,\n"
 	.string "but the BAG is full.$"
+
+@ ================================================================ Line H-5
+@ MAUVILLE and NEW MAUVILLE. Flags below the "Line H-5" marker in
+@ constants/hoenn_events_2_3.h; hide flags set by HoennUpdateStoriesHoenn.
+
+@ ---------------------------------------------------------------- H39
+@ The lights go out in MAUVILLE. Once his NEW MAUVILLE errand is done,
+@ WATTSON laughs about the city going dark every night. An ELECTRIKE pack has
+@ moved into NEW MAUVILLE's generator room; beat its MANECTRIC (scaled, no
+@ catching) and the pack follows you out to ROUTE 118's grass. WATTSON gives
+@ TM119 and mentions LT. SURGE: Kanto's K28 (the blackout bet) starts from
+@ FLAG_HOENN_LIGHTS_DONE.
+@ Hook: one call in MauvilleCity_Gym_EventScript_Wattson, after the
+@ THUNDERBOLT line. It returns to WATTSON's own talk, or ends it.
+
+HoennSeek_EventScript_WattsonLights::
+	goto_if_set FLAG_HOENN_LIGHTS_DONE, HoennSeek_EventScript_LightsReturn
+	goto_if_set FLAG_HOENN_LIGHTS_BEAT, HoennSeek_EventScript_WattsonLightsThanks
+	goto_if_set FLAG_HOENN_LIGHTS_TOLD, HoennSeek_EventScript_WattsonLightsRemind
+	msgbox HoennSeek_Text_WattsonLightsAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_LIGHTS_TOLD
+	release
+	end
+HoennSeek_EventScript_WattsonLightsRemind:
+	msgbox HoennSeek_Text_WattsonLightsRemind, MSGBOX_DEFAULT
+HoennSeek_EventScript_LightsReturn:
+	return
+HoennSeek_EventScript_WattsonLightsThanks:
+	msgbox HoennSeek_Text_WattsonLightsThanks, MSGBOX_DEFAULT
+	giveitem ITEM_TM119
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LightsBagFull
+	setflag FLAG_HOENN_LIGHTS_DONE
+	msgbox HoennSeek_Text_WattsonLightsSurge, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_LightsBagFull:
+	msgbox HoennSeek_Text_WattsonLightsBagFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_PackLeader::
+	lock
+	faceplayer
+	playmoncry SPECIES_MANECTRIC, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_PackLeaderSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_PackLeader, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_NO_WILD_CATCHING
+	setvar VAR_0x8004, SPECIES_MANECTRIC
+	special HoennSetupScaledWildBattle
+	dowildbattle
+	clearflag FLAG_NO_WILD_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_PackStays
+	msgbox HoennSeek_Text_PackCalm, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_LIGHTS_BEAT
+	warp MAP_ROUTE118, 52, 12
+	waitstate
+	end
+HoennSeek_EventScript_PackStays:
+	msgbox HoennSeek_Text_PackStays, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_PackElectrike::
+	lock
+	faceplayer
+	playmoncry SPECIES_ELECTRIKE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_ElectrikeSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_ElectrikeGnaw, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_PackHome::
+	lock
+	faceplayer
+	playmoncry SPECIES_ELECTRIKE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_ElectrikeSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_PackHome, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------- H40
+@ WATTSON's apprentice. Once the pack is gone he waits in NEW MAUVILLE's
+@ entrance hall: the ELECTRIKE chewed three panels' wiring. Each panel only
+@ takes a re-wire while its circuit is live, which is the barrier buttons'
+@ state (VAR_TEMP_1 BLUE, VAR_TEMP_2 GREEN, set by Emerald's map script):
+@ the west office and the entrance hall on BLUE, the middle lab on GREEN.
+
+HoennSeek_EventScript_Apprentice::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_POWER_TOLD, HoennSeek_EventScript_ApprenticeCount
+	msgbox HoennSeek_Text_ApprenticeAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_POWER_TOLD
+	release
+	end
+HoennSeek_EventScript_ApprenticeCount:
+	specialvar VAR_RESULT, HoennPowerPanelsDone
+	goto_if_eq VAR_RESULT, 3, HoennSeek_EventScript_ApprenticeThanks
+	msgbox HoennSeek_Text_ApprenticeWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ApprenticeThanks:
+	msgbox HoennSeek_Text_ApprenticeThanks, MSGBOX_DEFAULT
+	checkitemspace ITEM_AIR_BALLOON
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ApprenticeBagFull
+	checkitemspace ITEM_CELL_BATTERY
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ApprenticeBagFull
+	giveitem ITEM_AIR_BALLOON
+	giveitem ITEM_CELL_BATTERY
+	setflag FLAG_HOENN_POWER_DONE
+	msgbox HoennSeek_Text_ApprenticeBye, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ApprenticeBagFull:
+	msgbox HoennSeek_Text_ApprenticeBagFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_PowerPanel1::
+	lockall
+	goto_if_set FLAG_HOENN_POWER_PANEL_1, HoennSeek_EventScript_PanelFixed
+	goto_if_unset FLAG_HOENN_POWER_TOLD, HoennSeek_EventScript_PanelChewed
+	goto_if_ne VAR_TEMP_1, 1, HoennSeek_EventScript_PanelDead
+	setflag FLAG_HOENN_POWER_PANEL_1
+	goto HoennSeek_EventScript_PanelRewired
+HoennSeek_EventScript_PowerPanel2::
+	lockall
+	goto_if_set FLAG_HOENN_POWER_PANEL_2, HoennSeek_EventScript_PanelFixed
+	goto_if_unset FLAG_HOENN_POWER_TOLD, HoennSeek_EventScript_PanelChewed
+	goto_if_ne VAR_TEMP_2, 1, HoennSeek_EventScript_PanelDead
+	setflag FLAG_HOENN_POWER_PANEL_2
+	goto HoennSeek_EventScript_PanelRewired
+HoennSeek_EventScript_PowerPanel3::
+	lockall
+	goto_if_set FLAG_HOENN_POWER_PANEL_3, HoennSeek_EventScript_PanelFixed
+	goto_if_unset FLAG_HOENN_POWER_TOLD, HoennSeek_EventScript_PanelChewed
+	goto_if_ne VAR_TEMP_1, 1, HoennSeek_EventScript_PanelDead
+	setflag FLAG_HOENN_POWER_PANEL_3
+HoennSeek_EventScript_PanelRewired:
+	playse SE_PIN
+	msgbox HoennSeek_Text_PanelRewired, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, HoennPowerPanelsDone
+	goto_if_ne VAR_RESULT, 3, HoennSeek_EventScript_PanelEnd
+	msgbox HoennSeek_Text_PanelAllDone, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PanelEnd
+HoennSeek_EventScript_PanelFixed:
+	msgbox HoennSeek_Text_PanelFixed, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PanelEnd
+HoennSeek_EventScript_PanelChewed:
+	msgbox HoennSeek_Text_PanelChewed, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PanelEnd
+HoennSeek_EventScript_PanelDead:
+	playse SE_BANG
+	msgbox HoennSeek_Text_PanelDead, MSGBOX_DEFAULT
+HoennSeek_EventScript_PanelEnd:
+	releaseall
+	end
+
+HoennSeek_Text_WattsonLightsAsk:
+	.string "Wahahahah! You know what's funny?\n"
+	.string "MAUVILLE goes dark every night!\p"
+	.string "Ever since NEW MAUVILLE's generator\n"
+	.string "was fixed, something down there has\l"
+	.string "been eating the power.\p"
+	.string "I'd go myself, but I'm a GYM LEADER!\n"
+	.string "Take a look in the generator room for\l"
+	.string "me, would you?$"
+
+HoennSeek_Text_WattsonLightsRemind:
+	.string "The lights went out again last night!\n"
+	.string "Wahahahah! Something's in NEW\l"
+	.string "MAUVILLE's generator room, I'm sure.$"
+
+HoennSeek_Text_WattsonLightsThanks:
+	.string "An ELECTRIKE pack, nibbling on my\n"
+	.string "generator? Wahahahah!\p"
+	.string "The lights stayed on all night.\n"
+	.string "Here, this suits a spark like you!$"
+
+HoennSeek_Text_WattsonLightsBagFull:
+	.string "Wahahahah! Your BAG's as full as my\n"
+	.string "generator! Come back with some room.$"
+
+HoennSeek_Text_WattsonLightsSurge:
+	.string "Now I can brag to LT. SURGE.\n"
+	.string "He swears VERMILION never goes dark.\p"
+	.string "He's never seen a city run on pure\n"
+	.string "electricity like MAUVILLE! Wahahahah!$"
+
+HoennSeek_Text_PackLeaderSound:
+	.string "Grrrah!$"
+
+HoennSeek_Text_PackLeader:
+	.string "MANECTRIC is crackling with stolen\n"
+	.string "power! It won't leave the generator.$"
+
+HoennSeek_Text_PackCalm:
+	.string "MANECTRIC calmed down. It shook the\n"
+	.string "sparks out of its mane.\p"
+	.string "The pack followed you out of NEW\n"
+	.string "MAUVILLE, all the way to ROUTE 118.$"
+
+HoennSeek_Text_PackStays:
+	.string "MANECTRIC still guards the generator.$"
+
+HoennSeek_Text_ElectrikeSound:
+	.string "Rrrk! Rrrk!$"
+
+HoennSeek_Text_ElectrikeGnaw:
+	.string "ELECTRIKE is gnawing on a cable.\n"
+	.string "Its fur stands on end.$"
+
+HoennSeek_Text_PackHome:
+	.string "ELECTRIKE rolls around in the grass,\n"
+	.string "far from any cables.$"
+
+HoennSeek_Text_ApprenticeAsk:
+	.string "Hi! I'm WATTSON's apprentice. I'll run\n"
+	.string "NEW MAUVILLE one day!\p"
+	.string "But those ELECTRIKE chewed three\n"
+	.string "panels' wiring, and I can't fix them\l"
+	.string "while the circuit's dead.\p"
+	.string "The west office's panel and the one in\n"
+	.string "the entrance hall run on the BLUE\l"
+	.string "circuit. The middle lab's is GREEN.\p"
+	.string "Press the right switch, then re-wire\n"
+	.string "the panel. Could you do it for me?$"
+
+HoennSeek_Text_ApprenticeWaiting:
+	.string "{STR_VAR_1} of the 3 panels are re-wired.\n"
+	.string "West and entrance on BLUE, the middle\l"
+	.string "lab on GREEN.$"
+
+HoennSeek_Text_ApprenticeThanks:
+	.string "All three panels! The whole building\n"
+	.string "hums again. Thank you!\p"
+	.string "WATTSON gave me these for my first\n"
+	.string "big job. They're yours, really.$"
+
+HoennSeek_Text_ApprenticeBagFull:
+	.string "Oh, your BAG's full. Come back when\n"
+	.string "there's room for two things!$"
+
+HoennSeek_Text_ApprenticeBye:
+	.string "I'm off to tell WATTSON. He'll laugh,\n"
+	.string "I bet!$"
+
+HoennSeek_Text_PanelChewed:
+	.string "A control panel. Its wiring has been\n"
+	.string "chewed through.$"
+
+HoennSeek_Text_PanelDead:
+	.string "Sparks fly! This panel's circuit isn't\n"
+	.string "live right now.$"
+
+HoennSeek_Text_PanelRewired:
+	.string "{PLAYER} re-wired the panel.\n"
+	.string "The lights flicker on!$"
+
+HoennSeek_Text_PanelAllDone:
+	.string "That's all three panels. WATTSON's\n"
+	.string "apprentice should hear about this.$"
+
+HoennSeek_Text_PanelFixed:
+	.string "The panel hums. Its wiring is new.$"

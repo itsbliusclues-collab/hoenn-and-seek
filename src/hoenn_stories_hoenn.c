@@ -26,6 +26,9 @@
 //
 // Line H-4 (DEWFORD and SLATEPORT): H35 DEWFORD's trendy phrase, H37 the name
 // rater's mix-up, H38 a SKITTY in the market.
+//
+// Line H-5 (MAUVILLE and NEW MAUVILLE): H39 the lights go out in MAUVILLE
+// (Kanto's K28 waits on it), H40 WATTSON's apprentice.
 #include "global.h"
 #include "battle_util.h"
 #include "field_specials.h"
@@ -39,6 +42,7 @@
 #include "hoenn.h"
 #include "pokeblock.h"
 #include "random.h"
+#include "string_util.h"
 #include "rtc.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
@@ -262,9 +266,28 @@ void HoennUpdateStoriesHoenn(void)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SLATEPORT_CITY)
      && FlagGet(FLAG_HOENN_SKITTY_RAN) && !FlagGet(FLAG_HOENN_SKITTY_FOUND))
         SetObjEventTemplateCoords(LOCALID_HOENN_MARKET_SKITTY, HOENN_SKITTY_BEACH_X, HOENN_SKITTY_BEACH_Y);
+
+    // H39: once WATTSON has told you about the blackouts, the ELECTRIKE pack
+    // sits by NEW MAUVILLE's generator; once its MANECTRIC is beaten, the pack
+    // lives in ROUTE 118's grass.
+    FlagSetTo(FLAG_HOENN_HIDE_PACK, !FlagGet(FLAG_HOENN_LIGHTS_TOLD) || FlagGet(FLAG_HOENN_LIGHTS_BEAT));
+    FlagSetTo(FLAG_HOENN_HIDE_PACK_118, !FlagGet(FLAG_HOENN_LIGHTS_BEAT));
+
+    // H40: WATTSON's apprentice waits in NEW MAUVILLE's entrance hall once the
+    // pack is gone, until the wiring is fixed.
+    FlagSetTo(FLAG_HOENN_HIDE_APPRENTICE, !FlagGet(FLAG_HOENN_LIGHTS_BEAT) || FlagGet(FLAG_HOENN_POWER_DONE));
 }
 
 // ---- Specials ---------------------------------------------------------------
+
+// H40: how many of NEW MAUVILLE's three panels you've re-wired (in STR_VAR_1 too).
+u16 HoennPowerPanelsDone(void)
+{
+    u16 count = FlagGet(FLAG_HOENN_POWER_PANEL_1) + FlagGet(FLAG_HOENN_POWER_PANEL_2) + FlagGet(FLAG_HOENN_POWER_PANEL_3);
+
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return count;
+}
 
 // H24: specialvar VAR_RESULT, HoennPagesFound: how many of BIRCH's six pages
 // you've picked up.
