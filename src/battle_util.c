@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_arena.h"
 #include "battle_environment.h"
+#include "hoenn.h" // Hoenn & Seek 2.3 K5: your MEWTWO disobeys until it trusts you
 #include "battle_pyramid.h"
 #include "battle_util.h"
 #include "battle_controllers.h"
@@ -5725,6 +5726,20 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         return OBEYS;
+#if IS_HNS
+    // Hoenn & Seek 2.3 K5: the MEWTWO you caught doesn't trust you yet. It
+    // listens one turn in four, whatever your badges, and otherwise disobeys
+    // as a Lv 100 Pokémon would for a trainer with almost none.
+    if (HoennMewtwoDisobeys(gBattlerAttacker))
+    {
+        if ((Random() % 4) == 0)
+            return OBEYS;
+        levelReferenced = MAX_LEVEL;
+        obedienceLevel = 20;
+        rnd = Random();
+        goto disobeys;
+    }
+#endif
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
     if (FlagGet(FLAG_BADGE08_GET)) // Rain Badge, ignore obedience altogether
@@ -5761,6 +5776,9 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (calc < obedienceLevel)
         return OBEYS;
 
+#if IS_HNS
+disobeys:
+#endif
     //  Clear the Z-Move flags if the battler is disobedient as to not waste the Z-Move
     if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE)
     {

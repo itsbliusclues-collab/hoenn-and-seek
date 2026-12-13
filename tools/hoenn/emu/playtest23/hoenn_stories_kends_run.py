@@ -147,7 +147,14 @@ def cozmo():
         st = settle(f"{OUT}/c1_{k}.ss")
         if E.getflag(st, C["FLAG_HOENN_COZMO_TRIP"]):
             break
-    check("trip started", E.getflag(st, C["FLAG_HOENN_COZMO_TRIP"]))
+    # Until K29's Kanto end is built (HOENN_K29_KANTO_BUILT), COZMO stays home;
+    # the rest is tested with the trip flag poked on.
+    built = "HOENN_K29_KANTO_BUILT           TRUE" in open(os.path.join(HERE, "../../../../include/constants/hoenn_events_2_3.h")).read()
+    if built:
+        check("trip started", E.getflag(st, C["FLAG_HOENN_COZMO_TRIP"]))
+    else:
+        check("COZMO stays home until the Kanto end is built", not E.getflag(st, C["FLAG_HOENN_COZMO_TRIP"]))
+        st = E.poke(st, f"{OUT}/c1p.ss", flags_on=[C["FLAG_HOENN_COZMO_TRIP"]])
     g = E.go(st, *COZMO, 5, 7, f"{OUT}/c2g.ss")
     check("COZMO gone on a reload", E.getflag(g, C["FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO"]))
     E.run([f"loadstate {g}", "wait 30", f"shot {OUT}/cozmo_away.png"])

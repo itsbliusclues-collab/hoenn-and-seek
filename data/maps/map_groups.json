@@ -1853,7 +1853,6 @@
     "DarkCave_Burrow_hoenn",
     "FuchsiaCity_SafariZoneHighland_hoenn",
     "RuinsOfAlph_Sanctum_hoenn",
-    "CinnabarIsland_Lab_hoenn",
     "Route41_Lagoon_hoenn",
     "Pangea_Edge_hoenn",
     "Pangea_Forest_hoenn",
@@ -1896,6 +1895,8 @@
     "SaffronCity_PsychicFamily_hoenn",
     "SaffronCity_ReporterHouse_hoenn",
     "CinnabarIsland_House_hoenn",
-    "CinnabarIsland_Mart_hoenn"
+    "CinnabarIsland_Mart_hoenn",
+    "CinnabarIsland_Lab_hoenn",
+    "FuchsiaCity_House1_2F_hoenn"
   ]
 }

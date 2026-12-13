@@ -910,7 +910,7 @@
 #define FLAG_HOENN_DAILY_MEWTWO_GONE    (HOENN_LANE_B_DAILY + 0x0D)   // knocked out today
 #define FLAG_HOENN_DAILY_RUNT_GIFT      (HOENN_LANE_B_DAILY + 0x13)   // 2.3: the garden runt (part 16) got today's gift; from the top of the block
 #define HOENN_JOURNAL_PAGES      6
-#define HOENN_JOURNAL_CAMEO_PAGES 4
+#define HOENN_JOURNAL_CAMEO_PAGES 4 // unused since 2.3 K5 (the cameo follows the lab)
 #define HOENN_MEW_ROUTE1     0 // VAR_0x8009 for the blur's specials
 #define HOENN_MEW_ROUTE22    1
 #define HOENN_MEW_ROUTE101   2

@@ -922,10 +922,15 @@ gSpecials::
 	def_special HoennLeadStaysAwake         @ 2.3 K16
 	def_special HoennCinnabarStages         @ 2.3 K4
 	def_special HoennSetupArmoredMewtwo     @ 2.3 K5
+	def_special HoennMewtwoInParty          @ 2.3 K5: your own MEWTWO is in the party
+	def_special HoennFlashObjectWhite       @ 2.3 K5: an object flashes white (the armor falls off)
 	def_special HoennGardenSign             @ 2.3 K34
 	def_special HoennGardenSeed
 	def_special HoennGardenCounts
 	def_special HoennCeladonGarden
+	def_special HoennKogaSlide
+	def_special HoennKogaStudyOnLoad
+	def_special HoennKogaPieces
 	def_special HoennFamilyAdopt            @ 2.3 K8
 	def_special HoennStoryGiftLevel         @ 2.3 K9
 

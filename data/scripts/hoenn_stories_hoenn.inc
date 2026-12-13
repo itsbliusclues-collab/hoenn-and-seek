@@ -2679,6 +2679,9 @@ HoennSeek_EventScript_CozmoMoonRock::
 	goto_if_set FLAG_HOENN_COZMO_DONE, HoennSeek_EventScript_StoryReturn
 	goto_if_set FLAG_HOENN_COZMO_HOME, HoennSeek_EventScript_CozmoMoonRockHome
 	goto_if_set FLAG_HOENN_COZMO_TRIP, HoennSeek_EventScript_StoryReturn
+#if !HOENN_K29_KANTO_BUILT
+	return @ the Kanto end isn't built yet: he stays home (constants/hoenn_events_2_3.h)
+#endif
 	msgbox HoennSeek_Text_CozmoMoonRockOff, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_HOENN_COZMO_TRIP

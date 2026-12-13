@@ -170,6 +170,12 @@ u16 HoennSilverTierForScript(void); // specialvar
 void HoennSilverStarterUpdate(void);
 // 2.3 P17 (src/hoenn_cruise.c): the S.S. TIDAL's weekend cruise.
 void HoennCruiseUpdate(void);
+// 2.3 K5 (src/hoenn_stories.c): your MEWTWO doesn't obey until it trusts you.
+bool32 HoennMewtwoDisobeys(u32 battler);
+void HoennMewtwoNoteBattle(void);
+void HoennMewtwoAfterBattleUpdate(void);
+bool16 HoennMewtwoInParty(void); // specialvar
+void HoennFlashObjectWhite(void); // special
 void HoennUpdateCruise(void);
 u16 HoennSilverStarterSpecies(void);
 u16 HoennSilverStarterForScript(void); // specialvar
@@ -281,6 +287,10 @@ u16 HoennGardenSign(void);                  // 2.3 K34: ERIKA's garden
 bool16 HoennGardenSeed(void);
 u16 HoennGardenCounts(void);
 void HoennCeladonGarden(void);
+void HoennKogaSlide(void);
+void HoennKogaStudyOnLoad(void);
+bool32 HoennKogaTrailPausesSafari(void);
+u16 HoennKogaPieces(void);
 bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_stories.c (K25)
 const u8 *HoennStoriesFollowerScript(void);
 u16 HoennDittoShowFace(void);

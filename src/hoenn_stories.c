@@ -31,12 +31,15 @@
 // Kanto line 4k: K16 the song of JIGGLYPUFF.
 // Kanto line 5 (CINNABAR): K3 BLAINE's lost quiz, K4 bricks for CINNABAR.
 #include "global.h"
+#include "battle.h"
 #include "battle_setup.h"
 #include "data.h"
 #include "event_data.h"
 #include "hoenn.h"
+#include "palette.h"
 #include "pokemon.h"
 #include "rtc.h"
+#include "script.h"
 #include "string_util.h"
 #include "constants/battle_partner.h"
 #include "constants/flags.h"
@@ -55,6 +58,13 @@
 #include "constants/items.h"
 #include "constants/hoenn_events_2_1.h"
 #include "constants/hoenn_events.h"
+#include "event_object_movement.h"
+#include "sound.h"
+#include "sprite.h"
+#include "task.h"
+#include "util.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 #if IS_HNS
 
@@ -412,14 +422,22 @@ static void UpdateBricks(void)
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_CINNABAR, bricks < HOENN_BRICKS_STONE);
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_VERMILION, bricks < HOENN_BRICKS_STONE);
 
-    // K5: BLAINE waits at the top of the stairs until he lets you down; the
-    // armored MEWTWO is in its pod until its armor breaks (and never once the
-    // real MEWTWO is caught: the terminal tells that save the story instead).
+    // K5: BLAINE waits at the top of the stairs until he lets you down; MEWTWO
+    // stands beside KESSLER until its armor breaks (and never once it's caught:
+    // a save that caught it before 2.3 reads on the terminal how it got away).
+    // KESSLER stays until JENNY takes him; JENNY is only out for the arrest.
     FlagSetTo(FLAG_HOENN_HIDE_LAB_BLAINE, bricks != HOENN_BRICKS_DONE
                                          || VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_OPEN);
     FlagSetTo(FLAG_HOENN_HIDE_ARMORED_MEWTWO, FlagGet(FLAG_HOENN_ARMOR_BROKEN)
                                              || FlagGet(FLAG_HOENN_CAUGHT_MEWTWO));
-    FlagSetTo(FLAG_HOENN_HIDE_LAB_ARIANA, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_ADMIN);
+    FlagSetTo(FLAG_HOENN_HIDE_LAB_CHIEF, VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_DONE);
+    FlagSet(FLAG_HOENN_HIDE_LAB_JENNY);
+    FlagSet(FLAG_HOENN_HIDE_LAB_MEWTWO_FREE);
+
+    // A MEWTWO caught before 2.3 (it never wore the armor here) obeys as it did:
+    // it counts as trusting you (HoennMewtwoDisobeys, the journal's entry).
+    if (FlagGet(FLAG_HOENN_CAUGHT_MEWTWO) && !FlagGet(FLAG_HOENN_ARMOR_BROKEN))
+        FlagSet(FLAG_HOENN_MEWTWO_TRUSTS);
 
     // K34: ERIKA waits in the lot once JENNY's CELADON case is solved, and tends
     // the garden after; the berry trees are there once it's planted. HnS's own
@@ -430,6 +448,18 @@ static void UpdateBricks(void)
     {
         FlagSet(FLAG_HIDE_FOUNTAIN_ERIKA);
         FlagClear(FLAG_HIDE_DOJO_ERIKA);
+    }
+    // K7: JANINE waits in KOGA's study with the whole scroll; the KOFFING shows
+    // in the one SAFARI area the trail has reached.
+    {
+        u32 study = VarGet(VAR_HOENN_STORY_STUDY);
+
+        FlagSetTo(FLAG_HOENN_HIDE_STUDY_JANINE, study != HOENN_STUDY_SCROLL);
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_BEACH, study != HOENN_STUDY_TRAIL);
+        FlagSetTo(FLAG_HOENN_KOFFING_SCARE_BEACH, study == HOENN_STUDY_TRAIL); // its smell keeps the EXEGGCUTE off (sprite budget)
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_MOUNTAIN, study != HOENN_STUDY_BEACH);
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_CAVE, study != HOENN_STUDY_MOUNTAIN);
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_LAIR, study != HOENN_STUDY_CAVE);
     }
     // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
     // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.
@@ -851,4 +881,259 @@ void HoennCeladonGarden(void)
     }
     for (i = 0; i < ARRAY_COUNT(sGardenSoil); i++)
         MapGridSetMetatileEntryAt(sGardenSoil[i].x + MAP_OFFSET, sGardenSoil[i].y + MAP_OFFSET, GARDEN_SOIL);
+}
+
+// ---------------------------------------------------------------------------
+// K5's follow-up (Bryan, Dec 12): the MEWTWO you catch in CERULEAN CAVE doesn't
+// trust you yet. Until MR. FUJI has met it and it has chosen you on CINNABAR
+// (FLAG_HOENN_MEWTWO_TRUSTS), it ignores orders far more than the badge rule
+// would (battle_util.c asks HoennMewtwoDisobeys), and after every battle it took
+// part in, even one it didn't finish, you say what to do about it (a script from
+// the overworld frame). Only your own MEWTWO counts: a traded one, a partner's
+// or one at the BATTLE FRONTIER doesn't. A MEWTWO caught before 2.3 never wore
+// the armor and trusts you already (HoennUpdateStories).
+
+extern const u8 HoennSeek_EventScript_MewtwoWontListen[];
+
+static EWRAM_DATA bool8 sMewtwoFought = FALSE;
+
+static bool32 MewtwoQuestOpen(void)
+{
+    return FlagGet(FLAG_HOENN_CAUGHT_MEWTWO)
+        && FlagGet(FLAG_HOENN_ARMOR_BROKEN)
+        && !FlagGet(FLAG_HOENN_MEWTWO_TRUSTS);
+}
+
+static bool32 IsOwnMewtwo(struct Pokemon *mon)
+{
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+
+    if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_MEWTWO)
+        return FALSE;
+    GetMonData(mon, MON_DATA_OT_NAME, otName);
+    return !IsOtherTrainer(GetMonData(mon, MON_DATA_OT_ID), otName);
+}
+
+bool32 HoennMewtwoDisobeys(u32 battler)
+{
+    if (!MewtwoQuestOpen())
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED))
+        return FALSE;
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)
+        return FALSE;
+    return IsOwnMewtwo(&gPlayerParty[gBattlerPartyIndexes[battler]]);
+}
+
+// Every battle frame (BattleMainCB2): was your MEWTWO out at any point?
+void HoennMewtwoNoteBattle(void)
+{
+    u32 battler;
+
+    if (sMewtwoFought || !MewtwoQuestOpen())
+        return;
+    for (battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (HoennMewtwoDisobeys(battler))
+        {
+            sMewtwoFought = TRUE;
+            return;
+        }
+    }
+}
+
+// Every overworld frame: once the battle's own scripts are done, say it.
+void HoennMewtwoAfterBattleUpdate(void)
+{
+    if (!sMewtwoFought)
+        return;
+    if (ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked() || gPaletteFade.active)
+        return;
+    sMewtwoFought = FALSE;
+    if (!MewtwoQuestOpen())
+        return;
+    ScriptContext_SetupScript(HoennSeek_EventScript_MewtwoWontListen);
+}
+
+// specialvar VAR_RESULT, HoennMewtwoInParty: your own MEWTWO is in the party
+// (FUJI and CINNABAR's scene need it with you, not in a box).
+bool16 HoennMewtwoInParty(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (IsOwnMewtwo(&gPlayerParty[i]))
+            return TRUE;
+    return FALSE;
+}
+
+// special HoennFlashObjectWhite (K5, Bryan Dec 12): the object with local ID
+// VAR_0x8004 on this map flashes white VAR_0x8005 times (a crack sound each),
+// then stays white; the script waits (waitstate) and swaps it for another
+// object, whose own palette loads normally. The armored MEWTWO uses it when its
+// armor falls off. Only the object's own palette slot is blended.
+#define FLASH_FRAMES 16 // one flash: 8 frames up to white, 8 back
+
+static void Task_FlashObjectWhite(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u8 objectId;
+    u16 palOffset;
+    u32 t, coeff;
+
+    // data[0] local ID, data[1] flashes left, data[2] frame in the flash
+    if (TryGetObjectEventIdByLocalIdAndMap(data[0], gSaveBlock1Ptr->location.mapNum,
+                                           gSaveBlock1Ptr->location.mapGroup, &objectId))
+    {
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        return;
+    }
+    if (gPaletteFade.active) // e.g. the screen still fading in after a battle
+        return;
+    palOffset = OBJ_PLTT_ID(gSprites[gObjectEvents[objectId].spriteId].oam.paletteNum);
+
+    t = data[2];
+    if (t == 0 && data[1] > 0)
+        PlaySE(SE_ICE_CRACK);
+    if (data[1] == 0)
+    {
+        // the last flash: up to white and hold there
+        coeff = (t >= 8) ? 16 : t * 2;
+        BlendPalette(palOffset, 16, coeff, RGB_WHITE);
+        if (++data[2] > 20)
+        {
+            DestroyTask(taskId);
+            ScriptContext_Enable();
+        }
+        return;
+    }
+    if (t < 8)
+        coeff = t * 2;
+    else if (t < FLASH_FRAMES)
+        coeff = (FLASH_FRAMES - t) * 2;
+    else
+        coeff = 0; // the pause between flashes
+    BlendPalette(palOffset, 16, coeff, RGB_WHITE);
+    if (++data[2] >= FLASH_FRAMES + 6) // a short pause between flashes
+    {
+        data[2] = 0;
+        data[1]--;
+    }
+}
+
+void HoennFlashObjectWhite(void)
+{
+    u8 taskId = CreateTask(Task_FlashObjectWhite, 80);
+
+    gTasks[taskId].data[0] = gSpecialVar_0x8004;
+    gTasks[taskId].data[1] = gSpecialVar_0x8005;
+    gTasks[taskId].data[2] = 0;
+}
+
+// ---- K7: KOGA's study ----------------------------------------------------
+// Two sliding pieces of furniture, drawn one tile at a time so the move reads
+// as a slide (Brock, Dec 12: "if you can make the transition good"): the
+// script calls special HoennKogaSlide with VAR_0x8004 = which piece and
+// VAR_0x8005 = 1, 2, ... with a sound, a DrawWholeMapView and a short delay
+// between steps. Each step moves the piece one column left and shows one more
+// column of what was behind it. The maps' ON_LOAD (special HoennKogaStudyOnLoad)
+// draws the last step once the piece has moved. Raw block values (metatile,
+// collision, elevation), from FuchsiaCity_House1_hns and PalletTown_RedsHouse_2F_hns.
+struct KogaSlide
+{
+    const u16 *piece;  // w x h: the furniture
+    const u16 *behind; // w x behindRows: what it uncovers, same columns
+    u8 x, y, w, h, behindRows, steps;
+};
+// 1F: the cabinet and lamp (8-10, 0-2) slide over the window to (5-7, 0-2) and
+// uncover a staircase (rows 2-3) with its mat at (10,2) (the stair warp).
+static const u16 sKogaCabinet[] = {
+    0x4a8, 0x746, 0x747,
+    0x4b3, 0x4b4, 0x4b5,
+    0x30bb, 0x30bc, 0x30bd,
+};
+static const u16 sKogaStairs[] = {
+    0x4a8, 0x4a8, 0x4a8,
+    0x4b0, 0x4b0, 0x4b0,
+    0x4da, 0x4db, 0x30dc,
+    0x4e2, 0x4e3, 0x30e4,
+};
+// 2F: the false wall (a bookshelf at 5-6, 0-2) slides to (3-4, 0-2) and uncovers
+// an open window: the KOFFING's way out over the roofs.
+static const u16 sKogaShelf[] = {
+    0x30dd, 0x30de,
+    0x433, 0x434,
+    0x30ed, 0x30ee,
+};
+static const u16 sKogaWindow[] = {
+    0x4b8, 0x4d7,
+    0x4c0, 0x4d9,
+    0x30b1, 0x30b1,
+};
+static const struct KogaSlide sKogaSlides[] = {
+    {sKogaCabinet, sKogaStairs, 8, 0, 3, 3, 4, 3},
+    {sKogaShelf, sKogaWindow, 5, 0, 2, 3, 3, 2},
+};
+
+static void DrawKogaSlide(const struct KogaSlide *s, u32 step)
+{
+    u32 i, y;
+
+    for (y = 0; y < s->behindRows; y++)
+        for (i = s->w - step; i < s->w; i++)
+            MapGridSetMetatileEntryAt(s->x + i + MAP_OFFSET, s->y + y + MAP_OFFSET, s->behind[y * s->w + i]);
+    for (y = 0; y < s->h; y++)
+        for (i = 0; i < s->w; i++)
+            MapGridSetMetatileEntryAt(s->x - step + i + MAP_OFFSET, s->y + y + MAP_OFFSET, s->piece[y * s->w + i]);
+}
+
+void HoennKogaSlide(void)
+{
+    const struct KogaSlide *s = &sKogaSlides[gSpecialVar_0x8004 ? 1 : 0];
+
+    DrawKogaSlide(s, min(gSpecialVar_0x8005, s->steps));
+}
+
+static bool32 InMap(u16 map)
+{
+    return gSaveBlock1Ptr->location.mapGroup == (map >> 8) && gSaveBlock1Ptr->location.mapNum == (map & 0xFF);
+}
+
+void HoennKogaStudyOnLoad(void)
+{
+    if (InMap(MAP_FUCHSIA_CITY_HOUSE1_HNS) && VarGet(VAR_HOENN_STORY_STUDY) >= HOENN_STUDY_OPEN)
+        DrawKogaSlide(&sKogaSlides[0], sKogaSlides[0].steps);
+    else if (InMap(MAP_FUCHSIA_CITY_HOUSE1_2F_HOENN) && FlagGet(FLAG_HOENN_STUDY_WALL_OPEN))
+        DrawKogaSlide(&sKogaSlides[1], sKogaSlides[1].steps);
+}
+
+// SafariZoneTakeStep (src/safari_zone.c): the KOFFING trail doesn't cost SAFARI
+// steps (the plan's default) in the area where the KOFFING is out.
+bool32 HoennKogaTrailPausesSafari(void)
+{
+    switch (VarGet(VAR_HOENN_STORY_STUDY))
+    {
+    case HOENN_STUDY_TRAIL:
+        return InMap(MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH_HNS);
+    case HOENN_STUDY_BEACH:
+        return InMap(MAP_FUCHSIA_CITY_SAFARI_ZONE_MOUNTAIN_HNS);
+    case HOENN_STUDY_MOUNTAIN:
+    case HOENN_STUDY_CAVE:
+        return InMap(MAP_FUCHSIA_CITY_SAFARI_ZONE_CAVE_HNS);
+    }
+    return FALSE;
+}
+
+// specialvar VAR_RESULT, HoennKogaPieces: scroll pieces found so far (STR_VAR_1 too).
+u16 HoennKogaPieces(void)
+{
+    u32 state = VarGet(VAR_HOENN_STORY_STUDY), pieces = 0;
+
+    if (state > HOENN_STUDY_TRAIL)
+        pieces = min(state, HOENN_STUDY_SCROLL) - HOENN_STUDY_TRAIL;
+    ConvertIntToDecimalStringN(gStringVar1, pieces, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return pieces;
 }

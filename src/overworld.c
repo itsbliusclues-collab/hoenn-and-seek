@@ -1920,6 +1920,7 @@ static void OverworldBasic(void)
     HoennSilverStarterUpdate(); // Hoenn & Seek (2.1-09)
     HoennPangeaStreamUpdate(); // Hoenn & Seek (2.2-07)
     HoennCruiseUpdate(); // Hoenn & Seek (2.3 P17): the S.S. TIDAL's voyage shots
+    HoennMewtwoAfterBattleUpdate(); // Hoenn & Seek (2.3 K5): your MEWTWO won't listen
 #endif
     AnimateSprites();
     CameraUpdate();

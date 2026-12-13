@@ -1868,6 +1868,9 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+#if IS_HNS
+    HoennMewtwoNoteBattle(); // Hoenn & Seek 2.3 K5: was your MEWTWO out?
+#endif
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

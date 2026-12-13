@@ -1055,13 +1055,16 @@ HoennSeek_Text_JournalMansionJournalRumor::
 	.string "Pages of the burned MANSION's\njournal keep turning up all over\lKANTO. They're signed FUJI.$"
 
 HoennSeek_Text_JournalMansionJournalFoundText::
-	.string "Six pages of MR. FUJI's journal,\nand the POKéMON they were about,\lin CERULEAN's deepest cave.$"
+	.string "MR. FUJI's journal told how MEWTWO\nwas made. You found it at last,\ldeep in CERULEAN CAVE.$"
 
 HoennSeek_Text_JournalMansionJournalStep1::
 	.string "You've found {STR_VAR_1} of the six\njournal pages. MR. FUJI in\lLAVENDER might know more.$"
 
 HoennSeek_Text_JournalMansionJournalStep2::
-	.string "All six pages! The journal ends in\nCERULEAN CAVE's deepest floor.$"
+	.string "MEWTWO is free, and it flew toward\nCERULEAN. FUJI's journal says it\lwould hide under CERULEAN's cave.$"
+
+HoennSeek_Text_JournalMansionJournalStep3::
+	.string "All six pages. The last one says\nthat if MEWTWO is ever free, it\lwill hide under CERULEAN's cave.$"
 
 HoennSeek_Text_JournalMewBlurHint::
 	.string "A pink blur?$"
@@ -1514,7 +1517,7 @@ HoennSeek_Text_JournalUnopenedSafeRumor::
 	.string "Builders found a safe in the back\nwall of VIRIDIAN's GYM. It\lwas GIOVANNI's.$"
 
 HoennSeek_Text_JournalUnopenedSafeFoundText::
-	.string "GIOVANNI's safe held an AMULET\nCOIN, a TM, a letter to his son\land a page about something called\lPROJECT: ARMOR.$"
+	.string "GIOVANNI's safe held an AMULET\nCOIN, a TM, a letter to his son\land a page about something called\lPROJECT: M.$"
 
 HoennSeek_Text_JournalUnopenedSafeStep1::
 	.string "The safe in BLUE's GYM takes three\nnumbers. JENNY thinks GIOVANNI hid\lthem at his GYM, SILPH CO. and the\lGAME CORNER.$"
@@ -1934,19 +1937,46 @@ HoennSeek_Text_JournalArmorLabRumor::
 	.string "BLAINE stands over the stairs the\ncrew found in CINNABAR's crater.\lHe knows what's down there.$"
 
 HoennSeek_Text_JournalArmorLabFoundText::
-	.string "Under CINNABAR, ROCKET kept a\nsecond MEWTWO in armor. The armor\lbroke and MEWTWO teleported away.\lFUJI's first page was on the\llab's terminal.$"
+	.string "Under CINNABAR, ROCKET had kept\nMEWTWO in armor since the MANSION\lburned. You broke the armor,\lMEWTWO went free, and JENNY took\lin ROCKET's chief scientist.$"
 
 HoennSeek_Text_JournalArmorLabStep1::
 	.string "BLAINE won't let you down the\ncrater's stairs until KANTO calls\lyou its champion.$"
 
 HoennSeek_Text_JournalArmorLabStep2::
-	.string "BLAINE and FUJI made MEWTWO.\nROCKET made another and put it in\larmor, in a lab under CINNABAR.\lBreak the armor.$"
+	.string "GIOVANNI's safe held a page:\nPROJECT: M, CINNABAR. BLAINE, at\lthe crater's stairs, will want it\lonce KANTO calls you its champion.$"
 
 HoennSeek_Text_JournalArmorLabStep3::
-	.string "ARIANA ran. MEWTWO's pod is\ncracking, behind the lab's gate.$"
+	.string "BLAINE wants a name for what's\nunder CINNABAR. JENNY in VIRIDIAN\lhas been going through\lROCKET's leftovers.$"
 
 HoennSeek_Text_JournalArmorLabStep4::
-	.string "MEWTWO's armor broke and it\nteleported away. Somewhere no one\lcan find it…$"
+	.string "You have the PROJECT: M page from\nGIOVANNI's safe. Show it to BLAINE\lat the crater's stairs.$"
+
+HoennSeek_Text_JournalArmorLabStep5::
+	.string "BLAINE and FUJI made MEWTWO from\nMEW's DNA. ROCKET has kept it in\larmor under CINNABAR since the\lMANSION burned. Break the armor.$"
+
+HoennSeek_Text_JournalArmorLabStep6::
+	.string "You beat ROCKET's chief scientist,\nKESSLER, and he sent MEWTWO at\lyou. Beat it to break its armor.$"
+
+HoennSeek_Text_JournalMewtwoTrustHint::
+	.string "MEWTWO won't obey?$"
+
+HoennSeek_Text_JournalMewtwoTrustTitle::
+	.string "MEWTWO's choice$"
+
+HoennSeek_Text_JournalMewtwoTrustRumor::
+	.string "The MEWTWO you caught won't listen\nto you, whatever your BADGES say.$"
+
+HoennSeek_Text_JournalMewtwoTrustFoundText::
+	.string "On CINNABAR, where the MANSION\nstood, MEWTWO chose to stay\lwith you.$"
+
+HoennSeek_Text_JournalMewtwoTrustWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalMewtwoTrustStep1::
+	.string "MEWTWO won't listen to you. MR.\nFUJI in LAVENDER made it. Bring it\lto him and ask what's wrong.$"
+
+HoennSeek_Text_JournalMewtwoTrustStep2::
+	.string "MR. FUJI says to take MEWTWO home:\nCINNABAR, at night, where the\lMANSION stood. Keep it in\lyour party.$"
 
 HoennSeek_Text_JournalErikaGardenHint::
 	.string "A garden?$"
@@ -1965,6 +1995,78 @@ HoennSeek_Text_JournalErikaGardenStep1::
 
 HoennSeek_Text_JournalErikaGardenStep2::
 	.string "The garden is planted. Its berries\ngrow back every few days.$"
+
+HoennSeek_Text_JournalKogaStudyHint::
+	.string "KOGA's study?$"
+
+HoennSeek_Text_JournalKogaStudyTitle::
+	.string "The stolen scroll$"
+
+HoennSeek_Text_JournalKogaStudyRumor::
+	.string "JANINE says her father kept a\nstudy in FUCHSIA, above the house\lby the pond. Someone has been\lin it.$"
+
+HoennSeek_Text_JournalKogaStudyFoundText::
+	.string "KOGA's scroll is back in its case.\nIt was his map of a secret path\lout of the SAFARI, and JANINE gave\lyou his RAZOR FANG.$"
+
+HoennSeek_Text_JournalKogaStudyStep1::
+	.string "JANINE: Father's study is above\nthe house by the pond. The stairs\lare hidden somewhere downstairs.$"
+
+HoennSeek_Text_JournalKogaStudyStep2::
+	.string "A cabinet slid aside to stairs.\nKOGA's scroll case upstairs is\lempty and smells of poison ink.$"
+
+HoennSeek_Text_JournalKogaStudyStep3::
+	.string "A KOFFING took KOGA's scroll out\nof the window and into the SAFARI.\lPieces found: 0 of 4.$"
+
+HoennSeek_Text_JournalKogaStudyStep4::
+	.string "Pieces found: 1 of 4. The KOFFING\nwent on to the MOUNTAIN.$"
+
+HoennSeek_Text_JournalKogaStudyStep5::
+	.string "Pieces found: 2 of 4. The KOFFING\nwent into a cave behind a rock.$"
+
+HoennSeek_Text_JournalKogaStudyStep6::
+	.string "Pieces found: 3 of 4. The KOFFING\nstill has the last one, up by a\ltunnel in the CAVE.$"
+
+HoennSeek_Text_JournalKogaStudyStep7::
+	.string "Pieces found: 4 of 4. The scroll\nis a map of a tunnel back to\lFUCHSIA. JANINE is waiting in\lthe study.$"
+
+HoennSeek_Text_JournalKogaStudyStep8::
+	.string "JANINE gave you KOGA's RAZOR FANG.\nHis tunnel in the CAVE leads back\lto the study.$"
+
+HoennSeek_Text_JournalBlackoutBetHint::
+	.string "SURGE's bet?$"
+
+HoennSeek_Text_JournalBlackoutBetTitle::
+	.string "The blackout bet$"
+
+HoennSeek_Text_JournalBlackoutBetRumor::
+	.string "LT. SURGE and WATTSON have a bet\non: whose city keeps its lights\lon longer.$"
+
+HoennSeek_Text_JournalBlackoutBetFoundText::
+	.string "VERMILION and MAUVILLE went dark\nfor one hour on the same night.\lBoth leaders say they lost first.\lLT. SURGE gave you an ELECTIRIZER.$"
+
+HoennSeek_Text_JournalBlackoutBetStep1::
+	.string "LT. SURGE wants you to look at\nWATTSON's generator in\lNEW MAUVILLE.$"
+
+HoennSeek_Text_JournalBlackoutBetStep2::
+	.string "WATTSON's generator runs on a\ncracked coil. WATTSON should hear\labout this.$"
+
+HoennSeek_Text_JournalBlackoutBetStep3::
+	.string "WATTSON wants you to look at LT.\nSURGE's generator in the POWER\lPLANT on ROUTE 10.$"
+
+HoennSeek_Text_JournalBlackoutBetStep4::
+	.string "The POWER PLANT's generator has a\nworn belt. Tell LT. SURGE at the\lVERMILION docks on a weekend.$"
+
+HoennSeek_Text_JournalBlackoutBetStep5::
+	.string "LT. SURGE gave you a spare coil\nfor WATTSON's generator. Don't\ltell WATTSON.$"
+
+HoennSeek_Text_JournalBlackoutBetStep6::
+	.string "WATTSON's generator has SURGE's\ncoil now. Go and see WATTSON.$"
+
+HoennSeek_Text_JournalBlackoutBetStep7::
+	.string "WATTSON gave you a belt for\nSURGE's generator at the POWER\lPLANT. It's a secret.$"
+
+HoennSeek_Text_JournalBlackoutBetStep8::
+	.string "SURGE's generator has WATTSON's\nbelt now. LT. SURGE is at the\ldocks on weekends.$"
 
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
