@@ -402,6 +402,12 @@
 // split the spares: flags 0x2980-0x29BF Kanto, 0x29C0-0x29FF Hoenn; vars
 // 0x7168-0x716F Kanto, 0x7170-0x717F Hoenn.)
 #define HOENN_23_HOENN_FLAGS_SPARE    (HOENN_23_FLAGS_SPARE + 0x40) // 0x29C0, 64
+
+// ==== Shared 2.3 flags (HOENN_23_FLAGS_SPARE + 0x00..0x3F) ===============
+// SILVER at VERMILION's port (Dec 13, Bryan: a rival scene near the start of
+// KANTO): data/scripts/hoenn_silver_port.inc.
+#define FLAG_HOENN_HIDE_PORT_SILVER     (HOENN_23_FLAGS_SPARE + 0x00) // his object on the pier (set on every load unless the scene is due)
+#define FLAG_HOENN_SILVER_PORT_MET      (HOENN_23_FLAGS_SPARE + 0x01) // the scene played (MT. MOON's opening line follows it)
 #define HOENN_23_HOENN_VARS_SPARE     (HOENN_23_VARS_SPARE + 0x08)  // 0x7170, 16
 
 // ---- Line H-1: LITTLEROOT and PETALBURG WOODS
