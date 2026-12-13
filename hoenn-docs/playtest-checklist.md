@@ -1385,6 +1385,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 6d: BRENDAN & MAY in KANTO (Dec 13; `2.3-stories/kanto.md` K30)
 
 - [ ] **BRENDAN & MAY in KANTO (K30):** after BIRCH gives you their numbers, on a SATURDAY or SUNDAY: MAY at the north end of the CERULEAN CAPE (with two COOLTRAINERS), BRENDAN on SAFFRON DOJO's mat (with a BLACK BELT and a BATTLE GIRL). Weekdays: neither is there. Say NO once, then YES: pick three POKéMON, tag battle. Are the partners' levels right for where you are? MAY gives a DESTINY KNOT (full bag: she keeps it for your next talk). Each leaves after their battle; their goodbye mentions the other. Check the journal (KANTO page) after each step. During the SUICUNE chase on the cape, does the scene look crowded?
+- [ ] **…and not in LITTLEROOT at the same time:** after WALLACE (MAY's call), with a KANTO tag battle still to do, BRENDAN & MAY are outside LITTLEROOT (or at home, once beaten) on weekdays only; on a SATURDAY or SUNDAY LITTLEROOT is empty and they're in KANTO.
 
 ## 2.3 stories, Kanto line 6c: COZMO in MT. MOON (Dec 13; `2.3-stories/kanto.md` K29)
 

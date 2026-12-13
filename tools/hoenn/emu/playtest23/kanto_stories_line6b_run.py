@@ -65,8 +65,20 @@ if not tested:
     s = E.poke(s, f"{OUT}/_6.ss", flags_on=[C["FLAG_HOENN_LINK_TESTED"]])
 s, t = talk_at(s, *BILL, "bill_stuck")
 check("BILL: his half is in the PC", any("PC" in x for x in t))
+def swap_lead(state_in, state_out):
+    """Swap the first two party slots: an Imposter DITTO copies LAPRAS's
+    WATER ABSORB, and fight() (moves 1-3: SURF first) then heals it forever."""
+    party = E.s("gPlayerParty")
+    w = E.read_words(state_in, party, 50)  # slots 0 and 1, 100 bytes each
+    a, b = w[:25], w[25:]
+    cmds = [f"loadstate {state_in}"] + [f"w32 {party + 4 * k:x} {v}" for k, v in enumerate(b + a)]
+    E.run(cmds + ["wait 2", f"savestate {state_out}"])
+    return state_out
+
+
+s = swap_lead(s, f"{OUT}/_lead.ss")
 s, t = talk_at(s, "GoldenrodCity_BillsHouse_hns", 0, 2, "UP", "billpc_ditto", presses=4)
-bt, still = E.fight(s, f"{OUT}/ditto.ss", rounds=80, hp=1)
+bt, still = E.fight(s, f"{OUT}/ditto.ss", rounds=200, hp=1)
 s = f"{OUT}/ditto.ss"
 E.run([f"loadstate {s}"] + ["press B 4", "wait 60"] * 8 + [f"savestate {OUT}/ditto2.ss"]); s = f"{OUT}/ditto2.ss"
 check("BILL's half is out", not still and E.getflag(s, C["FLAG_HOENN_LINK_BILL_HALF"]))
