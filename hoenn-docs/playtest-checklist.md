@@ -1481,3 +1481,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] WINONA's SWABLU on a SATURDAY: is it clear it only shows after the morning chorus? Both choices (home / stay) read right?
 - [ ] FORTREE's rope bridge feathers: one a day from either bridge tile; easy to find?
 
+## 2.3 stories, Hoenn line 10b (Dec 13; `2.3-stories/hoenn.md` H56–H58)
+- [ ] The three gauges (crates on ROUTES 119, 120 and 121): easy to find from the field worker's line? Does the INSTITUTE's forecaster make the weather days easy enough to catch?
+- [ ] The rewards: a rock per reading, then PEAT BLOCK + LIGHT CLAY, a PEAT BLOCK each week. Fair for three trips on weather days?
+- [ ] The CASTFORM test: SCIENTIST FARREN's three Pokémon are Lv 30, a gentle show. Too easy, or right for a demonstration?
+- [ ] The PELIPPER post: the woman's directions to the five houses clear enough? Is the "before 6 PM" limit tight enough to matter (FORTREE to LILYCOVE by Fly)?
+- [ ] The five letters' gossip lines: do they read right next to what they point at?

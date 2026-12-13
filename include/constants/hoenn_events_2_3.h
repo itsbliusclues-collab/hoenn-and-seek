@@ -715,4 +715,38 @@
 #define FLAG_HOENN_HIDE_CLIFF_SWABLU    (HOENN_23_HOENN_FLAGS + 0x88)
 #define FLAG_HOENN_DAILY_BRIDGE_WING    (HOENN_23_HOENN_DAILY + 0x04) // today's wing is picked up
 
+// ---- Line H-10b: the WEATHER INSTITUTE and FORTREE's bird post (Dec 13)
+
+// H56, the bog readings: the INSTITUTE's field worker (1F) wants readings from
+// three gauges on their routes' weather days (ROUTE 119's and ROUTE 120's
+// storms, ROUTE 121's rain). A rock per reading, then PEAT BLOCK + LIGHT CLAY,
+// then a PEAT BLOCK a week.
+#define FLAG_HOENN_BOG_TOLD             (HOENN_23_HOENN_FLAGS + 0x89) // he asked you: the gauges are out
+#define FLAG_HOENN_BOG_READ_119         (HOENN_23_HOENN_FLAGS + 0x8A) // readings taken (on the weather day)
+#define FLAG_HOENN_BOG_READ_120         (HOENN_23_HOENN_FLAGS + 0x8B)
+#define FLAG_HOENN_BOG_READ_121         (HOENN_23_HOENN_FLAGS + 0x8C)
+#define FLAG_HOENN_BOG_DONE             (HOENN_23_HOENN_FLAGS + 0x8D) // all three in: PEAT BLOCK and LIGHT CLAY given
+#define FLAG_HOENN_HIDE_GAUGES          (HOENN_23_HOENN_FLAGS + 0x8E) // the three gauges (out from TOLD on, for good)
+#define VAR_HOENN_BOG_PAID              (HOENN_23_HOENN_VARS + 0x0D)  // readings he has paid a rock for (0-3)
+#define FLAG_HOENN_WEEKLY_PEAT          (HOENN_23_HOENN_WEEKLY + 0x05) // this week's PEAT BLOCK is taken
+
+// H57, the CASTFORM test: the INSTITUTE's scientist (2F, who gave you CASTFORM)
+// battles your CASTFORM with rain, sun and snow setters to see all its forms.
+#define FLAG_HOENN_CASTFORM_TOLD        (HOENN_23_HOENN_FLAGS + 0x8F) // he asked to see it
+#define FLAG_HOENN_CASTFORM_TOLD_NEED   (HOENN_23_HOENN_FLAGS + 0x90) // ...and said it has to lead your party
+#define FLAG_HOENN_CASTFORM_DONE        (HOENN_23_HOENN_FLAGS + 0x91) // the test is done: a weather rock given
+
+// H58, the PELIPPER post: FORTREE's bird-post lady (House 4) has a sick mail
+// PELIPPER. Carry five letters (two in FORTREE, three in LILYCOVE) before
+// evening (6 PM) on the day you take them. 3 RETRO MAIL, then a PP UP a week.
+#define FLAG_HOENN_POST_TOLD            (HOENN_23_HOENN_FLAGS + 0x92) // she told you about the PELIPPER
+#define FLAG_HOENN_POST_DONE            (HOENN_23_HOENN_FLAGS + 0x93) // the first round is done: 3 RETRO MAIL given
+#define VAR_HOENN_POST                  (HOENN_23_HOENN_VARS + 0x0E)  // HOENN_POST_CARRYING | a bit per letter delivered
+#define HOENN_POST_LETTERS    5
+#define HOENN_POST_ALL        0x1F  // all five delivered
+#define HOENN_POST_CARRYING   0x20  // you have today's letters
+#define HOENN_POST_LATE       0x40  // they were late: back at the bird post until its lady tells you
+#define FLAG_HOENN_DAILY_POST           (HOENN_23_HOENN_DAILY + 0x05)  // the round was started today
+#define FLAG_HOENN_WEEKLY_POST          (HOENN_23_HOENN_WEEKLY + 0x06) // this week's repeat round is done
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

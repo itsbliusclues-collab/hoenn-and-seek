@@ -27,6 +27,8 @@ FortreeCity_House1_EventScript_TradeCompleted::
 	end
 
 FortreeCity_House1_EventScript_ExpertF::
+	setvar VAR_0x8004, 0 @ 2.3 H58: the bird post's letter 0
+	call HoennSeek_EventScript_PostLetter
 	msgbox FortreeCity_House1_Text_TradingMemoriesWithOthers, MSGBOX_NPC
 	end
 

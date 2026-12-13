@@ -8646,3 +8646,39 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Crunch
 - Close Combat
 
+=== TRAINER_MIGUEL_3 ===
+Name: FARREN
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Pelipper
+Level: 30
+Ability: Drizzle
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Gun
+- Supersonic
+- Mist
+- Wing Attack
+
+Torkoal
+Level: 30
+Ability: Drought
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Ember
+- Smog
+- Withdraw
+- Curse
+
+Snover
+Level: 30
+Ability: Snow Warning
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Powder Snow
+- Leafage
+- Mist
+- Ice Shard
+

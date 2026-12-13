@@ -4643,3 +4643,538 @@ HoennSeek_Text_CliffSwabluStays:
 HoennSeek_Text_BridgeWing:
 	.string "There's a feather caught in the\n"
 	.string "bridge's ropes!$"
+
+@ ================================================================ Line H-10b
+@ The WEATHER INSTITUTE, ROUTES 119-121 and FORTREE's bird post: H56 the bog
+@ readings, H57 the CASTFORM test, H58 the PELIPPER post.
+
+@ ---------------------------------------------------------------- H56
+@ The INSTITUTE's field worker (1F, one call at the top of his script) puts
+@ three gauges out (FLAG_HOENN_HIDE_GAUGES) and wants a reading from each on its
+@ route's weather day: ROUTE 119's and ROUTE 120's thunderstorms, ROUTE 121's
+@ rain (HoennIsSpecialWeatherHere, the part 5 cycles). He pays a rock per
+@ reading (VAR_HOENN_BOG_PAID: DAMP, SMOOTH, ICY in that order), PEAT BLOCK and
+@ LIGHT CLAY for the set, then a PEAT BLOCK a week (MAHOGANY's goes later).
+
+HoennSeek_EventScript_BogReadings::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_BOG_DONE, HoennSeek_EventScript_BogWeekly
+	goto_if_set FLAG_HOENN_BOG_TOLD, HoennSeek_EventScript_BogPay
+	msgbox HoennSeek_Text_BogAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_TOLD
+	clearflag FLAG_HOENN_HIDE_GAUGES
+	release
+	end
+HoennSeek_EventScript_BogPay:
+	specialvar VAR_RESULT, HoennBogReadings
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_BogWaiting
+	switch VAR_HOENN_BOG_PAID
+	case 0, HoennSeek_EventScript_BogPayDamp
+	case 1, HoennSeek_EventScript_BogPaySmooth
+	setvar VAR_0x8009, ITEM_ICY_ROCK
+	goto HoennSeek_EventScript_BogPayRock
+HoennSeek_EventScript_BogPayDamp:
+	setvar VAR_0x8009, ITEM_DAMP_ROCK
+	goto HoennSeek_EventScript_BogPayRock
+HoennSeek_EventScript_BogPaySmooth:
+	setvar VAR_0x8009, ITEM_SMOOTH_ROCK
+HoennSeek_EventScript_BogPayRock:
+	checkitemspace VAR_0x8009, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BogReading, MSGBOX_DEFAULT
+	giveitem VAR_0x8009
+	addvar VAR_HOENN_BOG_PAID, 1
+	goto_if_lt VAR_HOENN_BOG_PAID, 3, HoennSeek_EventScript_BogPay
+	checkitemspace ITEM_PEAT_BLOCK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	checkitemspace ITEM_LIGHT_CLAY, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BogAllIn, MSGBOX_DEFAULT
+	giveitem ITEM_PEAT_BLOCK
+	giveitem ITEM_LIGHT_CLAY
+	setflag FLAG_HOENN_BOG_DONE
+	setflag FLAG_HOENN_WEEKLY_PEAT
+	msgbox HoennSeek_Text_BogWeeklyPromise, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BogWaiting:
+	msgbox HoennSeek_Text_BogWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BogWeekly:
+	goto_if_set FLAG_HOENN_WEEKLY_PEAT, HoennSeek_EventScript_BogNextWeek
+	checkitemspace ITEM_PEAT_BLOCK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BogWeekly, MSGBOX_DEFAULT
+	giveitem ITEM_PEAT_BLOCK
+	setflag FLAG_HOENN_WEEKLY_PEAT
+	release
+	end
+HoennSeek_EventScript_BogNextWeek:
+	msgbox HoennSeek_Text_BogNextWeek, MSGBOX_DEFAULT
+	release
+	end
+
+@ The gauges: one script each (a sign object, OBJ_EVENT_GFX_SIGN).
+HoennSeek_EventScript_Gauge119::
+	lock
+	goto_if_set FLAG_HOENN_BOG_READ_119, HoennSeek_EventScript_GaugeDone
+	specialvar VAR_RESULT, HoennIsSpecialWeatherHere
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Gauge119Still
+	msgbox HoennSeek_Text_GaugeJumping, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_READ_119
+	release
+	end
+HoennSeek_EventScript_Gauge119Still:
+	msgbox HoennSeek_Text_Gauge119Still, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Gauge120::
+	lock
+	goto_if_set FLAG_HOENN_BOG_READ_120, HoennSeek_EventScript_GaugeDone
+	specialvar VAR_RESULT, HoennIsSpecialWeatherHere
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Gauge120Still
+	msgbox HoennSeek_Text_GaugeJumping, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_READ_120
+	release
+	end
+HoennSeek_EventScript_Gauge120Still:
+	msgbox HoennSeek_Text_Gauge120Still, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Gauge121::
+	lock
+	goto_if_set FLAG_HOENN_BOG_READ_121, HoennSeek_EventScript_GaugeDone
+	specialvar VAR_RESULT, HoennIsSpecialWeatherHere
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Gauge121Still
+	msgbox HoennSeek_Text_GaugeJumping, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_READ_121
+	release
+	end
+HoennSeek_EventScript_Gauge121Still:
+	msgbox HoennSeek_Text_Gauge121Still, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_GaugeDone:
+	msgbox HoennSeek_Text_GaugeDone, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_BogAsk:
+	.string "Oh, a TRAINER! Perfect timing.\p"
+	.string "I need readings from three weather\n"
+	.string "gauges, and only on the days the\l"
+	.string "weather really hits.\p"
+	.string "ROUTE 119's thunderstorm, ROUTE 120's\n"
+	.string "storm out by the bog, and ROUTE 121's\l"
+	.string "rain. I've just put the gauges out.\p"
+	.string "Read each one on its route's weather\n"
+	.string "day and bring the charts to me. I'll\l"
+	.string "make it worth your while!$"
+
+HoennSeek_Text_BogWaiting:
+	.string "The gauges are on ROUTE 119 by our\n"
+	.string "door, by ROUTE 120's bog and near\l"
+	.string "the SAFARI ZONE on ROUTE 121.\p"
+	.string "They only record on their route's\n"
+	.string "storm or rain day. Our forecaster\l"
+	.string "downstairs knows when that is!$"
+
+HoennSeek_Text_BogReading:
+	.string "A new chart! Look at that needle go.\n"
+	.string "Here, a rock for your trouble.$"
+
+HoennSeek_Text_BogAllIn:
+	.string "That's all three! ROUTE 120's bog\n"
+	.string "soaks up more rain than I thought.\p"
+	.string "Here, a block of peat from the bog\n"
+	.string "itself, and some clay from our\l"
+	.string "storm walls.$"
+
+HoennSeek_Text_BogWeeklyPromise:
+	.string "I cut a peat block every week for\n"
+	.string "my samples. Drop by and I'll save\l"
+	.string "you one.$"
+
+HoennSeek_Text_BogWeekly:
+	.string "Here's this week's PEAT BLOCK.\n"
+	.string "Fresh from the bog!$"
+
+HoennSeek_Text_BogNextWeek:
+	.string "Your charts are pinned to my wall.\n"
+	.string "I'll have another PEAT BLOCK for\l"
+	.string "you next week.$"
+
+HoennSeek_Text_GaugeJumping:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle is jumping all over the\n"
+	.string "chart! {PLAYER} copied it down.$"
+
+HoennSeek_Text_Gauge119Still:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle sits still. It only\n"
+	.string "records on ROUTE 119's\l"
+	.string "thunderstorm days.$"
+
+HoennSeek_Text_Gauge120Still:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle sits still. It only\n"
+	.string "records on ROUTE 120's storm days.$"
+
+HoennSeek_Text_Gauge121Still:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle sits still. It only\n"
+	.string "records on ROUTE 121's rain days.$"
+
+HoennSeek_Text_GaugeDone:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "{PLAYER} already copied down\n"
+	.string "this gauge's chart.$"
+
+@ ---------------------------------------------------------------- H57
+@ The scientist who gave you CASTFORM (2F; one call at the top of his
+@ after-CASTFORM script) wants to see all its forms in one battle: his PELIPPER
+@ (DRIZZLE), TORKOAL (DROUGHT) and SNOVER (SNOW WARNING), fixed at Lv 30 and
+@ gentle. Your CASTFORM has to lead. Reward: a weather rock you don't have.
+
+HoennSeek_EventScript_CastformTest::
+	goto_if_set FLAG_HOENN_CASTFORM_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_CASTFORM_TOLD, HoennSeek_EventScript_CastformCheck
+	msgbox HoennSeek_Text_CastformAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CASTFORM_TOLD
+HoennSeek_EventScript_CastformCheck:
+	setvar VAR_0x8004, SPECIES_CASTFORM_NORMAL
+	specialvar VAR_RESULT, HoennLeadIsSpecies
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CastformNotLead
+	msgbox HoennSeek_Text_CastformReady, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_CastformLater
+	specialvar VAR_RESULT, HoennCastformRock
+	copyvar VAR_0x8009, VAR_RESULT
+	checkitemspace VAR_0x8009, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_CastformGo, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_MIGUEL_3
+	trainerbattle_no_intro TRAINER_MIGUEL_3, HoennSeek_Text_CastformDefeat
+	msgbox HoennSeek_Text_CastformAfter, MSGBOX_DEFAULT
+	giveitem VAR_0x8009
+	setflag FLAG_HOENN_CASTFORM_DONE
+	msgbox HoennSeek_Text_CastformBye, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CastformNotLead:
+	msgbox HoennSeek_Text_CastformNotLead, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CASTFORM_TOLD_NEED
+	release
+	end
+HoennSeek_EventScript_CastformLater:
+	msgbox HoennSeek_Text_CastformLater, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CastformAsk:
+	.string "Say, how is the CASTFORM I gave you?\p"
+	.string "In all my years here I've never seen\n"
+	.string "one change into every form in a\l"
+	.string "single day. Rain, sun and snow!\p"
+	.string "My POKéMON can call up all three.\n"
+	.string "Would you let me watch your CASTFORM\l"
+	.string "in a battle with them?$"
+
+HoennSeek_Text_CastformNotLead:
+	.string "Your CASTFORM has to be the first\n"
+	.string "one out, or I'll miss the changes!\p"
+	.string "Put it at the front of your party\n"
+	.string "and come see me.$"
+
+HoennSeek_Text_CastformReady:
+	.string "Your CASTFORM is leading! Shall we\n"
+	.string "start the test?$"
+
+HoennSeek_Text_CastformGo:
+	.string "My POKéMON will go easy. I only want\n"
+	.string "to watch the weather change it!$"
+
+HoennSeek_Text_CastformDefeat:
+	.string "A raindrop, a sun and a snow cloud!\n"
+	.string "I saw all three!$"
+
+HoennSeek_Text_CastformAfter:
+	.string "Every form in one battle. That's\n"
+	.string "going in the INSTITUTE's records!\p"
+	.string "Here, take this. A rock that makes\n"
+	.string "the weather last longer.$"
+
+HoennSeek_Text_CastformBye:
+	.string "Thank you! I'll be writing about\n"
+	.string "this for weeks.$"
+
+HoennSeek_Text_CastformLater:
+	.string "Whenever you're ready. My POKéMON\n"
+	.string "love a change of weather.$"
+
+@ ---------------------------------------------------------------- H58
+@ FORTREE's bird-post lady (House 4; one call at the top of her script) has a
+@ sick PELIPPER. Take today's five letters before evening and deliver them
+@ before 6 PM (src/hoenn_stories_hoenn.c, VAR_HOENN_POST). Each person reads
+@ theirs out: two lines of gossip. The first round pays 3 RETRO MAIL, a round
+@ a week after that a PP UP.
+
+HoennSeek_EventScript_PelipperPost::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, HoennPostCheckLate
+	goto_if_eq VAR_HOENN_POST, HOENN_POST_LATE, HoennSeek_EventScript_PostLate
+	goto_if_ge VAR_HOENN_POST, HOENN_POST_CARRYING, HoennSeek_EventScript_PostCarrying
+	goto_if_set FLAG_HOENN_POST_TOLD, HoennSeek_EventScript_PostOffer
+	msgbox HoennSeek_Text_PostAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_POST_TOLD
+HoennSeek_EventScript_PostOffer:
+	goto_if_unset FLAG_HOENN_POST_DONE, HoennSeek_EventScript_PostOfferToday
+	goto_if_set FLAG_HOENN_WEEKLY_POST, HoennSeek_EventScript_PostNextWeek
+HoennSeek_EventScript_PostOfferToday:
+	specialvar VAR_RESULT, HoennPostCanStart
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PostTooLate
+	msgbox HoennSeek_Text_PostTakeThem, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_PostNo
+	setvar VAR_HOENN_POST, HOENN_POST_CARRYING
+	setflag FLAG_HOENN_DAILY_POST
+	msgbox HoennSeek_Text_PostLetters, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostCarrying:
+	specialvar VAR_RESULT, HoennPostLettersLeft
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_PostAllDelivered
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_PostStillCarrying, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostAllDelivered:
+	goto_if_set FLAG_HOENN_POST_DONE, HoennSeek_EventScript_PostWeeklyReward
+	checkitemspace ITEM_RETRO_MAIL, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PostThanks, MSGBOX_DEFAULT
+	giveitem ITEM_RETRO_MAIL, 3
+	setflag FLAG_HOENN_POST_DONE
+	setflag FLAG_HOENN_WEEKLY_POST
+	setvar VAR_HOENN_POST, 0
+	msgbox HoennSeek_Text_PostWeeklyPromise, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostWeeklyReward:
+	checkitemspace ITEM_PP_UP, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PostThanksAgain, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP
+	setflag FLAG_HOENN_WEEKLY_POST
+	setvar VAR_HOENN_POST, 0
+	release
+	end
+HoennSeek_EventScript_PostLate:
+	msgbox HoennSeek_Text_PostLate, MSGBOX_DEFAULT
+	setvar VAR_HOENN_POST, 0
+	release
+	end
+HoennSeek_EventScript_PostTooLate:
+	goto_if_set FLAG_HOENN_DAILY_POST, HoennSeek_EventScript_PostDoneToday
+	msgbox HoennSeek_Text_PostTooLate, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostDoneToday:
+	msgbox HoennSeek_Text_PostDoneToday, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostNextWeek:
+	msgbox HoennSeek_Text_PostNextWeek, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostNo:
+	msgbox HoennSeek_Text_PostNo, MSGBOX_DEFAULT
+	release
+	end
+
+@ Each person's script starts with setvar VAR_0x8004, n + this call. It returns
+@ unless you carry their letter (late letters: you're told and keep them).
+HoennSeek_EventScript_PostLetter::
+	goto_if_lt VAR_HOENN_POST, HOENN_POST_CARRYING, HoennSeek_EventScript_StoryReturn
+	goto_if_ge VAR_HOENN_POST, HOENN_POST_LATE, HoennSeek_EventScript_StoryReturn
+	copyvar VAR_0x8005, VAR_0x8004
+	specialvar VAR_RESULT, HoennPostCheckLate
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PostLetterLate
+	copyvar VAR_0x8004, VAR_0x8005
+	specialvar VAR_RESULT, HoennPostDeliver
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_PostHandOver, MSGBOX_DEFAULT
+	switch VAR_0x8005
+	case 0, HoennSeek_EventScript_PostLetter0
+	case 1, HoennSeek_EventScript_PostLetter1
+	case 2, HoennSeek_EventScript_PostLetter2
+	case 3, HoennSeek_EventScript_PostLetter3
+	msgbox HoennSeek_Text_PostLetter4, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter0:
+	msgbox HoennSeek_Text_PostLetter0, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter1:
+	msgbox HoennSeek_Text_PostLetter1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter2:
+	msgbox HoennSeek_Text_PostLetter2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter3:
+	msgbox HoennSeek_Text_PostLetter3, MSGBOX_DEFAULT
+HoennSeek_EventScript_PostLetterLeft:
+	specialvar VAR_RESULT, HoennPostLettersLeft
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_PostLetterLast
+	release
+	end
+HoennSeek_EventScript_PostLetterLast:
+	msgbox HoennSeek_Text_PostLastLetter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostLetterLate:
+	lock
+	msgbox HoennSeek_Text_PostLetterLate, MSGBOX_DEFAULT
+	release
+	end
+
+@ The bird post's PELIPPER (a cry box, then what it's doing).
+HoennSeek_EventScript_PostPelipper::
+	lock
+	faceplayer
+	playmoncry SPECIES_PELIPPER, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_PostPelipperSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_set FLAG_HOENN_POST_DONE, HoennSeek_EventScript_PostPelipperBetter
+	msgbox HoennSeek_Text_PostPelipperSick, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostPelipperBetter:
+	msgbox HoennSeek_Text_PostPelipperBetter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_PostAsk:
+	.string "Oh dear, oh dear. Do you see my\n"
+	.string "PELIPPER there, in the blanket?\p"
+	.string "It carries FORTREE's letters to\n"
+	.string "LILYCOVE and back. But it caught a\l"
+	.string "chill in the last storm.\p"
+	.string "The letters pile up, and people\n"
+	.string "have been waiting all week.$"
+
+HoennSeek_Text_PostTakeThem:
+	.string "There are five letters today, two\n"
+	.string "for FORTREE and three for LILYCOVE.\p"
+	.string "They have to arrive before evening\n"
+	.string "starts at 6 PM. Will you carry them?$"
+
+HoennSeek_Text_PostLetters:
+	.string "Bless you! Let's see…\p"
+	.string "FORTREE: the lady in the house on\n"
+	.string "the far west tree, and the man in\l"
+	.string "the house by the eastern stairs.\p"
+	.string "LILYCOVE: the big man in the house\n"
+	.string "north of the POKéMON CENTER, the\l"
+	.string "lady who teaches POKéBLOCKS, and the\l"
+	.string "man who talks about the deep sea.\p"
+	.string "Before 6 PM, mind!$"
+
+HoennSeek_Text_PostStillCarrying:
+	.string "You still have {STR_VAR_1} of today's\n"
+	.string "letters. Before 6 PM, mind!$"
+
+HoennSeek_Text_PostThanks:
+	.string "All five delivered, and on time!\n"
+	.string "My PELIPPER's feeling better already.\p"
+	.string "Here, some of my nicest paper.\n"
+	.string "Write to someone you miss!$"
+
+HoennSeek_Text_PostWeeklyPromise:
+	.string "PELIPPER still can't fly far. If you\n"
+	.string "help again some week, I'll find\l"
+	.string "something nice for you.$"
+
+HoennSeek_Text_PostThanksAgain:
+	.string "Every letter, before 6 PM! Thank\n"
+	.string "you. This is for your trouble.$"
+
+HoennSeek_Text_PostLate:
+	.string "The letters came back to me. It got\n"
+	.string "too late to deliver them.\p"
+	.string "That's all right. Come back on a\n"
+	.string "morning or afternoon, and we'll\l"
+	.string "try it again.$"
+
+HoennSeek_Text_PostTooLate:
+	.string "It's too late in the day for the\n"
+	.string "letters. Evening starts at 6 PM.\p"
+	.string "Come back in the morning or the\n"
+	.string "afternoon, please!$"
+
+HoennSeek_Text_PostDoneToday:
+	.string "That's all the letters for today.\n"
+	.string "Come back tomorrow, please!$"
+
+HoennSeek_Text_PostNextWeek:
+	.string "You've done this week's round.\n"
+	.string "PELIPPER says thank you, too!$"
+
+HoennSeek_Text_PostNo:
+	.string "Oh… All right. They'll wait a\n"
+	.string "little longer, I suppose.$"
+
+HoennSeek_Text_PostHandOver:
+	.string "{PLAYER} handed over a letter from\n"
+	.string "the bird post.$"
+
+HoennSeek_Text_PostLetter0:
+	.string "A letter from my niece in LILYCOVE!\p"
+	.string "“The S.S. TIDAL sails to OLIVINE on\n"
+	.string "weekends now. Auntie, let's go!”$"
+
+HoennSeek_Text_PostLetter1:
+	.string "From my friend at LILYCOVE's harbor.\p"
+	.string "“An OFFICER JENNY was asking about\n"
+	.string "FORTREE. Did somebody lose a thing?”$"
+
+HoennSeek_Text_PostLetter2:
+	.string "Mail from my cousin in FORTREE!\p"
+	.string "“WINONA's never at her GYM on\n"
+	.string "weekends. She flies off somewhere!”$"
+
+HoennSeek_Text_PostLetter3:
+	.string "My sister in FORTREE writes…\p"
+	.string "“Something invisible lives by our\n"
+	.string "MART. My son swears it sells things!”$"
+
+HoennSeek_Text_PostLetter4:
+	.string "From an old friend in FORTREE.\p"
+	.string "“The ALTARIA sing above METEOR\n"
+	.string "FALLS on SATURDAY mornings again!”$"
+
+HoennSeek_Text_PostLastLetter:
+	.string "That was the last letter.\n"
+	.string "Back to FORTREE's bird post!$"
+
+HoennSeek_Text_PostLetterLate:
+	.string "{PLAYER} checked the letters.\p"
+	.string "It's past 6 PM. They're too late\n"
+	.string "now. Back to FORTREE's bird post…$"
+
+HoennSeek_Text_PostPelipperSound:
+	.string "Pelip… pelipper…$"
+
+HoennSeek_Text_PostPelipperSick:
+	.string "PELIPPER is wrapped in a blanket,\n"
+	.string "sniffling. It looks very sorry\l"
+	.string "for itself.$"
+
+HoennSeek_Text_PostPelipperBetter:
+	.string "PELIPPER is preening its feathers.\n"
+	.string "It looks almost ready to fly again.$"

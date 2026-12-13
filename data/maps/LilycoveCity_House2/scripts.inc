@@ -2,6 +2,8 @@ LilycoveCity_House2_MapScripts::
 	.byte 0
 
 LilycoveCity_House2_EventScript_FatMan::
+	setvar VAR_0x8004, 2 @ 2.3 H58: the bird post's letter 2
+	call HoennSeek_EventScript_PostLetter
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_TM_REST, LilycoveCity_House2_EventScript_ReceivedRest

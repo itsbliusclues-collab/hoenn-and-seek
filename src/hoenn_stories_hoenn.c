@@ -47,6 +47,12 @@
 // Line H-9 (LAVARIDGE, JAGGED PASS, MT. CHIMNEY): H50 FLANNERY's grandfather,
 // H51 the egg lady's second egg, H52 the pearl and the SPOINK, H53 the LAVA
 // COOKIE stand.
+//
+// Line H-10a (FORTREE, ROUTES 119-120, METEOR FALLS): H54 the KECLEON's shop,
+// H55 WINONA's lost SWABLU.
+//
+// Line H-10b (the WEATHER INSTITUTE, ROUTES 119-121, FORTREE to LILYCOVE): H56
+// the bog readings, H57 the CASTFORM test, H58 the PELIPPER post.
 #include "global.h"
 #include "constants/characters.h"
 #include "battle_util.h"
@@ -395,6 +401,99 @@ void HoennUpdateStoriesHoenn(void)
         FlagSetTo(FLAG_HOENN_HIDE_CLIFF_SWABLU, !FlagGet(FLAG_HOENN_SWABLU_TOLD) || FlagGet(FLAG_HOENN_SWABLU_FOUND)
                                                 || GetDayOfWeek() != HOENN_SATURDAY || chorusOut);
     }
+
+    // H56: the WEATHER INSTITUTE's three gauges stand on ROUTES 119, 120 and
+    // 121 from the day its field worker asks you (and stay: they're his).
+    FlagSetTo(FLAG_HOENN_HIDE_GAUGES, !FlagGet(FLAG_HOENN_BOG_TOLD));
+
+    // H58: letters you still carry at evening, or on a later day, are late.
+    HoennPostCheckLate();
+}
+
+// ---- H56: the bog readings --------------------------------------------------
+
+// specialvar VAR_RESULT, HoennBogReadings: gauges read but not yet paid for. The
+// field worker pays a rock for each (VAR_HOENN_BOG_PAID counts the paid ones). The
+// sum is done here because a script compare can't take a Hoenn var as its value.
+u16 HoennBogReadings(void)
+{
+    u16 read = FlagGet(FLAG_HOENN_BOG_READ_119) + FlagGet(FLAG_HOENN_BOG_READ_120) + FlagGet(FLAG_HOENN_BOG_READ_121);
+    u16 paid = VarGet(VAR_HOENN_BOG_PAID);
+
+    return read > paid ? read - paid : 0;
+}
+
+// ---- H57: the CASTFORM test -------------------------------------------------
+
+// specialvar VAR_RESULT, HoennCastformRock: the first weather rock you don't
+// have in the bag (HEAT, ICY, DAMP, SMOOTH), or a HEAT ROCK if you have them all.
+u16 HoennCastformRock(void)
+{
+    static const u16 sRocks[] = {ITEM_HEAT_ROCK, ITEM_ICY_ROCK, ITEM_DAMP_ROCK, ITEM_SMOOTH_ROCK};
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRocks); i++)
+        if (!CheckBagHasItem(sRocks[i], 1))
+            return sRocks[i];
+    return ITEM_HEAT_ROCK;
+}
+
+// ---- H58: the PELIPPER post -------------------------------------------------
+//
+// VAR_HOENN_POST holds the round: HOENN_POST_CARRYING while you have the
+// letters, plus a bit per letter delivered (1 << n, n = 0..4). The letters have
+// to arrive before evening on the day you took them (FLAG_HOENN_DAILY_POST is
+// set when you take them and clears at midnight). Late letters go back to the
+// bird post: the var becomes HOENN_POST_LATE until its lady has told you.
+
+// specialvar VAR_RESULT, HoennPostCheckLate (also every map load): TRUE if the
+// round you're carrying is late; it ends it (HOENN_POST_LATE).
+bool16 HoennPostCheckLate(void)
+{
+    u16 post = VarGet(VAR_HOENN_POST);
+    enum TimeOfDay time = GetTimeOfDay();
+
+    if (!(post & HOENN_POST_CARRYING))
+        return FALSE;
+    if (FlagGet(FLAG_HOENN_DAILY_POST) && (time == TIME_MORNING || time == TIME_DAY))
+        return FALSE;
+    VarSet(VAR_HOENN_POST, HOENN_POST_LATE);
+    return TRUE;
+}
+
+// specialvar VAR_RESULT, HoennPostDeliver (VAR_0x8004 = the letter, 0-4): TRUE
+// if you're carrying that letter and it isn't delivered yet; marks it delivered.
+bool16 HoennPostDeliver(void)
+{
+    u16 post = VarGet(VAR_HOENN_POST), bit = 1 << gSpecialVar_0x8004;
+
+    if (!(post & HOENN_POST_CARRYING) || (post & bit))
+        return FALSE;
+    VarSet(VAR_HOENN_POST, post | bit);
+    return TRUE;
+}
+
+// specialvar VAR_RESULT, HoennPostLettersLeft: letters still in your bag.
+u16 HoennPostLettersLeft(void)
+{
+    u16 post = VarGet(VAR_HOENN_POST);
+    u32 i, left = 0;
+
+    if (!(post & HOENN_POST_CARRYING))
+        return 0;
+    for (i = 0; i < HOENN_POST_LETTERS; i++)
+        if (!(post & (1 << i)))
+            left++;
+    return left;
+}
+
+// specialvar VAR_RESULT, HoennPostCanStart: TRUE if a round can start now
+// (morning or day, none started today).
+bool16 HoennPostCanStart(void)
+{
+    enum TimeOfDay time = GetTimeOfDay();
+
+    return !FlagGet(FLAG_HOENN_DAILY_POST) && (time == TIME_MORNING || time == TIME_DAY);
 }
 
 // H54: the KECLEON sells battle held items, and nothing it sells costs more

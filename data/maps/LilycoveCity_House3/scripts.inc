@@ -8,6 +8,8 @@ LilycoveCity_House3_OnTransition:
 	end
 
 LilycoveCity_House3_EventScript_PokefanF::
+	setvar VAR_0x8004, 3 @ 2.3 H58: the bird post's letter 3
+	call HoennSeek_EventScript_PostLetter
 	lock
 	faceplayer
 	msgbox LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks, MSGBOX_YESNO

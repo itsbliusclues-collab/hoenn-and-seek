@@ -321,6 +321,12 @@ u16 HoennVolbeatShowRole(void);           // H43
 bool16 HoennVolbeatShowIsOn(void);        // H43
 bool16 HoennIsCableCarClosed(void);       // H46
 void HoennKecleonShopReveal(void);       // H54
+u16 HoennBogReadings(void);              // H56
+u16 HoennCastformRock(void);             // H57
+bool16 HoennPostCheckLate(void);         // H58
+bool16 HoennPostDeliver(void);
+u16 HoennPostLettersLeft(void);
+bool16 HoennPostCanStart(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

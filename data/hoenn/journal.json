@@ -1511,6 +1511,38 @@
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_SWABLU_TOLD"}], "text": "WINONA's SWABLU joins the ALTARIA above METEOR FALLS on SATURDAYS."},
        {"if": [{"flag": "FLAG_HOENN_SWABLU_FOUND"}], "text": "I found the SWABLU. WINONA is waiting to hear about it in her GYM."}
+     ]},
+    {"key": "BOG_READINGS", "page": "hoenn", "hint": "Weather charts?", "title": "The bog readings",
+     "rumor": "The WEATHER INSTITUTE wants someone to read its gauges on ROUTES 119, 120 and 121 when the weather hits.",
+     "found_text": "I read the WEATHER INSTITUTE's three gauges on their storm and rain days. Its field worker gave me three weather rocks, a PEAT BLOCK and LIGHT CLAY, and saves me a PEAT BLOCK every week.",
+     "found": [{"flag": "FLAG_HOENN_BOG_DONE"}],
+     "heard": {"lines": ["STORY_BOG_READINGS"], "if": [{"flag": "FLAG_HOENN_BOG_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_BOG_TOLD"}], "text": "The INSTITUTE's gauges record on weather days. Read: {STR_VAR_2}. Still to read: {STR_VAR_3}.",
+        "list": [{"if": {"flag": "FLAG_HOENN_BOG_READ_119"}, "name": "ROUTE 119"},
+                 {"if": {"flag": "FLAG_HOENN_BOG_READ_120"}, "name": "ROUTE 120"},
+                 {"if": {"flag": "FLAG_HOENN_BOG_READ_121"}, "name": "ROUTE 121"}],
+        "list_min": 0}
+     ]},
+    {"key": "CASTFORM_TEST", "page": "hoenn", "hint": "Every form?", "title": "The CASTFORM test",
+     "rumor": "The scientist who hands out CASTFORM at the WEATHER INSTITUTE has never seen one change into every form in a day.",
+     "found_text": "My CASTFORM turned into a raindrop, a sun and a snow cloud in one battle at the WEATHER INSTITUTE. The scientist gave me a weather rock.",
+     "found": [{"flag": "FLAG_HOENN_CASTFORM_DONE"}],
+     "heard": {"lines": ["STORY_CASTFORM_TEST"], "if": [{"flag": "FLAG_HOENN_CASTFORM_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_CASTFORM_TOLD"}], "text": "The WEATHER INSTITUTE's scientist wants to watch my CASTFORM battle his weather POKéMON."},
+       {"if": [{"flag": "FLAG_HOENN_CASTFORM_TOLD_NEED"}], "text": "CASTFORM has to lead my party when I see the scientist upstairs at the WEATHER INSTITUTE."}
+     ]},
+    {"key": "PELIPPER_POST", "page": "hoenn", "hint": "A sick courier?", "title": "The PELIPPER post",
+     "rumor": "FORTREE's mail PELIPPER is sick, and the letters for LILYCOVE are piling up.",
+     "found_text": "I carried the bird post's five letters between FORTREE and LILYCOVE before evening. Its lady gave me 3 RETRO MAIL, and there's a reward for a round each week.",
+     "found": [{"flag": "FLAG_HOENN_POST_DONE"}],
+     "when": {"times": ["morning", "day"], "repeat": true, "text": "Mornings and afternoons: the letters must arrive before 6 PM."},
+     "heard": {"lines": ["STORY_PELIPPER_POST"], "if": [{"flag": "FLAG_HOENN_POST_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_POST_TOLD"}], "text": "The bird-post lady in FORTREE's House 4 needs five letters carried before 6 PM, on a morning or afternoon."},
+       {"if": [{"var": "VAR_HOENN_POST", "min": 32}], "text": "I have today's letters: two for FORTREE, three for LILYCOVE. They must arrive before 6 PM."},
+       {"if": [{"var": "VAR_HOENN_POST", "min": 64}], "text": "The letters were late. They're back at FORTREE's bird post."}
      ]}
   ]
 }

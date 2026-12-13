@@ -6,6 +6,8 @@ LilycoveCity_House4_EventScript_Man1::
 	end
 
 LilycoveCity_House4_EventScript_Man2::
+	setvar VAR_0x8004, 4 @ 2.3 H58: the bird post's letter 4
+	call HoennSeek_EventScript_PostLetter
 	msgbox LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis, MSGBOX_NPC
 	end
 

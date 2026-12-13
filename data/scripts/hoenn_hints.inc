@@ -1785,6 +1785,15 @@ HoennSeek_Text_Hint_LineStorySpoinkPearl::
 HoennSeek_Text_Hint_LineStoryKecleonShop::
 	.string "There's an empty spot by the\nhouses that nobody ever builds on.\pSometimes I'd swear something in\nit blinks at me.$"
 
+HoennSeek_Text_Hint_LineStoryBogReadings::
+	.string "A worker at the WEATHER INSTITUTE\nwants gauges read on the\lstormy days.\pHe says nobody else will go out in\nthat weather!$"
+
+HoennSeek_Text_Hint_LineStoryCastformTest::
+	.string "The WEATHER INSTITUTE's scientist\ndreams of seeing CASTFORM change\linto every form in one day.\pRain, sun and snow, all at once?\nOnly in a battle, I bet.$"
+
+HoennSeek_Text_Hint_LineStoryPelipperPost::
+	.string "Our mail PELIPPER caught a chill,\npoor thing.\pThe lady at the bird post needs\nsomeone to carry the letters\lbefore 6 PM.$"
+
 HoennSeek_Text_Hint_LineStoryWinonaSwablu::
 	.string "WINONA's SWABLU flew off with a\nflock of wild ones.\pShe thinks it went to sing with\nthe ALTARIA at METEOR FALLS.$"
 

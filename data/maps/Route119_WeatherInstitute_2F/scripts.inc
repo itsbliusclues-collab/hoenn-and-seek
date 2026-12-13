@@ -125,6 +125,7 @@ Route119_WeatherInstitute_2F_EventScript_ExplainCastform::
 	end
 
 Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather::
+	call HoennSeek_EventScript_CastformTest @ 2.3 H57
 	@ Hoenn & Seek: abnormal weather (Terra/Marine Cave) sealed until 2.0.
 	msgbox Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous, MSGBOX_DEFAULT
 	release

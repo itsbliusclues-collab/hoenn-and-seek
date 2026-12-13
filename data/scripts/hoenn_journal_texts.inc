@@ -3457,3 +3457,60 @@ HoennSeek_Text_JournalWinonaSwabluStep1::
 HoennSeek_Text_JournalWinonaSwabluStep2::
 	.string "I found the SWABLU. WINONA is\nwaiting to hear about it in\lher GYM.$"
 
+HoennSeek_Text_JournalBogReadingsHint::
+	.string "Weather charts?$"
+
+HoennSeek_Text_JournalBogReadingsTitle::
+	.string "The bog readings$"
+
+HoennSeek_Text_JournalBogReadingsRumor::
+	.string "The WEATHER INSTITUTE wants\nsomeone to read its gauges on\lROUTES 119, 120 and 121 when the\lweather hits.$"
+
+HoennSeek_Text_JournalBogReadingsFoundText::
+	.string "I read the WEATHER INSTITUTE's\nthree gauges on their storm and\lrain days. Its field worker gave\lme three weather rocks, a PEAT\lBLOCK and LIGHT CLAY, and saves me\la PEAT BLOCK every week.$"
+
+HoennSeek_Text_JournalBogReadingsStep1::
+	.string "The INSTITUTE's gauges record on\nweather days. Read:\l{STR_VAR_2}.\lStill to read:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalCastformTestHint::
+	.string "Every form?$"
+
+HoennSeek_Text_JournalCastformTestTitle::
+	.string "The CASTFORM test$"
+
+HoennSeek_Text_JournalCastformTestRumor::
+	.string "The scientist who hands out\nCASTFORM at the WEATHER INSTITUTE\lhas never seen one change into\levery form in a day.$"
+
+HoennSeek_Text_JournalCastformTestFoundText::
+	.string "My CASTFORM turned into a\nraindrop, a sun and a snow cloud\lin one battle at the WEATHER\lINSTITUTE. The scientist gave me a\lweather rock.$"
+
+HoennSeek_Text_JournalCastformTestStep1::
+	.string "The WEATHER INSTITUTE's scientist\nwants to watch my CASTFORM battle\lhis weather POKéMON.$"
+
+HoennSeek_Text_JournalCastformTestStep2::
+	.string "CASTFORM has to lead my party when\nI see the scientist upstairs at\lthe WEATHER INSTITUTE.$"
+
+HoennSeek_Text_JournalPelipperPostHint::
+	.string "A sick courier?$"
+
+HoennSeek_Text_JournalPelipperPostTitle::
+	.string "The PELIPPER post$"
+
+HoennSeek_Text_JournalPelipperPostRumor::
+	.string "FORTREE's mail PELIPPER is sick,\nand the letters for LILYCOVE are\lpiling up.$"
+
+HoennSeek_Text_JournalPelipperPostFoundText::
+	.string "I carried the bird post's five\nletters between FORTREE and\lLILYCOVE before evening. Its lady\lgave me 3 RETRO MAIL, and there's\la reward for a round each week.$"
+
+HoennSeek_Text_JournalPelipperPostWhen::
+	.string "Mornings and afternoons: the\nletters must arrive before 6 PM.$"
+
+HoennSeek_Text_JournalPelipperPostStep1::
+	.string "The bird-post lady in FORTREE's\nHouse 4 needs five letters carried\lbefore 6 PM, on a morning\lor afternoon.$"
+
+HoennSeek_Text_JournalPelipperPostStep2::
+	.string "I have today's letters: two for\nFORTREE, three for LILYCOVE. They\lmust arrive before 6 PM.$"
+
+HoennSeek_Text_JournalPelipperPostStep3::
+	.string "The letters were late. They're\nback at FORTREE's bird post.$"
+
