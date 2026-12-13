@@ -376,6 +376,7 @@ Written the night he lost to RED for the third time, before he left. Each line i
 - **Story:** COZMO goes to compare MT. MOON's rocks with METEOR FALLS'. He gets lost; find him and walk him to the CLEFAIRY square on a Monday night. Back in FALLARBOR, he's built a little display.
 - **Reward:** COMET SHARD, MOON STONE.
 **Hoenn end built (Dec 13, Hoenn thread):** after the meteorite, COZMO leaves (`FLAG_HOENN_COZMO_TRIP`; hidden, his wife says he's at MT. MOON); once `FLAG_HOENN_COZMO_HOME` is set he's back with the display and gives the COMET SHARD and MOON STONE (`FLAG_HOENN_COZMO_DONE`).
+- *Built (line 6c, Dec 13): COZMO is lost in the east pocket of MT. MOON's cave (46,28). On any other day he asks you to come back on a MONDAY night. On a MONDAY night he follows you out: a fade, and you're both by the CLEFAIRY's ring (he waits at (13,17) if you leave). Talking to him there during the dance: he watches, then heads home. HnS has no follower code for people, so "walking him" is the fade, not a follow. `HOENN_K29_KANTO_BUILT` is 1 now (the Hoenn end checked it to keep him home).*
 - **Decide / needs:** nothing.
 
 ### K30. BRENDAN & MAY in Kanto ⭐ (M)

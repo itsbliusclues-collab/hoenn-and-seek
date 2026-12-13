@@ -465,6 +465,15 @@ static void UpdateBricks(void)
     // chairmen meet there (VAR_HOENN_FEUD is shared with the Hoenn end).
     FlagSetTo(FLAG_HOENN_HIDE_FEUD_PORT, VarGet(VAR_HOENN_FEUD) != HOENN_FEUD_SPEECHLESS);
     FlagSetTo(FLAG_HOENN_HIDE_FEUD_CLUB, VarGet(VAR_HOENN_FEUD) == HOENN_FEUD_SPEECHLESS);
+    // K29: COZMO is lost in MT. MOON's cave from the day he leaves FALLARBOR
+    // until you lead him out to the CLEFAIRY square, where he waits for the
+    // dance; once he's seen it he goes home (FLAG_HOENN_COZMO_HOME).
+    {
+        bool32 away = FlagGet(FLAG_HOENN_COZMO_TRIP) && !FlagGet(FLAG_HOENN_COZMO_HOME);
+
+        FlagSetTo(FLAG_HOENN_HIDE_COZMO_CAVE, !away || FlagGet(FLAG_HOENN_COZMO_LEADING));
+        FlagSetTo(FLAG_HOENN_HIDE_COZMO_SQUARE, !away || !FlagGet(FLAG_HOENN_COZMO_LEADING));
+    }
     // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
     // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.
     if (!FlagGet(FLAG_HOENN_HIDE_LAB_BLAINE) && !FlagGet(FLAG_HIDE_CINNABAR_BLAINE))

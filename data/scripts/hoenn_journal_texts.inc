@@ -2119,6 +2119,30 @@ HoennSeek_Text_JournalFanFeudStep4::
 HoennSeek_Text_JournalFanFeudStep5::
 	.string "Both chairmen are speechless.\nThey're meeting on\lVERMILION's port.$"
 
+HoennSeek_Text_JournalCozmoMoonHint::
+	.string "COZMO in KANTO?$"
+
+HoennSeek_Text_JournalCozmoMoonTitle::
+	.string "COZMO's moon rock$"
+
+HoennSeek_Text_JournalCozmoMoonRumor::
+	.string "PROF. COZMO of FALLARBOR went to\nMT. MOON in KANTO to compare its\lrocks with METEOR FALLS'.$"
+
+HoennSeek_Text_JournalCozmoMoonFoundText::
+	.string "COZMO saw the CLEFAIRY dance and\nwent home to FALLARBOR, where he\lbuilt a display of both rocks. He\lgave you a COMET SHARD and a\lMOON STONE.$"
+
+HoennSeek_Text_JournalCozmoMoonStep1::
+	.string "COZMO left FALLARBOR for MT. MOON\nin KANTO. His wife hasn't heard\lfrom him.$"
+
+HoennSeek_Text_JournalCozmoMoonStep2::
+	.string "COZMO is lost in MT. MOON's cave.\nHe wants to see the CLEFAIRY dance\lon a MONDAY night.$"
+
+HoennSeek_Text_JournalCozmoMoonStep3::
+	.string "COZMO is waiting by the CLEFAIRY's\nring for the dance.$"
+
+HoennSeek_Text_JournalCozmoMoonStep4::
+	.string "COZMO saw the dance and went home\nto FALLARBOR to build something.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

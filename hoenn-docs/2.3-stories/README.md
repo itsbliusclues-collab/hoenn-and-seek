@@ -42,7 +42,8 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Kanto 5e | FUCHSIA: K7 | built |
 | Kanto 6a | Cross-region: K28 (with the Hoenn thread's H39) | built |
 | Kanto 6b | Cross-region: K26, K27 (Hoenn ends from #316) | built |
-| Kanto 6 | Cross-region: K29, K30 | |
+| Kanto 6c | Cross-region: K29 (Hoenn end from #316) | built |
+| Kanto 6 | Cross-region: K30 | |
 | Hoenn 1 | LITTLEROOT to PETALBURG WOODS: H24, H25, H26, H28, H29 (H27 goes with PETALBURG's line) | built (Hoenn thread, branch `v2.3-stories-hoenn-1`) |
 | Hoenn 2 | PETALBURG, RUSTBORO and RUSTURF: H27, H30, H31, H32 | built (Hoenn thread, branch `v2.3-stories-hoenn-2`, stacked on Hoenn 1) |
 | Hoenn 3 | DEWFORD, GRANITE CAVE and ROUTES 108–109: H33, H34, H36 (H35 goes with line 4) | built (Hoenn thread, branch `v2.3-stories-hoenn-3`, stacked on Hoenn 2) |

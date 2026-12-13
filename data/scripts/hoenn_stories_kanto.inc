@@ -6475,6 +6475,101 @@ HoennSeek_Text_FeudPortBagFull:
 	.string "VERMILION: Your bag's too full!\n"
 	.string "We'll wait right here.$"
 
+@ ---------------------------------------------------------------- K29
+@ COZMO's moon rock (Kanto end; FALLARBOR's end is in hoenn_stories_hoenn.inc).
+@ Once COZMO has left FALLARBOR (FLAG_HOENN_COZMO_TRIP) he's lost in MT. MOON's
+@ cave (east pocket, (46,28)). He wants to see the CLEFAIRY dance: on a MONDAY
+@ night (the square's own clock check) he follows you
+@ out to the square (a fade and a warp; he waits by the ring, (13,17)). Talk to
+@ him there on a dance night: he watches, then heads home (FLAG_HOENN_COZMO_HOME),
+@ where the Hoenn end gives the COMET SHARD and MOON STONE.
+HoennSeek_EventScript_CozmoCave::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_COZMO_FOUND
+	@ The dance flag is only decided on arriving at the square, so ask the clock
+	@ the same way (HoennSeek_MtMoon_Outside_OnTransition): a MONDAY night.
+	gettimeofday
+	goto_if_ne VAR_0x8000, HOENN_TIME_NIGHT, HoennSeek_EventScript_CozmoCaveLost
+	setvar VAR_0x8004, HOENN_MONDAY
+	specialvar VAR_RESULT, HoennIsItNightWeekday
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_CozmoCaveLead
+HoennSeek_EventScript_CozmoCaveLost:
+	msgbox HoennSeek_Text_CozmoCaveLost, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CozmoCaveLead:
+	msgbox HoennSeek_Text_CozmoCaveLead, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_COZMO_LEADING
+	warp MAP_MT_MOON_OUTSIDE_HNS, 12, 17
+	waitstate
+	end
+
+HoennSeek_EventScript_CozmoSquare::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_HIDE_CLEFAIRY_DANCE, HoennSeek_EventScript_CozmoSquareWait
+	msgbox HoennSeek_Text_CozmoSquareDance, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_COZMO_SQUARE, Common_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_CLEFAIRY, CRY_MODE_NORMAL
+	waitmoncry
+	delay 30
+	playmoncry SPECIES_CLEFABLE, CRY_MODE_NORMAL
+	waitmoncry
+	applymovement LOCALID_HOENN_COZMO_SQUARE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HoennSeek_Text_CozmoSquareAfter, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_COZMO_HOME
+	clearflag FLAG_HOENN_COZMO_LEADING
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_COZMO_SQUARE
+	setflag FLAG_HOENN_HIDE_COZMO_SQUARE
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_CozmoSquareWait:
+	msgbox HoennSeek_Text_CozmoSquareWait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CozmoCaveLost:
+	.string "COZMO: {PLAYER}? Thank goodness!\n"
+	.string "I've been going in circles for days.\p"
+	.string "These rocks are just like METEOR\n"
+	.string "FALLS'. I had to see them up close!\p"
+	.string "They say the CLEFAIRY dance here on\n"
+	.string "MONDAY nights. I'd love to see that.\p"
+	.string "Could you come back for me then and\n"
+	.string "show me the way?$"
+
+HoennSeek_Text_CozmoCaveLead:
+	.string "COZMO: {PLAYER}! It's a MONDAY night,\n"
+	.string "isn't it? The CLEFAIRY dance!\p"
+	.string "Lead the way. I'll stay right behind\n"
+	.string "you this time, I promise!$"
+
+HoennSeek_Text_CozmoSquareWait:
+	.string "COZMO: I'll wait here for the\n"
+	.string "CLEFAIRY. They come on MONDAY nights.\p"
+	.string "There's plenty of moonlight to\n"
+	.string "study rocks by!$"
+
+HoennSeek_Text_CozmoSquareDance:
+	.string "COZMO: Look! They're coming out!\n"
+	.string "Shh, shh…$"
+
+HoennSeek_Text_CozmoSquareAfter:
+	.string "COZMO: …Wonderful. They dance around\n"
+	.string "the stone that fell from the sky.\p"
+	.string "Now I know what I want to build\n"
+	.string "back home. A display of both rocks!\p"
+	.string "I'm heading back to FALLARBOR.\n"
+	.string "Come and see it, {PLAYER}!$"
+
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
 @ cry like any person's Pokémon. Its own label, so gen_hoenn_peoples_pokemon.py

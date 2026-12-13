@@ -401,6 +401,12 @@
 // K27: the fan club feud (Kanto end: VERMILION's chairman; VAR_HOENN_FEUD is shared).
 #define FLAG_HOENN_HIDE_FEUD_PORT       (HOENN_23_KANTO_FLAGS + 0xA5) // both chairmen on VERMILION's port (only while SPEECHLESS)
 #define FLAG_HOENN_HIDE_FEUD_CLUB       (HOENN_23_KANTO_FLAGS + 0xA6) // VERMILION's chairman is out at the port
+
+// K29: COZMO in MT. MOON (Kanto end; FLAG_HOENN_COZMO_TRIP/HOME are the Hoenn hand-offs).
+#define FLAG_HOENN_COZMO_FOUND          (HOENN_23_KANTO_FLAGS + 0xA7) // you found him lost in MT. MOON's cave
+#define FLAG_HOENN_HIDE_COZMO_CAVE      (HOENN_23_KANTO_FLAGS + 0xA8) // COZMO lost in the cave (TRIP set, not HOME)
+#define FLAG_HOENN_HIDE_COZMO_SQUARE    (HOENN_23_KANTO_FLAGS + 0xA9) // COZMO by the CLEFAIRY ring (while LEADING)
+#define FLAG_HOENN_COZMO_LEADING        (HOENN_23_KANTO_FLAGS + 0xAA) // you led him out to the square; he waits there for the dance
 #define HOENN_BET_WATTSON_SAID 10 // WATTSON said his part once; his own talk (rematch) comes back
 
 // ==== Hoenn stories ======================================================
@@ -554,7 +560,7 @@
 // K29's Kanto end (COZMO lost in MT. MOON, walked to the CLEFAIRY square) isn't
 // built yet. Until it is, COZMO stays home (Dec 13 merge): without it he'd leave
 // for MT. MOON and never come back. Set TRUE in the part that builds the Kanto end.
-#define HOENN_K29_KANTO_BUILT           FALSE
+#define HOENN_K29_KANTO_BUILT           1 // 1, not TRUE: the .inc files are preprocessed without TRUE defined
 
 #define VAR_HOENN_FEUD                  (HOENN_23_HOENN_VARS + 0x04)
 #define VAR_HOENN_FEUD_MON_LO           (HOENN_23_HOENN_VARS + 0x05) // personality of the Pokémon SLATEPORT's chairman saw

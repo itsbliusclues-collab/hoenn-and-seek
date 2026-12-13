@@ -1381,6 +1381,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 - [ ] **BILL & LANETTE's link (K26):** after the MAGNET TRAIN's PORYGON (K13), talk to BILL in GOLDENROD: he gives you a link disk for LANETTE. LANETTE's test traps a DITTO halfway. BILL's PC (top-left corner of his house) holds his half: a wild DITTO. Then LANETTE's PC holds hers. Back at BILL: the LINKED wallpaper shows in the PC's JOHTO-KANTO list. Check the journal at each step.
 - [ ] **The fan club feud (K27):** after you've been to SLATEPORT, VERMILION's FAN CLUB chairman (once he's told his RAPIDASH story) gives you a letter for SLATEPORT's chairman. Carry the reply back, then the second letter. SLATEPORT's chairman wants a lead at max friendship. Show VERMILION's chairman a different lead first (he asks for the same one), then the same one: he heads for the port. On VERMILION's port pier both chairmen swap portraits and give a SOOTHE BELL; SLATEPORT's scarves are on offer again. Check the journal at each step, and that VERMILION's chairman is back in his club afterwards.
+
+## 2.3 stories, Kanto line 6c: COZMO in MT. MOON (Dec 13; `2.3-stories/kanto.md` K29)
+
+- [ ] **COZMO's moon rock (K29):** after the METEORITE is delivered, talk to COZMO in FALLARBOR: he leaves for MT. MOON (his wife says so). In MT. MOON's cave (the east pocket) he's lost: on a weekday he asks you to come back on a MONDAY night. On a MONDAY night he follows you out to the CLEFAIRY's square; talk to him there while they dance. Then FALLARBOR: his display, a COMET SHARD and a MOON STONE. Check the journal at each step.
 ## 2.3 stories, Hoenn line 1: LITTLEROOT to PETALBURG WOODS (Dec 12; `2.3-stories/hoenn.md` H24, H25, H26, H28, H29)
 
 - [ ] **BIRCH's lost pages (H24):** after MUDKIP, BIRCH asks you to look for six pages of his notes: two on ROUTE 101, two on ROUTE 102, two on ROUTE 103 (nothing shows on the ground: press A on the spot; a page before he asks does nothing; check they're findable from the journal's hint). Bring them all back: MACHO BRACE.

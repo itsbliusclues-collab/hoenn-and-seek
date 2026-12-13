@@ -923,6 +923,17 @@
        {"if": [{"var": "VAR_HOENN_FEUD", "min": 4}], "text": "SLATEPORT's chairman saw your POKéMON. Show the same one to VERMILION's chairman."},
        {"if": [{"var": "VAR_HOENN_FEUD", "min": 5}], "text": "Both chairmen are speechless. They're meeting on VERMILION's port."}
      ]},
+    {"key": "COZMO_MOON", "page": "kanto", "hint": "COZMO in KANTO?", "title": "COZMO's moon rock",
+     "rumor": "PROF. COZMO of FALLARBOR went to MT. MOON in KANTO to compare its rocks with METEOR FALLS'.",
+     "found_text": "COZMO saw the CLEFAIRY dance and went home to FALLARBOR, where he built a display of both rocks. He gave you a COMET SHARD and a MOON STONE.",
+     "found": [{"flag": "FLAG_HOENN_COZMO_DONE"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_COZMO_TRIP"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_COZMO_TRIP"}], "text": "COZMO left FALLARBOR for MT. MOON in KANTO. His wife hasn't heard from him."},
+       {"if": [{"flag": "FLAG_HOENN_COZMO_FOUND"}], "text": "COZMO is lost in MT. MOON's cave. He wants to see the CLEFAIRY dance on a MONDAY night."},
+       {"if": [{"flag": "FLAG_HOENN_COZMO_LEADING"}], "text": "COZMO is waiting by the CLEFAIRY's ring for the dance."},
+       {"if": [{"flag": "FLAG_HOENN_COZMO_HOME"}], "text": "COZMO saw the dance and went home to FALLARBOR to build something."}
+     ]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",
