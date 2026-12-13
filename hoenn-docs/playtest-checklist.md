@@ -1426,3 +1426,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Watch for flicker or one-frame glitches in busy places (GOLDENROD, SAFFRON, PANGEA) and in battle animations; these are the risky spots.
 - [ ] One press still does one thing at x3 (text pages, menu cursors, the battle menu).
 - [ ] It's off by itself in the Bug-Catching Contest, TRAINER HILL and the CYCLING ROAD time trial, and during the credits.
+
+## Open report: the screen stays darker after a fade (Dec 13, Bryan; not reproduced)
+- [ ] **Watch for it again.** Bryan's report: at night, with SPEED UP on (x2 or x3), on a new save, the screen went darker after the black fade when OFFICER JENNY's SENTRET went back to town (ROUTE 30), and was back to normal after walking onto another map. In the emulator (mGBA harness) the SENTRET lead at night with SPEED UP off, x2 and x3 ends with exactly the palettes of a fresh load of ROUTE 30, and walking in from CHERRYGROVE gives the same palettes too, so it isn't reproduced. The last two plain same-map fades on outdoor maps (every JENNY lead ending, ROUTE 120's DEVON tester) were switched to `fadescreenswapbuffers` anyway (#329). If it happens again, note the event, the time, the weather and SPEED UP, and take a screenshot before the fade and after; then check whether it also happens with SPEED UP off (L in the field).
+
+## ELM's escapee call (Dec 13, Bryan)
+- [ ] After your first badge, ELM's "one of my lab's POKéMON got out" call no longer rings right after his EGG call: it waits until you have his EGG from VIOLET's POKéMON CENTER and have left VIOLET (or until your second badge). Emulator-checked (`playtest23/elm_escapee_call_run.py`); check it feels right in a real run.
+- [ ] Once he's called, the escapee's journal row (CHIKORITA's meadow for a CYNDAQUIL starter, the tower's embers for a TOTODILE starter, the lake's cove for a CHIKORITA starter) shows on the JOHTO page with what he said, even if no one has told you the rumor yet. Saves where the call already rang get the row on their own.

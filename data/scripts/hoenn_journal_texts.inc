@@ -16,6 +16,9 @@ HoennSeek_Text_JournalChikoritaMeadowFoundText::
 HoennSeek_Text_JournalChikoritaMeadowWhen::
 	.string "In the morning or by day.$"
 
+HoennSeek_Text_JournalChikoritaMeadowStep1::
+	.string "PROF. ELM's CHIKORITA got out of\nhis lab! His aide saw it heading\lup ROUTE 46 after a sweet smell.\lLook there by day.$"
+
 HoennSeek_Text_JournalCyndaquilTowerHint::
 	.string "Embers at night?$"
 
@@ -31,6 +34,9 @@ HoennSeek_Text_JournalCyndaquilTowerFoundText::
 HoennSeek_Text_JournalCyndaquilTowerWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalCyndaquilTowerStep1::
+	.string "PROF. ELM's CYNDAQUIL got out of\nhis lab! Someone saw a little\lflame near ECRUTEAK's BURNED TOWER\lat night.$"
+
 HoennSeek_Text_JournalTotodileCoveHint::
 	.string "A bait thief?$"
 
@@ -45,6 +51,9 @@ HoennSeek_Text_JournalTotodileCoveFoundText::
 
 HoennSeek_Text_JournalTotodileCoveWhen::
 	.string "In the morning, by day or in\nthe evening.$"
+
+HoennSeek_Text_JournalTotodileCoveStep1::
+	.string "PROF. ELM's TOTODILE got out of\nhis lab! Something keeps stealing\la fisherman's bait at the LAKE\lOF RAGE.$"
 
 HoennSeek_Text_JournalLaprasSongHint::
 	.string "A cave song?$"
