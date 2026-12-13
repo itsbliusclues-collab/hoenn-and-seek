@@ -115,6 +115,13 @@ static const u8 DecorDesc_GROWLITHE_DOLL[] = _(
         "GROWLITHE, on duty.");
 static const u16 DecorGfx_GROWLITHE_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_GROWLITHE};
 
+// 2.3 stories H41: RYDEL's trophy for beating both CYCLING ROAD records.
+static const u8 DecorDesc_PONYTA_DOLL[] = _(
+    "RYDEL's trophy for\n"
+        "beating both CYCLING\n"
+        "ROAD records.");
+static const u16 DecorGfx_PONYTA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PONYTA};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -167,6 +174,9 @@ static const u16 DecorGfx_GROWLITHE_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_G
     [DECOR_GROWLITHE_DOLL] = {.id = DECOR_GROWLITHE_DOLL, .name = _("GROWLITHE DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_GROWLITHE_DOLL, .tiles = DecorGfx_GROWLITHE_DOLL}, \
+    [DECOR_PONYTA_DOLL] = {.id = DECOR_PONYTA_DOLL, .name = _("PONYTA DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_PONYTA_DOLL, .tiles = DecorGfx_PONYTA_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -186,3 +196,4 @@ static const u16 DecorGfx_GROWLITHE_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_G
     [DECOR_ABRA_DOLL] = {NULL, NULL}, \
     [DECOR_LUVDISC_DOLL] = {NULL, NULL}, \
     [DECOR_GROWLITHE_DOLL] = {NULL, NULL}, \
+    [DECOR_PONYTA_DOLL] = {NULL, NULL}, \

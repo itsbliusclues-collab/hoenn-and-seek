@@ -2197,6 +2197,370 @@ HoennSeek_Text_PanelAllDone:
 HoennSeek_Text_PanelFixed:
 	.string "The panel hums. Its wiring is new.$"
 
+@ ================================================================ Line H-5b
+@ MAUVILLE: H41 RYDEL's record, H42 the bard's song (Dec 13). Code in
+@ src/hoenn_stories_hoenn.c (H41 / H42 sections).
+
+@ ---------------------------------------------------------------- H41
+@ RYDEL's CYCLING ROAD board. Emerald's ROUTE 110 challenge (north gate on the
+@ MACH BIKE, down to the biker by the south gate) times each run; once RYDEL
+@ has shown you his board, FinishCyclingRoadChallenge keeps your last run for
+@ him (HoennRydelRunDone). Bring it to him: this week's target gives a prize
+@ once a week, and beating both his records gives the PONYTA DOLL.
+@ Hook: one call in MauvilleCity_BikeShop_EventScript_Rydel, after faceplayer.
+@ It returns (RYDEL's own bike talk follows) unless it ends the talk.
+
+HoennSeek_EventScript_RydelBoard::
+	goto_if_unset FLAG_HOENN_STAMP_GYM_3, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_RYDEL_TOLD, HoennSeek_EventScript_RydelJudge
+	special HoennRydelBufferBoard
+	msgbox HoennSeek_Text_RydelIntro, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_RYDEL_TOLD
+	release
+	end
+HoennSeek_EventScript_RydelJudge:
+	specialvar VAR_RESULT, HoennRydelJudge
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_RydelNoRun
+	msgbox HoennSeek_Text_RydelRun, MSGBOX_DEFAULT
+	call_if_eq VAR_0x8006, TRUE, HoennSeek_EventScript_RydelNewTime
+	call_if_eq VAR_0x8007, TRUE, HoennSeek_EventScript_RydelNewClean
+	goto_if_eq VAR_0x8005, TRUE, HoennSeek_EventScript_RydelPrize
+	goto_if_eq VAR_0x8006, TRUE, HoennSeek_EventScript_RydelDoll
+	goto_if_eq VAR_0x8007, TRUE, HoennSeek_EventScript_RydelDoll
+	goto_if_set FLAG_HOENN_WEEKLY_RYDEL_PRIZE, HoennSeek_EventScript_RydelAlreadyPrize
+	special HoennRydelBufferBoard
+	msgbox HoennSeek_Text_RydelMissed, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_RydelDoll
+HoennSeek_EventScript_RydelAlreadyPrize:
+	msgbox HoennSeek_Text_RydelAlreadyPrize, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_RydelDoll
+HoennSeek_EventScript_RydelNoRun:
+	goto_if_unset FLAG_HOENN_RYDEL_REC_TIME, HoennSeek_EventScript_RydelShowBoard
+	goto_if_unset FLAG_HOENN_RYDEL_REC_CLEAN, HoennSeek_EventScript_RydelShowBoard
+	goto_if_unset FLAG_HOENN_RYDEL_DOLL, HoennSeek_EventScript_RydelDoll
+HoennSeek_EventScript_RydelShowBoard:
+	special HoennRydelBufferBoard
+	goto_if_set FLAG_HOENN_WEEKLY_RYDEL_PRIZE, HoennSeek_EventScript_RydelBoardDone
+	msgbox HoennSeek_Text_RydelBoard, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_RydelBoardDone:
+	msgbox HoennSeek_Text_RydelBoardDone, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_RydelNewTime:
+	msgbox HoennSeek_Text_RydelNewTime, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_RydelNewClean:
+	msgbox HoennSeek_Text_RydelNewClean, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_RydelPrize:
+	special HoennRydelBufferBoard
+	msgbox HoennSeek_Text_RydelTargetMet, MSGBOX_DEFAULT
+	specialvar VAR_0x8004, HoennRydelWeeklyItem
+	giveitem VAR_0x8004
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_RydelBagFull
+	setflag FLAG_HOENN_WEEKLY_RYDEL_PRIZE
+HoennSeek_EventScript_RydelDoll:
+	goto_if_unset FLAG_HOENN_RYDEL_REC_TIME, HoennSeek_EventScript_RydelEnd
+	goto_if_unset FLAG_HOENN_RYDEL_REC_CLEAN, HoennSeek_EventScript_RydelEnd
+	goto_if_set FLAG_HOENN_RYDEL_DOLL, HoennSeek_EventScript_RydelEnd
+	msgbox HoennSeek_Text_RydelBothRecords, MSGBOX_DEFAULT
+	givedecoration DECOR_PONYTA_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_RydelDollNoRoom
+	setflag FLAG_HOENN_RYDEL_DOLL
+	msgbox HoennSeek_Text_RydelDollGiven, MSGBOX_DEFAULT
+HoennSeek_EventScript_RydelEnd:
+	release
+	end
+HoennSeek_EventScript_RydelBagFull:
+	msgbox HoennSeek_Text_RydelBagFull, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_RydelDollNoRoom:
+	msgbox HoennSeek_Text_RydelDollNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_RydelIntro:
+	.string "RYDEL: Say, you look like a rider!\n"
+	.string "See my board? CYCLING ROAD times!\p"
+	.string "Start at the north gate on a fast\n"
+	.string "bike and ride for the south gate.\l"
+	.string "The fellow at the end will time you.\p"
+	.string "Then come show me your run.\p"
+	.string "This week's target is\n"
+	.string "{STR_VAR_1} seconds and\l"
+	.string "{STR_VAR_2} bumps or fewer.\p"
+	.string "Make it and I'll give you {STR_VAR_3}.\p"
+	.string "And my own records? 11.0 seconds\n"
+	.string "flat out, and 14.0 seconds with\l"
+	.string "no bumps at all.\p"
+	.string "Beat both and I've got a trophy\n"
+	.string "for you!$"
+HoennSeek_Text_RydelBoard:
+	.string "RYDEL: This week's target is\n"
+	.string "{STR_VAR_1} seconds and\l"
+	.string "{STR_VAR_2} bumps or fewer.\p"
+	.string "The prize is {STR_VAR_3}!$"
+HoennSeek_Text_RydelBoardDone:
+	.string "RYDEL: You took this week's prize\n"
+	.string "already. New target next week!$"
+HoennSeek_Text_RydelRun:
+	.string "RYDEL: Let's see your run…\p"
+	.string "{STR_VAR_1} seconds, {STR_VAR_2} bumps!$"
+HoennSeek_Text_RydelMissed:
+	.string "RYDEL: Not quite this week's target.\n"
+	.string "That's {STR_VAR_1} seconds with\l"
+	.string "{STR_VAR_2} bumps or fewer!$"
+HoennSeek_Text_RydelAlreadyPrize:
+	.string "RYDEL: Good riding! This week's prize\n"
+	.string "is yours already, though.$"
+HoennSeek_Text_RydelTargetMet:
+	.string "RYDEL: That beats this week's target!\n"
+	.string "Here, {STR_VAR_3} for you!$"
+HoennSeek_Text_RydelNewTime:
+	.string "RYDEL: Wait, that's faster than my\n"
+	.string "record! I'm writing it on the board!$"
+HoennSeek_Text_RydelNewClean:
+	.string "RYDEL: Not one bump, and faster than\n"
+	.string "my clean run! On the board it goes!$"
+HoennSeek_Text_RydelBothRecords:
+	.string "RYDEL: Both of my records, gone!\n"
+	.string "You've earned the trophy, rider.$"
+HoennSeek_Text_RydelDollGiven:
+	.string "RYDEL: A PONYTA, the fastest thing\n"
+	.string "on four legs. Put it in your base!$"
+HoennSeek_Text_RydelBagFull:
+	.string "RYDEL: Your BAG is full! Come back\n"
+	.string "with room and this run still counts.$"
+HoennSeek_Text_RydelDollNoRoom:
+	.string "RYDEL: No room for the trophy? Make\n"
+	.string "some at your PC and come back.$"
+
+@ ---------------------------------------------------------------- H42
+@ The bard's song. MAUVILLE's old man is the bard for one TRAINER ID in five;
+@ otherwise a visiting bard stands in the POKéMON CENTER (FLAG_HOENN_HIDE_STORY_BARD,
+@ set by HoennUpdateStoriesHoenn). He wants a word from six town signs:
+@ reading RUSTBORO's, DEWFORD's, SLATEPORT's, LAVARIDGE's, FORTREE's and LILYCOVE's
+@ welcome sign offers three words (VAR_HOENN_BARD_WORDS keeps them). With all six
+@ he sings the song (HoennBardBufferVerse) and gives TM111; HOENN SOUND plays it
+@ once (radio_segments.json: BARD_SONG).
+@ Hooks: one call in MauvilleCity_PokemonCenter_1F_EventScript_Bard after
+@ faceplayer (returns once the song is done: his own song follows), and one
+@ call at the top of each town sign's script.
+
+HoennSeek_EventScript_BardStory::
+	goto_if_set FLAG_HOENN_BARD_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_BARD_TOLD, HoennSeek_EventScript_BardWords
+	msgbox HoennSeek_Text_BardAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BARD_TOLD
+	release
+	end
+HoennSeek_EventScript_BardWords:
+	specialvar VAR_RESULT, HoennBardWordCount
+	goto_if_eq VAR_RESULT, HOENN_BARD_TOWN_COUNT, HoennSeek_EventScript_BardWrite
+	msgbox HoennSeek_Text_BardWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BardWrite:
+	msgbox HoennSeek_Text_BardAllWords, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_BardSing
+	msgbox HoennSeek_Text_BardThanks, MSGBOX_DEFAULT
+	giveitem ITEM_TM111
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_BardBagFull
+	setflag FLAG_HOENN_BARD_DONE
+	msgbox HoennSeek_Text_BardRadio, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BardBagFull:
+	msgbox HoennSeek_Text_BardBagFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_BardSing:
+	playse SE_M_SING
+	setvar VAR_0x8004, 0
+	special HoennBardBufferVerse
+	msgbox HoennSeek_Text_BardVerse1, MSGBOX_DEFAULT
+	waitse
+	playse SE_M_SING
+	setvar VAR_0x8004, 1
+	special HoennBardBufferVerse
+	msgbox HoennSeek_Text_BardVerse2, MSGBOX_DEFAULT
+	waitse
+	return
+
+@ The visiting bard (only when MAUVILLE's old man isn't the bard).
+HoennSeek_EventScript_VisitingBard::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_BardStory
+	msgbox HoennSeek_Text_BardAgain, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_BardSing
+	release
+	end
+
+@ The town signs: VAR_0x8004 = the town (RUSTBORO 0 … LILYCOVE 5).
+HoennSeek_EventScript_BardSignRustboro::
+	setvar VAR_0x8004, 0
+	goto HoennSeek_EventScript_BardSign
+HoennSeek_EventScript_BardSignDewford::
+	setvar VAR_0x8004, 1
+	goto HoennSeek_EventScript_BardSign
+HoennSeek_EventScript_BardSignSlateport::
+	setvar VAR_0x8004, 2
+	goto HoennSeek_EventScript_BardSign
+HoennSeek_EventScript_BardSignLavaridge::
+	setvar VAR_0x8004, 3
+	goto HoennSeek_EventScript_BardSign
+HoennSeek_EventScript_BardSignFortree::
+	setvar VAR_0x8004, 4
+	goto HoennSeek_EventScript_BardSign
+HoennSeek_EventScript_BardSignLilycove::
+	setvar VAR_0x8004, 5
+	goto HoennSeek_EventScript_BardSign
+
+HoennSeek_EventScript_BardSign:
+	goto_if_unset FLAG_HOENN_BARD_TOLD, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_BARD_DONE, HoennSeek_EventScript_StoryReturn
+	specialvar VAR_RESULT, HoennBardTownHasWord
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_StoryReturn
+	lockall
+	msgbox HoennSeek_Text_BardSignPick, MSGBOX_DEFAULT
+	switch VAR_0x8004
+	case 0, HoennSeek_EventScript_BardMenuRustboro
+	case 1, HoennSeek_EventScript_BardMenuDewford
+	case 2, HoennSeek_EventScript_BardMenuSlateport
+	case 3, HoennSeek_EventScript_BardMenuLavaridge
+	case 4, HoennSeek_EventScript_BardMenuFortree
+	case 5, HoennSeek_EventScript_BardMenuLilycove
+	releaseall
+	return
+HoennSeek_EventScript_BardMenuRustboro:
+	dynmultichoice 19, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_BardWordRustboro1, HoennSeek_Text_BardWordRustboro2, HoennSeek_Text_BardWordRustboro3
+	goto HoennSeek_EventScript_BardPicked
+HoennSeek_EventScript_BardMenuDewford:
+	dynmultichoice 19, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_BardWordDewford1, HoennSeek_Text_BardWordDewford2, HoennSeek_Text_BardWordDewford3
+	goto HoennSeek_EventScript_BardPicked
+HoennSeek_EventScript_BardMenuSlateport:
+	dynmultichoice 19, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_BardWordSlateport1, HoennSeek_Text_BardWordSlateport2, HoennSeek_Text_BardWordSlateport3
+	goto HoennSeek_EventScript_BardPicked
+HoennSeek_EventScript_BardMenuLavaridge:
+	dynmultichoice 19, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_BardWordLavaridge1, HoennSeek_Text_BardWordLavaridge2, HoennSeek_Text_BardWordLavaridge3
+	goto HoennSeek_EventScript_BardPicked
+HoennSeek_EventScript_BardMenuFortree:
+	dynmultichoice 19, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_BardWordFortree1, HoennSeek_Text_BardWordFortree2, HoennSeek_Text_BardWordFortree3
+	goto HoennSeek_EventScript_BardPicked
+HoennSeek_EventScript_BardMenuLilycove:
+	dynmultichoice 19, 6, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_BardWordLilycove1, HoennSeek_Text_BardWordLilycove2, HoennSeek_Text_BardWordLilycove3
+HoennSeek_EventScript_BardPicked:
+	goto_if_ge VAR_RESULT, 3, HoennSeek_EventScript_BardSignLater
+	specialvar VAR_RESULT, HoennBardSetWord
+	goto_if_eq VAR_RESULT, HOENN_BARD_TOWN_COUNT, HoennSeek_EventScript_BardSignAll
+	msgbox HoennSeek_Text_BardSignNoted, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_BardSignAll:
+	msgbox HoennSeek_Text_BardSignAll, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_BardSignLater:
+	msgbox HoennSeek_Text_BardSignLater, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_BardAsk:
+	.string "Ah, a TRAINER! I'm a bard without\n"
+	.string "a song. My last one wore out.\p"
+	.string "I'd sing about you, if I had the\n"
+	.string "words. Help an old bard out?\p"
+	.string "Read the welcome signs in RUSTBORO,\n"
+	.string "DEWFORD, SLATEPORT, LAVARIDGE,\l"
+	.string "FORTREE and LILYCOVE.\p"
+	.string "Pick one word about each town,\n"
+	.string "and bring me all six!$"
+HoennSeek_Text_BardWaiting:
+	.string "You've got {STR_VAR_1} of my six words.\p"
+	.string "Signs still to read:\n"
+	.string "{STR_VAR_2}.$"
+HoennSeek_Text_BardAllWords:
+	.string "All six words! Oh, this one sings\n"
+	.string "itself. Listen!$"
+HoennSeek_Text_BardVerse1:
+	.string "{EMOJI_NOTE} The {STR_VAR_1} of RUSTBORO\n"
+	.string "watched {PLAYER} pass by,\p"
+	.string "the {STR_VAR_2} of DEWFORD\n"
+	.string "heard a TRAINER's cry,\p"
+	.string "the {STR_VAR_3} of SLATEPORT\n"
+	.string "waved a long goodbye… {EMOJI_NOTE}$"
+HoennSeek_Text_BardVerse2:
+	.string "{EMOJI_NOTE} The {STR_VAR_1} of LAVARIDGE\n"
+	.string "kept {PLAYER} warm,\p"
+	.string "the {STR_VAR_2} of FORTREE\n"
+	.string "rode out the storm,\p"
+	.string "the {STR_VAR_3} of LILYCOVE\n"
+	.string "sang along till morn! {EMOJI_NOTE}$"
+HoennSeek_Text_BardThanks:
+	.string "My best song in years! Take this.\n"
+	.string "ENCORE, for a song worth repeating.$"
+HoennSeek_Text_BardRadio:
+	.string "I'm sending it to HOENN SOUND, too.\n"
+	.string "Listen for it on your POKéGEAR!$"
+HoennSeek_Text_BardBagFull:
+	.string "Your BAG's too full for my thanks!\n"
+	.string "Make room and come hear it again.$"
+HoennSeek_Text_BardAgain:
+	.string "Here's your song again! Every word\n"
+	.string "still rings true.$"
+HoennSeek_Text_BardSignPick:
+	.string "The bard wanted a word about this\n"
+	.string "town for his song. Which one?$"
+HoennSeek_Text_BardSignNoted:
+	.string "{PLAYER} noted down “{STR_VAR_1}.”\n"
+	.string "That's {STR_VAR_2} of the six words.$"
+HoennSeek_Text_BardSignAll:
+	.string "{PLAYER} noted down “{STR_VAR_1}.”\p"
+	.string "That's all six! Time to see the bard\n"
+	.string "in MAUVILLE's POKéMON CENTER.$"
+HoennSeek_Text_BardSignLater:
+	.string "{PLAYER} decided to think it over.$"
+
+HoennSeek_Text_BardWordRustboro1::
+	.string "STONES$"
+HoennSeek_Text_BardWordRustboro2::
+	.string "SCHOOL$"
+HoennSeek_Text_BardWordRustboro3::
+	.string "LABS$"
+HoennSeek_Text_BardWordDewford1::
+	.string "WAVES$"
+HoennSeek_Text_BardWordDewford2::
+	.string "CAVE$"
+HoennSeek_Text_BardWordDewford3::
+	.string "TRENDS$"
+HoennSeek_Text_BardWordSlateport1::
+	.string "MARKET$"
+HoennSeek_Text_BardWordSlateport2::
+	.string "HARBOR$"
+HoennSeek_Text_BardWordSlateport3::
+	.string "MUSEUM$"
+HoennSeek_Text_BardWordLavaridge1::
+	.string "SPRINGS$"
+HoennSeek_Text_BardWordLavaridge2::
+	.string "ASH$"
+HoennSeek_Text_BardWordLavaridge3::
+	.string "VOLCANO$"
+HoennSeek_Text_BardWordFortree1::
+	.string "TREETOPS$"
+HoennSeek_Text_BardWordFortree2::
+	.string "FEATHERS$"
+HoennSeek_Text_BardWordFortree3::
+	.string "BRIDGES$"
+HoennSeek_Text_BardWordLilycove1::
+	.string "CONTESTS$"
+HoennSeek_Text_BardWordLilycove2::
+	.string "SEASIDE$"
+HoennSeek_Text_BardWordLilycove3::
+	.string "STORE$"
+
 @ =============================================================================
 @ Hoenn ends of the Kanto stories K26, K27 and K29 (Dec 13). The Kanto thread
 @ builds the Kanto ends in hoenn_stories_kanto.inc; the hand-off flags are in

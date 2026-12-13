@@ -29,7 +29,12 @@
 //
 // Line H-5 (MAUVILLE and NEW MAUVILLE): H39 the lights go out in MAUVILLE
 // (Kanto's K28 waits on it), H40 WATTSON's apprentice.
+//
+// Line H-5b (MAUVILLE): H41 RYDEL's CYCLING ROAD board (Emerald's own ROUTE 110
+// challenge times the run; FinishCyclingRoadChallenge hands it to
+// HoennRydelRunDone), H42 the bard's song (a word from six town signs).
 #include "global.h"
+#include "constants/characters.h"
 #include "battle_util.h"
 #include "field_specials.h"
 #include "battle_setup.h"
@@ -55,6 +60,11 @@
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_weekends.h"
 #include "hoenn_time.h"
+#include "hoenn_radio.h"
+#include "item.h"
+#include "mauville_old_man.h"
+#include "constants/items.h"
+#include "constants/mauville_old_man.h"
 
 #if IS_HNS
 
@@ -280,6 +290,11 @@ void HoennUpdateStoriesHoenn(void)
     // K29 (Hoenn end): COZMO is away from FALLARBOR while he's off to MT. MOON
     // and not yet walked to the CLEFAIRY square (the Kanto end sets HOME).
     FlagSetTo(FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO, FlagGet(FLAG_HOENN_COZMO_TRIP) && !FlagGet(FLAG_HOENN_COZMO_HOME));
+
+    // H42: MAUVILLE's old man is one of five people, by your TRAINER ID. When
+    // he isn't the bard, a visiting bard stands in the POKéMON CENTER instead,
+    // so everyone can have the song written.
+    FlagSetTo(FLAG_HOENN_HIDE_STORY_BARD, GetCurrentMauvilleOldMan() == MAUVILLE_MAN_BARD);
 }
 
 // ---- Specials ---------------------------------------------------------------
@@ -401,6 +416,233 @@ u16 HoennLeadWeakToStudent(void)
 
     return GetOverworldTypeEffectiveness(mon, TYPE_ROCK) > UQ_4_12(1.0)
         || GetOverworldTypeEffectiveness(mon, TYPE_GROUND) > UQ_4_12(1.0);
+}
+
+// ---- H41: RYDEL's record ----------------------------------------------------
+// Emerald's ROUTE 110 challenge (from the north gate on the MACH BIKE, which
+// HnS's bicycle is in its fast gear) ends at the biker by the south gate, where
+// FinishCyclingRoadChallenge (src/field_specials.c, one hook) hands the run here.
+// RYDEL judges the last run you bring him: this week's target (a rotation of
+// four, by the week) and his two records. The record times are estimates that
+// Brock's playtest should check (Emerald's own "best" grade is 10 seconds).
+
+#define RYDEL_RECORD_TIME   110  // tenths: his fastest run, bumps and all
+#define RYDEL_RECORD_CLEAN  140  // tenths: his best run with no bumps
+
+struct RydelTarget { u16 tenths; u8 hits; u16 item; };
+static const struct RydelTarget sRydelTargets[4] =
+{
+    {200, 10, ITEM_CARBOS},
+    {160,  5, ITEM_PP_UP},
+    {250,  0, ITEM_CARBOS},
+    {140, 20, ITEM_STAR_PIECE},
+};
+
+static const struct RydelTarget *RydelTarget(void)
+{
+    return &sRydelTargets[VarGet(VAR_HOENN_WEEK_SEEN) % ARRAY_COUNT(sRydelTargets)];
+}
+
+void HoennRydelRunDone(u32 frames, u8 hits)
+{
+    u32 tenths = frames / 6;
+
+    if (!FlagGet(FLAG_HOENN_RYDEL_TOLD))
+        return;
+    if (tenths > 6000)
+        tenths = 6000;
+    if (tenths == 0)
+        tenths = 1;
+    VarSet(VAR_HOENN_RYDEL_TIME, tenths);
+    VarSet(VAR_HOENN_RYDEL_HITS, hits);
+}
+
+// "12.3" from tenths of a second.
+static void BufferTenths(u8 *dst, u16 tenths)
+{
+    dst = ConvertIntToDecimalStringN(dst, tenths / 10, STR_CONV_MODE_LEFT_ALIGN, 3);
+    *dst++ = CHAR_PERIOD;
+    ConvertIntToDecimalStringN(dst, tenths % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+}
+
+// This week's target: STR_VAR_1 the time, STR_VAR_2 the bumps, STR_VAR_3 the prize.
+void HoennRydelBufferBoard(void)
+{
+    const struct RydelTarget *target = RydelTarget();
+
+    BufferTenths(gStringVar1, target->tenths);
+    ConvertIntToDecimalStringN(gStringVar2, target->hits, STR_CONV_MODE_LEFT_ALIGN, 2);
+    CopyItemName(target->item, gStringVar3);
+}
+
+u16 HoennRydelWeeklyItem(void)
+{
+    return RydelTarget()->item;
+}
+
+// The last run you brought (TRUE if there was one; STR_VAR_1 its time, STR_VAR_2
+// its bumps). VAR_0x8005: this week's target met and its prize not yet taken
+// (the script sets the weekly flag once the item fits); VAR_0x8006: a new
+// fastest time; VAR_0x8007: a new clean run (both records are set here). The
+// run is used up.
+u16 HoennRydelJudge(void)
+{
+    const struct RydelTarget *target = RydelTarget();
+    u16 tenths = VarGet(VAR_HOENN_RYDEL_TIME);
+    u16 hits = VarGet(VAR_HOENN_RYDEL_HITS);
+
+    gSpecialVar_0x8005 = gSpecialVar_0x8006 = gSpecialVar_0x8007 = FALSE;
+    if (tenths == 0)
+        return FALSE;
+    BufferTenths(gStringVar1, tenths);
+    ConvertIntToDecimalStringN(gStringVar2, hits, STR_CONV_MODE_LEFT_ALIGN, 2);
+    if (tenths <= target->tenths && hits <= target->hits && !FlagGet(FLAG_HOENN_WEEKLY_RYDEL_PRIZE))
+        gSpecialVar_0x8005 = TRUE;
+    if (tenths < RYDEL_RECORD_TIME && !FlagGet(FLAG_HOENN_RYDEL_REC_TIME))
+    {
+        FlagSet(FLAG_HOENN_RYDEL_REC_TIME);
+        gSpecialVar_0x8006 = TRUE;
+    }
+    if (hits == 0 && tenths < RYDEL_RECORD_CLEAN && !FlagGet(FLAG_HOENN_RYDEL_REC_CLEAN))
+    {
+        FlagSet(FLAG_HOENN_RYDEL_REC_CLEAN);
+        gSpecialVar_0x8007 = TRUE;
+    }
+    FlagSet(FLAG_HOENN_RYDEL_SEEN_RUN);
+    VarSet(VAR_HOENN_RYDEL_TIME, 0);
+    VarSet(VAR_HOENN_RYDEL_HITS, 0);
+    return TRUE;
+}
+
+// ---- H42: the bard's song ---------------------------------------------------
+// One word from each of six town signs (three words a town, chosen in
+// data/scripts/hoenn_stories_hoenn.inc; the menu labels are these same texts).
+// VAR_HOENN_BARD_WORDS keeps 2 bits a town: 0 none, 1-3 the word.
+
+extern const u8 HoennSeek_Text_BardWordRustboro1[], HoennSeek_Text_BardWordRustboro2[], HoennSeek_Text_BardWordRustboro3[];
+extern const u8 HoennSeek_Text_BardWordDewford1[], HoennSeek_Text_BardWordDewford2[], HoennSeek_Text_BardWordDewford3[];
+extern const u8 HoennSeek_Text_BardWordSlateport1[], HoennSeek_Text_BardWordSlateport2[], HoennSeek_Text_BardWordSlateport3[];
+extern const u8 HoennSeek_Text_BardWordLavaridge1[], HoennSeek_Text_BardWordLavaridge2[], HoennSeek_Text_BardWordLavaridge3[];
+extern const u8 HoennSeek_Text_BardWordFortree1[], HoennSeek_Text_BardWordFortree2[], HoennSeek_Text_BardWordFortree3[];
+extern const u8 HoennSeek_Text_BardWordLilycove1[], HoennSeek_Text_BardWordLilycove2[], HoennSeek_Text_BardWordLilycove3[];
+
+static const u8 *const sBardWords[HOENN_BARD_TOWN_COUNT][3] =
+{
+    {HoennSeek_Text_BardWordRustboro1, HoennSeek_Text_BardWordRustboro2, HoennSeek_Text_BardWordRustboro3},
+    {HoennSeek_Text_BardWordDewford1, HoennSeek_Text_BardWordDewford2, HoennSeek_Text_BardWordDewford3},
+    {HoennSeek_Text_BardWordSlateport1, HoennSeek_Text_BardWordSlateport2, HoennSeek_Text_BardWordSlateport3},
+    {HoennSeek_Text_BardWordLavaridge1, HoennSeek_Text_BardWordLavaridge2, HoennSeek_Text_BardWordLavaridge3},
+    {HoennSeek_Text_BardWordFortree1, HoennSeek_Text_BardWordFortree2, HoennSeek_Text_BardWordFortree3},
+    {HoennSeek_Text_BardWordLilycove1, HoennSeek_Text_BardWordLilycove2, HoennSeek_Text_BardWordLilycove3},
+};
+
+static const u8 *const sBardTowns[HOENN_BARD_TOWN_COUNT] =
+{
+    COMPOUND_STRING("RUSTBORO"), COMPOUND_STRING("DEWFORD"), COMPOUND_STRING("SLATEPORT"),
+    COMPOUND_STRING("LAVARIDGE"), COMPOUND_STRING("FORTREE"), COMPOUND_STRING("LILYCOVE"),
+};
+
+static u32 BardWordOf(u32 town)
+{
+    return (VarGet(VAR_HOENN_BARD_WORDS) >> (town * 2)) & 3;
+}
+
+// VAR_0x8004 = town: TRUE if it already has a word (the word in STR_VAR_1).
+u16 HoennBardTownHasWord(void)
+{
+    u32 town = gSpecialVar_0x8004, word;
+
+    if (town >= HOENN_BARD_TOWN_COUNT)
+        return FALSE;
+    word = BardWordOf(town);
+    if (word == 0)
+        return FALSE;
+    StringCopy(gStringVar1, sBardWords[town][word - 1]);
+    return TRUE;
+}
+
+// VAR_0x8004 = town, VAR_RESULT = the menu's pick (0-2): note the word
+// (STR_VAR_1). Returns how many towns have a word now (in STR_VAR_2 too).
+u16 HoennBardSetWord(void)
+{
+    u32 town = gSpecialVar_0x8004, pick = gSpecialVar_Result, i, count = 0;
+    u16 words = VarGet(VAR_HOENN_BARD_WORDS);
+
+    if (town < HOENN_BARD_TOWN_COUNT && pick < 3)
+    {
+        words = (words & ~(3 << (town * 2))) | ((pick + 1) << (town * 2));
+        VarSet(VAR_HOENN_BARD_WORDS, words);
+        StringCopy(gStringVar1, sBardWords[town][pick]);
+    }
+    for (i = 0; i < HOENN_BARD_TOWN_COUNT; i++)
+        count += (BardWordOf(i) != 0);
+    ConvertIntToDecimalStringN(gStringVar2, count, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return count;
+}
+
+// How many towns have a word (STR_VAR_1), and the towns still missing
+// (STR_VAR_2: "A, B and C", a scrolling line break after the third).
+u16 HoennBardWordCount(void)
+{
+    u32 i, count = 0, missing = 0, left;
+    u8 *dst = gStringVar2;
+
+    for (i = 0; i < HOENN_BARD_TOWN_COUNT; i++)
+        count += (BardWordOf(i) != 0);
+    left = HOENN_BARD_TOWN_COUNT - count;
+    *dst = EOS;
+    for (i = 0; i < HOENN_BARD_TOWN_COUNT; i++)
+    {
+        if (BardWordOf(i) != 0)
+            continue;
+        if (missing > 0 && missing == left - 1)
+            dst = StringCopy(dst, missing == 3 ? COMPOUND_STRING("\land ") : COMPOUND_STRING(" and "));
+        else if (missing > 0)
+            dst = StringCopy(dst, missing == 3 ? COMPOUND_STRING(",\l") : COMPOUND_STRING(", "));
+        dst = StringCopy(dst, sBardTowns[i]);
+        missing++;
+    }
+    ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return count;
+}
+
+// VAR_0x8004 = verse 0 or 1: the words of its three towns in STR_VAR_1-3.
+void HoennBardBufferVerse(void)
+{
+    u32 first = (gSpecialVar_0x8004 ? 3 : 0), i;
+    u8 *const bufs[3] = {gStringVar1, gStringVar2, gStringVar3};
+
+    for (i = 0; i < 3; i++)
+    {
+        u32 word = BardWordOf(first + i);
+        StringCopy(bufs[i], word ? sBardWords[first + i][word - 1] : sBardWords[first + i][0]);
+    }
+}
+
+static const u8 sBardRadioHeading[] = _("MAUVILLE's bard, a new song!");
+
+// The radio: HOENN SOUND plays the song once, the first time you tune in after
+// he's sung it (radio_segments.json: BARD_SONG). A heading and six lines.
+u32 HoennRadioBardSong(const u8 **lines, u8 *bufs)
+{
+    u32 i;
+
+    if (!FlagGet(FLAG_HOENN_BARD_DONE) || FlagGet(FLAG_HOENN_BARD_RADIO))
+        return 0;
+    FlagSet(FLAG_HOENN_BARD_RADIO);
+    lines[0] = sBardRadioHeading;
+    for (i = 0; i < HOENN_BARD_TOWN_COUNT; i++)
+    {
+        u8 *dst = bufs + i * HOENN_RADIO_BUF_SIZE;
+        u32 word = BardWordOf(i);
+
+        dst = StringCopy(dst, COMPOUND_STRING("{EMOJI_NOTE}The "));
+        dst = StringCopy(dst, word ? sBardWords[i][word - 1] : sBardWords[i][0]);
+        dst = StringCopy(dst, COMPOUND_STRING(" of "));
+        StringCopy(dst, sBardTowns[i]);
+        lines[1 + i] = bufs + i * HOENN_RADIO_BUF_SIZE;
+    }
+    return 1 + HOENN_BARD_TOWN_COUNT;
 }
 
 #endif // IS_HNS

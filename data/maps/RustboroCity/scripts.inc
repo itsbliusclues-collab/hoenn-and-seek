@@ -205,6 +205,7 @@ RustboroCity_EventScript_DevonCorpBranchOfficeSign::
 	end
 
 RustboroCity_EventScript_CitySign::
+	call HoennSeek_EventScript_BardSignRustboro  @ Hoenn & Seek 2.3 stories H42
 	msgbox RustboroCity_Text_CitySign, MSGBOX_SIGN
 	end
 

@@ -2959,3 +2959,42 @@ HoennSeek_Text_JournalNewMauvilleWiringStep2::
 HoennSeek_Text_JournalNewMauvilleWiringStep3::
 	.string "All three panels hum again. The\napprentice is in NEW MAUVILLE's\lentrance hall.$"
 
+HoennSeek_Text_JournalRydelRecordHint::
+	.string "A cycling board?$"
+
+HoennSeek_Text_JournalRydelRecordTitle::
+	.string "RYDEL's record$"
+
+HoennSeek_Text_JournalRydelRecordRumor::
+	.string "RYDEL keeps a board of CYCLING\nROAD times in his shop, with a new\ltarget every week.$"
+
+HoennSeek_Text_JournalRydelRecordFoundText::
+	.string "I beat both of RYDEL's CYCLING\nROAD records. He gave me a PONYTA\lDOLL as a trophy. His board still\lhas a target every week.$"
+
+HoennSeek_Text_JournalRydelRecordStep1::
+	.string "Ride CYCLING ROAD on a fast bike\nfrom ROUTE 110's north gate, then\lshow RYDEL the time. His records:\l11.0 seconds, and 14.0 with\lno bumps.$"
+
+HoennSeek_Text_JournalRydelRecordStep2::
+	.string "I beat RYDEL's fastest time! Now a\nrun with no bumps in under\l14.0 seconds.$"
+
+HoennSeek_Text_JournalRydelRecordStep3::
+	.string "I beat RYDEL's clean run! Now his\nfastest time: under 11.0 seconds.$"
+
+HoennSeek_Text_JournalRydelRecordStep4::
+	.string "Both of RYDEL's records are mine.\nI should tell him in his shop.$"
+
+HoennSeek_Text_JournalBardSongHint::
+	.string "A song wanted?$"
+
+HoennSeek_Text_JournalBardSongTitle::
+	.string "The bard's song$"
+
+HoennSeek_Text_JournalBardSongRumor::
+	.string "An old bard in MAUVILLE's POKéMON\nCENTER needs words for a new song.$"
+
+HoennSeek_Text_JournalBardSongFoundText::
+	.string "The bard wrote a song about me\nfrom six towns' words. He gave me\lTM111 ENCORE, and it's on HOENN\lSOUND once.$"
+
+HoennSeek_Text_JournalBardSongStep1::
+	.string "Read the welcome signs of\nRUSTBORO, DEWFORD, SLATEPORT,\lLAVARIDGE, FORTREE and LILYCOVE.\lOne word each for the bard.$"
+

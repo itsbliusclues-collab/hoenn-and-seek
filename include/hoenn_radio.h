@@ -58,6 +58,7 @@ u32 HoennRadioReservedLines(u32 station);
 // Builders (the JSON's "native" names).
 u32 HoennRadioUnownBroadcast(const u8 **lines, u8 *bufs); // src/hoenn_lane_a.c (2.0 part 28)
 u32 HoennRadioEusineReport(const u8 **lines, u8 *bufs);   // src/hoenn_johto_legends.c (2.0 part 35b)
+u32 HoennRadioBardSong(const u8 **lines, u8 *bufs);       // src/hoenn_stories_hoenn.c (2.3 stories H42)
 u32 HoennRadioSwarm(const u8 **lines, u8 *bufs);         // src/hoenn_swarm.c (2.1-07)
 u32 HoennRadioDan(const u8 **lines, u8 *bufs);           // src/hoenn_dan.c (2.1-31)
 u32 HoennRadioFestivals(const u8 **lines, u8 *bufs);     // src/hoenn_festivals.c (2.3 P6)

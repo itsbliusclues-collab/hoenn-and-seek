@@ -479,9 +479,10 @@
 // H42: the bard's new song (MAUVILLE's old man; a word from each of six towns)
 #define FLAG_HOENN_BARD_TOLD            (HOENN_23_HOENN_FLAGS + 0x47) // he wants a word from six towns' signs
 #define FLAG_HOENN_BARD_DONE            (HOENN_23_HOENN_FLAGS + 0x48) // he sang it: TM111
-#define FLAG_HOENN_BARD_RADIO           (HOENN_23_HOENN_FLAGS + 0x49) // the song played once on PLACES AND PEOPLE
+#define FLAG_HOENN_BARD_RADIO           (HOENN_23_HOENN_FLAGS + 0x49) // the song played once on HOENN SOUND
 #define VAR_HOENN_BARD_WORDS            (HOENN_23_HOENN_VARS + 0x03) // 2 bits a town (0 none, 1-3 the word), towns in HOENN_BARD_TOWN_* order
-#define HOENN_BARD_TOWN_COUNT           6
+#define HOENN_BARD_TOWN_COUNT           6 // RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE, LILYCOVE (their town signs)
+#define FLAG_HOENN_HIDE_STORY_BARD      (HOENN_23_HOENN_FLAGS + 0x58) // the visiting bard in MAUVILLE's POKéMON CENTER (hidden when the old man there is the bard himself)
 
 // Hoenn ends of the Kanto stories K26, K27 and K29 (Dec 13; split agreed with the Kanto
 // thread). The Kanto thread builds the Kanto ends; a flag marked "set by Kanto" is set by
@@ -510,5 +511,16 @@
 #define HOENN_FEUD_SHOWN                4 // Kanto: VERMILION sees your lead (specialvar HoennFeudSameMon) -> 5
 #define HOENN_FEUD_SPEECHLESS           5 // Kanto: the meeting on VERMILION's port -> 6
 #define HOENN_FEUD_DONE                 6 // SLATEPORT's chairman gives the scarves out again
+
+// H41: RYDEL's record (Emerald's own ROUTE 110 CYCLING ROAD challenge times a run from the north
+// gate down; FinishCyclingRoadChallenge hands each run to HoennRydelRunDone)
+#define FLAG_HOENN_RYDEL_TOLD           (HOENN_23_HOENN_FLAGS + 0x53) // RYDEL showed you his board (runs count from now)
+#define FLAG_HOENN_RYDEL_REC_TIME       (HOENN_23_HOENN_FLAGS + 0x54) // you beat his fastest time
+#define FLAG_HOENN_RYDEL_REC_CLEAN      (HOENN_23_HOENN_FLAGS + 0x55) // you beat his clean run (no bumps, faster)
+#define FLAG_HOENN_RYDEL_DOLL           (HOENN_23_HOENN_FLAGS + 0x56) // both records: the PONYTA DOLL
+#define FLAG_HOENN_RYDEL_SEEN_RUN       (HOENN_23_HOENN_FLAGS + 0x57) // you've brought him at least one run
+#define FLAG_HOENN_WEEKLY_RYDEL_PRIZE   (HOENN_23_HOENN_WEEKLY + 0x01) // this week's target prize is taken
+#define VAR_HOENN_RYDEL_TIME            (HOENN_23_HOENN_VARS + 0x07) // your last run not yet shown to RYDEL, in tenths of a second (0 = none)
+#define VAR_HOENN_RYDEL_HITS            (HOENN_23_HOENN_VARS + 0x08) // and its bumps
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

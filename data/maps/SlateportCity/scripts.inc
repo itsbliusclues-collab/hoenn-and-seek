@@ -285,6 +285,7 @@ SlateportCity_EventScript_OceanicMuseumSign::
 	end
 
 SlateportCity_EventScript_CitySign::
+	call HoennSeek_EventScript_BardSignSlateport  @ Hoenn & Seek 2.3 stories H42
 	msgbox SlateportCity_Text_CitySign, MSGBOX_SIGN
 	end
 
