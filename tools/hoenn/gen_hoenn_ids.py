@@ -131,6 +131,11 @@ LATE_TRAINERS = [
     "TRAINER_CRISTIN_3",            # K30: TESSA
     "TRAINER_DYLAN_2",              # K30: KOJI, at SAFFRON's DOJO (with MIKA, vs you and BRENDAN)
     "TRAINER_DYLAN_3",              # K30: MIKA
+    # 2.3 stories, Hoenn line H-6
+    "TRAINER_PABLO_2",              # H45: the WINSTRATES' weekly family match (VICTOR)
+    "TRAINER_PABLO_3",              # H45: VICTORIA
+    "TRAINER_PABLO_4",              # H45: VIVI
+    "TRAINER_PABLO_5",              # H45: VICKY
 ]
 
 def rd(p):

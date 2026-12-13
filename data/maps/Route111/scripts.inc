@@ -8,6 +8,7 @@ Route111_MapScripts::
 Route111_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route111_EventScript_CloseDesertRuins
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 1, Route111_EventScript_ShowTemporaryMirageTower
+	call_if_set FLAG_HOENN_OASIS_FOUND, HoennSeek_EventScript_DrawOasisCrevice @ Hoenn & Seek 2.3 H44
 	end
 
 Route111_EventScript_CloseDesertRuins::
@@ -45,6 +46,7 @@ Route111_OnTransition:
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 2, Route111_EventScript_SetMirageTowerGone
 	call Route111_EventScript_CheckSetSandstorm
 	call HoennSeek_EventScript_DesertSongOnTransition @ Hoenn & Seek 2.0 part 24a
+	call HoennSeek_EventScript_CaravanOnTransition @ Hoenn & Seek 2.3 H44
 	call GabbyAndTy_EventScript_UpdateLocation
 	goto_if_not_defeated TRAINER_VICKY, Route111_EventScript_SetWinstratesNotDefeated
 	end

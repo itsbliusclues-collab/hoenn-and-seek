@@ -33,6 +33,11 @@
 // Line H-5b (MAUVILLE): H41 RYDEL's CYCLING ROAD board (Emerald's own ROUTE 110
 // challenge times the run; FinishCyclingRoadChallenge hands it to
 // HoennRydelRunDone), H42 the bard's song (a word from six town signs).
+//
+// Line H-6 (VERDANTURF, ROUTES 111-112, 117): H43 the VOLBEAT light show (the
+// day-care yard's Pokémon objects become the dancers on FRIDAY nights), H45 the
+// WINSTRATES' anniversary (a letter from KANTO, then a weekly family match),
+// H46 the cable car's day off (ROUTE 112's rain day).
 #include "global.h"
 #include "constants/characters.h"
 #include "battle_util.h"
@@ -46,6 +51,7 @@
 #include "event_object_movement.h"
 #include "hoenn.h"
 #include "pokeblock.h"
+#include "pokemon.h"
 #include "random.h"
 #include "string_util.h"
 #include "rtc.h"
@@ -55,6 +61,7 @@
 #include "constants/hoenn_events_2_3.h"
 #include "constants/map_groups.h"
 #include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
 #include "constants/map_event_ids.h"
 #include "constants/hoenn_custom.h"
 #include "constants/hoenn_events.h"
@@ -78,6 +85,10 @@
 #define HOENN_STORY_TRAINER_DWAYNE TRAINER_NICOLAS_3 // H36: the SEASHORE HOUSE tasters
 #define HOENN_STORY_TRAINER_JOHANNA TRAINER_MADELINE_3
 #define HOENN_STORY_TRAINER_SIMON TRAINER_NICOLAS_4
+#define HOENN_STORY_TRAINER_VICTOR TRAINER_PABLO_2 // H45: the WINSTRATES' weekly family match
+#define HOENN_STORY_TRAINER_VICTORIA TRAINER_PABLO_3
+#define HOENN_STORY_TRAINER_VIVI TRAINER_PABLO_4
+#define HOENN_STORY_TRAINER_VICKY TRAINER_PABLO_5
 
 static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_TWINS,   // H25
@@ -85,6 +96,10 @@ static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_DWAYNE,  // H36
     HOENN_STORY_TRAINER_JOHANNA, // H36
     HOENN_STORY_TRAINER_SIMON,   // H36
+    HOENN_STORY_TRAINER_VICTOR,  // H45
+    HOENN_STORY_TRAINER_VICTORIA,
+    HOENN_STORY_TRAINER_VIVI,
+    HOENN_STORY_TRAINER_VICKY,
 };
 
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)
@@ -203,6 +218,24 @@ static void FlagSetTo(u16 flag, bool32 set)
         FlagClear(flag);
 }
 
+// ---- H46: the cable car's day off --------------------------------------------
+
+// specialvar VAR_RESULT, HoennIsCableCarClosed: ROUTE 112's rain day (its
+// weather cycle, data/hoenn/weather_cycles.json). Both stations' attendants ask.
+bool16 HoennIsCableCarClosed(void)
+{
+    return HoennIsSpecialWeatherDay(MAP_GROUP(MAP_ROUTE112), MAP_NUM(MAP_ROUTE112));
+}
+
+#define ON_MAP(map) (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map))
+
+// The maps between the two stations: leading the family, you may only be here.
+static bool32 OnCableWayDown(void)
+{
+    return ON_MAP(MAP_MT_CHIMNEY) || ON_MAP(MAP_MT_CHIMNEY_CABLE_CAR_STATION) || ON_MAP(MAP_JAGGED_PASS)
+        || ON_MAP(MAP_ROUTE112) || ON_MAP(MAP_ROUTE112_CABLE_CAR_STATION);
+}
+
 void HoennUpdateStoriesHoenn(void)
 {
     // H25: the twins race their WINGULL on ROUTE 103's beach every morning
@@ -295,9 +328,125 @@ void HoennUpdateStoriesHoenn(void)
     // he isn't the bard, a visiting bard stands in the POKéMON CENTER instead,
     // so everyone can have the song written.
     FlagSetTo(FLAG_HOENN_HIDE_STORY_BARD, GetCurrentMauvilleOldMan() == MAUVILLE_MAN_BARD);
+
+    // H46: on ROUTE 112's rain day the cable car stops and a family waits in
+    // MT. CHIMNEY's station. Led down JAGGED PASS, they wait in ROUTE 112's
+    // station; leave the way down (Fly, a warp elsewhere) and they go back up.
+    if (FlagGet(FLAG_HOENN_CABLE_LEADING) && !OnCableWayDown())
+        FlagClear(FLAG_HOENN_CABLE_LEADING);
+    FlagSetTo(FLAG_HOENN_HIDE_CABLE_TOP, !HoennIsCableCarClosed() || FlagGet(FLAG_HOENN_CABLE_LEADING)
+                                         || FlagGet(FLAG_HOENN_CABLE_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_CABLE_BOTTOM, !FlagGet(FLAG_HOENN_CABLE_LEADING) || FlagGet(FLAG_HOENN_CABLE_DONE));
+
+    // H48: the SOLROCK sits by METEOR FALLS' crater with COZMO's meteorite
+    // while it's missing, and for good if you left it the meteorite.
+    {
+        u16 meteor = VarGet(VAR_HOENN_STORY_METEOR);
+        FlagSetTo(FLAG_HOENN_HIDE_METEOR_SOLROCK, meteor != HOENN_METEOR_MISSING && meteor != HOENN_METEOR_LEFT
+                                                  && meteor != HOENN_METEOR_DONE_LEFT);
+    }
+
+    // H49: ROXANNE's student waits in METEOR FALLS while ROXANNE is at her
+    // weekend spot (so on weekends only), until the three rocks are found.
+    FlagSetTo(FLAG_HOENN_HIDE_TRIP_STUDENT, !FlagGet(FLAG_HOENN_TRIP_TOLD) || FlagGet(FLAG_HOENN_TRIP_DONE)
+                                            || FlagGet(FLAG_HOENN_WEEKEND_SPOT_ROXANNE));
 }
 
 // ---- Specials ---------------------------------------------------------------
+
+// ---- H43: the VOLBEAT light show ----------------------------------------------
+//
+// On FRIDAY nights (dusk to dawn, HoennNightWeekday) VOLBEAT and ILLUMISE dance
+// over ROUTE 117's north pond. ROUTE 117 is over its object budget, so the show
+// takes no new objects: the four Pokémon in the day-care yard (Emerald's
+// ZIGZAGOON, KECLEON, AZUMARILL and PIKACHU, LOCALID_HOENN_YARD_MON_1..4) are
+// redrawn and moved for the night in the map's RAM templates, before the
+// objects spawn (special HoennVolbeatShowPrepare, ROUTE 117's OnTransition).
+// The next map load copies the templates back from the header. The fourth is
+// the VOLBEAT that can't light up, on the bank, until its tail is lit.
+
+struct VolbeatDancer
+{
+    u8 localId;
+    u16 species;
+    s16 x, y;
+    u8 movementType;
+};
+
+static const struct VolbeatDancer sVolbeatDancers[] = {
+    {LOCALID_HOENN_YARD_MON_1, SPECIES_VOLBEAT,  23, 2, MOVEMENT_TYPE_WALK_IN_PLACE_DOWN},
+    {LOCALID_HOENN_YARD_MON_2, SPECIES_ILLUMISE, 26, 2, MOVEMENT_TYPE_WALK_IN_PLACE_LEFT},
+    {LOCALID_HOENN_YARD_MON_3, SPECIES_ILLUMISE, 28, 5, MOVEMENT_TYPE_WALK_IN_PLACE_UP},
+    {LOCALID_HOENN_YARD_MON_4, SPECIES_VOLBEAT,  21, 3, MOVEMENT_TYPE_FACE_RIGHT}, // the dim one, on the bank
+};
+#define VOLBEAT_DIM (ARRAY_COUNT(sVolbeatDancers) - 1)
+
+static bool32 VolbeatShowTonight(void)
+{
+    return GetTimeOfDay() == TIME_NIGHT && HoennNightWeekday() == HOENN_FRIDAY;
+}
+
+static struct ObjectEventTemplate *YardTemplate(u8 localId)
+{
+    u32 i;
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+
+    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
+        if (templates[i].localId == localId)
+            return &templates[i];
+    return NULL;
+}
+
+void HoennVolbeatShowPrepare(void)
+{
+    u32 i;
+
+    if (!VolbeatShowTonight())
+        return;
+    for (i = 0; i < ARRAY_COUNT(sVolbeatDancers); i++)
+    {
+        struct ObjectEventTemplate *t = YardTemplate(sVolbeatDancers[i].localId);
+        if (t == NULL)
+            continue;
+        t->graphicsId = OBJ_EVENT_GFX_MON_BASE + sVolbeatDancers[i].species;
+        t->x = sVolbeatDancers[i].x;
+        t->y = sVolbeatDancers[i].y;
+        t->movementType = sVolbeatDancers[i].movementType;
+        // Lit, the last one joins the dance where it stands.
+        if (i == VOLBEAT_DIM && FlagGet(FLAG_HOENN_VOLBEAT_DONE))
+            t->movementType = MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT;
+    }
+}
+
+// specialvar VAR_RESULT, HoennVolbeatShowRole: what the yard Pokémon you
+// talked to is tonight. HOENN_VOLBEAT_ROLE_NONE: its usual self (the show
+// isn't on, or it began after you came); _DANCER; _DIM: the one on the bank.
+u16 HoennVolbeatShowRole(void)
+{
+    struct ObjectEventTemplate *t = YardTemplate(gSpecialVar_LastTalked);
+    u32 i;
+
+    if (t == NULL)
+        return HOENN_VOLBEAT_ROLE_NONE;
+    for (i = 0; i < ARRAY_COUNT(sVolbeatDancers); i++)
+    {
+        if (sVolbeatDancers[i].localId != gSpecialVar_LastTalked)
+            continue;
+        if (t->graphicsId != OBJ_EVENT_GFX_MON_BASE + sVolbeatDancers[i].species)
+            return HOENN_VOLBEAT_ROLE_NONE;
+        StringCopy(gStringVar1, GetSpeciesName(sVolbeatDancers[i].species));
+        return i == VOLBEAT_DIM ? HOENN_VOLBEAT_ROLE_DIM : HOENN_VOLBEAT_ROLE_DANCER;
+    }
+    return HOENN_VOLBEAT_ROLE_NONE;
+}
+
+// specialvar VAR_RESULT, HoennVolbeatShowIsOn: for the PRETTY PETAL's owner and
+// the hint line ("tonight" or "on FRIDAY").
+bool16 HoennVolbeatShowIsOn(void)
+{
+    return VolbeatShowTonight();
+}
+
 
 // H40: how many of NEW MAUVILLE's three panels you've re-wired (in STR_VAR_1 too).
 u16 HoennPowerPanelsDone(void)

@@ -58,7 +58,7 @@ Decision (2.1-04): the pocket grows from 60 to 80 slots (`HOENN_KEY_ITEMS_EXTRA`
 | KEY_TO_ROOM_2 | data/maps/AbandonedShip_HiddenFloorRooms (hidden) | data/maps/AbandonedShip_HiddenFloorCorridors/scripts.inc (not always) |
 | KEY_TO_ROOM_4 | data/maps/AbandonedShip_HiddenFloorRooms (hidden) | data/maps/AbandonedShip_HiddenFloorCorridors/scripts.inc (not always) |
 | KEY_TO_ROOM_6 | data/maps/AbandonedShip_HiddenFloorRooms (hidden) | data/maps/AbandonedShip_HiddenFloorCorridors/scripts.inc (not always) |
-| METEORITE | data/maps/BirthIsland_Exterior_hns/scripts.inc, data/maps/MtChimney/scripts.inc, data/scripts/hoenn_gyms.inc | Tate & Liza's gym waits until it's delivered (2.0 part 13b) |
+| METEORITE | data/maps/BirthIsland_Exterior_hns/scripts.inc, data/maps/MtChimney/scripts.inc, data/scripts/hoenn_gyms.inc, data/scripts/hoenn_stories_hoenn.inc | Tate & Liza's gym waits until it's delivered (2.0 part 13b) |
 | CONTEST_PASS | data/maps/LilycoveCity_ContestLobby_hns/scripts.inc |  |
 | SECRET_KEY | data/scripts/item_ball_scripts_frlg.inc |  |
 | GOLD_TEETH | data/scripts/item_ball_scripts_frlg.inc |  |
