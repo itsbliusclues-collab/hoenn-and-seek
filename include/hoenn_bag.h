@@ -34,4 +34,7 @@ static inline struct ItemSlot *HoennBagSlot(struct BagPocket *pocket, u32 pos)
 
 #include "hoenn_flags.h" // HoennClearKeyItemsExtra()
 
+// 2.3 H54 (src/hoenn_stories_hoenn.c): the KECLEON shop's items cost at most 10,000.
+u32 HoennItemPrice(u16 itemId, u32 price);
+
 #endif // GUARD_HOENN_BAG_H

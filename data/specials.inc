@@ -956,3 +956,4 @@ gSpecials::
 	def_special HoennVolbeatShowRole        @ H43
 	def_special HoennVolbeatShowIsOn        @ H43
 	def_special HoennIsCableCarClosed       @ H46
+	def_special HoennKecleonShopReveal      @ H54

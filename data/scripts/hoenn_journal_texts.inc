@@ -3418,3 +3418,42 @@ HoennSeek_Text_JournalLavaCookiesStep1::
 HoennSeek_Text_JournalLavaCookiesStep2::
 	.string "I have the flour. The cookie lady\nis at the top of MT. CHIMNEY.$"
 
+HoennSeek_Text_JournalKecleonShopHint::
+	.string "An empty lot?$"
+
+HoennSeek_Text_JournalKecleonShopTitle::
+	.string "KECLEON's shop$"
+
+HoennSeek_Text_JournalKecleonShopRumor::
+	.string "Something invisible stands in\nFORTREE's empty spot by the\lhouses. A DEVON SCOPE might show\lwhat it is.$"
+
+HoennSeek_Text_JournalKecleonShopFoundText::
+	.string "A KECLEON in FORTREE ran a hidden\nshop until three SABLEYE stole its\lstock. I got it all back: it gave\lme TM110 and now sells me rare\lbattle items.$"
+
+HoennSeek_Text_JournalKecleonShopStep1::
+	.string "There's a KECLEON hiding in\nFORTREE's empty spot. It looks\llike it wants something.$"
+
+HoennSeek_Text_JournalKecleonShopStep2::
+	.string "Three SABLEYE stole the KECLEON's\nstock. Got back:\l{STR_VAR_2}.\lStill out there:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalWinonaSwabluHint::
+	.string "A lost singer?$"
+
+HoennSeek_Text_JournalWinonaSwabluTitle::
+	.string "WINONA's SWABLU$"
+
+HoennSeek_Text_JournalWinonaSwabluRumor::
+	.string "WINONA's SWABLU flew off with a\nwild flock. She thinks it's\lsinging with the ALTARIA above\lMETEOR FALLS.$"
+
+HoennSeek_Text_JournalWinonaSwabluFoundText::
+	.string "I found WINONA's SWABLU on the\ncliff above METEOR FALLS and told\lher where it was. She gave me\lTM102. Feathers turn up on\lFORTREE's bridges now.$"
+
+HoennSeek_Text_JournalWinonaSwabluWhen::
+	.string "SATURDAYS, on the cliff above\nMETEOR FALLS.$"
+
+HoennSeek_Text_JournalWinonaSwabluStep1::
+	.string "WINONA's SWABLU joins the ALTARIA\nabove METEOR FALLS on SATURDAYS.$"
+
+HoennSeek_Text_JournalWinonaSwabluStep2::
+	.string "I found the SWABLU. WINONA is\nwaiting to hear about it in\lher GYM.$"
+

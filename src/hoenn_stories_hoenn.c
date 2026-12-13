@@ -77,6 +77,7 @@
 #include "constants/hoenn_weekends.h"
 #include "hoenn_time.h"
 #include "hoenn_radio.h"
+#include "hoenn_bag.h"
 #include "item.h"
 #include "mauville_old_man.h"
 #include "constants/items.h"
@@ -375,6 +376,60 @@ void HoennUpdateStoriesHoenn(void)
     // H53: the LAVA COOKIE seller is back at her stand on MT. CHIMNEY (Emerald
     // hid her until its story; she has no flour until you bring some).
     FlagClear(FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY);
+
+    // H54: the KECLEON by FORTREE's MART is invisible until the DEVON SCOPE
+    // has shown it once; the three SABLEYE sit on their stolen bundles while
+    // you're looking for them.
+    if (FlagGet(FLAG_HOENN_KECLEON_SEEN) && ON_MAP(MAP_FORTREE_CITY))
+        SetObjEventTemplateMovementType(LOCALID_HOENN_KECLEON_SHOP, MOVEMENT_TYPE_FACE_DOWN);
+    FlagSetTo(FLAG_HOENN_HIDE_SABLEYE_120, !FlagGet(FLAG_HOENN_KECLEON_TOLD) || FlagGet(FLAG_HOENN_KECLEON_STOCK_1));
+    FlagSetTo(FLAG_HOENN_HIDE_SABLEYE_FORTREE, !FlagGet(FLAG_HOENN_KECLEON_TOLD) || FlagGet(FLAG_HOENN_KECLEON_STOCK_2));
+    FlagSetTo(FLAG_HOENN_HIDE_SABLEYE_119, !FlagGet(FLAG_HOENN_KECLEON_TOLD) || FlagGet(FLAG_HOENN_KECLEON_STOCK_3));
+
+    // H55: WINONA's SWABLU waits on METEOR FALLS' clifftop on SATURDAYS, but
+    // not while the ALTARIA chorus sings there (SATURDAY mornings until it has
+    // sung this week): it stays behind once the chorus has gone.
+    {
+        bool32 chorusOut = GetTimeOfDay() == TIME_MORNING && !FlagGet(FLAG_HOENN_WEEKLY_CHORUS);
+
+        FlagSetTo(FLAG_HOENN_HIDE_CLIFF_SWABLU, !FlagGet(FLAG_HOENN_SWABLU_TOLD) || FlagGet(FLAG_HOENN_SWABLU_FOUND)
+                                                || GetDayOfWeek() != HOENN_SATURDAY || chorusOut);
+    }
+}
+
+// H54: the KECLEON sells battle held items, and nothing it sells costs more
+// than 10,000 (the tables' Gen 9 prices go to 50,000). One hook in
+// GetItemPrice (src/item.c), so a MART never pays more for one than it costs.
+#define HOENN_KECLEON_PRICE 10000
+
+static const u16 sKecleonStock[] = {
+    ITEM_ROCKY_HELMET, ITEM_EVIOLITE, ITEM_WEAKNESS_POLICY, ITEM_RED_CARD, ITEM_AIR_BALLOON,
+    ITEM_ASSAULT_VEST, ITEM_FOCUS_SASH, ITEM_EXPERT_BELT, ITEM_LIGHT_CLAY,
+};
+
+// H54: the shop KECLEON was Emerald's invisible object (MOVEMENT_TYPE_INVISIBLE),
+// whose Step0 hides it again whenever its movement restarts, so after the
+// DEVON SCOPE's reveal the live object and its template both stand facing down.
+void HoennKecleonShopReveal(void)
+{
+    u8 id;
+
+    SetObjEventTemplateMovementType(LOCALID_HOENN_KECLEON_SHOP, MOVEMENT_TYPE_FACE_DOWN);
+    if (TryGetObjectEventIdByLocalIdAndMap(LOCALID_HOENN_KECLEON_SHOP, gSaveBlock1Ptr->location.mapNum,
+                                           gSaveBlock1Ptr->location.mapGroup, &id))
+        return;
+    SetTrainerMovementType(&gObjectEvents[id], MOVEMENT_TYPE_FACE_DOWN);
+    gObjectEvents[id].invisible = FALSE;
+}
+
+u32 HoennItemPrice(u16 itemId, u32 price)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sKecleonStock); i++)
+        if (sKecleonStock[i] == itemId)
+            return min(price, HOENN_KECLEON_PRICE);
+    return price;
 }
 
 // ---- Specials ---------------------------------------------------------------

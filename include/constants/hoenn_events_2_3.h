@@ -693,4 +693,26 @@
 #define FLAG_HOENN_COOKIE_DONE          (HOENN_23_HOENN_FLAGS + 0x7A) // flour delivered: she sells again
 #define FLAG_HOENN_WEEKLY_COOKIES       (HOENN_23_HOENN_WEEKLY + 0x04) // this week's box is taken
 
+// H54, the KECLEON's shop (Hoenn line 10): with the DEVON SCOPE, an invisible
+// KECLEON shopkeeper shows up by FORTREE's MART. Three SABLEYE stole its stock;
+// win each one's bundle back and its shop opens (battle held items).
+#define FLAG_HOENN_KECLEON_SEEN         (HOENN_23_HOENN_FLAGS + 0x7B) // the DEVON SCOPE showed it: visible from now on
+#define FLAG_HOENN_KECLEON_TOLD         (HOENN_23_HOENN_FLAGS + 0x7C) // it told you about the SABLEYE
+#define FLAG_HOENN_KECLEON_STOCK_1      (HOENN_23_HOENN_FLAGS + 0x7D) // bundles won back: ROUTE 120, FORTREE, ROUTE 119
+#define FLAG_HOENN_KECLEON_STOCK_2      (HOENN_23_HOENN_FLAGS + 0x7E)
+#define FLAG_HOENN_KECLEON_STOCK_3      (HOENN_23_HOENN_FLAGS + 0x7F)
+#define FLAG_HOENN_HIDE_SABLEYE_120     (HOENN_23_HOENN_FLAGS + 0x80) // the thieves, shown while you look for their bundle
+#define FLAG_HOENN_HIDE_SABLEYE_FORTREE (HOENN_23_HOENN_FLAGS + 0x81)
+#define FLAG_HOENN_HIDE_SABLEYE_119     (HOENN_23_HOENN_FLAGS + 0x82)
+#define FLAG_HOENN_KECLEON_DONE         (HOENN_23_HOENN_FLAGS + 0x83) // stock back: TM110 given, the shop is open
+
+// H55, WINONA's lost SWABLU (Hoenn line 10): a SWABLU from her GYM flew off to
+// METEOR FALLS' ALTARIA chorus. Find it on a SATURDAY; it stays or comes home.
+#define FLAG_HOENN_SWABLU_TOLD          (HOENN_23_HOENN_FLAGS + 0x84) // WINONA asked you
+#define FLAG_HOENN_SWABLU_FOUND         (HOENN_23_HOENN_FLAGS + 0x85) // you found it on the clifftop
+#define FLAG_HOENN_SWABLU_HOME          (HOENN_23_HOENN_FLAGS + 0x86) // ...and it came home (clear: it stayed with the chorus)
+#define FLAG_HOENN_SWABLU_DONE          (HOENN_23_HOENN_FLAGS + 0x87) // WINONA gave TM102: wings on FORTREE's bridges
+#define FLAG_HOENN_HIDE_CLIFF_SWABLU    (HOENN_23_HOENN_FLAGS + 0x88)
+#define FLAG_HOENN_DAILY_BRIDGE_WING    (HOENN_23_HOENN_DAILY + 0x04) // today's wing is picked up
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

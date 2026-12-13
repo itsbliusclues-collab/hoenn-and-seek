@@ -836,7 +836,11 @@ u32 GetItemPrice(enum Item itemId)
     static const u8 sExpensiveMultipliers[] = { 1, 5, 10, 50 };
     u8 setting = gSaveBlock3Ptr->challengeSettings.tx_Challenges_Expensive;
     u8 multiplier = sExpensiveMultipliers[setting < ARRAY_COUNT(sExpensiveMultipliers) ? setting : 0];
+#if IS_HNS
+    return HoennItemPrice(SanitizeItemId(itemId), gItemsInfo[SanitizeItemId(itemId)].price) * multiplier; // Hoenn & Seek 2.3 H54
+#else
     return gItemsInfo[SanitizeItemId(itemId)].price * multiplier;
+#endif
 }
 
 static bool32 DoesItemHavePluralName(enum Item itemId)
