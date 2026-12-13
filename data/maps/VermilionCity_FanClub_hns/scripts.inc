@@ -4,6 +4,7 @@ VermilionCity_FanClub_hns_MapScripts::
 VermilionCity_FanClub_EventScript_Chairman::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_VermilionFeud @ Hoenn & Seek 2.3 K27
 	goto_if_eq VAR_FAN_CLUB_GUY, 1, VermilionCity_FanClub_EventScript_ChairmanAfter
 	msgbox PokemonFanClub_Text_Chairman_Intro, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_FanClub_EventScript_ChairmanRefused

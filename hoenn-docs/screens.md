@@ -109,7 +109,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | BattleFrontier_BattlePalaceCorridor_hns | 7 | 7 | 688 ⚠ | (6, 3), (6, 3) |
 | MtSilver_MountainSide_hns | 10 | 7 | 688 ⚠ | (21, 35), (23, 34) |
 | SeafoamIslands_1F_hns | 7 | 4 | 688 ⚠ | (17, 9), (17, 9) |
-| MtMoon_Outside_hns | 11 | 5 | 676 ⚠ | (15, 17), (30, 17) |
+| MtMoon_Outside_hns | 12 | 6 | 676 ⚠ | (15, 17), (30, 17) |
 | SafariZone_Top_Mid_hns | 7 | 6 | 672 ⚠ | (10, 17), (10, 7) |
 
 ## Busiest screens within budget (top 20 by palettes, then top 20 by tiles)
@@ -128,14 +128,14 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
+| Route25_hns | 11 | 9 | 440 | (90, 16), (90, 15) |
 | SaffronCity_hns | 11 | 9 | 548 | (24, 31), (24, 31) |
 | AzaleaTown_hns | 10 | 9 | 528 | (17, 17), (17, 17) |
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | 160 | (8, 2), (8, 2) |
+| SaffronCity_FightingDojo_hns | 10 | 9 | 536 | (12, 5), (12, 5) |
 | BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | 144 | (7, 4), (7, 4) |
-| GoldenrodCity_TrainStation_hns | 9 | 9 | 240 | (11, 17), (11, 17) |
-| LakeOfRage_hns | 9 | 9 | 432 | (37, 29), (37, 29) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (9, 12), (9, 12) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
