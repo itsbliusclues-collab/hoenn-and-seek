@@ -3189,5 +3189,82 @@ HoennSeek_Text_CableFamilyBye:
 	.string "Next time we'll check the weather\n"
 	.string "before we go anywhere!$"
 
+@ ================================================================ Line H-7
+@ H44 The NUMEL caravan. Every morning until the oasis is found, the last
+@ NUMEL of a caravan waits in ROUTE 111's desert (27,66). It's a follow-the-
+@ lights path (NUMEL_CARAVAN in data/hoenn/light_paths.json): walk up to it
+@ and it plods south through the sandstorm, a stop every six steps, to the
+@ dead end below the cliffs (33,102). There it scrapes the sand off a crevice
+@ in the east wall (34,102) and goes through. The crevice is a door into
+@ ROUTE111_OASIS_HOENN; ROUTE 111's ON_LOAD draws it once it's found, and
+@ until then the warp sits on solid rock.
+
+HoennSeek_EventScript_CaravanOnTransition::
+	setflag FLAG_HOENN_HIDE_CARAVAN_NUMEL
+	goto_if_set FLAG_HOENN_OASIS_FOUND, HoennSeek_EventScript_StoryReturn
+	gettimeofday
+	goto_if_ne VAR_0x8000, HOENN_TIME_MORNING, HoennSeek_EventScript_StoryReturn
+	clearflag FLAG_HOENN_HIDE_CARAVAN_NUMEL
+	return
+
+HoennSeek_EventScript_DrawOasisCrevice::
+	setmetatile 34, 102, HOENN_METATILE_OASIS_CREVICE, FALSE
+	return
+
+HoennSeek_EventScript_CaravanNumel::
+	lock
+	faceplayer
+	playmoncry SPECIES_NUMEL, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_NumelSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_CaravanNumel, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CaravanScatter::
+	lockall
+	playmoncry SPECIES_NUMEL, CRY_MODE_WEAK
+	waitmoncry
+	msgbox HoennSeek_Text_CaravanLost, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_CaravanEnd::
+	lockall
+	applymovement LOCALID_HOENN_CARAVAN_NUMEL, Common_Movement_FaceRight
+	waitmovement 0
+	playse SE_M_SAND_ATTACK
+	waitse
+	call HoennSeek_EventScript_DrawOasisCrevice
+	special DrawWholeMapView
+	playmoncry SPECIES_NUMEL, CRY_MODE_NORMAL
+	waitmoncry
+	applymovement LOCALID_HOENN_CARAVAN_NUMEL, HoennSeek_Movement_NumelIntoCrevice
+	waitmovement 0
+	removeobject LOCALID_HOENN_CARAVAN_NUMEL
+	setflag FLAG_HOENN_OASIS_FOUND
+	msgbox HoennSeek_Text_CaravanCrevice, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Movement_NumelIntoCrevice:
+	walk_slow_right
+	set_invisible
+	step_end
+
+HoennSeek_Text_NumelSound:
+	.string "Nuuu…$"
+HoennSeek_Text_CaravanNumel:
+	.string "The NUMEL is staring south across the\n"
+	.string "sand. It looks like it got left behind.$"
+HoennSeek_Text_CaravanLost:
+	.string "The NUMEL lost sight of {PLAYER} in the\n"
+	.string "sandstorm and plodded back the way\l"
+	.string "it came.$"
+HoennSeek_Text_CaravanCrevice:
+	.string "The NUMEL scraped the sand away from a\n"
+	.string "crack in the rock and squeezed through!\p"
+	.string "There's room for {PLAYER} to follow.$"
+
 HoennSeek_EventScript_StoryReturn::
 	return

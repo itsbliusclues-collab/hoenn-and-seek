@@ -1426,3 +1426,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] ROUTE 112's rain day: ride the staff car up (YES), then walk the family down JAGGED PASS on foot (its ledges only go down).
 - [ ] ROUTE 112's new rain day: its rain wild table and the rain over the cable car's stations.
 
+## 2.3 stories, Hoenn line 7 (Dec 13; `2.3-stories/hoenn.md` H44)
+- [ ] ROUTE 111 on a morning: follow the NUMEL from the rest stop through the sandstorm with GO-GOGGLES; is the pace easy to keep up with?
+- [ ] The oasis: does the crack in the cliff read as a way in, and the oasis as hidden and quiet? Its wild table (rare TRAPINCH, CACTURNE at night).
+- [ ] Walking out of the oasis puts you beside the crack, not inside the cliff.

@@ -1364,6 +1364,12 @@
      "heard": {"lines": ["STORY_CABLE_CAR"], "if": [{"flag": "FLAG_HOENN_CABLE_LEADING"}]},
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_CABLE_LEADING"}], "text": "A family is following me down JAGGED PASS. They'll wait in ROUTE 112's cable car station."}
-     ]}
+     ]},
+    {"key": "NUMEL_CARAVAN", "page": "hoenn", "hint": "A lost NUMEL?", "title": "The caravan",
+     "rumor": "In the mornings a NUMEL wanders out into ROUTE 111's desert, the last of a caravan heading for water.",
+     "found_text": "I followed the NUMEL through the sandstorm to a hidden oasis below ROUTE 111's cliffs. The caravan's CAMERUPT gave me SOFT SAND and a HEAT ROCK.",
+     "found": [{"flag": "FLAG_HOENN_OASIS_FOUND"}],
+     "when": {"times": ["morning"], "repeat": true, "text": "Mornings: the NUMEL waits in ROUTE 111's desert."},
+     "heard": {"lines": ["STORY_NUMEL_CARAVAN"]}}
   ]
 }

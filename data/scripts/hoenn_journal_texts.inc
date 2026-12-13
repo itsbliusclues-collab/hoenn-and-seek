@@ -3160,3 +3160,18 @@ HoennSeek_Text_JournalCableCarWhen::
 HoennSeek_Text_JournalCableCarStep1::
 	.string "A family is following me down\nJAGGED PASS. They'll wait in ROUTE\l112's cable car station.$"
 
+HoennSeek_Text_JournalNumelCaravanHint::
+	.string "A lost NUMEL?$"
+
+HoennSeek_Text_JournalNumelCaravanTitle::
+	.string "The caravan$"
+
+HoennSeek_Text_JournalNumelCaravanRumor::
+	.string "In the mornings a NUMEL wanders\nout into ROUTE 111's desert, the\llast of a caravan heading\lfor water.$"
+
+HoennSeek_Text_JournalNumelCaravanFoundText::
+	.string "I followed the NUMEL through the\nsandstorm to a hidden oasis below\lROUTE 111's cliffs. The caravan's\lCAMERUPT gave me SOFT SAND and a\lHEAT ROCK.$"
+
+HoennSeek_Text_JournalNumelCaravanWhen::
+	.string "Mornings: the NUMEL waits in ROUTE\n111's desert.$"
+

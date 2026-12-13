@@ -582,6 +582,14 @@
      "legend": {"R": {"from": [12, 22]}, "S": {"from": [6, 29]}, "a": {"from": [28, 38]}, "b": {"from": [61, 33]}, "c": {"from": [7, 29]}, "d": {"from": [60, 33]}, "e": {"from": [0, 15]}, "f": {"from": [1, 15]}, "g": {"from": [10, 22]}, "h": {"from": [11, 22]}, "i": {"from": [32, 22]}, "j": {"from": [36, 22]}, "k": {"from": [33, 22]}, "l": {"from": [29, 30]}, "m": {"from": [0, 16]}, "n": {"from": [1, 16]}, "o": {"from": [10, 23]}, "p": {"from": [12, 32]}, "q": {"from": [11, 23]}, "r": {"from": [23, 36]}, "s": {"from": [33, 23]}, "t": {"from": [33, 21]}, "u": {"from": [12, 25]}, "v": {"from": [35, 24]}, "w": {"from": [15, 25]}, "~": {"from": [31, 0]}}}
    ]
   },
+  "Route111_Oasis_hoenn": {
+   "_": "2.3 H44: ROUTE 111's hidden oasis behind the crevice the NUMEL caravan walks into (34,104). The base is the sketch Brock was shown (data/hoenn/stories/route111_oasis.json, painted from Route 111's own blocks): a sand bowl walled by the desert's rock, a spring pool ringed with grass and palms, boulders; the way out is the sand gap at the bottom. Route 111's border is plain rock.",
+   "source": "LAYOUT_ROUTE111",
+   "layout": "LAYOUT_ROUTE111_OASIS_HOENN",
+   "base": "data/hoenn/stories/route111_oasis.bin",
+   "border": "source",
+   "ops": []
+  },
   "FuchsiaCity_House1_2F_hoenn": {"_": "2.3 K7: KOGA's study, above FUCHSIA's house by the pond, cut from RED's room: the bed, TV and PC out, a bookshelf where the PC was (cols 1-2), bare wall at 3-4 where the false wall (the shelf at 5-6) slides to, and the 1F's table (the scroll case) on the rug", "source": "LAYOUT_PALLET_TOWN_REDS_HOUSE_2F_HNS", "layout": "LAYOUT_FUCHSIA_CITY_HOUSE1_2F_HOENN", "border": "source", "ops": [{"_": "RED's room", "at": [0, 0, 11, 9], "from": [0, 0]}, {"_": "a bookshelf for the PC", "at": [1, 0, 2, 3], "from": [5, 0]}, {"_": "bare wall for the TV", "at": [3, 0, 2, 1], "from": [7, 0], "tile": [1, 1]}, {"at": [3, 1, 2, 1], "from": [7, 1], "tile": [1, 1]}, {"at": [3, 2, 2, 1], "from": [1, 2], "tile": [1, 1]}, {"_": "floor for the desk's chair and the game", "at": [1, 3, 4, 1], "from": [1, 4], "tile": [1, 1]}, {"_": "floor for the bed", "at": [0, 5, 1, 3], "from": [0, 4], "tile": [1, 1]}, {"at": [1, 5, 2, 3], "from": [1, 4], "tile": [1, 1]}, {"_": "the scroll case: 1F's table, on the rug", "at": [7, 5, 2, 2], "from": [4, 4], "src": "LAYOUT_FUCHSIA_CITY_HOUSE1_HNS"}]},
   "CinnabarIsland_Lab_hoenn": {
    "_": "2.3 K5: ROCKET's lab under CINNABAR, cut from ROCKET HIDEOUT B3F: the stair room (its second staircase floored over), the corridor along the bottom, and the computer room behind the gate, where the armored MEWTWO is kept",

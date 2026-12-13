@@ -297,6 +297,8 @@ FRIDAY nights, VOLBEAT and ILLUMISE dance over ROUTE 117's pond. One VOLBEAT can
 - **Decide:** **the oasis's wild Pokémon** (Claude picks, keeping the 2.0 distribution rules).
 - **Needs from you:** a yes on the oasis map mockup.
 
+**Built (Hoenn 7):** the oasis is built as the mockup shows (Brock's default). One NUMEL waits by the old lady's rest stop on mornings until the oasis is found, and walks the follow-the-lights engine south through the sandstorm (44 steps, 8 stops). Fall more than 11 tiles behind and it plods back to its start. At the end it scrapes open a crack in the cliff at (34,102), which stays open; the crack warps into `Route111_Oasis_hoenn` (28x22, composed from ROUTE 111's tiles). Inside: CAMERUPT gives SOFT SAND and a HEAT ROCK once, three NUMEL drink at the pool. Wild Pokémon Lv 42–48: NUMEL, CACNEA, SANDSHREW, CAMERUPT, TRAPINCH (rare), CACTURNE at night; BARBOACH/WHISCASH in the pool. Hint: the rest stop's old lady.
+
 ### H45. The WINSTRATES' anniversary (S)
 The WINSTRATES (`Route111_WinstrateFamilysHouse`) are celebrating. Their daughter VICTORIA has been training in Kanto; bring her letter from VERMILION's port. **Reward:** a weekly four-battle family rematch; a WIDE LENS.
 

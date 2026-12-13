@@ -16935,6 +16935,18 @@
       "blockdata_filepath": "data/layouts/SaffronCity_ReporterHouse_hoenn/map.bin",
       "game_version": "hns",
       "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_ROUTE111_OASIS_HOENN",
+      "name": "Route111_Oasis_hoenn_Layout",
+      "width": 28,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Route111_Oasis_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Route111_Oasis_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -134,6 +134,7 @@
     "STORY_VOLBEAT_SHOW": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_VOLBEAT_DONE"}], "text": ["On FRIDAY nights VOLBEAT and ILLUMISE dance over the pond up north. It's beautiful!", "But there's always one VOLBEAT sitting on the bank. Its tail never lights up."]},
     "STORY_WINSTRATE_LETTER": {"kind": "story", "if": [{"defeated": "TRAINER_VICKY"}, {"not_flag": "FLAG_HOENN_WINSTRATE_DONE"}], "text": ["It's Mom and Dad's anniversary! My big brother always writes from KANTO.", "Dad keeps asking if the mail came. Go and ask him about it!"]},
     "STORY_CABLE_CAR": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CABLE_DONE"}], "text": ["When it rains on ROUTE 112, the cable car stops running.", "Last time, a mother and her little girl were stuck at the top all day!"]},
+    "STORY_NUMEL_CARAVAN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_OASIS_FOUND"}], "text": ["NUMEL cross the desert every morning on their way to water. One always lags behind.", "If you follow it, they say it knows a way through the cliffs to the south."]},
     "STORY_BARD_SONG": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BARD_DONE"}], "text": ["An old bard has been moping around here.", "He says he needs words from six towns for a new song. Their welcome signs, I think?"]},
     "STORY_MARKET_SKITTY": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SKITTY_DONE"}], "text": ["The doll stall at the market keeps losing its yarn.", "And I keep seeing that SKITTY sneak off toward the beach. Funny, isn't it?"]},
     "STORY_SEASHORE_DRINK": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DRINK_DONE"}], "text": ["The SEASHORE HOUSE man wants to make a new summer drink.", "His regulars are tough critics, though. They want a battle with every glass!"]},
@@ -652,7 +653,8 @@
     {"map": "MauvilleCity_BikeShop", "script": "MauvilleCity_BikeShop_EventScript_Assistant", "key": "H41_BikeShopAssistant", "lines": ["STORY_RYDEL_BOARD"]},
     {"map": "Route117", "script": "Route117_EventScript_Woman", "key": "H43_Route117Woman", "lines": ["STORY_VOLBEAT_SHOW"]},
     {"map": "Route111_WinstrateFamilysHouse", "script": "Route111_WinstrateFamilysHouse_EventScript_Vivi", "key": "H45_WinstrateVivi", "lines": ["STORY_WINSTRATE_LETTER"]},
-    {"map": "LavaridgeTown_PokemonCenter_1F", "script": "LavaridgeTown_PokemonCenter_1F_EventScript_Woman", "key": "H46_LavaridgeWoman", "lines": ["STORY_CABLE_CAR"]}
+    {"map": "LavaridgeTown_PokemonCenter_1F", "script": "LavaridgeTown_PokemonCenter_1F_EventScript_Woman", "key": "H46_LavaridgeWoman", "lines": ["STORY_CABLE_CAR"]},
+    {"map": "Route111_OldLadysRestStop", "script": "Route111_OldLadysRestStop_EventScript_OldLady", "key": "H44_RestStopLady", "lines": ["STORY_NUMEL_CARAVAN"]}
   ],
 
   "reactions": {

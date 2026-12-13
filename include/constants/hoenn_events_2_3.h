@@ -593,4 +593,14 @@
 #define FLAG_HOENN_HIDE_CABLE_TOP       (HOENN_23_HOENN_FLAGS + 0x61) // the family in MT. CHIMNEY's station (rain days, until led)
 #define FLAG_HOENN_HIDE_CABLE_BOTTOM    (HOENN_23_HOENN_FLAGS + 0x62) // the family in ROUTE 112's station (while you lead them)
 
+// H44, the NUMEL caravan (Hoenn line 7): a NUMEL lagging behind its caravan
+// crosses ROUTE 111's desert in the morning; follow it (src/hoenn_lights.c,
+// path NUMEL_CARAVAN) to a crevice in the rocks south of the DESERT RUINS and
+// ROUTE111_OASIS_HOENN behind it.
+#define FLAG_HOENN_HIDE_CARAVAN_NUMEL   (HOENN_23_HOENN_FLAGS + 0x64) // the guide NUMEL (shown mornings until the oasis is found)
+#define FLAG_HOENN_OASIS_FOUND          (HOENN_23_HOENN_FLAGS + 0x65) // the crevice is open (ROUTE 111's ON_LOAD draws it)
+#define FLAG_HOENN_OASIS_GIFT           (HOENN_23_HOENN_FLAGS + 0x66) // the herd's CAMERUPT gave SOFT SAND and a HEAT ROCK
+// The crevice into the oasis: General's desert-ruins doorway (MB_NON_ANIMATED_DOOR).
+#define HOENN_METATILE_OASIS_CREVICE    0x0A7
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
