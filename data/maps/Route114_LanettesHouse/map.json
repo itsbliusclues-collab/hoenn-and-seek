@@ -74,7 +74,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route114_LanettesHouse_EventScript_PC"
+      "script": "HoennSeek_EventScript_LanettePC"
     },
     {
       "type": "sign",
@@ -82,7 +82,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route114_LanettesHouse_EventScript_PC"
+      "script": "HoennSeek_EventScript_LanettePC"
     }
   ]
 }

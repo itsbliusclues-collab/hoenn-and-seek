@@ -58,6 +58,7 @@ DewfordTown_EventScript_Woman::
 	end
 
 DewfordTown_EventScript_TownSign::
+	call HoennSeek_EventScript_BardSignDewford  @ Hoenn & Seek 2.3 stories H42
 	msgbox DewfordTown_Text_TownSign, MSGBOX_SIGN
 	end
 

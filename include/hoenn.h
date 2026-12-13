@@ -305,6 +305,17 @@ void HoennTrendSubmitted(const u16 *phrase); // H35 (easy_chat.c hook)
 void HoennTrendStart(void);               // H35
 void HoennTrendUpdate(void);              // H35 (also dewford_trend.c's daily update)
 u16 HoennTrendTurn(void);                 // H35
+u16 HoennPowerPanelsDone(void);           // H40
+void HoennFeudRecordLead(void);           // K27 (Hoenn end)
+u16 HoennFeudSameMon(void);               // K27 (for the Kanto end)
+void HoennRydelRunDone(u32 frames, u8 hits); // H41 (hook in FinishCyclingRoadChallenge)
+void HoennRydelBufferBoard(void);         // H41
+u16 HoennRydelWeeklyItem(void);           // H41
+u16 HoennRydelJudge(void);                // H41
+u16 HoennBardTownHasWord(void);           // H42
+u16 HoennBardSetWord(void);               // H42
+u16 HoennBardWordCount(void);             // H42
+void HoennBardBufferVerse(void);          // H42
 #else
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }

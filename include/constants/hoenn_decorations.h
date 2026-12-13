@@ -27,8 +27,10 @@
 #define DECOR_LUVDISC_DOLL 136
 // 2.3 P11: OFFICER JENNY's thanks for the first region you finish (not sold)
 #define DECOR_GROWLITHE_DOLL 137
+// 2.3 stories H41: RYDEL's trophy for beating both CYCLING ROAD records (not sold)
+#define DECOR_PONYTA_DOLL 138
 
 #define HOENN_DECORATIONS_START DECOR_SUDOWOODO_DOLL
-#define HOENN_DECORATIONS_END   DECOR_GROWLITHE_DOLL
+#define HOENN_DECORATIONS_END   DECOR_PONYTA_DOLL
 
 #endif

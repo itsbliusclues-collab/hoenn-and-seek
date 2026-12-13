@@ -2950,3 +2950,81 @@ HoennSeek_Text_JournalMarketSkittyStep2::
 HoennSeek_Text_JournalMarketSkittyStep3::
 	.string "I found the yarn in a crate on the\nbeach. I should tell the\ldoll stall.$"
 
+HoennSeek_Text_JournalLightsOutHint::
+	.string "Dark nights?$"
+
+HoennSeek_Text_JournalLightsOutTitle::
+	.string "Lights out$"
+
+HoennSeek_Text_JournalLightsOutRumor::
+	.string "MAUVILLE goes dark every night,\nand WATTSON just laughs about it.\lSomething's eating NEW\lMAUVILLE's power.$"
+
+HoennSeek_Text_JournalLightsOutFoundText::
+	.string "An ELECTRIKE pack was living off\nNEW MAUVILLE's generator. I calmed\lits MANECTRIC and the pack moved\lto ROUTE 118. WATTSON gave me\lTM119 THUNDER FANG.$"
+
+HoennSeek_Text_JournalLightsOutStep1::
+	.string "WATTSON wants me to look in NEW\nMAUVILLE's generator room. The\lpower there goes every night.$"
+
+HoennSeek_Text_JournalLightsOutStep2::
+	.string "The ELECTRIKE pack lives in ROUTE\n118's grass now. I should\ltell WATTSON.$"
+
+HoennSeek_Text_JournalNewMauvilleWiringHint::
+	.string "Chewed wires?$"
+
+HoennSeek_Text_JournalNewMauvilleWiringTitle::
+	.string "The apprentice$"
+
+HoennSeek_Text_JournalNewMauvilleWiringRumor::
+	.string "WATTSON's apprentice dreams of\nrunning NEW MAUVILLE, but the\lELECTRIKE left its wiring\lin shreds.$"
+
+HoennSeek_Text_JournalNewMauvilleWiringFoundText::
+	.string "I re-wired NEW MAUVILLE's three\npanels for WATTSON's apprentice.\lHe gave me an AIR BALLOON and a\lCELL BATTERY.$"
+
+HoennSeek_Text_JournalNewMauvilleWiringStep1::
+	.string "The ELECTRIKE chewed three panels\nin NEW MAUVILLE. West office and\lentrance hall on BLUE, the middle\llab on GREEN.$"
+
+HoennSeek_Text_JournalNewMauvilleWiringStep2::
+	.string "Re-wired:\n{STR_VAR_2}.\lStill to do:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalNewMauvilleWiringStep3::
+	.string "All three panels hum again. The\napprentice is in NEW MAUVILLE's\lentrance hall.$"
+
+HoennSeek_Text_JournalRydelRecordHint::
+	.string "A cycling board?$"
+
+HoennSeek_Text_JournalRydelRecordTitle::
+	.string "RYDEL's record$"
+
+HoennSeek_Text_JournalRydelRecordRumor::
+	.string "RYDEL keeps a board of CYCLING\nROAD times in his shop, with a new\ltarget every week.$"
+
+HoennSeek_Text_JournalRydelRecordFoundText::
+	.string "I beat both of RYDEL's CYCLING\nROAD records. He gave me a PONYTA\lDOLL as a trophy. His board still\lhas a target every week.$"
+
+HoennSeek_Text_JournalRydelRecordStep1::
+	.string "Ride CYCLING ROAD on a fast bike\nfrom ROUTE 110's north gate, then\lshow RYDEL the time. His records:\l11.0 seconds, and 14.0 with\lno bumps.$"
+
+HoennSeek_Text_JournalRydelRecordStep2::
+	.string "I beat RYDEL's fastest time! Now a\nrun with no bumps in under\l14.0 seconds.$"
+
+HoennSeek_Text_JournalRydelRecordStep3::
+	.string "I beat RYDEL's clean run! Now his\nfastest time: under 11.0 seconds.$"
+
+HoennSeek_Text_JournalRydelRecordStep4::
+	.string "Both of RYDEL's records are mine.\nI should tell him in his shop.$"
+
+HoennSeek_Text_JournalBardSongHint::
+	.string "A song wanted?$"
+
+HoennSeek_Text_JournalBardSongTitle::
+	.string "The bard's song$"
+
+HoennSeek_Text_JournalBardSongRumor::
+	.string "An old bard in MAUVILLE's POKéMON\nCENTER needs words for a new song.$"
+
+HoennSeek_Text_JournalBardSongFoundText::
+	.string "The bard wrote a song about me\nfrom six towns' words. He gave me\lTM111 ENCORE, and it's on HOENN\lSOUND once.$"
+
+HoennSeek_Text_JournalBardSongStep1::
+	.string "Read the welcome signs of\nRUSTBORO, DEWFORD, SLATEPORT,\lLAVARIDGE, FORTREE and LILYCOVE.\lOne word each for the bard.$"
+

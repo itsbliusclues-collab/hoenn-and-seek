@@ -1271,6 +1271,41 @@
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_SKITTY_TOLD"}], "text": "The doll stall's yarn keeps vanishing, and the market's SKITTY looks guilty."},
        {"if": [{"flag": "FLAG_HOENN_SKITTY_RAN"}], "text": "The SKITTY ran off with the yarn, south toward the beach."},
-       {"if": [{"flag": "FLAG_HOENN_SKITTY_FOUND"}], "text": "I found the yarn in a crate on the beach. I should tell the doll stall."}]}
+       {"if": [{"flag": "FLAG_HOENN_SKITTY_FOUND"}], "text": "I found the yarn in a crate on the beach. I should tell the doll stall."}]},
+    {"key": "LIGHTS_OUT", "page": "hoenn", "hint": "Dark nights?", "title": "Lights out",
+     "rumor": "MAUVILLE goes dark every night, and WATTSON just laughs about it. Something's eating NEW MAUVILLE's power.",
+     "found_text": "An ELECTRIKE pack was living off NEW MAUVILLE's generator. I calmed its MANECTRIC and the pack moved to ROUTE 118. WATTSON gave me TM119 THUNDER FANG.",
+     "found": [{"flag": "FLAG_HOENN_LIGHTS_DONE"}],
+     "heard": {"lines": ["STORY_LIGHTS_OUT"], "if": [{"flag": "FLAG_HOENN_LIGHTS_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_LIGHTS_TOLD"}], "text": "WATTSON wants me to look in NEW MAUVILLE's generator room. The power there goes every night."},
+       {"if": [{"flag": "FLAG_HOENN_LIGHTS_BEAT"}], "text": "The ELECTRIKE pack lives in ROUTE 118's grass now. I should tell WATTSON."}]},
+    {"key": "NEW_MAUVILLE_WIRING", "page": "hoenn", "hint": "Chewed wires?", "title": "The apprentice",
+     "rumor": "WATTSON's apprentice dreams of running NEW MAUVILLE, but the ELECTRIKE left its wiring in shreds.",
+     "found_text": "I re-wired NEW MAUVILLE's three panels for WATTSON's apprentice. He gave me an AIR BALLOON and a CELL BATTERY.",
+     "found": [{"flag": "FLAG_HOENN_POWER_DONE"}],
+     "heard": {"lines": ["STORY_NEW_MAUVILLE_WIRING"], "if": [{"flag": "FLAG_HOENN_POWER_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_POWER_TOLD"}], "text": "The ELECTRIKE chewed three panels in NEW MAUVILLE. West office and entrance hall on BLUE, the middle lab on GREEN."},
+       {"if": [{"flag": "FLAG_HOENN_POWER_TOLD"}], "list": [{"if": {"flag": "FLAG_HOENN_POWER_PANEL_1"}, "name": "WEST OFFICE"}, {"if": {"flag": "FLAG_HOENN_POWER_PANEL_2"}, "name": "MIDDLE LAB"}, {"if": {"flag": "FLAG_HOENN_POWER_PANEL_3"}, "name": "ENTRANCE"}],
+        "text": "Re-wired: {STR_VAR_2}. Still to do: {STR_VAR_3}."},
+       {"if": [{"flag": "FLAG_HOENN_POWER_PANEL_1"}, {"flag": "FLAG_HOENN_POWER_PANEL_2"}, {"flag": "FLAG_HOENN_POWER_PANEL_3"}], "text": "All three panels hum again. The apprentice is in NEW MAUVILLE's entrance hall."}]},
+    {"key": "RYDEL_RECORD", "page": "hoenn", "hint": "A cycling board?", "title": "RYDEL's record",
+     "rumor": "RYDEL keeps a board of CYCLING ROAD times in his shop, with a new target every week.",
+     "found_text": "I beat both of RYDEL's CYCLING ROAD records. He gave me a PONYTA DOLL as a trophy. His board still has a target every week.",
+     "found": [{"flag": "FLAG_HOENN_RYDEL_DOLL"}],
+     "heard": {"lines": ["STORY_RYDEL_BOARD"], "if": [{"flag": "FLAG_HOENN_RYDEL_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_RYDEL_TOLD"}], "text": "Ride CYCLING ROAD on a fast bike from ROUTE 110's north gate, then show RYDEL the time. His records: 11.0 seconds, and 14.0 with no bumps."},
+       {"if": [{"flag": "FLAG_HOENN_RYDEL_REC_TIME"}], "text": "I beat RYDEL's fastest time! Now a run with no bumps in under 14.0 seconds."},
+       {"if": [{"flag": "FLAG_HOENN_RYDEL_REC_CLEAN"}, {"not_flag": "FLAG_HOENN_RYDEL_REC_TIME"}], "text": "I beat RYDEL's clean run! Now his fastest time: under 11.0 seconds."},
+       {"if": [{"flag": "FLAG_HOENN_RYDEL_REC_TIME"}, {"flag": "FLAG_HOENN_RYDEL_REC_CLEAN"}], "text": "Both of RYDEL's records are mine. I should tell him in his shop."}]},
+    {"key": "BARD_SONG", "page": "hoenn", "hint": "A song wanted?", "title": "The bard's song",
+     "rumor": "An old bard in MAUVILLE's POKéMON CENTER needs words for a new song.",
+     "found_text": "The bard wrote a song about me from six towns' words. He gave me TM111 ENCORE, and it's on HOENN SOUND once.",
+     "found": [{"flag": "FLAG_HOENN_BARD_DONE"}],
+     "heard": {"lines": ["STORY_BARD_SONG"], "if": [{"flag": "FLAG_HOENN_BARD_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_BARD_TOLD"}], "text": "Read the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE. One word each for the bard."}]}
   ]
 }

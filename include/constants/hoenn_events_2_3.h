@@ -467,4 +467,68 @@
 #define FLAG_HOENN_SKITTY_DONE          (HOENN_23_HOENN_FLAGS + 0x3A) // told the stall keeper: the SKITTY stays as the stall's pet
 #define FLAG_HOENN_HIDE_MARKET_SKITTY   (HOENN_23_HOENN_FLAGS + 0x3B) // cleared on every load (removeobject sets it when it runs)
 
+// ---- Line H-5: MAUVILLE and NEW MAUVILLE
+
+// H39: the lights go out in MAUVILLE (an ELECTRIKE pack in NEW MAUVILLE's generator room)
+#define FLAG_HOENN_LIGHTS_TOLD          (HOENN_23_HOENN_FLAGS + 0x3C) // WATTSON laughed about the nightly blackouts
+#define FLAG_HOENN_LIGHTS_BEAT          (HOENN_23_HOENN_FLAGS + 0x3D) // the pack's MANECTRIC beaten: the pack moved to ROUTE 118
+#define FLAG_HOENN_LIGHTS_DONE          (HOENN_23_HOENN_FLAGS + 0x3E) // told WATTSON: TM119 (Kanto's K28 waits on this)
+#define FLAG_HOENN_HIDE_PACK            (HOENN_23_HOENN_FLAGS + 0x3F) // the pack by the generator (told, not yet beaten)
+#define FLAG_HOENN_HIDE_PACK_118        (HOENN_23_HOENN_FLAGS + 0x40) // the pack in ROUTE 118's grass (once beaten)
+
+// H40: WATTSON's apprentice (NEW MAUVILLE's chewed wiring)
+#define FLAG_HOENN_POWER_TOLD           (HOENN_23_HOENN_FLAGS + 0x41) // the apprentice gave you his wiring note
+#define FLAG_HOENN_POWER_PANEL_1        (HOENN_23_HOENN_FLAGS + 0x42) // west office panel (on BLUE)
+#define FLAG_HOENN_POWER_PANEL_2        (HOENN_23_HOENN_FLAGS + 0x43) // middle lab panel (on GREEN)
+#define FLAG_HOENN_POWER_PANEL_3        (HOENN_23_HOENN_FLAGS + 0x44) // entrance hall panel (on BLUE)
+#define FLAG_HOENN_POWER_DONE           (HOENN_23_HOENN_FLAGS + 0x45) // told him: AIR BALLOON + CELL BATTERY
+#define FLAG_HOENN_HIDE_APPRENTICE      (HOENN_23_HOENN_FLAGS + 0x46) // he waits at NEW MAUVILLE's entrance once the pack is gone
+
+// H42: the bard's new song (MAUVILLE's old man; a word from each of six towns)
+#define FLAG_HOENN_BARD_TOLD            (HOENN_23_HOENN_FLAGS + 0x47) // he wants a word from six towns' signs
+#define FLAG_HOENN_BARD_DONE            (HOENN_23_HOENN_FLAGS + 0x48) // he sang it: TM111
+#define FLAG_HOENN_BARD_RADIO           (HOENN_23_HOENN_FLAGS + 0x49) // the song played once on HOENN SOUND
+#define VAR_HOENN_BARD_WORDS            (HOENN_23_HOENN_VARS + 0x03) // 2 bits a town (0 none, 1-3 the word), towns in HOENN_BARD_TOWN_* order
+#define HOENN_BARD_TOWN_COUNT           6 // RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE, LILYCOVE (their town signs)
+#define FLAG_HOENN_HIDE_STORY_BARD      (HOENN_23_HOENN_FLAGS + 0x58) // the visiting bard in MAUVILLE's POKéMON CENTER (hidden when the old man there is the bard himself)
+
+// Hoenn ends of the Kanto stories K26, K27 and K29 (Dec 13; split agreed with the Kanto
+// thread). The Kanto thread builds the Kanto ends; a flag marked "set by Kanto" is set by
+// its scripts, every other flag here by the Hoenn end. See hoenn-docs/2.3-stories/kanto.md.
+// K26, BILL & LANETTE's link:
+#define FLAG_HOENN_LINK_DISK            (HOENN_23_HOENN_FLAGS + 0x4A) // set by Kanto: BILL gave you the link disk
+#define FLAG_HOENN_LINK_TESTED          (HOENN_23_HOENN_FLAGS + 0x4B) // LANETTE ran the test: a DITTO is stuck halfway (Kanto: BILL's PC half next)
+#define FLAG_HOENN_LINK_BILL_HALF       (HOENN_23_HOENN_FLAGS + 0x4C) // set by Kanto: BILL's half of the DITTO is out
+#define FLAG_HOENN_LINK_DONE            (HOENN_23_HOENN_FLAGS + 0x4D) // LANETTE's half is out too: the link works (Kanto: wallpaper, BILL's thanks)
+#define FLAG_HOENN_LINK_REWARD          (HOENN_23_HOENN_FLAGS + 0x4E) // LANETTE gave the DUBIOUS DISC
+// K27, the fan club feud (VAR_HOENN_FEUD = HOENN_FEUD_*):
+#define FLAG_HOENN_FEUD_SCARVES         (HOENN_23_HOENN_FLAGS + 0x4F) // after the feud: SLATEPORT's scarves were put back on offer
+// K29, COZMO's moon rock:
+#define FLAG_HOENN_COZMO_TRIP           (HOENN_23_HOENN_FLAGS + 0x50) // COZMO left for MT. MOON (Kanto: he's lost in MT. MOON)
+#define FLAG_HOENN_COZMO_HOME           (HOENN_23_HOENN_FLAGS + 0x51) // set by Kanto: you walked him to the CLEFAIRY square
+#define FLAG_HOENN_COZMO_DONE           (HOENN_23_HOENN_FLAGS + 0x52) // back home: display built, COMET SHARD + MOON STONE given
+
+#define VAR_HOENN_FEUD                  (HOENN_23_HOENN_VARS + 0x04)
+#define VAR_HOENN_FEUD_MON_LO           (HOENN_23_HOENN_VARS + 0x05) // personality of the Pokémon SLATEPORT's chairman saw
+#define VAR_HOENN_FEUD_MON_HI           (HOENN_23_HOENN_VARS + 0x06)
+#define HOENN_FEUD_NONE                 0 // Kanto: VERMILION's chairman gives his first letter -> 1
+#define HOENN_FEUD_LETTER_1             1 // carrying VERMILION's letter; SLATEPORT reads it, answers -> 2
+#define HOENN_FEUD_REPLY_1              2 // carrying SLATEPORT's reply; Kanto: VERMILION answers -> 3
+#define HOENN_FEUD_LETTER_2             3 // carrying VERMILION's second letter; SLATEPORT wants to see your
+                                          // best-groomed Pokémon (lead at max friendship), records it -> 4
+#define HOENN_FEUD_SHOWN                4 // Kanto: VERMILION sees your lead (specialvar HoennFeudSameMon) -> 5
+#define HOENN_FEUD_SPEECHLESS           5 // Kanto: the meeting on VERMILION's port -> 6
+#define HOENN_FEUD_DONE                 6 // SLATEPORT's chairman gives the scarves out again
+
+// H41: RYDEL's record (Emerald's own ROUTE 110 CYCLING ROAD challenge times a run from the north
+// gate down; FinishCyclingRoadChallenge hands each run to HoennRydelRunDone)
+#define FLAG_HOENN_RYDEL_TOLD           (HOENN_23_HOENN_FLAGS + 0x53) // RYDEL showed you his board (runs count from now)
+#define FLAG_HOENN_RYDEL_REC_TIME       (HOENN_23_HOENN_FLAGS + 0x54) // you beat his fastest time
+#define FLAG_HOENN_RYDEL_REC_CLEAN      (HOENN_23_HOENN_FLAGS + 0x55) // you beat his clean run (no bumps, faster)
+#define FLAG_HOENN_RYDEL_DOLL           (HOENN_23_HOENN_FLAGS + 0x56) // both records: the PONYTA DOLL
+#define FLAG_HOENN_RYDEL_SEEN_RUN       (HOENN_23_HOENN_FLAGS + 0x57) // you've brought him at least one run
+#define FLAG_HOENN_WEEKLY_RYDEL_PRIZE   (HOENN_23_HOENN_WEEKLY + 0x01) // this week's target prize is taken
+#define VAR_HOENN_RYDEL_TIME            (HOENN_23_HOENN_VARS + 0x07) // your last run not yet shown to RYDEL, in tenths of a second (0 = none)
+#define VAR_HOENN_RYDEL_HITS            (HOENN_23_HOENN_VARS + 0x08) // and its bumps
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

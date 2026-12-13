@@ -80,6 +80,7 @@
 #include "battle_util.h"
 #include "naming_screen.h"
 #include "chooseboxmon.h"
+#include "hoenn.h" // Hoenn & Seek 2.3 H41
 
 #define TAG_ITEM_ICON 5500
 
@@ -290,6 +291,9 @@ void FinishCyclingRoadChallenge(void)
 
     DetermineCyclingRoadResults(numFrames, gBikeCollisions);
     RecordCyclingRoadResults(numFrames, gBikeCollisions);
+#if IS_HNS
+    HoennRydelRunDone(numFrames, gBikeCollisions); // Hoenn & Seek 2.3 H41: RYDEL's board
+#endif
 }
 
 static void RecordCyclingRoadResults(u32 numFrames, u8 numBikeCollisions)

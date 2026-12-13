@@ -1,6 +1,6 @@
 # Hoenn stories, in depth (v4)
 
-Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32; line Hoenn 3: H33, H34, H36; line Hoenn 4: H35, H37, H38). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
+Part of the v4 set (`v4-overview.md`, `v4-kanto.md`, this file). Ideas, with a **Built** line under each story once it's in the game (line Hoenn 1, Dec 12: H24, H25, H26, H28, H29; line Hoenn 2: H27, H30, H31, H32; line Hoenn 3: H33, H34, H36; line Hoenn 4: H35, H37, H38; line Hoenn 5a: H39, H40). Entries use the same layout as the Kanto file. Small ones are shorter on purpose.
 
 **Hoenn maps already over the screen baseline** (from `screen_baseline.json`): SLATEPORT, its OCEANIC MUSEUM 1F, MT. CHIMNEY, ROUTES 116, 117 and 123, LILYCOVE's CONTEST rooms. Stories there use indoor maps, existing objects or the next map over, and say so.
 
@@ -257,14 +257,22 @@ A SKITTY steals yarn from the market stalls. Follow it (follower sprite, a short
 - **Story:** find the pack, battle the leader (scaled wild), and move them to ROUTE 118's grass (the ELECTRIKE follow you out).
 - **Reward:** TM119 THUNDER FANG. **Unlocks** K28 (the bet).
 
+**Built (Hoenn 5a):** WATTSON asks after his THUNDERBOLT talk; MANECTRIC and three ELECTRIKE sit in the generator room behind NEW MAUVILLE's switch doors; beating MANECTRIC (it can't be caught) takes you and the pack to ROUTE 118's grass east of the river. `FLAG_HOENN_LIGHTS_DONE` is K28's hand-off.
+
 ### H40. WATTSON's apprentice (M)
 A young engineer wants to run NEW MAUVILLE one day. The switch puzzle is miswired after the ELECTRIKE chewed it. Re-route the power room by room (Emerald's switch tiles). **Reward:** AIR BALLOON, CELL BATTERY.
+
+**Built (Hoenn 5a):** the apprentice waits in NEW MAUVILLE's entrance once the pack is gone. Three chewed panels (the west office, the middle lab, by the entrance) only take while the switch has their circuit live (BLUE, GREEN, BLUE); a dead circuit sparks.
 
 ### H41. RYDEL's record (S)
 RYDEL (`MauvilleCity_BikeShop`) keeps a time-trial board for ROUTE 110's CYCLING ROAD. Same timer as K21. **Reward:** weekly item; a bike decoration for beating both records.
 
+**Built (Hoenn 5b):** RYDEL tells you about the board once you have three Hoenn BADGES. The timer is Emerald's own ROUTE 110 challenge (the north gate starts it on a bike in R gear, the man at the south end times it), not K21's play-time clock: the gates already ran it. A finished run goes on RYDEL's board (`HoennRydelRunDone`, a hook in `FinishCyclingRoadChallenge`) until you show him. The weekly target turns over four (time, bumps, prize: 20.0 s/10 CARBOS, 16.0 s/5 PP UP, 25.0 s/0 CARBOS, 14.0 s/20 STAR PIECE). His records, 11.0 s flat out and 14.0 s with no bumps, are guesses for the playtest. The "bike decoration" is a PONYTA DOLL (dolls are the decoration a story can give).
+
 ### H42. The bard's new song (S–M)
 MAUVILLE's old bard (Emerald's `mauville_old_man.c`) writes a song about you from a word you pick in each of six towns (a list menu of words tied to each town). He sings it next time; it plays once on the radio. **Reward:** TM111 ENCORE.
+
+**Built (Hoenn 5b):** the words come from the welcome signs of RUSTBORO, DEWFORD, SLATEPORT, LAVARIDGE, FORTREE and LILYCOVE (three words a town, a menu at the sign). Emerald's old man is the bard for only one player in five (his job comes from the trainer ID), so anyone else meets a visiting bard in MAUVILLE's POKéMON CENTER; there's never two. The song is two verses with the SING sound; HOENN SOUND plays it once on the POKéGEAR radio (segment `BARD_SONG`).
 
 ---
 

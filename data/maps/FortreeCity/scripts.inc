@@ -45,6 +45,7 @@ FortreeCity_EventScript_GameboyKid::
 	end
 
 FortreeCity_EventScript_CitySign::
+	call HoennSeek_EventScript_BardSignFortree  @ Hoenn & Seek 2.3 stories H42
 	msgbox FortreeCity_Text_CitySign, MSGBOX_SIGN
 	end
 

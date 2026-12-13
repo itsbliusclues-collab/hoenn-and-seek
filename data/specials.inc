@@ -939,3 +939,13 @@ gSpecials::
 	def_special HoennLeadWeakToStudent      @ H31
 	def_special HoennTrendStart             @ H35
 	def_special HoennTrendTurn              @ H35
+	def_special HoennPowerPanelsDone        @ H40
+	def_special HoennFeudRecordLead         @ K27, Hoenn end
+	def_special HoennFeudSameMon            @ K27, for the Kanto end
+	def_special HoennRydelBufferBoard       @ H41
+	def_special HoennRydelWeeklyItem        @ H41
+	def_special HoennRydelJudge             @ H41
+	def_special HoennBardTownHasWord        @ H42
+	def_special HoennBardSetWord            @ H42
+	def_special HoennBardWordCount          @ H42
+	def_special HoennBardBufferVerse        @ H42

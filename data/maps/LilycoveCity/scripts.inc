@@ -143,6 +143,7 @@ LilycoveCity_EventScript_Woman1::
 	end
 
 LilycoveCity_EventScript_CitySign::
+	call HoennSeek_EventScript_BardSignLilycove  @ Hoenn & Seek 2.3 stories H42
 	msgbox LilycoveCity_Text_CitySign, MSGBOX_SIGN
 	end
 
