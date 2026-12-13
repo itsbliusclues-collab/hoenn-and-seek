@@ -39,7 +39,7 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Kanto 5b | CINNABAR: K4 | built |
 | Kanto 5c | CINNABAR: K5 | built |
 | Kanto 5d | CELADON: K34 | built |
-| Kanto 4 | Routes and side towns: K7, K34 (each needs a map mockup first) | |
+| Kanto 5e | FUCHSIA: K7 | built |
 | Kanto 6 | Cross-region: K26–K30, after their Hoenn halves | |
 | Hoenn 1 | LITTLEROOT to PETALBURG WOODS: H24, H25, H26, H28, H29 (H27 goes with PETALBURG's line) | built (Hoenn thread, branch `v2.3-stories-hoenn-1`) |
 | Hoenn 2 | PETALBURG, RUSTBORO and RUSTURF: H27, H30, H31, H32 | built (Hoenn thread, branch `v2.3-stories-hoenn-2`, stacked on Hoenn 1) |

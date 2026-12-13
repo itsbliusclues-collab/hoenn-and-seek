@@ -351,6 +351,28 @@
 #define HOENN_GARDEN_SEED_GRANNY  2
 #define HOENN_GARDEN_JENNY_DONE   12 // VAR_HOENN_JENNY_KANTO once BACK_ROOM (KANTO's 3rd case) is solved
 
+// K7: KOGA's study (FUCHSIA's house by the pond: a hidden stair behind the
+// cabinet, a study upstairs, a KOFFING's trail through the SAFARI)
+#define FLAG_HOENN_HIDE_STUDY_JANINE    (HOENN_23_KANTO_FLAGS + 0x96) // JANINE in the study (only with the whole scroll)
+#define FLAG_HOENN_HIDE_KOFFING_BEACH   (HOENN_23_KANTO_FLAGS + 0x97) // the KOFFING on the trail, one per area
+#define FLAG_HOENN_HIDE_KOFFING_MOUNTAIN (HOENN_23_KANTO_FLAGS + 0x98)
+#define FLAG_HOENN_HIDE_KOFFING_CAVE    (HOENN_23_KANTO_FLAGS + 0x99)
+#define FLAG_HOENN_HIDE_KOFFING_LAIR    (HOENN_23_KANTO_FLAGS + 0x9A) // ... and where it turns on you (CAVE, by the tunnel)
+#define FLAG_HOENN_STUDY_CASE_SEEN      (HOENN_23_KANTO_FLAGS + 0x9B) // you've looked in the empty scroll case
+#define FLAG_HOENN_STUDY_WALL_OPEN      (HOENN_23_KANTO_FLAGS + 0x9C) // the painting's switch moved the false wall
+#define FLAG_HOENN_KOFFING_SCARE_BEACH  (HOENN_23_KANTO_FLAGS + 0x9D) // the BEACH's two EXEGGCUTE keep off while the KOFFING is out (screen budget)
+#define VAR_HOENN_STORY_STUDY           (HOENN_23_VARS_SPARE + 0x01) // Kanto block full
+#define HOENN_STUDY_NONE      0
+#define HOENN_STUDY_TOLD      1 // JANINE: someone's been in Father's study
+#define HOENN_STUDY_OPEN      2 // the cabinet slid aside: the stairs up
+#define HOENN_STUDY_TRAIL     3 // the false wall is open: the KOFFING's haze leads into the SAFARI (BEACH)
+#define HOENN_STUDY_BEACH     4 // piece 1; the KOFFING went on to the MOUNTAIN
+#define HOENN_STUDY_MOUNTAIN  5 // piece 2; into the CAVE
+#define HOENN_STUDY_CAVE      6 // piece 3; it waits by the tunnel
+#define HOENN_STUDY_SCROLL    7 // piece 4: the whole scroll; KOGA's tunnel is open, JANINE waits in the study
+#define HOENN_STUDY_DONE      8 // RAZOR FANG
+#define HOENN_STUDY_PIECES    4
+
 // ==== Hoenn stories ======================================================
 // (each story line's PR adds its flags here; src/hoenn_stories_hoenn.c,
 // data/scripts/hoenn_stories_hoenn.inc. The Kanto thread and the Hoenn thread

@@ -75,7 +75,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "0"
+      "flag": "FLAG_HOENN_KOFFING_SCARE_BEACH"
     },
     {
       "local_id": "LOCALID_SAFARIATTENDANT_1",
@@ -117,7 +117,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "NULL",
-      "flag": "0"
+      "flag": "FLAG_HOENN_KOFFING_SCARE_BEACH"
     },
     {
       "local_id": "LOCALID_SAFARIATTENDANT_2",
@@ -228,6 +228,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_DratiniPoacher",
       "flag": "FLAG_HOENN_HIDE_DRATINI_POACHER"
+    },
+    {
+      "local_id": "LOCALID_HOENN_KOFFING_BEACH",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_KOFFING",
+      "x": 20,
+      "y": 33,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_TrailKoffing",
+      "flag": "FLAG_HOENN_HIDE_KOFFING_BEACH"
     }
   ],
   "warp_events": [

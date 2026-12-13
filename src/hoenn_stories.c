@@ -431,6 +431,18 @@ static void UpdateBricks(void)
         FlagSet(FLAG_HIDE_FOUNTAIN_ERIKA);
         FlagClear(FLAG_HIDE_DOJO_ERIKA);
     }
+    // K7: JANINE waits in KOGA's study with the whole scroll; the KOFFING shows
+    // in the one SAFARI area the trail has reached.
+    {
+        u32 study = VarGet(VAR_HOENN_STORY_STUDY);
+
+        FlagSetTo(FLAG_HOENN_HIDE_STUDY_JANINE, study != HOENN_STUDY_SCROLL);
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_BEACH, study != HOENN_STUDY_TRAIL);
+        FlagSetTo(FLAG_HOENN_KOFFING_SCARE_BEACH, study == HOENN_STUDY_TRAIL); // its smell keeps the EXEGGCUTE off (sprite budget)
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_MOUNTAIN, study != HOENN_STUDY_BEACH);
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_CAVE, study != HOENN_STUDY_MOUNTAIN);
+        FlagSetTo(FLAG_HOENN_HIDE_KOFFING_LAIR, study != HOENN_STUDY_CAVE);
+    }
     // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
     // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.
     if (!FlagGet(FLAG_HOENN_HIDE_LAB_BLAINE) && !FlagGet(FLAG_HIDE_CINNABAR_BLAINE))
@@ -851,4 +863,109 @@ void HoennCeladonGarden(void)
     }
     for (i = 0; i < ARRAY_COUNT(sGardenSoil); i++)
         MapGridSetMetatileEntryAt(sGardenSoil[i].x + MAP_OFFSET, sGardenSoil[i].y + MAP_OFFSET, GARDEN_SOIL);
+}
+
+// ---- K7: KOGA's study ----------------------------------------------------
+// Two sliding pieces of furniture, drawn one tile at a time so the move reads
+// as a slide (Brock, Dec 12: "if you can make the transition good"): the
+// script calls special HoennKogaSlide with VAR_0x8004 = which piece and
+// VAR_0x8005 = 1, 2, ... with a sound, a DrawWholeMapView and a short delay
+// between steps. Each step moves the piece one column left and shows one more
+// column of what was behind it. The maps' ON_LOAD (special HoennKogaStudyOnLoad)
+// draws the last step once the piece has moved. Raw block values (metatile,
+// collision, elevation), from FuchsiaCity_House1_hns and PalletTown_RedsHouse_2F_hns.
+struct KogaSlide
+{
+    const u16 *piece;  // w x h: the furniture
+    const u16 *behind; // w x behindRows: what it uncovers, same columns
+    u8 x, y, w, h, behindRows, steps;
+};
+// 1F: the cabinet and lamp (8-10, 0-2) slide over the window to (5-7, 0-2) and
+// uncover a staircase (rows 2-3) with its mat at (10,2) (the stair warp).
+static const u16 sKogaCabinet[] = {
+    0x4a8, 0x746, 0x747,
+    0x4b3, 0x4b4, 0x4b5,
+    0x30bb, 0x30bc, 0x30bd,
+};
+static const u16 sKogaStairs[] = {
+    0x4a8, 0x4a8, 0x4a8,
+    0x4b0, 0x4b0, 0x4b0,
+    0x4da, 0x4db, 0x30dc,
+    0x4e2, 0x4e3, 0x30e4,
+};
+// 2F: the false wall (a bookshelf at 5-6, 0-2) slides to (3-4, 0-2) and uncovers
+// an open window: the KOFFING's way out over the roofs.
+static const u16 sKogaShelf[] = {
+    0x30dd, 0x30de,
+    0x433, 0x434,
+    0x30ed, 0x30ee,
+};
+static const u16 sKogaWindow[] = {
+    0x4b8, 0x4d7,
+    0x4c0, 0x4d9,
+    0x30b1, 0x30b1,
+};
+static const struct KogaSlide sKogaSlides[] = {
+    {sKogaCabinet, sKogaStairs, 8, 0, 3, 3, 4, 3},
+    {sKogaShelf, sKogaWindow, 5, 0, 2, 3, 3, 2},
+};
+
+static void DrawKogaSlide(const struct KogaSlide *s, u32 step)
+{
+    u32 i, y;
+
+    for (y = 0; y < s->behindRows; y++)
+        for (i = s->w - step; i < s->w; i++)
+            MapGridSetMetatileEntryAt(s->x + i + MAP_OFFSET, s->y + y + MAP_OFFSET, s->behind[y * s->w + i]);
+    for (y = 0; y < s->h; y++)
+        for (i = 0; i < s->w; i++)
+            MapGridSetMetatileEntryAt(s->x - step + i + MAP_OFFSET, s->y + y + MAP_OFFSET, s->piece[y * s->w + i]);
+}
+
+void HoennKogaSlide(void)
+{
+    const struct KogaSlide *s = &sKogaSlides[gSpecialVar_0x8004 ? 1 : 0];
+
+    DrawKogaSlide(s, min(gSpecialVar_0x8005, s->steps));
+}
+
+static bool32 InMap(u16 map)
+{
+    return gSaveBlock1Ptr->location.mapGroup == (map >> 8) && gSaveBlock1Ptr->location.mapNum == (map & 0xFF);
+}
+
+void HoennKogaStudyOnLoad(void)
+{
+    if (InMap(MAP_FUCHSIA_CITY_HOUSE1_HNS) && VarGet(VAR_HOENN_STORY_STUDY) >= HOENN_STUDY_OPEN)
+        DrawKogaSlide(&sKogaSlides[0], sKogaSlides[0].steps);
+    else if (InMap(MAP_FUCHSIA_CITY_HOUSE1_2F_HOENN) && FlagGet(FLAG_HOENN_STUDY_WALL_OPEN))
+        DrawKogaSlide(&sKogaSlides[1], sKogaSlides[1].steps);
+}
+
+// SafariZoneTakeStep (src/safari_zone.c): the KOFFING trail doesn't cost SAFARI
+// steps (the plan's default) in the area where the KOFFING is out.
+bool32 HoennKogaTrailPausesSafari(void)
+{
+    switch (VarGet(VAR_HOENN_STORY_STUDY))
+    {
+    case HOENN_STUDY_TRAIL:
+        return InMap(MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH_HNS);
+    case HOENN_STUDY_BEACH:
+        return InMap(MAP_FUCHSIA_CITY_SAFARI_ZONE_MOUNTAIN_HNS);
+    case HOENN_STUDY_MOUNTAIN:
+    case HOENN_STUDY_CAVE:
+        return InMap(MAP_FUCHSIA_CITY_SAFARI_ZONE_CAVE_HNS);
+    }
+    return FALSE;
+}
+
+// specialvar VAR_RESULT, HoennKogaPieces: scroll pieces found so far (STR_VAR_1 too).
+u16 HoennKogaPieces(void)
+{
+    u32 state = VarGet(VAR_HOENN_STORY_STUDY), pieces = 0;
+
+    if (state > HOENN_STUDY_TRAIL)
+        pieces = min(state, HOENN_STUDY_SCROLL) - HOENN_STUDY_TRAIL;
+    ConvertIntToDecimalStringN(gStringVar1, pieces, STR_CONV_MODE_LEFT_ALIGN, 1);
+    return pieces;
 }

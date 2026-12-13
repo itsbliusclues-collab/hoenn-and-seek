@@ -281,6 +281,10 @@ u16 HoennGardenSign(void);                  // 2.3 K34: ERIKA's garden
 bool16 HoennGardenSeed(void);
 u16 HoennGardenCounts(void);
 void HoennCeladonGarden(void);
+void HoennKogaSlide(void);
+void HoennKogaStudyOnLoad(void);
+bool32 HoennKogaTrailPausesSafari(void);
+u16 HoennKogaPieces(void);
 bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_stories.c (K25)
 const u8 *HoennStoriesFollowerScript(void);
 u16 HoennDittoShowFace(void);

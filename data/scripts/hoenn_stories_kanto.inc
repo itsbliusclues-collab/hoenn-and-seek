@@ -3696,7 +3696,7 @@ HoennSeek_EventScript_JanineNinjas::
 	goto_if_unset FLAG_DEFEATED_FUCHSIA_GYM, HoennSeek_EventScript_JanineNinjasNone
 	goto_if_unset FLAG_HOENN_NINJA_TOLD, HoennSeek_EventScript_JanineNinjasDare
 	goto_if_eq VAR_HOENN_STORY_NINJA, HOENN_NINJA_COUNT, HoennSeek_EventScript_JanineNinjasAll
-	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineStudy @ K7
 	buffernumberstring STR_VAR_1, VAR_HOENN_STORY_NINJA
 	msgbox HoennSeek_Text_JanineNinjasCount, MSGBOX_DEFAULT
 	release
@@ -3723,7 +3723,7 @@ HoennSeek_EventScript_JanineNinjasDare:
 	release
 	end
 HoennSeek_EventScript_JanineNinjasAll:
-	goto_if_set FLAG_HOENN_WEEKLY_NINJA_PRIZE, HoennSeek_EventScript_JanineNinjasNone
+	goto_if_set FLAG_HOENN_WEEKLY_NINJA_PRIZE, HoennSeek_EventScript_JanineStudy @ K7 (returns when it has nothing to say)
 	goto_if_set FLAG_HOENN_NINJA_DONE, HoennSeek_EventScript_JanineNinjasWeekly
 	checkitemspace ITEM_TM107
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
@@ -5147,6 +5147,455 @@ HoennSeek_Text_GardenSeedGranny:
 HoennSeek_Text_GardenSeedGot:
 	.string "You got seeds for ERIKA's garden!\n"
 	.string "That's {STR_VAR_2} of three.$"
+
+@ K7 The stolen scroll: after K6, JANINE (her weekend chain) says her father
+@ kept a study above FUCHSIA's house by the pond. A latch under the lamp
+@ slides the cabinet over the window and uncovers stairs (special
+@ HoennKogaSlide, one column a step). Upstairs (FuchsiaCity_House1_2F_hoenn):
+@ the scroll case is empty, purple smudges lead to the painting, its switch
+@ slides a false wall off an open window, and a loose board drops you back
+@ downstairs. A KOFFING took the scroll: follow it (src/hoenn_lights.c paths
+@ KOFFING_BEACH / _MOUNTAIN / _CAVE; SAFARI steps don't count on the trail) to
+@ a ledge in the CAVE, where it's a Safari encounter for the last piece. The
+@ pieces are KOGA's map of a tunnel back to the study; JANINE waits there with
+@ his RAZOR FANG. VAR_HOENN_STORY_STUDY is HOENN_STUDY_*.
+HoennSeek_EventScript_JanineStudy::
+	goto_if_ne VAR_HOENN_STORY_STUDY, HOENN_STUDY_NONE, HoennSeek_EventScript_JanineStudyLater
+	msgbox HoennSeek_Text_JanineStudyTell, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_TOLD
+	release
+	end
+HoennSeek_EventScript_JanineStudyLater:
+	goto_if_ge VAR_HOENN_STORY_STUDY, HOENN_STUDY_SCROLL, HoennSeek_EventScript_JanineNinjasNone
+	msgbox HoennSeek_Text_JanineStudyAgain, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_KogaStudyOnLoad::
+	special HoennKogaStudyOnLoad
+	end
+
+@ FUCHSIA house 1F: the cabinet and lamp (8-10, 1).
+HoennSeek_EventScript_StudyCabinet::
+	lockall
+	goto_if_ge VAR_HOENN_STORY_STUDY, HOENN_STUDY_OPEN, HoennSeek_EventScript_StudyStairs
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_NONE, HoennSeek_EventScript_StudyCabinetPlain
+	msgbox HoennSeek_Text_StudyCabinetDraft, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StudyRelease
+	closemessage
+	playse SE_CLICK
+	waitse
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_StudyStepBack
+	waitmovement 0
+	setvar VAR_0x8004, 0
+	call HoennSeek_EventScript_StudySlide3
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_OPEN
+	msgbox HoennSeek_Text_StudyCabinetSlid, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyCabinetPlain:
+	msgbox HoennSeek_Text_StudyCabinetPlain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyStairs:
+	msgbox HoennSeek_Text_StudyStairs, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyRelease:
+	releaseall
+	end
+
+@ The slide: one column a step under one long scrape (VAR_0x8004 = the piece).
+HoennSeek_EventScript_StudySlide3::
+	playse SE_M_STRENGTH
+	setvar VAR_0x8005, 1
+	special HoennKogaSlide
+	special DrawWholeMapView
+	delay 12
+	setvar VAR_0x8005, 2
+	special HoennKogaSlide
+	special DrawWholeMapView
+	delay 12
+	goto_if_ne VAR_0x8004, 0, HoennSeek_EventScript_StudySlideEnd
+	setvar VAR_0x8005, 3
+	special HoennKogaSlide
+	special DrawWholeMapView
+HoennSeek_EventScript_StudySlideEnd:
+	waitse
+	return
+
+HoennSeek_Movement_StudyStepBack:
+	lock_facing_direction
+	walk_down
+	unlock_facing_direction
+	step_end
+
+@ KOGA's study (2F).
+HoennSeek_EventScript_StudyShelf::
+	msgbox HoennSeek_Text_StudyShelf, MSGBOX_SIGN
+	end
+
+HoennSeek_EventScript_StudyWallLeft::
+	goto_if_set FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyMovedShelf
+	msgbox HoennSeek_Text_StudyBareWall, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_StudyMovedShelf:
+	msgbox HoennSeek_Text_StudyMovedShelf, MSGBOX_SIGN
+	end
+
+HoennSeek_EventScript_StudyFalseWall::
+	goto_if_unset FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyShelf
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_TRAIL, HoennSeek_EventScript_StudyWindowHaze
+	msgbox HoennSeek_Text_StudyWindow, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_StudyWindowHaze:
+	msgbox HoennSeek_Text_StudyHaze, MSGBOX_SIGN
+	end
+
+HoennSeek_EventScript_StudyPainting::
+	lockall
+	goto_if_set FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyPaintingUsed
+	goto_if_unset FLAG_HOENN_STUDY_CASE_SEEN, HoennSeek_EventScript_StudyPaintingPlain
+	msgbox HoennSeek_Text_StudySwitch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StudyRelease
+	closemessage
+	playse SE_CLICK
+	waitse
+	delay 8
+	setvar VAR_0x8004, 1
+	call HoennSeek_EventScript_StudySlide3
+	setflag FLAG_HOENN_STUDY_WALL_OPEN
+	msgbox HoennSeek_Text_StudyWallSlid, MSGBOX_DEFAULT
+	goto_if_ne VAR_HOENN_STORY_STUDY, HOENN_STUDY_OPEN, HoennSeek_EventScript_StudyRelease
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_TRAIL
+	msgbox HoennSeek_Text_StudyHaze, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyPaintingPlain:
+	msgbox HoennSeek_Text_StudyPainting, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyPaintingUsed:
+	msgbox HoennSeek_Text_StudyPaintingUsed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_StudyCase::
+	lockall
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_DONE, HoennSeek_EventScript_StudyCaseFull
+	setflag FLAG_HOENN_STUDY_CASE_SEEN
+	msgbox HoennSeek_Text_StudyCaseEmpty, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_STUDY_WALL_OPEN, HoennSeek_EventScript_StudyRelease
+	msgbox HoennSeek_Text_StudyCaseSmudges, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_StudyCaseFull:
+	msgbox HoennSeek_Text_StudyCaseFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ The loose board (3,6): a fall back to 1F (the trick room from "The Ninja
+@ Poké-Showdown").
+HoennSeek_EventScript_StudyTrapdoor::
+	lockall
+	playse SE_CLICK
+	msgbox HoennSeek_Text_StudyTrapdoor, MSGBOX_DEFAULT
+	closemessage
+	warphole MAP_FUCHSIA_CITY_HOUSE1_HNS
+	waitstate
+	releaseall
+	end
+
+HoennSeek_EventScript_StudyJanine::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_STUDY, HOENN_STUDY_DONE, HoennSeek_EventScript_StudyJanineAfter
+	checkitemspace ITEM_RAZOR_FANG
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_StudyJanine, MSGBOX_DEFAULT
+	giveitem ITEM_RAZOR_FANG
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_DONE
+	msgbox HoennSeek_Text_StudyJanineAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_StudyJanineAfter:
+	msgbox HoennSeek_Text_StudyJanineAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ The trail (light objects; their talk script).
+HoennSeek_EventScript_TrailKoffing::
+	lock
+	playmoncry SPECIES_KOFFING, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_TrailKoffing, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_EventScript_KoffingBeachEnd::
+	lockall
+	call HoennSeek_EventScript_KoffingPiece
+	removeobject LOCALID_HOENN_KOFFING_BEACH
+	setflag FLAG_HOENN_HIDE_KOFFING_BEACH
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_BEACH
+	clearflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
+	msgbox HoennSeek_Text_KoffingToMountain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_KoffingMountainEnd::
+	lockall
+	call HoennSeek_EventScript_KoffingPiece
+	removeobject LOCALID_HOENN_KOFFING_MOUNTAIN
+	setflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_MOUNTAIN
+	clearflag FLAG_HOENN_HIDE_KOFFING_CAVE
+	msgbox HoennSeek_Text_KoffingToCave, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_KoffingCaveEnd::
+	lockall
+	call HoennSeek_EventScript_KoffingPiece
+	removeobject LOCALID_HOENN_KOFFING_CAVE
+	setflag FLAG_HOENN_HIDE_KOFFING_CAVE
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_CAVE
+	clearflag FLAG_HOENN_HIDE_KOFFING_LAIR
+	addobject LOCALID_HOENN_KOFFING_LAIR
+	msgbox HoennSeek_Text_KoffingToLedge, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ A piece drops where the KOFFING stopped: the cry, then the count.
+HoennSeek_EventScript_KoffingPiece:
+	playmoncry SPECIES_KOFFING, CRY_MODE_NORMAL
+	waitmoncry
+	playfanfare MUS_OBTAIN_ITEM
+	specialvar VAR_RESULT, HoennKogaPieces
+	addvar VAR_RESULT, 1
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_KoffingPiece, MSGBOX_DEFAULT
+	waitfanfare
+	return
+
+@ The ledge by the tunnel (CAVE (14,5)): the KOFFING won't give up the last
+@ piece. A Safari encounter (no battles with your own Pokémon in the SAFARI);
+@ caught or fled, it lets the piece go. Outside SAFARI mode (tests) a wild battle.
+HoennSeek_EventScript_KoffingLair::
+	lock
+	faceplayer
+	playmoncry SPECIES_KOFFING, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_KoffingLair, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setvar VAR_0x8004, SPECIES_KOFFING
+	setvar VAR_0x8005, 30
+	special HoennSetupProgressWildBattle
+	goto_if_unset FLAG_IN_KANTO_SAFARI_ZONE, HoennSeek_EventScript_KoffingLairWild
+	special HoennStartScriptedSafariBattle
+	waitstate
+	goto HoennSeek_EventScript_KoffingLairEnd
+HoennSeek_EventScript_KoffingLairWild:
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+HoennSeek_EventScript_KoffingLairEnd:
+	specialvar VAR_0x8006, GetBattleOutcome
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_KOFFING_LAIR
+	setflag FLAG_HOENN_HIDE_KOFFING_LAIR
+	fadescreenswapbuffers FADE_FROM_BLACK
+	goto_if_eq VAR_0x8006, B_OUTCOME_CAUGHT, HoennSeek_EventScript_KoffingLairCaught
+	msgbox HoennSeek_Text_KoffingLairFled, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_KoffingLairPiece
+HoennSeek_EventScript_KoffingLairCaught:
+	msgbox HoennSeek_Text_KoffingLairCaught, MSGBOX_DEFAULT
+HoennSeek_EventScript_KoffingLairPiece:
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox HoennSeek_Text_KoffingLastPiece, MSGBOX_DEFAULT
+	waitfanfare
+	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_SCROLL
+	msgbox HoennSeek_Text_KoffingScrollMap, MSGBOX_DEFAULT
+	release
+	@ Caught with the last Safari Ball: now the Safari ends, as it would have.
+	goto_if_unset FLAG_IN_KANTO_SAFARI_ZONE, HoennSeek_EventScript_StudyEnd
+	specialvar VAR_RESULT, HoennSafariBallsLeft
+	goto_if_eq VAR_RESULT, 0, SafariZone_EventScript_OutOfBalls
+HoennSeek_EventScript_StudyEnd:
+	end
+
+@ The ledge's wall (CAVE (14,4)): the dark tunnel above it, KOGA's way home.
+HoennSeek_EventScript_KogaTunnel::
+	lockall
+	goto_if_lt VAR_HOENN_STORY_STUDY, HOENN_STUDY_SCROLL, HoennSeek_EventScript_KogaTunnelHigh
+	msgbox HoennSeek_Text_KogaTunnelClimb, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StudyRelease
+	closemessage
+	goto_if_unset FLAG_IN_KANTO_SAFARI_ZONE, HoennSeek_EventScript_KogaTunnelGo
+	clearflag FLAG_IN_KANTO_SAFARI_ZONE
+	special ExitSafariMode
+	setvar VAR_SAFARI_ZONE_STATE, 1
+HoennSeek_EventScript_KogaTunnelGo:
+	playse SE_EXIT
+	warp MAP_FUCHSIA_CITY_HOUSE1_2F_HOENN, 5, 2
+	waitstate
+	releaseall
+	end
+HoennSeek_EventScript_KogaTunnelHigh:
+	msgbox HoennSeek_Text_KogaTunnelHigh, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_JanineStudyTell:
+	.string "JANINE: You found all of my\n"
+	.string "students. I owe you a secret, then.\p"
+	.string "Father kept a study above the house\n"
+	.string "by FUCHSIA's pond. The stairs are\l"
+	.string "hidden. Only he and I knew.\p"
+	.string "I went up yesterday, and…\n"
+	.string "someone's been in it.\p"
+	.string "Look under the lamp downstairs.\n"
+	.string "Tell me what you find.$"
+
+HoennSeek_Text_JanineStudyAgain:
+	.string "JANINE: Father's study is above the\n"
+	.string "house by the pond. Look under the\l"
+	.string "lamp, then follow whatever you find.$"
+
+HoennSeek_Text_StudyCabinetPlain:
+	.string "A heavy cabinet. The lamp on top\n"
+	.string "of it is warm.$"
+
+HoennSeek_Text_StudyCabinetDraft:
+	.string "A cold draft comes from behind the\n"
+	.string "cabinet… There's a latch under\l"
+	.string "the lamp!\p"
+	.string "Pull it?$"
+
+HoennSeek_Text_StudyCabinetSlid:
+	.string "The cabinet slid aside on a hidden\n"
+	.string "track! Stairs lead up.$"
+
+HoennSeek_Text_StudyStairs:
+	.string "The stairs up to KOGA's study.$"
+
+HoennSeek_Text_StudyShelf:
+	.string "Books on poison, on smoke,\n"
+	.string "and on patience.$"
+
+HoennSeek_Text_StudyBareWall:
+	.string "A bare stretch of wall. The floor\n"
+	.string "in front of it is scuffed.$"
+
+HoennSeek_Text_StudyMovedShelf:
+	.string "A bookshelf on a hidden track.\n"
+	.string "It hides the window when it's shut.$"
+
+HoennSeek_Text_StudyWindow:
+	.string "An open window over the\n"
+	.string "roofs of FUCHSIA.$"
+
+HoennSeek_Text_StudyHaze:
+	.string "A thin purple haze drifts out over\n"
+	.string "the roofs, toward the SAFARI ZONE.\p"
+	.string "Whatever took the scroll went\n"
+	.string "that way.$"
+
+HoennSeek_Text_StudyPainting:
+	.string "A painting of FUCHSIA's pond.\n"
+	.string "It hangs a little crooked.$"
+
+HoennSeek_Text_StudySwitch:
+	.string "The purple smudges stop at the\n"
+	.string "painting. There's a switch behind it!\p"
+	.string "Press it?$"
+
+HoennSeek_Text_StudyWallSlid:
+	.string "The bookshelf slid aside!\n"
+	.string "Behind it is an open window.$"
+
+HoennSeek_Text_StudyPaintingUsed:
+	.string "A painting of FUCHSIA's pond, with\n"
+	.string "a switch behind it.$"
+
+HoennSeek_Text_StudyCaseEmpty:
+	.string "KOGA's scroll case. It's empty.\n"
+	.string "It smells of poison ink.$"
+
+HoennSeek_Text_StudyCaseSmudges:
+	.string "Purple smudges lead from the case\n"
+	.string "across the floor to the painting.$"
+
+HoennSeek_Text_StudyCaseFull:
+	.string "KOGA's scroll is back in its case.$"
+
+HoennSeek_Text_StudyTrapdoor:
+	.string "Click! The floor tips!$"
+
+HoennSeek_Text_StudyJanine:
+	.string "JANINE: I heard you on the roof.\n"
+	.string "Is that… Father's scroll!\p"
+	.string "A KOFFING took it? It must have\n"
+	.string "liked the poison ink. Father\l"
+	.string "always said it smelled of home.\p"
+	.string "And it's a map. A way out of the\n"
+	.string "SAFARI, all the way to this room.\l"
+	.string "So that's how he always beat me back!\p"
+	.string "Here. He'd want you to have this.$"
+
+HoennSeek_Text_StudyJanineAfter:
+	.string "JANINE: The tunnel is yours to use.\n"
+	.string "Just don't tell my students.$"
+
+HoennSeek_Text_TrailKoffing:
+	.string "The KOFFING puffs purple smoke and\n"
+	.string "drifts away from you.$"
+
+HoennSeek_Text_KoffingPiece:
+	.string "The KOFFING dropped a piece of\n"
+	.string "KOGA's scroll! That's {STR_VAR_1} of 4.$"
+
+HoennSeek_Text_KoffingLastPiece:
+	.string "You picked up the last piece of\n"
+	.string "KOGA's scroll! That's 4 of 4.$"
+
+HoennSeek_Text_KoffingToMountain:
+	.string "The KOFFING floats off north,\n"
+	.string "toward the MOUNTAIN.$"
+
+HoennSeek_Text_KoffingToCave:
+	.string "The KOFFING squeezed behind the\n"
+	.string "rock, into the cave!$"
+
+HoennSeek_Text_KoffingToLedge:
+	.string "The KOFFING floats up onto the\n"
+	.string "ledge. It still has the last piece!$"
+
+HoennSeek_Text_KoffingLair:
+	.string "KOFFING: Kofff!\p"
+	.string "It won't give up the last piece!$"
+
+HoennSeek_Text_KoffingLairFled:
+	.string "The KOFFING fled into the dark\n"
+	.string "and let go of the last piece.$"
+
+HoennSeek_Text_KoffingLairCaught:
+	.string "The KOFFING still had the last\n"
+	.string "piece of the scroll.$"
+
+HoennSeek_Text_KoffingScrollMap:
+	.string "The pieces fit together: it's a\n"
+	.string "map! A tunnel runs from this ledge\l"
+	.string "back to the study in FUCHSIA.$"
+
+HoennSeek_Text_KogaTunnelClimb:
+	.string "KOGA's map marks footholds up to the\n"
+	.string "dark tunnel.\p"
+	.string "Follow it back to FUCHSIA?$"
+
+HoennSeek_Text_KogaTunnelHigh:
+	.string "A dark tunnel high up in the rock.\n"
+	.string "There's no way up.$"
 
 @ ---------------------------------------------------------------- shared
 @ A story character's own Pokémon (TOMMY's EEVEE, the father's HYPNO...): plays its
