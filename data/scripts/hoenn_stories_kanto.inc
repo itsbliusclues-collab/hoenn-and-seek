@@ -4760,16 +4760,18 @@ HoennSeek_Text_CinnabarMartCrew:
 @ K5 Under the MANSION (one MEWTWO, Bryan Dec 12): the stairs the crew found in
 @ CINNABAR's crater (K4) go down to ROCKET's old lab. FUJI and BLAINE made MEWTWO
 @ from MEW's DNA; the night the MANSION burned, ROCKET caught it in the smoke,
-@ bolted armor onto it (PROJECT: M) and has kept it asleep down here ever since.
+@ bolted armor onto it (PROJECT: M) and has kept it down here ever since; the
+@ armor makes it obey whoever holds the lab.
 @ BLAINE stands at the top of the stairs: he lets you down once you're KANTO's
 @ champion and have the PROJECT: M page from GIOVANNI's safe (K1, after JENNY's
 @ KANTO cases), and he calls JENNY. Two scientists guard the lab; ROCKET's chief
-@ scientist KESSLER stands by the pod. Beat him and he wakes MEWTWO against you
-@ (SPECIES_MEWTWO_ARMORED: no ball holds it; knocked out, its armor breaks). It
-@ stares him down and teleports away, and JENNY arrives and takes him in. Then
+@ scientist KESSLER stands at the back with MEWTWO beside him. Beat him and he
+@ orders it to attack (SPECIES_MEWTWO_ARMORED: no ball holds it; knocked out, its
+@ armor falls off). KESSLER begs it to protect him and it teleports away at once,
+@ and JENNY arrives and takes him in. Then
 @ the cameo over the crater (lane B) and CERULEAN CAVE. The terminal holds FUJI's
-@ first journal page. A save that caught MEWTWO before 2.3 finds the pod empty,
-@ fights KESSLER and reads on the terminal how MEWTWO got away years ago.
+@ first journal page. A save that caught MEWTWO before 2.3 finds KESSLER alone,
+@ fights him and reads on the terminal how MEWTWO got away years ago.
 @
 @ The MEWTWO you catch doesn't obey until it trusts you (src/hoenn_stories.c):
 @ after every battle it was in, you say what to do (HoennSeek_EventScript_
@@ -4818,39 +4820,35 @@ HoennSeek_EventScript_LabScientist2::
 	msgbox HoennSeek_Text_LabScientist2After, MSGBOX_AUTOCLOSE
 	end
 
-@ KESSLER, ROCKET's chief scientist, by the pod (12,3). He sees you coming up the
-@ room; go round to the pod instead and he turns on you (HoennSeek_EventScript_
-@ LabMewtwo), and you talk to him to fight.
+@ KESSLER, ROCKET's chief scientist, at the back (12,2), with the armored MEWTWO
+@ beside him (13,2). The armor makes it obey him. He spots you right in front of
+@ him (sight 1, so he never walks away from it); talk to MEWTWO first and he
+@ turns on you (HoennSeek_EventScript_LabMewtwo).
 HoennSeek_EventScript_LabChief::
 	trainerbattle_single TRAINER_DALTON_5, HoennSeek_Text_LabChiefSeen, HoennSeek_Text_LabChiefBeaten, HoennSeek_EventScript_LabChiefBeaten
-	goto_if_ge VAR_HOENN_STORY_LAB, HOENN_LAB_ADMIN, HoennSeek_EventScript_LabChiefAfter
+	goto_if_ge VAR_HOENN_STORY_LAB, HOENN_LAB_ADMIN, HoennSeek_EventScript_LabChiefAgain
 	goto HoennSeek_EventScript_LabChiefBeaten
-HoennSeek_EventScript_LabChiefAfter:
+@ You ran from MEWTWO: talking to him again sends it at you again.
+HoennSeek_EventScript_LabChiefAgain:
 	lock
 	faceplayer
-	msgbox HoennSeek_Text_LabChiefAfter, MSGBOX_DEFAULT
-	release
-	end
+	msgbox HoennSeek_Text_LabChiefAgain, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_LabMewtwoAttacks
 
-@ After you beat him: he wakes MEWTWO against you (or, if a trainer caught it
-@ years ago, there's nothing left to wake and JENNY comes straight down).
+@ After you beat him he orders MEWTWO to attack (or, if a trainer caught it years
+@ ago, there's nothing left to send and JENNY comes straight down).
 HoennSeek_EventScript_LabChiefBeaten::
 	lock
 	goto_if_set FLAG_HOENN_CAUGHT_MEWTWO, HoennSeek_EventScript_LabChiefNoMewtwo
 	setvar VAR_HOENN_STORY_LAB, HOENN_LAB_ADMIN
-	msgbox HoennSeek_Text_LabChiefWakes, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_LAB_CHIEF, Common_Movement_FaceUp
-	waitmovement 0
-	playse SE_PIN
-	waitse
-	goto HoennSeek_EventScript_LabMewtwoFight
+	msgbox HoennSeek_Text_LabChiefOrders, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_LabMewtwoAttacks
 HoennSeek_EventScript_LabChiefNoMewtwo:
 	msgbox HoennSeek_Text_LabChiefNoMewtwo, MSGBOX_DEFAULT
 	closemessage
 	goto HoennSeek_EventScript_LabJennyArrives
 
-@ MEWTWO in its pod (13,2).
+@ The armored MEWTWO beside him (13,2).
 HoennSeek_EventScript_LabMewtwo::
 	lock
 	goto_if_ge VAR_HOENN_STORY_LAB, HOENN_LAB_ADMIN, HoennSeek_EventScript_LabMewtwoAgain
@@ -4860,10 +4858,16 @@ HoennSeek_EventScript_LabMewtwo::
 	release
 	end
 HoennSeek_EventScript_LabMewtwoAgain:
-	msgbox HoennSeek_Text_LabMewtwoGlares, MSGBOX_DEFAULT
-HoennSeek_EventScript_LabMewtwoFight:
-	msgbox HoennSeek_Text_LabMewtwoWakes, MSGBOX_DEFAULT
+	applymovement LOCALID_LAB_CHIEF, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HoennSeek_Text_LabChiefAgain, MSGBOX_DEFAULT
+@ KESSLER turns to MEWTWO and gives the order; it turns on you and attacks.
+HoennSeek_EventScript_LabMewtwoAttacks:
 	closemessage
+	applymovement LOCALID_LAB_CHIEF, Common_Movement_FaceRight
+	waitmovement 0
+	applymovement LOCALID_LAB_MEWTWO, Common_Movement_FacePlayer
+	waitmovement 0
 	playmoncry SPECIES_MEWTWO, CRY_MODE_ENCOUNTER
 	waitmoncry
 	special HoennSetupArmoredMewtwo
@@ -4871,28 +4875,34 @@ HoennSeek_EventScript_LabMewtwoFight:
 	waitstate
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, HoennSeek_EventScript_LabMewtwoGone
+	applymovement LOCALID_LAB_MEWTWO, Common_Movement_FaceDown
+	waitmovement 0
 	msgbox HoennSeek_Text_LabMewtwoBack, MSGBOX_DEFAULT
 	release
 	end
+@ Knocked out, its armor breaks: the armored sprite flashes white and gives way
+@ to MEWTWO's own, KESSLER begs it to protect him, and it's gone at once.
 HoennSeek_EventScript_LabMewtwoGone:
 	setflag FLAG_HOENN_ARMOR_BROKEN
+	delay 20
+	setvar VAR_0x8004, LOCALID_LAB_MEWTWO
+	setvar VAR_0x8005, 3
+	special HoennFlashObjectWhite
+	waitstate
 	playse SE_BREAKABLE_DOOR
 	removeobject LOCALID_LAB_MEWTWO
 	clearflag FLAG_HOENN_HIDE_LAB_MEWTWO_FREE
 	addobject LOCALID_LAB_MEWTWO_FREE
 	waitse
-	msgbox HoennSeek_Text_LabMewtwoTurns, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_LabChiefBegs, MSGBOX_DEFAULT
-	closemessage
-	playmoncry SPECIES_MEWTWO, CRY_MODE_NORMAL
-	waitmoncry
-	msgbox HoennSeek_Text_LabMewtwoLooks, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_TELEPORT
 	applymovement LOCALID_LAB_MEWTWO_FREE, HoennSeek_Movement_Teleport
 	waitmovement 0
 	removeobject LOCALID_LAB_MEWTWO_FREE
 	waitse
+	applymovement LOCALID_LAB_CHIEF, Common_Movement_FaceDown
+	waitmovement 0
 	msgbox HoennSeek_Text_LabMewtwoShards, MSGBOX_DEFAULT
 	closemessage
 @ BLAINE called JENNY when he let you down; she arrives once it's over.
@@ -4900,14 +4910,14 @@ HoennSeek_EventScript_LabJennyArrives:
 	fadescreenswapbuffers FADE_TO_BLACK
 	clearflag FLAG_HOENN_HIDE_LAB_JENNY
 	addobject LOCALID_LAB_JENNY
-	applymovement LOCALID_LAB_CHIEF, Common_Movement_FaceLeft
+	applymovement LOCALID_LAB_CHIEF, Common_Movement_FaceDown
 	waitmovement 0
 	fadescreenswapbuffers FADE_FROM_BLACK
 	applymovement LOCALID_LAB_JENNY, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox HoennSeek_Text_LabJennyHere, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_LAB_JENNY, Common_Movement_FaceRight
+	applymovement LOCALID_LAB_JENNY, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox HoennSeek_Text_LabJennyArrest, MSGBOX_DEFAULT
 	closemessage
@@ -4951,6 +4961,7 @@ HoennSeek_EventScript_LabTerminalCaught:
 	releaseall
 	end
 
+@ The monitors behind MEWTWO (they were a pod's until Dec 12).
 HoennSeek_EventScript_LabPod::
 	lockall
 	msgbox HoennSeek_Text_LabPod, MSGBOX_DEFAULT
@@ -5096,9 +5107,9 @@ HoennSeek_Text_LabScientist1Beaten:
 	.string "my readings!$"
 
 HoennSeek_Text_LabScientist1After:
-	.string "The armor holds its power in.\n"
-	.string "Without it, nothing could hold\l"
-	.string "MEWTWO. Nothing!$"
+	.string "The armor holds its power in and\n"
+	.string "makes it obey. Without the armor,\l"
+	.string "nothing could hold MEWTWO.$"
 
 HoennSeek_Text_LabScientist2Seen:
 	.string "ROCKET paid for this lab. ROCKET\n"
@@ -5108,9 +5119,9 @@ HoennSeek_Text_LabScientist2Beaten:
 	.string "I should've been a dentist.$"
 
 HoennSeek_Text_LabScientist2After:
-	.string "KESSLER is up by the pod. He still\n"
-	.string "thinks GIOVANNI will come back\l"
-	.string "for it.$"
+	.string "KESSLER is at the back with\n"
+	.string "MEWTWO. He still thinks GIOVANNI\l"
+	.string "will come back for it.$"
 
 HoennSeek_Text_LabChiefSeen:
 	.string "KESSLER: No one comes down here.\n"
@@ -5119,22 +5130,22 @@ HoennSeek_Text_LabChiefSeen:
 	.string "the last one keeping it.$"
 
 HoennSeek_Text_LabChiefStop:
-	.string "KESSLER: Get away from that pod!\p"
+	.string "KESSLER: Get away from it!\n"
+	.string "It answers to me, not to you.\p"
 	.string "You want MEWTWO? You'll have to\n"
 	.string "go through me.$"
 
 HoennSeek_Text_LabChiefBeaten:
-	.string "KESSLER: No… no, no…$"
+	.string "KESSLER: Impossible…$"
 
-HoennSeek_Text_LabChiefWakes:
-	.string "KESSLER: Fine. You want MEWTWO?\p"
-	.string "Then take it! Wake up, MEWTWO!\n"
-	.string "Get rid of this kid!$"
+HoennSeek_Text_LabChiefOrders:
+	.string "KESSLER: You think that's the end\n"
+	.string "of it? You haven't seen anything.\p"
+	.string "MEWTWO! Attack!$"
 
-HoennSeek_Text_LabChiefAfter:
-	.string "KESSLER: It's awake. The armor\n"
-	.string "is all that's holding it…\p"
-	.string "And the armor is cracking.$"
+HoennSeek_Text_LabChiefAgain:
+	.string "KESSLER: Back for more?\p"
+	.string "MEWTWO! Again!$"
 
 HoennSeek_Text_LabChiefNoMewtwo:
 	.string "KESSLER: Twenty years of work,\n"
@@ -5142,38 +5153,19 @@ HoennSeek_Text_LabChiefNoMewtwo:
 	.string "There's nothing left down here\n"
 	.string "but me.$"
 
-HoennSeek_Text_LabMewtwoGlares:
-	.string "MEWTWO glares out through the\n"
-	.string "cracked glass…$"
-
-HoennSeek_Text_LabMewtwoWakes:
-	.string "Cracks run across the pod's glass…\p"
-	.string "The armor locks tight around\n"
-	.string "MEWTWO. It has no choice but\l"
-	.string "to fight!$"
-
 HoennSeek_Text_LabMewtwoBack:
-	.string "MEWTWO sank back into the pod.\n"
-	.string "The glass is still cracked.$"
-
-HoennSeek_Text_LabMewtwoTurns:
-	.string "Pieces of armor clatter to the\n"
-	.string "floor. MEWTWO turns to KESSLER.$"
+	.string "KESSLER: Ha! Running already?\p"
+	.string "MEWTWO steps back to his side.\n"
+	.string "Its armor is covered in cracks.$"
 
 HoennSeek_Text_LabChiefBegs:
-	.string "KESSLER: S-stay back! I kept you\n"
-	.string "alive! All these years, I kept\l"
-	.string "you alive!$"
-
-HoennSeek_Text_LabMewtwoLooks:
-	.string "MEWTWO looks at him for a long\n"
-	.string "time without moving.\p"
-	.string "Then it looks at {PLAYER}…$"
+	.string "KESSLER: No… no, no, no!\p"
+	.string "MEWTWO! Protect me!$"
 
 HoennSeek_Text_LabMewtwoShards:
-	.string "MEWTWO is gone. The pieces of its\n"
-	.string "armor are still warm.\p"
-	.string "KESSLER sank to the floor.$"
+	.string "MEWTWO is gone. Pieces of its\n"
+	.string "armor lie where it stood.\p"
+	.string "KESSLER sank to his knees.$"
 
 HoennSeek_Text_LabJennyHere:
 	.string "JENNY: {PLAYER}. BLAINE told me\n"
@@ -5208,7 +5200,8 @@ HoennSeek_Text_LabTerminalLog:
 	.string "PROJECT: M. Subject secured the\n"
 	.string "night of the fire.\p"
 	.string "The armor holds its psychic power\n"
-	.string "in. Subject hostile. Keep sedated.$"
+	.string "in and makes it obey. Subject\l"
+	.string "hostile without it. Never remove.$"
 
 HoennSeek_Text_LabTerminalAfter:
 	.string "PROJECT: M.\n"
@@ -5226,8 +5219,9 @@ HoennSeek_Text_LabTerminalCaught:
 	.string "in CERULEAN CAVE. It's over.”$"
 
 HoennSeek_Text_LabPod:
-	.string "A tall glass tank, cracked and\n"
-	.string "dark. The label reads PROJECT: M.$"
+	.string "Monitors track a single POKéMON's\n"
+	.string "vital signs. The label reads\l"
+	.string "PROJECT: M.$"
 
 HoennSeek_Text_LabMachine:
 	.string "The screen shows a heartbeat.\n"

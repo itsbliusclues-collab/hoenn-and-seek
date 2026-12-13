@@ -853,7 +853,7 @@
        {"if": [{"var": "VAR_HOENN_STORY_LAB", "min": 1}, {"flag": "FLAG_IS_KANTO_CHAMPION"}], "text": "BLAINE wants a name for what's under CINNABAR. JENNY in VIRIDIAN has been going through ROCKET's leftovers."},
        {"if": [{"flag": "FLAG_IS_KANTO_CHAMPION"}, {"flag": "FLAG_HOENN_SAFE_OPEN"}], "text": "You have the PROJECT: M page from GIOVANNI's safe. Show it to BLAINE at the crater's stairs."},
        {"if": [{"var": "VAR_HOENN_STORY_LAB", "min": 2}], "text": "BLAINE and FUJI made MEWTWO from MEW's DNA. ROCKET has kept it in armor under CINNABAR since the MANSION burned. Break the armor."},
-       {"if": [{"var": "VAR_HOENN_STORY_LAB", "min": 3}], "text": "You beat ROCKET's chief scientist, KESSLER, and he woke MEWTWO. Beat it to break its armor."}]},
+       {"if": [{"var": "VAR_HOENN_STORY_LAB", "min": 3}], "text": "You beat ROCKET's chief scientist, KESSLER, and he sent MEWTWO at you. Beat it to break its armor."}]},
     {"key": "MEWTWO_TRUST", "page": "kanto", "hint": "MEWTWO won't obey?", "title": "MEWTWO's choice",
      "rumor": "The MEWTWO you caught won't listen to you, whatever your BADGES say.",
      "found_text": "On CINNABAR, where the MANSION stood, MEWTWO chose to stay with you.",

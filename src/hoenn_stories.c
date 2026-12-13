@@ -58,6 +58,13 @@
 #include "constants/items.h"
 #include "constants/hoenn_events_2_1.h"
 #include "constants/hoenn_events.h"
+#include "event_object_movement.h"
+#include "sound.h"
+#include "sprite.h"
+#include "task.h"
+#include "util.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 
 #if IS_HNS
 
@@ -416,9 +423,9 @@ static void UpdateBricks(void)
     FlagSetTo(FLAG_HOENN_HIDE_BOAT_VERMILION, bricks < HOENN_BRICKS_STONE);
 
     // K5: BLAINE waits at the top of the stairs until he lets you down; MEWTWO
-    // is in its pod until its armor breaks (and never once it's caught: a save
-    // that caught it before 2.3 reads on the terminal how it got away). KESSLER
-    // stays by the pod until JENNY takes him; JENNY is only out for the arrest.
+    // stands beside KESSLER until its armor breaks (and never once it's caught:
+    // a save that caught it before 2.3 reads on the terminal how it got away).
+    // KESSLER stays until JENNY takes him; JENNY is only out for the arrest.
     FlagSetTo(FLAG_HOENN_HIDE_LAB_BLAINE, bricks != HOENN_BRICKS_DONE
                                          || VarGet(VAR_HOENN_STORY_LAB) >= HOENN_LAB_OPEN);
     FlagSetTo(FLAG_HOENN_HIDE_ARMORED_MEWTWO, FlagGet(FLAG_HOENN_ARMOR_BROKEN)
@@ -948,4 +955,68 @@ bool16 HoennMewtwoInParty(void)
         if (IsOwnMewtwo(&gPlayerParty[i]))
             return TRUE;
     return FALSE;
+}
+
+// special HoennFlashObjectWhite (K5, Bryan Dec 12): the object with local ID
+// VAR_0x8004 on this map flashes white VAR_0x8005 times (a crack sound each),
+// then stays white; the script waits (waitstate) and swaps it for another
+// object, whose own palette loads normally. The armored MEWTWO uses it when its
+// armor falls off. Only the object's own palette slot is blended.
+#define FLASH_FRAMES 16 // one flash: 8 frames up to white, 8 back
+
+static void Task_FlashObjectWhite(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u8 objectId;
+    u16 palOffset;
+    u32 t, coeff;
+
+    // data[0] local ID, data[1] flashes left, data[2] frame in the flash
+    if (TryGetObjectEventIdByLocalIdAndMap(data[0], gSaveBlock1Ptr->location.mapNum,
+                                           gSaveBlock1Ptr->location.mapGroup, &objectId))
+    {
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        return;
+    }
+    if (gPaletteFade.active) // e.g. the screen still fading in after a battle
+        return;
+    palOffset = OBJ_PLTT_ID(gSprites[gObjectEvents[objectId].spriteId].oam.paletteNum);
+
+    t = data[2];
+    if (t == 0 && data[1] > 0)
+        PlaySE(SE_ICE_CRACK);
+    if (data[1] == 0)
+    {
+        // the last flash: up to white and hold there
+        coeff = (t >= 8) ? 16 : t * 2;
+        BlendPalette(palOffset, 16, coeff, RGB_WHITE);
+        if (++data[2] > 20)
+        {
+            DestroyTask(taskId);
+            ScriptContext_Enable();
+        }
+        return;
+    }
+    if (t < 8)
+        coeff = t * 2;
+    else if (t < FLASH_FRAMES)
+        coeff = (FLASH_FRAMES - t) * 2;
+    else
+        coeff = 0; // the pause between flashes
+    BlendPalette(palOffset, 16, coeff, RGB_WHITE);
+    if (++data[2] >= FLASH_FRAMES + 6) // a short pause between flashes
+    {
+        data[2] = 0;
+        data[1]--;
+    }
+}
+
+void HoennFlashObjectWhite(void)
+{
+    u8 taskId = CreateTask(Task_FlashObjectWhite, 80);
+
+    gTasks[taskId].data[0] = gSpecialVar_0x8004;
+    gTasks[taskId].data[1] = gSpecialVar_0x8005;
+    gTasks[taskId].data[2] = 0;
 }

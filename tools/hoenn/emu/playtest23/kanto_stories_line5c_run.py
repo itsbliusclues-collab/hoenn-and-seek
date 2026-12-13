@@ -3,13 +3,15 @@ Run from ~/emu after tools/hoenn/emu/setup.sh (pt.gba/pt.elf = the debug build):
     python3 .../playtest23/kanto_stories_line5c_run.py
 After K4 (CINNABAR rebuilt): BLAINE at the crater's stairs waits for the KANTO
 champion title, then for the PROJECT: M page from GIOVANNI's safe, then steps
-aside; the lab's two scientists; the terminal's journal page and log; KESSLER by
-the pod (the pod sends you to him first); beating him wakes MEWTWO: run once (it
-sinks back, KESSLER's "awake" line), then from the pod again: a MASTER BALL
-bounces back into the bag, an ULTRA BALL is lost, and a knockout breaks the
-armor; it teleports away and JENNY takes KESSLER in (3 STAR PIECES). Then the
+aside; the lab's two scientists; the terminal's journal page and log; KESSLER at
+the back with the armored MEWTWO beside him (talking to MEWTWO first sends you to
+him); beating him, he orders MEWTWO to attack: run (it steps back), talk to
+KESSLER (it attacks again), run again, then talk to MEWTWO: a MASTER BALL bounces
+back into the bag, an ULTRA BALL is lost, and a knockout breaks the armor: the
+armored sprite flashes white and turns into MEWTWO's own, KESSLER begs it to
+protect him and it teleports away; JENNY takes KESSLER in (3 STAR PIECES). Then the
 cameo over the crater on the next arrival, and CERULEAN CAVE's MEWTWO (no pages
-needed). A save that caught MEWTWO before 2.3: empty pod, KESSLER, JENNY, and
+needed). A save that caught MEWTWO before 2.3: KESSLER alone, JENNY, and
 its MEWTWO trusts you. Screenshots + log in ~/emu/k5c/."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +59,7 @@ def fight_until_end(state_in, state_out, hp=None, shots=None, stop=("defeated", 
         texts += bt
         if not still or any(w in x for x in bt for w in stop):
             break
+    E.steps(state_out, state_out + ".pre", [])
     texts += E.talk(state_out, state_out, keys=["B"] * 30, wait=110, shots=shots and f"{shots}_end")
     return texts, E.where(state_out)[3]
 
@@ -106,15 +109,18 @@ t = E.talk(f"{OUT}/t1.ss", f"{OUT}/t2.ss", face="UP", presses=4)
 show("terminal again", t)
 check("then PROJECT: M's log (secured the night of the fire)", any("PROJECT: M" in x for x in t) and any("fire" in x for x in t))
 
-# the pod first: KESSLER stops you
-s = E.go(f"{OUT}/t2.ss", lg, ln, 13, 3, f"{OUT}/k0.ss")
-t = E.talk(s, f"{OUT}/k1.ss", face="UP", presses=4, shots=f"{OUT}/pod_first")
-show("the pod before KESSLER", t)
+# MEWTWO first: KESSLER stops you
+s = E.go(f"{OUT}/t2.ss", lg, ln, 14, 2, f"{OUT}/k0.ss")
+t = E.talk(s, f"{OUT}/k1.ss", face="LEFT", presses=4, shots=f"{OUT}/mewtwo_first")
+show("MEWTWO before KESSLER", t)
 check("KESSLER: go through me (no battle)", any("through me" in x for x in t) and not E.where(f"{OUT}/k1.ss")[3] and E.getvar(f"{OUT}/k1.ss", V) == 2)
 
-# KESSLER sees you coming up the room
-s = E.go(f"{OUT}/k1.ss", lg, ln, 12, 9, f"{OUT}/k2.ss")
-s = E.steps(s, f"{OUT}/k3.ss", ["UP", "UP", ("wait", 120)])
+# KESSLER sees you once you're right in front of him (sight 1)
+s = E.go(f"{OUT}/k1.ss", lg, ln, 12, 5, f"{OUT}/k2.ss")
+E.run([f"loadstate {s}", "wait 30", f"shot {OUT}/kessler_and_mewtwo.png"])
+s = E.steps(s, f"{OUT}/k3.ss", ["UP", ("wait", 40)])
+check("not spotted two tiles away", not E.where(s)[3] and E.where(s)[1:3] == (12, 4))
+s = E.steps(s, f"{OUT}/k3.ss", ["UP", ("wait", 120)])
 t = E.talk(s, f"{OUT}/k4.ss", keys=["A"] * 6, wait=120, shots=f"{OUT}/kessler")
 show("KESSLER spots you", t)
 check("KESSLER's battle starts", E.where(f"{OUT}/k4.ss")[3])
@@ -123,26 +129,33 @@ show("KESSLER's battle and after", bt)
 check("beat KESSLER", any("defeated" in x for x in bt))
 t = bt
 E.steps(f"{OUT}/k5.ss", f"{OUT}/k6.ss", [("wait", 300)])
-check("he wakes MEWTWO against you", any("Wake up" in x for x in t) and E.getvar(f"{OUT}/k6.ss", V) == 3)
+check("he orders MEWTWO to attack", any("Attack!" in x for x in t) and E.getvar(f"{OUT}/k6.ss", V) == 3)
 check("the MEWTWO battle starts", E.where(f"{OUT}/k6.ss")[3])
 
-# run from it once: it sinks back; KESSLER's line; then from the pod again
-E.run([f"loadstate {OUT}/k6.ss", "wait 400", f"w16 {E.s('gBattleMons') + 6:x} 999", "wait 2", f"savestate {OUT}/r0.ss"])
-s = E.steps(f"{OUT}/r0.ss", f"{OUT}/r1.ss", [("B", 2), ("wait", 30), ("DOWN", 2), ("RIGHT", 2), ("A", 4), ("wait", 300)])
-t = E.talk(s, f"{OUT}/r2.ss", keys=["B"] * 6, wait=120, shots=f"{OUT}/ran")
+# run from it: it steps back; KESSLER sends it again; run again
+def run_away(state_in, tag):
+    E.run([f"loadstate {state_in}", "wait 300", "press B 2", "wait 300", "press B 2", "wait 300", f"w16 {E.s('gBattleMons') + 6:x} 999", "wait 2", f"savestate {OUT}/{tag}0.ss"])
+    s = E.steps(f"{OUT}/{tag}0.ss", f"{OUT}/{tag}1.ss", [("B", 2), ("wait", 30), ("DOWN", 2), ("RIGHT", 2), ("A", 4), ("wait", 300)])
+    return E.talk(s, f"{OUT}/{tag}2.ss", keys=["B"] * 6, wait=120, shots=f"{OUT}/{tag}")
+
+
+t = run_away(f"{OUT}/k6.ss", "r")
 show("ran", t)
-check("ran: MEWTWO sinks back, state 3", not E.where(f"{OUT}/r2.ss")[3] and E.getvar(f"{OUT}/r2.ss", V) == 3
-      and not E.getflag(f"{OUT}/r2.ss", C["FLAG_HOENN_ARMOR_BROKEN"]))
-t = talk_to(E, f"{OUT}/r2.ss", LAB, "EventScript_LabChief", f"{OUT}/r3.ss", presses=4)
+check("ran: MEWTWO steps back to his side, state 3", any("Running already" in x for x in t) and not E.where(f"{OUT}/r2.ss")[3]
+      and E.getvar(f"{OUT}/r2.ss", V) == 3 and not E.getflag(f"{OUT}/r2.ss", C["FLAG_HOENN_ARMOR_BROKEN"]))
+t = E.talk(f"{OUT}/r2.ss", f"{OUT}/r3a.ss", face="UP", presses=4, wait=150)
 show("KESSLER after", t)
-check("KESSLER: it's awake, the armor is cracking", any("cracking" in x for x in t))
+check("KESSLER sends it again", any("Again!" in x for x in t) and E.where(f"{OUT}/r3a.ss")[3])
+t = run_away(f"{OUT}/r3a.ss", "q")
+check("ran again", not E.where(f"{OUT}/q2.ss")[3] and E.getvar(f"{OUT}/q2.ss", V) == 3)
+E.steps(f"{OUT}/q2.ss", f"{OUT}/r3.ss", [])
 
 # the armored MEWTWO: balls first
 s = E.give_item(f"{OUT}/r3.ss", f"{OUT}/m0.ss", ITEM_MASTER_BALL, 1, POCKET_POKE_BALLS)
 s = E.give_item(s, f"{OUT}/m1.ss", ITEM_ULTRA_BALL, 1, POCKET_POKE_BALLS)
-s = E.go(s, lg, ln, 13, 3, f"{OUT}/m2.ss")
-t = E.talk(s, f"{OUT}/m3.ss", face="UP", presses=10, wait=150, shots=f"{OUT}/mewtwo")
-show("MEWTWO from the pod", t)
+s = E.go(s, lg, ln, 14, 2, f"{OUT}/m2.ss")
+t = E.talk(s, f"{OUT}/m3.ss", face="LEFT", presses=10, wait=150, shots=f"{OUT}/mewtwo")
+show("MEWTWO, talked to", t)
 check("MEWTWO battle starts again", E.where(f"{OUT}/m3.ss")[3])
 lt, bd = E.s("gLastThrownBall"), E.s("gBallToDisplay")
 
@@ -171,12 +184,18 @@ check("the battle ends", not still)
 t = bt
 E.steps(f"{OUT}/m6.ss", f"{OUT}/m7.ss", [])
 show("after: MEWTWO, KESSLER, JENNY", t)
-check("MEWTWO stares KESSLER down", any("stay back" in x.lower() for x in t))
+check("KESSLER: protect me!", any("Protect me" in x for x in t))
+check("then it's gone at once", any("MEWTWO is gone" in x for x in t))
+# the flash: frames from the end of the battle on
+cmds = [f"loadstate {OUT}/m6.ss.pre"]
+for i in range(70):
+    cmds += ["press B 2", "wait 4", f"shot {OUT}/flash_{i:02d}.png"]
+E.run(cmds)
 check("JENNY arrives: BLAINE told her", any("BLAINE told me" in x for x in t))
 check("JENNY arrests KESSLER: PROJECT: M", any("coming with me" in x for x in t))
 check("JENNY: last file closed", any("closed now" in x for x in t))
 check("armor broken, story done", E.getvar(f"{OUT}/m7.ss", V) == 4 and E.getflag(f"{OUT}/m7.ss", C["FLAG_HOENN_ARMOR_BROKEN"]))
-check("the pod is empty, KESSLER and JENNY gone", E.getflag(f"{OUT}/m7.ss", C["FLAG_HOENN_HIDE_ARMORED_MEWTWO"])
+check("MEWTWO, KESSLER and JENNY gone", E.getflag(f"{OUT}/m7.ss", C["FLAG_HOENN_HIDE_ARMORED_MEWTWO"])
       and E.getflag(f"{OUT}/m7.ss", C["FLAG_HOENN_HIDE_LAB_CHIEF"]) and E.getflag(f"{OUT}/m7.ss", C["FLAG_HOENN_HIDE_LAB_JENNY"]))
 check("KESSLER's desk: STAR PIECES", E.has_item(f"{OUT}/m7.ss", ITEM_STAR_PIECE))
 E.run([f"loadstate {OUT}/m7.ss", "wait 30", f"shot {OUT}/lab_after.png"])
@@ -195,11 +214,11 @@ s = E.go(f"{OUT}/cam1.ss", cg, cn, 8, 16, f"{OUT}/cave.ss")
 check("CERULEAN CAVE's MEWTWO is out with no pages", not E.getflag(s, C["FLAG_HOENN_HIDE_MEWTWO"]))
 E.run([f"loadstate {s}", "wait 30", f"shot {OUT}/cave.png"])
 
-# a save that caught MEWTWO before 2.3: empty pod, KESSLER, JENNY
+# a save that caught MEWTWO before 2.3: KESSLER alone, JENNY
 s = E.poke(FRESH, f"{OUT}/o0.ss", flags_on=[C["FLAG_IS_KANTO_CHAMPION"], C["FLAG_HOENN_SAFE_OPEN"], C["FLAG_HOENN_CAUGHT_MEWTWO"]],
            flags_off=[C["FLAG_HOENN_MEWTWO_TRUSTS"]], vars_={V: 2})
-s = E.go(s, lg, ln, 12, 9, f"{OUT}/o1.ss")
-check("old save: the pod is empty", E.getflag(s, C["FLAG_HOENN_HIDE_ARMORED_MEWTWO"]))
+s = E.go(s, lg, ln, 12, 5, f"{OUT}/o1.ss")
+check("old save: no MEWTWO beside him", E.getflag(s, C["FLAG_HOENN_HIDE_ARMORED_MEWTWO"]))
 check("old save: its MEWTWO trusts you (it never wore the armor)", E.getflag(s, C["FLAG_HOENN_MEWTWO_TRUSTS"]))
 s = E.steps(s, f"{OUT}/o2.ss", ["UP", "UP", ("wait", 120)])
 t = E.talk(s, f"{OUT}/o3.ss", keys=["A"] * 6, wait=120)

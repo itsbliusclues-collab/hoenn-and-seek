@@ -175,6 +175,7 @@ bool32 HoennMewtwoDisobeys(u32 battler);
 void HoennMewtwoNoteBattle(void);
 void HoennMewtwoAfterBattleUpdate(void);
 bool16 HoennMewtwoInParty(void); // specialvar
+void HoennFlashObjectWhite(void); // special
 void HoennUpdateCruise(void);
 u16 HoennSilverStarterSpecies(void);
 u16 HoennSilverStarterForScript(void); // specialvar

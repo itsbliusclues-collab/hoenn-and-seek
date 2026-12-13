@@ -1955,7 +1955,7 @@ HoennSeek_Text_JournalArmorLabStep5::
 	.string "BLAINE and FUJI made MEWTWO from\nMEW's DNA. ROCKET has kept it in\larmor under CINNABAR since the\lMANSION burned. Break the armor.$"
 
 HoennSeek_Text_JournalArmorLabStep6::
-	.string "You beat ROCKET's chief scientist,\nKESSLER, and he woke MEWTWO. Beat\lit to break its armor.$"
+	.string "You beat ROCKET's chief scientist,\nKESSLER, and he sent MEWTWO at\lyou. Beat it to break its armor.$"
 
 HoennSeek_Text_JournalMewtwoTrustHint::
 	.string "MEWTWO won't obey?$"
