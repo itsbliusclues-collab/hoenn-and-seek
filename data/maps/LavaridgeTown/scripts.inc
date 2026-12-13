@@ -247,6 +247,7 @@ LavaridgeTown_EventScript_EggWoman::
 	end
 
 LavaridgeTown_EventScript_ReceivedEgg::
+	call HoennSeek_EventScript_EggWomanSecond @ 2.3 H51
 	msgbox LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare, MSGBOX_DEFAULT
 	release
 	end

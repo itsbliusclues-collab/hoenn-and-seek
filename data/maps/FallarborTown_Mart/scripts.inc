@@ -28,6 +28,7 @@ FallarborTown_Mart_Pokemart:
 	pokemartlistend
 
 FallarborTown_Mart_EventScript_Woman::
+	call HoennSeek_EventScript_MartFlour @ 2.3 H53
 	msgbox FallarborTown_Mart_Text_DecidingSkittyEvolve, MSGBOX_NPC
 	end
 

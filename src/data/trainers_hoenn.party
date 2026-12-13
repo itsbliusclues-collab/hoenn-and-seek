@@ -8410,3 +8410,68 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Ice Punch
 - Bullet Punch
 
+=== TRAINER_MIGUEL_2 ===
+Name: BLAISE
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Torkoal @ Charcoal
+Level: 52
+Nature: Bold
+Ability: Drought
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Lava Plume
+- Stealth Rock
+- Yawn
+- Rapid Spin
+
+Ninetales @ Heat Rock
+Level: 52
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Extrasensory
+
+Magcargo @ Leftovers
+Level: 52
+Nature: Bold
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Lava Plume
+- Ancient Power
+- Recover
+- Earth Power
+
+Houndoom @ Expert Belt
+Level: 53
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Camerupt @ Quick Claw
+Level: 53
+Nature: Quiet
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Eruption
+- Earth Power
+- Rock Slide
+- Yawn
+
+Arcanine @ Sitrus Berry
+Level: 55
+Nature: Adamant
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Flare Blitz
+- Extreme Speed
+- Crunch
+- Close Combat
+

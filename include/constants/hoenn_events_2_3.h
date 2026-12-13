@@ -632,4 +632,37 @@
 #define FLAG_HOENN_TRIP_DONE            (HOENN_23_HOENN_FLAGS + 0x6D) // HARD STONE and SMOOTH ROCK given
 #define FLAG_HOENN_HIDE_TRIP_STUDENT    (HOENN_23_HOENN_FLAGS + 0x6E)
 
+// H50, FLANNERY's grandfather (Hoenn line 9): LAVARIDGE's old leader comes home
+// to the GYM. FLANNERY spars with you on three days (GYM weekdays), then he
+// battles her (you watch) and then you (TRAINER_MIGUEL_2, "BLAISE").
+#define VAR_HOENN_STORY_GRANDPA         (HOENN_23_HOENN_VARS + 0x0C)
+#define HOENN_GRANDPA_ASKED             1 // FLANNERY asked; spars won = state - 1
+#define HOENN_GRANDPA_READY             4 // three spars won: talk to him
+#define HOENN_GRANDPA_WATCHED           5 // you watched their battle; his battle is next
+#define HOENN_GRANDPA_DONE              6 // you beat him: TM118 and CHARCOAL given
+#define FLAG_HOENN_DAILY_GRANDPA_SPAR   (HOENN_23_HOENN_DAILY + 0x02) // sparred with FLANNERY today
+#define FLAG_HOENN_HIDE_GRANDPA         (HOENN_23_HOENN_FLAGS + 0x6F) // he's in the GYM once you have FLANNERY's BADGE
+
+// H51, the egg lady's second egg (Hoenn line 9): after the WYNAUT egg she
+// tells you about a CHANSEY's egg; the next day it's yours.
+#define FLAG_HOENN_EGG2_TOLD            (HOENN_23_HOENN_FLAGS + 0x70)
+#define FLAG_HOENN_EGG2_GIVEN           (HOENN_23_HOENN_FLAGS + 0x71) // HAPPINY egg, OVAL STONE, DESTINY KNOT
+#define FLAG_HOENN_DAILY_EGG2           (HOENN_23_HOENN_DAILY + 0x03) // she told you today (the egg comes tomorrow)
+
+// H52, the pearl and the SPOINK (Hoenn line 9): a SPOINK on JAGGED PASS lost
+// its pearl to a GRUMPIG soaking in LAVARIDGE's hot spring.
+#define FLAG_HOENN_SPOINK_TOLD          (HOENN_23_HOENN_FLAGS + 0x72) // you met the fading SPOINK
+#define FLAG_HOENN_SPOINK_PEARL         (HOENN_23_HOENN_FLAGS + 0x73) // you beat the GRUMPIG for the pearl
+#define FLAG_HOENN_SPOINK_DONE          (HOENN_23_HOENN_FLAGS + 0x74) // the pearl is back: SHELL BELL; the SPOINK moved to the hot spring
+#define FLAG_HOENN_HIDE_PASS_SPOINK     (HOENN_23_HOENN_FLAGS + 0x75)
+#define FLAG_HOENN_HIDE_SPRING_GRUMPIG  (HOENN_23_HOENN_FLAGS + 0x76)
+#define FLAG_HOENN_HIDE_SPRING_SPOINK   (HOENN_23_HOENN_FLAGS + 0x77)
+
+// H53, the LAVA COOKIE stand (Hoenn line 9): MT. CHIMNEY's cookie seller is
+// out of flour; FALLARBOR's MART has some. Then a box of cookies every week.
+#define FLAG_HOENN_COOKIE_TOLD          (HOENN_23_HOENN_FLAGS + 0x78)
+#define FLAG_HOENN_COOKIE_FLOUR         (HOENN_23_HOENN_FLAGS + 0x79) // you're carrying the flour
+#define FLAG_HOENN_COOKIE_DONE          (HOENN_23_HOENN_FLAGS + 0x7A) // flour delivered: she sells again
+#define FLAG_HOENN_WEEKLY_COOKIES       (HOENN_23_HOENN_WEEKLY + 0x04) // this week's box is taken
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
