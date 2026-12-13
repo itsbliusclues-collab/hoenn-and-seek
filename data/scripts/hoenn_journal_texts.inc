@@ -2143,6 +2143,30 @@ HoennSeek_Text_JournalCozmoMoonStep3::
 HoennSeek_Text_JournalCozmoMoonStep4::
 	.string "COZMO saw the dance and went home\nto FALLARBOR to build something.$"
 
+HoennSeek_Text_JournalBmKantoHint::
+	.string "Friends in KANTO?$"
+
+HoennSeek_Text_JournalBmKantoTitle::
+	.string "BRENDAN & MAY away$"
+
+HoennSeek_Text_JournalBmKantoRumor::
+	.string "On weekends, two trainers from\nHOENN train in KANTO: a girl at\lthe CERULEAN CAPE and a boy at\lSAFFRON's DOJO.$"
+
+HoennSeek_Text_JournalBmKantoFoundText::
+	.string "You teamed up with MAY at the\nCERULEAN CAPE and BRENDAN at\lSAFFRON's DOJO. MAY gave you a\lDESTINY KNOT.$"
+
+HoennSeek_Text_JournalBmKantoStep1::
+	.string "MAY trains at the CERULEAN CAPE on\nweekends. She wants a partner for\la double battle.$"
+
+HoennSeek_Text_JournalBmKantoStep2::
+	.string "BRENDAN trains at SAFFRON's DOJO\non weekends. He wants a partner\lfor a double battle too.$"
+
+HoennSeek_Text_JournalBmKantoStep3::
+	.string "You and MAY won at the\nCERULEAN CAPE.$"
+
+HoennSeek_Text_JournalBmKantoStep4::
+	.string "You and BRENDAN won at\nSAFFRON's DOJO.$"
+
 HoennSeek_Text_JournalMudkipPondHint::
 	.string "A pond at dawn?$"
 

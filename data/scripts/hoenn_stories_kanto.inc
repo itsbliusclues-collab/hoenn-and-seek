@@ -6576,3 +6576,230 @@ HoennSeek_Text_CozmoSquareAfter:
 @ (which replaces every HoennSeek_EventScript_PeoplesPet object) leaves it alone.
 HoennSeek_EventScript_StoryMon::
 	goto HoennSeek_EventScript_TrainerFollower
+
+@ ---- K30: BRENDAN & MAY in KANTO -----------------------------------------
+@ Weekends, once BIRCH gave you their numbers (src/hoenn_stories.c shows them):
+@ MAY at the CERULEAN CAPE, BRENDAN at SAFFRON's DOJO, each with two locals who
+@ want a double battle. You're the partner: pick three POKéMON, tag battle.
+@ MAY gives the DESTINY KNOT; each leaves KANTO after their battle.
+
+HoennSeek_EventScript_TagMay::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_TAG_MAY_WON, HoennSeek_EventScript_TagMayKnot
+	goto_if_set FLAG_HOENN_TAG_MET_MAY, HoennSeek_EventScript_TagMayAsk
+	setflag FLAG_HOENN_TAG_MET_MAY
+	msgbox HoennSeek_Text_TagMayIntro, MSGBOX_DEFAULT
+HoennSeek_EventScript_TagMayAsk:
+	msgbox HoennSeek_Text_TagMayAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TagMayLater
+	msgbox HoennSeek_Text_TagChoose, MSGBOX_DEFAULT
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	waitstate
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_TagMayBattle
+	special LoadPlayerParty
+HoennSeek_EventScript_TagMayLater:
+	msgbox HoennSeek_Text_TagMayLater, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_TagMayBattle:
+	multi_2_vs_2 TRAINER_CRISTIN_2, HoennSeek_Text_TagReidDefeat, TRAINER_CRISTIN_3, HoennSeek_Text_TagTessaDefeat, PARTNER_MAY_KANTO
+	switch VAR_RESULT
+	case B_OUTCOME_WON, HoennSeek_EventScript_TagMayWon
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+
+HoennSeek_EventScript_TagMayWon:
+	setflag FLAG_HOENN_TAG_MAY_WON
+	msgbox HoennSeek_Text_TagMayWon, MSGBOX_DEFAULT
+HoennSeek_EventScript_TagMayKnot:
+	msgbox HoennSeek_Text_TagMayKnot, MSGBOX_DEFAULT
+	giveitem ITEM_DESTINY_KNOT
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	setflag FLAG_HOENN_TAG_KNOT
+	goto_if_set FLAG_HOENN_TAG_BRENDAN_WON, HoennSeek_EventScript_TagMayBye
+	msgbox HoennSeek_Text_TagMayBrendan, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_TagMayLeave
+HoennSeek_EventScript_TagMayBye:
+	msgbox HoennSeek_Text_TagMayBye, MSGBOX_DEFAULT
+HoennSeek_EventScript_TagMayLeave:
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_TAG_MAY
+	removeobject LOCALID_HOENN_TAG_REID
+	removeobject LOCALID_HOENN_TAG_TESSA
+	setflag FLAG_HOENN_HIDE_TAG_CAPE
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_EventScript_TagCapePair::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_TagCapePair, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_TagBrendan::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_TAG_MET_BRENDAN, HoennSeek_EventScript_TagBrendanAsk
+	setflag FLAG_HOENN_TAG_MET_BRENDAN
+	msgbox HoennSeek_Text_TagBrendanIntro, MSGBOX_DEFAULT
+HoennSeek_EventScript_TagBrendanAsk:
+	msgbox HoennSeek_Text_TagBrendanAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TagBrendanLater
+	msgbox HoennSeek_Text_TagChoose, MSGBOX_DEFAULT
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	waitstate
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_TagBrendanBattle
+	special LoadPlayerParty
+HoennSeek_EventScript_TagBrendanLater:
+	msgbox HoennSeek_Text_TagBrendanLater, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_TagBrendanBattle:
+	multi_2_vs_2 TRAINER_DYLAN_2, HoennSeek_Text_TagKojiDefeat, TRAINER_DYLAN_3, HoennSeek_Text_TagMikaDefeat, PARTNER_BRENDAN_KANTO
+	switch VAR_RESULT
+	case B_OUTCOME_WON, HoennSeek_EventScript_TagBrendanWon
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+
+HoennSeek_EventScript_TagBrendanWon:
+	setflag FLAG_HOENN_TAG_BRENDAN_WON
+	msgbox HoennSeek_Text_TagBrendanWon, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_TAG_KNOT, HoennSeek_EventScript_TagBrendanBye
+	msgbox HoennSeek_Text_TagBrendanMay, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_TagBrendanLeave
+HoennSeek_EventScript_TagBrendanBye:
+	msgbox HoennSeek_Text_TagBrendanBye, MSGBOX_DEFAULT
+HoennSeek_EventScript_TagBrendanLeave:
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_TAG_BRENDAN
+	removeobject LOCALID_HOENN_TAG_KOJI
+	removeobject LOCALID_HOENN_TAG_MIKA
+	setflag FLAG_HOENN_HIDE_TAG_DOJO
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_EventScript_TagDojoPair::
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_TagDojoPair, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_TagMayIntro:
+	.string "MAY: {PLAYER}! Fancy meeting you\n"
+	.string "all the way out in KANTO!\p"
+	.string "BRENDAN and I train here on\n"
+	.string "weekends. He's at SAFFRON's DOJO.\p"
+	.string "Everyone says RED is up on\n"
+	.string "MT. SILVER. But nobody's ever\l"
+	.string "seen him come down.\p"
+	.string "If he ever does, I want to be\n"
+	.string "ready for him.$"
+
+HoennSeek_Text_TagMayAsk:
+	.string "MAY: These two challenged me to a\n"
+	.string "double battle, but I'm on my own.\p"
+	.string "Will you be my partner?$"
+
+HoennSeek_Text_TagChoose:
+	.string "Great! Pick three POKéMON.$"
+
+HoennSeek_Text_TagMayLater:
+	.string "MAY: Okay! I'll be here all\n"
+	.string "weekend, so come back anytime.$"
+
+HoennSeek_Text_TagReidDefeat:
+	.string "REID: We train on this cape every\n"
+	.string "weekend, and we still lost!$"
+
+HoennSeek_Text_TagTessaDefeat:
+	.string "TESSA: You two fight like you've\n"
+	.string "been partners for years.$"
+
+HoennSeek_Text_TagMayWon:
+	.string "MAY: We did it! You're a great\n"
+	.string "partner, {PLAYER}.$"
+
+HoennSeek_Text_TagMayKnot:
+	.string "MAY: Here, take this. It's a\n"
+	.string "DESTINY KNOT.\p"
+	.string "It ties two POKéMON together.\n"
+	.string "Kind of like a good team!$"
+
+HoennSeek_Text_TagMayBrendan:
+	.string "MAY: Go and see BRENDAN at the\n"
+	.string "DOJO. He could use a partner too.\p"
+	.string "I'm off to train somewhere new.\n"
+	.string "See you around, {PLAYER}!$"
+
+HoennSeek_Text_TagMayBye:
+	.string "MAY: BRENDAN told me you helped\n"
+	.string "him at the DOJO too.\p"
+	.string "I'm off to train somewhere new.\n"
+	.string "See you around, {PLAYER}!$"
+
+HoennSeek_Text_TagCapePair:
+	.string "We challenged MAY to a double\n"
+	.string "battle. She's looking for a partner.$"
+
+HoennSeek_Text_TagBrendanIntro:
+	.string "BRENDAN: {PLAYER}? You're in KANTO\n"
+	.string "too? MAY dragged me here to train.\l"
+	.string "She's out at the CERULEAN CAPE.\p"
+	.string "Dad calls every week to ask if\n"
+	.string "I've eaten. Every single week!\p"
+	.string "Then NORMAN gets on the line and\n"
+	.string "asks how my training is going.\p"
+	.string "…I did skip lunch today, though.$"
+
+HoennSeek_Text_TagBrendanAsk:
+	.string "BRENDAN: These two from the DOJO\n"
+	.string "want a double battle. You in?$"
+
+HoennSeek_Text_TagBrendanLater:
+	.string "BRENDAN: No rush.\n"
+	.string "I'm here all weekend.$"
+
+HoennSeek_Text_TagKojiDefeat:
+	.string "KOJI: Our master is going to\n"
+	.string "hear about this!$"
+
+HoennSeek_Text_TagMikaDefeat:
+	.string "MIKA: Your timing was perfect.\n"
+	.string "We have a lot to learn.$"
+
+HoennSeek_Text_TagBrendanWon:
+	.string "BRENDAN: Ha! We make a good team,\n"
+	.string "{PLAYER}.$"
+
+HoennSeek_Text_TagBrendanMay:
+	.string "BRENDAN: Go and see MAY at the\n"
+	.string "CERULEAN CAPE. She's got something\l"
+	.string "for you.\p"
+	.string "I'm going to find some lunch.\n"
+	.string "Dad would be proud.$"
+
+HoennSeek_Text_TagBrendanBye:
+	.string "BRENDAN: MAY said you beat the\n"
+	.string "cape's best pair with her too.\p"
+	.string "I'm going to find some lunch.\n"
+	.string "Dad would be proud.$"
+
+HoennSeek_Text_TagDojoPair:
+	.string "We're from the DOJO. We want a\n"
+	.string "double battle with BRENDAN, but\l"
+	.string "he needs a partner first.$"

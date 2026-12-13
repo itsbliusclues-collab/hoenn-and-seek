@@ -407,6 +407,15 @@
 #define FLAG_HOENN_HIDE_COZMO_CAVE      (HOENN_23_KANTO_FLAGS + 0xA8) // COZMO lost in the cave (TRIP set, not HOME)
 #define FLAG_HOENN_HIDE_COZMO_SQUARE    (HOENN_23_KANTO_FLAGS + 0xA9) // COZMO by the CLEFAIRY ring (while LEADING)
 #define FLAG_HOENN_COZMO_LEADING        (HOENN_23_KANTO_FLAGS + 0xAA) // you led him out to the square; he waits there for the dance
+
+// K30: BRENDAN & MAY in KANTO (weekends, once BIRCH gave you their numbers).
+#define FLAG_HOENN_TAG_MET_MAY          (HOENN_23_KANTO_FLAGS + 0xAB) // MAY told you about RED (her intro, once)
+#define FLAG_HOENN_TAG_MAY_WON          (HOENN_23_KANTO_FLAGS + 0xAC) // won the tag battle with MAY at the CERULEAN CAPE (DESTINY KNOT)
+#define FLAG_HOENN_TAG_BRENDAN_WON      (HOENN_23_KANTO_FLAGS + 0xAD) // won the tag battle with BRENDAN at SAFFRON's DOJO
+#define FLAG_HOENN_HIDE_TAG_CAPE        (HOENN_23_KANTO_FLAGS + 0xAE) // MAY and her two challengers at the cape
+#define FLAG_HOENN_HIDE_TAG_DOJO        (HOENN_23_KANTO_FLAGS + 0xAF) // BRENDAN and his two challengers at the DOJO
+#define FLAG_HOENN_TAG_KNOT             (HOENN_23_KANTO_FLAGS + 0xB0) // MAY gave you the DESTINY KNOT (she leaves the cape)
+#define FLAG_HOENN_TAG_MET_BRENDAN      (HOENN_23_KANTO_FLAGS + 0xB1) // BRENDAN told you about his dad and NORMAN (his intro, once)
 #define HOENN_BET_WATTSON_SAID 10 // WATTSON said his part once; his own talk (rematch) comes back
 
 // ==== Hoenn stories ======================================================

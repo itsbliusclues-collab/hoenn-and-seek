@@ -934,6 +934,17 @@
        {"if": [{"flag": "FLAG_HOENN_COZMO_LEADING"}], "text": "COZMO is waiting by the CLEFAIRY's ring for the dance."},
        {"if": [{"flag": "FLAG_HOENN_COZMO_HOME"}], "text": "COZMO saw the dance and went home to FALLARBOR to build something."}
      ]},
+    {"key": "BM_KANTO", "page": "kanto", "hint": "Friends in KANTO?", "title": "BRENDAN & MAY away",
+     "rumor": "On weekends, two trainers from HOENN train in KANTO: a girl at the CERULEAN CAPE and a boy at SAFFRON's DOJO.",
+     "found_text": "You teamed up with MAY at the CERULEAN CAPE and BRENDAN at SAFFRON's DOJO. MAY gave you a DESTINY KNOT.",
+     "found": [{"flag": "FLAG_HOENN_TAG_KNOT"}, {"flag": "FLAG_HOENN_TAG_BRENDAN_WON"}],
+     "heard": {"if": [{"flag": "FLAG_HOENN_TAG_MET_MAY"}, {"flag": "FLAG_HOENN_TAG_MET_BRENDAN"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_TAG_MET_MAY"}], "text": "MAY trains at the CERULEAN CAPE on weekends. She wants a partner for a double battle."},
+       {"if": [{"flag": "FLAG_HOENN_TAG_MET_BRENDAN"}], "text": "BRENDAN trains at SAFFRON's DOJO on weekends. He wants a partner for a double battle too."},
+       {"if": [{"flag": "FLAG_HOENN_TAG_MAY_WON"}], "text": "You and MAY won at the CERULEAN CAPE."},
+       {"if": [{"flag": "FLAG_HOENN_TAG_BRENDAN_WON"}], "text": "You and BRENDAN won at SAFFRON's DOJO."}
+     ]},
     {"key": "MUDKIP_POND", "page": "hoenn", "hint": "A pond at dawn?", "title": "The MUDKIP pond",
      "rumor": "Every morning, a SWAMPERT brings two MUDKIP to a pond on ROUTE 102 to practice. When they all dive, rain is coming.",
      "found_text": "A SWAMPERT teaching its MUDKIP to dive. The rain came right after, just like they said.",

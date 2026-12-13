@@ -4841,3 +4841,174 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Rollout
 - Defense Curl
 - Charm
+
+=== TRAINER_CRISTIN_2 ===
+Name: REID
+Class: Cooltrainer Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Gyarados @ Leftovers
+Level: 50
+Ability: Intimidate
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
+
+Nidoking @ Life Orb
+Level: 49
+Ability: Sheer Force
+Nature: Modest
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Wave
+- Ice Beam
+- Thunderbolt
+
+Jolteon
+Level: 49
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Volt Switch
+- Hyper Voice
+
+=== TRAINER_CRISTIN_3 ===
+Name: TESSA
+Class: Cooltrainer Hns
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Starmie @ Life Orb
+Level: 50
+Ability: Analytic
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Ice Beam
+
+Clefable @ Leftovers
+Level: 49
+Ability: Magic Guard
+Nature: Calm
+EVs: 252 HP / 4 Def / 252 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Flamethrower
+- Follow Me
+- Moonlight
+
+Lapras
+Level: 49
+Ability: Water Absorb
+Nature: Modest
+EVs: 252 HP / 252 SpA / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Freeze-Dry
+- Thunderbolt
+- Ice Shard
+
+=== TRAINER_DYLAN_2 ===
+Name: KOJI
+Class: Black Belt Hns
+Pic: Black Belt
+Gender: Male
+Music: Hg Boy 1
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Machamp @ Sitrus Berry
+Level: 50
+Ability: No Guard
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Knock Off
+- Stone Edge
+- Bullet Punch
+
+Hitmontop @ Leftovers
+Level: 49
+Ability: Intimidate
+Nature: Impish
+EVs: 252 HP / 4 Atk / 252 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Close Combat
+- Sucker Punch
+- Rapid Spin
+
+Poliwrath
+Level: 49
+Ability: Water Absorb
+Nature: Adamant
+EVs: 252 HP / 252 Atk / 4 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Close Combat
+- Ice Punch
+- Bulk Up
+
+=== TRAINER_DYLAN_3 ===
+Name: MIKA
+Class: Battle Girl
+Pic: Battle Girl
+Gender: Female
+Music: Hg Girl 1
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Lucario @ Life Orb
+Level: 50
+Ability: Inner Focus
+Nature: Timid
+EVs: 252 SpA / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Vacuum Wave
+
+Medicham @ Choice Band
+Level: 49
+Ability: Pure Power
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Hitmonlee
+Level: 49
+Ability: Reckless
+Nature: Jolly
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Knock Off
+- Stone Edge
+- Mach Punch

@@ -30,6 +30,8 @@
 // Kanto line 4j: K21 the CYCLING ROAD gang.
 // Kanto line 4k: K16 the song of JIGGLYPUFF.
 // Kanto line 5 (CINNABAR): K3 BLAINE's lost quiz, K4 bricks for CINNABAR.
+// Kanto line 6 (cross-region): K28 the blackout bet, K26 BILL & LANETTE, K27 the
+// fan club feud, K29 COZMO in MT. MOON, K30 BRENDAN & MAY in KANTO.
 #include "global.h"
 #include "battle.h"
 #include "battle_setup.h"
@@ -103,6 +105,10 @@
 #define HOENN_STORY_TRAINER_LAB_1         TRAINER_DALTON_3   // K5: the CINNABAR lab's scientists
 #define HOENN_STORY_TRAINER_LAB_2         TRAINER_DALTON_4
 #define HOENN_STORY_TRAINER_LAB_ADMIN     TRAINER_DALTON_5   // K5: ARIANA
+#define HOENN_STORY_TRAINER_CAPE_1        TRAINER_CRISTIN_2  // K30: REID and TESSA at the CERULEAN CAPE
+#define HOENN_STORY_TRAINER_CAPE_2        TRAINER_CRISTIN_3
+#define HOENN_STORY_TRAINER_TAG_DOJO_1    TRAINER_DYLAN_2    // K30: KOJI and MIKA at SAFFRON's DOJO
+#define HOENN_STORY_TRAINER_TAG_DOJO_2    TRAINER_DYLAN_3
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -139,6 +145,10 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_LAB_1,           // K5
     HOENN_STORY_TRAINER_LAB_2,
     HOENN_STORY_TRAINER_LAB_ADMIN,
+    HOENN_STORY_TRAINER_CAPE_1,          // K30
+    HOENN_STORY_TRAINER_CAPE_2,
+    HOENN_STORY_TRAINER_TAG_DOJO_1,
+    HOENN_STORY_TRAINER_TAG_DOJO_2,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -192,16 +202,22 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species)
 // A story partner's Pokémon (K17's youngest brother): the progress ace minus
 // the gap his party file gives below its strongest (his EEVEE, Lv 50). ROBIN's
 // grow with training instead (above).
+// K30's BRENDAN and MAY: their ace (Lv 52 in the file) at your progress ace,
+// no gap: they're as strong as you.
 #define PARTNER_EEVEE_ACE_IN_FILE 50
+#define PARTNER_BM_ACE_IN_FILE    52
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
 {
     s32 scaled;
 
     if (partnerId == PARTNER_ROBIN_BOY || partnerId == PARTNER_ROBIN_GIRL)
         return level + RobinLevelBonus();
-    if (partnerId != PARTNER_EEVEE_BROTHER)
+    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO)
+        scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - (PARTNER_BM_ACE_IN_FILE - (s32)level);
+    else if (partnerId == PARTNER_EEVEE_BROTHER)
+        scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 2 - (PARTNER_EEVEE_ACE_IN_FILE - (s32)level);
+    else
         return level;
-    scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 2 - (PARTNER_EEVEE_ACE_IN_FILE - (s32)level);
     if (scaled < (s32)level)
         scaled = level;
     if (scaled > MAX_LEVEL)
@@ -473,6 +489,16 @@ static void UpdateBricks(void)
 
         FlagSetTo(FLAG_HOENN_HIDE_COZMO_CAVE, !away || FlagGet(FLAG_HOENN_COZMO_LEADING));
         FlagSetTo(FLAG_HOENN_HIDE_COZMO_SQUARE, !away || !FlagGet(FLAG_HOENN_COZMO_LEADING));
+    }
+    // K30: BRENDAN and MAY train in KANTO on weekends once BIRCH has given you
+    // their numbers (FLAG_HOENN_BM_PHONE), until you've won the tag battle with
+    // each (MAY stays until she has given you the DESTINY KNOT). (The plan's "before WALLACE" is dropped so the story can't be missed.)
+    {
+        u8 weekday = GetDayOfWeek();
+        bool32 here = FlagGet(FLAG_HOENN_BM_PHONE) && (weekday == WEEKDAY_SAT || weekday == WEEKDAY_SUN);
+
+        FlagSetTo(FLAG_HOENN_HIDE_TAG_CAPE, !here || FlagGet(FLAG_HOENN_TAG_KNOT));
+        FlagSetTo(FLAG_HOENN_HIDE_TAG_DOJO, !here || FlagGet(FLAG_HOENN_TAG_BRENDAN_WON));
     }
     // HnS's own BLAINE (on the island after the 16th badge until you talk to him)
     // moves to the FIGHTING DOJO once he's at the stairs, so there's one BLAINE.

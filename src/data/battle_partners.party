@@ -281,3 +281,87 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Poison Sting
 - Bite
 - Fury Swipes
+
+=== PARTNER_BRENDAN_KANTO ===
+Name: BRENDAN
+Class: Rival
+Pic: Brendan
+Gender: Male
+Music: Male
+Back Pic: Brendan
+AI: Smart Trainer
+
+Sceptile @ Life Orb
+Ability: Overgrow
+Level: 52
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Protect
+
+Manectric @ Focus Sash
+Ability: Lightning Rod
+Level: 50
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flamethrower
+- Snarl
+- Protect
+
+Absol @ Choice Band
+Ability: Super Luck
+Level: 50
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Slash
+- Psycho Cut
+- Stone Edge
+- Sucker Punch
+
+=== PARTNER_MAY_KANTO ===
+Name: MAY
+Class: Rival
+Pic: May
+Gender: Female
+Music: Female
+Back Pic: May
+AI: Smart Trainer
+
+Blaziken @ Life Orb
+Ability: Speed Boost
+Level: 52
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
+
+Glaceon @ Choice Specs
+Ability: Ice Body
+Level: 50
+Nature: Modest
+EVs: 128 HP / 252 SpA
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Ice Beam
+- Shadow Ball
+- Hyper Voice
+
+Blastoise @ Lum Berry
+Ability: Torrent
+Level: 50
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shell Smash
+- Hydro Pump
+- Ice Beam
+- Dark Pulse

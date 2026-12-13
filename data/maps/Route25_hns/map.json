@@ -298,6 +298,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_StoryMon",
       "flag": "FLAG_HOENN_HIDE_SEA_DRAGONITE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_TAG_MAY",
+      "graphics_id": "OBJ_EVENT_GFX_RIVAL_MAY_NORMAL",
+      "x": 97,
+      "y": 13,
+      "elevation": 3,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "script": "HoennSeek_EventScript_TagMay",
+      "flag": "FLAG_HOENN_HIDE_TAG_CAPE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_TAG_REID",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M_HNS",
+      "x": 100,
+      "y": 13,
+      "elevation": 3,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "script": "HoennSeek_EventScript_TagCapePair",
+      "flag": "FLAG_HOENN_HIDE_TAG_CAPE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_TAG_TESSA",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_F_HNS",
+      "x": 100,
+      "y": 14,
+      "elevation": 3,
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "script": "HoennSeek_EventScript_TagCapePair",
+      "flag": "FLAG_HOENN_HIDE_TAG_CAPE"
     }
   ],
   "warp_events": [
