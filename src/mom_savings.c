@@ -40,8 +40,9 @@ extern const u8 EventScript_MomGiftCall_Mix[];
 // 2.1.3 capped her at one gift a day and berries once a week, because late-game prize
 // money had her calling after nearly every battle. Brock preferred fewer, bigger
 // purchases to a hard cap, so every threshold below is multiplied by MOM_BULK_FACTOR (15),
-// and berries come once per 34,500 saved from battles. Thresholds above her savings cap
-// (the MASTER BALL's 1,500,000) become the cap, so she still buys it once she's full.
+// and berries come once per 34,500 saved from battles. Her last two gifts have their own
+// lower thresholds (Mom_GiftThreshold): 300,000 for the SNORLAX DOLL, 500,000 for the
+// MASTER BALLS.
 //
 // What she buys (Bryan, Dec 14) is a recipe from src/hoenn_rewards.c, not 15 of one item:
 // mixes of things you use up, and only as many held items as a party can use. The cost
@@ -205,10 +206,28 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
     return FALSE;
 }
 
-// The savings Mom waits for before buying gift i: 15x HnS's, capped at what she can hold.
+// The savings Mom waits for before buying gift i: 15x HnS's, capped at what she can hold,
+// except her last two (Bryan, Dec 14). At 15x they needed 750,000 and 999,999 saved at
+// once, which battle deposits (a quarter of the prize) never reach; now they're end-game
+// goals a player gets to by depositing some winnings.
+#if IS_HNS
+static const u32 sMomLateThresholds[][2] = {
+    {DECOR_SNORLAX_DOLL, 300000},
+    {ITEM_MASTER_BALL,   500000},
+};
+#endif
+
 static u32 Mom_GiftThreshold(u32 i)
 {
     u32 threshold = sMomGifts_Sequential[i].threshold * MOM_BULK_FACTOR;
+
+#if IS_HNS
+    for (u32 k = 0; k < ARRAY_COUNT(sMomLateThresholds); k++)
+    {
+        if (sMomGifts_Sequential[i].itemId == sMomLateThresholds[k][0])
+            return sMomLateThresholds[k][1];
+    }
+#endif
     return min(threshold, (u32)MOM_MAX_MONEY);
 }
 

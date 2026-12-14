@@ -70,10 +70,15 @@ if "mom" in PARTS:
   check(gifts & 1 and money < 13499, f"gift 0 bought, savings {money}")
   check(any("SUPER POTION" in t for t in call), "her call lists what she bought")
 
-  # B: the MASTER BALLS at her cap: 3
-  st, call = battle_and_call("mb", 999998, 0x1FF)
-  check(pc_items(st).get(I["ITEM_MASTER_BALL"], 0) == 3, "3 MASTER BALLS")
-  check(mom(st)[0] == 999999 - 150000, f"MASTER BALLS cost 150,000 (savings {mom(st)[0]})")
+  # B: the MASTER BALLS at 500,000: 3
+  st, call = battle_and_call("mb", 499999, 0x1FF)
+  check(pc_items(st).get(I["ITEM_MASTER_BALL"], 0) == 3, "3 MASTER BALLS at 500,000 saved")
+  check(350000 <= mom(st)[0] < 360000, f"MASTER BALLS cost 150,000 (savings {mom(st)[0]})")
+  # the SNORLAX DOLL at 300,000, and not a step before
+  st, call = battle_and_call("doll", 299999, 0xFF)
+  check(mom(st)[1] & 0x100 and any("SNORLAX" in t for t in call), f"SNORLAX DOLL at 300,000 saved ({call})")
+  st, call = battle_and_call("nodoll", 290000, 0xFF)
+  check(not mom(st)[1] & 0x100, "no SNORLAX DOLL below 300,000")
 
   # C: the berry run: 75 in a mix
   st, call = battle_and_call("ber", 500000, 0x3FF, berry_saved=34499)

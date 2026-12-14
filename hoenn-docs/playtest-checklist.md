@@ -1512,5 +1512,5 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## Mom's mixed gifts and the TM swap (Dec 14, Bryan)
 - [ ] Mom's calls over a real playthrough: each gift is a mix she lists in the call (medicines, repels, the SILK SCARF and two other type items, 6 stones, 2 LEFTOVERS, the 3 CHOICE items, 3 MASTER BALLS; BERRIES 75 in a mix). The list reads well in the phone window, and the items are in the PC.
 - [ ] With a full PC, her call says some went in your BAG and they're there. (Emulator-tested with a poked PC.)
-- [ ] The two dolls still come as before.
+- [ ] The two dolls still come as before. The SNORLAX DOLL now comes at 300,000 saved and the MASTER BALLS at 500,000: reachable late game by depositing winnings?
 - [ ] A TM you already have, from a gift, an item ball or a hidden item: "You already have TMxx, so you got a PP UP instead!" and a PP UP in the BAG. With INFINITE TMs off you get the TM as before (not emulator-tested).
