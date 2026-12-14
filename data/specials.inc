@@ -970,3 +970,4 @@ gSpecials::
 	def_special HoennPortraitShow
 	def_special HoennForgeryWatch           @ H61
 	def_special HoennE4OpenHouse            @ H68
+	def_special Mom_BufferGiftList          @ Mom's mixed gifts (Dec 14)

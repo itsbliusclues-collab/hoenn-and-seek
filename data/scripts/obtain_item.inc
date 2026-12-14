@@ -5,6 +5,12 @@ Std_ObtainItem::
 #if RANDOMIZER_AVAILABLE
 	callnative ObtainItemRandomize_NativeCall
 #endif
+#if IS_HNS
+	callnative HoennSeek_SwapOwnedTm
+	.2byte ITEMID
+	.2byte AMOUNT
+	call_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_TmSwapNote
+#endif
 	copyvar VAR_0x8006, ITEMID
 	additem ITEMID, AMOUNT
 	copyvar VAR_0x8007, VAR_RESULT
@@ -157,6 +163,12 @@ Std_FindItem::
 	copyvar VAR_0x8006, ITEMID
 	copyvar VAR_0x8004, ITEMID
 #endif
+#if IS_HNS
+	callnative HoennSeek_SwapOwnedTm
+	.2byte ITEMID
+	.2byte AMOUNT
+	call_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_TmSwapNoteFound
+#endif
 	checkitemspace ITEMID, AMOUNT
 	copyvar VAR_0x8007, VAR_RESULT
 	bufferitemnameplural STR_VAR_2, ITEMID, AMOUNT
@@ -225,6 +237,12 @@ EventScript_HiddenItemScript::
 	goto_if_eq VAR_0x8005, 0, EventScript_TryPickUpHiddenCoins
 #if RANDOMIZER_AVAILABLE
 	callnative FindHiddenItemRandomize_NativeCall
+#endif
+#if IS_HNS
+	callnative HoennSeek_SwapOwnedTm
+	.2byte VAR_0x8005
+	.2byte VAR_0x8009
+	call_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_TmSwapNote
 #endif
 	copyvar VAR_0x8006, VAR_0x8005
 	additem VAR_0x8005, VAR_0x8009
@@ -383,3 +401,23 @@ EventScript_NoCaseForHiddenCoins::
 	setvar VAR_RESULT, 0
 	releaseall
 	end
+
+#if IS_HNS
+@ Hoenn & Seek (Dec 14, Bryan): with INFINITE TMs on, a TM you already have becomes a
+@ PP UP (HoennSeek_SwapOwnedTm, src/hoenn_rewards.c, puts the TM's name in STR_VAR_1).
+HoennSeek_EventScript_TmSwapNote::
+	msgbox HoennSeek_Text_TmSwapped, MSGBOX_DEFAULT
+	return
+
+@ An item ball: the swap also changes the item and count the find message reads.
+HoennSeek_EventScript_TmSwapNoteFound::
+	copyvar VAR_0x8006, ITEMID
+	copyvar VAR_0x8004, ITEMID
+	copyvar VAR_0x8005, AMOUNT
+	msgbox HoennSeek_Text_TmSwapped, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_TmSwapped:
+	.string "You already have {STR_VAR_1}, so\n"
+	.string "you got a PP UP instead!$"
+#endif

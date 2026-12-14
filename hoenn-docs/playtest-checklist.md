@@ -1508,3 +1508,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The CORSOLA reef: three visits on three days with a CORSOLA. Does "once a day" feel slow, or right for coral? Do the two CORSOLA under the rafts read well from the boardwalk and while surfing?
 - [ ] The open house: the LEAGUE is closed on SUNDAYS after WALLACE. Is that fine, or should the ELITE FOUR only come down on SUNDAY evenings instead?
 - [ ] The four at the table: does anyone block the way around the POKéMON CENTER (DRAKE sits at the bottom chair)?
+
+## Mom's mixed gifts and the TM swap (Dec 14, Bryan)
+- [ ] Mom's calls over a real playthrough: each gift is a mix she lists in the call (medicines, repels, the SILK SCARF and two other type items, 6 stones, 2 LEFTOVERS, the 3 CHOICE items, 3 MASTER BALLS; BERRIES 75 in a mix). The list reads well in the phone window, and the items are in the PC.
+- [ ] With a full PC, her call says some went in your BAG and they're there. (Emulator-tested with a poked PC.)
+- [ ] The two dolls still come as before.
+- [ ] A TM you already have, from a gift, an item ball or a hidden item: "You already have TMxx, so you got a PP UP instead!" and a PP UP in the BAG. With INFINITE TMs off you get the TM as before (not emulator-tested).
