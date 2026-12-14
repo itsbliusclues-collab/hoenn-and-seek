@@ -3514,3 +3514,72 @@ HoennSeek_Text_JournalPelipperPostStep2::
 HoennSeek_Text_JournalPelipperPostStep3::
 	.string "The letters were late. They're\nback at FORTREE's bird post.$"
 
+HoennSeek_Text_JournalPainterDragonsHint::
+	.string "Two gray dragons?$"
+
+HoennSeek_Text_JournalPainterDragonsTitle::
+	.string "Painter's dragons$"
+
+HoennSeek_Text_JournalPainterDragonsRumor::
+	.string "A painter in LILYCOVE's MUSEUM\ncan't finish his two dragons until\lsomeone tells him their colors.$"
+
+HoennSeek_Text_JournalPainterDragonsFoundText::
+	.string "I told the MUSEUM's painter the\ncolors of the ENIGMA shards: red\lfor LATIAS, blue for LATIOS. He\lfinished his dragons and gave me 2\lSTAR PIECES.$"
+
+HoennSeek_Text_JournalPainterDragonsStep1::
+	.string "The painter on the MUSEUM's 2F\nneeds the dragons' colors. The\lsailors say they rest near\lSOUTHERN ISLAND.$"
+
+HoennSeek_Text_JournalPartnerPortraitHint::
+	.string "A week on a wall?$"
+
+HoennSeek_Text_JournalPartnerPortraitTitle::
+	.string "Partner's portrait$"
+
+HoennSeek_Text_JournalPartnerPortraitRumor::
+	.string "The MUSEUM's painter paints\nTRAINERS' POKéMON once his dragons\lare done, and makes a poster\lof each.$"
+
+HoennSeek_Text_JournalPartnerPortraitFoundText::
+	.string "The MUSEUM's painter painted my\npartner. Its portrait hung for a\lweek, and he gave me a poster of\lit for my base. He'll paint\lanother any time.$"
+
+HoennSeek_Text_JournalPartnerPortraitStep1::
+	.string "The MUSEUM's painter will paint my\nlead POKéMON on 2F.$"
+
+HoennSeek_Text_JournalPartnerPortraitStep2::
+	.string "My partner's portrait hangs on the\nMUSEUM's 2F for a week. After\lthat, the painter has a poster\lfor me.$"
+
+HoennSeek_Text_JournalLotteryForgeryHint::
+	.string "Wet ink?$"
+
+HoennSeek_Text_JournalLotteryForgeryTitle::
+	.string "LOTTERY forgery$"
+
+HoennSeek_Text_JournalLotteryForgeryRumor::
+	.string "Someone cashes winning tickets at\nLILYCOVE's DEPT. STORE LOTTERY\lthat were never drawn.$"
+
+HoennSeek_Text_JournalLotteryForgeryFoundText::
+	.string "I watched the LOTTERY counter at\nthree times of day and caught\lLESTER cashing a fake ticket. The\lclerk gave me a PP MAX, and an\lextra ticket once a week.$"
+
+HoennSeek_Text_JournalLotteryForgeryStep1::
+	.string "The LOTTERY clerk wants me at her\ncounter at different times of day.\lWatched today:\l{STR_VAR_2}.$"
+
+HoennSeek_Text_JournalPyreVisitorHint::
+	.string "A lost grave?$"
+
+HoennSeek_Text_JournalPyreVisitorTitle::
+	.string "MT. PYRE's visitor$"
+
+HoennSeek_Text_JournalPyreVisitorRumor::
+	.string "An old woman from KANTO is\nsearching MT. PYRE for her\lGROWLITHE's grave.$"
+
+HoennSeek_Text_JournalPyreVisitorFoundText::
+	.string "The SOUL HOUSE's ledger led me to\nRUSTY's stone on MT. PYRE 2F. His\lold TRAINER gave me a CLEANSE TAG\land a SPELL TAG.$"
+
+HoennSeek_Text_JournalPyreVisitorStep1::
+	.string "The old woman on MT. PYRE 1F needs\nRUSTY's grave found. LAVENDER's\lSOUL HOUSE kept the records.$"
+
+HoennSeek_Text_JournalPyreVisitorStep2::
+	.string "RUSTY's stone is on MT. PYRE 2F,\nwith a bone carved on it.$"
+
+HoennSeek_Text_JournalPyreVisitorStep3::
+	.string "I found RUSTY's stone. His TRAINER\nis waiting on MT. PYRE 1F.$"
+

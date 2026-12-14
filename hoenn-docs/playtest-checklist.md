@@ -1487,3 +1487,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The CASTFORM test: SCIENTIST FARREN's three Pokémon are Lv 30, a gentle show. Too easy, or right for a demonstration?
 - [ ] The PELIPPER post: the woman's directions to the five houses clear enough? Is the "before 6 PM" limit tight enough to matter (FORTREE to LILYCOVE by Fly)?
 - [ ] The five letters' gossip lines: do they read right next to what they point at?
+
+## 2.3 stories, Hoenn line 11 (Dec 14; `2.3-stories/hoenn.md` H59–H62)
+- [ ] The painter's dragons: is SOUTHERN ISLAND a clear enough lead? Does telling him the colors feel earned once the ENIGMA shards are found?
+- [ ] The portrait: does the contest painting of your lead look right in each style? Is a week on the wall too long before the poster?
+- [ ] The LOTTERY watch: three times of day in one day (morning, afternoon, evening, night). Is the count line clear about trying another time?
+- [ ] LESTER's team (SMEARGLE with Spore + Focus Sash, a Protean KECLEON, MR. MIME's screens): fair at its scaled level?
+- [ ] MT. PYRE's visitor: is the trip to LAVENDER's SOUL HOUSE and back worth a CLEANSE TAG and a SPELL TAG?

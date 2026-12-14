@@ -749,4 +749,45 @@
 #define FLAG_HOENN_DAILY_POST           (HOENN_23_HOENN_DAILY + 0x05)  // the round was started today
 #define FLAG_HOENN_WEEKLY_POST          (HOENN_23_HOENN_WEEKLY + 0x06) // this week's repeat round is done
 
+// ---- Line H-11: LILYCOVE and MT. PYRE (Dec 13)
+
+// H59, the painter's two dragons: an old painter on the LILYCOVE MUSEUM's 2F
+// can't remember the colours of two dragons he saw at dusk. The warm shards on
+// SOUTHERN ISLAND (lane B's ENIGMA event) tell him: red and blue. 2 STAR PIECES.
+#define FLAG_HOENN_DRAGONS_TOLD         (HOENN_23_HOENN_FLAGS + 0x94) // he told you about his painting
+#define FLAG_HOENN_DRAGONS_DONE         (HOENN_23_HOENN_FLAGS + 0x95) // the painting is finished: 2 STAR PIECES given
+
+// H60, a portrait of your partner: then he paints your lead Pokémon in a style
+// you pick (the contest painting engine). It hangs on the 2F's right wall; a
+// week later he gives you a poster copy. One portrait at a time: the next one
+// replaces it once the copy is yours. The portrait itself is kept in the save's
+// contestWinners[CONTEST_WINNER_HALL_UNUSED_1 - 1], which nothing else uses.
+#define FLAG_HOENN_PORTRAIT_HUNG        (HOENN_23_HOENN_FLAGS + 0x96) // a portrait hangs on the wall
+#define FLAG_HOENN_PORTRAIT_COPY        (HOENN_23_HOENN_FLAGS + 0x97) // you have had a poster copy at least once
+#define VAR_HOENN_PORTRAIT_WEEK         (HOENN_23_HOENN_VARS + 0x0F)  // 0x8000 | VAR_HOENN_WEEK_SEEN when painted; 0 = no copy owed
+#define HOENN_PORTRAIT_FREE     0 // nothing owed: he can paint a new one
+#define HOENN_PORTRAIT_WAITING  1 // it hangs for the rest of this week
+#define HOENN_PORTRAIT_READY    2 // a new week: the poster copy is yours
+
+// H61, the lottery forgery: someone is cashing forged LOTTERY tickets at the
+// DEPT. STORE. Watch the corner at three times of day in one day (a daily flag
+// per time of day); the forger, LESTER, turns up on the third. PP MAX, then a
+// free extra ticket a week.
+#define FLAG_HOENN_FORGERY_TOLD         (HOENN_23_HOENN_FLAGS + 0x98) // the clerk asked you to watch
+#define FLAG_HOENN_FORGERY_DONE         (HOENN_23_HOENN_FLAGS + 0x99) // LESTER caught: PP MAX given
+#define FLAG_HOENN_HIDE_FORGER          (HOENN_23_HOENN_FLAGS + 0x9A) // LESTER on 1F (only during the scene)
+#define FLAG_HOENN_DAILY_WATCH_MORNING  (HOENN_23_HOENN_DAILY + 0x06) // watched the corner this morning
+#define FLAG_HOENN_DAILY_WATCH_DAY      (HOENN_23_HOENN_DAILY + 0x07) // ...this afternoon (TIME_DAY)
+#define FLAG_HOENN_DAILY_WATCH_EVENING  (HOENN_23_HOENN_DAILY + 0x08)
+#define FLAG_HOENN_DAILY_WATCH_NIGHT    (HOENN_23_HOENN_DAILY + 0x09)
+#define FLAG_HOENN_WEEKLY_FREE_TICKET   (HOENN_23_HOENN_WEEKLY + 0x07) // this week's free ticket is used
+
+// H62, the visitor from LAVENDER: an old woman on MT. PYRE 1F can't find her
+// GROWLITHE's grave. LAVENDER's SOUL HOUSE keeps the record (its caretaker,
+// K9's); the stone is on MT. PYRE 2F. CLEANSE TAG and SPELL TAG.
+#define FLAG_HOENN_VISITOR_TOLD         (HOENN_23_HOENN_FLAGS + 0x9B) // she told you
+#define FLAG_HOENN_VISITOR_RECORDS      (HOENN_23_HOENN_FLAGS + 0x9C) // the caretaker found the record
+#define FLAG_HOENN_VISITOR_GRAVE        (HOENN_23_HOENN_FLAGS + 0x9D) // you found the stone on 2F
+#define FLAG_HOENN_VISITOR_DONE         (HOENN_23_HOENN_FLAGS + 0x9E) // she's been told: the tags given (also her object flag)
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

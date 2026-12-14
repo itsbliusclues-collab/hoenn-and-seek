@@ -53,6 +53,10 @@
 //
 // Line H-10b (the WEATHER INSTITUTE, ROUTES 119-121, FORTREE to LILYCOVE): H56
 // the bog readings, H57 the CASTFORM test, H58 the PELIPPER post.
+//
+// Line H-11 (LILYCOVE and MT. PYRE): H59 the painter's two dragons, H60 a
+// portrait of your partner, H61 the LOTTERY forgery, H62 the visitor from
+// LAVENDER.
 #include "global.h"
 #include "constants/characters.h"
 #include "battle_util.h"
@@ -88,6 +92,9 @@
 #include "mauville_old_man.h"
 #include "constants/items.h"
 #include "constants/mauville_old_man.h"
+#include "contest.h"
+#include "constants/contest.h"
+#include "constants/decorations.h"
 
 #if IS_HNS
 
@@ -106,6 +113,7 @@
 #define HOENN_STORY_TRAINER_VIVI TRAINER_PABLO_4
 #define HOENN_STORY_TRAINER_VICKY TRAINER_PABLO_5
 #define HOENN_STORY_TRAINER_GRANDPA TRAINER_MIGUEL_2 // H50: FLANNERY's grandfather, BLAISE
+#define HOENN_STORY_TRAINER_FORGER TRAINER_MIGUEL_4  // H61: LESTER, the LOTTERY forger
 
 static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_TWINS,   // H25
@@ -118,6 +126,7 @@ static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_VIVI,
     HOENN_STORY_TRAINER_VICKY,
     HOENN_STORY_TRAINER_GRANDPA, // H50
+    HOENN_STORY_TRAINER_FORGER,  // H61
 };
 
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)
@@ -405,6 +414,7 @@ void HoennUpdateStoriesHoenn(void)
     // H56: the WEATHER INSTITUTE's three gauges stand on ROUTES 119, 120 and
     // 121 from the day its field worker asks you (and stay: they're his).
     FlagSetTo(FLAG_HOENN_HIDE_GAUGES, !FlagGet(FLAG_HOENN_BOG_TOLD));
+    FlagSet(FLAG_HOENN_HIDE_FORGER);
 
     // H58: letters you still carry at evening, or on a later day, are late.
     HoennPostCheckLate();
@@ -494,6 +504,121 @@ bool16 HoennPostCanStart(void)
     enum TimeOfDay time = GetTimeOfDay();
 
     return !FlagGet(FLAG_HOENN_DAILY_POST) && (time == TIME_MORNING || time == TIME_DAY);
+}
+
+// ---- H60: a portrait of your partner ----------------------------------------
+//
+// The portrait is a struct ContestWinner kept in the save's contest winners, in
+// the slot Emerald left for an unused seventh hall painting (nothing reads or
+// writes it but the new-game reset). It's shown the way the contest's artist
+// shows a fresh painting: the museum frame and art filter of its style, and no
+// caption (contest_painting.c is untouched).
+
+#define PORTRAIT_SLOT (CONTEST_WINNER_HALL_UNUSED_1 - 1)
+
+// special HoennPortraitBufferLead: your lead Pokémon's nickname in STR_VAR_1.
+void HoennPortraitBufferLead(void)
+{
+    struct Pokemon *mon = GetFirstLiveMon();
+
+    gStringVar1[0] = EOS;
+    if (mon == NULL)
+        return;
+    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+}
+
+// special HoennPortraitPaint (VAR_0x8004 = the style, a CONTEST_CATEGORY_*):
+// paints your lead Pokémon, hangs it and starts the week until the copy.
+void HoennPortraitPaint(void)
+{
+    struct ContestWinner *portrait = &gSaveBlock1Ptr->contestWinners[PORTRAIT_SLOT];
+    struct Pokemon *mon = GetFirstLiveMon();
+    u8 nickname[POKEMON_NAME_BUFFER_SIZE];
+    u32 style = gSpecialVar_0x8004 % CONTEST_CATEGORIES_COUNT;
+
+    if (mon == NULL)
+        return;
+    portrait->personality = GetMonData(mon, MON_DATA_PERSONALITY);
+    portrait->trainerId = GetMonData(mon, MON_DATA_OT_ID);
+    portrait->species = GetMonData(mon, MON_DATA_SPECIES);
+    portrait->contestCategory = style * NUM_PAINTING_CAPTIONS + Random() % NUM_PAINTING_CAPTIONS;
+    GetMonData(mon, MON_DATA_NICKNAME, nickname);
+    StringGet_Nickname(nickname);
+    StringCopyN(portrait->monName, nickname, VANILLA_POKEMON_NAME_LENGTH);
+    portrait->monName[VANILLA_POKEMON_NAME_LENGTH] = EOS;
+    StringCopy(portrait->trainerName, gSaveBlock2Ptr->playerName);
+    portrait->contestRank = CONTEST_RANK_NORMAL;
+    portrait->isShiny = GetMonData(mon, MON_DATA_IS_SHINY);
+    FlagSet(FLAG_HOENN_PORTRAIT_HUNG);
+    VarSet(VAR_HOENN_PORTRAIT_WEEK, 0x8000 | VarGet(VAR_HOENN_WEEK_SEEN));
+}
+
+// specialvar VAR_RESULT, HoennPortraitState: HOENN_PORTRAIT_FREE (none hangs,
+// or its copy is already yours), _WAITING (painted this week) or _READY. The
+// portrait's name is in STR_VAR_1 either way.
+u16 HoennPortraitState(void)
+{
+    u16 painted = VarGet(VAR_HOENN_PORTRAIT_WEEK);
+
+    StringCopy(gStringVar1, gSaveBlock1Ptr->contestWinners[PORTRAIT_SLOT].monName);
+    if (!FlagGet(FLAG_HOENN_PORTRAIT_HUNG) || painted == 0)
+        return HOENN_PORTRAIT_FREE;
+    if ((painted & 0x7FFF) == VarGet(VAR_HOENN_WEEK_SEEN))
+        return HOENN_PORTRAIT_WAITING;
+    return HOENN_PORTRAIT_READY;
+}
+
+// specialvar VAR_RESULT, HoennPortraitPoster: the poster copy of the portrait,
+// by its style.
+u16 HoennPortraitPoster(void)
+{
+    static const u8 sPosters[CONTEST_CATEGORIES_COUNT] = {
+        [CONTEST_CATEGORY_COOL] = DECOR_BLUE_POSTER,
+        [CONTEST_CATEGORY_BEAUTY] = DECOR_SEA_POSTER,
+        [CONTEST_CATEGORY_CUTE] = DECOR_CUTE_POSTER,
+        [CONTEST_CATEGORY_SMART] = DECOR_GREEN_POSTER,
+        [CONTEST_CATEGORY_TOUGH] = DECOR_RED_POSTER,
+    };
+    u32 style = gSaveBlock1Ptr->contestWinners[PORTRAIT_SLOT].contestCategory / NUM_PAINTING_CAPTIONS;
+
+    return sPosters[style % CONTEST_CATEGORIES_COUNT];
+}
+
+// special HoennPortraitShow: loads the portrait for `showcontestpainting
+// CONTEST_WINNER_ARTIST`.
+void HoennPortraitShow(void)
+{
+    gCurContestWinner = gSaveBlock1Ptr->contestWinners[PORTRAIT_SLOT];
+    gCurContestWinnerIsForArtist = TRUE;
+    gCurContestWinnerSaveIdx = MUSEUM_CONTEST_WINNERS_START
+                             + (gCurContestWinner.contestCategory / NUM_PAINTING_CAPTIONS) % CONTEST_CATEGORIES_COUNT;
+}
+
+// ---- H61: the LOTTERY forgery -----------------------------------------------
+
+// specialvar VAR_RESULT, HoennForgeryWatch: marks this time of day as watched
+// today (a daily flag each: morning, afternoon, evening, night). 0 if it already
+// was (unless three are watched: then LESTER is due, a retry after a loss),
+// else how many times of day you've watched today.
+STATIC_ASSERT(FLAG_HOENN_DAILY_WATCH_DAY == FLAG_HOENN_DAILY_WATCH_MORNING + TIME_DAY
+           && FLAG_HOENN_DAILY_WATCH_EVENING == FLAG_HOENN_DAILY_WATCH_MORNING + TIME_EVENING
+           && FLAG_HOENN_DAILY_WATCH_NIGHT == FLAG_HOENN_DAILY_WATCH_MORNING + TIME_NIGHT, HoennWatchFlagsByTimeOfDay);
+
+u16 HoennForgeryWatch(void)
+{
+    enum TimeOfDay time = GetTimeOfDay();
+    u32 i, watched = 0;
+
+    bool32 already = FlagGet(FLAG_HOENN_DAILY_WATCH_MORNING + time);
+
+    FlagSet(FLAG_HOENN_DAILY_WATCH_MORNING + time);
+    for (i = 0; i < TIMES_OF_DAY_COUNT; i++)
+        watched += FlagGet(FLAG_HOENN_DAILY_WATCH_MORNING + i);
+    // A retry after losing to LESTER: three watched already, so he's due again.
+    if (already && watched < 3)
+        return 0;
+    return watched;
 }
 
 // H54: the KECLEON sells battle held items, and nothing it sells costs more

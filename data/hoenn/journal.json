@@ -1543,6 +1543,46 @@
        {"if": [{"flag": "FLAG_HOENN_POST_TOLD"}], "text": "The bird-post lady in FORTREE's House 4 needs five letters carried before 6 PM, on a morning or afternoon."},
        {"if": [{"var": "VAR_HOENN_POST", "min": 32}], "text": "I have today's letters: two for FORTREE, three for LILYCOVE. They must arrive before 6 PM."},
        {"if": [{"var": "VAR_HOENN_POST", "min": 64}], "text": "The letters were late. They're back at FORTREE's bird post."}
+     ]},
+    {"key": "PAINTER_DRAGONS", "page": "hoenn", "hint": "Two gray dragons?", "title": "Painter's dragons",
+     "rumor": "A painter in LILYCOVE's MUSEUM can't finish his two dragons until someone tells him their colors.",
+     "found_text": "I told the MUSEUM's painter the colors of the ENIGMA shards: red for LATIAS, blue for LATIOS. He finished his dragons and gave me 2 STAR PIECES.",
+     "found": [{"flag": "FLAG_HOENN_DRAGONS_DONE"}],
+     "heard": {"lines": ["STORY_PAINTER_DRAGONS"], "if": [{"flag": "FLAG_HOENN_DRAGONS_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DRAGONS_TOLD"}], "text": "The painter on the MUSEUM's 2F needs the dragons' colors. The sailors say they rest near SOUTHERN ISLAND."}
+     ]},
+    {"key": "PARTNER_PORTRAIT", "page": "hoenn", "hint": "A week on a wall?", "title": "Partner's portrait",
+     "rumor": "The MUSEUM's painter paints TRAINERS' POKéMON once his dragons are done, and makes a poster of each.",
+     "found_text": "The MUSEUM's painter painted my partner. Its portrait hung for a week, and he gave me a poster of it for my base. He'll paint another any time.",
+     "found": [{"flag": "FLAG_HOENN_PORTRAIT_COPY"}],
+     "heard": {"lines": ["STORY_PARTNER_PORTRAIT"], "if": [{"flag": "FLAG_HOENN_DRAGONS_DONE"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DRAGONS_DONE"}], "text": "The MUSEUM's painter will paint my lead POKéMON on 2F."},
+       {"if": [{"flag": "FLAG_HOENN_PORTRAIT_HUNG"}], "text": "My partner's portrait hangs on the MUSEUM's 2F for a week. After that, the painter has a poster for me."}
+     ]},
+    {"key": "LOTTERY_FORGERY", "page": "hoenn", "hint": "Wet ink?", "title": "LOTTERY forgery",
+     "rumor": "Someone cashes winning tickets at LILYCOVE's DEPT. STORE LOTTERY that were never drawn.",
+     "found_text": "I watched the LOTTERY counter at three times of day and caught LESTER cashing a fake ticket. The clerk gave me a PP MAX, and an extra ticket once a week.",
+     "found": [{"flag": "FLAG_HOENN_FORGERY_DONE"}],
+     "heard": {"lines": ["STORY_LOTTERY_FORGERY"], "if": [{"flag": "FLAG_HOENN_FORGERY_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_FORGERY_TOLD"}], "text": "The LOTTERY clerk wants me at her counter at different times of day. Watched today: {STR_VAR_2}.",
+        "list": [{"if": {"flag": "FLAG_HOENN_DAILY_WATCH_MORNING"}, "name": "MORNING"},
+                 {"if": {"flag": "FLAG_HOENN_DAILY_WATCH_DAY"}, "name": "DAY"},
+                 {"if": {"flag": "FLAG_HOENN_DAILY_WATCH_EVENING"}, "name": "EVENING"},
+                 {"if": {"flag": "FLAG_HOENN_DAILY_WATCH_NIGHT"}, "name": "NIGHT"}],
+        "list_min": 0}
+     ]},
+    {"key": "PYRE_VISITOR", "page": "hoenn", "hint": "A lost grave?", "title": "MT. PYRE's visitor",
+     "rumor": "An old woman from KANTO is searching MT. PYRE for her GROWLITHE's grave.",
+     "found_text": "The SOUL HOUSE's ledger led me to RUSTY's stone on MT. PYRE 2F. His old TRAINER gave me a CLEANSE TAG and a SPELL TAG.",
+     "found": [{"flag": "FLAG_HOENN_VISITOR_DONE"}],
+     "heard": {"lines": ["STORY_PYRE_VISITOR"], "if": [{"flag": "FLAG_HOENN_VISITOR_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_VISITOR_TOLD"}], "text": "The old woman on MT. PYRE 1F needs RUSTY's grave found. LAVENDER's SOUL HOUSE kept the records."},
+       {"if": [{"flag": "FLAG_HOENN_VISITOR_RECORDS"}], "text": "RUSTY's stone is on MT. PYRE 2F, with a bone carved on it."},
+       {"if": [{"flag": "FLAG_HOENN_VISITOR_GRAVE"}], "text": "I found RUSTY's stone. His TRAINER is waiting on MT. PYRE 1F."}
      ]}
   ]
 }

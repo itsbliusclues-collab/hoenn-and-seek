@@ -327,6 +327,12 @@ bool16 HoennPostCheckLate(void);         // H58
 bool16 HoennPostDeliver(void);
 u16 HoennPostLettersLeft(void);
 bool16 HoennPostCanStart(void);
+void HoennPortraitBufferLead(void);
+void HoennPortraitPaint(void);
+u16 HoennPortraitState(void);
+u16 HoennPortraitPoster(void);
+void HoennPortraitShow(void);
+u16 HoennForgeryWatch(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

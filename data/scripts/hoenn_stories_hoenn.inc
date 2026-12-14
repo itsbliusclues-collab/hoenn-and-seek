@@ -4716,7 +4716,7 @@ HoennSeek_EventScript_BogNextWeek:
 	release
 	end
 
-@ The gauges: one script each (a sign object, OBJ_EVENT_GFX_SIGN).
+@ The gauges: one script each (a crate of instruments, OBJ_EVENT_GFX_MOVING_BOX).
 HoennSeek_EventScript_Gauge119::
 	lock
 	goto_if_set FLAG_HOENN_BOG_READ_119, HoennSeek_EventScript_GaugeDone
@@ -5178,3 +5178,473 @@ HoennSeek_Text_PostPelipperSick:
 HoennSeek_Text_PostPelipperBetter:
 	.string "PELIPPER is preening its feathers.\n"
 	.string "It looks almost ready to fly again.$"
+
+@ ================================================================ Line H-11
+@ LILYCOVE and MT. PYRE: H59 the painter's dragons, H60 your partner's portrait,
+@ H61 the LOTTERY forgery, H62 the visitor at MT. PYRE.
+
+@ H59/H60: the painter in the MUSEUM's 2F studio. Before the dragons are done
+@ he asks about the two colors he can't find; once you've been to SOUTHERN
+@ ISLAND's ENIGMA shards (or have the stone) you can describe them. After that
+@ he paints your lead POKéMON (H60) and hangs it for a week.
+HoennSeek_EventScript_MuseumPainter::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_DRAGONS_DONE, HoennSeek_EventScript_PortraitOffer
+	goto_if_set FLAG_HOENN_GOT_ENIGMA_STONE, HoennSeek_EventScript_DragonsColors
+	specialvar VAR_RESULT, HoennEnigmaShardCount
+	goto_if_eq VAR_RESULT, HOENN_ENIGMA_SHARDS, HoennSeek_EventScript_DragonsColors
+	goto_if_set FLAG_HOENN_DRAGONS_TOLD, HoennSeek_EventScript_DragonsWaiting
+	msgbox HoennSeek_Text_DragonsAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DRAGONS_TOLD
+	release
+	end
+HoennSeek_EventScript_DragonsWaiting:
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_DragonsSomeShards
+	msgbox HoennSeek_Text_DragonsWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DragonsSomeShards:
+	msgbox HoennSeek_Text_DragonsSomeShards, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DragonsColors:
+	goto_if_set FLAG_HOENN_DRAGONS_TOLD, HoennSeek_EventScript_DragonsColorsTold
+	msgbox HoennSeek_Text_DragonsAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DRAGONS_TOLD
+HoennSeek_EventScript_DragonsColorsTold:
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_DragonsYouSawThem, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_MUSEUM_PAINTER, Common_Movement_FaceLeft
+	waitmovement 0
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_BALL_TRAY_EXIT
+	delay 60
+	fadescreenswapbuffers FADE_FROM_BLACK
+	applymovement LOCALID_HOENN_MUSEUM_PAINTER, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HoennSeek_Text_DragonsDone, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
+	setflag FLAG_HOENN_DRAGONS_DONE
+	msgbox HoennSeek_Text_DragonsPortraitIntro, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PortraitOffer
+	end
+
+@ The canvas on the left wall.
+HoennSeek_EventScript_DragonsCanvas::
+	goto_if_set FLAG_HOENN_DRAGONS_DONE, HoennSeek_EventScript_DragonsCanvasDone
+	msgbox HoennSeek_Text_DragonsCanvasGray, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_DragonsCanvasDone:
+	msgbox HoennSeek_Text_DragonsCanvasDone, MSGBOX_SIGN
+	end
+
+@ H60: one portrait hangs at a time. HoennPortraitState answers FREE (no
+@ portrait, or its copy was taken), WAITING (hung this week) or READY.
+HoennSeek_EventScript_PortraitOffer:
+	specialvar VAR_RESULT, HoennPortraitState
+	goto_if_eq VAR_RESULT, HOENN_PORTRAIT_WAITING, HoennSeek_EventScript_PortraitWaiting
+	goto_if_eq VAR_RESULT, HOENN_PORTRAIT_READY, HoennSeek_EventScript_PortraitCopy
+	special HoennPortraitBufferLead
+	msgbox HoennSeek_Text_PortraitAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_PortraitNo
+	msgbox HoennSeek_Text_PortraitStyle, MSGBOX_DEFAULT
+	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
+	goto_if_eq VAR_RESULT, CONTEST_CATEGORIES_COUNT, HoennSeek_EventScript_PortraitNo
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HoennSeek_EventScript_PortraitNo
+	copyvar VAR_0x8004, VAR_RESULT
+	msgbox HoennSeek_Text_PortraitSitStill, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	delay 60
+	fadescreenswapbuffers FADE_FROM_BLACK
+	special HoennPortraitPaint
+	msgbox HoennSeek_Text_PortraitFinished, MSGBOX_DEFAULT
+	special HoennPortraitShow
+	lockall
+	fadescreen FADE_TO_BLACK
+	showcontestpainting CONTEST_WINNER_ARTIST
+	lockall
+	msgbox HoennSeek_Text_PortraitHung, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PortraitNo:
+	msgbox HoennSeek_Text_PortraitNo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortraitWaiting:
+	msgbox HoennSeek_Text_PortraitWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortraitCopy:
+	msgbox HoennSeek_Text_PortraitCopy, MSGBOX_DEFAULT
+	specialvar VAR_0x8009, HoennPortraitPoster
+	givedecoration VAR_0x8009
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PortraitNoRoom
+	setvar VAR_HOENN_PORTRAIT_WEEK, 0
+	setflag FLAG_HOENN_PORTRAIT_COPY
+	msgbox HoennSeek_Text_PortraitCopyAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortraitNoRoom:
+	msgbox HoennSeek_Text_PortraitNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+@ The portrait frame on the right wall.
+HoennSeek_EventScript_PortraitWall::
+	lockall
+	goto_if_unset FLAG_HOENN_PORTRAIT_HUNG, HoennSeek_EventScript_PortraitWallEmpty
+	specialvar VAR_RESULT, HoennPortraitState
+	msgbox HoennSeek_Text_PortraitCard, MSGBOX_DEFAULT
+	special HoennPortraitShow
+	fadescreen FADE_TO_BLACK
+	showcontestpainting CONTEST_WINNER_ARTIST
+	releaseall
+	end
+HoennSeek_EventScript_PortraitWallEmpty:
+	msgbox HoennSeek_Text_PortraitWallEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ H61: one line in the LOTTERY clerk's script calls this after
+@ dotimebasedevents. It returns to the clerk's own script unless LESTER is
+@ caught this time (three times of day watched).
+HoennSeek_EventScript_LotteryForgery::
+	goto_if_set FLAG_HOENN_FORGERY_DONE, HoennSeek_EventScript_ForgeryFreeTicket
+	goto_if_unset FLAG_HOENN_FORGERY_TOLD, HoennSeek_EventScript_ForgeryAsk
+HoennSeek_EventScript_ForgeryWatch:
+	specialvar VAR_RESULT, HoennForgeryWatch
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_StoryReturn
+	goto_if_ge VAR_RESULT, 3, HoennSeek_EventScript_ForgeryCaught
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_ForgeryNobody, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_ForgeryAsk:
+	msgbox HoennSeek_Text_ForgeryAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_FORGERY_TOLD
+	goto HoennSeek_EventScript_ForgeryWatch
+HoennSeek_EventScript_ForgeryCaught:
+	checkitemspace ITEM_PP_MAX
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ForgeryHere, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_HOENN_HIDE_FORGER
+	addobject LOCALID_HOENN_FORGER
+	applymovement LOCALID_HOENN_FORGER, HoennSeek_Movement_ForgerWalkUp
+	waitmovement 0
+	msgbox HoennSeek_Text_ForgerCashes, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_ForgeryWetInk, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_FORGER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_ForgerChallenge, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_MIGUEL_4
+	trainerbattle_no_intro TRAINER_MIGUEL_4, HoennSeek_Text_ForgerDefeat
+	msgbox HoennSeek_Text_ForgerConfess, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_FORGER, HoennSeek_Movement_ForgerLeave
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_HOENN_FORGER
+	setflag FLAG_HOENN_HIDE_FORGER
+	setflag FLAG_HOENN_FORGERY_DONE
+	msgbox HoennSeek_Text_ForgeryThanks, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	msgbox HoennSeek_Text_ForgeryFreeTicketIntro, MSGBOX_DEFAULT
+	release
+	end
+@ After: once a week, a ticket drawn today can be drawn again.
+HoennSeek_EventScript_ForgeryFreeTicket:
+	goto_if_unset FLAG_DAILY_PICKED_LOTO_TICKET, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_WEEKLY_FREE_TICKET, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_ForgeryFreeTicket, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_WEEKLY_FREE_TICKET
+	clearflag FLAG_DAILY_PICKED_LOTO_TICKET
+	return
+
+HoennSeek_Movement_ForgerWalkUp:
+	walk_up
+	walk_up
+	face_up
+	step_end
+HoennSeek_Movement_ForgerLeave:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+@ LESTER's object only exists during the scene.
+HoennSeek_EventScript_Forger::
+	msgbox HoennSeek_Text_ForgerTalk, MSGBOX_NPC
+	end
+
+@ H62: the old woman on MT. PYRE 1F, looking for her GROWLITHE's grave.
+HoennSeek_EventScript_PyreVisitor::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_VISITOR_GRAVE, HoennSeek_EventScript_PyreVisitorFound
+	goto_if_set FLAG_HOENN_VISITOR_RECORDS, HoennSeek_EventScript_PyreVisitorRecords
+	goto_if_set FLAG_HOENN_VISITOR_TOLD, HoennSeek_EventScript_PyreVisitorAgain
+	msgbox HoennSeek_Text_PyreVisitorAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VISITOR_TOLD
+	release
+	end
+HoennSeek_EventScript_PyreVisitorAgain:
+	msgbox HoennSeek_Text_PyreVisitorAgain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PyreVisitorRecords:
+	msgbox HoennSeek_Text_PyreVisitorRecords, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PyreVisitorFound:
+	checkitemspace ITEM_CLEANSE_TAG
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	checkitemspace ITEM_SPELL_TAG
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PyreVisitorFound, MSGBOX_DEFAULT
+	giveitem ITEM_CLEANSE_TAG
+	giveitem ITEM_SPELL_TAG
+	msgbox HoennSeek_Text_PyreVisitorBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	setflag FLAG_HOENN_VISITOR_DONE
+	removeobject LOCALID_HOENN_PYRE_VISITOR
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ One call in LAVENDER's SOUL HOUSE caretaker's script: the old ledger.
+HoennSeek_EventScript_CaretakerVisitor::
+	goto_if_unset FLAG_HOENN_VISITOR_TOLD, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_VISITOR_RECORDS, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_CaretakerLedger, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VISITOR_RECORDS
+	release
+	end
+
+@ The grave on MT. PYRE 2F.
+HoennSeek_EventScript_PyreGrave::
+	lockall
+	goto_if_unset FLAG_HOENN_VISITOR_RECORDS, HoennSeek_EventScript_PyreGravePlain
+	goto_if_set FLAG_HOENN_VISITOR_GRAVE, HoennSeek_EventScript_PyreGraveAgain
+	msgbox HoennSeek_Text_PyreGraveFound, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VISITOR_GRAVE
+	releaseall
+	end
+HoennSeek_EventScript_PyreGravePlain:
+	msgbox HoennSeek_Text_PyreGravePlain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PyreGraveAgain:
+	goto_if_unset FLAG_HOENN_VISITOR_DONE, HoennSeek_EventScript_PyreGraveNamed
+	msgbox HoennSeek_Text_PyreGraveAgain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PyreGraveNamed:
+	msgbox HoennSeek_Text_PyreGraveNamed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- texts
+HoennSeek_Text_DragonsAsk:
+	.string "I'm painting the two dragons of the\n"
+	.string "old LILYCOVE legend, the red one and\p"
+	.string "the blue one. But the colors…\n"
+	.string "Nobody alive has seen them.\p"
+	.string "Sailors say they rest near SOUTHERN\n"
+	.string "ISLAND. If you ever find a trace of\l"
+	.string "them, come and tell me the colors.$"
+
+HoennSeek_Text_DragonsWaiting:
+	.string "The canvas is still gray.\n"
+	.string "SOUTHERN ISLAND, the sailors say.\l"
+	.string "Something left behind there…$"
+
+HoennSeek_Text_DragonsSomeShards:
+	.string "You found shards that glow? Red and\n"
+	.string "blue, but only a little?\p"
+	.string "Find all of them and tell me again.\n"
+	.string "I want the whole color.$"
+
+HoennSeek_Text_DragonsYouSawThem:
+	.string "That glow… you've held the stone\n"
+	.string "they left behind, haven't you?\p"
+	.string "A warm red, like a sunset. A deep\n"
+	.string "blue, like the sea at night.\l"
+	.string "Yes. Hold still, I'll paint now!$"
+
+HoennSeek_Text_DragonsDone:
+	.string "There! LATIAS in red, LATIOS in\n"
+	.string "blue. Twenty years of gray, done.\p"
+	.string "I owe you more than paint. Take\n"
+	.string "these. They're the same glow.$"
+
+HoennSeek_Text_DragonsPortraitIntro:
+	.string "And now my brush wants more.\n"
+	.string "How about your partner?$"
+
+HoennSeek_Text_DragonsCanvasGray:
+	.string "Two dragons, sketched in gray.\n"
+	.string "The colors haven't been painted.$"
+
+HoennSeek_Text_DragonsCanvasDone:
+	.string "LATIAS and LATIOS, red and blue,\n"
+	.string "flying over LILYCOVE's harbor.$"
+
+HoennSeek_Text_PortraitAsk:
+	.string "I'd like to paint {STR_VAR_1}.\n"
+	.string "May I?$"
+
+HoennSeek_Text_PortraitStyle:
+	.string "Which contest style should I\n"
+	.string "paint it in?$"
+
+HoennSeek_Text_PortraitSitStill:
+	.string "Wonderful. Stay just like that…$"
+
+HoennSeek_Text_PortraitFinished:
+	.string "Done! Have a look.$"
+
+HoennSeek_Text_PortraitHung:
+	.string "It'll hang on the right wall for a\n"
+	.string "week. Then come back and I'll give\l"
+	.string "you a poster of it for your base.$"
+
+HoennSeek_Text_PortraitNo:
+	.string "Another day, then. My brush\n"
+	.string "will wait.$"
+
+HoennSeek_Text_PortraitWaiting:
+	.string "{STR_VAR_1}'s portrait is on the wall\n"
+	.string "this week. Come back next week for\l"
+	.string "the poster.$"
+
+HoennSeek_Text_PortraitCopy:
+	.string "{STR_VAR_1}'s week on the wall is up.\n"
+	.string "Here's a poster to remember it by.$"
+
+HoennSeek_Text_PortraitCopyAfter:
+	.string "It's in your PC with your other\n"
+	.string "decorations. The frame is free for\l"
+	.string "a new portrait now.$"
+
+HoennSeek_Text_PortraitNoRoom:
+	.string "Your decoration PC is full.\n"
+	.string "Make some room and come back.$"
+
+HoennSeek_Text_PortraitCard:
+	.string "A card under the frame says\n"
+	.string "“{STR_VAR_1}, a partner.”$"
+
+HoennSeek_Text_PortraitWallEmpty:
+	.string "An empty frame. The card says\n"
+	.string "“For a POKéMON and its TRAINER.”$"
+
+HoennSeek_Text_ForgeryAsk:
+	.string "Can I tell you something quietly?\n"
+	.string "Someone keeps cashing winning\l"
+	.string "tickets that were never drawn.\p"
+	.string "Fakes, I'm sure. He must come at\n"
+	.string "a different time each day.\p"
+	.string "If you drop by in the morning, the\n"
+	.string "day, the evening and at night, I'm\l"
+	.string "sure we'll catch him.$"
+
+HoennSeek_Text_ForgeryNobody:
+	.string "No one suspicious yet. That's {STR_VAR_1}\n"
+	.string "of three watches today. Try another\l"
+	.string "time of day.$"
+
+HoennSeek_Text_ForgeryHere:
+	.string "Psst! That's him, coming in now.\n"
+	.string "Stay close.$"
+
+HoennSeek_Text_ForgerCashes:
+	.string "GENTLEMAN: Good day! A winning\n"
+	.string "ticket, if you please. First prize.$"
+
+HoennSeek_Text_ForgeryWetInk:
+	.string "Sir, the ink on this number is\n"
+	.string "still wet!$"
+
+HoennSeek_Text_ForgerChallenge:
+	.string "LESTER: You've been watching me?\n"
+	.string "Then let's see you stop me!$"
+
+HoennSeek_Text_ForgerDefeat:
+	.string "Not a bad copy of a TRAINER.\n"
+	.string "But you were the real thing.$"
+
+HoennSeek_Text_ForgerConfess:
+	.string "LESTER: All right, all right. I'll\n"
+	.string "give back every prize. The ink was\l"
+	.string "always the weak part.$"
+
+HoennSeek_Text_ForgeryThanks:
+	.string "You caught him! The store owes you.\n"
+	.string "Please, take this.$"
+
+HoennSeek_Text_ForgeryFreeTicketIntro:
+	.string "And once a week, if you've already\n"
+	.string "drawn your ticket, I'll let you draw\l"
+	.string "again. Just between us.$"
+
+HoennSeek_Text_ForgeryFreeTicket:
+	.string "You again! This week's extra\n"
+	.string "ticket is yours. Go ahead.$"
+
+HoennSeek_Text_ForgerTalk:
+	.string "Just here for the LOTTERY…$"
+
+HoennSeek_Text_PyreVisitorAsk:
+	.string "My GROWLITHE, RUSTY, was buried on\n"
+	.string "this mountain long ago. I lived in\l"
+	.string "KANTO then, and I came all this way.\p"
+	.string "But there are so many stones, and\n"
+	.string "my eyes aren't what they were.\p"
+	.string "The SOUL HOUSE in LAVENDER kept\n"
+	.string "the records. Could you ask there?$"
+
+HoennSeek_Text_PyreVisitorAgain:
+	.string "The SOUL HOUSE in LAVENDER TOWN.\n"
+	.string "They wrote down where RUSTY went.$"
+
+HoennSeek_Text_PyreVisitorRecords:
+	.string "The second floor, a stone with a\n"
+	.string "bone carved on it? Would you look\l"
+	.string "for it? The stairs are hard for me.$"
+
+HoennSeek_Text_PyreVisitorFound:
+	.string "You found RUSTY's stone…\n"
+	.string "“Ever loyal.” That was him.\p"
+	.string "I can visit him properly now.\n"
+	.string "These kept me safe on the way up.\l"
+	.string "I won't need them any more.$"
+
+HoennSeek_Text_PyreVisitorBye:
+	.string "Thank you, dear. I'll go and\n"
+	.string "sit with him a while.$"
+
+HoennSeek_Text_CaretakerLedger:
+	.string "A GROWLITHE from KANTO, buried on\n"
+	.string "MT. PYRE? Let me see the old ledger…\p"
+	.string "Here. RUSTY, second floor, a stone\n"
+	.string "with a bone carved on it.$"
+
+HoennSeek_Text_PyreGravePlain:
+	.string "Someone's POKéMON rests here.$"
+
+HoennSeek_Text_PyreGraveFound:
+	.string "A bone is carved on the stone.\n"
+	.string "“RUSTY. Ever loyal.”$"
+
+HoennSeek_Text_PyreGraveNamed:
+	.string "“RUSTY. Ever loyal.”$"
+
+HoennSeek_Text_PyreGraveAgain:
+	.string "“RUSTY. Ever loyal.”\n"
+	.string "Fresh flowers lie in front of it.$"

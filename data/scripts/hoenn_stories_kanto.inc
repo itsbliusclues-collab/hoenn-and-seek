@@ -1140,6 +1140,7 @@ HoennSeek_EventScript_SoulHouseCaretaker::
 	lock
 	faceplayer
 	goto_if_eq VAR_HOENN_STORY_MAROWAK, HOENN_MAROWAK_STONE, HoennSeek_EventScript_CaretakerMarowak
+	call HoennSeek_EventScript_CaretakerVisitor
 	goto_if_unset FLAG_HOENN_MAIDEN_MET, HoennSeek_EventScript_CaretakerPlain
 	goto_if_set FLAG_HOENN_MAIDEN_DONE, HoennSeek_EventScript_CaretakerMaidenAfter
 	goto_if_set FLAG_HOENN_MAIDEN_KEEPER, HoennSeek_EventScript_CaretakerMaidenAgain

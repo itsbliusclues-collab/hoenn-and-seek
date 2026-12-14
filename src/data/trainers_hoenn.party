@@ -8682,3 +8682,41 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Mist
 - Ice Shard
 
+=== TRAINER_MIGUEL_4 ===
+Name: LESTER
+Class: Gentleman Hns
+Pic: Gentleman
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Smeargle @ Focus Sash
+Level: 48
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Spore
+- Fake Out
+- Transform
+- Spiky Shield
+
+Kecleon @ Leftovers
+Level: 49
+Nature: Careful
+Ability: Protean
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Sneak
+- Sucker Punch
+- Drain Punch
+- Recover
+
+Mr. Mime @ Light Clay
+Level: 50
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Dazzling Gleam
+- Reflect
+- Light Screen
+

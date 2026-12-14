@@ -963,3 +963,9 @@ gSpecials::
 	def_special HoennPostDeliver            @ H58
 	def_special HoennPostLettersLeft        @ H58
 	def_special HoennPostCanStart           @ H58
+	def_special HoennPortraitBufferLead     @ H60
+	def_special HoennPortraitPaint
+	def_special HoennPortraitState
+	def_special HoennPortraitPoster
+	def_special HoennPortraitShow
+	def_special HoennForgeryWatch           @ H61
