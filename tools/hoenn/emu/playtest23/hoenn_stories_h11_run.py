@@ -115,9 +115,9 @@ def dragons():
     st, t = talk_at(s, "LilycoveCity_LilycoveMuseum_2F", 2, 3, "RIGHT", "d0")
     check("the painter asks", E.getflag(st, C["FLAG_HOENN_DRAGONS_TOLD"]) and any("SOUTHERN" in x for x in t))
     st, t = talk_at(st, "LilycoveCity_LilycoveMuseum_2F", 2, 3, "RIGHT", "d1", presses=4)
-    check("waiting line", any("grey" in x for x in t))
+    check("waiting line", any("gray" in x for x in t))
     st, t = talk_at(st, "LilycoveCity_LilycoveMuseum_2F", 2, 3, "UP", "d1c", presses=3)
-    check("canvas grey", any("grey" in x for x in t))
+    check("canvas grey", any("gray" in x for x in t))
     st = E.poke(st, f"{OUT}/d2p.ss", flags_on=[C["FLAG_HOENN_GOT_ENIGMA_STONE"]])
     g = at(st, "LilycoveCity_LilycoveMuseum_2F", 2, 3, "d2g")
     # The colours, STAR PIECES, then the portrait offer: NO.
