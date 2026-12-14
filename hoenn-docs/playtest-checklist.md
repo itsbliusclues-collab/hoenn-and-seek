@@ -1508,3 +1508,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The CORSOLA reef: three visits on three days with a CORSOLA. Does "once a day" feel slow, or right for coral? Do the two CORSOLA under the rafts read well from the boardwalk and while surfing?
 - [ ] The open house: the LEAGUE is closed on SUNDAYS after WALLACE. Is that fine, or should the ELITE FOUR only come down on SUNDAY evenings instead?
 - [ ] The four at the table: does anyone block the way around the POKéMON CENTER (DRAKE sits at the bottom chair)?
+
+## Polish playthrough (Dec 14; `polish-playthrough.md`)
+- [ ] JENNY's case leads walk off screen after you deal with them (SENTRET, ZIGZAGOON, MAKUHITA, the grunts). Does any lead get stuck or walk the wrong way?
+- [ ] The TV's swarm and forecast news on a new game: JOHTO only until you've been to KANTO or HOENN.
+- [ ] GOLDENROD on a SATURDAY during ROCKET's takeover: no market. WHITNEY waits in ROUTE 39's BARN until the tower is freed, then her radio show goes on.
+- [ ] The journal: JENNY's next case shows as soon as she names her next city; ARCHIE's, MAXIE's and the summit double's rows; the TIDAL STRAIT row. Do the new rows make any page feel harder to finish?
