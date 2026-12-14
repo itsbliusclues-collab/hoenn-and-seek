@@ -41,3 +41,22 @@ Note for #7 and #10: they add four rows, so the HOENN and JOHTO pages need them 
 ## Emulator runs
 
 `kanto_stories_line5e_run.py` (the KOFFING trail: all checks pass, the last frames show it leaving north), `hoenn_stories_h1_run.py` (the researcher), the JENNY JOHTO run through TAILS, and scratch runs for each picture above (GOLDENROD on a SATURDAY at noon with `VAR_GOLDENROD_CITY_STATE` 6; WHITNEY's chain at stage 2 in the BARN and the RADIO TOWER; MAXIE's talk sets the MAGMA row's heard flag).
+
+## Round 2: KANTO, HOENN and JENNY ahead of time (Dec 14, Aidan)
+
+Aidan asked why round 1 fixed nothing past JOHTO. The honest answer: round 1 played JOHTO's scenes in the emulator, but for KANTO and HOENN it only ran the static scans above (walk-offs, screen overlap, journal sources) and read the scripts. Those scans list candidates and I judged most of them fine on paper. Round 2 plays them: every KANTO and HOENN story run in `tools/hoenn/emu/playtest23/` on the round-1 build (all pass; their dialogue was read against the world state), and a new run, `jenny_early_run.py [johto|kanto|hoenn|all]`, that plays all 15 of JENNY's cases with the world already ahead of her (the lead done before she reaches the city). Pictures in `hoenn-docs/polish-playthrough/round2/` (and the project files).
+
+| # | What was wrong | Fix | Picture |
+|---|---|---|---|
+| 11 | JENNY's SENTRET (CHERRYGROVE case) ran north, up ROUTE 30, after you found it, though it was going home to CHERRYGROVE. | The lead's `leave` is `south` and its line says "down the path toward CHERRYGROVE"; the search for a way off screen now keeps to the case's side first (`JennySearchWayOff(…, side)`), since the open way north was shorter. | `01_sentret_south.png` |
+| 12 | JENNY's "you've done it already" lines skipped what she came about: FORTREE's ("Wait, you've seen it already?") and PACIFIDLOG's never said what "it" was; KANTO's first sister met you with the SQUIRTLE line and no introduction (her intro only played on a normal brief); ICE PATH and LAVENDER had her name the culprit before you'd told her. | Each `already` line now opens with what she came about (and the KANTO sister introduces herself), then asks. | `02_jenny_already_lines.png` |
+| 13 | OLIVINE's SECRETPOTION brief said the LIGHTHOUSE AMPHAROS "is sick" and the report sent you for its medicine, even when you'd already healed it. | Story variants on `FLAG_AMPHAROS_HEALED`: it's "shining again", the seller sold while it was sick, and the report thanks you instead. | none (text) |
+| 14 | CINNABAR's squatter WEEZING (K4, the FOREMAN's jobs) vanished on the spot when lured. | It drifts off west along the shore and out of view (stepping up first if you're beside it). | `03_weezing_drifts_off.png` |
+| 15 | RUSTURF TUNNEL's napping WHISMUR (H32, WANDA's ring) hopped two steps right, through you, and blinked out in view. | It pads down and along the tunnel's south-west passage until it's off screen (left first if you stand below it). | `04_whismur_walks_off.png` |
+
+**Checked, no change:** every other JENNY case played ahead of her reads right (the `already` lines, the report, her next city); the NUMEL caravan "plods back" only once you're 11 tiles away (off screen); a KANTO or HOENN `removeobject` in view otherwise always has a fade, a battle or a catch, a dive or a crack it goes into. The two story tests that had gone stale (h2's WHISMUR now takes longer to leave; h8's MOSSDEEP woman became H63's hint NPC) were updated.
+
+**Notes (not changed):**
+- SHOAL CAVE's old man finishes the SOOTOPOLIS bell and, in the same talk, gives his usual "bring me SHOAL SALT and SHELLS" line. It's his standing SHELL BELL trade, so it fits, but it reads a little abrupt.
+- MT. PYRE's summit can show the MONDAY lantern keeper while MAXIE and ARCHIE wait for their double. Both are calm, so they share the screen.
+- Both of SAFFRON's BLACK BELT students (K22) end their intro with the same line.

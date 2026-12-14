@@ -105,7 +105,7 @@ def rails():
 
 def diglett():
     s = base()
-    t = talk_to(E, s, "Route11_hns", "Route11_EventScript_Engineer", f"{OUT}/d1.ss", presses=9)
+    t = talk_to(E, s, "Route11_hns", "Route11_EventScript_Engineer", f"{OUT}/d1.ss", presses=16)
     show("foreman", t)
     check("told", E.getflag(f"{OUT}/d1.ss", C["FLAG_HOENN_DIGLETT_TOLD"]))
     t = talk_to(E, f"{OUT}/d1.ss", "DiglettsCave_Tunnel_hns", "DiglettTunnel", f"{OUT}/d2.ss", presses=14, shots=f"{OUT}/dig_tunnel")
@@ -114,7 +114,7 @@ def diglett():
     t = talk_to(E, f"{OUT}/d2.ss", "PewterCity_Museum_1F_hns", "Museum_1F_EventScript_Receptionist", f"{OUT}/d3.ss", presses=5)
     show("museum", t)
     check("map", E.getflag(f"{OUT}/d3.ss", C["FLAG_HOENN_DIGLETT_MAP"]))
-    t = talk_to(E, f"{OUT}/d3.ss", "Route11_hns", "Route11_EventScript_Engineer", f"{OUT}/d4.ss", presses=12, shots=f"{OUT}/dig_end")
+    t = talk_to(E, f"{OUT}/d3.ss", "Route11_hns", "Route11_EventScript_Engineer", f"{OUT}/d4.ss", presses=20, shots=f"{OUT}/dig_end")
     show("foreman reroutes", t)
     check("done", E.getflag(f"{OUT}/d4.ss", C["FLAG_HOENN_DIGLETT_DONE"]))
     check("ROCKY HELMET", any("ROCKY HELMET" in x for x in t))

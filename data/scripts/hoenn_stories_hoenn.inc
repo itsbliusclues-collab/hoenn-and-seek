@@ -1153,16 +1153,58 @@ HoennSeek_EventScript_RingWhismur::
 	waitmoncry
 	msgbox HoennSeek_Text_RingWhismur, MSGBOX_DEFAULT
 	closemessage
+	@ It pads off down the tunnel toward the west exit and out of view (polish
+	@ playthrough, Dec 14: it used to walk through you and vanish on screen).
+	@ Standing below it, you'd be in its way down, so it steps left first.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8005, 15, HoennSeek_EventScript_RingWhismurDown
+	applymovement LOCALID_HOENN_RING_WHISMUR, HoennSeek_Movement_WhismurLeaveLeft
+	goto HoennSeek_EventScript_RingWhismurGone
+HoennSeek_EventScript_RingWhismurDown:
 	applymovement LOCALID_HOENN_RING_WHISMUR, HoennSeek_Movement_WhismurLeave
+HoennSeek_EventScript_RingWhismurGone:
 	waitmovement 0
 	removeobject LOCALID_HOENN_RING_WHISMUR
 	release
 	end
 
+@ From (27,14): down to row 16, then the tunnel's south-west passage to (19,20).
 HoennSeek_Movement_WhismurLeave:
 	jump_in_place_down
-	walk_right
-	walk_right
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	walk_left
+	walk_down
+	walk_down
+	walk_left
+	walk_down
+	step_end
+HoennSeek_Movement_WhismurLeaveLeft:
+	jump_in_place_down
+	walk_left
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	walk_left
+	walk_down
+	walk_down
+	walk_left
 	walk_down
 	step_end
 

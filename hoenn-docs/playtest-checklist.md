@@ -1514,3 +1514,6 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The TV's swarm and forecast news on a new game: JOHTO only until you've been to KANTO or HOENN.
 - [ ] GOLDENROD on a SATURDAY during ROCKET's takeover: no market. WHITNEY waits in ROUTE 39's BARN until the tower is freed, then her radio show goes on.
 - [ ] The journal: JENNY's next case shows as soon as she names her next city; ARCHIE's, MAXIE's and the summit double's rows; the TIDAL STRAIT row. Do the new rows make any page feel harder to finish?
+- [ ] Round 2: JENNY's SENTRET runs south toward CHERRYGROVE after you find it on ROUTE 30.
+- [ ] Round 2: do a JENNY case before she reaches the city (e.g. wake the WAILORD before PACIFIDLOG); her line should say what she came about, then ask. OLIVINE's brief with the AMPHAROS already healed says it's shining again.
+- [ ] Round 2: CINNABAR's squatter WEEZING drifts off west out of view; RUSTURF's WHISMUR walks off down the south-west passage, from wherever you talked to it.

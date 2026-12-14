@@ -184,7 +184,7 @@ def ring():
     show("rock 3 with the WHISMUR", t)
     check("rock 3 blocked by the WHISMUR", any("WHISMUR" in x for x in t) and not E.getflag(f"{OUT}/r3.ss", C["FLAG_HOENN_HIDE_RING_ROCK_3"]))
     st = E.go(f"{OUT}/r3.ss", tg, tm, 28, 14, f"{OUT}/r4g.ss")
-    t = E.talk(st, f"{OUT}/r4.ss", face="LEFT", presses=4, shots=f"{OUT}/whismur")
+    t = E.talk(st, f"{OUT}/r4.ss", face="LEFT", keys=["A"] * 3 + ["B"] * 5, wait=60, shots=f"{OUT}/whismur")  # it walks 17 tiles off screen
     show("the WHISMUR", t)
     check("WHISMUR wandered off", E.getflag(f"{OUT}/r4.ss", C["FLAG_HOENN_HIDE_RING_WHISMUR"]))
     st = E.go(f"{OUT}/r4.ss", tg, tm, 28, 13, f"{OUT}/r5g.ss")

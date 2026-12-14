@@ -543,6 +543,22 @@ static void JennyStartMoves(struct ObjectEvent *obj, const u8 *moves)
     ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, moves);
 }
 
+// Off screen on one side of it (DIR_NONE: any side).
+static bool32 JennyOffScreenSide(s32 x, s32 y, u32 side)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 dx = x - player->currentCoords.x, dy = y - player->currentCoords.y;
+
+    switch (side)
+    {
+    case DIR_SOUTH: return dy >= JENNY_OFF_SCREEN_DOWN;
+    case DIR_NORTH: return dy <= -JENNY_OFF_SCREEN_UP;
+    case DIR_WEST:  return dx <= -JENNY_OFF_SCREEN_X;
+    case DIR_EAST:  return dx >= JENNY_OFF_SCREEN_X;
+    default:        return JennyOffScreen(x, y);
+    }
+}
+
 // The way this city's case says she leaves, or this map's lead (DIR_NONE: none named).
 static u32 CaseLeaveDir(bool32 lead)
 {
@@ -563,11 +579,13 @@ static u32 CaseLeaveDir(bool32 lead)
 // Route 30's SENTRET lead stands in a nook with a wall 5 tiles north, so it faded out
 // in place): a breadth-first search over open land within JENNY_LEAVE_MAX_STEPS of
 // her, trying the ways in `order` first at every tile, for the nearest tile where she
-// is off screen and (with a pet a step or two behind) so is the pet. The moves go in
-// sJennyLeaveMoves; returns the step count, or 0 if there's no such tile.
+// is off screen and (with a pet a step or two behind) so is the pet. With `side` set
+// (the case's "leave" way), only a tile off screen on that side counts (Aidan, Dec 14:
+// the SENTRET should run south, home to CHERRYGROVE, even when north is nearer). The
+// moves go in sJennyLeaveMoves; returns the step count, or 0 if there's no such tile.
 #define JENNY_BFS_SIZE (JENNY_LEAVE_MAX_STEPS * 2 + 1)
 #define JENNY_BFS_CELL(dx, dy) (((dy) + JENNY_LEAVE_MAX_STEPS) * JENNY_BFS_SIZE + (dx) + JENNY_LEAVE_MAX_STEPS)
-static u32 JennySearchWayOff(s32 x0, s32 y0, const u8 *order, u32 orderCount, bool32 hasPet, u32 petApproach)
+static u32 JennySearchWayOff(s32 x0, s32 y0, const u8 *order, u32 orderCount, bool32 hasPet, u32 petApproach, u32 side)
 {
     static const s8 sStep[][2] = {
         [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0},
@@ -608,7 +626,7 @@ static u32 JennySearchWayOff(s32 x0, s32 y0, const u8 *order, u32 orderCount, bo
             from[next] = d + 1;
             depth[next] = depth[cell] + 1;
             queue[tail++] = next;
-            if (depth[next] < JENNY_LEAVE_MIN_STEPS || !JennyOffScreen(x0 + nx, y0 + ny))
+            if (depth[next] < JENNY_LEAVE_MIN_STEPS || !JennyOffScreenSide(x0 + nx, y0 + ny, side))
                 continue;
             // Walk the path back; the pet ends petApproach tiles behind her on it.
             steps = depth[next];
@@ -768,8 +786,13 @@ static bool16 JennyLeave(bool32 lead)
     }
     else
     {
-        // No straight way: the shortest winding one over open land, if any.
-        steps = JennySearchWayOff(x, y, order, i, pet != NULL, petApproach);
+        // No straight way: the shortest winding one over open land, if any, off screen
+        // on the named side first.
+        steps = 0;
+        if (first != DIR_NONE)
+            steps = JennySearchWayOff(x, y, order, i, pet != NULL, petApproach, first);
+        if (steps == 0)
+            steps = JennySearchWayOff(x, y, order, i, pet != NULL, petApproach, DIR_NONE);
         if (steps == 0)
             return FALSE;
     }

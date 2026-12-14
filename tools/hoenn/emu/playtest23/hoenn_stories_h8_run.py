@@ -89,7 +89,7 @@ def glass():
     show("again", t)
     check("he reminds you of the order", any("LILYCOVE" in x for x in t))
     # the wrong customer: MOSSDEEP's woman says her own line
-    t = talk_to(E, s, "MossdeepCity", "MossdeepCity_EventScript_Woman", f"{OUT}/g3.ss", presses=4)
+    t = talk_to(E, s, "MossdeepCity", "Hint_H63_MossdeepWoman", f"{OUT}/g3.ss", presses=4)
     show("wrong customer", t)
     s = settle(f"{OUT}/g3.ss")
     check("the wrong customer keeps her own line", E.getvar(s, C["VAR_HOENN_GLASS_ORDER"]) == 1)
@@ -106,7 +106,7 @@ def glass():
     check("no new order this week", E.getvar(s, C["VAR_HOENN_GLASS_ORDER"]) == 0)
     # the fifth: poke four done and MOSSDEEP's order
     s = E.poke(s, f"{OUT}/g7.ss", vars_={C["VAR_HOENN_GLASS_DONE"]: 4, C["VAR_HOENN_GLASS_ORDER"]: 5})
-    t = talk_to(E, s, "MossdeepCity", "MossdeepCity_EventScript_Woman", f"{OUT}/g8.ss", presses=8, shots=f"{OUT}/mossdeep")
+    t = talk_to(E, s, "MossdeepCity", "Hint_H63_MossdeepWoman", f"{OUT}/g8.ss", presses=8, shots=f"{OUT}/mossdeep")
     show("MOSSDEEP's woman", t)
     s = settle(f"{OUT}/g8.ss")
     check("MOSSDEEP's order delivered", E.getvar(s, C["VAR_HOENN_GLASS_ORDER"]) == 0x10)

@@ -4494,6 +4494,18 @@ HoennSeek_EventScript_Squatter::
 	msgbox HoennSeek_Text_SquatterSmoke, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_SquatterBattle
 	msgbox HoennSeek_Text_SquatterLured, MSGBOX_DEFAULT
+	closemessage
+	@ It drifts off west over the sea until it's off screen (polish pass,
+	@ Dec 14: it used to vanish where it floated). From the tile west of
+	@ it you'd be in the way, so it rises a row first.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_lt VAR_0x8004, 40, HoennSeek_EventScript_SquatterDriftUp
+	applymovement LOCALID_BRICKS_SQUATTER, HoennSeek_Movement_SquatterDrift
+	waitmovement 0
+	goto HoennSeek_EventScript_SquatterGone
+HoennSeek_EventScript_SquatterDriftUp:
+	applymovement LOCALID_BRICKS_SQUATTER, HoennSeek_Movement_SquatterDriftUp
+	waitmovement 0
 	goto HoennSeek_EventScript_SquatterGone
 HoennSeek_EventScript_SquatterBattle:
 	closemessage
@@ -4724,6 +4736,22 @@ HoennSeek_Text_Squatter:
 HoennSeek_Text_SquatterSmoke:
 	.string "Hold up the SMOKE BALL\n"
 	.string "to lure it away?$"
+
+HoennSeek_Movement_SquatterDriftUp:
+	walk_up
+HoennSeek_Movement_SquatterDrift:
+	face_left
+	walk_slow_left
+	walk_slow_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
 
 HoennSeek_Text_SquatterLured:
 	.string "The WEEZING follows the smoke, all\n"

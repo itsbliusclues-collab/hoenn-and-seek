@@ -82,7 +82,7 @@
       ],
       "gate": [],
       "lead": {
-        "leave": "north",
+        "leave": "south",
         "kind": "talk",
         "map": "Route30_hns",
         "x": 29,
@@ -112,7 +112,7 @@
           "Men in black… I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
         ],
         "remind": "The SENTRET ran north, toward ROUTE 30's berry trees. It's small and brown with a big striped tail.",
-        "lead": "The SENTRET stands up on its tail, stares at you, then scampers off up the path!",
+        "lead": "The SENTRET stands up on its tail, stares at you, then scampers off down the path toward CHERRYGROVE!",
         "report": [
           "It came home on its own! The girl was so happy she cried. Thank you, {PLAYER}.",
           "I wrote your name in my report, so I have your POKéGEAR number now. Here, for your trouble."
@@ -300,9 +300,25 @@
         "call": "OFFICER JENNY here, in OLIVINE. People are paying a fortune for some “SECRETPOTION” by the beach. I'm trying to find out who sells it.",
         "wait": "It's OFFICER JENNY. Quiet port, OLIVINE. Too quiet. I'm still asking around the docks, and nobody's talking yet. Check back with me later.",
         "brief": [
-          "{PLAYER}! Good timing. You've heard the LIGHTHOUSE's AMPHAROS is sick?",
-          "Someone on ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
-          "I tested a bottle. Sugar water. I'd bet my badge it's ROCKET again. Go and shut that stall down."
+          {
+            "if": [
+              {
+                "flag": "FLAG_AMPHAROS_HEALED"
+              }
+            ],
+            "text": [
+              "{PLAYER}! Good timing. The LIGHTHOUSE's AMPHAROS is shining again, and they say you brought the medicine.",
+              "But while it was sick, someone on ROUTE 40's beach sold “SECRETPOTION” to worried TRAINERS, and they're still at it. The real one only comes from CIANWOOD's PHARMACY.",
+              "I tested a bottle. Sugar water. I'd bet my badge it's ROCKET again. Go and shut that stall down."
+            ]
+          },
+          {
+            "text": [
+              "{PLAYER}! Good timing. You've heard the LIGHTHOUSE's AMPHAROS is sick?",
+              "Someone on ROUTE 40's beach is selling “SECRETPOTION” to worried TRAINERS. The real one only comes from CIANWOOD's PHARMACY.",
+              "I tested a bottle. Sugar water. I'd bet my badge it's ROCKET again. Go and shut that stall down."
+            ]
+          }
         ],
         "remind": "The fake SECRETPOTION seller is on ROUTE 40's beach, by the gate at its west end.",
         "lead": [
@@ -312,8 +328,23 @@
         "lead_won": "You can't prove it's sugar water!",
         "lead_after": "Okay, it's sugar water. The boss wanted cash for some radio thing in GOLDENROD. Don't tell him I told you!",
         "report": [
-          "Sugar water and a confession. Nice work, {PLAYER}. Now go get AMPHAROS the real medicine.",
-          "This is for you. The real stuff, from my own kit."
+          {
+            "if": [
+              {
+                "flag": "FLAG_AMPHAROS_HEALED"
+              }
+            ],
+            "text": [
+              "Sugar water and a confession. Nice work, {PLAYER}. Nobody else gets fooled now.",
+              "This is for you. The real stuff, from my own kit."
+            ]
+          },
+          {
+            "text": [
+              "Sugar water and a confession. Nice work, {PLAYER}. Now go get AMPHAROS the real medicine.",
+              "This is for you. The real stuff, from my own kit."
+            ]
+          }
         ],
         "move": [
           {
@@ -484,7 +515,7 @@
         ],
         "already": [
           "{PLAYER}! I came about the ICE PATH thief. Things keep vanishing off the ice at night.",
-          "…You found the hoard already? A SNEASEL? So it was never ROCKET at all. Ha!"
+          "…You found the hoard already? So it was never ROCKET at all. Ha!"
         ],
         "remind": "The ICE PATH thief only comes out at night. CLAIR says to look for where it hides its haul.",
         "report": [
@@ -555,7 +586,9 @@
         ],
         "remind": "The SQUIRTLE gang: ROUTE 6, by the pond, by day. If you find out who's in charge, let me know!",
         "already": [
-          "The SQUIRTLE gang? You found them before I did?",
+          "Hi, I'm OFFICER JENNY! …Oh? No, we haven't met before. You probably met one of my sisters!",
+          "You're {PLAYER}? My little sister in JOHTO wrote that you're good at this.",
+          "I came about the SQUIRTLE gang on ROUTE 6. …You found them before I did?",
           "And the whole town helped one of them get well. No more pitfalls? Then that's the end of it."
         ],
         "report": [
@@ -905,7 +938,7 @@
         "remind": "The grinning shadows. At night, here and along ROUTE 8. Follow them.",
         "already": [
           "The grinning shadows? You caught the culprit already?",
-          "…A GENGAR. Of course it was."
+          "Go on, tell me everything."
         ],
         "report": [
           "A GENGAR. Not ROCKET, a GENGAR with a sense of humor. MR. FUJI laughed for a full minute.",
@@ -1191,7 +1224,8 @@
         ],
         "remind": "The white POKéMON stands on ROUTE 120's ridge when a storm rolls in. Evenings or nights, on the storm day.",
         "already": [
-          "Wait, you've seen it already? The white one on ROUTE 120's ridge? It's an ABSOL!",
+          "{PLAYER}! People say a white POKéMON on ROUTE 120's ridge brings bad luck. A little boy here won't even go outside.",
+          "…Wait, you've seen it already?",
           "And it shows up BEFORE the storms. Before! Hang on, let me write that down."
         ],
         "report": [
@@ -1250,7 +1284,7 @@
         ],
         "remind": "The rumble comes from the rocks off ROUTE 131, west of here. Something big sleeps there. A WAILMER might know how to wake it.",
         "already": [
-          "The sleeping WAILORD off ROUTE 131? You've woken it already?",
+          "{PLAYER}! Every night the rafts rock, and nobody here can sleep. …A sleeping WAILORD off ROUTE 131? You've woken it already?",
           "So THAT's our snorer! I'll update my notes."
         ],
         "report": [
