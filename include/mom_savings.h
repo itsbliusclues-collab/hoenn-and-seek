@@ -3,10 +3,10 @@
 
 #include "global.h"
 
-// Hoenn & Seek (Brock, Dec 3): Mom shops 15 times less often but buys 15 at a time.
-// Every threshold and cost is multiplied by MOM_BULK_FACTOR, and so is every
-// quantity she buys. Decorations are the exception: she still buys one doll, at the
-// higher threshold, for the doll's normal price (see Mom_GiftThreshold in mom_savings.c).
+// Hoenn & Seek (Brock, Dec 3): Mom shops 15 times less often. Every threshold is
+// multiplied by MOM_BULK_FACTOR. What she buys at each one is a recipe in
+// src/hoenn_rewards.c (Bryan, Dec 14): mixes of things you use up (15 rolls of 5 berries
+// for MOM_BERRY_COST), held items in useful numbers, and one doll at its normal price.
 #if IS_HNS
 #define MOM_BULK_FACTOR 15
 #else
@@ -39,5 +39,6 @@ void InitMomSavings(void);
 bool8 Mom_TryTriggerGiftCall(void);
 void Special_MomOpenDepositInput(void);
 void Special_MomOpenWithdrawInput(void);
+void Mom_BufferGiftList(void);
 
 #endif // GUARD_MOM_SAVINGS_H

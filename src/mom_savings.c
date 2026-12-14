@@ -25,29 +25,28 @@
 #include "constants/map_types.h"
 #include "decoration_inventory.h"
 #include "randomizer.h"
+#include "hoenn_rewards.h"
 
 extern const u8 EventScript_MomGiftCall_Item[];
 extern const u8 EventScript_MomGiftCall_Berry[];
 extern const u8 EventScript_MomGiftCall_Decoration[];
+extern const u8 EventScript_MomGiftCall_Mix[];
 
 #define MAX_PLAYER_MONEY 9999999
 #define MOM_GIFT_STARTER_DOLL 0xFFFF
 
-// Hoenn & Seek (Brock, Dec 3): how Mom's shopping scales.
+// Hoenn & Seek (Brock, Dec 3): how often Mom shops.
 //
 // 2.1.3 capped her at one gift a day and berries once a week, because late-game prize
 // money had her calling after nearly every battle. Brock preferred fewer, bigger
-// purchases to a hard cap, so instead every threshold and cost below is multiplied by
-// MOM_BULK_FACTOR (15) and she buys MOM_BULK_FACTOR of each item:
-//   - items: 15 at a time, 15x the threshold and the cost (15 SUPER POTIONS for 9,000 once
-//     she has 13,500 saved);
-//   - berries: 75 of one kind for 1,500, once per 34,500 saved from battles;
-//   - decorations (the starter doll, the SNORLAX DOLL): a 15x threshold, but one doll at
-//     its normal price, since 15 copies of the same doll would only clutter the PC.
-// Thresholds above her savings cap (the MASTER BALL's 1,500,000) become the cap, so she
-// still buys it once her savings are full, and the count shrinks in proportion (Brock,
-// Dec 3): 15 x 999,999 / 1,500,000 rounds to 10 MASTER BALLS, for 10x the price.
-
+// purchases to a hard cap, so every threshold below is multiplied by MOM_BULK_FACTOR (15),
+// and berries come once per 34,500 saved from battles. Thresholds above her savings cap
+// (the MASTER BALL's 1,500,000) become the cap, so she still buys it once she's full.
+//
+// What she buys (Bryan, Dec 14) is a recipe from src/hoenn_rewards.c, not 15 of one item:
+// mixes of things you use up, and only as many held items as a party can use. The cost
+// column below is only used for the two dolls (one each, at their normal price); a
+// recipe has its own cost.
 
 static const struct MomGiftSequential sMomGifts_Sequential[] = {
     {ITEM_SUPER_POTION,      900,    600,   FALSE},
@@ -76,7 +75,7 @@ static const u16 sMomGifts_Berries[] = {
 
 #define MOM_BERRIES_COUNT ARRAY_COUNT(sMomGifts_Berries)
 
-static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quantity);
+static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem);
 static bool8 Mom_CheckRandomBerries(u32 newBalance, u32 oldBalance, u16 *purchasedItem);
 #if IS_HNS
 static void Mom_CountBerrySavings(u32 newBalance, u32 oldBalance);
@@ -160,8 +159,6 @@ bool8 Mom_TryWithdrawMoney(u32 amount)
 bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic)
 {
     u16 purchasedItem = ITEM_NONE;
-    u16 quantity = 1;
-    bool8 isDecoration = FALSE;
 
 #if IS_HNS
     // Count battle savings even while a gift call is still waiting, so none are lost.
@@ -171,12 +168,12 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
     if (FlagGet(FLAG_MOM_HAS_GIFT))
         return FALSE;
 
-    if (Mom_CheckSequentialGifts(newBalance, &purchasedItem, &quantity))
+    // A recipe gift is delivered inside Mom_CheckSequentialGifts; a doll comes back here.
+    if (Mom_CheckSequentialGifts(newBalance, &purchasedItem))
     {
         if (purchasedItem == MOM_GIFT_STARTER_DOLL)
         {
-            u16 starterChoice = VarGet(VAR_STARTER_MON);
-            switch (starterChoice)
+            switch (VarGet(VAR_STARTER_MON))
             {
                 case 0:
                     purchasedItem = DECOR_CHIKORITA_DOLL;
@@ -191,45 +188,19 @@ bool8 Mom_CheckForGiftPurchase(u32 newBalance, u32 oldBalance, bool8 isAutomatic
                     purchasedItem = DECOR_TOGEPI_DOLL;
                     break;
             }
-            isDecoration = TRUE;
-        }
-        else
-        {
-            for (u32 i = 0; i < MOM_ITEMS_SEQUENTIAL_COUNT; i++)
-            {
-                if (sMomGifts_Sequential[i].itemId == purchasedItem)
-                {
-                    isDecoration = sMomGifts_Sequential[i].isDecoration;
-                    break;
-                }
-            }
-
-#if RANDOMIZER_AVAILABLE
-            if (!isDecoration && RandomizerFeatureEnabled(RANDOMIZE_FIELD_ITEMS))
-                purchasedItem = RandomizeFoundItem(purchasedItem, 0, 0, 0);
-#endif
         }
 
-        Mom_AddItemToPC(purchasedItem, quantity, isDecoration);
-
+        Mom_AddItemToPC(purchasedItem, 1, TRUE);
         VarSet(VAR_MOM_GIFT_ITEM, purchasedItem);
-        VarSet(VAR_MOM_GIFT_QUANTITY, isDecoration ? 0 : quantity);
+        VarSet(VAR_MOM_GIFT_QUANTITY, 0);
         FlagSet(FLAG_MOM_HAS_GIFT);
-
         return TRUE;
     }
+    if (FlagGet(FLAG_MOM_HAS_GIFT))
+        return TRUE;
 
     if (isAutomatic && Mom_CheckRandomBerries(newBalance, oldBalance, &purchasedItem))
-    {
-        quantity = MOM_BERRY_QUANTITY;
-        Mom_AddItemToPC(purchasedItem, quantity, FALSE);
-
-        VarSet(VAR_MOM_GIFT_ITEM, purchasedItem);
-        VarSet(VAR_MOM_GIFT_QUANTITY, quantity);
-        FlagSet(FLAG_MOM_HAS_GIFT);
-
         return TRUE;
-    }
 
     return FALSE;
 }
@@ -241,24 +212,79 @@ static u32 Mom_GiftThreshold(u32 i)
     return min(threshold, (u32)MOM_MAX_MONEY);
 }
 
-// How many of gift i she buys: one doll, or MOM_BULK_FACTOR items scaled down by how much
-// the cap lowered the threshold (rounded): 15 for every item but the MASTER BALL's 10.
-static u32 Mom_GiftQuantity(u32 i)
+// The lines of a recipe, each randomized like a found item when the randomizer is on.
+static u32 Mom_GiftLines(u32 recipe, u16 seed, struct HoennMomLine *lines)
 {
-    u32 fullThreshold = sMomGifts_Sequential[i].threshold * MOM_BULK_FACTOR;
+    u32 n = HoennMomGiftLines(recipe, seed, lines);
 
-    if (sMomGifts_Sequential[i].isDecoration)
-        return 1;
-    return (MOM_BULK_FACTOR * Mom_GiftThreshold(i) + fullThreshold / 2) / fullThreshold;
+#if RANDOMIZER_AVAILABLE
+    if (RandomizerFeatureEnabled(RANDOMIZE_FIELD_ITEMS))
+    {
+        for (u32 i = 0; i < n; i++)
+            lines[i].item = RandomizeFoundItem(lines[i].item, 0, 0, 0);
+    }
+#endif
+    return n;
 }
 
-// What gift i costs her: the item's price times how many she buys (a doll's normal price).
-static u32 Mom_GiftCost(u32 i)
+// Puts a recipe's items in the PC, or in the BAG where the PC has no room. Everything is
+// checked first: if a line fits neither, nothing is delivered (FALSE) and she tries
+// again after the next deposit. *usedBag says whether any of it went to the BAG.
+static bool8 Mom_DeliverLines(const struct HoennMomLine *lines, u32 n, bool8 *usedBag)
 {
-    return sMomGifts_Sequential[i].cost * Mom_GiftQuantity(i);
+    bool8 toBag[HOENN_MOM_MAX_LINES];
+    u32 freePcSlots = PC_ITEMS_COUNT - CountUsedPCItemSlots();
+
+    *usedBag = FALSE;
+    for (u32 i = 0; i < n; i++)
+    {
+        toBag[i] = FALSE;
+        if (CheckPCHasItem(lines[i].item, 1))
+            continue;       // joins its stack
+        if (freePcSlots > 0)
+        {
+            freePcSlots--;
+            continue;
+        }
+        if (!CheckBagHasSpace(lines[i].item, lines[i].quantity))
+            return FALSE;
+        toBag[i] = TRUE;
+    }
+
+    for (u32 i = 0; i < n; i++)
+    {
+        if (toBag[i] || !AddPCItem(lines[i].item, lines[i].quantity))
+        {
+            AddBagItem(lines[i].item, lines[i].quantity);
+            *usedBag = TRUE;
+        }
+    }
+    return TRUE;
 }
 
-static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quantity)
+// Buys recipe `recipe` for `cost` if it can be delivered, and leaves her call waiting with
+// the recipe and the seed, which is all Mom_BufferGiftList needs to name the items.
+static bool8 Mom_BuyRecipe(u32 recipe, u32 cost)
+{
+    struct HoennMomLine lines[HOENN_MOM_MAX_LINES];
+    u16 seed = (Random() & 0x7FFF) | 1;
+    bool8 usedBag;
+    u32 n = Mom_GiftLines(recipe, seed, lines);
+
+    if (n == 0 || !Mom_DeliverLines(lines, n, &usedBag))
+        return FALSE;
+
+    gSaveBlock1Ptr->momSavings.momsMoney -= cost;
+    VarSet(VAR_MOM_GIFT_ITEM, HOENN_MOM_GIFT_MARK | recipe);
+    VarSet(VAR_MOM_GIFT_QUANTITY, seed | (usedBag ? HOENN_MOM_GIFT_IN_BAG : 0));
+    FlagSet(FLAG_MOM_HAS_GIFT);
+    return TRUE;
+}
+
+// Her next gift, in order. A doll is paid for here and returned (TRUE). A recipe is
+// bought and delivered here (FALSE, with FLAG_MOM_HAS_GIFT set); one that doesn't fit yet
+// waits, and so does everything after it.
+static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem)
 {
     struct MomSavingsData *mom = &gSaveBlock1Ptr->momSavings;
 
@@ -270,15 +296,77 @@ static bool8 Mom_CheckSequentialGifts(u32 balance, u16 *purchasedItem, u16 *quan
         if (balance < Mom_GiftThreshold(i))
             continue;
 
-        mom->normalGiftFlags |= (1 << i);
-        mom->momsMoney -= Mom_GiftCost(i);
-        *purchasedItem = sMomGifts_Sequential[i].itemId;
-        *quantity = Mom_GiftQuantity(i);
+        if (!sMomGifts_Sequential[i].isDecoration)
+        {
+            if (mom->momsMoney >= HoennMomGiftCost(i) && Mom_BuyRecipe(i, HoennMomGiftCost(i)))
+                mom->normalGiftFlags |= (1 << i);
+            return FALSE;
+        }
 
+        mom->normalGiftFlags |= (1 << i);
+        mom->momsMoney -= sMomGifts_Sequential[i].cost;
+        *purchasedItem = sMomGifts_Sequential[i].itemId;
         return TRUE;
     }
 
     return FALSE;
+}
+
+// For her call: STR_VAR_1 gets what she bought ("SUPER POTION ×9, ANTIDOTE ×2 and
+// AWAKENING ×4"), wrapped to the phone window with a new box every two lines. VAR_RESULT
+// is TRUE when some went to the BAG, VAR_0x8004 TRUE for a berry run.
+void Mom_BufferGiftList(void)
+{
+    struct HoennMomLine lines[HOENN_MOM_MAX_LINES];
+    u16 quantityVar = VarGet(VAR_MOM_GIFT_QUANTITY);
+    u32 recipe = VarGet(VAR_MOM_GIFT_ITEM) & ~HOENN_MOM_GIFT_MARK;
+    u32 n = Mom_GiftLines(recipe, quantityVar & ~HOENN_MOM_GIFT_IN_BAG, lines);
+    u8 *end = gStringVar1;
+    u8 piece[48];
+    u32 lineWidth = 0, lineCount = 0;
+
+    gSpecialVar_Result = (quantityVar & HOENN_MOM_GIFT_IN_BAG) != 0;
+    gSpecialVar_0x8004 = (recipe == HOENN_MOM_GIFT_BERRIES);
+    *end = EOS;
+
+    for (u32 i = 0; i < n; i++)
+    {
+        u8 *p = piece;
+        u32 width;
+
+        p = CopyItemName(lines[i].item, p);
+        if (lines[i].quantity > 1)
+        {
+            *p++ = CHAR_SPACE;
+            *p++ = CHAR_MULT_SIGN;
+            p = ConvertIntToDecimalStringN(p, lines[i].quantity, STR_CONV_MODE_LEFT_ALIGN, 3);
+        }
+        if (i + 2 < n)
+            *p++ = CHAR_COMMA;
+        else if (i + 2 == n)
+            p = StringCopy(p, COMPOUND_STRING(" and"));
+        *p = EOS;
+
+        width = GetStringWidth(FONT_NORMAL, piece, 0);
+        if (lineWidth > 0)
+        {
+            u32 space = GetStringWidth(FONT_NORMAL, COMPOUND_STRING(" "), 0);
+            if (lineWidth + space + width > HOENN_MOM_LIST_WIDTH)
+            {
+                *end++ = (++lineCount % 2) ? CHAR_NEWLINE : CHAR_PROMPT_CLEAR;
+                lineWidth = 0;
+            }
+            else
+            {
+                *end++ = CHAR_SPACE;
+                lineWidth += space;
+            }
+        }
+        end = StringCopy(end, piece);
+        lineWidth += width;
+    }
+    *end++ = CHAR_EXCL_MARK;
+    *end = EOS;
 }
 
 #if IS_HNS
@@ -307,26 +395,31 @@ static bool8 Mom_CheckRandomBerries(u32 newBalance, u32 oldBalance, u16 *purchas
     struct MomSavingsData *mom = &gSaveBlock1Ptr->momSavings;
 
 #if IS_HNS
-    // One run per MOM_RANDOM_THRESHOLD saved from battles (Mom_CountBerrySavings),
-    // and only when she can pay for it. Otherwise the savings wait for the next battle.
+    // One run per MOM_RANDOM_THRESHOLD saved from battles (Mom_CountBerrySavings), and
+    // only when she can pay for it and it fits. Otherwise the savings wait.
     if (VarGet(VAR_HOENN_MOM_BERRY_SAVED) < MOM_RANDOM_THRESHOLD || mom->momsMoney < MOM_BERRY_COST)
         return FALSE;
+    if (!Mom_BuyRecipe(HOENN_MOM_GIFT_BERRIES, MOM_BERRY_COST))
+        return FALSE;
     VarSet(VAR_HOENN_MOM_BERRY_SAVED, 0);
+    return TRUE;
 #else
     u32 newTier = newBalance / MOM_RANDOM_THRESHOLD;
     u32 oldTier = oldBalance / MOM_RANDOM_THRESHOLD;
 
     if (newTier <= oldTier)
         return FALSE;
-#endif
 
-    u32 randomIndex = Random() % MOM_BERRIES_COUNT;
-    u16 berryId = sMomGifts_Berries[randomIndex];
+    u16 berryId = sMomGifts_Berries[Random() % MOM_BERRIES_COUNT];
 
     mom->momsMoney -= MOM_BERRY_COST;
     *purchasedItem = berryId;
-
+    Mom_AddItemToPC(berryId, MOM_BERRY_QUANTITY, FALSE);
+    VarSet(VAR_MOM_GIFT_ITEM, berryId);
+    VarSet(VAR_MOM_GIFT_QUANTITY, MOM_BERRY_QUANTITY);
+    FlagSet(FLAG_MOM_HAS_GIFT);
     return TRUE;
+#endif
 }
 
 static bool8 Mom_GiftIsBerry(void)
@@ -355,7 +448,9 @@ bool8 Mom_TryTriggerGiftCall(void)
      && mapType != MAP_TYPE_CITY && mapType != MAP_TYPE_TOWN)
         return FALSE;
 
-    if (Mom_GiftIsDecoration())
+    if (VarGet(VAR_MOM_GIFT_ITEM) >= HOENN_MOM_GIFT_MARK)
+        ScriptContext_SetupScript(EventScript_MomGiftCall_Mix);
+    else if (Mom_GiftIsDecoration())
         ScriptContext_SetupScript(EventScript_MomGiftCall_Decoration);
     else if (Mom_GiftIsBerry())
         ScriptContext_SetupScript(EventScript_MomGiftCall_Berry);
