@@ -1517,3 +1517,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Round 2: JENNY's SENTRET runs south toward CHERRYGROVE after you find it on ROUTE 30.
 - [ ] Round 2: do a JENNY case before she reaches the city (e.g. wake the WAILORD before PACIFIDLOG); her line should say what she came about, then ask. OLIVINE's brief with the AMPHAROS already healed says it's shining again.
 - [ ] Round 2: CINNABAR's squatter WEEZING drifts off west out of view; RUSTURF's WHISMUR walks off down the south-west passage, from wherever you talked to it.
+
+## Name cards (Dec 14; `polish-playthrough.md`, "Name cards")
+- [ ] Talking to leaders, the E4, champions, SILVER, the professors, KURT, MOM, the ROCKET admins, BRENDAN, MAY, STEVEN, WALLY, MAXIE, ARCHIE, JENNY and the friends shows their name box on their own lines.
+- [ ] In scenes with several people (JENNY's arrests, the GOLDENROD takeover, BRENDAN & MAY together), the card follows whoever speaks; a wrong card in such a scene is worth a note (map and line).
+- [ ] Narration ("KESSLER's desk drawer is open.", "Obtained…") and signs show no card.
+- [ ] Lines labeled "NAME:" (BROCK, PROF. BIRCH, KESSLER…) show the card and no label in the text.

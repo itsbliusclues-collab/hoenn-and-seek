@@ -363,6 +363,10 @@ static bool32 IsSpeech(const u8 *str, const u8 *name)
     // "{PLAYER} received…", "{STR_VAR_1} grew…"
     if (str[0] == PLACEHOLDER_BEGIN)
         return str[2] != CHAR_SPACE;
+    // The same once expanded (a new page is read from expanded text).
+    if (StartsWith(str, gSaveBlock2Ptr->playerName)
+        && str[StringLength(gSaveBlock2Ptr->playerName)] == CHAR_SPACE)
+        return FALSE;
     if (str[0] == CHAR_LEFT_PAREN)
         return FALSE;
     if (StartsWith(str, sObtained) || StartsWith(str, sReceived) || StartsWith(str, sRegistered))
@@ -464,8 +468,8 @@ void HoennLabelSpeaker(u8 *text)
 
 // The field message printer cleared the box for a new page (text.c). A page
 // that opens with "NAME: " ("…\pMAY: Hi!") switches the card to that name and
-// skips the label; a page that opens with your name and a space ("{PLAYER}
-// put away…") drops a card this file set. Other pages keep theirs.
+// skips the label; a page of narration (IsSpeech) drops a card this file
+// set. Other pages keep theirs.
 void HoennSpeakerNewPage(struct TextPrinter *printer)
 {
     const u8 *page = printer->printerTemplate.currentChar;
@@ -491,8 +495,9 @@ void HoennSpeakerNewPage(struct TextPrinter *printer)
         printer->printerTemplate.currentChar = page + i + 2;
         return;
     }
-    if (gSpeakerName != NULL && StartsWith(page, gSaveBlock2Ptr->playerName)
-        && page[StringLength(gSaveBlock2Ptr->playerName)] == CHAR_SPACE)
+    // A page of narration ("{PLAYER} put away…", "KESSLER's desk drawer is
+    // open.") drops a card this file set.
+    if (gSpeakerName != NULL && !IsSpeech(page, gSpeakerName))
     {
         TrySpawnAndShowNamebox(NULL, NAME_BOX_BASE_TILE_NUM);
         sAutoName = NULL;

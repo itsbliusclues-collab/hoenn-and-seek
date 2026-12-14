@@ -60,3 +60,6 @@ Aidan asked why round 1 fixed nothing past JOHTO. The honest answer: round 1 pla
 - SHOAL CAVE's old man finishes the SOOTOPOLIS bell and, in the same talk, gives his usual "bring me SHOAL SALT and SHELLS" line. It's his standing SHELL BELL trade, so it fits, but it reads a little abrupt.
 - MT. PYRE's summit can show the MONDAY lantern keeper while MAXIE and ARCHIE wait for their double. Both are calm, so they share the screen.
 - Both of SAFFRON's BLACK BELT students (K22) end their intro with the same line.
+
+## Name cards (Dec 14, Aidan: "could every named character get that?")
+Option 2, automatic: a named character's sprite gives a name box (like LYRA/ETHAN's), a leading "NAME: " label becomes the box and leaves the text, signs and narration get none. Pictures: `polish-playthrough/name-cards.png` (before/after: FALKNER, KURT, BROCK, PROF. BIRCH, the DOJO sign, the WHIRLPOOL), `name-cards-silver.png` (SILVER's pier scene), `name-cards-kessler.png` (JENNY and KESSLER switching per page). Design in CLAUDE.md's 2.3 notes. Limit: a character on a generic sprite (KESSLER, GORDON) only gets a box where the line is labeled.
