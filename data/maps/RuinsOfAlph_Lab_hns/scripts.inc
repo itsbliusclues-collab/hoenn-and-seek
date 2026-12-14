@@ -31,7 +31,7 @@ RuinsOfAlph_Lab_Text_Scientist1:
 	.string "built--or by whom.$"
 
 RuinsOfAlph_Lab_Text_Scientist2:
-	.string "There are odd patterns drawn on\n"
+	.string "There are odd patterns drawn\n"
 	.string "on the walls of the RUINS.\p"
 	.string "They must be the keys for\n"
 	.string "unraveling the RUINS' mystery.$"

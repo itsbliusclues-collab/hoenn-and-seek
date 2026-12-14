@@ -28,6 +28,7 @@
 #include "hoenn_radio.h"
 #include "overworld.h"
 #include "random.h"
+#include "regions.h"
 #include "region_map.h"
 #include "string_util.h"
 #include "pokemon.h"
@@ -49,14 +50,52 @@ struct HoennSwarm
 
 #include "data/hoenn_swarms.h"
 
-// Roll a new swarm (the daily reset): any row but yesterday's.
+// Polish playthrough (Dec 14, Aidan): a swarm only lands in a region you've
+// reached. Day one in NEW BARK used to hear about a PONYTA swarm on ROUTE 17;
+// KANTO counts once you're the JOHTO CHAMPION (FLAG_SYS_GAME_CLEAR, the S.S.
+// AQUA and the MAGNET TRAIN), HOENN once you've been there (the ferry lands in
+// SLATEPORT, the TIDAL STRAIT on ROUTE 105).
+bool32 HoennMapRegionReached(u8 mapGroup, u8 mapNum)
+{
+    u32 sec = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
+
+    if (IsHoennMapSec(sec))
+        return FlagGet(FLAG_VISITED_SLATEPORT_CITY) || FlagGet(FLAG_HOENN_CROSSED_STRAIT);
+    if (GetRegionForSectionId(sec) == REGION_KANTO)
+        return FlagGet(FLAG_SYS_GAME_CLEAR);
+    return TRUE;
+}
+
+static bool32 RowReached(u32 row)
+{
+    return HoennMapRegionReached(sHoennSwarms[row].mapGroup, sHoennSwarms[row].mapNum);
+}
+
+// Roll a new swarm (the daily reset): any reachable row but yesterday's.
 void HoennSwarmRoll(void)
 {
-    u32 n = ARRAY_COUNT(sHoennSwarms), old = VarGet(VAR_HOENN_SWARM_TODAY), pick;
+    u8 rows[ARRAY_COUNT(sHoennSwarms)];
+    u32 n = 0, i, old = VarGet(VAR_HOENN_SWARM_TODAY), pick;
 
-    pick = Random() % n;
-    if (n > 1 && pick + 1 == old)
-        pick = (pick + 1 + Random() % (n - 1)) % n;
+    for (i = 0; i < ARRAY_COUNT(sHoennSwarms); i++)
+    {
+        if (RowReached(i) && (i + 1 != old))
+            rows[n++] = i;
+    }
+    if (n == 0) // only yesterday's is reachable (or none: keep every row)
+    {
+        for (i = 0; i < ARRAY_COUNT(sHoennSwarms); i++)
+        {
+            if (RowReached(i))
+                rows[n++] = i;
+        }
+    }
+    if (n == 0)
+    {
+        for (i = 0; i < ARRAY_COUNT(sHoennSwarms); i++)
+            rows[n++] = i;
+    }
+    pick = rows[Random() % n];
     VarSet(VAR_HOENN_SWARM_TODAY, pick + 1);
 }
 
@@ -64,7 +103,8 @@ static const struct HoennSwarm *Today(void)
 {
     u32 i = VarGet(VAR_HOENN_SWARM_TODAY);
 
-    if (i == 0 || i > ARRAY_COUNT(sHoennSwarms))
+    // Not rolled yet, or rolled (by an older save) in a region you can't reach.
+    if (i == 0 || i > ARRAY_COUNT(sHoennSwarms) || !RowReached(i - 1))
     {
         HoennSwarmRoll();
         i = VarGet(VAR_HOENN_SWARM_TODAY);

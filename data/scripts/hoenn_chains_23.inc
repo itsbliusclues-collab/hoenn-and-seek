@@ -93,7 +93,15 @@ HoennSeek_EventScript_ChainWhitneyBarnGift:
 	end
 
 HoennSeek_EventScript_ChainWhitneyBarnAfter:
+	specialvar VAR_RESULT, HoennGoldenrodTakeoverForScript
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ChainWhitneyBarnTakeover
 	msgbox HoennSeek_Text_ChainWhitneyWaitRadio, MSGBOX_DEFAULT
+	release
+	end
+
+@ ROCKET holds the RADIO TOWER: the show waits (StepReady keeps her here).
+HoennSeek_EventScript_ChainWhitneyBarnTakeover:
+	msgbox HoennSeek_Text_ChainWhitneyWaitTakeover, MSGBOX_DEFAULT
 	release
 	end
 
@@ -186,6 +194,12 @@ HoennSeek_Text_ChainWhitneyBarn2:
 HoennSeek_Text_ChainWhitneyWaitRadio:
 	.string "Next weekend's the big day! Meet me\n"
 	.string "at the RADIO TOWER, in GOLDENROD.$"
+
+HoennSeek_Text_ChainWhitneyWaitTakeover:
+	.string "BUENA's show is off the air. TEAM\n"
+	.string "ROCKET took over the RADIO TOWER!\p"
+	.string "I'm staying here with the MILTANK\n"
+	.string "till it's safe. Then we're on!$"
 
 HoennSeek_Text_ChainWhitneyRadio1:
 	.string "{PLAYER}! I did it! Well…\p"

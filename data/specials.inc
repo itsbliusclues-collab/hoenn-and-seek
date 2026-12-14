@@ -892,6 +892,7 @@ gSpecials::
 	def_special HoennJennyReward
 	def_special HoennJennySolve
 	def_special HoennJennyLeave
+	def_special HoennJennyLeadLeave
 	def_special HoennJennyFinale
 	def_special HoennJennyFinaleOwed
 	def_special HoennJennyCallBegin
@@ -971,3 +972,4 @@ gSpecials::
 	def_special HoennForgeryWatch           @ H61
 	def_special HoennE4OpenHouse            @ H68
 	def_special Mom_BufferGiftList          @ Mom's mixed gifts (Dec 14)
+	def_special HoennGoldenrodTakeoverForScript @ polish playthrough: WHITNEY waits out ROCKET

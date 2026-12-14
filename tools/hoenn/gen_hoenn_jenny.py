@@ -25,6 +25,10 @@ UNDERGROUND entrance, has no connections of its own).
 Dec 11 (Aidan): a city may name "leave" (north/south/east/west): the way she walks
 off after her report (VERMILION: north, toward CERULEAN). Without it she walks away
 from you. Either way she walks until she's off screen (src/hoenn_jenny.c).
+Dec 14 (polish playthrough): a talk or trainer lead walks off the same way once its
+scene is done (a wild lead still fades), and the lead may name its own "leave" (the
+way its text says it goes: the ZIGZAGOON toward OLDALE). With no straight way off
+screen both take the shortest winding one.
 Deterministic; regen_all.sh runs it. Re-run after editing the JSON, then rebuild.
 """
 import glob, json, os, re, sys
@@ -102,7 +106,8 @@ def obj(local_id, gfx, x, y, facing, script, flag, elevation):
 
 
 def lead_script(c, region, key):
-    """The lead object's script: the scene, then HoennSeek_EventScript_JennyLeadDone."""
+    """The lead object's script: the scene, then HoennSeek_EventScript_JennyLeadDone (walks off;
+    a wild lead fades, HoennSeek_EventScript_JennyLeadFade)."""
     lead, t = c["lead"], c["texts"]
     name = "HoennSeek_EventScript_JennyLead_%s" % key
     out = ["%s::" % name, "\tlock", "\tfaceplayer"]
@@ -128,7 +133,8 @@ def lead_script(c, region, key):
                 "\tgoto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, %s" % fled,
                 "\tgoto_if_eq VAR_RESULT, B_OUTCOME_MON_FLED, %s" % fled,
                 "\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead_after")]
-    out += ["\tsetvar VAR_0x8004, HOENN_JENNY_%s" % region, "\tgoto HoennSeek_EventScript_JennyLeadDone", ""]
+    done = "HoennSeek_EventScript_JennyLeadFade" if lead["kind"] == "wild" else "HoennSeek_EventScript_JennyLeadDone"
+    out += ["\tsetvar VAR_0x8004, HOENN_JENNY_%s" % region, "\tgoto %s" % done, ""]
     if lead["kind"] == "wild":
         out += ["%s:" % fled, "\tmsgbox %s, MSGBOX_DEFAULT" % label(key, "lead_fled"), "\trelease", "\tend", ""]
     return name, out
@@ -236,8 +242,12 @@ def main():
             if leave not in (None, "north", "south", "east", "west"):
                 sys.exit(f"{key}: leave must be north, south, east or west")
             leave = "DIR_" + leave.upper() if leave else "DIR_NONE"
-            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %s, %d, %s, {%s}},  // %s %d: %s"
-                        % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0], leave,
+            lead_leave = lead.get("leave")
+            if lead_leave not in (None, "north", "south", "east", "west"):
+                sys.exit(f"{key}: the lead's leave must be north, south, east or west")
+            lead_leave = "DIR_" + lead_leave.upper() if lead_leave else "DIR_NONE"
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %s, %s, %d, %s, {%s}},  // %s %d: %s"
+                        % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0], leave, lead_leave,
                            conds_c(c.get("appears", [])), conds_c(c["gate"]), conds_c(lead.get("done", [])),
                            conds_c(lead.get("appears", [])),
                            "sJennyVariants_%s" % key if vrows else "NULL", len(vrows), near,

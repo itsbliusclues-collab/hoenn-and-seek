@@ -259,6 +259,9 @@ static const u8 *FindForecast(void)
 
             if (f->hoenn != inHoenn || !HoennHintConditionsHold(f->conds, f->condCount))
                 continue;
+            // Polish playthrough: no KANTO forecast before you can go there.
+            if (!HoennMapRegionReached(f->map >> 8, f->map & 0xFF))
+                continue;
             if (HoennIsSpecialWeatherInDays(f->map >> 8, f->map & 0xFF, days))
             {
                 StringCopy(gStringVar1, days == 0 ? sText_Today : sText_Tomorrow);
