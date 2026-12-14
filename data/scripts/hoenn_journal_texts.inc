@@ -2710,6 +2710,48 @@ HoennSeek_Text_JournalJennySnoringStep1::
 HoennSeek_Text_JournalJennySnoringStep2::
 	.string "The rumble was a WAILORD snoring\nin ROUTE 131's strait, and it's\lmoved on. Tell OFFICER JENNY\lin PACIFIDLOG.$"
 
+HoennSeek_Text_JournalAquaScannerHint::
+	.string "A fried sonar?$"
+
+HoennSeek_Text_JournalAquaScannerTitle::
+	.string "AQUA's SCANNER$"
+
+HoennSeek_Text_JournalAquaScannerRumor::
+	.string "TEAM AQUA does sea rescues now,\nbut their sub's sonar is fried.\lMATT at SLATEPORT's harbor says\lthe old SCANNER on the ABANDONED\lSHIP's flooded floor could\lreplace it.$"
+
+HoennSeek_Text_JournalAquaScannerFoundText::
+	.string "You brought ARCHIE the SCANNER in\nAQUA's LILYCOVE hideout, and he\lbattled you to say thanks.$"
+
+HoennSeek_Text_JournalMagmaTorkoalHint::
+	.string "A runaway TORKOAL?$"
+
+HoennSeek_Text_JournalMagmaTorkoalTitle::
+	.string "MAGMA's TORKOAL$"
+
+HoennSeek_Text_JournalMagmaTorkoalRumor::
+	.string "TEAM MAGMA studies volcanoes now.\nTABITHA's station in their old\lhideout lost its TORKOAL, and she\lthinks it went into the\lFIERY PATH.$"
+
+HoennSeek_Text_JournalMagmaTorkoalFoundText::
+	.string "The TORKOAL went home, and MAXIE\nbattled you on MT. CHIMNEY's\lsummit to thank you.$"
+
+HoennSeek_Text_JournalMagmaTorkoalStep1::
+	.string "The TORKOAL calmed down and headed\nhome. Tell TABITHA in\lMAGMA's station.$"
+
+HoennSeek_Text_JournalMagmaTorkoalStep2::
+	.string "TABITHA has her TORKOAL back.\nMAXIE wants to hear about it\lhimself, on MT. CHIMNEY's summit.$"
+
+HoennSeek_Text_JournalTeamsSummitHint::
+	.string "Rivals, together?$"
+
+HoennSeek_Text_JournalTeamsSummitTitle::
+	.string "MAXIE and ARCHIE$"
+
+HoennSeek_Text_JournalTeamsSummitRumor::
+	.string "With both teams' troubles sorted,\nMAXIE and ARCHIE are waiting\ltogether on MT. PYRE's summit.\lThey want to battle you side\lby side.$"
+
+HoennSeek_Text_JournalTeamsSummitFoundText::
+	.string "MAXIE and ARCHIE battled you\ntogether on MT. PYRE's summit.\lAfterwards they said GROUDON and\lKYOGRE rest under the\lSEAFOAM waters.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 

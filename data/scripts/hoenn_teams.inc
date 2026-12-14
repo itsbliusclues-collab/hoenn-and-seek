@@ -53,6 +53,7 @@ HoennSeek_EventScript_Shelly::
 	end
 HoennSeek_EventScript_ShellyIntro::
 	msgbox HoennSeek_Text_ShellyIntro, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_HEARD_AQUA_SCANNER @ she sends you to MATT
 	release
 	end
 
@@ -64,6 +65,7 @@ HoennSeek_EventScript_Archie::
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ArchieScanner
 	goto_if_set FLAG_HOENN_AQUA_QUEST, HoennSeek_EventScript_ArchieWaiting
 	msgbox HoennSeek_Text_ArchieIntro, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_HEARD_AQUA_SCANNER
 	release
 	end
 HoennSeek_EventScript_ArchieWaiting::
@@ -173,6 +175,7 @@ HoennSeek_EventScript_Maxie::
 	goto_if_set FLAG_HOENN_MAGMA_REPORT, HoennSeek_EventScript_MaxieReport
 	goto_if_set FLAG_HOENN_MAGMA_QUEST, HoennSeek_EventScript_MaxieWaiting
 	msgbox HoennSeek_Text_MaxieIntro, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_HEARD_MAGMA_TORKOAL
 	release
 	end
 HoennSeek_EventScript_MaxieWaiting::
@@ -241,6 +244,7 @@ HoennSeek_EventScript_SummitLeaders::
 	call HoennSeek_EventScript_SummitBattle
 	msgbox HoennSeek_Text_SummitAfter, MSGBOX_DEFAULT
 	setflag FLAG_HOENN_TEAMS_DOUBLE_WON
+	setflag FLAG_HOENN_HEARD_SEAFOAM_TITANS @ they name the SEAFOAM waters and the ORBS
 	release
 	end
 HoennSeek_EventScript_SummitRematch::
