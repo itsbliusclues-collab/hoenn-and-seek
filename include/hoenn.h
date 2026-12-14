@@ -155,6 +155,7 @@ const u8 *HoennJournalFieldNote(void);
 bool32 HoennJournalPageComplete(u32 page);
 u16 HoennJournalPageDone(void); // specialvar, page in VAR_0x8004
 // 2.1-07: the daily swarm (src/hoenn_swarm.c) and soil planting (src/hoenn_2_1_lane_a.c)
+bool32 HoennMapRegionReached(u8 mapGroup, u8 mapNum); // polish playthrough: KANTO after the JOHTO title, HOENN once visited
 void HoennSwarmRoll(void);
 bool32 HoennSwarmHere(void);
 void HoennSwarmPick(u16 *species, u8 *level);
