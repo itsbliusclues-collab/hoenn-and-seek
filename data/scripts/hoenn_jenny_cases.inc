@@ -241,7 +241,7 @@ HoennSeek_EventScript_JennyLead_SHOPLIFTER::
 	goto_if_eq VAR_RESULT, B_OUTCOME_MON_FLED, HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled
 	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_LeadAfter, MSGBOX_DEFAULT
 	setvar VAR_0x8004, HOENN_JENNY_HOENN
-	goto HoennSeek_EventScript_JennyLeadDone
+	goto HoennSeek_EventScript_JennyLeadFade
 
 HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled:
 	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_LeadFled, MSGBOX_DEFAULT
@@ -282,7 +282,7 @@ HoennSeek_Text_Jenny_SENTRET_Remind::
 	.string "The SENTRET ran north, toward\nROUTE 30's berry trees. It's small\land brown with a big striped tail.$"
 
 HoennSeek_Text_Jenny_SENTRET_Lead::
-	.string "The SENTRET stands up on its tail,\nstares at you, then scampers off\ltoward CHERRYGROVE!$"
+	.string "The SENTRET stands up on its tail,\nstares at you, then scampers off\lup the path!$"
 
 HoennSeek_Text_Jenny_SENTRET_Report::
 	.string "It came home on its own! The girl\nwas so happy she cried. Thank\lyou, {PLAYER}.\pI wrote your name in my report, so\nI have your POKéGEAR number now.\lHere, for your trouble.$"
@@ -633,7 +633,7 @@ HoennSeek_Text_Jenny_SANDCASTLES_Remind::
 	.string "Try ROUTE 106's beach, west of\ntown, past GRANITE CAVE. Look for\lanyone with really big hands.$"
 
 HoennSeek_Text_Jenny_SANDCASTLES_Lead::
-	.string "The MAKUHITA slaps the sand.\nThwack! Thwack! It sees you, bows\lpolitely and waddles off toward\lthe GYM.$"
+	.string "The MAKUHITA slaps the sand.\nThwack! Thwack! It sees you, bows\lpolitely and waddles off down\lthe beach.$"
 
 HoennSeek_Text_Jenny_SANDCASTLES_Report::
 	.string "One of BRAWLY's MAKUHITA,\npracticing ARM THRUST on the\lsandcastles! It thought they were\ltraining targets.\pBRAWLY bought the kids a bucket\neach and promised them a fort.\lThey made this for you, to\lsay thanks.$"

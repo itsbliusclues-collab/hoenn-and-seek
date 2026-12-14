@@ -207,7 +207,7 @@ SaffronCity_FightingDojo_Text_WouldYouLikeToBattle:
 
 SaffronCity_FightingDojo_Text_BlackBelt:
 	.string "You enter the FIGHTING DOJO!\p"
-	.string "Here, you may hone the stats of\n"
+	.string "Here, you may hone the stats\n"
 	.string "of your POKéMON by battle!$"
 
 SaffronCity_FightingDojo_Text_Sign1:

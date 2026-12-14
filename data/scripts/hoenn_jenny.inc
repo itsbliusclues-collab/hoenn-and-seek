@@ -179,9 +179,24 @@ HoennSeek_EventScript_JennyThanksBagFull:
 	end
 
 @ ---------------------------------------------------------------- leads
-@ Every generated lead script ends here (VAR_0x8004 = the region): the lead is
-@ done and its object leaves.
+@ Every generated talk or trainer lead ends here (VAR_0x8004 = the region): the
+@ lead is done and its object walks off until it's off screen, the way JENNY
+@ leaves after a report (HoennJennyLeadLeave: the lead's "leave" way, else away from you).
+@ Polish playthrough (Dec 14, Aidan: sprites walk off, they don't vanish): it used
+@ to fade out where it stood. With no open way off screen it still fades.
 HoennSeek_EventScript_JennyLeadDone::
+	special HoennJennyLeadDone
+	closemessage
+	specialvar VAR_RESULT, HoennJennyLeadLeave
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_JennyWalkOff
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ A wild lead (beaten or caught) is gone at once: the screen fades.
+HoennSeek_EventScript_JennyLeadFade::
 	special HoennJennyLeadDone
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK

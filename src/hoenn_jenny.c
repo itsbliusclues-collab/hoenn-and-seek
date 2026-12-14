@@ -81,6 +81,7 @@
 #include "regions.h"
 #include "region_map.h"
 #include "overworld.h"
+#include "malloc.h"
 
 #if IS_HNS
 
@@ -111,6 +112,7 @@ struct HoennJennyCase
     u8 rewardCount;
     u16 rewardItem;
     u8 leaveDir; // DIR_*: the way she walks off after her report (DIR_NONE: away from you)
+    u8 leadLeaveDir; // DIR_*: the way a talk or trainer lead walks off (DIR_NONE: away from you)
     const struct HoennHintCond *appears; // she's only in the city once these hold
     u8 appearsCount;
     const struct HoennHintCond *gate; // the case opens when these hold
@@ -478,6 +480,7 @@ void HoennJennyCallBegin(void)
 }
 
 // specialvar VAR_RESULT, HoennJennyLeave: after her report, the JENNY you talked to
+// (or, since Dec 14, a talk or trainer lead once its scene is done)
 // walks off over open land until she's off screen, and her people's pet, if one
 // stands within 2 tiles with her hide flag, steps onto her tile and follows one step
 // behind. Which way: her case's "leave" direction first (VERMILION: north, toward
@@ -540,19 +543,125 @@ static void JennyStartMoves(struct ObjectEvent *obj, const u8 *moves)
     ScriptMovement_StartObjectMovementScript(obj->localId, obj->mapNum, obj->mapGroup, moves);
 }
 
-// The way this city's case says she leaves (DIR_NONE: none named).
-static u32 CaseLeaveDir(void)
+// The way this city's case says she leaves, or this map's lead (DIR_NONE: none named).
+static u32 CaseLeaveDir(bool32 lead)
 {
     u32 i;
     u16 map = CurrentMap();
 
     for (i = 0; i < ARRAY_COUNT(sJennyCases); i++)
-        if (sJennyCases[i].cityMap == map)
+    {
+        if (!lead && sJennyCases[i].cityMap == map)
             return sJennyCases[i].leaveDir;
+        if (lead && sJennyCases[i].leadMap == map)
+            return sJennyCases[i].leadLeaveDir;
+    }
     return DIR_NONE;
 }
 
+// The fallback when no straight line gets her off screen (Dec 14 polish playthrough:
+// Route 30's SENTRET lead stands in a nook with a wall 5 tiles north, so it faded out
+// in place): a breadth-first search over open land within JENNY_LEAVE_MAX_STEPS of
+// her, trying the ways in `order` first at every tile, for the nearest tile where she
+// is off screen and (with a pet a step or two behind) so is the pet. The moves go in
+// sJennyLeaveMoves; returns the step count, or 0 if there's no such tile.
+#define JENNY_BFS_SIZE (JENNY_LEAVE_MAX_STEPS * 2 + 1)
+#define JENNY_BFS_CELL(dx, dy) (((dy) + JENNY_LEAVE_MAX_STEPS) * JENNY_BFS_SIZE + (dx) + JENNY_LEAVE_MAX_STEPS)
+static u32 JennySearchWayOff(s32 x0, s32 y0, const u8 *order, u32 orderCount, bool32 hasPet, u32 petApproach)
+{
+    static const s8 sStep[][2] = {
+        [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0},
+    };
+    u8 *from = AllocZeroed(JENNY_BFS_SIZE * JENNY_BFS_SIZE); // 0 = unseen, else the DIR_* + 1 it was reached by
+    u8 *depth = AllocZeroed(JENNY_BFS_SIZE * JENNY_BFS_SIZE);
+    u16 *queue = Alloc(JENNY_BFS_SIZE * JENNY_BFS_SIZE * sizeof(u16));
+    u32 head = 0, tail = 0, steps = 0, i, k;
+    bool32 found = FALSE;
+    s32 cx, cy;
+    u8 path[JENNY_LEAVE_MAX_STEPS];
+
+    if (from != NULL && depth != NULL && queue != NULL)
+    {
+        from[JENNY_BFS_CELL(0, 0)] = 0xFF;
+        queue[tail++] = JENNY_BFS_CELL(0, 0);
+    }
+    while (head < tail && !found)
+    {
+        u32 cell = queue[head++];
+        s32 dx = (s32)(cell % JENNY_BFS_SIZE) - JENNY_LEAVE_MAX_STEPS;
+        s32 dy = (s32)(cell / JENNY_BFS_SIZE) - JENNY_LEAVE_MAX_STEPS;
+
+        if (depth[cell] >= JENNY_LEAVE_MAX_STEPS)
+            continue;
+        for (i = 0; i < orderCount && !found; i++)
+        {
+            u32 d = order[i];
+            s32 nx = dx + sStep[d][0], ny = dy + sStep[d][1];
+            u32 next;
+
+            if (nx < -JENNY_LEAVE_MAX_STEPS || nx > JENNY_LEAVE_MAX_STEPS
+             || ny < -JENNY_LEAVE_MAX_STEPS || ny > JENNY_LEAVE_MAX_STEPS)
+                continue;
+            next = JENNY_BFS_CELL(nx, ny);
+            if (from[next] != 0 || !JennyOpenLand(x0 + nx, y0 + ny, OBJECT_EVENTS_COUNT))
+                continue;
+            from[next] = d + 1;
+            depth[next] = depth[cell] + 1;
+            queue[tail++] = next;
+            if (depth[next] < JENNY_LEAVE_MIN_STEPS || !JennyOffScreen(x0 + nx, y0 + ny))
+                continue;
+            // Walk the path back; the pet ends petApproach tiles behind her on it.
+            steps = depth[next];
+            cx = nx, cy = ny;
+            for (k = steps; k > 0; k--)
+            {
+                u32 dd = from[JENNY_BFS_CELL(cx, cy)] - 1;
+                path[k - 1] = dd;
+                cx -= sStep[dd][0];
+                cy -= sStep[dd][1];
+            }
+            if (hasPet)
+            {
+                cx = 0, cy = 0;
+                for (k = 0; k + petApproach < steps; k++)
+                    cx += sStep[path[k]][0], cy += sStep[path[k]][1];
+                if (!JennyOffScreen(x0 + cx, y0 + cy))
+                    continue;
+            }
+            found = TRUE;
+        }
+    }
+    if (found)
+    {
+        for (k = 0; k < steps; k++)
+            sJennyLeaveMoves[k] = GetWalkNormalMovementAction(path[k]);
+        sJennyLeaveMoves[k] = MOVEMENT_ACTION_STEP_END;
+    }
+    else
+    {
+        steps = 0;
+    }
+    TRY_FREE_AND_SET_NULL(from);
+    TRY_FREE_AND_SET_NULL(depth);
+    TRY_FREE_AND_SET_NULL(queue);
+    return steps;
+}
+
+static bool16 JennyLeave(bool32 lead);
+
 bool16 HoennJennyLeave(void)
+{
+    return JennyLeave(FALSE);
+}
+
+// specialvar VAR_RESULT, HoennJennyLeadLeave: the same walk off for the lead you just
+// dealt with (the lead's "leave" way first). A lead has no pet.
+bool16 HoennJennyLeadLeave(void)
+{
+    return JennyLeave(TRUE);
+}
+
+static bool16 JennyLeave(bool32 lead)
 {
     static const s8 sDeltas[][2] = {
         [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0},
@@ -576,7 +685,7 @@ bool16 HoennJennyLeave(void)
     jt = GetObjectEventTemplateByLocalIdAndMap(jenny->localId, jenny->mapNum, jenny->mapGroup);
 
     // Her pet: a people's pet with her hide flag, 2 tiles away at most.
-    for (i = 0; jt != NULL && i < OBJECT_EVENTS_COUNT; i++)
+    for (i = 0; !lead && jt != NULL && i < OBJECT_EVENTS_COUNT; i++)
     {
         struct ObjectEvent *o = &gObjectEvents[i];
 
@@ -621,7 +730,7 @@ bool16 HoennJennyLeave(void)
         away = DIR_NORTH;
     else
         away = DIR_SOUTH;
-    first = CaseLeaveDir();
+    first = CaseLeaveDir(lead);
     i = 0;
     if (first != DIR_NONE)
         order[i++] = first;
@@ -651,20 +760,27 @@ bool16 HoennJennyLeave(void)
             }
         }
     }
-    if (dir == DIR_NONE)
-        return FALSE;
-
-    for (k = 0; k < steps; k++)
-        sJennyLeaveMoves[k] = GetWalkNormalMovementAction(dir);
-    sJennyLeaveMoves[k] = MOVEMENT_ACTION_STEP_END;
+    if (dir != DIR_NONE)
+    {
+        for (k = 0; k < steps; k++)
+            sJennyLeaveMoves[k] = GetWalkNormalMovementAction(dir);
+        sJennyLeaveMoves[k] = MOVEMENT_ACTION_STEP_END;
+    }
+    else
+    {
+        // No straight way: the shortest winding one over open land, if any.
+        steps = JennySearchWayOff(x, y, order, i, pet != NULL, petApproach);
+        if (steps == 0)
+            return FALSE;
+    }
     JennyStartMoves(jenny, sJennyLeaveMoves);
 
     // The pet takes the way to her tile, then her steps, so it ends a step or two behind her.
     if (pet != NULL)
     {
         k = petApproach;
-        while (k < steps)
-            sJennyPetMoves[k++] = GetWalkNormalMovementAction(dir);
+        for (j = 0; k < steps; j++)
+            sJennyPetMoves[k++] = sJennyLeaveMoves[j];
         sJennyPetMoves[k] = MOVEMENT_ACTION_STEP_END;
         JennyStartMoves(pet, sJennyPetMoves);
     }

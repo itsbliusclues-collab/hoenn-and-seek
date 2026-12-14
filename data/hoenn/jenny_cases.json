@@ -82,6 +82,7 @@
       ],
       "gate": [],
       "lead": {
+        "leave": "north",
         "kind": "talk",
         "map": "Route30_hns",
         "x": 29,
@@ -111,7 +112,7 @@
           "Men in black… I'll keep an eye out. Could you check ROUTE 30's berry trees? A hungry SENTRET goes where the food is."
         ],
         "remind": "The SENTRET ran north, toward ROUTE 30's berry trees. It's small and brown with a big striped tail.",
-        "lead": "The SENTRET stands up on its tail, stares at you, then scampers off toward CHERRYGROVE!",
+        "lead": "The SENTRET stands up on its tail, stares at you, then scampers off up the path!",
         "report": [
           "It came home on its own! The girl was so happy she cried. Thank you, {PLAYER}.",
           "I wrote your name in my report, so I have your POKéGEAR number now. Here, for your trouble."
@@ -986,6 +987,7 @@
       },
       "gate": [],
       "lead": {
+        "leave": "north",
         "kind": "talk",
         "map": "Route101",
         "x": 17,
@@ -1073,7 +1075,7 @@
           "The kids are heartbroken. Someone was seen on ROUTE 106's beach at dawn. Could you go and ask around?"
         ],
         "remind": "Try ROUTE 106's beach, west of town, past GRANITE CAVE. Look for anyone with really big hands.",
-        "lead": "The MAKUHITA slaps the sand. Thwack! Thwack! It sees you, bows politely and waddles off toward the GYM.",
+        "lead": "The MAKUHITA slaps the sand. Thwack! Thwack! It sees you, bows politely and waddles off down the beach.",
         "report": [
           "One of BRAWLY's MAKUHITA, practicing ARM THRUST on the sandcastles! It thought they were training targets.",
           "BRAWLY bought the kids a bucket each and promised them a fort. They made this for you, to say thanks."
