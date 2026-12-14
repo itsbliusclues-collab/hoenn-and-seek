@@ -5648,3 +5648,392 @@ HoennSeek_Text_PyreGraveNamed:
 HoennSeek_Text_PyreGraveAgain:
 	.string "“RUSTY. Ever loyal.”\n"
 	.string "Fresh flowers lie in front of it.$"
+
+@ ================================================================ Line H-12
+@ MOSSDEEP, SHOAL CAVE and SOOTOPOLIS: H63 the ARON in STEVEN's house, H64 the
+@ bell for SOOTOPOLIS, H65 the diving dare, H66 the door guard retires.
+
+@ ---------------------------------------------------------------- H63
+@ An ARON from GRANITE CAVE has been gnawing the display cases in STEVEN's
+@ empty house (MossdeepCity_StevensHouse (9,4), FLAG_HOENN_HIDE_ARON_HOUSE).
+@ YES: it walks behind you in place of your follower
+@ (HoennStoriesFollowerOverride) to its mother LAIRON in GRANITE CAVE 1F
+@ (31,10), shown from then on. METAL COAT; STEVEN's letter gains a P.S.
+HoennSeek_EventScript_StevensAron::
+	lock
+	faceplayer
+	playmoncry SPECIES_ARON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_AronSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_StevensAron, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_StevensAronAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StevensAronStays
+	msgbox HoennSeek_Text_StevensAronFollows, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_ARON_FOLLOWING
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_STEVENS_ARON
+	setflag FLAG_HOENN_HIDE_ARON_HOUSE
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_StevensAronStays:
+	msgbox HoennSeek_Text_StevensAronStays, MSGBOX_DEFAULT
+	release
+	end
+
+@ Talking to it while it follows you.
+HoennSeek_EventScript_AronFollower::
+	lock
+	playmoncry SPECIES_ARON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_AronSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_AronFollower, MSGBOX_DEFAULT
+	release
+	end
+
+@ Its mother in GRANITE CAVE 1F: shown once the ARON follows you, and from
+@ then on with the ARON back at her side.
+HoennSeek_EventScript_GraniteLairon::
+	lock
+	faceplayer
+	playmoncry SPECIES_LAIRON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_LaironSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_unset FLAG_HOENN_ARON_FOLLOWING, HoennSeek_EventScript_GraniteLaironHome
+	checkitemspace ITEM_METAL_COAT
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_LaironReunion, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	clearflag FLAG_HOENN_ARON_FOLLOWING
+	setflag FLAG_HOENN_ARON_DONE
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_LaironGift, MSGBOX_DEFAULT
+	giveitem ITEM_METAL_COAT
+	release
+	end
+HoennSeek_EventScript_GraniteLaironHome:
+	msgbox HoennSeek_Text_LaironHome, MSGBOX_DEFAULT
+	release
+	end
+
+@ STEVEN's letter (HoennSeek_EventScript_StevensLetter calls this last).
+HoennSeek_EventScript_StevensLetterAron::
+	goto_if_unset FLAG_HOENN_ARON_DONE, HoennSeek_EventScript_StevensLetterAronNone
+	msgbox HoennSeek_Text_StevensLetterAron, MSGBOX_DEFAULT
+HoennSeek_EventScript_StevensLetterAronNone:
+	return
+
+@ ---------------------------------------------------------------- H64
+@ The "first" script of SHOAL CAVE's old man (npc_hints.json): he asks once
+@ for 8 SHOAL SALT and 8 SHOAL SHELLS (two days of both tides) for a big SHELL
+@ BELL for SOOTOPOLIS. While he waits he only talks about it; once it's made
+@ he's back to his own script and hint lines. A SHELL BELL for you; the big
+@ one hangs by SOOTOPOLIS's lake (HoennSeek_EventScript_SootopolisBell).
+HoennSeek_EventScript_ShoalBell::
+	goto_if_set FLAG_HOENN_BELL_DONE, HoennSeek_EventScript_ShoalBellReturn
+	goto_if_set FLAG_HOENN_BELL_TOLD, HoennSeek_EventScript_ShoalBellCheck
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_ShoalBellAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BELL_TOLD
+	release
+	end
+HoennSeek_EventScript_ShoalBellCheck:
+	lock
+	faceplayer
+	checkitem ITEM_SHOAL_SALT, 8
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ShoalBellRemind
+	checkitem ITEM_SHOAL_SHELL, 8
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ShoalBellRemind
+	checkitemspace ITEM_SHELL_BELL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ShoalBellMake, MSGBOX_DEFAULT
+	removeitem ITEM_SHOAL_SALT, 8
+	removeitem ITEM_SHOAL_SHELL, 8
+	setflag FLAG_HOENN_BELL_DONE
+	giveitem ITEM_SHELL_BELL
+	msgbox HoennSeek_Text_ShoalBellDone, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ShoalBellRemind:
+	msgbox HoennSeek_Text_ShoalBellRemind, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ShoalBellReturn:
+	return
+
+@ The bell's tree by SOOTOPOLIS's lake (bg event (14,45), read from (13,45)).
+HoennSeek_EventScript_SootopolisBell::
+	lockall
+	goto_if_set FLAG_HOENN_BELL_DONE, HoennSeek_EventScript_SootopolisBellHung
+	msgbox HoennSeek_Text_SootopolisBellEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SootopolisBellHung:
+	playse SE_M_HEAL_BELL
+	waitse
+	msgbox HoennSeek_Text_SootopolisBellHung, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- H65
+@ TAD on SOOTOPOLIS's west shore (13,44) dared his friend WES to DIVE in the
+@ crater lake. WES found an air pocket under the crater
+@ (SootopolisCity_AirPocket_hoenn, reached by pressing B on the bubbles at
+@ the west end of the cave under the lake) and is too scared to swim back.
+@ KING'S ROCK from WES (FLAG_HOENN_DARE_FOUND, his object flag), HEART SCALE
+@ from TAD. Finding WES first works too.
+HoennSeek_EventScript_DareBoy::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_DARE_DONE, HoennSeek_EventScript_DareBoyAfter
+	goto_if_set FLAG_HOENN_DARE_FOUND, HoennSeek_EventScript_DareBoyThanks
+	goto_if_set FLAG_HOENN_DARE_TOLD, HoennSeek_EventScript_DareBoyAgain
+	msgbox HoennSeek_Text_DareBoy, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DARE_TOLD
+	release
+	end
+HoennSeek_EventScript_DareBoyAgain:
+	msgbox HoennSeek_Text_DareBoyAgain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DareBoyThanks:
+	checkitemspace ITEM_HEART_SCALE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_DareBoyThanks, MSGBOX_DEFAULT
+	giveitem ITEM_HEART_SCALE
+	setflag FLAG_HOENN_DARE_TOLD
+	setflag FLAG_HOENN_DARE_DONE
+	msgbox HoennSeek_Text_DareBoyLesson, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DareBoyAfter:
+	msgbox HoennSeek_Text_DareBoyAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ WES, in the air pocket.
+HoennSeek_EventScript_DareFriend::
+	lock
+	faceplayer
+	checkitemspace ITEM_KINGS_ROCK
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	goto_if_set FLAG_HOENN_DARE_TOLD, HoennSeek_EventScript_DareFriendSent
+	msgbox HoennSeek_Text_DareFriend, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_DareFriendGift
+HoennSeek_EventScript_DareFriendSent:
+	msgbox HoennSeek_Text_DareFriendSent, MSGBOX_DEFAULT
+HoennSeek_EventScript_DareFriendGift:
+	giveitem ITEM_KINGS_ROCK
+	msgbox HoennSeek_Text_DareFriendBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_DARE_FRIEND
+	setflag FLAG_HOENN_DARE_FOUND
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ Underwater_SootopolisCity's ON_DIVE_WARP: B on the bubbles at (6,6)
+@ surfaces in the air pocket, anywhere else in the lake as before.
+HoennSeek_EventScript_UnderSootopolisDive::
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 6, HoennSeek_EventScript_UnderSootopolisLake
+	goto_if_ne VAR_0x8005, 6, HoennSeek_EventScript_UnderSootopolisLake
+	setdivewarp MAP_SOOTOPOLIS_CITY_AIR_POCKET_HOENN, 10, 17
+	end
+HoennSeek_EventScript_UnderSootopolisLake:
+	setdivewarp MAP_SOOTOPOLIS_CITY, 29, 53
+	end
+
+@ ---------------------------------------------------------------- H66
+@ SOOTOPOLIS's CAVE OF ORIGIN guard: one call after faceplayer in
+@ SootopolisCity_EventScript_CaveOfOriginExpert. Once JUAN's weekend chain is
+@ done he hands the door over to you (someone JUAN trusts) and retires to the
+@ lake's west shore (14,41); SootopolisCity_EventScript_SetExpertBlockCaveEntrance
+@ puts him there on later visits, so the way into CAVE OF ORIGIN is open.
+HoennSeek_EventScript_DoorGuard::
+	goto_if_set FLAG_HOENN_GUARD_RETIRED, HoennSeek_EventScript_DoorGuardRetired
+	goto_if_ne VAR_HOENN_CHAIN_JUAN, HOENN_CHAIN_DONE, HoennSeek_EventScript_DoorGuardReturn
+	msgbox HoennSeek_Text_DoorGuardRetires, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_GUARD_RETIRED
+	fadescreenswapbuffers FADE_TO_BLACK
+	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 14, 41
+	setobjectxy LOCALID_SOOTOPOLIS_EXPERT, 14, 41
+	setobjectmovementtype LOCALID_SOOTOPOLIS_EXPERT, MOVEMENT_TYPE_FACE_RIGHT
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_DoorGuardOpen, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DoorGuardRetired:
+	msgbox HoennSeek_Text_DoorGuardShore, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DoorGuardReturn:
+	return
+
+@ From SootopolisCity_EventScript_SetExpertBlockCaveEntrance (OnTransition).
+HoennSeek_EventScript_DoorGuardPlace::
+	goto_if_unset FLAG_HOENN_GUARD_RETIRED, HoennSeek_EventScript_DoorGuardReturn
+	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 14, 41
+	setobjectmovementtype LOCALID_SOOTOPOLIS_EXPERT, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+@ ---------------------------------------------------------------- texts
+HoennSeek_Text_AronSound:
+	.string "Ron… ron!$"
+
+HoennSeek_Text_LaironSound:
+	.string "Gwrooon!$"
+
+HoennSeek_Text_StevensAron:
+	.string "A small ARON is gnawing on the metal\n"
+	.string "frame of a display case.\p"
+	.string "Gray rock dust from GRANITE CAVE\n"
+	.string "is still caked on its feet.$"
+
+HoennSeek_Text_StevensAronAsk:
+	.string "Take the ARON home to GRANITE CAVE?$"
+
+HoennSeek_Text_StevensAronFollows:
+	.string "The ARON let go of the case and\n"
+	.string "trotted after you!$"
+
+HoennSeek_Text_StevensAronStays:
+	.string "The ARON went back to chewing on\n"
+	.string "the case.$"
+
+HoennSeek_Text_AronFollower:
+	.string "The ARON is nibbling your BAG's\n"
+	.string "buckle. It keeps sniffing toward\l"
+	.string "DEWFORD and GRANITE CAVE.$"
+
+HoennSeek_Text_LaironReunion:
+	.string "The LAIRON's eyes lit up! The ARON\n"
+	.string "ran to it and pressed itself against\l"
+	.string "its mother's side.$"
+
+HoennSeek_Text_LaironGift:
+	.string "The LAIRON nudged something shiny\n"
+	.string "toward you with its nose.$"
+
+HoennSeek_Text_LaironHome:
+	.string "The LAIRON keeps watch over the\n"
+	.string "cave. Its ARON is asleep against\l"
+	.string "its side.$"
+
+HoennSeek_Text_StevensLetterAron:
+	.string "A new note is tucked under the\n"
+	.string "letter, in the same handwriting:\p"
+	.string "“P.S. The neighbors say someone\n"
+	.string "walked an ARON home from my house.\p"
+	.string "Thank you. Display cases can be\n"
+	.string "fixed. A lost ARON can't.”$"
+
+HoennSeek_Text_ShoalBellAsk:
+	.string "SOOTOPOLIS is still rebuilding\n"
+	.string "after the storms, you know.\p"
+	.string "I'd like to give them a SHELL BELL\n"
+	.string "big enough to hang by the lake.\p"
+	.string "That takes 8 SHOAL SALT and\n"
+	.string "8 SHOAL SHELLS. The tides only\l"
+	.string "leave 4 of each a day, mind.\p"
+	.string "Bring them, and I'll make you a\n"
+	.string "SHELL BELL as well.$"
+
+HoennSeek_Text_ShoalBellRemind:
+	.string "8 SHOAL SALT and 8 SHOAL SHELLS\n"
+	.string "for SOOTOPOLIS's bell. The salt at\l"
+	.string "low tide, the shells at high tide.$"
+
+HoennSeek_Text_ShoalBellMake:
+	.string "That's all of them!\n"
+	.string "Give me a moment…\p"
+	.string "There. One great bell for the city,\n"
+	.string "and a small one for you.$"
+
+HoennSeek_Text_ShoalBellDone:
+	.string "I'll row the big one over to\n"
+	.string "SOOTOPOLIS myself. Go and hear it\l"
+	.string "ring by the lake!$"
+
+HoennSeek_Text_SootopolisBellEmpty:
+	.string "An empty hook hangs from this tree.\n"
+	.string "“Reserved for SOOTOPOLIS's\l"
+	.string "new bell.”$"
+
+HoennSeek_Text_SootopolisBellHung:
+	.string "A great SHELL BELL hangs from the\n"
+	.string "tree. It chimed softly in the wind.\p"
+	.string "“From SHOAL CAVE, for SOOTOPOLIS.”$"
+
+HoennSeek_Text_DareBoy:
+	.string "TAD: I dared WES to DIVE in the lake,\n"
+	.string "and he went straight down!\p"
+	.string "But he never came back up. That was\n"
+	.string "this morning…\p"
+	.string "If you can DIVE, could you look for\n"
+	.string "him? Please don't tell my mom.$"
+
+HoennSeek_Text_DareBoyAgain:
+	.string "TAD: WES went down by this shore.\n"
+	.string "Maybe he swam west, under the rock?$"
+
+HoennSeek_Text_DareBoyThanks:
+	.string "TAD: WES is okay? There's air under\n"
+	.string "the crater? Phew!\p"
+	.string "No more dares. I mean it. Here, I\n"
+	.string "was saving this for my collection.$"
+
+HoennSeek_Text_DareBoyLesson:
+	.string "TAD: Next time I'll DIVE first.\n"
+	.string "Or, you know. Never.$"
+
+HoennSeek_Text_DareBoyAfter:
+	.string "TAD: WES says the air pocket was\n"
+	.string "the coolest thing ever. I'm still\l"
+	.string "not going down there.$"
+
+HoennSeek_Text_DareFriend:
+	.string "WES: Whoa! Someone else came down!\p"
+	.string "My friend dared me to DIVE. I found\n"
+	.string "this cave full of air, but the swim\l"
+	.string "back looked way too long.\p"
+	.string "You made it look easy. Here, I found\n"
+	.string "this on the bottom.$"
+
+HoennSeek_Text_DareFriendSent:
+	.string "WES: TAD sent you? He's probably\n"
+	.string "freaking out.\p"
+	.string "I found this cave full of air, but\n"
+	.string "the swim back looked way too long.\p"
+	.string "You made it look easy. Here, I found\n"
+	.string "this on the bottom.$"
+
+HoennSeek_Text_DareFriendBye:
+	.string "WES: If you got here, I can get back.\n"
+	.string "See you up top!$"
+
+HoennSeek_Text_DoorGuardRetires:
+	.string "JUAN spoke to me about you.\n"
+	.string "He trusts you, you know.\p"
+	.string "I've watched this door since the day\n"
+	.string "the city sealed it. That's long\l"
+	.string "enough for one old man.\p"
+	.string "The CAVE OF ORIGIN is yours to\n"
+	.string "watch now. I'm off to the lake.$"
+
+HoennSeek_Text_DoorGuardOpen:
+	.string "The way into the CAVE OF ORIGIN\n"
+	.string "is open now.$"
+
+HoennSeek_Text_DoorGuardShore:
+	.string "Retired, at last! I watch the water\n"
+	.string "now, not a door.\p"
+	.string "You'll keep an eye on the CAVE OF\n"
+	.string "ORIGIN for us, won't you?$"

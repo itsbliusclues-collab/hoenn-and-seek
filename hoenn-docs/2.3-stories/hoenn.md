@@ -413,6 +413,8 @@ SOOTOPOLIS's kids dare each other to DIVE in the crater lake. One didn't come ba
 ### H66. The door guard retires (S)
 The man who guards CAVE OF ORIGIN's door wants to retire, once someone JUAN trusts takes over (after JUAN's chain). **Reward:** none; his lines change and he moves to the beach.
 
+**Built (Hoenn 12):** H63: the ARON gnaws a display case in STEVEN's house (9,4). YES: it walks behind you in place of your follower (like K25's JYNX) and its mother LAIRON appears in GRANITE CAVE 1F (31,10); she gives a METAL COAT and keeps watch there from then on, and STEVEN's letter on his table ends with a P.S. H64: SHOAL CAVE's old man asks once for 8 SHOAL SALT and 8 SHOAL SHELLS (two days of both tides); while he waits his usual 4 + 4 trade is off. You get a SHELL BELL, and a hook on the tree by SOOTOPOLIS's west lakeshore (14,45) holds the big bell (it chimes when read). H65: TAD on the west shore (13,44) dared WES to DIVE. The existing cave under the crater lake (`Underwater_SootopolisCity`) gets a patch of bubbles at its west end (6,6); pressing B there surfaces in a new air pocket (`SootopolisCity_AirPocket_hoenn`, from SEAFLOOR CAVERN's entrance, the mockup Aidan saw), anywhere else in the lake surfaces in SOOTOPOLIS as before. WES gives a KING'S ROCK and swims home; TAD a HEART SCALE. DIVE from the pocket's water goes back to the bubbles; ESCAPE ROPE leads to SOOTOPOLIS. H66: once JUAN's weekend chain is done, the CAVE OF ORIGIN's guard hands the door to you and retires to the west lakeshore (14,41), so the cave is open (he used to stand on its only path). Hints: a MOSSDEEP woman (H63), a SOOTOPOLIS woman (H64, H65), a SOOTOPOLIS boy (H66).
+
 ---
 
 ## PACIFIDLOG and the sea routes

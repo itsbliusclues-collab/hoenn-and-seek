@@ -68,7 +68,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SootopolisCity_EventScript_NinjaBoy",
+      "script": "HoennSeek_EventScript_Hint_H66_SootopolisNinjaBoy",
       "flag": "0"
     },
     {
@@ -123,7 +123,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SootopolisCity_EventScript_Woman1",
+      "script": "HoennSeek_EventScript_Hint_H65_SootopolisWoman",
       "flag": "0"
     },
     {
@@ -320,6 +320,20 @@
       "flag": "FLAG_HOENN_CHAIN_JUAN_ISLAND"
     },
     {
+      "local_id": "LOCALID_HOENN_DARE_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 13,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_DareBoy",
+      "flag": "0"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_SPHEAL",
       "x": 55,
       "y": 56,
@@ -330,6 +344,19 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_OWMon",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ZIGZAGOON",
+      "x": 13,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_PeoplesPet",
       "flag": "0"
     }
   ],
@@ -475,6 +502,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "SootopolisCity_EventScript_CitySign"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 45,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HoennSeek_EventScript_SootopolisBell"
     }
   ]
 }

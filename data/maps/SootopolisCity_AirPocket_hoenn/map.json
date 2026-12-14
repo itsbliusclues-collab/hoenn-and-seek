@@ -1,0 +1,36 @@
+{
+  "id": "MAP_SOOTOPOLIS_CITY_AIR_POCKET_HOENN",
+  "name": "SootopolisCity_AirPocket_hoenn",
+  "layout": "LAYOUT_SOOTOPOLIS_CITY_AIR_POCKET_HOENN",
+  "music": "MUS_CAVE_OF_ORIGIN",
+  "region_map_section": "MAPSEC_SOOTOPOLIS_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "game_version": "hns",
+  "object_events": [
+    {
+      "local_id": "LOCALID_HOENN_DARE_FRIEND",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_DareFriend",
+      "flag": "FLAG_HOENN_DARE_FOUND"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

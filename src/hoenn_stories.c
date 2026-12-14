@@ -621,8 +621,18 @@ void HoennUpdateStories(void)
 // (HoennFollowerOverride, src/hoenn_lane_b.c), until the sailor takes her.
 extern const u8 HoennSeek_EventScript_JynxFollower[];
 
+// H63: STEVEN's ARON walks behind you the same way, until its family takes it.
+extern const u8 HoennSeek_EventScript_AronFollower[];
+
 bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 {
+    if (FlagGet(FLAG_HOENN_ARON_FOLLOWING))
+    {
+        *species = SPECIES_ARON;
+        *shiny = FALSE;
+        *female = FALSE;
+        return TRUE;
+    }
     if (!FlagGet(FLAG_HOENN_JYNX_FOLLOWING))
         return FALSE;
     *species = SPECIES_JYNX;
@@ -634,6 +644,8 @@ bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 // Talking to her while she follows.
 const u8 *HoennStoriesFollowerScript(void)
 {
+    if (FlagGet(FLAG_HOENN_ARON_FOLLOWING))
+        return HoennSeek_EventScript_AronFollower;
     return FlagGet(FLAG_HOENN_JYNX_FOLLOWING) ? HoennSeek_EventScript_JynxFollower : NULL;
 }
 

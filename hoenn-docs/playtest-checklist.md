@@ -1494,3 +1494,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The LOTTERY watch: three times of day in one day (morning, afternoon, evening, night). Is the count line clear about trying another time?
 - [ ] LESTER's team (SMEARGLE with Spore + Focus Sash, a Protean KECLEON, MR. MIME's screens): fair at its scaled level?
 - [ ] MT. PYRE's visitor: is the trip to LAVENDER's SOUL HOUSE and back worth a CLEANSE TAG and a SPELL TAG?
+
+## 2.3 stories, Hoenn line 12 (Dec 14; `2.3-stories/hoenn.md` H63–H66)
+- [ ] STEVEN's ARON: does it follow you through a whole trip (Fly, ferry, the GRANITE CAVE ladders)? Does your own follower come back once it's home?
+- [ ] The bell: 8 SHOAL SALT and 8 SHOAL SHELLS take two days of both tides. Too slow for a SHELL BELL, or fine since it's also the city's bell?
+- [ ] The diving dare: is "maybe he swam west, under the rock" enough to find the bubbles at the west end of the cave under the lake?
+- [ ] The air pocket: surfacing, talking to WES, then DIVE back down (and ESCAPE ROPE) all work from a real playthrough, not a warp?
+- [ ] The door guard: once he retires, does the CAVE OF ORIGIN's door and the cave beyond feel right to open after JUAN's chain?

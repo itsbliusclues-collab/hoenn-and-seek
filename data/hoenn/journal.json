@@ -1583,6 +1583,36 @@
        {"if": [{"flag": "FLAG_HOENN_VISITOR_TOLD"}], "text": "The old woman on MT. PYRE 1F needs RUSTY's grave found. LAVENDER's SOUL HOUSE kept the records."},
        {"if": [{"flag": "FLAG_HOENN_VISITOR_RECORDS"}], "text": "RUSTY's stone is on MT. PYRE 2F, with a bone carved on it."},
        {"if": [{"flag": "FLAG_HOENN_VISITOR_GRAVE"}], "text": "I found RUSTY's stone. His TRAINER is waiting on MT. PYRE 1F."}
-     ]}
+     ]},
+    {"key": "STEVENS_ARON", "page": "hoenn", "hint": "Chewed metal?", "title": "STEVEN's ARON",
+     "rumor": "Something has been gnawing the metal in STEVEN's empty house in MOSSDEEP.",
+     "found_text": "A lost ARON was chewing STEVEN's display cases. I walked it home to its mother in GRANITE CAVE, and she gave me a METAL COAT.",
+     "found": [{"flag": "FLAG_HOENN_ARON_DONE"}],
+     "heard": {"lines": ["STORY_STEVENS_ARON"]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_ARON_FOLLOWING"}], "text": "The ARON from STEVEN's house is following me. It keeps sniffing toward GRANITE CAVE."}
+     ]},
+    {"key": "SHOAL_BELL", "page": "hoenn", "hint": "A bell for a lake?", "title": "SOOTOPOLIS's bell",
+     "rumor": "SHOAL CAVE's old man wants to make a SHELL BELL big enough to hang by SOOTOPOLIS's lake.",
+     "found_text": "I brought SHOAL CAVE's old man 8 SHOAL SALT and 8 SHOAL SHELLS. The big bell hangs by SOOTOPOLIS's lake, and I got a SHELL BELL too.",
+     "found": [{"flag": "FLAG_HOENN_BELL_DONE"}],
+     "heard": {"lines": ["STORY_SHOAL_BELL"], "if": [{"flag": "FLAG_HOENN_BELL_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_BELL_TOLD"}], "text": "SHOAL CAVE's old man needs 8 SHOAL SALT and 8 SHOAL SHELLS. Salt at low tide, shells at high tide."}
+     ]},
+    {"key": "DIVING_DARE", "page": "hoenn", "hint": "Who went down?", "title": "The diving dare",
+     "rumor": "A boy in SOOTOPOLIS dove into the crater lake on a dare and hasn't come back up.",
+     "found_text": "WES was hiding in an air pocket under SOOTOPOLIS's crater. He gave me a KING'S ROCK, and TAD gave me a HEART SCALE.",
+     "found": [{"flag": "FLAG_HOENN_DARE_DONE"}],
+     "heard": {"lines": ["STORY_DIVING_DARE"], "if": [{"flag": "FLAG_HOENN_DARE_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DARE_TOLD"}], "text": "TAD's friend WES dove into SOOTOPOLIS's lake and never came back up. Maybe there's somewhere to come up under the crater."},
+       {"if": [{"flag": "FLAG_HOENN_DARE_FOUND"}], "text": "WES is safe. TAD on SOOTOPOLIS's west shore will want to hear."}
+     ]},
+    {"key": "DOOR_GUARD", "page": "hoenn", "hint": "A tired guard?", "title": "The door guard",
+     "rumor": "The old man guarding SOOTOPOLIS's CAVE OF ORIGIN would hand the door to someone JUAN trusts.",
+     "found_text": "Once JUAN trusted me, the CAVE OF ORIGIN's guard retired to the lakeshore. The cave is open to me now.",
+     "found": [{"flag": "FLAG_HOENN_GUARD_RETIRED"}],
+     "heard": {"lines": ["STORY_DOOR_GUARD"]}}
   ]
 }

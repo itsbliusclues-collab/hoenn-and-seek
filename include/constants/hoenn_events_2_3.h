@@ -752,7 +752,7 @@
 // ---- Line H-11: LILYCOVE and MT. PYRE (Dec 13)
 
 // H59, the painter's two dragons: an old painter on the LILYCOVE MUSEUM's 2F
-// can't remember the colours of two dragons he saw at dusk. The warm shards on
+// can't remember the colors of two dragons he saw at dusk. The warm shards on
 // SOUTHERN ISLAND (lane B's ENIGMA event) tell him: red and blue. 2 STAR PIECES.
 #define FLAG_HOENN_DRAGONS_TOLD         (HOENN_23_HOENN_FLAGS + 0x94) // he told you about his painting
 #define FLAG_HOENN_DRAGONS_DONE         (HOENN_23_HOENN_FLAGS + 0x95) // the painting is finished: 2 STAR PIECES given
@@ -789,5 +789,37 @@
 #define FLAG_HOENN_VISITOR_RECORDS      (HOENN_23_HOENN_FLAGS + 0x9C) // the caretaker found the record
 #define FLAG_HOENN_VISITOR_GRAVE        (HOENN_23_HOENN_FLAGS + 0x9D) // you found the stone on 2F
 #define FLAG_HOENN_VISITOR_DONE         (HOENN_23_HOENN_FLAGS + 0x9E) // she's been told: the tags given (also her object flag)
+
+// ---- Line H-12: MOSSDEEP, SHOAL CAVE and SOOTOPOLIS (Dec 14)
+
+// H63, the ARON in STEVEN's house: an ARON from GRANITE CAVE is gnawing the
+// display cases in STEVEN's empty house. It follows you (in place of your
+// follower, HoennStoriesFollowerOverride) to its mother LAIRON in GRANITE CAVE
+// 1F. METAL COAT; STEVEN's letter gains a P.S.
+#define FLAG_HOENN_ARON_FOLLOWING       (HOENN_23_HOENN_FLAGS + 0x9F) // the ARON walks behind you
+#define FLAG_HOENN_ARON_DONE            (HOENN_23_HOENN_FLAGS + 0xA0) // it's home: METAL COAT given
+#define FLAG_HOENN_HIDE_ARON_HOUSE      (HOENN_23_HOENN_FLAGS + 0xA1) // the ARON in STEVEN's house (set by HoennUpdateStoriesHoenn)
+#define FLAG_HOENN_HIDE_ARON_FAMILY     (HOENN_23_HOENN_FLAGS + 0xA2) // its mother LAIRON in GRANITE CAVE 1F (shown once the ARON follows you, and for good after)
+
+// H64, the bell for SOOTOPOLIS: SHOAL CAVE's old man makes a big SHELL BELL
+// for SOOTOPOLIS's rebuilding from 8 SHOAL SALT and 8 SHOAL SHELLS (two days'
+// worth of both tides). A SHELL BELL for you; the big one hangs by SOOTOPOLIS's
+// lake (a sign that reads differently once it's there).
+#define FLAG_HOENN_BELL_TOLD            (HOENN_23_HOENN_FLAGS + 0xA3) // he asked you
+#define FLAG_HOENN_BELL_DONE            (HOENN_23_HOENN_FLAGS + 0xA4) // the bell is made and hung
+
+// H65, the diving dare: a SOOTOPOLIS boy dared his friend to DIVE in the crater
+// lake, and the friend never came back up. He's in an air pocket under the
+// crater: press B on the bubbles at the west end of the cave under the lake
+// (Underwater_SootopolisCity (6,6)) to surface there (SootopolisCity_AirPocket_hoenn).
+// KING'S ROCK from the friend, HEART SCALE from the boy.
+#define FLAG_HOENN_DARE_TOLD            (HOENN_23_HOENN_FLAGS + 0xA5) // the boy told you
+#define FLAG_HOENN_DARE_FOUND           (HOENN_23_HOENN_FLAGS + 0xA6) // you found his friend (his object flag in the pocket)
+#define FLAG_HOENN_DARE_DONE            (HOENN_23_HOENN_FLAGS + 0xA7) // the boy thanked you: HEART SCALE
+
+// H66, the door guard retires: once JUAN's weekend chain is done, the man at
+// CAVE OF ORIGIN's door hands it over (you're someone JUAN trusts) and moves to
+// the lake's west shore (his template moved by HoennUpdateStoriesHoenn).
+#define FLAG_HOENN_GUARD_RETIRED        (HOENN_23_HOENN_FLAGS + 0xA8) // he's retired to the shore
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

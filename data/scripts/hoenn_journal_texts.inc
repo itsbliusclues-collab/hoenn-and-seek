@@ -3583,3 +3583,63 @@ HoennSeek_Text_JournalPyreVisitorStep2::
 HoennSeek_Text_JournalPyreVisitorStep3::
 	.string "I found RUSTY's stone. His TRAINER\nis waiting on MT. PYRE 1F.$"
 
+HoennSeek_Text_JournalStevensAronHint::
+	.string "Chewed metal?$"
+
+HoennSeek_Text_JournalStevensAronTitle::
+	.string "STEVEN's ARON$"
+
+HoennSeek_Text_JournalStevensAronRumor::
+	.string "Something has been gnawing the\nmetal in STEVEN's empty house\lin MOSSDEEP.$"
+
+HoennSeek_Text_JournalStevensAronFoundText::
+	.string "A lost ARON was chewing STEVEN's\ndisplay cases. I walked it home to\lits mother in GRANITE CAVE, and\lshe gave me a METAL COAT.$"
+
+HoennSeek_Text_JournalStevensAronStep1::
+	.string "The ARON from STEVEN's house is\nfollowing me. It keeps sniffing\ltoward GRANITE CAVE.$"
+
+HoennSeek_Text_JournalShoalBellHint::
+	.string "A bell for a lake?$"
+
+HoennSeek_Text_JournalShoalBellTitle::
+	.string "SOOTOPOLIS's bell$"
+
+HoennSeek_Text_JournalShoalBellRumor::
+	.string "SHOAL CAVE's old man wants to make\na SHELL BELL big enough to hang by\lSOOTOPOLIS's lake.$"
+
+HoennSeek_Text_JournalShoalBellFoundText::
+	.string "I brought SHOAL CAVE's old man 8\nSHOAL SALT and 8 SHOAL SHELLS. The\lbig bell hangs by SOOTOPOLIS's\llake, and I got a SHELL BELL too.$"
+
+HoennSeek_Text_JournalShoalBellStep1::
+	.string "SHOAL CAVE's old man needs 8 SHOAL\nSALT and 8 SHOAL SHELLS. Salt at\llow tide, shells at high tide.$"
+
+HoennSeek_Text_JournalDivingDareHint::
+	.string "Who went down?$"
+
+HoennSeek_Text_JournalDivingDareTitle::
+	.string "The diving dare$"
+
+HoennSeek_Text_JournalDivingDareRumor::
+	.string "A boy in SOOTOPOLIS dove into the\ncrater lake on a dare and hasn't\lcome back up.$"
+
+HoennSeek_Text_JournalDivingDareFoundText::
+	.string "WES was hiding in an air pocket\nunder SOOTOPOLIS's crater. He gave\lme a KING'S ROCK, and TAD gave me\la HEART SCALE.$"
+
+HoennSeek_Text_JournalDivingDareStep1::
+	.string "TAD's friend WES dove into\nSOOTOPOLIS's lake and never came\lback up. Maybe there's somewhere\lto come up under the crater.$"
+
+HoennSeek_Text_JournalDivingDareStep2::
+	.string "WES is safe. TAD on SOOTOPOLIS's\nwest shore will want to hear.$"
+
+HoennSeek_Text_JournalDoorGuardHint::
+	.string "A tired guard?$"
+
+HoennSeek_Text_JournalDoorGuardTitle::
+	.string "The door guard$"
+
+HoennSeek_Text_JournalDoorGuardRumor::
+	.string "The old man guarding SOOTOPOLIS's\nCAVE OF ORIGIN would hand the door\lto someone JUAN trusts.$"
+
+HoennSeek_Text_JournalDoorGuardFoundText::
+	.string "Once JUAN trusted me, the CAVE OF\nORIGIN's guard retired to the\llakeshore. The cave is open to\lme now.$"
+

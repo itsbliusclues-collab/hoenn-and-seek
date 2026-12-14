@@ -416,6 +416,11 @@ void HoennUpdateStoriesHoenn(void)
     FlagSetTo(FLAG_HOENN_HIDE_GAUGES, !FlagGet(FLAG_HOENN_BOG_TOLD));
     FlagSet(FLAG_HOENN_HIDE_FORGER);
 
+    // H63: the ARON gnaws STEVEN's display cases until you walk it home;
+    // its mother LAIRON is in GRANITE CAVE 1F from then on.
+    FlagSetTo(FLAG_HOENN_HIDE_ARON_HOUSE, FlagGet(FLAG_HOENN_ARON_FOLLOWING) || FlagGet(FLAG_HOENN_ARON_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_ARON_FAMILY, !FlagGet(FLAG_HOENN_ARON_FOLLOWING) && !FlagGet(FLAG_HOENN_ARON_DONE));
+
     // H58: letters you still carry at evening, or on a later day, are late.
     HoennPostCheckLate();
 }
