@@ -100,12 +100,7 @@ static u32 Weekday(bool32 byNight)
 // takeover made no sense (polish playthrough, Dec 14).
 static bool32 CalledOff(u32 festival)
 {
-    u16 state;
-
-    if (festival != HOENN_FESTIVAL_MARKET)
-        return FALSE;
-    state = VarGet(VAR_GOLDENROD_CITY_STATE);
-    return state >= 6 && state < 10;
+    return festival == HOENN_FESTIVAL_MARKET && HoennGoldenrodTakeover();
 }
 
 static bool32 IsOnNow(u32 festival)

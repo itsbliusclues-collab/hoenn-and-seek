@@ -120,6 +120,8 @@ const u8 *HoennCreditsLine(u8 page, u8 line, bool8 *isTitle);
 void HoennUpdateFanChains(void);
 bool32 HoennChainCallDue(u32 chain, u16 callFlag);
 u16 HoennChainStepReady(void); // specialvar
+bool32 HoennGoldenrodTakeover(void);
+u16 HoennGoldenrodTakeoverForScript(void); // specialvar
 void HoennChainStepDone(void);  // special
 struct ScriptContext;
 void HoennSeek_ChainPoolLine(struct ScriptContext *ctx); // callnative

@@ -83,8 +83,25 @@ static const struct HoennFanChain *GetChain(u32 id)
     return &sFanChains[id < ARRAY_COUNT(sFanChains) ? id : 0];
 }
 
+// ROCKET holds GOLDENROD's RADIO TOWER (VAR_GOLDENROD_CITY_STATE 6-9).
+bool32 HoennGoldenrodTakeover(void)
+{
+    u16 state = VarGet(VAR_GOLDENROD_CITY_STATE);
+    return state >= 6 && state < 10;
+}
+
+// specialvar VAR_RESULT, HoennGoldenrodTakeoverForScript
+u16 HoennGoldenrodTakeoverForScript(void)
+{
+    return HoennGoldenrodTakeover();
+}
+
 static bool32 StepReady(const struct HoennFanChain *c)
 {
+    // WHITNEY's radio show (her third step, at the RADIO TOWER) waits until
+    // ROCKET is gone; she stays in the BARN meanwhile (polish playthrough).
+    if (c == &sFanChains[HOENN_CHAIN_WHITNEY] && VarGet(c->stageVar) == 2 && HoennGoldenrodTakeover())
+        return FALSE;
     return VarGet(c->stageVar) < HOENN_CHAIN_DONE && IsWeekend()
         && VarGet(c->weekendVar) != HoennChainWeekendId();
 }

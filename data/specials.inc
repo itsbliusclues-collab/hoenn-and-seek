@@ -971,3 +971,4 @@ gSpecials::
 	def_special HoennPortraitShow
 	def_special HoennForgeryWatch           @ H61
 	def_special HoennE4OpenHouse            @ H68
+	def_special HoennGoldenrodTakeoverForScript @ polish playthrough: WHITNEY waits out ROCKET
