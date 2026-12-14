@@ -1215,6 +1215,19 @@ extern const u8 HoennSeek_Text_JournalDoorGuardHint[];
 extern const u8 HoennSeek_Text_JournalDoorGuardTitle[];
 extern const u8 HoennSeek_Text_JournalDoorGuardRumor[];
 extern const u8 HoennSeek_Text_JournalDoorGuardFoundText[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefHint[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefTitle[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefRumor[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefFoundText[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefStep1[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefStep2[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefStep3[];
+extern const u8 HoennSeek_Text_JournalCorsolaReefStep4[];
+extern const u8 HoennSeek_Text_JournalE4OpenHouseHint[];
+extern const u8 HoennSeek_Text_JournalE4OpenHouseTitle[];
+extern const u8 HoennSeek_Text_JournalE4OpenHouseRumor[];
+extern const u8 HoennSeek_Text_JournalE4OpenHouseFoundText[];
+extern const u8 HoennSeek_Text_JournalE4OpenHouseWhen[];
 
 static const u8 *const sJournalPageNames[] = {
     COMPOUND_STRING("JOHTO"),
@@ -1423,6 +1436,8 @@ static const struct HoennJournalEntry sJournalEntries[] = {
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_BELL_DONE, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_BELL_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalShoalBellHint, HoennSeek_Text_JournalShoalBellTitle, HoennSeek_Text_JournalShoalBellRumor, HoennSeek_Text_JournalShoalBellFoundText, FLAG_HOENN_HEARD_SHOAL_BELL, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_BELL_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalShoalBellStep1}}, 1 }, // SHOAL_BELL
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DARE_DONE, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DARE_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalDivingDareHint, HoennSeek_Text_JournalDivingDareTitle, HoennSeek_Text_JournalDivingDareRumor, HoennSeek_Text_JournalDivingDareFoundText, FLAG_HOENN_HEARD_DIVING_DARE, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DARE_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalDivingDareStep1}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DARE_FOUND, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalDivingDareStep2}}, 2 }, // DIVING_DARE
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_GUARD_RETIRED, 0}}, 1, NULL, 0, NULL, HoennSeek_Text_JournalDoorGuardHint, HoennSeek_Text_JournalDoorGuardTitle, HoennSeek_Text_JournalDoorGuardRumor, HoennSeek_Text_JournalDoorGuardFoundText, FLAG_HOENN_HEARD_DOOR_GUARD, HOENN_JOURNAL_PAGE_HOENN, NULL, 0 }, // DOOR_GUARD
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_STORY_REEF, 5}}, 1, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_STORY_REEF, 1}}, 1, NULL, HoennSeek_Text_JournalCorsolaReefHint, HoennSeek_Text_JournalCorsolaReefTitle, HoennSeek_Text_JournalCorsolaReefRumor, HoennSeek_Text_JournalCorsolaReefFoundText, FLAG_HOENN_HEARD_CORSOLA_REEF, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_STORY_REEF, 1}}, 1, 0, NULL, 0, HoennSeek_Text_JournalCorsolaReefStep1}, {(const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_STORY_REEF, 2}}, 1, 0, NULL, 0, HoennSeek_Text_JournalCorsolaReefStep2}, {(const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_STORY_REEF, 3}}, 1, 0, NULL, 0, HoennSeek_Text_JournalCorsolaReefStep3}, {(const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_STORY_REEF, 4}}, 1, 0, NULL, 0, HoennSeek_Text_JournalCorsolaReefStep4}}, 4 }, // CORSOLA_REEF
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_E4_OPEN_HOUSE_MET, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x01, 0x0, 255, 0, TRUE, HoennSeek_Text_JournalE4OpenHouseWhen }, HoennSeek_Text_JournalE4OpenHouseHint, HoennSeek_Text_JournalE4OpenHouseTitle, HoennSeek_Text_JournalE4OpenHouseRumor, HoennSeek_Text_JournalE4OpenHouseFoundText, FLAG_HOENN_HEARD_E4_OPEN_HOUSE, HOENN_JOURNAL_PAGE_HOENN, NULL, 0 }, // E4_OPEN_HOUSE
 };
 
 static const struct HoennJournalCall sJournalCalls[] = {

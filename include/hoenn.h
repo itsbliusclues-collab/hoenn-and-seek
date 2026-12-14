@@ -333,6 +333,8 @@ u16 HoennPortraitState(void);
 u16 HoennPortraitPoster(void);
 void HoennPortraitShow(void);
 u16 HoennForgeryWatch(void);
+bool32 HoennE4OpenHouseToday(void);     // H68
+u16 HoennE4OpenHouse(void);              // H68
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

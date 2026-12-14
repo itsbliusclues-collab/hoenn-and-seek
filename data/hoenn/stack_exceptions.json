@@ -11,6 +11,11 @@
   ],
   "exceptions": [
     {
+      "map": "EverGrandeCity_PokemonCenter_1F",
+      "events": ["EXPERT_M@EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM", "LOCALID_HOENN_OPEN_HOUSE_PHOEBE"],
+      "reason": "H68: PHOEBE takes the EXPERT's chair on open-house SUNDAYS; HoennUpdateStoriesHoenn sets FLAG_HOENN_E4_OPEN_HOUSE_AWAY (his flag) exactly when it clears FLAG_HOENN_HIDE_E4_OPEN_HOUSE (hers)."
+    },
+    {
       "map": "CeruleanCity_PokemonCenter_hns",
       "events": ["LOCALID_HOENN_CHARMANDER_TRAINER_PC", "warp to MAP_CERULEAN_CITY_HNS"],
       "reason": "DAMIAN only exists while he walks in through the door to claim CHARMANDER (FLAG_TEMP_1, set by the Center's OnTransition; hoenn_kanto_starters.inc)."

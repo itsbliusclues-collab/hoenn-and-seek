@@ -421,6 +421,18 @@ void HoennUpdateStoriesHoenn(void)
     FlagSetTo(FLAG_HOENN_HIDE_ARON_HOUSE, FlagGet(FLAG_HOENN_ARON_FOLLOWING) || FlagGet(FLAG_HOENN_ARON_DONE));
     FlagSetTo(FLAG_HOENN_HIDE_ARON_FAMILY, !FlagGet(FLAG_HOENN_ARON_FOLLOWING) && !FlagGet(FLAG_HOENN_ARON_DONE));
 
+    // H67: the CORSOLA under PACIFIDLOG's rafts, once the reef has woken.
+    FlagSetTo(FLAG_HOENN_HIDE_REEF_CORSOLA, VarGet(VAR_HOENN_STORY_REEF) < HOENN_REEF_DONE);
+
+    // H68: SUNDAYS after WALLACE, the ELITE FOUR sit at the POKéMON CENTER's
+    // table, and the man who usually sits there is out.
+    {
+        bool32 openHouse = HoennE4OpenHouseToday();
+
+        FlagSetTo(FLAG_HOENN_HIDE_E4_OPEN_HOUSE, !openHouse);
+        FlagSetTo(FLAG_HOENN_E4_OPEN_HOUSE_AWAY, openHouse);
+    }
+
     // H58: letters you still carry at evening, or on a later day, are late.
     HoennPostCheckLate();
 }
@@ -1104,3 +1116,19 @@ u32 HoennRadioBardSong(const u8 **lines, u8 *bufs)
 }
 
 #endif // IS_HNS
+
+// ---- H68: the ELITE FOUR's open house ---------------------------------------
+
+// TRUE on SUNDAYS once WALLACE is beaten (GetDayOfWeek, so the calendar the
+// wall clocks set counts). The LEAGUE's door guards and EVER GRANDE's POKéMON
+// CENTER both ask: the four are never in their rooms and at the table at once.
+bool32 HoennE4OpenHouseToday(void)
+{
+    return FlagGet(FLAG_HOENN_STAMP_WALLACE) && GetDayOfWeek() == HOENN_SUNDAY;
+}
+
+// specialvar VAR_RESULT, HoennE4OpenHouse
+u16 HoennE4OpenHouse(void)
+{
+    return HoennE4OpenHouseToday();
+}

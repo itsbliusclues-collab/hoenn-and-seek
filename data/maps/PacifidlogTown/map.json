@@ -80,6 +80,48 @@
       "flag": "FLAG_HOENN_JENNY_HIDE_HOENN"
     },
     {
+      "local_id": "LOCALID_HOENN_REEF_KEEPER",
+      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "x": 19,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_ReefKeeper",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HOENN_REEF_CORSOLA_1",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_CORSOLA",
+      "x": 19,
+      "y": 24,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_StoryMon",
+      "flag": "FLAG_HOENN_HIDE_REEF_CORSOLA"
+    },
+    {
+      "local_id": "LOCALID_HOENN_REEF_CORSOLA_2",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_CORSOLA",
+      "x": 16,
+      "y": 24,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_StoryMon",
+      "flag": "FLAG_HOENN_HIDE_REEF_CORSOLA"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_WINGULL",
       "x": 17,
       "y": 36,

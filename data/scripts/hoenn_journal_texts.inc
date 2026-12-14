@@ -3643,3 +3643,42 @@ HoennSeek_Text_JournalDoorGuardRumor::
 HoennSeek_Text_JournalDoorGuardFoundText::
 	.string "Once JUAN trusted me, the CAVE OF\nORIGIN's guard retired to the\llakeshore. The cave is open to\lme now.$"
 
+HoennSeek_Text_JournalCorsolaReefHint::
+	.string "Pale coral?$"
+
+HoennSeek_Text_JournalCorsolaReefTitle::
+	.string "The CORSOLA reef$"
+
+HoennSeek_Text_JournalCorsolaReefRumor::
+	.string "The coral under PACIFIDLOG's rafts\nhas gone pale. The reef keeper\lsays a visiting CORSOLA wakes it.$"
+
+HoennSeek_Text_JournalCorsolaReefFoundText::
+	.string "My CORSOLA woke the coral under\nPACIFIDLOG's rafts. The keeper\lgave me a BIG PEARL, and two wild\lCORSOLA live there now.$"
+
+HoennSeek_Text_JournalCorsolaReefStep1::
+	.string "PACIFIDLOG's reef keeper wants a\nCORSOLA to swim under the rafts,\lonce a day, until the coral wakes.$"
+
+HoennSeek_Text_JournalCorsolaReefStep2::
+	.string "Pink buds opened where my CORSOLA\nswam. The keeper on the east raft\lwants it back another day.$"
+
+HoennSeek_Text_JournalCorsolaReefStep3::
+	.string "The coral under PACIFIDLOG has\nbranched out. One more CORSOLA\lvisit, the keeper thinks.$"
+
+HoennSeek_Text_JournalCorsolaReefStep4::
+	.string "The coral is awake! The reef\nkeeper has something for me once I\lhave room in my BAG.$"
+
+HoennSeek_Text_JournalE4OpenHouseHint::
+	.string "Cards on SUNDAY?$"
+
+HoennSeek_Text_JournalE4OpenHouseTitle::
+	.string "Open house$"
+
+HoennSeek_Text_JournalE4OpenHouseRumor::
+	.string "On SUNDAYS the LEAGUE closes, and\nthe ELITE FOUR spend the day in\lEVER GRANDE's POKéMON CENTER.$"
+
+HoennSeek_Text_JournalE4OpenHouseFoundText::
+	.string "I met the ELITE FOUR out of\nuniform at EVER GRANDE's POKéMON\lCENTER. SIDNEY keeps losing at\lcards to DRAKE.$"
+
+HoennSeek_Text_JournalE4OpenHouseWhen::
+	.string "All day.$"
+

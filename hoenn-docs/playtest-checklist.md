@@ -1501,3 +1501,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The diving dare: is "maybe he swam west, under the rock" enough to find the bubbles at the west end of the cave under the lake?
 - [ ] The air pocket: surfacing, talking to WES, then DIVE back down (and ESCAPE ROPE) all work from a real playthrough, not a warp?
 - [ ] The door guard: once he retires, does the CAVE OF ORIGIN's door and the cave beyond feel right to open after JUAN's chain?
+
+## 2.3 stories, Hoenn line 13 (Dec 14; `2.3-stories/hoenn.md` H67–H68)
+- [ ] The CORSOLA reef: three visits on three days with a CORSOLA. Does "once a day" feel slow, or right for coral? Do the two CORSOLA under the rafts read well from the boardwalk and while surfing?
+- [ ] The open house: the LEAGUE is closed on SUNDAYS after WALLACE. Is that fine, or should the ELITE FOUR only come down on SUNDAY evenings instead?
+- [ ] The four at the table: does anyone block the way around the POKéMON CENTER (DRAKE sits at the bottom chair)?

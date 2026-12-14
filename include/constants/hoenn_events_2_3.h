@@ -822,4 +822,24 @@
 // the lake's west shore (his template moved by HoennUpdateStoriesHoenn).
 #define FLAG_HOENN_GUARD_RETIRED        (HOENN_23_HOENN_FLAGS + 0xA8) // he's retired to the shore
 
+// ---- Line H-13: PACIFIDLOG and EVER GRANDE (Dec 14)
+
+// H67, the CORSOLA reef: PACIFIDLOG's reef keeper is regrowing the coral under
+// the rafts, and a CORSOLA's visit wakes it. Show her a CORSOLA on three
+// different days: BIG PEARL, and two CORSOLA live under the rafts afterwards.
+#define VAR_HOENN_STORY_REEF            (HOENN_23_HOENN_VARS + 0x10)  // HOENN_REEF_*
+#define HOENN_REEF_NONE                 0
+#define HOENN_REEF_TOLD                 1  // she asked you; 2, 3 = visits so far + 1
+#define HOENN_REEF_SHOWN_THREE          4  // three visits: the BIG PEARL is owed (no room)
+#define HOENN_REEF_DONE                 5  // BIG PEARL given; CORSOLA under the rafts
+#define FLAG_HOENN_DAILY_REEF           (HOENN_23_HOENN_DAILY + 0x0A)  // a CORSOLA visited today
+#define FLAG_HOENN_HIDE_REEF_CORSOLA    (HOENN_23_HOENN_FLAGS + 0xA9) // the two CORSOLA under the rafts (set by HoennUpdateStoriesHoenn)
+
+// H68, the ELITE FOUR's open house: on SUNDAYS after WALLACE is beaten, the
+// ELITE FOUR spend the day out of uniform at the table in EVER GRANDE's
+// POKéMON CENTER, and the LEAGUE's door guards turn challengers away.
+#define FLAG_HOENN_HIDE_E4_OPEN_HOUSE   (HOENN_23_HOENN_FLAGS + 0xAA) // the four at the table (set by HoennUpdateStoriesHoenn)
+#define FLAG_HOENN_E4_OPEN_HOUSE_AWAY   (HOENN_23_HOENN_FLAGS + 0xAB) // the table's usual EXPERT (and his MEDITITE) is out while they sit there
+#define FLAG_HOENN_E4_OPEN_HOUSE_MET    (HOENN_23_HOENN_FLAGS + 0xAC) // you talked to one of them
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

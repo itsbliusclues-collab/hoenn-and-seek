@@ -6037,3 +6037,212 @@ HoennSeek_Text_DoorGuardShore:
 	.string "now, not a door.\p"
 	.string "You'll keep an eye on the CAVE OF\n"
 	.string "ORIGIN for us, won't you?$"
+
+@ ================================================================ Line H-13
+@ PACIFIDLOG and EVER GRANDE: H67 the CORSOLA reef, H68 the ELITE FOUR's
+@ open house.
+
+@ ---------------------------------------------------------------- H67
+@ The reef keeper on PACIFIDLOG's east raft (19,21) is regrowing the coral
+@ under the rafts. A CORSOLA in your party (checkspecies) visits once a day
+@ (FLAG_HOENN_DAILY_REEF); VAR_HOENN_STORY_REEF counts the visits. After the
+@ third, BIG PEARL, and two CORSOLA live under the rafts
+@ (FLAG_HOENN_HIDE_REEF_CORSOLA, cleared by HoennUpdateStoriesHoenn).
+HoennSeek_EventScript_ReefKeeper::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_REEF, HOENN_REEF_DONE, HoennSeek_EventScript_ReefDone
+	goto_if_eq VAR_HOENN_STORY_REEF, HOENN_REEF_SHOWN_THREE, HoennSeek_EventScript_ReefReward
+	goto_if_ne VAR_HOENN_STORY_REEF, HOENN_REEF_NONE, HoennSeek_EventScript_ReefVisit
+	msgbox HoennSeek_Text_ReefIntro, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_REEF, HOENN_REEF_TOLD
+HoennSeek_EventScript_ReefVisit:
+	goto_if_set FLAG_HOENN_DAILY_REEF, HoennSeek_EventScript_ReefTomorrow
+	checkspecies SPECIES_CORSOLA
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ReefNoCorsola
+	msgbox HoennSeek_Text_ReefLetItSwim, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_CORSOLA, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_ReefSwims, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DAILY_REEF
+	addvar VAR_HOENN_STORY_REEF, 1
+	goto_if_eq VAR_HOENN_STORY_REEF, HOENN_REEF_SHOWN_THREE, HoennSeek_EventScript_ReefThird
+	goto_if_eq VAR_HOENN_STORY_REEF, 3, HoennSeek_EventScript_ReefSecond
+	msgbox HoennSeek_Text_ReefFirst, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefSecond:
+	msgbox HoennSeek_Text_ReefSecond, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefThird:
+	msgbox HoennSeek_Text_ReefThird, MSGBOX_DEFAULT
+HoennSeek_EventScript_ReefReward:
+	checkitemspace ITEM_BIG_PEARL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ReefThanks, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_PEARL
+	setvar VAR_HOENN_STORY_REEF, HOENN_REEF_DONE
+	closemessage
+	clearflag FLAG_HOENN_HIDE_REEF_CORSOLA
+	addobject LOCALID_HOENN_REEF_CORSOLA_1
+	addobject LOCALID_HOENN_REEF_CORSOLA_2
+	playmoncry SPECIES_CORSOLA, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_ReefMovedIn, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefTomorrow:
+	msgbox HoennSeek_Text_ReefTomorrow, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefNoCorsola:
+	msgbox HoennSeek_Text_ReefNoCorsola, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefDone:
+	msgbox HoennSeek_Text_ReefDone, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------- H68
+@ SUNDAYS after WALLACE (HoennE4OpenHouseToday): the ELITE FOUR sit at the
+@ table in EVER GRANDE's POKéMON CENTER, out of uniform, one line each. The
+@ table's EXPERT and his MEDITITE are out (FLAG_HOENN_E4_OPEN_HOUSE_AWAY).
+@ The LEAGUE's door guards turn you away that day, so they're never in their
+@ rooms and at the table at once. No reward.
+HoennSeek_EventScript_OpenHouseSidney::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHouseSidney, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_OpenHousePhoebe::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHousePhoebe, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_OpenHouseGlacia::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHouseGlacia, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_OpenHouseDrake::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHouseDrake, MSGBOX_DEFAULT
+	release
+	end
+
+@ From EverGrandeCity_PokemonLeague_1F_OnTransition, before the guards are
+@ placed: on an open-house day they block the door again.
+HoennSeek_EventScript_LeagueSundayArm::
+	specialvar VAR_RESULT, HoennE4OpenHouse
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LeagueSundayReturn
+	clearflag FLAG_ENTERED_ELITE_FOUR
+HoennSeek_EventScript_LeagueSundayReturn:
+	return
+
+@ From EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard, after lockall.
+HoennSeek_EventScript_LeagueSundayClosed::
+	specialvar VAR_RESULT, HoennE4OpenHouse
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LeagueSundayReturn
+	msgbox HoennSeek_Text_LeagueSundayClosed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- texts
+HoennSeek_Text_ReefIntro:
+	.string "See the coral on the beams under\n"
+	.string "our rafts? It used to glow pink.\p"
+	.string "The currents shifted, and the\n"
+	.string "CORSOLA stopped coming. Without\l"
+	.string "them, the coral just sleeps.\p"
+	.string "A CORSOLA's visit wakes it, a little\n"
+	.string "more each day. If you have one,\l"
+	.string "would you let it swim here?$"
+
+HoennSeek_Text_ReefLetItSwim:
+	.string "Oh, a CORSOLA! Let it swim under the\n"
+	.string "raft for a while!$"
+
+HoennSeek_Text_ReefSwims:
+	.string "The CORSOLA slipped into the water\n"
+	.string "and drifted along the raft beams.$"
+
+HoennSeek_Text_ReefFirst:
+	.string "Look! Tiny pink buds are opening\n"
+	.string "wherever it swam.\p"
+	.string "That's enough for one day. Could\n"
+	.string "you bring it back tomorrow?$"
+
+HoennSeek_Text_ReefSecond:
+	.string "Yesterday's buds have branched out!\n"
+	.string "They're reaching for the next beam.\p"
+	.string "One more visit, I think. Tomorrow?$"
+
+HoennSeek_Text_ReefThird:
+	.string "The whole underside is pink again!\n"
+	.string "Hear that? Something down there\l"
+	.string "answered your CORSOLA's call.$"
+
+HoennSeek_Text_ReefThanks:
+	.string "Thank you! A diver brought this up\n"
+	.string "from the old reef. It's yours.$"
+
+HoennSeek_Text_ReefMovedIn:
+	.string "Two wild CORSOLA have come back to\n"
+	.string "live under the rafts!$"
+
+HoennSeek_Text_ReefTomorrow:
+	.string "The coral is resting after today's\n"
+	.string "visit. Come back tomorrow!$"
+
+HoennSeek_Text_ReefNoCorsola:
+	.string "If you catch a CORSOLA, bring it\n"
+	.string "here. The coral will wake for it.$"
+
+HoennSeek_Text_ReefDone:
+	.string "The CORSOLA under the rafts keep\n"
+	.string "the coral glowing now.\p"
+	.string "At night you can see it from the\n"
+	.string "rafts. PACIFIDLOG looks lit up!$"
+
+HoennSeek_Text_OpenHouseSidney:
+	.string "SIDNEY: Don't ask about the cards.\p"
+	.string "DRAKE says he learned the game at\n"
+	.string "sea. I believe him now. I'm out a\l"
+	.string "week of lunches.$"
+
+HoennSeek_Text_OpenHousePhoebe:
+	.string "PHOEBE: On SUNDAYS nobody calls us\n"
+	.string "ELITE anything. It's nice!\p"
+	.string "Grandma says resting is training\n"
+	.string "too. She's right, as usual.$"
+
+HoennSeek_Text_OpenHouseGlacia:
+	.string "GLACIA: I came south looking for\n"
+	.string "battles hot enough to melt me.\p"
+	.string "Today I only want warm tea and for\n"
+	.string "SIDNEY to stop shuffling so loudly.$"
+
+HoennSeek_Text_OpenHouseDrake:
+	.string "DRAKE: Hah! SIDNEY plays like he\n"
+	.string "battles, all in on the first turn.\p"
+	.string "A sailor learns to wait for the tide.\n"
+	.string "Pull up a chair. Next hand?$"
+
+HoennSeek_Text_LeagueSundayClosed:
+	.string "The LEAGUE is closed on SUNDAYS.\p"
+	.string "The ELITE FOUR spend the day at the\n"
+	.string "POKéMON CENTER down in the city.$"

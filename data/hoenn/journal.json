@@ -1613,6 +1613,23 @@
      "rumor": "The old man guarding SOOTOPOLIS's CAVE OF ORIGIN would hand the door to someone JUAN trusts.",
      "found_text": "Once JUAN trusted me, the CAVE OF ORIGIN's guard retired to the lakeshore. The cave is open to me now.",
      "found": [{"flag": "FLAG_HOENN_GUARD_RETIRED"}],
-     "heard": {"lines": ["STORY_DOOR_GUARD"]}}
+     "heard": {"lines": ["STORY_DOOR_GUARD"]}},
+    {"key": "CORSOLA_REEF", "page": "hoenn", "hint": "Pale coral?", "title": "The CORSOLA reef",
+     "rumor": "The coral under PACIFIDLOG's rafts has gone pale. The reef keeper says a visiting CORSOLA wakes it.",
+     "found_text": "My CORSOLA woke the coral under PACIFIDLOG's rafts. The keeper gave me a BIG PEARL, and two wild CORSOLA live there now.",
+     "found": [{"var": "VAR_HOENN_STORY_REEF", "min": 5}],
+     "heard": {"lines": ["STORY_CORSOLA_REEF"], "if": [{"var": "VAR_HOENN_STORY_REEF", "min": 1}]},
+     "progress": [
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 1}], "text": "PACIFIDLOG's reef keeper wants a CORSOLA to swim under the rafts, once a day, until the coral wakes."},
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 2}], "text": "Pink buds opened where my CORSOLA swam. The keeper on the east raft wants it back another day."},
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 3}], "text": "The coral under PACIFIDLOG has branched out. One more CORSOLA visit, the keeper thinks."},
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 4}], "text": "The coral is awake! The reef keeper has something for me once I have room in my BAG."}
+     ]},
+    {"key": "E4_OPEN_HOUSE", "page": "hoenn", "hint": "Cards on SUNDAY?", "title": "Open house",
+     "rumor": "On SUNDAYS the LEAGUE closes, and the ELITE FOUR spend the day in EVER GRANDE's POKéMON CENTER.",
+     "found_text": "I met the ELITE FOUR out of uniform at EVER GRANDE's POKéMON CENTER. SIDNEY keeps losing at cards to DRAKE.",
+     "found": [{"flag": "FLAG_HOENN_E4_OPEN_HOUSE_MET"}],
+     "heard": {"lines": ["STORY_E4_OPEN_HOUSE"]},
+     "when": {"days": ["SUN"], "repeat": true}}
   ]
 }

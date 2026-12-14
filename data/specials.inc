@@ -969,3 +969,4 @@ gSpecials::
 	def_special HoennPortraitPoster
 	def_special HoennPortraitShow
 	def_special HoennForgeryWatch           @ H61
+	def_special HoennE4OpenHouse            @ H68

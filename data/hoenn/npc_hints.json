@@ -151,6 +151,8 @@
     "STORY_STEVENS_ARON": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ARON_DONE"}], "text": ["Something has been chewing on the metal in STEVEN's house while he's away.", "I heard a little “ron, ron” through the window. An ARON, all the way out here?"]},
     "STORY_SHOAL_BELL": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_BELL_DONE"}], "text": ["The old man in SHOAL CAVE makes SHELL BELLS from the cave's salt and shells.", "They say he wants to make one big enough for our lake."]},
     "STORY_DIVING_DARE": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_DARE_DONE"}], "text": ["The kids by the west shore have been daring each other to DIVE in the lake.", "One of them went down this morning, and I haven't seen him since."]},
+    "STORY_CORSOLA_REEF": {"kind": "story", "if": [{"var": "VAR_HOENN_STORY_REEF", "below": 5}], "text": ["The coral under our rafts has gone pale and quiet.", "The keeper on the east raft says a visiting CORSOLA wakes it up. Do you have one?"]},
+    "STORY_E4_OPEN_HOUSE": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_WALLACE"}, {"not_flag": "FLAG_HOENN_E4_OPEN_HOUSE_MET"}], "text": ["The LEAGUE closes on SUNDAYS. The ELITE FOUR come down here instead.", "They sit at that table and play cards all day. SIDNEY always loses!"]},
     "STORY_DOOR_GUARD": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_GUARD_RETIRED"}], "text": ["The old man at the CAVE OF ORIGIN's door would love to retire.", "He won't hand it over to just anyone. Someone JUAN trusts, maybe."]},
     "STORY_PYRE_VISITOR": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_VISITOR_DONE"}], "text": ["An old woman from KANTO is looking for her GROWLITHE's grave.", "There are so many stones here. Maybe the SOUL HOUSE kept records?"]},
     "STORY_WINONA_SWABLU": {"kind": "story", "if": [{"flag": "FLAG_HOENN_STAMP_GYM_6"}, {"not_flag": "FLAG_HOENN_SWABLU_DONE"}], "text": ["WINONA's SWABLU flew off with a flock of wild ones.", "She thinks it went to sing with the ALTARIA at METEOR FALLS."]},
@@ -681,7 +683,9 @@
     {"map": "MtPyre_1F", "script": "MtPyre_1F_EventScript_PokefanF", "key": "H62_PyrePokefan", "lines": ["STORY_PYRE_VISITOR"]},
     {"map": "MossdeepCity", "script": "MossdeepCity_EventScript_Woman", "key": "H63_MossdeepWoman", "lines": ["STORY_STEVENS_ARON"]},
     {"map": "SootopolisCity", "script": "SootopolisCity_EventScript_Woman1", "key": "H65_SootopolisWoman", "lines": ["STORY_DIVING_DARE", "STORY_SHOAL_BELL"]},
-    {"map": "SootopolisCity", "script": "SootopolisCity_EventScript_NinjaBoy", "key": "H66_SootopolisNinjaBoy", "lines": ["STORY_DOOR_GUARD"]}
+    {"map": "SootopolisCity", "script": "SootopolisCity_EventScript_NinjaBoy", "key": "H66_SootopolisNinjaBoy", "lines": ["STORY_DOOR_GUARD"]},
+    {"map": "PacifidlogTown_PokemonCenter_1F", "script": "PacifidlogTown_PokemonCenter_1F_EventScript_Woman", "key": "H67_PacifidlogPCWoman", "lines": ["STORY_CORSOLA_REEF"]},
+    {"map": "EverGrandeCity_PokemonCenter_1F", "script": "EverGrandeCity_PokemonCenter_1F_EventScript_Woman", "key": "H68_EverGrandePCWoman", "lines": ["STORY_E4_OPEN_HOUSE"]}
   ],
 
   "reactions": {
