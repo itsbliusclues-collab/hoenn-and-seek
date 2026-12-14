@@ -1514,3 +1514,17 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] With a full PC, her call says some went in your BAG and they're there. (Emulator-tested with a poked PC.)
 - [ ] The two dolls still come as before. The SNORLAX DOLL now comes at 300,000 saved and the MASTER BALLS at 500,000: reachable late game by depositing winnings?
 - [ ] A TM you already have, from a gift, an item ball or a hidden item: "You already have TMxx, so you got a PP UP instead!" and a PP UP in the BAG. With INFINITE TMs off you get the TM as before (not emulator-tested).
+## Polish playthrough (Dec 14; `polish-playthrough.md`)
+- [ ] JENNY's case leads walk off screen after you deal with them (SENTRET, ZIGZAGOON, MAKUHITA, the grunts). Does any lead get stuck or walk the wrong way?
+- [ ] The TV's swarm and forecast news on a new game: JOHTO only until you've been to KANTO or HOENN.
+- [ ] GOLDENROD on a SATURDAY during ROCKET's takeover: no market. WHITNEY waits in ROUTE 39's BARN until the tower is freed, then her radio show goes on.
+- [ ] The journal: JENNY's next case shows as soon as she names her next city; ARCHIE's, MAXIE's and the summit double's rows; the TIDAL STRAIT row. Do the new rows make any page feel harder to finish?
+- [ ] Round 2: JENNY's SENTRET runs south toward CHERRYGROVE after you find it on ROUTE 30.
+- [ ] Round 2: do a JENNY case before she reaches the city (e.g. wake the WAILORD before PACIFIDLOG); her line should say what she came about, then ask. OLIVINE's brief with the AMPHAROS already healed says it's shining again.
+- [ ] Round 2: CINNABAR's squatter WEEZING drifts off west out of view; RUSTURF's WHISMUR walks off down the south-west passage, from wherever you talked to it.
+
+## Name cards (Dec 14; `polish-playthrough.md`, "Name cards")
+- [ ] Talking to leaders, the E4, champions, SILVER, the professors, KURT, MOM, the ROCKET admins, BRENDAN, MAY, STEVEN, WALLY, MAXIE, ARCHIE, JENNY and the friends shows their name box on their own lines.
+- [ ] In scenes with several people (JENNY's arrests, the GOLDENROD takeover, BRENDAN & MAY together), the card follows whoever speaks; a wrong card in such a scene is worth a note (map and line).
+- [ ] Narration ("KESSLER's desk drawer is open.", "Obtained…") and signs show no card.
+- [ ] Lines labeled "NAME:" (BROCK, PROF. BIRCH, KESSLER…) show the card and no label in the text.

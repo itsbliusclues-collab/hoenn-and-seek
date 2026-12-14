@@ -241,7 +241,7 @@ HoennSeek_EventScript_JennyLead_SHOPLIFTER::
 	goto_if_eq VAR_RESULT, B_OUTCOME_MON_FLED, HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled
 	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_LeadAfter, MSGBOX_DEFAULT
 	setvar VAR_0x8004, HOENN_JENNY_HOENN
-	goto HoennSeek_EventScript_JennyLeadDone
+	goto HoennSeek_EventScript_JennyLeadFade
 
 HoennSeek_EventScript_JennyLead_SHOPLIFTER_Fled:
 	msgbox HoennSeek_Text_Jenny_SHOPLIFTER_LeadFled, MSGBOX_DEFAULT
@@ -282,7 +282,7 @@ HoennSeek_Text_Jenny_SENTRET_Remind::
 	.string "The SENTRET ran north, toward\nROUTE 30's berry trees. It's small\land brown with a big striped tail.$"
 
 HoennSeek_Text_Jenny_SENTRET_Lead::
-	.string "The SENTRET stands up on its tail,\nstares at you, then scampers off\ltoward CHERRYGROVE!$"
+	.string "The SENTRET stands up on its tail,\nstares at you, then scampers off\ldown the path toward CHERRYGROVE!$"
 
 HoennSeek_Text_Jenny_SENTRET_Report::
 	.string "It came home on its own! The girl\nwas so happy she cried. Thank\lyou, {PLAYER}.\pI wrote your name in my report, so\nI have your POKéGEAR number now.\lHere, for your trouble.$"
@@ -347,6 +347,9 @@ HoennSeek_Text_Jenny_MEDICINE_Wait::
 HoennSeek_Text_Jenny_MEDICINE_Brief::
 	.string "{PLAYER}! Good timing. You've heard\nthe LIGHTHOUSE's AMPHAROS is sick?\pSomeone on ROUTE 40's beach is\nselling “SECRETPOTION” to worried\lTRAINERS. The real one only comes\lfrom CIANWOOD's PHARMACY.\pI tested a bottle. Sugar water.\nI'd bet my badge it's ROCKET\lagain. Go and shut that\lstall down.$"
 
+HoennSeek_Text_Jenny_MEDICINE_Brief1::
+	.string "{PLAYER}! Good timing. The\nLIGHTHOUSE's AMPHAROS is shining\lagain, and they say you brought\lthe medicine.\pBut while it was sick, someone on\nROUTE 40's beach sold\l“SECRETPOTION” to worried\lTRAINERS, and they're still at it.\lThe real one only comes from\lCIANWOOD's PHARMACY.\pI tested a bottle. Sugar water.\nI'd bet my badge it's ROCKET\lagain. Go and shut that\lstall down.$"
+
 HoennSeek_Text_Jenny_MEDICINE_Remind::
 	.string "The fake SECRETPOTION seller is on\nROUTE 40's beach, by the gate at\lits west end.$"
 
@@ -361,6 +364,9 @@ HoennSeek_Text_Jenny_MEDICINE_LeadAfter::
 
 HoennSeek_Text_Jenny_MEDICINE_Report::
 	.string "Sugar water and a confession. Nice\nwork, {PLAYER}. Now go get AMPHAROS\lthe real medicine.\pThis is for you. The real stuff,\nfrom my own kit.$"
+
+HoennSeek_Text_Jenny_MEDICINE_Report1::
+	.string "Sugar water and a confession. Nice\nwork, {PLAYER}. Nobody else gets\lfooled now.\pThis is for you. The real stuff,\nfrom my own kit.$"
 
 HoennSeek_Text_Jenny_MEDICINE_Move::
 	.string "“A radio thing in GOLDENROD”… I\ndon't like the sound of that.\pI'm being moved to GOLDENROD to\nwatch the RADIO TOWER. I'll set up\lin the UNDERGROUND's entrance,\lwhere I can see both ways.$"
@@ -417,7 +423,7 @@ HoennSeek_Text_Jenny_ICE_THIEF_Brief::
 	.string "{PLAYER}! Things keep vanishing off\nthe ICE PATH's ice, but only at\lnight. I thought it was\lROCKET's leftovers.\pCLAIR thinks it's a POKéMON.\nClaws, not boots, she says. Would\lyou go and see, some night?\pIf it's a POKéMON, find where it\nhides its haul. That'll close\lthe case.$"
 
 HoennSeek_Text_Jenny_ICE_THIEF_Already::
-	.string "{PLAYER}! I came about the ICE PATH\nthief. Things keep vanishing off\lthe ice at night.\p…You found the hoard already? A\nSNEASEL? So it was never ROCKET at\lall. Ha!$"
+	.string "{PLAYER}! I came about the ICE PATH\nthief. Things keep vanishing off\lthe ice at night.\p…You found the hoard already? So\nit was never ROCKET at all. Ha!$"
 
 HoennSeek_Text_Jenny_ICE_THIEF_Remind::
 	.string "The ICE PATH thief only comes out\nat night. CLAIR says to look for\lwhere it hides its haul.$"
@@ -444,7 +450,7 @@ HoennSeek_Text_Jenny_SQUAD_Remind::
 	.string "The SQUIRTLE gang: ROUTE 6, by the\npond, by day. If you find out\lwho's in charge, let me know!$"
 
 HoennSeek_Text_Jenny_SQUAD_Already::
-	.string "The SQUIRTLE gang? You found them\nbefore I did?\pAnd the whole town helped one of\nthem get well. No more pitfalls?\lThen that's the end of it.$"
+	.string "Hi, I'm OFFICER JENNY! …Oh? No, we\nhaven't met before. You probably\lmet one of my sisters!\pYou're {PLAYER}? My little sister\nin JOHTO wrote that you're good\lat this.\pI came about the SQUIRTLE gang on\nROUTE 6. …You found them before\lI did?\pAnd the whole town helped one of\nthem get well. No more pitfalls?\lThen that's the end of it.$"
 
 HoennSeek_Text_Jenny_SQUAD_Report::
 	.string "Not ROCKET. Just a gang of\nSQUIRTLE who needed to learn the\ltown cares about them. …Good. I've\lhad enough of ROCKET for\lone lifetime.\pHere. I confiscated this from a\nsmuggler. It's better in a\lTRAINER's hands than in my\levidence locker.$"
@@ -564,7 +570,7 @@ HoennSeek_Text_Jenny_SHADOWS_Remind::
 	.string "The grinning shadows. At night,\nhere and along ROUTE 8.\lFollow them.$"
 
 HoennSeek_Text_Jenny_SHADOWS_Already::
-	.string "The grinning shadows? You caught\nthe culprit already?\p…A GENGAR. Of course it was.$"
+	.string "The grinning shadows? You caught\nthe culprit already?\pGo on, tell me everything.$"
 
 HoennSeek_Text_Jenny_SHADOWS_Report::
 	.string "A GENGAR. Not ROCKET, a GENGAR\nwith a sense of humor. MR. FUJI\llaughed for a full minute.\pHere. Two PP MAX, for keeping a\nstraight face better than he did.$"
@@ -633,7 +639,7 @@ HoennSeek_Text_Jenny_SANDCASTLES_Remind::
 	.string "Try ROUTE 106's beach, west of\ntown, past GRANITE CAVE. Look for\lanyone with really big hands.$"
 
 HoennSeek_Text_Jenny_SANDCASTLES_Lead::
-	.string "The MAKUHITA slaps the sand.\nThwack! Thwack! It sees you, bows\lpolitely and waddles off toward\lthe GYM.$"
+	.string "The MAKUHITA slaps the sand.\nThwack! Thwack! It sees you, bows\lpolitely and waddles off down\lthe beach.$"
 
 HoennSeek_Text_Jenny_SANDCASTLES_Report::
 	.string "One of BRAWLY's MAKUHITA,\npracticing ARM THRUST on the\lsandcastles! It thought they were\ltraining targets.\pBRAWLY bought the kids a bucket\neach and promised them a fort.\lThey made this for you, to\lsay thanks.$"
@@ -687,7 +693,7 @@ HoennSeek_Text_Jenny_BAD_LUCK_Remind::
 	.string "The white POKéMON stands on ROUTE\n120's ridge when a storm rolls in.\lEvenings or nights, on the\lstorm day.$"
 
 HoennSeek_Text_Jenny_BAD_LUCK_Already::
-	.string "Wait, you've seen it already? The\nwhite one on ROUTE 120's ridge?\lIt's an ABSOL!\pAnd it shows up BEFORE the storms.\nBefore! Hang on, let me write\lthat down.$"
+	.string "{PLAYER}! People say a white\nPOKéMON on ROUTE 120's ridge\lbrings bad luck. A little boy here\lwon't even go outside.\p…Wait, you've seen it already?\pAnd it shows up BEFORE the storms.\nBefore! Hang on, let me write\lthat down.$"
 
 HoennSeek_Text_Jenny_BAD_LUCK_Report::
 	.string "An ABSOL. It senses disasters\ncoming and tries to warn people.\lIt isn't the bad luck. It's\lthe warning!\pI told the boy, and he's making a\nsign for the ridge: THANK YOU,\lABSOL. Here's a lucky charm for\lyou. Well, a SCOPE LENS.$"
@@ -711,7 +717,7 @@ HoennSeek_Text_Jenny_SNORING_Remind::
 	.string "The rumble comes from the rocks\noff ROUTE 131, west of here.\lSomething big sleeps there. A\lWAILMER might know how to wake it.$"
 
 HoennSeek_Text_Jenny_SNORING_Already::
-	.string "The sleeping WAILORD off ROUTE\n131? You've woken it already?\pSo THAT's our snorer! I'll update\nmy notes.$"
+	.string "{PLAYER}! Every night the rafts\nrock, and nobody here can sleep.\l…A sleeping WAILORD off ROUTE 131?\lYou've woken it already?\pSo THAT's our snorer! I'll update\nmy notes.$"
 
 HoennSeek_Text_Jenny_SNORING_Report::
 	.string "A sleeping WAILORD, snoring so\nhard it rocked the whole town! Now\lit's awake and back at its atoll,\land PACIFIDLOG can sleep.\pFive cases, {PLAYER}. A ZIGZAGOON,\na MAKUHITA, a KECLEON, an ABSOL\land a WAILORD. Not one villain!$"

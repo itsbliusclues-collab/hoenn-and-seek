@@ -120,6 +120,8 @@ const u8 *HoennCreditsLine(u8 page, u8 line, bool8 *isTitle);
 void HoennUpdateFanChains(void);
 bool32 HoennChainCallDue(u32 chain, u16 callFlag);
 u16 HoennChainStepReady(void); // specialvar
+bool32 HoennGoldenrodTakeover(void);
+u16 HoennGoldenrodTakeoverForScript(void); // specialvar
 void HoennChainStepDone(void);  // special
 struct ScriptContext;
 void HoennSeek_ChainPoolLine(struct ScriptContext *ctx); // callnative
@@ -155,6 +157,7 @@ const u8 *HoennJournalFieldNote(void);
 bool32 HoennJournalPageComplete(u32 page);
 u16 HoennJournalPageDone(void); // specialvar, page in VAR_0x8004
 // 2.1-07: the daily swarm (src/hoenn_swarm.c) and soil planting (src/hoenn_2_1_lane_a.c)
+bool32 HoennMapRegionReached(u8 mapGroup, u8 mapNum); // polish playthrough: KANTO after the JOHTO title, HOENN once visited
 void HoennSwarmRoll(void);
 bool32 HoennSwarmHere(void);
 void HoennSwarmPick(u16 *species, u8 *level);
@@ -183,6 +186,16 @@ extern const u8 HoennSeek_EventScript_SilverStarter[];
 // 2.1.1: every Pokémon object talks (src/hoenn_specials.c)
 extern const u8 HoennSeek_EventScript_OWMon[];
 const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script);
+// Name cards for named characters (src/hoenn_speaker.c).
+void HoennSpeakerSetPending(u32 objectEventId, const u8 *script);
+void HoennLabelSpeaker(u8 *text);
+struct TextPrinter;
+void HoennSpeakerNewPage(struct TextPrinter *printer);
+void HoennSpeakerTakePending(void);
+void HoennSpeakerOnScriptSetup(void);
+void HoennSpeakerNoteObject(u32 objectEventId);
+void HoennSpeakerNoteLocalId(u32 localId);
+void HoennAutoSpeaker(const u8 *str);
 void HoennPangeaMonVoiceLine(u16 species, const u8 *vignetteLine, const u8 **text); // 2.2-35b, 2.2-40
 void HoennClearMonTalkNarration(void); // 2.2-40
 // 2.1-12: the friend trainers (src/hoenn_friends.c)

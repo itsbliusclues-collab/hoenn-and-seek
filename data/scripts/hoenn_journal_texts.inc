@@ -604,6 +604,21 @@ HoennSeek_Text_JournalMortyWeekendsStep2::
 HoennSeek_Text_JournalMortyWeekendsStep3::
 	.string "3 of 4 weekends with MORTY done.\nOne left: he will be back at the\lDANCE THEATER on a weekend.$"
 
+HoennSeek_Text_JournalTidalStraitHint::
+	.string "Past a whirlpool?$"
+
+HoennSeek_Text_JournalTidalStraitTitle::
+	.string "The TIDAL STRAIT$"
+
+HoennSeek_Text_JournalTidalStraitRumor::
+	.string "There's a gap in the rocks south\nof ROUTE 41, with a huge whirlpool\lin it. Past it, a strait is said\lto run all the way to HOENN.$"
+
+HoennSeek_Text_JournalTidalStraitFoundText::
+	.string "SURFED the TIDAL STRAIT from ROUTE\n41 all the way to HOENN's\lROUTE 105!$"
+
+HoennSeek_Text_JournalTidalStraitStep1::
+	.string "The whirlpool south of ROUTE 41\nhas calmed! SURF through the gap\lin the rocks and follow the\lstrait. It comes out on HOENN's\lROUTE 105.$"
+
 HoennSeek_Text_JournalJennySentretHint::
 	.string "A lost SENTRET?$"
 
@@ -632,6 +647,9 @@ HoennSeek_Text_JournalJennyTailsFoundText::
 	.string "The last SLOWPOKE WELL grunt,\nbeaten on ROUTE 33. He gave the\ltails back and went home to\lhis mom.$"
 
 HoennSeek_Text_JournalJennyTailsStep1::
+	.string "OFFICER JENNY is heading south to\nAZALEA TOWN. Something's going on\lat the SLOWPOKE WELL. Find\lher there.$"
+
+HoennSeek_Text_JournalJennyTailsStep2::
 	.string "You beat the SLOWPOKETAIL seller\non ROUTE 33. He says he's done\lwith ROCKET. Tell OFFICER JENNY\lin AZALEA.$"
 
 HoennSeek_Text_JournalJennyMedicineHint::
@@ -647,6 +665,9 @@ HoennSeek_Text_JournalJennyMedicineFoundText::
 	.string "A ROCKET grunt selling sugar water\nas SECRETPOTION. The money was for\l“a radio thing” in GOLDENROD.$"
 
 HoennSeek_Text_JournalJennyMedicineStep1::
+	.string "OFFICER JENNY says ROCKET is\nraising money by selling fakes.\lShe's gone to OLIVINE's port. Find\lher there.$"
+
+HoennSeek_Text_JournalJennyMedicineStep2::
 	.string "The ROUTE 40 seller owned up: his\nSECRETPOTION is sugar water, sold\lfor a boss in GOLDENROD. Report to\lOFFICER JENNY in OLIVINE.$"
 
 HoennSeek_Text_JournalJennyUndergroundHint::
@@ -662,6 +683,9 @@ HoennSeek_Text_JournalJennyUndergroundFoundText::
 	.string "The last ROCKET grunt in\nGOLDENROD, beaten in the\lUNDERGROUND. Nobody had told him\lROCKET broke up.$"
 
 HoennSeek_Text_JournalJennyUndergroundStep1::
+	.string "OFFICER JENNY has moved to\nGOLDENROD. Find her in the\lUNDERGROUND's entrance.$"
+
+HoennSeek_Text_JournalJennyUndergroundStep2::
 	.string "You found the last ROCKET grunt in\nGOLDENROD's UNDERGROUND, and he'll\lcome quietly. Tell OFFICER JENNY\lat the entrance.$"
 
 HoennSeek_Text_JournalJennyIceThiefHint::
@@ -677,6 +701,9 @@ HoennSeek_Text_JournalJennyIceThiefFoundText::
 	.string "Not ROCKET at all: a SNEASEL.\nROCKET's lost supplies were in its\lhoard, chewed open.$"
 
 HoennSeek_Text_JournalJennyIceThiefStep1::
+	.string "Supplies keep vanishing off the\nICE PATH overnight. OFFICER JENNY\lis heading to BLACKTHORN. Find\lher there.$"
+
+HoennSeek_Text_JournalJennyIceThiefStep2::
 	.string "The ICE PATH thief was a SNEASEL,\nand you got its stash back. Tell\lOFFICER JENNY in BLACKTHORN.$"
 
 HoennSeek_Text_JournalJennySquadHint::
@@ -734,6 +761,9 @@ HoennSeek_Text_JournalJennyLookoutFoundText::
 	.string "PROTON, out of uniform, kept MISTY\nhunting a LAPRAS that never was.\lARCHER wanted the MAGNET\lTRAIN stopped.$"
 
 HoennSeek_Text_JournalJennyLookoutStep1::
+	.string "OFFICER JENNY has gone north to\nhelp with the POWER PLANT\lbreak-in. Find her at the POWER\lPLANT or in CERULEAN.$"
+
+HoennSeek_Text_JournalJennyLookoutStep2::
 	.string "You beat PROTON on ROUTE 25's\ncape. ARCHER wanted the MAGNET\lTRAIN stopped. Tell OFFICER JENNY\lin CERULEAN.$"
 
 HoennSeek_Text_JournalJennyBackRoomHint::
@@ -749,6 +779,9 @@ HoennSeek_Text_JournalJennyBackRoomFoundText::
 	.string "PETREL in a janitor's overalls,\nbehind the GAME CORNER at night.\lARIANA and ARCHER wait where it\lall started.$"
 
 HoennSeek_Text_JournalJennyBackRoomStep1::
+	.string "OFFICER JENNY thinks PETREL,\nROCKET's master of disguise, is in\lCELADON. Find her there.$"
+
+HoennSeek_Text_JournalJennyBackRoomStep2::
 	.string "You caught the GAME CORNER's night\nvisitor. ARIANA and ARCHER wait\lwhere it all began. Tell OFFICER\lJENNY in CELADON.$"
 
 HoennSeek_Text_JournalJennyShadowsHint::
@@ -764,6 +797,9 @@ HoennSeek_Text_JournalJennyShadowsFoundText::
 	.string "A GENGAR with a sense of humor.\nMR. FUJI laughed for a\lfull minute.$"
 
 HoennSeek_Text_JournalJennyShadowsStep1::
+	.string "OFFICER JENNY has strange reports\nfrom LAVENDER. Find her there.$"
+
+HoennSeek_Text_JournalJennyShadowsStep2::
 	.string "The grinning shadow was a GENGAR,\nand it's with you now. Tell\lOFFICER JENNY in LAVENDER.$"
 
 HoennSeek_Text_JournalJennyGauntletHint::
@@ -779,6 +815,9 @@ HoennSeek_Text_JournalJennyGauntletFoundText::
 	.string "Grunts, PROTON, PETREL, ARIANA and\nARCHER, beaten one after another\lat VIRIDIAN's GYM. The boss\lnever came.$"
 
 HoennSeek_Text_JournalJennyGauntletStep1::
+	.string "OFFICER JENNY is going to\nVIRIDIAN, where ROCKET's old boss\lran the GYM. Find her there once\lyou have the BADGES to walk in.$"
+
+HoennSeek_Text_JournalJennyGauntletStep2::
 	.string "ROCKET's last stand at the\nVIRIDIAN GYM is over. Tell OFFICER\lJENNY in VIRIDIAN.$"
 
 HoennSeek_Text_JournalBulbasaurGardenHint::
@@ -2627,6 +2666,9 @@ HoennSeek_Text_JournalJennySandcastlesFoundText::
 	.string "One of BRAWLY's MAKUHITA,\npracticing ARM THRUST. The kids\lgot a fort out of it.$"
 
 HoennSeek_Text_JournalJennySandcastlesStep1::
+	.string "OFFICER JENNY has been sent to\nDEWFORD. Someone keeps squashing\lthe kids' sandcastles. Find\lher there.$"
+
+HoennSeek_Text_JournalJennySandcastlesStep2::
 	.string "It was BRAWLY's MAKUHITA, training\non ROUTE 106's beach. Tell OFFICER\lJENNY in DEWFORD.$"
 
 HoennSeek_Text_JournalJennyShoplifterHint::
@@ -2642,6 +2684,9 @@ HoennSeek_Text_JournalJennyShoplifterFoundText::
 	.string "A KECLEON, invisible and stuffed\nwith LAVA COOKIES. The MART has a\lsign up now.$"
 
 HoennSeek_Text_JournalJennyShoplifterStep1::
+	.string "OFFICER JENNY is off to MAUVILLE.\nThings keep vanishing from the\lMART's shelves. Find her there.$"
+
+HoennSeek_Text_JournalJennyShoplifterStep2::
 	.string "The snack thief was a KECLEON on\nROUTE 118, cheeks still full. Tell\lOFFICER JENNY in MAUVILLE.$"
 
 HoennSeek_Text_JournalJennyBadLuckHint::
@@ -2657,6 +2702,9 @@ HoennSeek_Text_JournalJennyBadLuckFoundText::
 	.string "An ABSOL, warning people before\nthe storms. A boy in FORTREE made\lit a thank-you sign.$"
 
 HoennSeek_Text_JournalJennyBadLuckStep1::
+	.string "OFFICER JENNY is off to FORTREE,\nwhere people say a POKéMON brings\lbad luck. Find her there.$"
+
+HoennSeek_Text_JournalJennyBadLuckStep2::
 	.string "The ABSOL on ROUTE 120's ridge\nonly warns of storms. It doesn't\lbring them. Tell OFFICER JENNY\lin FORTREE.$"
 
 HoennSeek_Text_JournalJennySnoringHint::
@@ -2672,7 +2720,52 @@ HoennSeek_Text_JournalJennySnoringFoundText::
 	.string "A WAILORD, snoring in the rocks\noff ROUTE 131. PACIFIDLOG sleeps\lthrough the night now.$"
 
 HoennSeek_Text_JournalJennySnoringStep1::
+	.string "OFFICER JENNY's last stop is\nPACIFIDLOG, where the houses rock\lall night. Find her there.$"
+
+HoennSeek_Text_JournalJennySnoringStep2::
 	.string "The rumble was a WAILORD snoring\nin ROUTE 131's strait, and it's\lmoved on. Tell OFFICER JENNY\lin PACIFIDLOG.$"
+
+HoennSeek_Text_JournalAquaScannerHint::
+	.string "A fried sonar?$"
+
+HoennSeek_Text_JournalAquaScannerTitle::
+	.string "AQUA's SCANNER$"
+
+HoennSeek_Text_JournalAquaScannerRumor::
+	.string "TEAM AQUA does sea rescues now,\nbut their sub's sonar is fried.\lMATT at SLATEPORT's harbor says\lthe old SCANNER on the ABANDONED\lSHIP's flooded floor could\lreplace it.$"
+
+HoennSeek_Text_JournalAquaScannerFoundText::
+	.string "You brought ARCHIE the SCANNER in\nAQUA's LILYCOVE hideout, and he\lbattled you to say thanks.$"
+
+HoennSeek_Text_JournalMagmaTorkoalHint::
+	.string "A runaway TORKOAL?$"
+
+HoennSeek_Text_JournalMagmaTorkoalTitle::
+	.string "MAGMA's TORKOAL$"
+
+HoennSeek_Text_JournalMagmaTorkoalRumor::
+	.string "TEAM MAGMA studies volcanoes now.\nTABITHA's station in their old\lhideout lost its TORKOAL, and she\lthinks it went into the\lFIERY PATH.$"
+
+HoennSeek_Text_JournalMagmaTorkoalFoundText::
+	.string "The TORKOAL went home, and MAXIE\nbattled you on MT. CHIMNEY's\lsummit to thank you.$"
+
+HoennSeek_Text_JournalMagmaTorkoalStep1::
+	.string "The TORKOAL calmed down and headed\nhome. Tell TABITHA in\lMAGMA's station.$"
+
+HoennSeek_Text_JournalMagmaTorkoalStep2::
+	.string "TABITHA has her TORKOAL back.\nMAXIE wants to hear about it\lhimself, on MT. CHIMNEY's summit.$"
+
+HoennSeek_Text_JournalTeamsSummitHint::
+	.string "Rivals, together?$"
+
+HoennSeek_Text_JournalTeamsSummitTitle::
+	.string "MAXIE and ARCHIE$"
+
+HoennSeek_Text_JournalTeamsSummitRumor::
+	.string "With both teams' troubles sorted,\nMAXIE and ARCHIE are waiting\ltogether on MT. PYRE's summit.\lThey want to battle you side\lby side.$"
+
+HoennSeek_Text_JournalTeamsSummitFoundText::
+	.string "MAXIE and ARCHIE battled you\ntogether on MT. PYRE's summit.\lAfterwards they said GROUDON and\lKYOGRE rest under the\lSEAFOAM waters.$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"

@@ -4494,6 +4494,18 @@ HoennSeek_EventScript_Squatter::
 	msgbox HoennSeek_Text_SquatterSmoke, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_SquatterBattle
 	msgbox HoennSeek_Text_SquatterLured, MSGBOX_DEFAULT
+	closemessage
+	@ It drifts off west over the sea until it's off screen (polish pass,
+	@ Dec 14: it used to vanish where it floated). From the tile west of
+	@ it you'd be in the way, so it rises a row first.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_lt VAR_0x8004, 40, HoennSeek_EventScript_SquatterDriftUp
+	applymovement LOCALID_BRICKS_SQUATTER, HoennSeek_Movement_SquatterDrift
+	waitmovement 0
+	goto HoennSeek_EventScript_SquatterGone
+HoennSeek_EventScript_SquatterDriftUp:
+	applymovement LOCALID_BRICKS_SQUATTER, HoennSeek_Movement_SquatterDriftUp
+	waitmovement 0
 	goto HoennSeek_EventScript_SquatterGone
 HoennSeek_EventScript_SquatterBattle:
 	closemessage
@@ -4724,6 +4736,22 @@ HoennSeek_Text_Squatter:
 HoennSeek_Text_SquatterSmoke:
 	.string "Hold up the SMOKE BALL\n"
 	.string "to lure it away?$"
+
+HoennSeek_Movement_SquatterDriftUp:
+	walk_up
+HoennSeek_Movement_SquatterDrift:
+	face_left
+	walk_slow_left
+	walk_slow_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
 
 HoennSeek_Text_SquatterLured:
 	.string "The WEEZING follows the smoke, all\n"
@@ -5656,6 +5684,8 @@ HoennSeek_EventScript_TrailKoffing::
 HoennSeek_EventScript_KoffingBeachEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
+	applymovement LOCALID_HOENN_KOFFING_BEACH, HoennSeek_Movement_KoffingFloatOffNorth
+	waitmovement 0
 	removeobject LOCALID_HOENN_KOFFING_BEACH
 	setflag FLAG_HOENN_HIDE_KOFFING_BEACH
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_BEACH
@@ -5667,6 +5697,8 @@ HoennSeek_EventScript_KoffingBeachEnd::
 HoennSeek_EventScript_KoffingMountainEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
+	applymovement LOCALID_HOENN_KOFFING_MOUNTAIN, HoennSeek_Movement_KoffingIntoCave
+	waitmovement 0
 	removeobject LOCALID_HOENN_KOFFING_MOUNTAIN
 	setflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_MOUNTAIN
@@ -5678,6 +5710,8 @@ HoennSeek_EventScript_KoffingMountainEnd::
 HoennSeek_EventScript_KoffingCaveEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
+	applymovement LOCALID_HOENN_KOFFING_CAVE, HoennSeek_Movement_KoffingUpLedge
+	waitmovement 0
 	removeobject LOCALID_HOENN_KOFFING_CAVE
 	setflag FLAG_HOENN_HIDE_KOFFING_CAVE
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_CAVE
@@ -5686,6 +5720,25 @@ HoennSeek_EventScript_KoffingCaveEnd::
 	msgbox HoennSeek_Text_KoffingToLedge, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Polish playthrough (Dec 14, Aidan: sprites leave, they don't vanish): each
+@ KOFFING now floats where its line says it went before it's removed: off the
+@ BEACH's north edge, into the MOUNTAIN's cave mouth behind the rock, up onto
+@ the CAVE's ledge (where the lair KOFFING then appears).
+HoennSeek_Movement_KoffingFloatOffNorth:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+HoennSeek_Movement_KoffingIntoCave:
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+HoennSeek_Movement_KoffingUpLedge:
+	walk_slow_up
+	step_end
 
 @ A piece drops where the KOFFING stopped: the cry, then the count.
 HoennSeek_EventScript_KoffingPiece:

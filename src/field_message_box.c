@@ -8,6 +8,7 @@
 #include "text_window.h"
 #include "script.h"
 #include "field_name_box.h"
+#include "hoenn.h"
 
 static EWRAM_DATA u8 sFieldMessageBoxMode = 0;
 EWRAM_DATA u8 gWalkAwayFromSignpostTimer = 0;
@@ -129,8 +130,16 @@ bool8 ShowFieldMessageFromBuffer(void)
 
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkippingDelayWithButtonPress)
 {
+#if IS_HNS
+    // Hoenn & Seek: name cards for named characters (src/hoenn_speaker.c)
+    HoennAutoSpeaker(str);
+    StringExpandPlaceholders(gStringVar4, str);
+    HoennLabelSpeaker(gStringVar4);
+    TrySpawnNamebox(NAME_BOX_BASE_TILE_NUM);
+#else
     TrySpawnNamebox(NAME_BOX_BASE_TILE_NUM);
     StringExpandPlaceholders(gStringVar4, str);
+#endif
     AddTextPrinterForMessage(allowSkippingDelayWithButtonPress);
     CreateTask_DrawFieldMessage();
 }

@@ -17,6 +17,7 @@
 #include "window.h"
 #include "constants/songs.h"
 #include "constants/speaker_names.h"
+#include "hoenn.h"
 
 static u16 RenderText(struct TextPrinter *);
 static u32 RenderFont(struct TextPrinter *);
@@ -1627,6 +1628,9 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             textPrinter->printerTemplate.currentX = textPrinter->printerTemplate.x;
             textPrinter->printerTemplate.currentY = textPrinter->printerTemplate.y;
             textPrinter->state = RENDER_STATE_HANDLE_CHAR;
+#if IS_HNS
+            HoennSpeakerNewPage(textPrinter); // Hoenn & Seek: a "NAME: " page changes the card
+#endif
         }
         return RENDER_UPDATE;
     case RENDER_STATE_SCROLL_START:

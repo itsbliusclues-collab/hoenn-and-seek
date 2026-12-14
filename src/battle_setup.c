@@ -1989,6 +1989,10 @@ static const u8 *ReturnEmptyStringIfNull(const u8 *string)
 
 static const u8 *GetIntroSpeechOfApproachingTrainer(void)
 {
+#if IS_HNS
+    if (gNoOfApproachingTrainers > 0) // Hoenn & Seek: a named trainer who spots you gets a card
+        HoennSpeakerNoteObject(gApproachingTrainers[gApproachingTrainerId].objectEventId);
+#endif
     if (gApproachingTrainerId == 0)
     {
         if (OW_NAME_BOX_NPC_TRAINER)
