@@ -1488,6 +1488,29 @@
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_COOKIE_TOLD"}], "text": "MT. CHIMNEY's cookie lady is out of flour. FALLARBOR's MART should have some."},
        {"if": [{"flag": "FLAG_HOENN_COOKIE_FLOUR"}], "text": "I have the flour. The cookie lady is at the top of MT. CHIMNEY."}
+     ]},
+    {"key": "KECLEON_SHOP", "page": "hoenn", "hint": "An empty lot?", "title": "KECLEON's shop",
+     "rumor": "Something invisible stands in FORTREE's empty spot by the houses. A DEVON SCOPE might show what it is.",
+     "found_text": "A KECLEON in FORTREE ran a hidden shop until three SABLEYE stole its stock. I got it all back: it gave me TM110 and now sells me rare battle items.",
+     "found": [{"flag": "FLAG_HOENN_KECLEON_DONE"}],
+     "heard": {"lines": ["STORY_KECLEON_SHOP"], "if": [{"flag": "FLAG_HOENN_KECLEON_SEEN"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_KECLEON_SEEN"}], "text": "There's a KECLEON hiding in FORTREE's empty spot. It looks like it wants something."},
+       {"if": [{"flag": "FLAG_HOENN_KECLEON_TOLD"}], "text": "Three SABLEYE stole the KECLEON's stock. Got back: {STR_VAR_2}. Still out there: {STR_VAR_3}.",
+        "list": [{"if": {"flag": "FLAG_HOENN_KECLEON_STOCK_1"}, "name": "ROUTE 120"},
+                 {"if": {"flag": "FLAG_HOENN_KECLEON_STOCK_2"}, "name": "FORTREE"},
+                 {"if": {"flag": "FLAG_HOENN_KECLEON_STOCK_3"}, "name": "ROUTE 119"}],
+        "list_min": 0}
+     ]},
+    {"key": "WINONA_SWABLU", "page": "hoenn", "hint": "A lost singer?", "title": "WINONA's SWABLU",
+     "rumor": "WINONA's SWABLU flew off with a wild flock. She thinks it's singing with the ALTARIA above METEOR FALLS.",
+     "found_text": "I found WINONA's SWABLU on the cliff above METEOR FALLS and told her where it was. She gave me TM102. Feathers turn up on FORTREE's bridges now.",
+     "found": [{"flag": "FLAG_HOENN_SWABLU_DONE"}],
+     "when": {"days": ["SAT"], "text": "SATURDAYS, on the cliff above METEOR FALLS."},
+     "heard": {"lines": ["STORY_WINONA_SWABLU"], "if": [{"flag": "FLAG_HOENN_SWABLU_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_SWABLU_TOLD"}], "text": "WINONA's SWABLU joins the ALTARIA above METEOR FALLS on SATURDAYS."},
+       {"if": [{"flag": "FLAG_HOENN_SWABLU_FOUND"}], "text": "I found the SWABLU. WINONA is waiting to hear about it in her GYM."}
      ]}
   ]
 }

@@ -4316,3 +4316,330 @@ HoennSeek_Text_MartFlour:
 HoennSeek_Text_MartFlourCarrying:
 	.string "Please take that flour up to the\n"
 	.string "cookie lady on MT. CHIMNEY!$"
+
+@ ================================================================ Line H-10a
+@ FORTREE, ROUTES 119 and 120, METEOR FALLS: H54 the KECLEON's shop, H55
+@ WINONA's lost SWABLU. (The KECLEON's object was Emerald's invisible one by the
+@ GYM, FLAG_HIDE_FORTREE_CITY_KECLEON, which hoenn_new_game.inc still sets.)
+
+@ ---------------------------------------------------------------- H54
+@ The KECLEON by FORTREE's MART is invisible until the DEVON SCOPE shows it
+@ (FLAG_HOENN_KECLEON_SEEN; HoennUpdateStoriesHoenn makes it visible on later
+@ loads). Three SABLEYE stole its stock: win each bundle back, then TM110 and
+@ its shop of battle held items (HoennItemPrice keeps them at 10,000 or less).
+
+HoennSeek_EventScript_KecleonShop::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_KECLEON_SEEN, HoennSeek_EventScript_KecleonTalk
+	checkitem ITEM_DEVON_SCOPE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_KecleonUnseen
+	msgbox FortreeCity_Text_UnseeableUseDevonScope, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_KecleonNotNow
+	msgbox HoennSeek_Text_KecleonScope, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, Movement_KecleonAppears
+	waitmovement 0
+	special HoennKecleonShopReveal
+	setflag FLAG_HOENN_KECLEON_SEEN
+HoennSeek_EventScript_KecleonTalk:
+	playmoncry SPECIES_KECLEON, CRY_MODE_NORMAL
+	waitmoncry
+	goto_if_set FLAG_HOENN_KECLEON_DONE, HoennSeek_EventScript_KecleonShopOpen
+	goto_if_unset FLAG_HOENN_KECLEON_TOLD, HoennSeek_EventScript_KecleonAsk
+	goto_if_unset FLAG_HOENN_KECLEON_STOCK_1, HoennSeek_EventScript_KecleonWaiting
+	goto_if_unset FLAG_HOENN_KECLEON_STOCK_2, HoennSeek_EventScript_KecleonWaiting
+	goto_if_unset FLAG_HOENN_KECLEON_STOCK_3, HoennSeek_EventScript_KecleonWaiting
+	msgbox HoennSeek_Text_KecleonThanks, MSGBOX_DEFAULT
+	checkitemspace ITEM_TM110, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem ITEM_TM110
+	setflag FLAG_HOENN_KECLEON_DONE
+	msgbox HoennSeek_Text_KecleonOpens, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_KecleonMart
+HoennSeek_EventScript_KecleonShopOpen:
+	msgbox HoennSeek_Text_KecleonWelcomeBack, MSGBOX_DEFAULT
+HoennSeek_EventScript_KecleonMart:
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart HoennSeek_KecleonShop_Items
+	msgbox HoennSeek_Text_KecleonBye, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_KecleonAsk:
+	msgbox HoennSeek_Text_KecleonAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_KECLEON_TOLD
+	clearflag FLAG_HOENN_HIDE_SABLEYE_FORTREE
+	addobject LOCALID_HOENN_SABLEYE_FORTREE
+	release
+	end
+HoennSeek_EventScript_KecleonWaiting:
+	msgbox HoennSeek_Text_KecleonWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_KecleonUnseen:
+	msgbox FortreeCity_Text_SomethingUnseeable, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_KecleonNotNow:
+	release
+	end
+
+	.align 2
+HoennSeek_KecleonShop_Items:
+	.2byte ITEM_ROCKY_HELMET
+	.2byte ITEM_EVIOLITE
+	.2byte ITEM_WEAKNESS_POLICY
+	.2byte ITEM_RED_CARD
+	.2byte ITEM_AIR_BALLOON
+	.2byte ITEM_ASSAULT_VEST
+	.2byte ITEM_FOCUS_SASH
+	.2byte ITEM_EXPERT_BELT
+	.2byte ITEM_LIGHT_CLAY
+	pokemartlistend
+
+@ Each SABLEYE sits on one bundle: a battle you can't catch it in, and the
+@ bundle drops when it's knocked out (ran = it stays).
+HoennSeek_EventScript_SableyeRoute120::
+	call HoennSeek_EventScript_SableyeFight
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_SableyeKeeps
+	setflag FLAG_HOENN_KECLEON_STOCK_1
+	goto HoennSeek_EventScript_SableyeDrops
+
+HoennSeek_EventScript_SableyeFortree::
+	call HoennSeek_EventScript_SableyeFight
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_SableyeKeeps
+	setflag FLAG_HOENN_KECLEON_STOCK_2
+	goto HoennSeek_EventScript_SableyeDrops
+
+HoennSeek_EventScript_SableyeRoute119::
+	call HoennSeek_EventScript_SableyeFight
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_SableyeKeeps
+	setflag FLAG_HOENN_KECLEON_STOCK_3
+	goto HoennSeek_EventScript_SableyeDrops
+
+HoennSeek_EventScript_SableyeFight:
+	lock
+	faceplayer
+	playmoncry SPECIES_SABLEYE, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SableyeSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_SableyeClutches, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_NO_WILD_CATCHING
+	setvar VAR_0x8004, SPECIES_SABLEYE
+	special HoennSetupScaledWildBattle
+	dowildbattle
+	clearflag FLAG_NO_WILD_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	return
+
+HoennSeek_EventScript_SableyeDrops:
+	msgbox HoennSeek_Text_SableyeDrops, MSGBOX_DEFAULT
+	closemessage
+	removeobject VAR_LAST_TALKED
+	release
+	end
+HoennSeek_EventScript_SableyeKeeps:
+	msgbox HoennSeek_Text_SableyeKeeps, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_KecleonScope:
+	.string "{PLAYER} used the DEVON SCOPE.\p"
+	.string "An invisible POKéMON is standing\n"
+	.string "behind a little counter of crates!$"
+
+HoennSeek_Text_KecleonAsk:
+	.string "KECLEON: Oh! A customer who can\n"
+	.string "see me! Welcome, welcome!\p"
+	.string "…Or I'd welcome you, if I had any\n"
+	.string "stock. A pack of SABLEYE came by\l"
+	.string "at night and took all of it!\p"
+	.string "One is hiding in ROUTE 120's tall\n"
+	.string "grass, one on a FORTREE treehouse,\l"
+	.string "and one by ROUTE 119's waterfall.\p"
+	.string "Win my bundles back, please! I'll\n"
+	.string "make it worth your while!$"
+
+HoennSeek_Text_KecleonWaiting:
+	.string "KECLEON: My stock! The SABLEYE are\n"
+	.string "in ROUTE 120's tall grass, on a\l"
+	.string "FORTREE treehouse and by ROUTE 119's\l"
+	.string "waterfall. Please hurry!$"
+
+HoennSeek_Text_KecleonThanks:
+	.string "KECLEON: All three bundles! Not a\n"
+	.string "single item missing!\p"
+	.string "Here, this is for you. It's what I'd\n"
+	.string "do to a thief: strike first!$"
+
+HoennSeek_Text_KecleonOpens:
+	.string "KECLEON: And from now on, my shop is\n"
+	.string "open to you. I sell things that\l"
+	.string "win battles, and nothing too pricey!$"
+
+HoennSeek_Text_KecleonWelcomeBack:
+	.string "KECLEON: Welcome! Take a look!$"
+
+HoennSeek_Text_KecleonBye:
+	.string "KECLEON: Thank you! And no\n"
+	.string "stealing, ha ha!$"
+
+HoennSeek_Text_SableyeSound:
+	.string "Sable… sableye!$"
+
+HoennSeek_Text_SableyeClutches:
+	.string "The SABLEYE is clutching a bundle of\n"
+	.string "the KECLEON's stock. Its eyes glint.\p"
+	.string "It won't let go without a fight!$"
+
+HoennSeek_Text_SableyeDrops:
+	.string "The SABLEYE dropped the bundle and\n"
+	.string "scurried off into the shadows!\p"
+	.string "{PLAYER} picked up the bundle of\n"
+	.string "the KECLEON's stock.$"
+
+HoennSeek_Text_SableyeKeeps:
+	.string "The SABLEYE hugs its bundle tighter\n"
+	.string "and grins.$"
+
+@ ---------------------------------------------------------------- H55
+@ WINONA (one call in her GYM script after AERIAL ACE) asks you to find a
+@ SWABLU that flew off to METEOR FALLS' ALTARIA chorus. It waits on the
+@ clifftop on SATURDAYS once the chorus has gone (HoennUpdateStoriesHoenn);
+@ you bring it home or let it stay, then WINONA gives TM102 and, from then on,
+@ a wing turns up on FORTREE's rope bridges each day.
+
+HoennSeek_EventScript_WinonaSwablu::
+	goto_if_set FLAG_HOENN_SWABLU_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_SWABLU_FOUND, HoennSeek_EventScript_WinonaSwabluReport
+	goto_if_set FLAG_HOENN_SWABLU_TOLD, HoennSeek_EventScript_WinonaSwabluWaiting
+	msgbox HoennSeek_Text_WinonaSwabluAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SWABLU_TOLD
+	release
+	end
+HoennSeek_EventScript_WinonaSwabluWaiting:
+	msgbox HoennSeek_Text_WinonaSwabluWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_WinonaSwabluReport:
+	goto_if_set FLAG_HOENN_SWABLU_HOME, HoennSeek_EventScript_WinonaSwabluHome
+	msgbox HoennSeek_Text_WinonaSwabluStayed, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_WinonaSwabluGift
+HoennSeek_EventScript_WinonaSwabluHome:
+	msgbox HoennSeek_Text_WinonaSwabluHome, MSGBOX_DEFAULT
+HoennSeek_EventScript_WinonaSwabluGift:
+	checkitemspace ITEM_TM102, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem ITEM_TM102
+	setflag FLAG_HOENN_SWABLU_DONE
+	msgbox HoennSeek_Text_WinonaWings, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_CliffSwablu::
+	lock
+	faceplayer
+	playmoncry SPECIES_SWABLU, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_CliffSwabluSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_CliffSwablu, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_CliffSwabluAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_CliffSwabluStays
+	setflag FLAG_HOENN_SWABLU_HOME
+	msgbox HoennSeek_Text_CliffSwabluHome, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_CliffSwabluFlies
+HoennSeek_EventScript_CliffSwabluStays:
+	msgbox HoennSeek_Text_CliffSwabluStays, MSGBOX_DEFAULT
+HoennSeek_EventScript_CliffSwabluFlies:
+	setflag FLAG_HOENN_SWABLU_FOUND
+	closemessage
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SwabluFlies
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	release
+	end
+
+HoennSeek_Movement_SwabluFlies:
+	jump_in_place_down
+	jump_in_place_down
+	set_invisible
+	step_end
+
+@ FORTREE's rope bridges (two sign tiles): a wing a day once WINONA's SWABLU
+@ is settled. ITEM_HEALTH_FEATHER .. ITEM_SWIFT_FEATHER are six IDs in a row.
+HoennSeek_EventScript_BridgeWing::
+	goto_if_unset FLAG_HOENN_SWABLU_DONE, HoennSeek_EventScript_BridgeWingNone
+	goto_if_set FLAG_HOENN_DAILY_BRIDGE_WING, HoennSeek_EventScript_BridgeWingNone
+	lock
+	msgbox HoennSeek_Text_BridgeWing, MSGBOX_DEFAULT
+	random 6
+	addvar VAR_RESULT, ITEM_HEALTH_FEATHER
+	copyvar VAR_0x8009, VAR_RESULT
+	checkitemspace VAR_0x8009, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem VAR_0x8009
+	setflag FLAG_HOENN_DAILY_BRIDGE_WING
+	release
+	end
+HoennSeek_EventScript_BridgeWingNone:
+	end
+
+HoennSeek_Text_WinonaSwabluAsk:
+	.string "WINONA: {PLAYER}, may I ask a favor?\p"
+	.string "One of my GYM's SWABLU flew off this\n"
+	.string "week. The other birds say it went to\l"
+	.string "sing with the ALTARIA at METEOR FALLS.\p"
+	.string "They gather on a clifftop there on\n"
+	.string "SATURDAY mornings. It may linger after\l"
+	.string "they go. Would you look for it?$"
+
+HoennSeek_Text_WinonaSwabluWaiting:
+	.string "WINONA: The ALTARIA chorus sings on\n"
+	.string "METEOR FALLS' clifftop on SATURDAY\l"
+	.string "mornings. My SWABLU may stay behind\l"
+	.string "after they've gone.$"
+
+HoennSeek_Text_WinonaSwabluHome:
+	.string "WINONA: My SWABLU came home,\n"
+	.string "humming a brand new song!\p"
+	.string "Thank you, {PLAYER}. Please take\n"
+	.string "this. A wind that cuts like a blade!$"
+
+HoennSeek_Text_WinonaSwabluStayed:
+	.string "WINONA: You found it, and it chose to\n"
+	.string "stay with the chorus? Then that's\l"
+	.string "where it belongs. I'm glad it's safe.\p"
+	.string "Thank you, {PLAYER}. Please take\n"
+	.string "this. A wind that cuts like a blade!$"
+
+HoennSeek_Text_WinonaWings:
+	.string "WINONA: My birds drop their feathers\n"
+	.string "on FORTREE's rope bridges. Pick one\l"
+	.string "up any day you pass. They're good for\l"
+	.string "your POKéMON.$"
+
+HoennSeek_Text_CliffSwabluSound:
+	.string "Swa-swablu!$"
+
+HoennSeek_Text_CliffSwablu:
+	.string "A SWABLU with a tiny feather pin on\n"
+	.string "its wing. It's humming the chorus's\l"
+	.string "song to itself.$"
+
+HoennSeek_Text_CliffSwabluAsk:
+	.string "Tell it WINONA is waiting at home?$"
+
+HoennSeek_Text_CliffSwabluHome:
+	.string "The SWABLU fluffed up its wings and\n"
+	.string "set off toward FORTREE!$"
+
+HoennSeek_Text_CliffSwabluStays:
+	.string "The SWABLU snuggled into the grass,\n"
+	.string "humming. It wants to stay. You let it\l"
+	.string "fly off after the chorus.$"
+
+HoennSeek_Text_BridgeWing:
+	.string "There's a feather caught in the\n"
+	.string "bridge's ropes!$"

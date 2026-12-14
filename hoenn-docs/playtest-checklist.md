@@ -1474,3 +1474,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The SPOINK on JAGGED PASS: easy to spot? Does the GRUMPIG's battle read as a fair trade, and does the SPOINK in the hot spring look right?
 - [ ] The cookie stand: FALLARBOR MART's woman gives the flour as a line, not an item; is that clear? Five LAVA COOKIES a week worth it?
 
+## 2.3 stories, Hoenn line 10a (Dec 13; `2.3-stories/hoenn.md` H54–H55)
+- [ ] The KECLEON's spot by FORTREE's MART: does the DEVON SCOPE reveal read well, and does it stay visible after you leave and come back?
+- [ ] The three SABLEYE (ROUTE 120 grass, FORTREE treehouse deck, ROUTE 119 by the waterfall): easy enough to find from the KECLEON's line?
+- [ ] The KECLEON's shop prices (10,000 each, RED CARD 3,000): fair? Selling one back gives half.
+- [ ] WINONA's SWABLU on a SATURDAY: is it clear it only shows after the morning chorus? Both choices (home / stay) read right?
+- [ ] FORTREE's rope bridge feathers: one a day from either bridge tile; easy to find?
+

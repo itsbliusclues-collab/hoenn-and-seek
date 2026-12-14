@@ -1782,6 +1782,12 @@ HoennSeek_Text_Hint_LineStorySecondEgg::
 HoennSeek_Text_Hint_LineStorySpoinkPearl::
 	.string "A GRUMPIG has been soaking in our\nhot spring all week.\pIt has two pearls, and one of them\nlooks too small for it.$"
 
+HoennSeek_Text_Hint_LineStoryKecleonShop::
+	.string "There's an empty spot by the\nhouses that nobody ever builds on.\pSometimes I'd swear something in\nit blinks at me.$"
+
+HoennSeek_Text_Hint_LineStoryWinonaSwablu::
+	.string "WINONA's SWABLU flew off with a\nflock of wild ones.\pShe thinks it went to sing with\nthe ALTARIA at METEOR FALLS.$"
+
 HoennSeek_Text_Hint_LineStoryLavaCookies::
 	.string "The cookie stand on MT. CHIMNEY is\nalmost out of flour.\pFALLARBOR's MART sells the flour,\nbut she can't leave her stand.$"
 
