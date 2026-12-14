@@ -1440,6 +1440,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Watch for flicker or one-frame glitches in busy places (GOLDENROD, SAFFRON, PANGEA) and in battle animations; these are the risky spots.
 - [ ] One press still does one thing at x3 (text pages, menu cursors, the battle menu).
 - [ ] It's off by itself in the Bug-Catching Contest, TRAINER HILL and the CYCLING ROAD time trial, and during the credits.
+- [ ] With x3 saved, the intro and the title screen play at normal speed after a reset (they're timed to their music).
+- [ ] Link play (if anyone tries it): with x2 or x3 saved, entering the cable club or Union Room connects normally. Speed is only switched off once the link is up, so the handshake before it runs sped up; switch SPEED UP off with L if it times out.
 
 ## Open report: the screen stays darker after a fade (Dec 13, Bryan; not reproduced)
 - [ ] **Watch for it again.** Bryan's report: at night, with SPEED UP on (x2 or x3), on a new save, the screen went darker after the black fade when OFFICER JENNY's SENTRET went back to town (ROUTE 30), and was back to normal after walking onto another map. In the emulator (mGBA harness) the SENTRET lead at night with SPEED UP off, x2 and x3 ends with exactly the palettes of a fresh load of ROUTE 30, and walking in from CHERRYGROVE gives the same palettes too, so it isn't reproduced. The last two plain same-map fades on outdoor maps (every JENNY lead ending, ROUTE 120's DEVON tester) were switched to `fadescreenswapbuffers` anyway (#329). If it happens again, note the event, the time, the weather and SPEED UP, and take a screenshot before the fade and after; then check whether it also happens with SPEED UP off (L in the field).

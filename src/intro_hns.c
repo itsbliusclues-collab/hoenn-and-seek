@@ -1044,6 +1044,12 @@ void CB2_SetUpIntroHns(void)
     gMain.state++;
 }
 
+// Hoenn & Seek: SPEED UP (src/hoenn_speedup.c) leaves the intro alone.
+bool32 HoennIntroRunning(void)
+{
+    return gMain.callback2 == CB2_Intro;
+}
+
 static void CB2_Intro(void)
 {
     RunTasks();
