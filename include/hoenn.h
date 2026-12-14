@@ -186,6 +186,16 @@ extern const u8 HoennSeek_EventScript_SilverStarter[];
 // 2.1.1: every Pokémon object talks (src/hoenn_specials.c)
 extern const u8 HoennSeek_EventScript_OWMon[];
 const u8 *HoennMonTalkScript(u8 objectEventId, const u8 *script);
+// Name cards for named characters (src/hoenn_speaker.c).
+void HoennSpeakerSetPending(u32 objectEventId, const u8 *script);
+void HoennLabelSpeaker(u8 *text);
+struct TextPrinter;
+void HoennSpeakerNewPage(struct TextPrinter *printer);
+void HoennSpeakerTakePending(void);
+void HoennSpeakerOnScriptSetup(void);
+void HoennSpeakerNoteObject(u32 objectEventId);
+void HoennSpeakerNoteLocalId(u32 localId);
+void HoennAutoSpeaker(const u8 *str);
 void HoennPangeaMonVoiceLine(u16 species, const u8 *vignetteLine, const u8 **text); // 2.2-35b, 2.2-40
 void HoennClearMonTalkNarration(void); // 2.2-40
 // 2.1-12: the friend trainers (src/hoenn_friends.c)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "hoenn.h"
 #include "script.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
@@ -282,6 +283,9 @@ void ScriptContext_SetupScript(const u8 *ptr)
 {
     InitScriptContext(&sGlobalScriptContext, gScriptCmdTable, gScriptCmdTableEnd);
     SetupBytecodeScript(&sGlobalScriptContext, ptr);
+#if IS_HNS
+    HoennSpeakerOnScriptSetup(); // Hoenn & Seek: a new script has no speaker yet
+#endif
     LockPlayerFieldControls();
     if (OW_FOLLOWERS_SCRIPT_MOVEMENT)
         FlagSet(FLAG_SAFE_FOLLOWER_MOVEMENT);

@@ -322,6 +322,9 @@ static u16 GetPlayerCurMetatileBehavior(int runningState)
 
 static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
 {
+#if IS_HNS
+    HoennSpeakerSetPending(OBJECT_EVENTS_COUNT, NULL); // Hoenn & Seek: name cards
+#endif
     const u8 *script = GetInteractionScript(position, metatileBehavior, direction);
     if (script == NULL || Script_HasNoEffect(script))
         return FALSE;
@@ -339,6 +342,9 @@ static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatil
         PlaySE(SE_SELECT);
 
     ScriptContext_SetupScript(script);
+#if IS_HNS
+    HoennSpeakerTakePending(); // the object you talked to speaks
+#endif
     return TRUE;
 }
 
@@ -450,6 +456,8 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
     script = GetRamScript(gSpecialVar_LastTalked, script);
 #if IS_HNS
     script = HoennMonTalkScript(objectEventId, script); // Hoenn & Seek 2.1.1: Pokémon say their name
+    if (script != NULL)
+        HoennSpeakerSetPending(objectEventId, script); // Hoenn & Seek: name cards
 #endif
     return script;
 }
