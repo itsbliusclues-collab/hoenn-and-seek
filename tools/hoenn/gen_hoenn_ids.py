@@ -138,6 +138,10 @@ LATE_TRAINERS = [
     "TRAINER_PABLO_5",              # H45: VICKY
     # 2.3 stories, Hoenn line H-9
     "TRAINER_MIGUEL_2",             # H50: FLANNERY's grandfather, BLAISE
+    # 2.3 stories, Hoenn line H-10b
+    "TRAINER_MIGUEL_3",             # H57: the WEATHER INSTITUTE's scientist (fixed Lv 30: a show, not a test of you)
+    # 2.3 stories, Hoenn line H-11
+    "TRAINER_MIGUEL_4",             # H61: LESTER, the LOTTERY forger
 ]
 
 def rd(p):

@@ -39,7 +39,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "EverGrandeCity_PokemonCenter_1F_EventScript_Woman",
+      "script": "HoennSeek_EventScript_Hint_H68_EverGrandePCWoman",
       "flag": "0"
     },
     {
@@ -53,7 +53,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM",
-      "flag": "0"
+      "flag": "FLAG_HOENN_E4_OPEN_HOUSE_AWAY"
     },
     {
       "local_id": "LOCALID_EVER_GRANDE_SCOTT",
@@ -70,17 +70,73 @@
       "flag": "FLAG_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MEDITITE",
+      "local_id": "LOCALID_HOENN_OPEN_HOUSE_SIDNEY",
+      "graphics_id": "OBJ_EVENT_GFX_SIDNEY",
       "x": 10,
       "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_OpenHouseSidney",
+      "flag": "FLAG_HOENN_HIDE_E4_OPEN_HOUSE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_OPEN_HOUSE_PHOEBE",
+      "graphics_id": "OBJ_EVENT_GFX_PHOEBE",
+      "x": 10,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_OpenHousePhoebe",
+      "flag": "FLAG_HOENN_HIDE_E4_OPEN_HOUSE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_OPEN_HOUSE_GLACIA",
+      "graphics_id": "OBJ_EVENT_GFX_GLACIA",
+      "x": 13,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_OpenHouseGlacia",
+      "flag": "FLAG_HOENN_HIDE_E4_OPEN_HOUSE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_OPEN_HOUSE_DRAKE",
+      "graphics_id": "OBJ_EVENT_GFX_DRAKE",
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_OpenHouseDrake",
+      "flag": "FLAG_HOENN_HIDE_E4_OPEN_HOUSE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MEDITITE",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_PeoplesPet",
-      "flag": "0"
+      "flag": "FLAG_HOENN_E4_OPEN_HOUSE_AWAY"
     }
   ],
   "warp_events": [

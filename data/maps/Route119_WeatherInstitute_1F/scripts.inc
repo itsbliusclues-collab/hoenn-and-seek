@@ -47,6 +47,7 @@ Route119_WeatherInstitute_1F_EventScript_StudyingRain::
 	end
 
 Route119_WeatherInstitute_1F_EventScript_InstituteWorker2::
+	goto HoennSeek_EventScript_BogReadings @ 2.3 H56 (his Emerald line was about AQUA's raid)
 	msgbox Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo, MSGBOX_NPC
 	end
 

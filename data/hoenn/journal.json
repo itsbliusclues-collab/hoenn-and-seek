@@ -1511,6 +1511,125 @@
      "progress": [
        {"if": [{"flag": "FLAG_HOENN_SWABLU_TOLD"}], "text": "WINONA's SWABLU joins the ALTARIA above METEOR FALLS on SATURDAYS."},
        {"if": [{"flag": "FLAG_HOENN_SWABLU_FOUND"}], "text": "I found the SWABLU. WINONA is waiting to hear about it in her GYM."}
-     ]}
+     ]},
+    {"key": "BOG_READINGS", "page": "hoenn", "hint": "Weather charts?", "title": "The bog readings",
+     "rumor": "The WEATHER INSTITUTE wants someone to read its gauges on ROUTES 119, 120 and 121 when the weather hits.",
+     "found_text": "I read the WEATHER INSTITUTE's three gauges on their storm and rain days. Its field worker gave me three weather rocks, a PEAT BLOCK and LIGHT CLAY, and saves me a PEAT BLOCK every week.",
+     "found": [{"flag": "FLAG_HOENN_BOG_DONE"}],
+     "heard": {"lines": ["STORY_BOG_READINGS"], "if": [{"flag": "FLAG_HOENN_BOG_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_BOG_TOLD"}], "text": "The INSTITUTE's gauges record on weather days. Read: {STR_VAR_2}. Still to read: {STR_VAR_3}.",
+        "list": [{"if": {"flag": "FLAG_HOENN_BOG_READ_119"}, "name": "ROUTE 119"},
+                 {"if": {"flag": "FLAG_HOENN_BOG_READ_120"}, "name": "ROUTE 120"},
+                 {"if": {"flag": "FLAG_HOENN_BOG_READ_121"}, "name": "ROUTE 121"}],
+        "list_min": 0}
+     ]},
+    {"key": "CASTFORM_TEST", "page": "hoenn", "hint": "Every form?", "title": "The CASTFORM test",
+     "rumor": "The scientist who hands out CASTFORM at the WEATHER INSTITUTE has never seen one change into every form in a day.",
+     "found_text": "My CASTFORM turned into a raindrop, a sun and a snow cloud in one battle at the WEATHER INSTITUTE. The scientist gave me a weather rock.",
+     "found": [{"flag": "FLAG_HOENN_CASTFORM_DONE"}],
+     "heard": {"lines": ["STORY_CASTFORM_TEST"], "if": [{"flag": "FLAG_HOENN_CASTFORM_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_CASTFORM_TOLD"}], "text": "The WEATHER INSTITUTE's scientist wants to watch my CASTFORM battle his weather POKéMON."},
+       {"if": [{"flag": "FLAG_HOENN_CASTFORM_TOLD_NEED"}], "text": "CASTFORM has to lead my party when I see the scientist upstairs at the WEATHER INSTITUTE."}
+     ]},
+    {"key": "PELIPPER_POST", "page": "hoenn", "hint": "A sick courier?", "title": "The PELIPPER post",
+     "rumor": "FORTREE's mail PELIPPER is sick, and the letters for LILYCOVE are piling up.",
+     "found_text": "I carried the bird post's five letters between FORTREE and LILYCOVE before evening. Its lady gave me 3 RETRO MAIL, and there's a reward for a round each week.",
+     "found": [{"flag": "FLAG_HOENN_POST_DONE"}],
+     "when": {"times": ["morning", "day"], "repeat": true, "text": "Mornings and afternoons: the letters must arrive before 6 PM."},
+     "heard": {"lines": ["STORY_PELIPPER_POST"], "if": [{"flag": "FLAG_HOENN_POST_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_POST_TOLD"}], "text": "The bird-post lady in FORTREE's House 4 needs five letters carried before 6 PM, on a morning or afternoon."},
+       {"if": [{"var": "VAR_HOENN_POST", "min": 32}], "text": "I have today's letters: two for FORTREE, three for LILYCOVE. They must arrive before 6 PM."},
+       {"if": [{"var": "VAR_HOENN_POST", "min": 64}], "text": "The letters were late. They're back at FORTREE's bird post."}
+     ]},
+    {"key": "PAINTER_DRAGONS", "page": "hoenn", "hint": "Two gray dragons?", "title": "Painter's dragons",
+     "rumor": "A painter in LILYCOVE's MUSEUM can't finish his two dragons until someone tells him their colors.",
+     "found_text": "I told the MUSEUM's painter the colors of the ENIGMA shards: red for LATIAS, blue for LATIOS. He finished his dragons and gave me 2 STAR PIECES.",
+     "found": [{"flag": "FLAG_HOENN_DRAGONS_DONE"}],
+     "heard": {"lines": ["STORY_PAINTER_DRAGONS"], "if": [{"flag": "FLAG_HOENN_DRAGONS_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DRAGONS_TOLD"}], "text": "The painter on the MUSEUM's 2F needs the dragons' colors. The sailors say they rest near SOUTHERN ISLAND."}
+     ]},
+    {"key": "PARTNER_PORTRAIT", "page": "hoenn", "hint": "A week on a wall?", "title": "Partner's portrait",
+     "rumor": "The MUSEUM's painter paints TRAINERS' POKéMON once his dragons are done, and makes a poster of each.",
+     "found_text": "The MUSEUM's painter painted my partner. Its portrait hung for a week, and he gave me a poster of it for my base. He'll paint another any time.",
+     "found": [{"flag": "FLAG_HOENN_PORTRAIT_COPY"}],
+     "heard": {"lines": ["STORY_PARTNER_PORTRAIT"], "if": [{"flag": "FLAG_HOENN_DRAGONS_DONE"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DRAGONS_DONE"}], "text": "The MUSEUM's painter will paint my lead POKéMON on 2F."},
+       {"if": [{"flag": "FLAG_HOENN_PORTRAIT_HUNG"}], "text": "My partner's portrait hangs on the MUSEUM's 2F for a week. After that, the painter has a poster for me."}
+     ]},
+    {"key": "LOTTERY_FORGERY", "page": "hoenn", "hint": "Wet ink?", "title": "LOTTERY forgery",
+     "rumor": "Someone cashes winning tickets at LILYCOVE's DEPT. STORE LOTTERY that were never drawn.",
+     "found_text": "I watched the LOTTERY counter at three times of day and caught LESTER cashing a fake ticket. The clerk gave me a PP MAX, and an extra ticket once a week.",
+     "found": [{"flag": "FLAG_HOENN_FORGERY_DONE"}],
+     "heard": {"lines": ["STORY_LOTTERY_FORGERY"], "if": [{"flag": "FLAG_HOENN_FORGERY_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_FORGERY_TOLD"}], "text": "The LOTTERY clerk wants me at her counter at different times of day. Watched today: {STR_VAR_2}.",
+        "list": [{"if": {"flag": "FLAG_HOENN_DAILY_WATCH_MORNING"}, "name": "MORNING"},
+                 {"if": {"flag": "FLAG_HOENN_DAILY_WATCH_DAY"}, "name": "DAY"},
+                 {"if": {"flag": "FLAG_HOENN_DAILY_WATCH_EVENING"}, "name": "EVENING"},
+                 {"if": {"flag": "FLAG_HOENN_DAILY_WATCH_NIGHT"}, "name": "NIGHT"}],
+        "list_min": 0}
+     ]},
+    {"key": "PYRE_VISITOR", "page": "hoenn", "hint": "A lost grave?", "title": "MT. PYRE's visitor",
+     "rumor": "An old woman from KANTO is searching MT. PYRE for her GROWLITHE's grave.",
+     "found_text": "The SOUL HOUSE's ledger led me to RUSTY's stone on MT. PYRE 2F. His old TRAINER gave me a CLEANSE TAG and a SPELL TAG.",
+     "found": [{"flag": "FLAG_HOENN_VISITOR_DONE"}],
+     "heard": {"lines": ["STORY_PYRE_VISITOR"], "if": [{"flag": "FLAG_HOENN_VISITOR_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_VISITOR_TOLD"}], "text": "The old woman on MT. PYRE 1F needs RUSTY's grave found. LAVENDER's SOUL HOUSE kept the records."},
+       {"if": [{"flag": "FLAG_HOENN_VISITOR_RECORDS"}], "text": "RUSTY's stone is on MT. PYRE 2F, with a bone carved on it."},
+       {"if": [{"flag": "FLAG_HOENN_VISITOR_GRAVE"}], "text": "I found RUSTY's stone. His TRAINER is waiting on MT. PYRE 1F."}
+     ]},
+    {"key": "STEVENS_ARON", "page": "hoenn", "hint": "Chewed metal?", "title": "STEVEN's ARON",
+     "rumor": "Something has been gnawing the metal in STEVEN's empty house in MOSSDEEP.",
+     "found_text": "A lost ARON was chewing STEVEN's display cases. I walked it home to its mother in GRANITE CAVE, and she gave me a METAL COAT.",
+     "found": [{"flag": "FLAG_HOENN_ARON_DONE"}],
+     "heard": {"lines": ["STORY_STEVENS_ARON"]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_ARON_FOLLOWING"}], "text": "The ARON from STEVEN's house is following me. It keeps sniffing toward GRANITE CAVE."}
+     ]},
+    {"key": "SHOAL_BELL", "page": "hoenn", "hint": "A bell for a lake?", "title": "SOOTOPOLIS's bell",
+     "rumor": "SHOAL CAVE's old man wants to make a SHELL BELL big enough to hang by SOOTOPOLIS's lake.",
+     "found_text": "I brought SHOAL CAVE's old man 8 SHOAL SALT and 8 SHOAL SHELLS. The big bell hangs by SOOTOPOLIS's lake, and I got a SHELL BELL too.",
+     "found": [{"flag": "FLAG_HOENN_BELL_DONE"}],
+     "heard": {"lines": ["STORY_SHOAL_BELL"], "if": [{"flag": "FLAG_HOENN_BELL_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_BELL_TOLD"}], "text": "SHOAL CAVE's old man needs 8 SHOAL SALT and 8 SHOAL SHELLS. Salt at low tide, shells at high tide."}
+     ]},
+    {"key": "DIVING_DARE", "page": "hoenn", "hint": "Who went down?", "title": "The diving dare",
+     "rumor": "A boy in SOOTOPOLIS dove into the crater lake on a dare and hasn't come back up.",
+     "found_text": "WES was hiding in an air pocket under SOOTOPOLIS's crater. He gave me a KING'S ROCK, and TAD gave me a HEART SCALE.",
+     "found": [{"flag": "FLAG_HOENN_DARE_DONE"}],
+     "heard": {"lines": ["STORY_DIVING_DARE"], "if": [{"flag": "FLAG_HOENN_DARE_TOLD"}]},
+     "progress": [
+       {"if": [{"flag": "FLAG_HOENN_DARE_TOLD"}], "text": "TAD's friend WES dove into SOOTOPOLIS's lake and never came back up. Maybe there's somewhere to come up under the crater."},
+       {"if": [{"flag": "FLAG_HOENN_DARE_FOUND"}], "text": "WES is safe. TAD on SOOTOPOLIS's west shore will want to hear."}
+     ]},
+    {"key": "DOOR_GUARD", "page": "hoenn", "hint": "A tired guard?", "title": "The door guard",
+     "rumor": "The old man guarding SOOTOPOLIS's CAVE OF ORIGIN would hand the door to someone JUAN trusts.",
+     "found_text": "Once JUAN trusted me, the CAVE OF ORIGIN's guard retired to the lakeshore. The cave is open to me now.",
+     "found": [{"flag": "FLAG_HOENN_GUARD_RETIRED"}],
+     "heard": {"lines": ["STORY_DOOR_GUARD"]}},
+    {"key": "CORSOLA_REEF", "page": "hoenn", "hint": "Pale coral?", "title": "The CORSOLA reef",
+     "rumor": "The coral under PACIFIDLOG's rafts has gone pale. The reef keeper says a visiting CORSOLA wakes it.",
+     "found_text": "My CORSOLA woke the coral under PACIFIDLOG's rafts. The keeper gave me a BIG PEARL, and two wild CORSOLA live there now.",
+     "found": [{"var": "VAR_HOENN_STORY_REEF", "min": 5}],
+     "heard": {"lines": ["STORY_CORSOLA_REEF"], "if": [{"var": "VAR_HOENN_STORY_REEF", "min": 1}]},
+     "progress": [
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 1}], "text": "PACIFIDLOG's reef keeper wants a CORSOLA to swim under the rafts, once a day, until the coral wakes."},
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 2}], "text": "Pink buds opened where my CORSOLA swam. The keeper on the east raft wants it back another day."},
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 3}], "text": "The coral under PACIFIDLOG has branched out. One more CORSOLA visit, the keeper thinks."},
+       {"if": [{"var": "VAR_HOENN_STORY_REEF", "min": 4}], "text": "The coral is awake! The reef keeper has something for me once I have room in my BAG."}
+     ]},
+    {"key": "E4_OPEN_HOUSE", "page": "hoenn", "hint": "Cards on SUNDAY?", "title": "Open house",
+     "rumor": "On SUNDAYS the LEAGUE closes, and the ELITE FOUR spend the day in EVER GRANDE's POKéMON CENTER.",
+     "found_text": "I met the ELITE FOUR out of uniform at EVER GRANDE's POKéMON CENTER. SIDNEY keeps losing at cards to DRAKE.",
+     "found": [{"flag": "FLAG_HOENN_E4_OPEN_HOUSE_MET"}],
+     "heard": {"lines": ["STORY_E4_OPEN_HOUSE"]},
+     "when": {"days": ["SUN"], "repeat": true}}
   ]
 }

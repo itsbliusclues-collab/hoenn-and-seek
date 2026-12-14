@@ -4643,3 +4643,1606 @@ HoennSeek_Text_CliffSwabluStays:
 HoennSeek_Text_BridgeWing:
 	.string "There's a feather caught in the\n"
 	.string "bridge's ropes!$"
+
+@ ================================================================ Line H-10b
+@ The WEATHER INSTITUTE, ROUTES 119-121 and FORTREE's bird post: H56 the bog
+@ readings, H57 the CASTFORM test, H58 the PELIPPER post.
+
+@ ---------------------------------------------------------------- H56
+@ The INSTITUTE's field worker (1F, one call at the top of his script) puts
+@ three gauges out (FLAG_HOENN_HIDE_GAUGES) and wants a reading from each on its
+@ route's weather day: ROUTE 119's and ROUTE 120's thunderstorms, ROUTE 121's
+@ rain (HoennIsSpecialWeatherHere, the part 5 cycles). He pays a rock per
+@ reading (VAR_HOENN_BOG_PAID: DAMP, SMOOTH, ICY in that order), PEAT BLOCK and
+@ LIGHT CLAY for the set, then a PEAT BLOCK a week (MAHOGANY's goes later).
+
+HoennSeek_EventScript_BogReadings::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_BOG_DONE, HoennSeek_EventScript_BogWeekly
+	goto_if_set FLAG_HOENN_BOG_TOLD, HoennSeek_EventScript_BogPay
+	msgbox HoennSeek_Text_BogAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_TOLD
+	clearflag FLAG_HOENN_HIDE_GAUGES
+	release
+	end
+HoennSeek_EventScript_BogPay:
+	specialvar VAR_RESULT, HoennBogReadings
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_BogWaiting
+	switch VAR_HOENN_BOG_PAID
+	case 0, HoennSeek_EventScript_BogPayDamp
+	case 1, HoennSeek_EventScript_BogPaySmooth
+	setvar VAR_0x8009, ITEM_ICY_ROCK
+	goto HoennSeek_EventScript_BogPayRock
+HoennSeek_EventScript_BogPayDamp:
+	setvar VAR_0x8009, ITEM_DAMP_ROCK
+	goto HoennSeek_EventScript_BogPayRock
+HoennSeek_EventScript_BogPaySmooth:
+	setvar VAR_0x8009, ITEM_SMOOTH_ROCK
+HoennSeek_EventScript_BogPayRock:
+	checkitemspace VAR_0x8009, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BogReading, MSGBOX_DEFAULT
+	giveitem VAR_0x8009
+	addvar VAR_HOENN_BOG_PAID, 1
+	goto_if_lt VAR_HOENN_BOG_PAID, 3, HoennSeek_EventScript_BogPay
+	checkitemspace ITEM_PEAT_BLOCK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	checkitemspace ITEM_LIGHT_CLAY, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BogAllIn, MSGBOX_DEFAULT
+	giveitem ITEM_PEAT_BLOCK
+	giveitem ITEM_LIGHT_CLAY
+	setflag FLAG_HOENN_BOG_DONE
+	setflag FLAG_HOENN_WEEKLY_PEAT
+	msgbox HoennSeek_Text_BogWeeklyPromise, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BogWaiting:
+	msgbox HoennSeek_Text_BogWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_BogWeekly:
+	goto_if_set FLAG_HOENN_WEEKLY_PEAT, HoennSeek_EventScript_BogNextWeek
+	checkitemspace ITEM_PEAT_BLOCK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_BogWeekly, MSGBOX_DEFAULT
+	giveitem ITEM_PEAT_BLOCK
+	setflag FLAG_HOENN_WEEKLY_PEAT
+	release
+	end
+HoennSeek_EventScript_BogNextWeek:
+	msgbox HoennSeek_Text_BogNextWeek, MSGBOX_DEFAULT
+	release
+	end
+
+@ The gauges: one script each (a crate of instruments, OBJ_EVENT_GFX_MOVING_BOX).
+HoennSeek_EventScript_Gauge119::
+	lock
+	goto_if_set FLAG_HOENN_BOG_READ_119, HoennSeek_EventScript_GaugeDone
+	specialvar VAR_RESULT, HoennIsSpecialWeatherHere
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Gauge119Still
+	msgbox HoennSeek_Text_GaugeJumping, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_READ_119
+	release
+	end
+HoennSeek_EventScript_Gauge119Still:
+	msgbox HoennSeek_Text_Gauge119Still, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Gauge120::
+	lock
+	goto_if_set FLAG_HOENN_BOG_READ_120, HoennSeek_EventScript_GaugeDone
+	specialvar VAR_RESULT, HoennIsSpecialWeatherHere
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Gauge120Still
+	msgbox HoennSeek_Text_GaugeJumping, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_READ_120
+	release
+	end
+HoennSeek_EventScript_Gauge120Still:
+	msgbox HoennSeek_Text_Gauge120Still, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Gauge121::
+	lock
+	goto_if_set FLAG_HOENN_BOG_READ_121, HoennSeek_EventScript_GaugeDone
+	specialvar VAR_RESULT, HoennIsSpecialWeatherHere
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Gauge121Still
+	msgbox HoennSeek_Text_GaugeJumping, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BOG_READ_121
+	release
+	end
+HoennSeek_EventScript_Gauge121Still:
+	msgbox HoennSeek_Text_Gauge121Still, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_GaugeDone:
+	msgbox HoennSeek_Text_GaugeDone, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_BogAsk:
+	.string "Oh, a TRAINER! Perfect timing.\p"
+	.string "I need readings from three weather\n"
+	.string "gauges, and only on the days the\l"
+	.string "weather really hits.\p"
+	.string "ROUTE 119's thunderstorm, ROUTE 120's\n"
+	.string "storm out by the bog, and ROUTE 121's\l"
+	.string "rain. I've just put the gauges out.\p"
+	.string "Read each one on its route's weather\n"
+	.string "day and bring the charts to me. I'll\l"
+	.string "make it worth your while!$"
+
+HoennSeek_Text_BogWaiting:
+	.string "The gauges are on ROUTE 119 by our\n"
+	.string "door, by ROUTE 120's bog and near\l"
+	.string "the SAFARI ZONE on ROUTE 121.\p"
+	.string "They only record on their route's\n"
+	.string "storm or rain day. Our forecaster\l"
+	.string "downstairs knows when that is!$"
+
+HoennSeek_Text_BogReading:
+	.string "A new chart! Look at that needle go.\n"
+	.string "Here, a rock for your trouble.$"
+
+HoennSeek_Text_BogAllIn:
+	.string "That's all three! ROUTE 120's bog\n"
+	.string "soaks up more rain than I thought.\p"
+	.string "Here, a block of peat from the bog\n"
+	.string "itself, and some clay from our\l"
+	.string "storm walls.$"
+
+HoennSeek_Text_BogWeeklyPromise:
+	.string "I cut a peat block every week for\n"
+	.string "my samples. Drop by and I'll save\l"
+	.string "you one.$"
+
+HoennSeek_Text_BogWeekly:
+	.string "Here's this week's PEAT BLOCK.\n"
+	.string "Fresh from the bog!$"
+
+HoennSeek_Text_BogNextWeek:
+	.string "Your charts are pinned to my wall.\n"
+	.string "I'll have another PEAT BLOCK for\l"
+	.string "you next week.$"
+
+HoennSeek_Text_GaugeJumping:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle is jumping all over the\n"
+	.string "chart! {PLAYER} copied it down.$"
+
+HoennSeek_Text_Gauge119Still:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle sits still. It only\n"
+	.string "records on ROUTE 119's\l"
+	.string "thunderstorm days.$"
+
+HoennSeek_Text_Gauge120Still:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle sits still. It only\n"
+	.string "records on ROUTE 120's storm days.$"
+
+HoennSeek_Text_Gauge121Still:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "The needle sits still. It only\n"
+	.string "records on ROUTE 121's rain days.$"
+
+HoennSeek_Text_GaugeDone:
+	.string "WEATHER INSTITUTE GAUGE\p"
+	.string "{PLAYER} already copied down\n"
+	.string "this gauge's chart.$"
+
+@ ---------------------------------------------------------------- H57
+@ The scientist who gave you CASTFORM (2F; one call at the top of his
+@ after-CASTFORM script) wants to see all its forms in one battle: his PELIPPER
+@ (DRIZZLE), TORKOAL (DROUGHT) and SNOVER (SNOW WARNING), fixed at Lv 30 and
+@ gentle. Your CASTFORM has to lead. Reward: a weather rock you don't have.
+
+HoennSeek_EventScript_CastformTest::
+	goto_if_set FLAG_HOENN_CASTFORM_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_CASTFORM_TOLD, HoennSeek_EventScript_CastformCheck
+	msgbox HoennSeek_Text_CastformAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CASTFORM_TOLD
+HoennSeek_EventScript_CastformCheck:
+	setvar VAR_0x8004, SPECIES_CASTFORM_NORMAL
+	specialvar VAR_RESULT, HoennLeadIsSpecies
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CastformNotLead
+	msgbox HoennSeek_Text_CastformReady, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_CastformLater
+	specialvar VAR_RESULT, HoennCastformRock
+	copyvar VAR_0x8009, VAR_RESULT
+	checkitemspace VAR_0x8009, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_CastformGo, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_MIGUEL_3
+	trainerbattle_no_intro TRAINER_MIGUEL_3, HoennSeek_Text_CastformDefeat
+	msgbox HoennSeek_Text_CastformAfter, MSGBOX_DEFAULT
+	giveitem VAR_0x8009
+	setflag FLAG_HOENN_CASTFORM_DONE
+	msgbox HoennSeek_Text_CastformBye, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_CastformNotLead:
+	msgbox HoennSeek_Text_CastformNotLead, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_CASTFORM_TOLD_NEED
+	release
+	end
+HoennSeek_EventScript_CastformLater:
+	msgbox HoennSeek_Text_CastformLater, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CastformAsk:
+	.string "Say, how is the CASTFORM I gave you?\p"
+	.string "In all my years here I've never seen\n"
+	.string "one change into every form in a\l"
+	.string "single day. Rain, sun and snow!\p"
+	.string "My POKéMON can call up all three.\n"
+	.string "Would you let me watch your CASTFORM\l"
+	.string "in a battle with them?$"
+
+HoennSeek_Text_CastformNotLead:
+	.string "Your CASTFORM has to be the first\n"
+	.string "one out, or I'll miss the changes!\p"
+	.string "Put it at the front of your party\n"
+	.string "and come see me.$"
+
+HoennSeek_Text_CastformReady:
+	.string "Your CASTFORM is leading! Shall we\n"
+	.string "start the test?$"
+
+HoennSeek_Text_CastformGo:
+	.string "My POKéMON will go easy. I only want\n"
+	.string "to watch the weather change it!$"
+
+HoennSeek_Text_CastformDefeat:
+	.string "A raindrop, a sun and a snow cloud!\n"
+	.string "I saw all three!$"
+
+HoennSeek_Text_CastformAfter:
+	.string "Every form in one battle. That's\n"
+	.string "going in the INSTITUTE's records!\p"
+	.string "Here, take this. A rock that makes\n"
+	.string "the weather last longer.$"
+
+HoennSeek_Text_CastformBye:
+	.string "Thank you! I'll be writing about\n"
+	.string "this for weeks.$"
+
+HoennSeek_Text_CastformLater:
+	.string "Whenever you're ready. My POKéMON\n"
+	.string "love a change of weather.$"
+
+@ ---------------------------------------------------------------- H58
+@ FORTREE's bird-post lady (House 4; one call at the top of her script) has a
+@ sick PELIPPER. Take today's five letters before evening and deliver them
+@ before 6 PM (src/hoenn_stories_hoenn.c, VAR_HOENN_POST). Each person reads
+@ theirs out: two lines of gossip. The first round pays 3 RETRO MAIL, a round
+@ a week after that a PP UP.
+
+HoennSeek_EventScript_PelipperPost::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, HoennPostCheckLate
+	goto_if_eq VAR_HOENN_POST, HOENN_POST_LATE, HoennSeek_EventScript_PostLate
+	goto_if_ge VAR_HOENN_POST, HOENN_POST_CARRYING, HoennSeek_EventScript_PostCarrying
+	goto_if_set FLAG_HOENN_POST_TOLD, HoennSeek_EventScript_PostOffer
+	msgbox HoennSeek_Text_PostAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_POST_TOLD
+HoennSeek_EventScript_PostOffer:
+	goto_if_unset FLAG_HOENN_POST_DONE, HoennSeek_EventScript_PostOfferToday
+	goto_if_set FLAG_HOENN_WEEKLY_POST, HoennSeek_EventScript_PostNextWeek
+HoennSeek_EventScript_PostOfferToday:
+	specialvar VAR_RESULT, HoennPostCanStart
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PostTooLate
+	msgbox HoennSeek_Text_PostTakeThem, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_PostNo
+	setvar VAR_HOENN_POST, HOENN_POST_CARRYING
+	setflag FLAG_HOENN_DAILY_POST
+	msgbox HoennSeek_Text_PostLetters, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostCarrying:
+	specialvar VAR_RESULT, HoennPostLettersLeft
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_PostAllDelivered
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_PostStillCarrying, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostAllDelivered:
+	goto_if_set FLAG_HOENN_POST_DONE, HoennSeek_EventScript_PostWeeklyReward
+	checkitemspace ITEM_RETRO_MAIL, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PostThanks, MSGBOX_DEFAULT
+	giveitem ITEM_RETRO_MAIL, 3
+	setflag FLAG_HOENN_POST_DONE
+	setflag FLAG_HOENN_WEEKLY_POST
+	setvar VAR_HOENN_POST, 0
+	msgbox HoennSeek_Text_PostWeeklyPromise, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostWeeklyReward:
+	checkitemspace ITEM_PP_UP, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PostThanksAgain, MSGBOX_DEFAULT
+	giveitem ITEM_PP_UP
+	setflag FLAG_HOENN_WEEKLY_POST
+	setvar VAR_HOENN_POST, 0
+	release
+	end
+HoennSeek_EventScript_PostLate:
+	msgbox HoennSeek_Text_PostLate, MSGBOX_DEFAULT
+	setvar VAR_HOENN_POST, 0
+	release
+	end
+HoennSeek_EventScript_PostTooLate:
+	goto_if_set FLAG_HOENN_DAILY_POST, HoennSeek_EventScript_PostDoneToday
+	msgbox HoennSeek_Text_PostTooLate, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostDoneToday:
+	msgbox HoennSeek_Text_PostDoneToday, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostNextWeek:
+	msgbox HoennSeek_Text_PostNextWeek, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostNo:
+	msgbox HoennSeek_Text_PostNo, MSGBOX_DEFAULT
+	release
+	end
+
+@ Each person's script starts with setvar VAR_0x8004, n + this call. It returns
+@ unless you carry their letter (late letters: you're told and keep them).
+HoennSeek_EventScript_PostLetter::
+	goto_if_lt VAR_HOENN_POST, HOENN_POST_CARRYING, HoennSeek_EventScript_StoryReturn
+	goto_if_ge VAR_HOENN_POST, HOENN_POST_LATE, HoennSeek_EventScript_StoryReturn
+	copyvar VAR_0x8005, VAR_0x8004
+	specialvar VAR_RESULT, HoennPostCheckLate
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PostLetterLate
+	copyvar VAR_0x8004, VAR_0x8005
+	specialvar VAR_RESULT, HoennPostDeliver
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryReturn
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_PostHandOver, MSGBOX_DEFAULT
+	switch VAR_0x8005
+	case 0, HoennSeek_EventScript_PostLetter0
+	case 1, HoennSeek_EventScript_PostLetter1
+	case 2, HoennSeek_EventScript_PostLetter2
+	case 3, HoennSeek_EventScript_PostLetter3
+	msgbox HoennSeek_Text_PostLetter4, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter0:
+	msgbox HoennSeek_Text_PostLetter0, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter1:
+	msgbox HoennSeek_Text_PostLetter1, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter2:
+	msgbox HoennSeek_Text_PostLetter2, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PostLetterLeft
+HoennSeek_EventScript_PostLetter3:
+	msgbox HoennSeek_Text_PostLetter3, MSGBOX_DEFAULT
+HoennSeek_EventScript_PostLetterLeft:
+	specialvar VAR_RESULT, HoennPostLettersLeft
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_PostLetterLast
+	release
+	end
+HoennSeek_EventScript_PostLetterLast:
+	msgbox HoennSeek_Text_PostLastLetter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostLetterLate:
+	lock
+	msgbox HoennSeek_Text_PostLetterLate, MSGBOX_DEFAULT
+	release
+	end
+
+@ The bird post's PELIPPER (a cry box, then what it's doing).
+HoennSeek_EventScript_PostPelipper::
+	lock
+	faceplayer
+	playmoncry SPECIES_PELIPPER, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_PostPelipperSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_set FLAG_HOENN_POST_DONE, HoennSeek_EventScript_PostPelipperBetter
+	msgbox HoennSeek_Text_PostPelipperSick, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PostPelipperBetter:
+	msgbox HoennSeek_Text_PostPelipperBetter, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_PostAsk:
+	.string "Oh dear, oh dear. Do you see my\n"
+	.string "PELIPPER there, in the blanket?\p"
+	.string "It carries FORTREE's letters to\n"
+	.string "LILYCOVE and back. But it caught a\l"
+	.string "chill in the last storm.\p"
+	.string "The letters pile up, and people\n"
+	.string "have been waiting all week.$"
+
+HoennSeek_Text_PostTakeThem:
+	.string "There are five letters today, two\n"
+	.string "for FORTREE and three for LILYCOVE.\p"
+	.string "They have to arrive before evening\n"
+	.string "starts at 6 PM. Will you carry them?$"
+
+HoennSeek_Text_PostLetters:
+	.string "Bless you! Let's see…\p"
+	.string "FORTREE: the lady in the house on\n"
+	.string "the far west tree, and the man in\l"
+	.string "the house by the eastern stairs.\p"
+	.string "LILYCOVE: the big man in the house\n"
+	.string "north of the POKéMON CENTER, the\l"
+	.string "lady who teaches POKéBLOCKS, and the\l"
+	.string "man who talks about the deep sea.\p"
+	.string "Before 6 PM, mind!$"
+
+HoennSeek_Text_PostStillCarrying:
+	.string "You still have {STR_VAR_1} of today's\n"
+	.string "letters. Before 6 PM, mind!$"
+
+HoennSeek_Text_PostThanks:
+	.string "All five delivered, and on time!\n"
+	.string "My PELIPPER's feeling better already.\p"
+	.string "Here, some of my nicest paper.\n"
+	.string "Write to someone you miss!$"
+
+HoennSeek_Text_PostWeeklyPromise:
+	.string "PELIPPER still can't fly far. If you\n"
+	.string "help again some week, I'll find\l"
+	.string "something nice for you.$"
+
+HoennSeek_Text_PostThanksAgain:
+	.string "Every letter, before 6 PM! Thank\n"
+	.string "you. This is for your trouble.$"
+
+HoennSeek_Text_PostLate:
+	.string "The letters came back to me. It got\n"
+	.string "too late to deliver them.\p"
+	.string "That's all right. Come back on a\n"
+	.string "morning or afternoon, and we'll\l"
+	.string "try it again.$"
+
+HoennSeek_Text_PostTooLate:
+	.string "It's too late in the day for the\n"
+	.string "letters. Evening starts at 6 PM.\p"
+	.string "Come back in the morning or the\n"
+	.string "afternoon, please!$"
+
+HoennSeek_Text_PostDoneToday:
+	.string "That's all the letters for today.\n"
+	.string "Come back tomorrow, please!$"
+
+HoennSeek_Text_PostNextWeek:
+	.string "You've done this week's round.\n"
+	.string "PELIPPER says thank you, too!$"
+
+HoennSeek_Text_PostNo:
+	.string "Oh… All right. They'll wait a\n"
+	.string "little longer, I suppose.$"
+
+HoennSeek_Text_PostHandOver:
+	.string "{PLAYER} handed over a letter from\n"
+	.string "the bird post.$"
+
+HoennSeek_Text_PostLetter0:
+	.string "A letter from my niece in LILYCOVE!\p"
+	.string "“The S.S. TIDAL sails to OLIVINE on\n"
+	.string "weekends now. Auntie, let's go!”$"
+
+HoennSeek_Text_PostLetter1:
+	.string "From my friend at LILYCOVE's harbor.\p"
+	.string "“An OFFICER JENNY was asking about\n"
+	.string "FORTREE. Did somebody lose a thing?”$"
+
+HoennSeek_Text_PostLetter2:
+	.string "Mail from my cousin in FORTREE!\p"
+	.string "“WINONA's never at her GYM on\n"
+	.string "weekends. She flies off somewhere!”$"
+
+HoennSeek_Text_PostLetter3:
+	.string "My sister in FORTREE writes…\p"
+	.string "“Something invisible lives by our\n"
+	.string "MART. My son swears it sells things!”$"
+
+HoennSeek_Text_PostLetter4:
+	.string "From an old friend in FORTREE.\p"
+	.string "“The ALTARIA sing above METEOR\n"
+	.string "FALLS on SATURDAY mornings again!”$"
+
+HoennSeek_Text_PostLastLetter:
+	.string "That was the last letter.\n"
+	.string "Back to FORTREE's bird post!$"
+
+HoennSeek_Text_PostLetterLate:
+	.string "{PLAYER} checked the letters.\p"
+	.string "It's past 6 PM. They're too late\n"
+	.string "now. Back to FORTREE's bird post…$"
+
+HoennSeek_Text_PostPelipperSound:
+	.string "Pelip… pelipper…$"
+
+HoennSeek_Text_PostPelipperSick:
+	.string "PELIPPER is wrapped in a blanket,\n"
+	.string "sniffling. It looks very sorry\l"
+	.string "for itself.$"
+
+HoennSeek_Text_PostPelipperBetter:
+	.string "PELIPPER is preening its feathers.\n"
+	.string "It looks almost ready to fly again.$"
+
+@ ================================================================ Line H-11
+@ LILYCOVE and MT. PYRE: H59 the painter's dragons, H60 your partner's portrait,
+@ H61 the LOTTERY forgery, H62 the visitor at MT. PYRE.
+
+@ H59/H60: the painter in the MUSEUM's 2F studio. Before the dragons are done
+@ he asks about the two colors he can't find; once you've been to SOUTHERN
+@ ISLAND's ENIGMA shards (or have the stone) you can describe them. After that
+@ he paints your lead POKéMON (H60) and hangs it for a week.
+HoennSeek_EventScript_MuseumPainter::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_DRAGONS_DONE, HoennSeek_EventScript_PortraitOffer
+	goto_if_set FLAG_HOENN_GOT_ENIGMA_STONE, HoennSeek_EventScript_DragonsColors
+	specialvar VAR_RESULT, HoennEnigmaShardCount
+	goto_if_eq VAR_RESULT, HOENN_ENIGMA_SHARDS, HoennSeek_EventScript_DragonsColors
+	goto_if_set FLAG_HOENN_DRAGONS_TOLD, HoennSeek_EventScript_DragonsWaiting
+	msgbox HoennSeek_Text_DragonsAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DRAGONS_TOLD
+	release
+	end
+HoennSeek_EventScript_DragonsWaiting:
+	goto_if_ne VAR_RESULT, 0, HoennSeek_EventScript_DragonsSomeShards
+	msgbox HoennSeek_Text_DragonsWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DragonsSomeShards:
+	msgbox HoennSeek_Text_DragonsSomeShards, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DragonsColors:
+	goto_if_set FLAG_HOENN_DRAGONS_TOLD, HoennSeek_EventScript_DragonsColorsTold
+	msgbox HoennSeek_Text_DragonsAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DRAGONS_TOLD
+HoennSeek_EventScript_DragonsColorsTold:
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_DragonsYouSawThem, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_MUSEUM_PAINTER, Common_Movement_FaceLeft
+	waitmovement 0
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_BALL_TRAY_EXIT
+	delay 60
+	fadescreenswapbuffers FADE_FROM_BLACK
+	applymovement LOCALID_HOENN_MUSEUM_PAINTER, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HoennSeek_Text_DragonsDone, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
+	setflag FLAG_HOENN_DRAGONS_DONE
+	msgbox HoennSeek_Text_DragonsPortraitIntro, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_PortraitOffer
+	end
+
+@ The canvas on the left wall.
+HoennSeek_EventScript_DragonsCanvas::
+	goto_if_set FLAG_HOENN_DRAGONS_DONE, HoennSeek_EventScript_DragonsCanvasDone
+	msgbox HoennSeek_Text_DragonsCanvasGray, MSGBOX_SIGN
+	end
+HoennSeek_EventScript_DragonsCanvasDone:
+	msgbox HoennSeek_Text_DragonsCanvasDone, MSGBOX_SIGN
+	end
+
+@ H60: one portrait hangs at a time. HoennPortraitState answers FREE (no
+@ portrait, or its copy was taken), WAITING (hung this week) or READY.
+HoennSeek_EventScript_PortraitOffer:
+	specialvar VAR_RESULT, HoennPortraitState
+	goto_if_eq VAR_RESULT, HOENN_PORTRAIT_WAITING, HoennSeek_EventScript_PortraitWaiting
+	goto_if_eq VAR_RESULT, HOENN_PORTRAIT_READY, HoennSeek_EventScript_PortraitCopy
+	special HoennPortraitBufferLead
+	msgbox HoennSeek_Text_PortraitAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_PortraitNo
+	msgbox HoennSeek_Text_PortraitStyle, MSGBOX_DEFAULT
+	multichoice 0, 0, MULTI_CONTEST_TYPE, FALSE
+	goto_if_eq VAR_RESULT, CONTEST_CATEGORIES_COUNT, HoennSeek_EventScript_PortraitNo
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, HoennSeek_EventScript_PortraitNo
+	copyvar VAR_0x8004, VAR_RESULT
+	msgbox HoennSeek_Text_PortraitSitStill, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	delay 60
+	fadescreenswapbuffers FADE_FROM_BLACK
+	special HoennPortraitPaint
+	msgbox HoennSeek_Text_PortraitFinished, MSGBOX_DEFAULT
+	special HoennPortraitShow
+	lockall
+	fadescreen FADE_TO_BLACK
+	showcontestpainting CONTEST_WINNER_ARTIST
+	lockall
+	msgbox HoennSeek_Text_PortraitHung, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PortraitNo:
+	msgbox HoennSeek_Text_PortraitNo, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortraitWaiting:
+	msgbox HoennSeek_Text_PortraitWaiting, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortraitCopy:
+	msgbox HoennSeek_Text_PortraitCopy, MSGBOX_DEFAULT
+	specialvar VAR_0x8009, HoennPortraitPoster
+	givedecoration VAR_0x8009
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PortraitNoRoom
+	setvar VAR_HOENN_PORTRAIT_WEEK, 0
+	setflag FLAG_HOENN_PORTRAIT_COPY
+	msgbox HoennSeek_Text_PortraitCopyAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PortraitNoRoom:
+	msgbox HoennSeek_Text_PortraitNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+@ The portrait frame on the right wall.
+HoennSeek_EventScript_PortraitWall::
+	lockall
+	goto_if_unset FLAG_HOENN_PORTRAIT_HUNG, HoennSeek_EventScript_PortraitWallEmpty
+	specialvar VAR_RESULT, HoennPortraitState
+	msgbox HoennSeek_Text_PortraitCard, MSGBOX_DEFAULT
+	special HoennPortraitShow
+	fadescreen FADE_TO_BLACK
+	showcontestpainting CONTEST_WINNER_ARTIST
+	releaseall
+	end
+HoennSeek_EventScript_PortraitWallEmpty:
+	msgbox HoennSeek_Text_PortraitWallEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ H61: one line in the LOTTERY clerk's script calls this after
+@ dotimebasedevents. It returns to the clerk's own script unless LESTER is
+@ caught this time (three times of day watched).
+HoennSeek_EventScript_LotteryForgery::
+	goto_if_set FLAG_HOENN_FORGERY_DONE, HoennSeek_EventScript_ForgeryFreeTicket
+	goto_if_unset FLAG_HOENN_FORGERY_TOLD, HoennSeek_EventScript_ForgeryAsk
+HoennSeek_EventScript_ForgeryWatch:
+	specialvar VAR_RESULT, HoennForgeryWatch
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_StoryReturn
+	goto_if_ge VAR_RESULT, 3, HoennSeek_EventScript_ForgeryCaught
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_ForgeryNobody, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_ForgeryAsk:
+	msgbox HoennSeek_Text_ForgeryAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_FORGERY_TOLD
+	goto HoennSeek_EventScript_ForgeryWatch
+HoennSeek_EventScript_ForgeryCaught:
+	checkitemspace ITEM_PP_MAX
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ForgeryHere, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_HOENN_HIDE_FORGER
+	addobject LOCALID_HOENN_FORGER
+	applymovement LOCALID_HOENN_FORGER, HoennSeek_Movement_ForgerWalkUp
+	waitmovement 0
+	msgbox HoennSeek_Text_ForgerCashes, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_ForgeryWetInk, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_FORGER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_ForgerChallenge, MSGBOX_DEFAULT
+	cleartrainerflag TRAINER_MIGUEL_4
+	trainerbattle_no_intro TRAINER_MIGUEL_4, HoennSeek_Text_ForgerDefeat
+	msgbox HoennSeek_Text_ForgerConfess, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_FORGER, HoennSeek_Movement_ForgerLeave
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_HOENN_FORGER
+	setflag FLAG_HOENN_HIDE_FORGER
+	setflag FLAG_HOENN_FORGERY_DONE
+	msgbox HoennSeek_Text_ForgeryThanks, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	msgbox HoennSeek_Text_ForgeryFreeTicketIntro, MSGBOX_DEFAULT
+	release
+	end
+@ After: once a week, a ticket drawn today can be drawn again.
+HoennSeek_EventScript_ForgeryFreeTicket:
+	goto_if_unset FLAG_DAILY_PICKED_LOTO_TICKET, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_WEEKLY_FREE_TICKET, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_ForgeryFreeTicket, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_WEEKLY_FREE_TICKET
+	clearflag FLAG_DAILY_PICKED_LOTO_TICKET
+	return
+
+HoennSeek_Movement_ForgerWalkUp:
+	walk_up
+	walk_up
+	face_up
+	step_end
+HoennSeek_Movement_ForgerLeave:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+@ LESTER's object only exists during the scene.
+HoennSeek_EventScript_Forger::
+	msgbox HoennSeek_Text_ForgerTalk, MSGBOX_NPC
+	end
+
+@ H62: the old woman on MT. PYRE 1F, looking for her GROWLITHE's grave.
+HoennSeek_EventScript_PyreVisitor::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_VISITOR_GRAVE, HoennSeek_EventScript_PyreVisitorFound
+	goto_if_set FLAG_HOENN_VISITOR_RECORDS, HoennSeek_EventScript_PyreVisitorRecords
+	goto_if_set FLAG_HOENN_VISITOR_TOLD, HoennSeek_EventScript_PyreVisitorAgain
+	msgbox HoennSeek_Text_PyreVisitorAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VISITOR_TOLD
+	release
+	end
+HoennSeek_EventScript_PyreVisitorAgain:
+	msgbox HoennSeek_Text_PyreVisitorAgain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PyreVisitorRecords:
+	msgbox HoennSeek_Text_PyreVisitorRecords, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PyreVisitorFound:
+	checkitemspace ITEM_CLEANSE_TAG
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	checkitemspace ITEM_SPELL_TAG
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PyreVisitorFound, MSGBOX_DEFAULT
+	giveitem ITEM_CLEANSE_TAG
+	giveitem ITEM_SPELL_TAG
+	msgbox HoennSeek_Text_PyreVisitorBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	setflag FLAG_HOENN_VISITOR_DONE
+	removeobject LOCALID_HOENN_PYRE_VISITOR
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ One call in LAVENDER's SOUL HOUSE caretaker's script: the old ledger.
+HoennSeek_EventScript_CaretakerVisitor::
+	goto_if_unset FLAG_HOENN_VISITOR_TOLD, HoennSeek_EventScript_StoryReturn
+	goto_if_set FLAG_HOENN_VISITOR_RECORDS, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_CaretakerLedger, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VISITOR_RECORDS
+	release
+	end
+
+@ The grave on MT. PYRE 2F.
+HoennSeek_EventScript_PyreGrave::
+	lockall
+	goto_if_unset FLAG_HOENN_VISITOR_RECORDS, HoennSeek_EventScript_PyreGravePlain
+	goto_if_set FLAG_HOENN_VISITOR_GRAVE, HoennSeek_EventScript_PyreGraveAgain
+	msgbox HoennSeek_Text_PyreGraveFound, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_VISITOR_GRAVE
+	releaseall
+	end
+HoennSeek_EventScript_PyreGravePlain:
+	msgbox HoennSeek_Text_PyreGravePlain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PyreGraveAgain:
+	goto_if_unset FLAG_HOENN_VISITOR_DONE, HoennSeek_EventScript_PyreGraveNamed
+	msgbox HoennSeek_Text_PyreGraveAgain, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_PyreGraveNamed:
+	msgbox HoennSeek_Text_PyreGraveNamed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- texts
+HoennSeek_Text_DragonsAsk:
+	.string "I'm painting the two dragons of the\n"
+	.string "old LILYCOVE legend, the red one and\p"
+	.string "the blue one. But the colors…\n"
+	.string "Nobody alive has seen them.\p"
+	.string "Sailors say they rest near SOUTHERN\n"
+	.string "ISLAND. If you ever find a trace of\l"
+	.string "them, come and tell me the colors.$"
+
+HoennSeek_Text_DragonsWaiting:
+	.string "The canvas is still gray.\n"
+	.string "SOUTHERN ISLAND, the sailors say.\l"
+	.string "Something left behind there…$"
+
+HoennSeek_Text_DragonsSomeShards:
+	.string "You found shards that glow? Red and\n"
+	.string "blue, but only a little?\p"
+	.string "Find all of them and tell me again.\n"
+	.string "I want the whole color.$"
+
+HoennSeek_Text_DragonsYouSawThem:
+	.string "That glow… you've held the stone\n"
+	.string "they left behind, haven't you?\p"
+	.string "A warm red, like a sunset. A deep\n"
+	.string "blue, like the sea at night.\l"
+	.string "Yes. Hold still, I'll paint now!$"
+
+HoennSeek_Text_DragonsDone:
+	.string "There! LATIAS in red, LATIOS in\n"
+	.string "blue. Twenty years of gray, done.\p"
+	.string "I owe you more than paint. Take\n"
+	.string "these. They're the same glow.$"
+
+HoennSeek_Text_DragonsPortraitIntro:
+	.string "And now my brush wants more.\n"
+	.string "How about your partner?$"
+
+HoennSeek_Text_DragonsCanvasGray:
+	.string "Two dragons, sketched in gray.\n"
+	.string "The colors haven't been painted.$"
+
+HoennSeek_Text_DragonsCanvasDone:
+	.string "LATIAS and LATIOS, red and blue,\n"
+	.string "flying over LILYCOVE's harbor.$"
+
+HoennSeek_Text_PortraitAsk:
+	.string "I'd like to paint {STR_VAR_1}.\n"
+	.string "May I?$"
+
+HoennSeek_Text_PortraitStyle:
+	.string "Which contest style should I\n"
+	.string "paint it in?$"
+
+HoennSeek_Text_PortraitSitStill:
+	.string "Wonderful. Stay just like that…$"
+
+HoennSeek_Text_PortraitFinished:
+	.string "Done! Have a look.$"
+
+HoennSeek_Text_PortraitHung:
+	.string "It'll hang on the right wall for a\n"
+	.string "week. Then come back and I'll give\l"
+	.string "you a poster of it for your base.$"
+
+HoennSeek_Text_PortraitNo:
+	.string "Another day, then. My brush\n"
+	.string "will wait.$"
+
+HoennSeek_Text_PortraitWaiting:
+	.string "{STR_VAR_1}'s portrait is on the wall\n"
+	.string "this week. Come back next week for\l"
+	.string "the poster.$"
+
+HoennSeek_Text_PortraitCopy:
+	.string "{STR_VAR_1}'s week on the wall is up.\n"
+	.string "Here's a poster to remember it by.$"
+
+HoennSeek_Text_PortraitCopyAfter:
+	.string "It's in your PC with your other\n"
+	.string "decorations. The frame is free for\l"
+	.string "a new portrait now.$"
+
+HoennSeek_Text_PortraitNoRoom:
+	.string "Your decoration PC is full.\n"
+	.string "Make some room and come back.$"
+
+HoennSeek_Text_PortraitCard:
+	.string "A card under the frame says\n"
+	.string "“{STR_VAR_1}, a partner.”$"
+
+HoennSeek_Text_PortraitWallEmpty:
+	.string "An empty frame. The card says\n"
+	.string "“For a POKéMON and its TRAINER.”$"
+
+HoennSeek_Text_ForgeryAsk:
+	.string "Can I tell you something quietly?\n"
+	.string "Someone keeps cashing winning\l"
+	.string "tickets that were never drawn.\p"
+	.string "Fakes, I'm sure. He must come at\n"
+	.string "a different time each day.\p"
+	.string "If you drop by in the morning, the\n"
+	.string "day, the evening and at night, I'm\l"
+	.string "sure we'll catch him.$"
+
+HoennSeek_Text_ForgeryNobody:
+	.string "No one suspicious yet. That's {STR_VAR_1}\n"
+	.string "of three watches today. Try another\l"
+	.string "time of day.$"
+
+HoennSeek_Text_ForgeryHere:
+	.string "Psst! That's him, coming in now.\n"
+	.string "Stay close.$"
+
+HoennSeek_Text_ForgerCashes:
+	.string "GENTLEMAN: Good day! A winning\n"
+	.string "ticket, if you please. First prize.$"
+
+HoennSeek_Text_ForgeryWetInk:
+	.string "Sir, the ink on this number is\n"
+	.string "still wet!$"
+
+HoennSeek_Text_ForgerChallenge:
+	.string "LESTER: You've been watching me?\n"
+	.string "Then let's see you stop me!$"
+
+HoennSeek_Text_ForgerDefeat:
+	.string "Not a bad copy of a TRAINER.\n"
+	.string "But you were the real thing.$"
+
+HoennSeek_Text_ForgerConfess:
+	.string "LESTER: All right, all right. I'll\n"
+	.string "give back every prize. The ink was\l"
+	.string "always the weak part.$"
+
+HoennSeek_Text_ForgeryThanks:
+	.string "You caught him! The store owes you.\n"
+	.string "Please, take this.$"
+
+HoennSeek_Text_ForgeryFreeTicketIntro:
+	.string "And once a week, if you've already\n"
+	.string "drawn your ticket, I'll let you draw\l"
+	.string "again. Just between us.$"
+
+HoennSeek_Text_ForgeryFreeTicket:
+	.string "You again! This week's extra\n"
+	.string "ticket is yours. Go ahead.$"
+
+HoennSeek_Text_ForgerTalk:
+	.string "Just here for the LOTTERY…$"
+
+HoennSeek_Text_PyreVisitorAsk:
+	.string "My GROWLITHE, RUSTY, was buried on\n"
+	.string "this mountain long ago. I lived in\l"
+	.string "KANTO then, and I came all this way.\p"
+	.string "But there are so many stones, and\n"
+	.string "my eyes aren't what they were.\p"
+	.string "The SOUL HOUSE in LAVENDER kept\n"
+	.string "the records. Could you ask there?$"
+
+HoennSeek_Text_PyreVisitorAgain:
+	.string "The SOUL HOUSE in LAVENDER TOWN.\n"
+	.string "They wrote down where RUSTY went.$"
+
+HoennSeek_Text_PyreVisitorRecords:
+	.string "The second floor, a stone with a\n"
+	.string "bone carved on it? Would you look\l"
+	.string "for it? The stairs are hard for me.$"
+
+HoennSeek_Text_PyreVisitorFound:
+	.string "You found RUSTY's stone…\n"
+	.string "“Ever loyal.” That was him.\p"
+	.string "I can visit him properly now.\n"
+	.string "These kept me safe on the way up.\l"
+	.string "I won't need them any more.$"
+
+HoennSeek_Text_PyreVisitorBye:
+	.string "Thank you, dear. I'll go and\n"
+	.string "sit with him a while.$"
+
+HoennSeek_Text_CaretakerLedger:
+	.string "A GROWLITHE from KANTO, buried on\n"
+	.string "MT. PYRE? Let me see the old ledger…\p"
+	.string "Here. RUSTY, second floor, a stone\n"
+	.string "with a bone carved on it.$"
+
+HoennSeek_Text_PyreGravePlain:
+	.string "Someone's POKéMON rests here.$"
+
+HoennSeek_Text_PyreGraveFound:
+	.string "A bone is carved on the stone.\n"
+	.string "“RUSTY. Ever loyal.”$"
+
+HoennSeek_Text_PyreGraveNamed:
+	.string "“RUSTY. Ever loyal.”$"
+
+HoennSeek_Text_PyreGraveAgain:
+	.string "“RUSTY. Ever loyal.”\n"
+	.string "Fresh flowers lie in front of it.$"
+
+@ ================================================================ Line H-12
+@ MOSSDEEP, SHOAL CAVE and SOOTOPOLIS: H63 the ARON in STEVEN's house, H64 the
+@ bell for SOOTOPOLIS, H65 the diving dare, H66 the door guard retires.
+
+@ ---------------------------------------------------------------- H63
+@ An ARON from GRANITE CAVE has been gnawing the display cases in STEVEN's
+@ empty house (MossdeepCity_StevensHouse (9,4), FLAG_HOENN_HIDE_ARON_HOUSE).
+@ YES: it walks behind you in place of your follower
+@ (HoennStoriesFollowerOverride) to its mother LAIRON in GRANITE CAVE 1F
+@ (31,10), shown from then on. METAL COAT; STEVEN's letter gains a P.S.
+HoennSeek_EventScript_StevensAron::
+	lock
+	faceplayer
+	playmoncry SPECIES_ARON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_AronSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_StevensAron, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_StevensAronAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_StevensAronStays
+	msgbox HoennSeek_Text_StevensAronFollows, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_ARON_FOLLOWING
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_STEVENS_ARON
+	setflag FLAG_HOENN_HIDE_ARON_HOUSE
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+HoennSeek_EventScript_StevensAronStays:
+	msgbox HoennSeek_Text_StevensAronStays, MSGBOX_DEFAULT
+	release
+	end
+
+@ Talking to it while it follows you.
+HoennSeek_EventScript_AronFollower::
+	lock
+	playmoncry SPECIES_ARON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_AronSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_AronFollower, MSGBOX_DEFAULT
+	release
+	end
+
+@ Its mother in GRANITE CAVE 1F: shown once the ARON follows you, and from
+@ then on with the ARON back at her side.
+HoennSeek_EventScript_GraniteLairon::
+	lock
+	faceplayer
+	playmoncry SPECIES_LAIRON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_LaironSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_unset FLAG_HOENN_ARON_FOLLOWING, HoennSeek_EventScript_GraniteLaironHome
+	checkitemspace ITEM_METAL_COAT
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_LaironReunion, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	clearflag FLAG_HOENN_ARON_FOLLOWING
+	setflag FLAG_HOENN_ARON_DONE
+	updatefollowingmon
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_LaironGift, MSGBOX_DEFAULT
+	giveitem ITEM_METAL_COAT
+	release
+	end
+HoennSeek_EventScript_GraniteLaironHome:
+	msgbox HoennSeek_Text_LaironHome, MSGBOX_DEFAULT
+	release
+	end
+
+@ STEVEN's letter (HoennSeek_EventScript_StevensLetter calls this last).
+HoennSeek_EventScript_StevensLetterAron::
+	goto_if_unset FLAG_HOENN_ARON_DONE, HoennSeek_EventScript_StevensLetterAronNone
+	msgbox HoennSeek_Text_StevensLetterAron, MSGBOX_DEFAULT
+HoennSeek_EventScript_StevensLetterAronNone:
+	return
+
+@ ---------------------------------------------------------------- H64
+@ The "first" script of SHOAL CAVE's old man (npc_hints.json): he asks once
+@ for 8 SHOAL SALT and 8 SHOAL SHELLS (two days of both tides) for a big SHELL
+@ BELL for SOOTOPOLIS. While he waits he only talks about it; once it's made
+@ he's back to his own script and hint lines. A SHELL BELL for you; the big
+@ one hangs by SOOTOPOLIS's lake (HoennSeek_EventScript_SootopolisBell).
+HoennSeek_EventScript_ShoalBell::
+	goto_if_set FLAG_HOENN_BELL_DONE, HoennSeek_EventScript_ShoalBellReturn
+	goto_if_set FLAG_HOENN_BELL_TOLD, HoennSeek_EventScript_ShoalBellCheck
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_ShoalBellAsk, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_BELL_TOLD
+	release
+	end
+HoennSeek_EventScript_ShoalBellCheck:
+	lock
+	faceplayer
+	checkitem ITEM_SHOAL_SALT, 8
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ShoalBellRemind
+	checkitem ITEM_SHOAL_SHELL, 8
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ShoalBellRemind
+	checkitemspace ITEM_SHELL_BELL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ShoalBellMake, MSGBOX_DEFAULT
+	removeitem ITEM_SHOAL_SALT, 8
+	removeitem ITEM_SHOAL_SHELL, 8
+	setflag FLAG_HOENN_BELL_DONE
+	giveitem ITEM_SHELL_BELL
+	msgbox HoennSeek_Text_ShoalBellDone, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ShoalBellRemind:
+	msgbox HoennSeek_Text_ShoalBellRemind, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ShoalBellReturn:
+	return
+
+@ The bell's tree by SOOTOPOLIS's lake (bg event (14,45), read from (13,45)).
+HoennSeek_EventScript_SootopolisBell::
+	lockall
+	goto_if_set FLAG_HOENN_BELL_DONE, HoennSeek_EventScript_SootopolisBellHung
+	msgbox HoennSeek_Text_SootopolisBellEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+HoennSeek_EventScript_SootopolisBellHung:
+	playse SE_M_HEAL_BELL
+	waitse
+	msgbox HoennSeek_Text_SootopolisBellHung, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- H65
+@ TAD on SOOTOPOLIS's west shore (13,44) dared his friend WES to DIVE in the
+@ crater lake. WES found an air pocket under the crater
+@ (SootopolisCity_AirPocket_hoenn, reached by pressing B on the bubbles at
+@ the west end of the cave under the lake) and is too scared to swim back.
+@ KING'S ROCK from WES (FLAG_HOENN_DARE_FOUND, his object flag), HEART SCALE
+@ from TAD. Finding WES first works too.
+HoennSeek_EventScript_DareBoy::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_DARE_DONE, HoennSeek_EventScript_DareBoyAfter
+	goto_if_set FLAG_HOENN_DARE_FOUND, HoennSeek_EventScript_DareBoyThanks
+	goto_if_set FLAG_HOENN_DARE_TOLD, HoennSeek_EventScript_DareBoyAgain
+	msgbox HoennSeek_Text_DareBoy, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DARE_TOLD
+	release
+	end
+HoennSeek_EventScript_DareBoyAgain:
+	msgbox HoennSeek_Text_DareBoyAgain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DareBoyThanks:
+	checkitemspace ITEM_HEART_SCALE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_DareBoyThanks, MSGBOX_DEFAULT
+	giveitem ITEM_HEART_SCALE
+	setflag FLAG_HOENN_DARE_TOLD
+	setflag FLAG_HOENN_DARE_DONE
+	msgbox HoennSeek_Text_DareBoyLesson, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DareBoyAfter:
+	msgbox HoennSeek_Text_DareBoyAfter, MSGBOX_DEFAULT
+	release
+	end
+
+@ WES, in the air pocket.
+HoennSeek_EventScript_DareFriend::
+	lock
+	faceplayer
+	checkitemspace ITEM_KINGS_ROCK
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	goto_if_set FLAG_HOENN_DARE_TOLD, HoennSeek_EventScript_DareFriendSent
+	msgbox HoennSeek_Text_DareFriend, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_DareFriendGift
+HoennSeek_EventScript_DareFriendSent:
+	msgbox HoennSeek_Text_DareFriendSent, MSGBOX_DEFAULT
+HoennSeek_EventScript_DareFriendGift:
+	giveitem ITEM_KINGS_ROCK
+	msgbox HoennSeek_Text_DareFriendBye, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HOENN_DARE_FRIEND
+	setflag FLAG_HOENN_DARE_FOUND
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ Underwater_SootopolisCity's ON_DIVE_WARP: B on the bubbles at (6,6)
+@ surfaces in the air pocket, anywhere else in the lake as before.
+HoennSeek_EventScript_UnderSootopolisDive::
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 6, HoennSeek_EventScript_UnderSootopolisLake
+	goto_if_ne VAR_0x8005, 6, HoennSeek_EventScript_UnderSootopolisLake
+	setdivewarp MAP_SOOTOPOLIS_CITY_AIR_POCKET_HOENN, 10, 17
+	end
+HoennSeek_EventScript_UnderSootopolisLake:
+	setdivewarp MAP_SOOTOPOLIS_CITY, 29, 53
+	end
+
+@ ---------------------------------------------------------------- H66
+@ SOOTOPOLIS's CAVE OF ORIGIN guard: one call after faceplayer in
+@ SootopolisCity_EventScript_CaveOfOriginExpert. Once JUAN's weekend chain is
+@ done he hands the door over to you (someone JUAN trusts) and retires to the
+@ lake's west shore (14,41); SootopolisCity_EventScript_SetExpertBlockCaveEntrance
+@ puts him there on later visits, so the way into CAVE OF ORIGIN is open.
+HoennSeek_EventScript_DoorGuard::
+	goto_if_set FLAG_HOENN_GUARD_RETIRED, HoennSeek_EventScript_DoorGuardRetired
+	goto_if_ne VAR_HOENN_CHAIN_JUAN, HOENN_CHAIN_DONE, HoennSeek_EventScript_DoorGuardReturn
+	msgbox HoennSeek_Text_DoorGuardRetires, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HOENN_GUARD_RETIRED
+	fadescreenswapbuffers FADE_TO_BLACK
+	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 14, 41
+	setobjectxy LOCALID_SOOTOPOLIS_EXPERT, 14, 41
+	setobjectmovementtype LOCALID_SOOTOPOLIS_EXPERT, MOVEMENT_TYPE_FACE_RIGHT
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox HoennSeek_Text_DoorGuardOpen, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DoorGuardRetired:
+	msgbox HoennSeek_Text_DoorGuardShore, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_DoorGuardReturn:
+	return
+
+@ From SootopolisCity_EventScript_SetExpertBlockCaveEntrance (OnTransition).
+HoennSeek_EventScript_DoorGuardPlace::
+	goto_if_unset FLAG_HOENN_GUARD_RETIRED, HoennSeek_EventScript_DoorGuardReturn
+	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 14, 41
+	setobjectmovementtype LOCALID_SOOTOPOLIS_EXPERT, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+@ ---------------------------------------------------------------- texts
+HoennSeek_Text_AronSound:
+	.string "Ron… ron!$"
+
+HoennSeek_Text_LaironSound:
+	.string "Gwrooon!$"
+
+HoennSeek_Text_StevensAron:
+	.string "A small ARON is gnawing on the metal\n"
+	.string "frame of a display case.\p"
+	.string "Gray rock dust from GRANITE CAVE\n"
+	.string "is still caked on its feet.$"
+
+HoennSeek_Text_StevensAronAsk:
+	.string "Take the ARON home to GRANITE CAVE?$"
+
+HoennSeek_Text_StevensAronFollows:
+	.string "The ARON let go of the case and\n"
+	.string "trotted after you!$"
+
+HoennSeek_Text_StevensAronStays:
+	.string "The ARON went back to chewing on\n"
+	.string "the case.$"
+
+HoennSeek_Text_AronFollower:
+	.string "The ARON is nibbling your BAG's\n"
+	.string "buckle. It keeps sniffing toward\l"
+	.string "DEWFORD and GRANITE CAVE.$"
+
+HoennSeek_Text_LaironReunion:
+	.string "The LAIRON's eyes lit up! The ARON\n"
+	.string "ran to it and pressed itself against\l"
+	.string "its mother's side.$"
+
+HoennSeek_Text_LaironGift:
+	.string "The LAIRON nudged something shiny\n"
+	.string "toward you with its nose.$"
+
+HoennSeek_Text_LaironHome:
+	.string "The LAIRON keeps watch over the\n"
+	.string "cave. Its ARON is asleep against\l"
+	.string "its side.$"
+
+HoennSeek_Text_StevensLetterAron:
+	.string "A new note is tucked under the\n"
+	.string "letter, in the same handwriting:\p"
+	.string "“P.S. The neighbors say someone\n"
+	.string "walked an ARON home from my house.\p"
+	.string "Thank you. Display cases can be\n"
+	.string "fixed. A lost ARON can't.”$"
+
+HoennSeek_Text_ShoalBellAsk:
+	.string "SOOTOPOLIS is still rebuilding\n"
+	.string "after the storms, you know.\p"
+	.string "I'd like to give them a SHELL BELL\n"
+	.string "big enough to hang by the lake.\p"
+	.string "That takes 8 SHOAL SALT and\n"
+	.string "8 SHOAL SHELLS. The tides only\l"
+	.string "leave 4 of each a day, mind.\p"
+	.string "Bring them, and I'll make you a\n"
+	.string "SHELL BELL as well.$"
+
+HoennSeek_Text_ShoalBellRemind:
+	.string "8 SHOAL SALT and 8 SHOAL SHELLS\n"
+	.string "for SOOTOPOLIS's bell. The salt at\l"
+	.string "low tide, the shells at high tide.$"
+
+HoennSeek_Text_ShoalBellMake:
+	.string "That's all of them!\n"
+	.string "Give me a moment…\p"
+	.string "There. One great bell for the city,\n"
+	.string "and a small one for you.$"
+
+HoennSeek_Text_ShoalBellDone:
+	.string "I'll row the big one over to\n"
+	.string "SOOTOPOLIS myself. Go and hear it\l"
+	.string "ring by the lake!$"
+
+HoennSeek_Text_SootopolisBellEmpty:
+	.string "An empty hook hangs from this tree.\n"
+	.string "“Reserved for SOOTOPOLIS's\l"
+	.string "new bell.”$"
+
+HoennSeek_Text_SootopolisBellHung:
+	.string "A great SHELL BELL hangs from the\n"
+	.string "tree. It chimed softly in the wind.\p"
+	.string "“From SHOAL CAVE, for SOOTOPOLIS.”$"
+
+HoennSeek_Text_DareBoy:
+	.string "TAD: I dared WES to DIVE in the lake,\n"
+	.string "and he went straight down!\p"
+	.string "But he never came back up. That was\n"
+	.string "this morning…\p"
+	.string "If you can DIVE, could you look for\n"
+	.string "him? Please don't tell my mom.$"
+
+HoennSeek_Text_DareBoyAgain:
+	.string "TAD: WES went down by this shore.\n"
+	.string "Maybe he swam west, under the rock?$"
+
+HoennSeek_Text_DareBoyThanks:
+	.string "TAD: WES is okay? There's air under\n"
+	.string "the crater? Phew!\p"
+	.string "No more dares. I mean it. Here, I\n"
+	.string "was saving this for my collection.$"
+
+HoennSeek_Text_DareBoyLesson:
+	.string "TAD: Next time I'll DIVE first.\n"
+	.string "Or, you know. Never.$"
+
+HoennSeek_Text_DareBoyAfter:
+	.string "TAD: WES says the air pocket was\n"
+	.string "the coolest thing ever. I'm still\l"
+	.string "not going down there.$"
+
+HoennSeek_Text_DareFriend:
+	.string "WES: Whoa! Someone else came down!\p"
+	.string "My friend dared me to DIVE. I found\n"
+	.string "this cave full of air, but the swim\l"
+	.string "back looked way too long.\p"
+	.string "You made it look easy. Here, I found\n"
+	.string "this on the bottom.$"
+
+HoennSeek_Text_DareFriendSent:
+	.string "WES: TAD sent you? He's probably\n"
+	.string "freaking out.\p"
+	.string "I found this cave full of air, but\n"
+	.string "the swim back looked way too long.\p"
+	.string "You made it look easy. Here, I found\n"
+	.string "this on the bottom.$"
+
+HoennSeek_Text_DareFriendBye:
+	.string "WES: If you got here, I can get back.\n"
+	.string "See you up top!$"
+
+HoennSeek_Text_DoorGuardRetires:
+	.string "JUAN spoke to me about you.\n"
+	.string "He trusts you, you know.\p"
+	.string "I've watched this door since the day\n"
+	.string "the city sealed it. That's long\l"
+	.string "enough for one old man.\p"
+	.string "The CAVE OF ORIGIN is yours to\n"
+	.string "watch now. I'm off to the lake.$"
+
+HoennSeek_Text_DoorGuardOpen:
+	.string "The way into the CAVE OF ORIGIN\n"
+	.string "is open now.$"
+
+HoennSeek_Text_DoorGuardShore:
+	.string "Retired, at last! I watch the water\n"
+	.string "now, not a door.\p"
+	.string "You'll keep an eye on the CAVE OF\n"
+	.string "ORIGIN for us, won't you?$"
+
+@ ================================================================ Line H-13
+@ PACIFIDLOG and EVER GRANDE: H67 the CORSOLA reef, H68 the ELITE FOUR's
+@ open house.
+
+@ ---------------------------------------------------------------- H67
+@ The reef keeper on PACIFIDLOG's east raft (19,21) is regrowing the coral
+@ under the rafts. A CORSOLA in your party (checkspecies) visits once a day
+@ (FLAG_HOENN_DAILY_REEF); VAR_HOENN_STORY_REEF counts the visits. After the
+@ third, BIG PEARL, and two CORSOLA live under the rafts
+@ (FLAG_HOENN_HIDE_REEF_CORSOLA, cleared by HoennUpdateStoriesHoenn).
+HoennSeek_EventScript_ReefKeeper::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_REEF, HOENN_REEF_DONE, HoennSeek_EventScript_ReefDone
+	goto_if_eq VAR_HOENN_STORY_REEF, HOENN_REEF_SHOWN_THREE, HoennSeek_EventScript_ReefReward
+	goto_if_ne VAR_HOENN_STORY_REEF, HOENN_REEF_NONE, HoennSeek_EventScript_ReefVisit
+	msgbox HoennSeek_Text_ReefIntro, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_REEF, HOENN_REEF_TOLD
+HoennSeek_EventScript_ReefVisit:
+	goto_if_set FLAG_HOENN_DAILY_REEF, HoennSeek_EventScript_ReefTomorrow
+	checkspecies SPECIES_CORSOLA
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ReefNoCorsola
+	msgbox HoennSeek_Text_ReefLetItSwim, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_CORSOLA, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_ReefSwims, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_DAILY_REEF
+	addvar VAR_HOENN_STORY_REEF, 1
+	goto_if_eq VAR_HOENN_STORY_REEF, HOENN_REEF_SHOWN_THREE, HoennSeek_EventScript_ReefThird
+	goto_if_eq VAR_HOENN_STORY_REEF, 3, HoennSeek_EventScript_ReefSecond
+	msgbox HoennSeek_Text_ReefFirst, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefSecond:
+	msgbox HoennSeek_Text_ReefSecond, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefThird:
+	msgbox HoennSeek_Text_ReefThird, MSGBOX_DEFAULT
+HoennSeek_EventScript_ReefReward:
+	checkitemspace ITEM_BIG_PEARL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_ReefThanks, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_PEARL
+	setvar VAR_HOENN_STORY_REEF, HOENN_REEF_DONE
+	closemessage
+	clearflag FLAG_HOENN_HIDE_REEF_CORSOLA
+	addobject LOCALID_HOENN_REEF_CORSOLA_1
+	addobject LOCALID_HOENN_REEF_CORSOLA_2
+	playmoncry SPECIES_CORSOLA, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox HoennSeek_Text_ReefMovedIn, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefTomorrow:
+	msgbox HoennSeek_Text_ReefTomorrow, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefNoCorsola:
+	msgbox HoennSeek_Text_ReefNoCorsola, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_ReefDone:
+	msgbox HoennSeek_Text_ReefDone, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------- H68
+@ SUNDAYS after WALLACE (HoennE4OpenHouseToday): the ELITE FOUR sit at the
+@ table in EVER GRANDE's POKéMON CENTER, out of uniform, one line each. The
+@ table's EXPERT and his MEDITITE are out (FLAG_HOENN_E4_OPEN_HOUSE_AWAY).
+@ The LEAGUE's door guards turn you away that day, so they're never in their
+@ rooms and at the table at once. No reward.
+HoennSeek_EventScript_OpenHouseSidney::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHouseSidney, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_OpenHousePhoebe::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHousePhoebe, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_OpenHouseGlacia::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHouseGlacia, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_OpenHouseDrake::
+	lock
+	faceplayer
+	setflag FLAG_HOENN_E4_OPEN_HOUSE_MET
+	msgbox HoennSeek_Text_OpenHouseDrake, MSGBOX_DEFAULT
+	release
+	end
+
+@ From EverGrandeCity_PokemonLeague_1F_OnTransition, before the guards are
+@ placed: on an open-house day they block the door again.
+HoennSeek_EventScript_LeagueSundayArm::
+	specialvar VAR_RESULT, HoennE4OpenHouse
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LeagueSundayReturn
+	clearflag FLAG_ENTERED_ELITE_FOUR
+HoennSeek_EventScript_LeagueSundayReturn:
+	return
+
+@ From EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard, after lockall.
+HoennSeek_EventScript_LeagueSundayClosed::
+	specialvar VAR_RESULT, HoennE4OpenHouse
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LeagueSundayReturn
+	msgbox HoennSeek_Text_LeagueSundayClosed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- texts
+HoennSeek_Text_ReefIntro:
+	.string "See the coral on the beams under\n"
+	.string "our rafts? It used to glow pink.\p"
+	.string "The currents shifted, and the\n"
+	.string "CORSOLA stopped coming. Without\l"
+	.string "them, the coral just sleeps.\p"
+	.string "A CORSOLA's visit wakes it, a little\n"
+	.string "more each day. If you have one,\l"
+	.string "would you let it swim here?$"
+
+HoennSeek_Text_ReefLetItSwim:
+	.string "Oh, a CORSOLA! Let it swim under the\n"
+	.string "raft for a while!$"
+
+HoennSeek_Text_ReefSwims:
+	.string "The CORSOLA slipped into the water\n"
+	.string "and drifted along the raft beams.$"
+
+HoennSeek_Text_ReefFirst:
+	.string "Look! Tiny pink buds are opening\n"
+	.string "wherever it swam.\p"
+	.string "That's enough for one day. Could\n"
+	.string "you bring it back tomorrow?$"
+
+HoennSeek_Text_ReefSecond:
+	.string "Yesterday's buds have branched out!\n"
+	.string "They're reaching for the next beam.\p"
+	.string "One more visit, I think. Tomorrow?$"
+
+HoennSeek_Text_ReefThird:
+	.string "The whole underside is pink again!\n"
+	.string "Hear that? Something down there\l"
+	.string "answered your CORSOLA's call.$"
+
+HoennSeek_Text_ReefThanks:
+	.string "Thank you! A diver brought this up\n"
+	.string "from the old reef. It's yours.$"
+
+HoennSeek_Text_ReefMovedIn:
+	.string "Two wild CORSOLA have come back to\n"
+	.string "live under the rafts!$"
+
+HoennSeek_Text_ReefTomorrow:
+	.string "The coral is resting after today's\n"
+	.string "visit. Come back tomorrow!$"
+
+HoennSeek_Text_ReefNoCorsola:
+	.string "If you catch a CORSOLA, bring it\n"
+	.string "here. The coral will wake for it.$"
+
+HoennSeek_Text_ReefDone:
+	.string "The CORSOLA under the rafts keep\n"
+	.string "the coral glowing now.\p"
+	.string "At night you can see it from the\n"
+	.string "rafts. PACIFIDLOG looks lit up!$"
+
+HoennSeek_Text_OpenHouseSidney:
+	.string "SIDNEY: Don't ask about the cards.\p"
+	.string "DRAKE says he learned the game at\n"
+	.string "sea. I believe him now. I'm out a\l"
+	.string "week of lunches.$"
+
+HoennSeek_Text_OpenHousePhoebe:
+	.string "PHOEBE: On SUNDAYS nobody calls us\n"
+	.string "ELITE anything. It's nice!\p"
+	.string "Grandma says resting is training\n"
+	.string "too. She's right, as usual.$"
+
+HoennSeek_Text_OpenHouseGlacia:
+	.string "GLACIA: I came south looking for\n"
+	.string "battles hot enough to melt me.\p"
+	.string "Today I only want warm tea and for\n"
+	.string "SIDNEY to stop shuffling so loudly.$"
+
+HoennSeek_Text_OpenHouseDrake:
+	.string "DRAKE: Hah! SIDNEY plays like he\n"
+	.string "battles, all in on the first turn.\p"
+	.string "A sailor learns to wait for the tide.\n"
+	.string "Pull up a chair. Next hand?$"
+
+HoennSeek_Text_LeagueSundayClosed:
+	.string "The LEAGUE is closed on SUNDAYS.\p"
+	.string "The ELITE FOUR spend the day at the\n"
+	.string "POKéMON CENTER down in the city.$"

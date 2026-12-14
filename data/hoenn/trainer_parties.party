@@ -5225,3 +5225,77 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Extreme Speed
 - Crunch
 - Close Combat
+
+=== TRAINER_MIGUEL_3 ===
+Name: FARREN
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Pelipper
+Level: 30
+Ability: Drizzle
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Gun
+- Supersonic
+- Mist
+- Wing Attack
+
+Torkoal
+Level: 30
+Ability: Drought
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Ember
+- Smog
+- Withdraw
+- Curse
+
+Snover
+Level: 30
+Ability: Snow Warning
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Powder Snow
+- Leafage
+- Mist
+- Ice Shard
+
+=== TRAINER_MIGUEL_4 ===
+Name: LESTER
+Class: Gentleman Hns
+Pic: Gentleman
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Smeargle @ Focus Sash
+Level: 48
+Nature: Jolly
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Spore
+- Fake Out
+- Transform
+- Spiky Shield
+
+Kecleon @ Leftovers
+Level: 49
+Nature: Careful
+Ability: Protean
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Sneak
+- Sucker Punch
+- Drain Punch
+- Recover
+
+Mr. Mime @ Light Clay
+Level: 50
+Nature: Timid
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Dazzling Gleam
+- Reflect
+- Light Screen

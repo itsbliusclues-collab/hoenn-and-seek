@@ -957,3 +957,16 @@ gSpecials::
 	def_special HoennVolbeatShowIsOn        @ H43
 	def_special HoennIsCableCarClosed       @ H46
 	def_special HoennKecleonShopReveal      @ H54
+	def_special HoennBogReadings            @ H56
+	def_special HoennCastformRock           @ H57
+	def_special HoennPostCheckLate          @ H58
+	def_special HoennPostDeliver            @ H58
+	def_special HoennPostLettersLeft        @ H58
+	def_special HoennPostCanStart           @ H58
+	def_special HoennPortraitBufferLead     @ H60
+	def_special HoennPortraitPaint
+	def_special HoennPortraitState
+	def_special HoennPortraitPoster
+	def_special HoennPortraitShow
+	def_special HoennForgeryWatch           @ H61
+	def_special HoennE4OpenHouse            @ H68

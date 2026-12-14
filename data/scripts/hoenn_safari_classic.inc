@@ -102,6 +102,7 @@ HoennSeek_EventScript_StevensLetterTicket::
 	msgbox HoennSeek_Text_StevensLetterTicket, MSGBOX_DEFAULT
 	giveitem ITEM_EON_TICKET
 HoennSeek_EventScript_StevensLetterEnd::
+	call HoennSeek_EventScript_StevensLetterAron @ 2.3 H63
 	releaseall
 	end
 

@@ -3457,3 +3457,228 @@ HoennSeek_Text_JournalWinonaSwabluStep1::
 HoennSeek_Text_JournalWinonaSwabluStep2::
 	.string "I found the SWABLU. WINONA is\nwaiting to hear about it in\lher GYM.$"
 
+HoennSeek_Text_JournalBogReadingsHint::
+	.string "Weather charts?$"
+
+HoennSeek_Text_JournalBogReadingsTitle::
+	.string "The bog readings$"
+
+HoennSeek_Text_JournalBogReadingsRumor::
+	.string "The WEATHER INSTITUTE wants\nsomeone to read its gauges on\lROUTES 119, 120 and 121 when the\lweather hits.$"
+
+HoennSeek_Text_JournalBogReadingsFoundText::
+	.string "I read the WEATHER INSTITUTE's\nthree gauges on their storm and\lrain days. Its field worker gave\lme three weather rocks, a PEAT\lBLOCK and LIGHT CLAY, and saves me\la PEAT BLOCK every week.$"
+
+HoennSeek_Text_JournalBogReadingsStep1::
+	.string "The INSTITUTE's gauges record on\nweather days. Read:\l{STR_VAR_2}.\lStill to read:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalCastformTestHint::
+	.string "Every form?$"
+
+HoennSeek_Text_JournalCastformTestTitle::
+	.string "The CASTFORM test$"
+
+HoennSeek_Text_JournalCastformTestRumor::
+	.string "The scientist who hands out\nCASTFORM at the WEATHER INSTITUTE\lhas never seen one change into\levery form in a day.$"
+
+HoennSeek_Text_JournalCastformTestFoundText::
+	.string "My CASTFORM turned into a\nraindrop, a sun and a snow cloud\lin one battle at the WEATHER\lINSTITUTE. The scientist gave me a\lweather rock.$"
+
+HoennSeek_Text_JournalCastformTestStep1::
+	.string "The WEATHER INSTITUTE's scientist\nwants to watch my CASTFORM battle\lhis weather POKéMON.$"
+
+HoennSeek_Text_JournalCastformTestStep2::
+	.string "CASTFORM has to lead my party when\nI see the scientist upstairs at\lthe WEATHER INSTITUTE.$"
+
+HoennSeek_Text_JournalPelipperPostHint::
+	.string "A sick courier?$"
+
+HoennSeek_Text_JournalPelipperPostTitle::
+	.string "The PELIPPER post$"
+
+HoennSeek_Text_JournalPelipperPostRumor::
+	.string "FORTREE's mail PELIPPER is sick,\nand the letters for LILYCOVE are\lpiling up.$"
+
+HoennSeek_Text_JournalPelipperPostFoundText::
+	.string "I carried the bird post's five\nletters between FORTREE and\lLILYCOVE before evening. Its lady\lgave me 3 RETRO MAIL, and there's\la reward for a round each week.$"
+
+HoennSeek_Text_JournalPelipperPostWhen::
+	.string "Mornings and afternoons: the\nletters must arrive before 6 PM.$"
+
+HoennSeek_Text_JournalPelipperPostStep1::
+	.string "The bird-post lady in FORTREE's\nHouse 4 needs five letters carried\lbefore 6 PM, on a morning\lor afternoon.$"
+
+HoennSeek_Text_JournalPelipperPostStep2::
+	.string "I have today's letters: two for\nFORTREE, three for LILYCOVE. They\lmust arrive before 6 PM.$"
+
+HoennSeek_Text_JournalPelipperPostStep3::
+	.string "The letters were late. They're\nback at FORTREE's bird post.$"
+
+HoennSeek_Text_JournalPainterDragonsHint::
+	.string "Two gray dragons?$"
+
+HoennSeek_Text_JournalPainterDragonsTitle::
+	.string "Painter's dragons$"
+
+HoennSeek_Text_JournalPainterDragonsRumor::
+	.string "A painter in LILYCOVE's MUSEUM\ncan't finish his two dragons until\lsomeone tells him their colors.$"
+
+HoennSeek_Text_JournalPainterDragonsFoundText::
+	.string "I told the MUSEUM's painter the\ncolors of the ENIGMA shards: red\lfor LATIAS, blue for LATIOS. He\lfinished his dragons and gave me 2\lSTAR PIECES.$"
+
+HoennSeek_Text_JournalPainterDragonsStep1::
+	.string "The painter on the MUSEUM's 2F\nneeds the dragons' colors. The\lsailors say they rest near\lSOUTHERN ISLAND.$"
+
+HoennSeek_Text_JournalPartnerPortraitHint::
+	.string "A week on a wall?$"
+
+HoennSeek_Text_JournalPartnerPortraitTitle::
+	.string "Partner's portrait$"
+
+HoennSeek_Text_JournalPartnerPortraitRumor::
+	.string "The MUSEUM's painter paints\nTRAINERS' POKéMON once his dragons\lare done, and makes a poster\lof each.$"
+
+HoennSeek_Text_JournalPartnerPortraitFoundText::
+	.string "The MUSEUM's painter painted my\npartner. Its portrait hung for a\lweek, and he gave me a poster of\lit for my base. He'll paint\lanother any time.$"
+
+HoennSeek_Text_JournalPartnerPortraitStep1::
+	.string "The MUSEUM's painter will paint my\nlead POKéMON on 2F.$"
+
+HoennSeek_Text_JournalPartnerPortraitStep2::
+	.string "My partner's portrait hangs on the\nMUSEUM's 2F for a week. After\lthat, the painter has a poster\lfor me.$"
+
+HoennSeek_Text_JournalLotteryForgeryHint::
+	.string "Wet ink?$"
+
+HoennSeek_Text_JournalLotteryForgeryTitle::
+	.string "LOTTERY forgery$"
+
+HoennSeek_Text_JournalLotteryForgeryRumor::
+	.string "Someone cashes winning tickets at\nLILYCOVE's DEPT. STORE LOTTERY\lthat were never drawn.$"
+
+HoennSeek_Text_JournalLotteryForgeryFoundText::
+	.string "I watched the LOTTERY counter at\nthree times of day and caught\lLESTER cashing a fake ticket. The\lclerk gave me a PP MAX, and an\lextra ticket once a week.$"
+
+HoennSeek_Text_JournalLotteryForgeryStep1::
+	.string "The LOTTERY clerk wants me at her\ncounter at different times of day.\lWatched today:\l{STR_VAR_2}.$"
+
+HoennSeek_Text_JournalPyreVisitorHint::
+	.string "A lost grave?$"
+
+HoennSeek_Text_JournalPyreVisitorTitle::
+	.string "MT. PYRE's visitor$"
+
+HoennSeek_Text_JournalPyreVisitorRumor::
+	.string "An old woman from KANTO is\nsearching MT. PYRE for her\lGROWLITHE's grave.$"
+
+HoennSeek_Text_JournalPyreVisitorFoundText::
+	.string "The SOUL HOUSE's ledger led me to\nRUSTY's stone on MT. PYRE 2F. His\lold TRAINER gave me a CLEANSE TAG\land a SPELL TAG.$"
+
+HoennSeek_Text_JournalPyreVisitorStep1::
+	.string "The old woman on MT. PYRE 1F needs\nRUSTY's grave found. LAVENDER's\lSOUL HOUSE kept the records.$"
+
+HoennSeek_Text_JournalPyreVisitorStep2::
+	.string "RUSTY's stone is on MT. PYRE 2F,\nwith a bone carved on it.$"
+
+HoennSeek_Text_JournalPyreVisitorStep3::
+	.string "I found RUSTY's stone. His TRAINER\nis waiting on MT. PYRE 1F.$"
+
+HoennSeek_Text_JournalStevensAronHint::
+	.string "Chewed metal?$"
+
+HoennSeek_Text_JournalStevensAronTitle::
+	.string "STEVEN's ARON$"
+
+HoennSeek_Text_JournalStevensAronRumor::
+	.string "Something has been gnawing the\nmetal in STEVEN's empty house\lin MOSSDEEP.$"
+
+HoennSeek_Text_JournalStevensAronFoundText::
+	.string "A lost ARON was chewing STEVEN's\ndisplay cases. I walked it home to\lits mother in GRANITE CAVE, and\lshe gave me a METAL COAT.$"
+
+HoennSeek_Text_JournalStevensAronStep1::
+	.string "The ARON from STEVEN's house is\nfollowing me. It keeps sniffing\ltoward GRANITE CAVE.$"
+
+HoennSeek_Text_JournalShoalBellHint::
+	.string "A bell for a lake?$"
+
+HoennSeek_Text_JournalShoalBellTitle::
+	.string "SOOTOPOLIS's bell$"
+
+HoennSeek_Text_JournalShoalBellRumor::
+	.string "SHOAL CAVE's old man wants to make\na SHELL BELL big enough to hang by\lSOOTOPOLIS's lake.$"
+
+HoennSeek_Text_JournalShoalBellFoundText::
+	.string "I brought SHOAL CAVE's old man 8\nSHOAL SALT and 8 SHOAL SHELLS. The\lbig bell hangs by SOOTOPOLIS's\llake, and I got a SHELL BELL too.$"
+
+HoennSeek_Text_JournalShoalBellStep1::
+	.string "SHOAL CAVE's old man needs 8 SHOAL\nSALT and 8 SHOAL SHELLS. Salt at\llow tide, shells at high tide.$"
+
+HoennSeek_Text_JournalDivingDareHint::
+	.string "Who went down?$"
+
+HoennSeek_Text_JournalDivingDareTitle::
+	.string "The diving dare$"
+
+HoennSeek_Text_JournalDivingDareRumor::
+	.string "A boy in SOOTOPOLIS dove into the\ncrater lake on a dare and hasn't\lcome back up.$"
+
+HoennSeek_Text_JournalDivingDareFoundText::
+	.string "WES was hiding in an air pocket\nunder SOOTOPOLIS's crater. He gave\lme a KING'S ROCK, and TAD gave me\la HEART SCALE.$"
+
+HoennSeek_Text_JournalDivingDareStep1::
+	.string "TAD's friend WES dove into\nSOOTOPOLIS's lake and never came\lback up. Maybe there's somewhere\lto come up under the crater.$"
+
+HoennSeek_Text_JournalDivingDareStep2::
+	.string "WES is safe. TAD on SOOTOPOLIS's\nwest shore will want to hear.$"
+
+HoennSeek_Text_JournalDoorGuardHint::
+	.string "A tired guard?$"
+
+HoennSeek_Text_JournalDoorGuardTitle::
+	.string "The door guard$"
+
+HoennSeek_Text_JournalDoorGuardRumor::
+	.string "The old man guarding SOOTOPOLIS's\nCAVE OF ORIGIN would hand the door\lto someone JUAN trusts.$"
+
+HoennSeek_Text_JournalDoorGuardFoundText::
+	.string "Once JUAN trusted me, the CAVE OF\nORIGIN's guard retired to the\llakeshore. The cave is open to\lme now.$"
+
+HoennSeek_Text_JournalCorsolaReefHint::
+	.string "Pale coral?$"
+
+HoennSeek_Text_JournalCorsolaReefTitle::
+	.string "The CORSOLA reef$"
+
+HoennSeek_Text_JournalCorsolaReefRumor::
+	.string "The coral under PACIFIDLOG's rafts\nhas gone pale. The reef keeper\lsays a visiting CORSOLA wakes it.$"
+
+HoennSeek_Text_JournalCorsolaReefFoundText::
+	.string "My CORSOLA woke the coral under\nPACIFIDLOG's rafts. The keeper\lgave me a BIG PEARL, and two wild\lCORSOLA live there now.$"
+
+HoennSeek_Text_JournalCorsolaReefStep1::
+	.string "PACIFIDLOG's reef keeper wants a\nCORSOLA to swim under the rafts,\lonce a day, until the coral wakes.$"
+
+HoennSeek_Text_JournalCorsolaReefStep2::
+	.string "Pink buds opened where my CORSOLA\nswam. The keeper on the east raft\lwants it back another day.$"
+
+HoennSeek_Text_JournalCorsolaReefStep3::
+	.string "The coral under PACIFIDLOG has\nbranched out. One more CORSOLA\lvisit, the keeper thinks.$"
+
+HoennSeek_Text_JournalCorsolaReefStep4::
+	.string "The coral is awake! The reef\nkeeper has something for me once I\lhave room in my BAG.$"
+
+HoennSeek_Text_JournalE4OpenHouseHint::
+	.string "Cards on SUNDAY?$"
+
+HoennSeek_Text_JournalE4OpenHouseTitle::
+	.string "Open house$"
+
+HoennSeek_Text_JournalE4OpenHouseRumor::
+	.string "On SUNDAYS the LEAGUE closes, and\nthe ELITE FOUR spend the day in\lEVER GRANDE's POKéMON CENTER.$"
+
+HoennSeek_Text_JournalE4OpenHouseFoundText::
+	.string "I met the ELITE FOUR out of\nuniform at EVER GRANDE's POKéMON\lCENTER. SIDNEY keeps losing at\lcards to DRAKE.$"
+
+HoennSeek_Text_JournalE4OpenHouseWhen::
+	.string "All day.$"
+

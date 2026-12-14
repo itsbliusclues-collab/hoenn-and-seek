@@ -358,6 +358,7 @@ gStdScripts_End::
 	.include "data/maps/CinnabarIsland_Lab_hoenn/scripts.inc" @ Hoenn & Seek 2.3 K5
 	.include "data/maps/FuchsiaCity_House1_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.3 K7
 	.include "data/maps/Route111_Oasis_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H44
+	.include "data/maps/SootopolisCity_AirPocket_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H65
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
 	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14

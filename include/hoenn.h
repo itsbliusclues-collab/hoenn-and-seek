@@ -321,6 +321,20 @@ u16 HoennVolbeatShowRole(void);           // H43
 bool16 HoennVolbeatShowIsOn(void);        // H43
 bool16 HoennIsCableCarClosed(void);       // H46
 void HoennKecleonShopReveal(void);       // H54
+u16 HoennBogReadings(void);              // H56
+u16 HoennCastformRock(void);             // H57
+bool16 HoennPostCheckLate(void);         // H58
+bool16 HoennPostDeliver(void);
+u16 HoennPostLettersLeft(void);
+bool16 HoennPostCanStart(void);
+void HoennPortraitBufferLead(void);
+void HoennPortraitPaint(void);
+u16 HoennPortraitState(void);
+u16 HoennPortraitPoster(void);
+void HoennPortraitShow(void);
+u16 HoennForgeryWatch(void);
+bool32 HoennE4OpenHouseToday(void);     // H68
+u16 HoennE4OpenHouse(void);              // H68
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

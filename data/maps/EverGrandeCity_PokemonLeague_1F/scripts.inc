@@ -8,6 +8,7 @@ EverGrandeCity_PokemonLeague_1F_OnTransition:
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 	call HoennSeek_EventScript_ResetHoennE4 @ Hoenn & Seek (13b)
 	call HoennSeek_EventScript_LeagueSilverArm @ Hoenn & Seek 2.1-08: SILVER after Wallace
+	call HoennSeek_EventScript_LeagueSundayArm @ Hoenn & Seek 2.3 H68: closed on open-house SUNDAYS
 	call_if_unset FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
 	end
 
@@ -47,6 +48,7 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:
 
 EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	lockall
+	call HoennSeek_EventScript_LeagueSundayClosed @ Hoenn & Seek 2.3 H68
 	goto_if_set FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_ge VAR_TEMP_0, 11, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight

@@ -2,6 +2,7 @@ FortreeCity_House4_MapScripts::
 	.byte 0
 
 FortreeCity_House4_EventScript_Woman::
+	goto HoennSeek_EventScript_PelipperPost @ 2.3 H58 (she runs FORTREE's bird post)
 	msgbox FortreeCity_House4_Text_BringsWorldCloserTogether, MSGBOX_NPC
 	end
 

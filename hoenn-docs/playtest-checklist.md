@@ -1440,6 +1440,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Watch for flicker or one-frame glitches in busy places (GOLDENROD, SAFFRON, PANGEA) and in battle animations; these are the risky spots.
 - [ ] One press still does one thing at x3 (text pages, menu cursors, the battle menu).
 - [ ] It's off by itself in the Bug-Catching Contest, TRAINER HILL and the CYCLING ROAD time trial, and during the credits.
+- [ ] With x3 saved, the intro and the title screen play at normal speed after a reset (they're timed to their music).
+- [ ] Link play (if anyone tries it): with x2 or x3 saved, entering the cable club or Union Room connects normally. Speed is only switched off once the link is up, so the handshake before it runs sped up; switch SPEED UP off with L if it times out.
 
 ## Open report: the screen stays darker after a fade (Dec 13, Bryan; not reproduced)
 - [ ] **Watch for it again.** Bryan's report: at night, with SPEED UP on (x2 or x3), on a new save, the screen went darker after the black fade when OFFICER JENNY's SENTRET went back to town (ROUTE 30), and was back to normal after walking onto another map. In the emulator (mGBA harness) the SENTRET lead at night with SPEED UP off, x2 and x3 ends with exactly the palettes of a fresh load of ROUTE 30, and walking in from CHERRYGROVE gives the same palettes too, so it isn't reproduced. The last two plain same-map fades on outdoor maps (every JENNY lead ending, ROUTE 120's DEVON tester) were switched to `fadescreenswapbuffers` anyway (#329). If it happens again, note the event, the time, the weather and SPEED UP, and take a screenshot before the fade and after; then check whether it also happens with SPEED UP off (L in the field).
@@ -1481,3 +1483,28 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] WINONA's SWABLU on a SATURDAY: is it clear it only shows after the morning chorus? Both choices (home / stay) read right?
 - [ ] FORTREE's rope bridge feathers: one a day from either bridge tile; easy to find?
 
+## 2.3 stories, Hoenn line 10b (Dec 13; `2.3-stories/hoenn.md` H56–H58)
+- [ ] The three gauges (crates on ROUTES 119, 120 and 121): easy to find from the field worker's line? Does the INSTITUTE's forecaster make the weather days easy enough to catch?
+- [ ] The rewards: a rock per reading, then PEAT BLOCK + LIGHT CLAY, a PEAT BLOCK each week. Fair for three trips on weather days?
+- [ ] The CASTFORM test: SCIENTIST FARREN's three Pokémon are Lv 30, a gentle show. Too easy, or right for a demonstration?
+- [ ] The PELIPPER post: the woman's directions to the five houses clear enough? Is the "before 6 PM" limit tight enough to matter (FORTREE to LILYCOVE by Fly)?
+- [ ] The five letters' gossip lines: do they read right next to what they point at?
+
+## 2.3 stories, Hoenn line 11 (Dec 14; `2.3-stories/hoenn.md` H59–H62)
+- [ ] The painter's dragons: is SOUTHERN ISLAND a clear enough lead? Does telling him the colors feel earned once the ENIGMA shards are found?
+- [ ] The portrait: does the contest painting of your lead look right in each style? Is a week on the wall too long before the poster?
+- [ ] The LOTTERY watch: three times of day in one day (morning, afternoon, evening, night). Is the count line clear about trying another time?
+- [ ] LESTER's team (SMEARGLE with Spore + Focus Sash, a Protean KECLEON, MR. MIME's screens): fair at its scaled level?
+- [ ] MT. PYRE's visitor: is the trip to LAVENDER's SOUL HOUSE and back worth a CLEANSE TAG and a SPELL TAG?
+
+## 2.3 stories, Hoenn line 12 (Dec 14; `2.3-stories/hoenn.md` H63–H66)
+- [ ] STEVEN's ARON: does it follow you through a whole trip (Fly, ferry, the GRANITE CAVE ladders)? Does your own follower come back once it's home?
+- [ ] The bell: 8 SHOAL SALT and 8 SHOAL SHELLS take two days of both tides. Too slow for a SHELL BELL, or fine since it's also the city's bell?
+- [ ] The diving dare: is "maybe he swam west, under the rock" enough to find the bubbles at the west end of the cave under the lake?
+- [ ] The air pocket: surfacing, talking to WES, then DIVE back down (and ESCAPE ROPE) all work from a real playthrough, not a warp?
+- [ ] The door guard: once he retires, does the CAVE OF ORIGIN's door and the cave beyond feel right to open after JUAN's chain?
+
+## 2.3 stories, Hoenn line 13 (Dec 14; `2.3-stories/hoenn.md` H67–H68)
+- [ ] The CORSOLA reef: three visits on three days with a CORSOLA. Does "once a day" feel slow, or right for coral? Do the two CORSOLA under the rafts read well from the boardwalk and while surfing?
+- [ ] The open house: the LEAGUE is closed on SUNDAYS after WALLACE. Is that fine, or should the ELITE FOUR only come down on SUNDAY evenings instead?
+- [ ] The four at the table: does anyone block the way around the POKéMON CENTER (DRAKE sits at the bottom chair)?

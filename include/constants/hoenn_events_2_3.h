@@ -715,4 +715,131 @@
 #define FLAG_HOENN_HIDE_CLIFF_SWABLU    (HOENN_23_HOENN_FLAGS + 0x88)
 #define FLAG_HOENN_DAILY_BRIDGE_WING    (HOENN_23_HOENN_DAILY + 0x04) // today's wing is picked up
 
+// ---- Line H-10b: the WEATHER INSTITUTE and FORTREE's bird post (Dec 13)
+
+// H56, the bog readings: the INSTITUTE's field worker (1F) wants readings from
+// three gauges on their routes' weather days (ROUTE 119's and ROUTE 120's
+// storms, ROUTE 121's rain). A rock per reading, then PEAT BLOCK + LIGHT CLAY,
+// then a PEAT BLOCK a week.
+#define FLAG_HOENN_BOG_TOLD             (HOENN_23_HOENN_FLAGS + 0x89) // he asked you: the gauges are out
+#define FLAG_HOENN_BOG_READ_119         (HOENN_23_HOENN_FLAGS + 0x8A) // readings taken (on the weather day)
+#define FLAG_HOENN_BOG_READ_120         (HOENN_23_HOENN_FLAGS + 0x8B)
+#define FLAG_HOENN_BOG_READ_121         (HOENN_23_HOENN_FLAGS + 0x8C)
+#define FLAG_HOENN_BOG_DONE             (HOENN_23_HOENN_FLAGS + 0x8D) // all three in: PEAT BLOCK and LIGHT CLAY given
+#define FLAG_HOENN_HIDE_GAUGES          (HOENN_23_HOENN_FLAGS + 0x8E) // the three gauges (out from TOLD on, for good)
+#define VAR_HOENN_BOG_PAID              (HOENN_23_HOENN_VARS + 0x0D)  // readings he has paid a rock for (0-3)
+#define FLAG_HOENN_WEEKLY_PEAT          (HOENN_23_HOENN_WEEKLY + 0x05) // this week's PEAT BLOCK is taken
+
+// H57, the CASTFORM test: the INSTITUTE's scientist (2F, who gave you CASTFORM)
+// battles your CASTFORM with rain, sun and snow setters to see all its forms.
+#define FLAG_HOENN_CASTFORM_TOLD        (HOENN_23_HOENN_FLAGS + 0x8F) // he asked to see it
+#define FLAG_HOENN_CASTFORM_TOLD_NEED   (HOENN_23_HOENN_FLAGS + 0x90) // ...and said it has to lead your party
+#define FLAG_HOENN_CASTFORM_DONE        (HOENN_23_HOENN_FLAGS + 0x91) // the test is done: a weather rock given
+
+// H58, the PELIPPER post: FORTREE's bird-post lady (House 4) has a sick mail
+// PELIPPER. Carry five letters (two in FORTREE, three in LILYCOVE) before
+// evening (6 PM) on the day you take them. 3 RETRO MAIL, then a PP UP a week.
+#define FLAG_HOENN_POST_TOLD            (HOENN_23_HOENN_FLAGS + 0x92) // she told you about the PELIPPER
+#define FLAG_HOENN_POST_DONE            (HOENN_23_HOENN_FLAGS + 0x93) // the first round is done: 3 RETRO MAIL given
+#define VAR_HOENN_POST                  (HOENN_23_HOENN_VARS + 0x0E)  // HOENN_POST_CARRYING | a bit per letter delivered
+#define HOENN_POST_LETTERS    5
+#define HOENN_POST_ALL        0x1F  // all five delivered
+#define HOENN_POST_CARRYING   0x20  // you have today's letters
+#define HOENN_POST_LATE       0x40  // they were late: back at the bird post until its lady tells you
+#define FLAG_HOENN_DAILY_POST           (HOENN_23_HOENN_DAILY + 0x05)  // the round was started today
+#define FLAG_HOENN_WEEKLY_POST          (HOENN_23_HOENN_WEEKLY + 0x06) // this week's repeat round is done
+
+// ---- Line H-11: LILYCOVE and MT. PYRE (Dec 13)
+
+// H59, the painter's two dragons: an old painter on the LILYCOVE MUSEUM's 2F
+// can't remember the colors of two dragons he saw at dusk. The warm shards on
+// SOUTHERN ISLAND (lane B's ENIGMA event) tell him: red and blue. 2 STAR PIECES.
+#define FLAG_HOENN_DRAGONS_TOLD         (HOENN_23_HOENN_FLAGS + 0x94) // he told you about his painting
+#define FLAG_HOENN_DRAGONS_DONE         (HOENN_23_HOENN_FLAGS + 0x95) // the painting is finished: 2 STAR PIECES given
+
+// H60, a portrait of your partner: then he paints your lead Pokémon in a style
+// you pick (the contest painting engine). It hangs on the 2F's right wall; a
+// week later he gives you a poster copy. One portrait at a time: the next one
+// replaces it once the copy is yours. The portrait itself is kept in the save's
+// contestWinners[CONTEST_WINNER_HALL_UNUSED_1 - 1], which nothing else uses.
+#define FLAG_HOENN_PORTRAIT_HUNG        (HOENN_23_HOENN_FLAGS + 0x96) // a portrait hangs on the wall
+#define FLAG_HOENN_PORTRAIT_COPY        (HOENN_23_HOENN_FLAGS + 0x97) // you have had a poster copy at least once
+#define VAR_HOENN_PORTRAIT_WEEK         (HOENN_23_HOENN_VARS + 0x0F)  // 0x8000 | VAR_HOENN_WEEK_SEEN when painted; 0 = no copy owed
+#define HOENN_PORTRAIT_FREE     0 // nothing owed: he can paint a new one
+#define HOENN_PORTRAIT_WAITING  1 // it hangs for the rest of this week
+#define HOENN_PORTRAIT_READY    2 // a new week: the poster copy is yours
+
+// H61, the lottery forgery: someone is cashing forged LOTTERY tickets at the
+// DEPT. STORE. Watch the corner at three times of day in one day (a daily flag
+// per time of day); the forger, LESTER, turns up on the third. PP MAX, then a
+// free extra ticket a week.
+#define FLAG_HOENN_FORGERY_TOLD         (HOENN_23_HOENN_FLAGS + 0x98) // the clerk asked you to watch
+#define FLAG_HOENN_FORGERY_DONE         (HOENN_23_HOENN_FLAGS + 0x99) // LESTER caught: PP MAX given
+#define FLAG_HOENN_HIDE_FORGER          (HOENN_23_HOENN_FLAGS + 0x9A) // LESTER on 1F (only during the scene)
+#define FLAG_HOENN_DAILY_WATCH_MORNING  (HOENN_23_HOENN_DAILY + 0x06) // watched the corner this morning
+#define FLAG_HOENN_DAILY_WATCH_DAY      (HOENN_23_HOENN_DAILY + 0x07) // ...this afternoon (TIME_DAY)
+#define FLAG_HOENN_DAILY_WATCH_EVENING  (HOENN_23_HOENN_DAILY + 0x08)
+#define FLAG_HOENN_DAILY_WATCH_NIGHT    (HOENN_23_HOENN_DAILY + 0x09)
+#define FLAG_HOENN_WEEKLY_FREE_TICKET   (HOENN_23_HOENN_WEEKLY + 0x07) // this week's free ticket is used
+
+// H62, the visitor from LAVENDER: an old woman on MT. PYRE 1F can't find her
+// GROWLITHE's grave. LAVENDER's SOUL HOUSE keeps the record (its caretaker,
+// K9's); the stone is on MT. PYRE 2F. CLEANSE TAG and SPELL TAG.
+#define FLAG_HOENN_VISITOR_TOLD         (HOENN_23_HOENN_FLAGS + 0x9B) // she told you
+#define FLAG_HOENN_VISITOR_RECORDS      (HOENN_23_HOENN_FLAGS + 0x9C) // the caretaker found the record
+#define FLAG_HOENN_VISITOR_GRAVE        (HOENN_23_HOENN_FLAGS + 0x9D) // you found the stone on 2F
+#define FLAG_HOENN_VISITOR_DONE         (HOENN_23_HOENN_FLAGS + 0x9E) // she's been told: the tags given (also her object flag)
+
+// ---- Line H-12: MOSSDEEP, SHOAL CAVE and SOOTOPOLIS (Dec 14)
+
+// H63, the ARON in STEVEN's house: an ARON from GRANITE CAVE is gnawing the
+// display cases in STEVEN's empty house. It follows you (in place of your
+// follower, HoennStoriesFollowerOverride) to its mother LAIRON in GRANITE CAVE
+// 1F. METAL COAT; STEVEN's letter gains a P.S.
+#define FLAG_HOENN_ARON_FOLLOWING       (HOENN_23_HOENN_FLAGS + 0x9F) // the ARON walks behind you
+#define FLAG_HOENN_ARON_DONE            (HOENN_23_HOENN_FLAGS + 0xA0) // it's home: METAL COAT given
+#define FLAG_HOENN_HIDE_ARON_HOUSE      (HOENN_23_HOENN_FLAGS + 0xA1) // the ARON in STEVEN's house (set by HoennUpdateStoriesHoenn)
+#define FLAG_HOENN_HIDE_ARON_FAMILY     (HOENN_23_HOENN_FLAGS + 0xA2) // its mother LAIRON in GRANITE CAVE 1F (shown once the ARON follows you, and for good after)
+
+// H64, the bell for SOOTOPOLIS: SHOAL CAVE's old man makes a big SHELL BELL
+// for SOOTOPOLIS's rebuilding from 8 SHOAL SALT and 8 SHOAL SHELLS (two days'
+// worth of both tides). A SHELL BELL for you; the big one hangs by SOOTOPOLIS's
+// lake (a sign that reads differently once it's there).
+#define FLAG_HOENN_BELL_TOLD            (HOENN_23_HOENN_FLAGS + 0xA3) // he asked you
+#define FLAG_HOENN_BELL_DONE            (HOENN_23_HOENN_FLAGS + 0xA4) // the bell is made and hung
+
+// H65, the diving dare: a SOOTOPOLIS boy dared his friend to DIVE in the crater
+// lake, and the friend never came back up. He's in an air pocket under the
+// crater: press B on the bubbles at the west end of the cave under the lake
+// (Underwater_SootopolisCity (6,6)) to surface there (SootopolisCity_AirPocket_hoenn).
+// KING'S ROCK from the friend, HEART SCALE from the boy.
+#define FLAG_HOENN_DARE_TOLD            (HOENN_23_HOENN_FLAGS + 0xA5) // the boy told you
+#define FLAG_HOENN_DARE_FOUND           (HOENN_23_HOENN_FLAGS + 0xA6) // you found his friend (his object flag in the pocket)
+#define FLAG_HOENN_DARE_DONE            (HOENN_23_HOENN_FLAGS + 0xA7) // the boy thanked you: HEART SCALE
+
+// H66, the door guard retires: once JUAN's weekend chain is done, the man at
+// CAVE OF ORIGIN's door hands it over (you're someone JUAN trusts) and moves to
+// the lake's west shore (his template moved by HoennUpdateStoriesHoenn).
+#define FLAG_HOENN_GUARD_RETIRED        (HOENN_23_HOENN_FLAGS + 0xA8) // he's retired to the shore
+
+// ---- Line H-13: PACIFIDLOG and EVER GRANDE (Dec 14)
+
+// H67, the CORSOLA reef: PACIFIDLOG's reef keeper is regrowing the coral under
+// the rafts, and a CORSOLA's visit wakes it. Show her a CORSOLA on three
+// different days: BIG PEARL, and two CORSOLA live under the rafts afterwards.
+#define VAR_HOENN_STORY_REEF            (HOENN_23_HOENN_VARS + 0x10)  // HOENN_REEF_*
+#define HOENN_REEF_NONE                 0
+#define HOENN_REEF_TOLD                 1  // she asked you; 2, 3 = visits so far + 1
+#define HOENN_REEF_SHOWN_THREE          4  // three visits: the BIG PEARL is owed (no room)
+#define HOENN_REEF_DONE                 5  // BIG PEARL given; CORSOLA under the rafts
+#define FLAG_HOENN_DAILY_REEF           (HOENN_23_HOENN_DAILY + 0x0A)  // a CORSOLA visited today
+#define FLAG_HOENN_HIDE_REEF_CORSOLA    (HOENN_23_HOENN_FLAGS + 0xA9) // the two CORSOLA under the rafts (set by HoennUpdateStoriesHoenn)
+
+// H68, the ELITE FOUR's open house: on SUNDAYS after WALLACE is beaten, the
+// ELITE FOUR spend the day out of uniform at the table in EVER GRANDE's
+// POKéMON CENTER, and the LEAGUE's door guards turn challengers away.
+#define FLAG_HOENN_HIDE_E4_OPEN_HOUSE   (HOENN_23_HOENN_FLAGS + 0xAA) // the four at the table (set by HoennUpdateStoriesHoenn)
+#define FLAG_HOENN_E4_OPEN_HOUSE_AWAY   (HOENN_23_HOENN_FLAGS + 0xAB) // the table's usual EXPERT (and his MEDITITE) is out while they sit there
+#define FLAG_HOENN_E4_OPEN_HOUSE_MET    (HOENN_23_HOENN_FLAGS + 0xAC) // you talked to one of them
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
