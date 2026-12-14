@@ -604,6 +604,21 @@ HoennSeek_Text_JournalMortyWeekendsStep2::
 HoennSeek_Text_JournalMortyWeekendsStep3::
 	.string "3 of 4 weekends with MORTY done.\nOne left: he will be back at the\lDANCE THEATER on a weekend.$"
 
+HoennSeek_Text_JournalTidalStraitHint::
+	.string "Past a whirlpool?$"
+
+HoennSeek_Text_JournalTidalStraitTitle::
+	.string "The TIDAL STRAIT$"
+
+HoennSeek_Text_JournalTidalStraitRumor::
+	.string "There's a gap in the rocks south\nof ROUTE 41, with a huge whirlpool\lin it. Past it, a strait is said\lto run all the way to HOENN.$"
+
+HoennSeek_Text_JournalTidalStraitFoundText::
+	.string "SURFED the TIDAL STRAIT from ROUTE\n41 all the way to HOENN's\lROUTE 105!$"
+
+HoennSeek_Text_JournalTidalStraitStep1::
+	.string "The whirlpool south of ROUTE 41\nhas calmed! SURF through the gap\lin the rocks and follow the\lstrait. It comes out on HOENN's\lROUTE 105.$"
+
 HoennSeek_Text_JournalJennySentretHint::
 	.string "A lost SENTRET?$"
 

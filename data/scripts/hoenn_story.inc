@@ -121,6 +121,7 @@ HoennSeek_EventScript_TVNewsSong::
 
 @ 2.0 part 14: set when Oak hands over the TIDAL TICKET (data/scripts/hoenn_ferry.inc).
 HoennSeek_EventScript_TVNewsStrait::
+	setflag FLAG_HOENN_HEARD_TIDAL_STRAIT
 	msgbox HoennSeek_Text_TVNewsStrait, MSGBOX_DEFAULT
 	return
 
