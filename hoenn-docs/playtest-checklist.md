@@ -1467,3 +1467,10 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] COZMO's meteorite: does the story start at the right time (first talk after the SPACE CENTER delivery)? Read both endings (take it, leave it).
 - [ ] METEOR FALLS 1F: is the crater stone sign easy to find? The crater is walkable, so you have to face it from beside it.
 - [ ] ROXANNE's field trip: her student is only there on her weekends; is that clear from her lines?
+
+## 2.3 stories, Hoenn line 9 (Dec 13; `2.3-stories/hoenn.md` H50–H53)
+- [ ] FLANNERY's spars: three on three real days; is the watch scene (told, no battle screen) clear enough? Is BLAISE's team (Lv 52–55 on the progress ladder) a fair fight at that point?
+- [ ] The egg lady's HAPPINY egg: the day wait after she tells you, and the egg hatching into HAPPINY.
+- [ ] The SPOINK on JAGGED PASS: easy to spot? Does the GRUMPIG's battle read as a fair trade, and does the SPOINK in the hot spring look right?
+- [ ] The cookie stand: FALLARBOR MART's woman gives the flour as a line, not an item; is that clear? Five LAVA COOKIES a week worth it?
+

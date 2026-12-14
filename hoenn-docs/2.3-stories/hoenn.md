@@ -346,6 +346,8 @@ A SPOINK on JAGGED PASS lost its pearl and is fading (it must keep bouncing). A 
 ### H53. The LAVA COOKIE stand (S)
 The cookie seller is out of flour. Bring some from FALLARBOR. **Reward:** a box of LAVA COOKIES each week. *Screen budget:* MT. CHIMNEY is over, so the seller is the existing one.
 
+**Built (Hoenn 9):** H50: once you have FLANNERY's BADGE, her grandfather BLAISE (an EXPERT, generic sprite) stands in LAVARIDGE GYM 1F (17,16). Talking to FLANNERY then asks for a spar: three wins on three days (one a day, a daily flag). After the third, BLAISE watches her battle (told in a few boxes, no battle screen), then battles you (6 FIRE Pokémon, progress ladder). Reward TM118 and CHARCOAL; FLANNERY's weekend spot line mentions him afterwards. Hint: LAVARIDGE's twin. H51: after the WYNAUT egg, the egg lady tells you about a CHANSEY's egg; the next day (a daily flag) she gives a HAPPINY egg, an OVAL STONE and a DESTINY KNOT. H52: the SPOINK on JAGGED PASS (19,20) is fading; the GRUMPIG in LAVARIDGE's hot spring (3,3) holds its pearl and gives it back after a battle (uncatchable, scaled; ran = try again). Bring it back: the SPOINK bounces off the pass, gives a SHELL BELL and moves into the hot spring in the GRUMPIG's place. Hints for H51 and H52: LAVARIDGE's woman by the spring. H53: MT. CHIMNEY's cookie lady is out of flour; FALLARBOR MART's woman sells you some (story only, no item); the lady then gives 5 LAVA COOKIES once a week. Hint: MAGMA's camp scientist.
+
 ---
 
 ## ROUTES 118–121, FORTREE and the WEATHER INSTITUTE

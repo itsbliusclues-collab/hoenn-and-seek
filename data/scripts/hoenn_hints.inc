@@ -1773,6 +1773,18 @@ HoennSeek_Text_Hint_LineStoryMeteorBlame::
 HoennSeek_Text_Hint_LineStoryMeteorMagma::
 	.string "A stolen meteorite? It wasn't us.\nBut last night a SOLROCK floated\lpast the camp.\pIt was carrying something warm and\nglowing, toward METEOR FALLS.$"
 
+HoennSeek_Text_Hint_LineStoryGrandpa::
+	.string "FLANNERY's grandpa BLAISE is back!\nHe ran the GYM before her.\pShe's nervous. She wants somebody\nto spar with before he tests her.$"
+
+HoennSeek_Text_Hint_LineStorySecondEgg::
+	.string "The old woman by the hot springs\ngave away an egg once.\pI hear her POKéMON laid another\none. Ask her about it!$"
+
+HoennSeek_Text_Hint_LineStorySpoinkPearl::
+	.string "A GRUMPIG has been soaking in our\nhot spring all week.\pIt has two pearls, and one of them\nlooks too small for it.$"
+
+HoennSeek_Text_Hint_LineStoryLavaCookies::
+	.string "The cookie stand on MT. CHIMNEY is\nalmost out of flour.\pFALLARBOR's MART sells the flour,\nbut she can't leave her stand.$"
+
 HoennSeek_Text_Hint_LineStoryRoxanneTrip::
 	.string "On weekends ROXANNE takes her rock\nclub out to ROUTE 114.\pShe wants rock samples from METEOR\nFALLS. The craters there come\lfrom space!$"
 

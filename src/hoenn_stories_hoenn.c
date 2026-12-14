@@ -38,6 +38,15 @@
 // day-care yard's Pokémon objects become the dancers on FRIDAY nights), H45 the
 // WINSTRATES' anniversary (a letter from KANTO, then a weekly family match),
 // H46 the cable car's day off (ROUTE 112's rain day).
+//
+// Line H-7 (ROUTE 111): H44 the NUMEL caravan and its oasis.
+//
+// Line H-8 (FALLARBOR, ROUTES 113-114, METEOR FALLS): H47 the glassblower's
+// orders, H48 the meteorite thief, H49 ROXANNE's field trip.
+//
+// Line H-9 (LAVARIDGE, JAGGED PASS, MT. CHIMNEY): H50 FLANNERY's grandfather,
+// H51 the egg lady's second egg, H52 the pearl and the SPOINK, H53 the LAVA
+// COOKIE stand.
 #include "global.h"
 #include "constants/characters.h"
 #include "battle_util.h"
@@ -89,6 +98,7 @@
 #define HOENN_STORY_TRAINER_VICTORIA TRAINER_PABLO_3
 #define HOENN_STORY_TRAINER_VIVI TRAINER_PABLO_4
 #define HOENN_STORY_TRAINER_VICKY TRAINER_PABLO_5
+#define HOENN_STORY_TRAINER_GRANDPA TRAINER_MIGUEL_2 // H50: FLANNERY's grandfather, BLAISE
 
 static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_TWINS,   // H25
@@ -100,6 +110,7 @@ static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_VICTORIA,
     HOENN_STORY_TRAINER_VIVI,
     HOENN_STORY_TRAINER_VICKY,
+    HOENN_STORY_TRAINER_GRANDPA, // H50
 };
 
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)
@@ -350,6 +361,20 @@ void HoennUpdateStoriesHoenn(void)
     // weekend spot (so on weekends only), until the three rocks are found.
     FlagSetTo(FLAG_HOENN_HIDE_TRIP_STUDENT, !FlagGet(FLAG_HOENN_TRIP_TOLD) || FlagGet(FLAG_HOENN_TRIP_DONE)
                                             || FlagGet(FLAG_HOENN_WEEKEND_SPOT_ROXANNE));
+
+    // H50: FLANNERY's grandfather is home (in her GYM) once you have her BADGE.
+    FlagSetTo(FLAG_HOENN_HIDE_GRANDPA, !FlagGet(FLAG_HOENN_STAMP_GYM_4));
+
+    // H52: the fading SPOINK waits on JAGGED PASS and the GRUMPIG soaks in the
+    // hot spring with its pearl; once the pearl is back, the SPOINK lives in
+    // the hot spring instead (the GRUMPIG's tile).
+    FlagSetTo(FLAG_HOENN_HIDE_PASS_SPOINK, FlagGet(FLAG_HOENN_SPOINK_DONE));
+    FlagSetTo(FLAG_HOENN_HIDE_SPRING_GRUMPIG, FlagGet(FLAG_HOENN_SPOINK_PEARL));
+    FlagSetTo(FLAG_HOENN_HIDE_SPRING_SPOINK, !FlagGet(FLAG_HOENN_SPOINK_DONE));
+
+    // H53: the LAVA COOKIE seller is back at her stand on MT. CHIMNEY (Emerald
+    // hid her until its story; she has no flour until you bring some).
+    FlagClear(FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY);
 }
 
 // ---- Specials ---------------------------------------------------------------

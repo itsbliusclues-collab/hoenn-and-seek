@@ -31,6 +31,11 @@
       "reason": "One breed of lead bull a week: the map's OnTransition hides all three, then shows the one HoennStampedeBreed picks (hoenn_lane_b.inc)."
     },
     {
+      "map": "LavaridgeTown",
+      "events": ["MON_BASE+SPECIES_GRUMPIG@HoennSeek_EventScript_SpringGrumpig", "MON_BASE+SPECIES_SPOINK@HoennSeek_EventScript_SpringSpoink"],
+      "reason": "H52: the SPOINK takes the GRUMPIG's place in the hot spring. HoennUpdateStoriesHoenn hides the GRUMPIG once FLAG_HOENN_SPOINK_PEARL is set and shows the SPOINK only from FLAG_HOENN_SPOINK_DONE, which comes after it."
+    },
+    {
       "map": "LilycoveCity_ContestLobby_hoenn",
       "events": ["LOCALID_BLEND_MASTER", "OLD_MAN_2_HNS@LilycoveCity_ContestLobby_EventScript_BlendMaster_hns"],
       "reason": "Copied from HnS's own lobby: the BLEND MASTER and his replacement take turns on one spot."

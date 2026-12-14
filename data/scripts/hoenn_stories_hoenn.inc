@@ -3813,3 +3813,506 @@ HoennSeek_Text_TripAlready:
 
 HoennSeek_EventScript_StoryReturn::
 	return
+
+@ ================================================================ Line H-9
+@ LAVARIDGE, JAGGED PASS and MT. CHIMNEY: H50 FLANNERY's grandfather, H51 the
+@ egg lady's second egg, H52 the pearl and the SPOINK, H53 the LAVA COOKIE stand.
+
+@ ---------------------------------------------------------------- H50
+@ FLANNERY's grandfather BLAISE, LAVARIDGE's leader before her, comes home to
+@ her GYM once you have her BADGE. FLANNERY asks you to spar with her on three
+@ days (her GYM script calls HoennSeek_EventScript_FlannerySpar after her own
+@ battle); then BLAISE battles her while you watch, and then you
+@ (TRAINER_MIGUEL_2). Her weekend line on MT. CHIMNEY changes afterwards.
+
+@ Called from FLANNERY's GYM script once she's beaten. Ends the talk when it
+@ speaks; returns (her own lines and rematch) once the story is done.
+HoennSeek_EventScript_FlannerySpar::
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_ge VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_READY, HoennSeek_EventScript_FlannerySparEnough
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, 0, HoennSeek_EventScript_FlannerySparAsk
+	goto_if_set FLAG_HOENN_DAILY_GRANDPA_SPAR, HoennSeek_EventScript_FlannerySparTomorrow
+	msgbox HoennSeek_Text_FlannerySparAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_FlannerySparNotNow
+	goto HoennSeek_EventScript_FlannerySparBattle
+HoennSeek_EventScript_FlannerySparAsk:
+	msgbox HoennSeek_Text_FlannerySparAsk, MSGBOX_YESNO
+	setvar VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_ASKED
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_FlannerySparNotNow
+HoennSeek_EventScript_FlannerySparBattle:
+	msgbox HoennSeek_Text_FlannerySparGo, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_FLANNERY_1
+	trainerbattle_no_intro TRAINER_FLANNERY_1, HoennSeek_Text_FlannerySparDefeat
+	setflag FLAG_HOENN_DAILY_GRANDPA_SPAR
+	addvar VAR_HOENN_STORY_GRANDPA, 1
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_READY, HoennSeek_EventScript_FlannerySparThird
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_ASKED + 2, HoennSeek_EventScript_FlannerySparSecond
+	msgbox HoennSeek_Text_FlannerySparFirst, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FlannerySparSecond:
+	msgbox HoennSeek_Text_FlannerySparSecond, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FlannerySparThird:
+	msgbox HoennSeek_Text_FlannerySparThird, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FlannerySparNotNow:
+	msgbox HoennSeek_Text_FlannerySparNotNow, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FlannerySparTomorrow:
+	msgbox HoennSeek_Text_FlannerySparTomorrow, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_FlannerySparEnough:
+	msgbox HoennSeek_Text_FlannerySparEnough, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Grandpa::
+	lock
+	faceplayer
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_DONE, HoennSeek_EventScript_GrandpaDone
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_WATCHED, HoennSeek_EventScript_GrandpaAgain
+	goto_if_eq VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_READY, HoennSeek_EventScript_GrandpaWatch
+	goto_if_ge VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_ASKED, HoennSeek_EventScript_GrandpaSparring
+	msgbox HoennSeek_Text_GrandpaIntro, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrandpaSparring:
+	msgbox HoennSeek_Text_GrandpaSparring, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrandpaWatch:
+	msgbox HoennSeek_Text_GrandpaWatch, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_CAMERUPT, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_GrandpaBattle1, MSGBOX_DEFAULT
+	waitmoncry
+	playmoncry SPECIES_TORKOAL, CRY_MODE_ENCOUNTER
+	msgbox HoennSeek_Text_GrandpaBattle2, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_GrandpaBattle3, MSGBOX_DEFAULT
+	setvar VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_WATCHED
+	msgbox HoennSeek_Text_GrandpaYourTurn, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_GrandpaBattle
+HoennSeek_EventScript_GrandpaAgain:
+	msgbox HoennSeek_Text_GrandpaAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_GrandpaNotNow
+HoennSeek_EventScript_GrandpaBattle:
+	closemessage
+	cleartrainerflag TRAINER_MIGUEL_2
+	trainerbattle_no_intro TRAINER_MIGUEL_2, HoennSeek_Text_GrandpaDefeat
+	checkitemspace ITEM_CHARCOAL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_GrandpaWon, MSGBOX_DEFAULT
+	giveitem ITEM_TM118
+	giveitem ITEM_CHARCOAL
+	setvar VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_DONE
+	msgbox HoennSeek_Text_GrandpaAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrandpaNotNow:
+	msgbox HoennSeek_Text_GrandpaNotNow, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrandpaDone:
+	msgbox HoennSeek_Text_GrandpaDone, MSGBOX_DEFAULT
+	release
+	end
+
+@ FLANNERY's weekend spot on MT. CHIMNEY ("chain" in leader_weekends.json):
+@ her grandfather comes up with her now.
+HoennSeek_EventScript_FlanneryWeekendGrandpa::
+	setvar VAR_RESULT, FALSE
+	goto_if_ne VAR_HOENN_STORY_GRANDPA, HOENN_GRANDPA_DONE, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_FlanneryWeekendGrandpa, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_Text_FlannerySparAsk:
+	.string "FLANNERY: {PLAYER}, guess what!\n"
+	.string "My grandpa is home!\p"
+	.string "He led this GYM before me. He's\n"
+	.string "been traveling for years, and now\l"
+	.string "he's back to see how I'm doing.\p"
+	.string "I want to show him I'm ready.\n"
+	.string "So I need practice. Real practice!\p"
+	.string "Will you spar with me? Once a day,\n"
+	.string "three days. Starting now?$"
+HoennSeek_Text_FlannerySparAgain:
+	.string "FLANNERY: Ready for another spar?\n"
+	.string "Grandpa's watching!$"
+HoennSeek_Text_FlannerySparGo:
+	.string "FLANNERY: Don't hold back! I'm\n"
+	.string "going to burn as hot as I can!$"
+HoennSeek_Text_FlannerySparDefeat:
+	.string "Whew! I lost, but that felt good!$"
+HoennSeek_Text_FlannerySparFirst:
+	.string "FLANNERY: That's one! Come back\n"
+	.string "tomorrow and we'll go again.$"
+HoennSeek_Text_FlannerySparSecond:
+	.string "FLANNERY: Two! I can feel myself\n"
+	.string "getting calmer. Hotter, but calmer.\p"
+	.string "One more tomorrow!$"
+HoennSeek_Text_FlannerySparThird:
+	.string "FLANNERY: That's three!\p"
+	.string "Grandpa wants to talk to you.\n"
+	.string "He's by the entrance.$"
+HoennSeek_Text_FlannerySparNotNow:
+	.string "FLANNERY: Okay… Come back when\n"
+	.string "you're ready to spar!$"
+HoennSeek_Text_FlannerySparTomorrow:
+	.string "FLANNERY: We already sparred today.\n"
+	.string "My TORKOAL needs to cool off!\p"
+	.string "Come back tomorrow!$"
+HoennSeek_Text_FlannerySparEnough:
+	.string "FLANNERY: Grandpa's waiting for you\n"
+	.string "by the entrance!$"
+HoennSeek_Text_GrandpaIntro:
+	.string "I'm BLAISE. I led this GYM before\n"
+	.string "my granddaughter did.\p"
+	.string "I've been away for years. I came\n"
+	.string "home to see if FLANNERY is ready.\p"
+	.string "You beat her, didn't you? Go and\n"
+	.string "talk to her. She has a favor to ask.$"
+HoennSeek_Text_GrandpaSparring:
+	.string "BLAISE: Sparring with you is good\n"
+	.string "for her. She burns too fast.\p"
+	.string "Three days. Then we'll see.$"
+HoennSeek_Text_GrandpaWatch:
+	.string "BLAISE: Three days, and she never\n"
+	.string "once lost her temper.\p"
+	.string "Now I'll test her myself. Watch.$"
+HoennSeek_Text_GrandpaBattle1:
+	.string "BLAISE sent out his CAMERUPT.\n"
+	.string "FLANNERY sent out her TORKOAL.\p"
+	.string "The GYM's floor shook with every\n"
+	.string "blast of fire.$"
+HoennSeek_Text_GrandpaBattle2:
+	.string "TORKOAL wrapped itself in smoke and\n"
+	.string "waited, calm, for its chance.$"
+HoennSeek_Text_GrandpaBattle3:
+	.string "CAMERUPT finally sank to its knees.\p"
+	.string "FLANNERY: Grandpa… I won?\p"
+	.string "BLAISE: You did. You kept your fire\n"
+	.string "under control. That's a leader.$"
+HoennSeek_Text_GrandpaYourTurn:
+	.string "BLAISE: And now, you. I want to\n"
+	.string "feel the fire that taught her.$"
+HoennSeek_Text_GrandpaAgain:
+	.string "BLAISE: Back for another try?$"
+HoennSeek_Text_GrandpaDefeat:
+	.string "Ha! I'm too old for this.\n"
+	.string "And I loved every second.$"
+HoennSeek_Text_GrandpaWon:
+	.string "BLAISE: Thank you for looking after\n"
+	.string "my granddaughter's fire.\p"
+	.string "Take these. I won't need them on\n"
+	.string "my travels anymore.$"
+HoennSeek_Text_GrandpaAfter:
+	.string "BLAISE: I think I'll stay home for\n"
+	.string "a while. The springs are good for\l"
+	.string "old bones.\p"
+	.string "On weekends I go up MT. CHIMNEY with\n"
+	.string "FLANNERY again, like we used to.$"
+HoennSeek_Text_GrandpaNotNow:
+	.string "BLAISE: I'll be here.$"
+HoennSeek_Text_GrandpaDone:
+	.string "BLAISE: FLANNERY runs this GYM\n"
+	.string "better than I ever did.\p"
+	.string "Don't tell her I said so. She'll\n"
+	.string "get too fired up.$"
+HoennSeek_Text_FlanneryWeekendGrandpa:
+	.string "FLANNERY: {PLAYER}! Grandpa came\n"
+	.string "up with me today!\p"
+	.string "He went to look at the crater.\n"
+	.string "He says it hasn't changed a bit.\p"
+	.string "It's just like when I was little.\n"
+	.string "Thanks for helping me, {PLAYER}!$"
+
+@ ---------------------------------------------------------------- H51
+@ The old woman who gave you the WYNAUT egg has another one, from a CHANSEY
+@ she cared for. Called at the top of her "already gave the egg" talk; ends
+@ the talk when it speaks.
+HoennSeek_EventScript_EggWomanSecond::
+	goto_if_set FLAG_HOENN_EGG2_GIVEN, HoennSeek_EventScript_StoryReturn
+	goto_if_unset FLAG_HOENN_EGG2_TOLD, HoennSeek_EventScript_EggWomanTell
+	goto_if_set FLAG_HOENN_DAILY_EGG2, HoennSeek_EventScript_EggWomanTomorrow
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, HoennSeek_EventScript_EggWomanNoRoom
+	checkitemspace ITEM_OVAL_STONE
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_EggWomanReady, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_EGG2_GIVEN
+	playfanfare MUS_OBTAIN_ITEM
+	message LavaridgeTown_Text_ReceivedTheEgg
+	waitfanfare
+	giveegg SPECIES_HAPPINY
+	msgbox HoennSeek_Text_EggWomanAndThese, MSGBOX_DEFAULT
+	giveitem ITEM_OVAL_STONE
+	giveitem ITEM_DESTINY_KNOT
+	msgbox HoennSeek_Text_EggWomanAfter, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_EggWomanTell:
+	msgbox HoennSeek_Text_EggWomanTell, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_EGG2_TOLD
+	setflag FLAG_HOENN_DAILY_EGG2
+	release
+	end
+HoennSeek_EventScript_EggWomanTomorrow:
+	msgbox HoennSeek_Text_EggWomanTomorrow, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_EggWomanNoRoom:
+	msgbox HoennSeek_Text_EggWomanNoRoom, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_EggWomanTell:
+	.string "How is the EGG I gave you? I hope\n"
+	.string "it hatched happy and healthy.\p"
+	.string "You know, I have a secret. Years\n"
+	.string "ago I nursed a CHANSEY back to\l"
+	.string "health after a fall on JAGGED PASS.\p"
+	.string "It left me an EGG when it went home.\n"
+	.string "It still hasn't hatched.\p"
+	.string "Maybe it's waiting for someone who\n"
+	.string "walks more than I do.\p"
+	.string "Come back tomorrow. I'll have it\n"
+	.string "wrapped up warm for you.$"
+HoennSeek_Text_EggWomanTomorrow:
+	.string "I'm still wrapping the CHANSEY's\n"
+	.string "EGG. Come back tomorrow, dear.$"
+HoennSeek_Text_EggWomanNoRoom:
+	.string "Oh, you have no room for the EGG.\n"
+	.string "Make some room, and come back.$"
+HoennSeek_Text_EggWomanReady:
+	.string "Here it is, the CHANSEY's EGG.\n"
+	.string "Walk it a long way for me.$"
+HoennSeek_Text_EggWomanAndThese:
+	.string "And take these. The CHANSEY left\n"
+	.string "them with the EGG.$"
+HoennSeek_Text_EggWomanAfter:
+	.string "A round stone, and a red thread.\n"
+	.string "I think it wanted to be remembered.$"
+
+@ ---------------------------------------------------------------- H52
+@ A SPOINK on JAGGED PASS (19,20) lost its pearl and is fading (a SPOINK must
+@ keep bouncing). A GRUMPIG soaking in LAVARIDGE's hot spring (3,3) took it
+@ and won't give it back without a battle. Once the pearl is back the SPOINK
+@ moves into the hot spring, on the GRUMPIG's tile.
+HoennSeek_EventScript_PassSpoink::
+	lock
+	faceplayer
+	playmoncry SPECIES_SPOINK, CRY_MODE_FAINT
+	msgbox HoennSeek_Text_PassSpoinkSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_set FLAG_HOENN_SPOINK_PEARL, HoennSeek_EventScript_PassSpoinkPearl
+	goto_if_set FLAG_HOENN_SPOINK_TOLD, HoennSeek_EventScript_PassSpoinkAgain
+	msgbox HoennSeek_Text_PassSpoinkFading, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SPOINK_TOLD
+	release
+	end
+HoennSeek_EventScript_PassSpoinkAgain:
+	msgbox HoennSeek_Text_PassSpoinkAgain, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_PassSpoinkPearl:
+	checkitemspace ITEM_SHELL_BELL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	msgbox HoennSeek_Text_PassSpoinkPearl, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SpoinkBounces
+	waitmovement 0
+	msgbox HoennSeek_Text_PassSpoinkBell, MSGBOX_DEFAULT
+	giveitem ITEM_SHELL_BELL
+	setflag FLAG_HOENN_SPOINK_DONE
+	closemessage
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SpoinkBouncesOff
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	msgbox HoennSeek_Text_PassSpoinkGone, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Movement_SpoinkBounces:
+	jump_in_place_down
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+
+HoennSeek_Movement_SpoinkBouncesOff:
+	jump_in_place_down
+	jump_in_place_down
+	set_invisible
+	step_end
+
+HoennSeek_EventScript_SpringGrumpig::
+	lock
+	faceplayer
+	playmoncry SPECIES_GRUMPIG, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GrumpigSound, MSGBOX_DEFAULT
+	waitmoncry
+	goto_if_unset FLAG_HOENN_SPOINK_TOLD, HoennSeek_EventScript_GrumpigSoaks
+	msgbox HoennSeek_Text_GrumpigChallenge, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_NO_WILD_CATCHING
+	setvar VAR_0x8004, SPECIES_GRUMPIG
+	special HoennSetupScaledWildBattle
+	dowildbattle
+	clearflag FLAG_NO_WILD_CATCHING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_GrumpigKeeps
+	msgbox HoennSeek_Text_GrumpigGivesPearl, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_SPOINK_PEARL
+	closemessage
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SpoinkBouncesOff
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	release
+	end
+HoennSeek_EventScript_GrumpigSoaks:
+	msgbox HoennSeek_Text_GrumpigSoaks, MSGBOX_DEFAULT
+	release
+	end
+HoennSeek_EventScript_GrumpigKeeps:
+	msgbox HoennSeek_Text_GrumpigKeeps, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_SpringSpoink::
+	lock
+	faceplayer
+	playmoncry SPECIES_SPOINK, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_SpringSpoinkSound, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_SpringSpoink, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_PassSpoinkSound:
+	.string "Spoi… spoi…$"
+HoennSeek_Text_PassSpoinkFading:
+	.string "This SPOINK is barely bouncing.\n"
+	.string "The pearl on its head is gone.\p"
+	.string "A SPOINK has to keep bouncing to\n"
+	.string "keep its heart beating.\p"
+	.string "Without its pearl, it's running\n"
+	.string "out of strength.\p"
+	.string "It keeps looking down the mountain,\n"
+	.string "toward LAVARIDGE's hot spring.$"
+HoennSeek_Text_PassSpoinkAgain:
+	.string "SPOINK bounces weakly. It keeps\n"
+	.string "looking toward LAVARIDGE.$"
+HoennSeek_Text_PassSpoinkPearl:
+	.string "{PLAYER} set the pearl back on\n"
+	.string "the SPOINK's head.\p"
+	.string "The SPOINK started bouncing,\n"
+	.string "higher and higher!$"
+HoennSeek_Text_PassSpoinkBell:
+	.string "SPOINK spat out something it had\n"
+	.string "been keeping safe. A SHELL BELL!$"
+HoennSeek_Text_PassSpoinkGone:
+	.string "SPOINK bounced off down the\n"
+	.string "mountain, toward LAVARIDGE.$"
+HoennSeek_Text_GrumpigSound:
+	.string "Grum… grum!$"
+HoennSeek_Text_GrumpigSoaks:
+	.string "GRUMPIG is soaking in the hot\n"
+	.string "spring. It has one pearl more on\l"
+	.string "its head than a GRUMPIG should.$"
+HoennSeek_Text_GrumpigChallenge:
+	.string "GRUMPIG has a small pearl on its\n"
+	.string "head. A SPOINK's pearl!\p"
+	.string "GRUMPIG climbed out of the hot\n"
+	.string "spring, ready to fight for it!$"
+HoennSeek_Text_GrumpigGivesPearl:
+	.string "GRUMPIG grumbled and flicked the\n"
+	.string "small pearl over to {PLAYER}.\p"
+	.string "Then it bounced off, back up toward\n"
+	.string "JAGGED PASS.$"
+HoennSeek_Text_GrumpigKeeps:
+	.string "GRUMPIG sank back into the hot\n"
+	.string "spring, still wearing the pearl.$"
+HoennSeek_Text_SpringSpoinkSound:
+	.string "Spoink! Spoink!$"
+HoennSeek_Text_SpringSpoink:
+	.string "SPOINK bounces happily in the hot\n"
+	.string "spring. Its pearl gleams.$"
+
+@ ---------------------------------------------------------------- H53
+@ MT. CHIMNEY's LAVA COOKIE seller is out of flour. FALLARBOR's MART woman
+@ has a sack for her. Then a box of LAVA COOKIES every week. Called after
+@ the seller's faceplayer; ends the talk when it speaks, returns to her sale.
+HoennSeek_EventScript_CookieStand::
+	goto_if_set FLAG_HOENN_COOKIE_DONE, HoennSeek_EventScript_CookieWeekly
+	goto_if_set FLAG_HOENN_COOKIE_FLOUR, HoennSeek_EventScript_CookieFlour
+	msgbox HoennSeek_Text_CookieNoFlour, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_COOKIE_TOLD
+	release
+	end
+HoennSeek_EventScript_CookieFlour:
+	msgbox HoennSeek_Text_CookieFlour, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_COOKIE_DONE
+	goto HoennSeek_EventScript_CookieGiveBox
+HoennSeek_EventScript_CookieWeekly:
+	goto_if_set FLAG_HOENN_WEEKLY_COOKIES, HoennSeek_EventScript_StoryReturn
+	msgbox HoennSeek_Text_CookieWeekly, MSGBOX_DEFAULT
+HoennSeek_EventScript_CookieGiveBox:
+	checkitemspace ITEM_LAVA_COOKIE, 5
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
+	giveitem ITEM_LAVA_COOKIE, 5
+	setflag FLAG_HOENN_WEEKLY_COOKIES
+	msgbox HoennSeek_Text_CookieNextWeek, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_MartFlour::
+	goto_if_set FLAG_HOENN_COOKIE_DONE, HoennSeek_EventScript_StoryReturn
+	goto_if_unset FLAG_HOENN_COOKIE_TOLD, HoennSeek_EventScript_StoryReturn
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_COOKIE_FLOUR, HoennSeek_EventScript_MartFlourCarrying
+	msgbox HoennSeek_Text_MartFlour, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_COOKIE_FLOUR
+	release
+	end
+HoennSeek_EventScript_MartFlourCarrying:
+	msgbox HoennSeek_Text_MartFlourCarrying, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CookieNoFlour:
+	.string "Oh, dear. I'm sorry, but I'm out of\n"
+	.string "LAVA COOKIES.\p"
+	.string "I ran out of flour, and my legs\n"
+	.string "can't take me down the mountain.\p"
+	.string "I always bought my flour from the\n"
+	.string "MART in FALLARBOR. They grind it\l"
+	.string "from the ash-fed wheat up there.$"
+HoennSeek_Text_CookieFlour:
+	.string "Is that a sack of FALLARBOR flour?\n"
+	.string "Oh, you dear!\p"
+	.string "I'll have the oven going again in\n"
+	.string "no time. Here, take the first box!$"
+HoennSeek_Text_CookieWeekly:
+	.string "Oh, it's you! I saved this week's\n"
+	.string "box of LAVA COOKIES for you.$"
+HoennSeek_Text_CookieNextWeek:
+	.string "There'll be another box for you\n"
+	.string "next week. My treat, always.$"
+HoennSeek_Text_MartFlour:
+	.string "The cookie lady on MT. CHIMNEY is\n"
+	.string "out of flour? Oh no!\p"
+	.string "She bought a sack from us every\n"
+	.string "month for years. Here, take her\l"
+	.string "one. Tell her it's on the house.\p"
+	.string "{PLAYER} got a sack of flour.$"
+HoennSeek_Text_MartFlourCarrying:
+	.string "Please take that flour up to the\n"
+	.string "cookie lady on MT. CHIMNEY!$"

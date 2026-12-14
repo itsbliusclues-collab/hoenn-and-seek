@@ -3346,3 +3346,75 @@ HoennSeek_Text_JournalRoxanneTripStep1::
 HoennSeek_Text_JournalRoxanneTripStep2::
 	.string "I have all three samples. ROXANNE\nwaits on ROUTE 114 on weekends.$"
 
+HoennSeek_Text_JournalFlanneryGrandpaHint::
+	.string "An old flame?$"
+
+HoennSeek_Text_JournalFlanneryGrandpaTitle::
+	.string "BLAISE's test$"
+
+HoennSeek_Text_JournalFlanneryGrandpaRumor::
+	.string "FLANNERY's grandfather BLAISE is\nhome in LAVARIDGE. She wants a\lsparring partner before he\ltests her.$"
+
+HoennSeek_Text_JournalFlanneryGrandpaFoundText::
+	.string "I sparred with FLANNERY three days\nrunning, watched her beat her\lgrandfather BLAISE, then beat him\lmyself. He gave me TM118 and\la CHARCOAL.$"
+
+HoennSeek_Text_JournalFlanneryGrandpaStep1::
+	.string "FLANNERY wants a spar a day for\nthree days while her grandfather\lBLAISE watches. Spars\lwon: {STR_VAR_1}.$"
+
+HoennSeek_Text_JournalFlanneryGrandpaStep2::
+	.string "Three spars with FLANNERY done.\nBLAISE wants to see me by the\lGYM's entrance.$"
+
+HoennSeek_Text_JournalSecondEggHint::
+	.string "Another egg?$"
+
+HoennSeek_Text_JournalSecondEggTitle::
+	.string "A second egg$"
+
+HoennSeek_Text_JournalSecondEggRumor::
+	.string "The old woman by LAVARIDGE's hot\nsprings says her POKéMON laid\lanother egg.$"
+
+HoennSeek_Text_JournalSecondEggFoundText::
+	.string "The hot spring woman gave me a\nsecond egg, a HAPPINY, with an\lOVAL STONE and a DESTINY KNOT.$"
+
+HoennSeek_Text_JournalSecondEggStep1::
+	.string "The hot spring woman in LAVARIDGE\nwill have another egg for\lme tomorrow.$"
+
+HoennSeek_Text_JournalSpoinkPearlHint::
+	.string "A lost pearl?$"
+
+HoennSeek_Text_JournalSpoinkPearlTitle::
+	.string "SPOINK's pearl$"
+
+HoennSeek_Text_JournalSpoinkPearlRumor::
+	.string "A SPOINK on JAGGED PASS lost its\npearl and can barely bounce.\lSomething in LAVARIDGE's hot\lspring has it.$"
+
+HoennSeek_Text_JournalSpoinkPearlFoundText::
+	.string "I won the SPOINK's pearl back from\nthe GRUMPIG in LAVARIDGE's hot\lspring. The SPOINK gave me a SHELL\lBELL and moved into the spring.$"
+
+HoennSeek_Text_JournalSpoinkPearlStep1::
+	.string "A SPOINK on JAGGED PASS lost its\npearl. A GRUMPIG is soaking in\lLAVARIDGE's hot spring with it.$"
+
+HoennSeek_Text_JournalSpoinkPearlStep2::
+	.string "I have the pearl. The SPOINK is\nwaiting on JAGGED PASS.$"
+
+HoennSeek_Text_JournalLavaCookiesHint::
+	.string "No more cookies?$"
+
+HoennSeek_Text_JournalLavaCookiesTitle::
+	.string "The cookie stand$"
+
+HoennSeek_Text_JournalLavaCookiesRumor::
+	.string "MT. CHIMNEY's cookie stand has run\nout of flour, and she can't leave\lher stand to fetch more.$"
+
+HoennSeek_Text_JournalLavaCookiesFoundText::
+	.string "I brought MT. CHIMNEY's cookie\nlady flour from FALLARBOR's MART.\lShe gives me a box of LAVA COOKIES\levery week.$"
+
+HoennSeek_Text_JournalLavaCookiesWhen::
+	.string "Every week: a box of LAVA COOKIES\non MT. CHIMNEY.$"
+
+HoennSeek_Text_JournalLavaCookiesStep1::
+	.string "MT. CHIMNEY's cookie lady is out\nof flour. FALLARBOR's MART should\lhave some.$"
+
+HoennSeek_Text_JournalLavaCookiesStep2::
+	.string "I have the flour. The cookie lady\nis at the top of MT. CHIMNEY.$"
+

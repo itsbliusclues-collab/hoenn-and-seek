@@ -136,6 +136,8 @@ LATE_TRAINERS = [
     "TRAINER_PABLO_3",              # H45: VICTORIA
     "TRAINER_PABLO_4",              # H45: VIVI
     "TRAINER_PABLO_5",              # H45: VICKY
+    # 2.3 stories, Hoenn line H-9
+    "TRAINER_MIGUEL_2",             # H50: FLANNERY's grandfather, BLAISE
 ]
 
 def rd(p):

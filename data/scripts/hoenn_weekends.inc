@@ -423,7 +423,10 @@ HoennSeek_EventScript_Weekend_FLANNERY::
 	lock
 	faceplayer
 	setflag FLAG_HOENN_WEEKEND_MET_FLANNERY @ 2.3 P1: the journal's LEADER_FLANNERY row is found
+	call HoennSeek_EventScript_FlanneryWeekendGrandpa
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_Weekend_FLANNERY_Rematch
 	msgbox HoennSeek_Text_Weekend_FLANNERY, MSGBOX_DEFAULT
+HoennSeek_EventScript_Weekend_FLANNERY_Rematch:
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchFlannery
 	closemessage
 	release
