@@ -95,10 +95,25 @@ static u32 Weekday(bool32 byNight)
     return day < HOENN_WEEKDAY_COUNT ? day : HOENN_SUNDAY;
 }
 
+// GOLDENROD's market doesn't set up while ROCKET holds the RADIO TOWER
+// (VAR_GOLDENROD_CITY_STATE 6-9): a stall full of snacks beside the
+// takeover made no sense (polish playthrough, Dec 14).
+static bool32 CalledOff(u32 festival)
+{
+    u16 state;
+
+    if (festival != HOENN_FESTIVAL_MARKET)
+        return FALSE;
+    state = VarGet(VAR_GOLDENROD_CITY_STATE);
+    return state >= 6 && state < 10;
+}
+
 static bool32 IsOnNow(u32 festival)
 {
     const struct HoennFestival *f = &sFestivals[festival];
 
+    if (CalledOff(festival))
+        return FALSE;
     return (f->days & DAY(Weekday(f->byNight))) && (f->times & TIMES(GetTimeOfDay()));
 }
 
@@ -108,6 +123,8 @@ static bool32 IsToday(u32 festival)
 {
     const struct HoennFestival *f = &sFestivals[festival];
 
+    if (CalledOff(festival))
+        return FALSE;
     return (f->days & DAY(Weekday(FALSE))) || (f->byNight && IsOnNow(festival));
 }
 
