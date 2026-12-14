@@ -5656,6 +5656,8 @@ HoennSeek_EventScript_TrailKoffing::
 HoennSeek_EventScript_KoffingBeachEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
+	applymovement LOCALID_HOENN_KOFFING_BEACH, HoennSeek_Movement_KoffingFloatOffNorth
+	waitmovement 0
 	removeobject LOCALID_HOENN_KOFFING_BEACH
 	setflag FLAG_HOENN_HIDE_KOFFING_BEACH
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_BEACH
@@ -5667,6 +5669,8 @@ HoennSeek_EventScript_KoffingBeachEnd::
 HoennSeek_EventScript_KoffingMountainEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
+	applymovement LOCALID_HOENN_KOFFING_MOUNTAIN, HoennSeek_Movement_KoffingIntoCave
+	waitmovement 0
 	removeobject LOCALID_HOENN_KOFFING_MOUNTAIN
 	setflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_MOUNTAIN
@@ -5678,6 +5682,8 @@ HoennSeek_EventScript_KoffingMountainEnd::
 HoennSeek_EventScript_KoffingCaveEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
+	applymovement LOCALID_HOENN_KOFFING_CAVE, HoennSeek_Movement_KoffingUpLedge
+	waitmovement 0
 	removeobject LOCALID_HOENN_KOFFING_CAVE
 	setflag FLAG_HOENN_HIDE_KOFFING_CAVE
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_CAVE
@@ -5686,6 +5692,25 @@ HoennSeek_EventScript_KoffingCaveEnd::
 	msgbox HoennSeek_Text_KoffingToLedge, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Polish playthrough (Dec 14, Aidan: sprites leave, they don't vanish): each
+@ KOFFING now floats where its line says it went before it's removed: off the
+@ BEACH's north edge, into the MOUNTAIN's cave mouth behind the rock, up onto
+@ the CAVE's ledge (where the lair KOFFING then appears).
+HoennSeek_Movement_KoffingFloatOffNorth:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+HoennSeek_Movement_KoffingIntoCave:
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+HoennSeek_Movement_KoffingUpLedge:
+	walk_slow_up
+	step_end
 
 @ A piece drops where the KOFFING stopped: the cry, then the count.
 HoennSeek_EventScript_KoffingPiece:

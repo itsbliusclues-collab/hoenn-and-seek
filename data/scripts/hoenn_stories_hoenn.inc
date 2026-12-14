@@ -526,10 +526,13 @@ HoennSeek_EventScript_LostResearcher::
 	msgbox HoennSeek_Text_ResearcherFollow, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_HOENN_RESEARCHER_FOLLOWING
-	fadeoutbgm 0
+	@ Polish playthrough (Dec 14): he used to blink out where he stood. NPC
+	@ followers are off in this save layout, so he falls in behind you
+	@ under a short fade, and is back beside you at the north exit.
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_LOST_RESEARCHER
 	setflag FLAG_HOENN_HIDE_RESEARCHER
-	fadeinbgm 0
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 HoennSeek_EventScript_ResearcherStay:
