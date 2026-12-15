@@ -9,9 +9,14 @@
   "map_never: species one map's pets may not be (2.2.1, Brock: AzaleaTown_hns shows no SLOWPOKE until Team Rocket leaves the well; HnS's own Slowpoke objects handle that).",
   "never: species no pet may be (one-of-a-kind event Pokémon, starters, legendaries); the generator also refuses anything in data/hoenn/distribution.json's one_of_a_kind.",
   "regions: johto_kanto (2.1-28) and hoenn (2.1-29).",
-  "hoenn: Hoenn's own owners (Emerald graphics), local_ok, room_species and fallback replace the top-level ones on Hoenn maps; its pairs are merged over towns.pairs. Rooms that already show one of Emerald's own Pokémon sprites (Zigzagoon, Wingull, Skitty, Azurill, Kecleon...) count as having a Pokémon."
+  "hoenn: Hoenn's own owners (Emerald graphics), local_ok, room_species and fallback replace the top-level ones on Hoenn maps; its pairs are merged over towns.pairs. Rooms that already show one of Emerald's own Pokémon sprites (Zigzagoon, Wingull, Skitty, Azurill, Kecleon...) count as having a Pokémon.",
+  "temperament (Dec 15 2026, Aidan): how an indoor pet moves. active: wanders 1-2 tiles inside a box whose every walkable tile passes the pet rules (else jogs in place); sleepy: faces one way and never moves; any other species is calm (walks in place or looks around). Town pets keep 2.1.1's movement."
  ],
  "regions": ["johto_kanto", "hoenn"],
+ "temperament": {
+  "active": ["PIKACHU", "PICHU", "PLUSLE", "MINUN", "ELECTRIKE", "ZIGZAGOON", "LINOONE", "FURRET", "SENTRET", "RATTATA", "MEOWTH", "SKITTY", "POOCHYENA", "GROWLITHE", "VULPIX", "EEVEE", "AIPOM", "MANKEY", "MACHOP", "TYROGUE", "MAKUHITA", "MARILL", "AZURILL", "JIGGLYPUFF", "TOGEPI", "SNUBBULL", "SMOOCHUM", "PONYTA", "SMEARGLE", "SPOINK", "CLEFAIRY", "CLEFFA", "IGGLYBUFF", "TEDDIURSA", "HOUNDOUR", "WHISMUR", "ELECTABUZZ", "POLIWAG"],
+  "sleepy": ["SLOWPOKE", "SLOWBRO", "SNORLAX", "MUNCHLAX", "SHUCKLE", "NUMEL", "DROWZEE", "HOOTHOOT", "NOCTOWL", "UMBREON", "ABRA", "NOSEPASS", "SEEDOT", "VOLTORB", "CORSOLA", "DITTO", "LICKITUNG", "SWINUB", "SLAKOTH", "WOBBUFFET", "SUDOWOODO", "LOTAD"]
+ },
  "owners": {
   "OBJ_EVENT_GFX_YOUNGSTER_HNS": ["RATTATA", "SENTRET", "PIDGEY"],
   "OBJ_EVENT_GFX_LITTLE_BOY_HNS": ["PICHU", "HOPPIP", "MARILL"],

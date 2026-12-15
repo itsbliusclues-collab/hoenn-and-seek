@@ -1530,6 +1530,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Lines labeled "NAME:" (BROCK, PROF. BIRCH, KESSLER…) show the card and no label in the text.
 
 ## Playtest fixes (Dec 15, Aidan)
+- [ ] House Pokémon by temperament: in a few houses and POKéMON CENTERS, the active ones (PIKACHU, GROWLITHE, ZIGZAGOON, MACHOP...) wander a few tiles but never stand on a door mat, in front of a PC, shelf or person you talk to, or in the only aisle; calm ones look around; SLOWPOKE, SHUCKLE and other sleepy ones never move. Talking to a wandering one still plays its cry and lines.
 - [ ] SILVER's card reads ??? in NEW BARK and ELM's lab until the police scene names him, then his name (also a name you typed yourself).
 - [ ] PROF. ELM's and PROF. OAK's card stays the same on every line: the lab intro, the phone, VIOLET, ROUTE 30, GOLDENROD, BLACKTHORN, VIRIDIAN. ELM once showed a SILVER card in Aidan's game, which wasn't reproduced here: note the place if it happens again.
 - [ ] ECRUTEAK's theater: the ROCKET and the KIMONO GIRLS have no card, and their "ROCKET:" / "KIMONO GIRL:" labels stay in the text. Other role labels (NURSE, MC, GRUNT…) behave the same.
