@@ -61,6 +61,11 @@ static void LoadMapNamePopUpWindowBg(void);
 
 // EWRAM
 EWRAM_DATA u8 gPopupTaskId = 0;
+#if IS_HNS
+// Hoenn & Seek: when set, the next pop-up shows this text instead of the map's
+// name (SPEED UP's L switch, src/hoenn_speedup.c). Cleared once it's printed.
+EWRAM_DATA const u8 *gHoennPopUpText = NULL;
+#endif
 
 // .rodata
 static const u8 sMapPopUp_Table[][960] =
@@ -662,6 +667,9 @@ static void Task_MapNamePopUpWindow(u8 taskId)
 
 void HideMapNamePopUpWindow(void)
 {
+#if IS_HNS
+    gHoennPopUpText = NULL; // a SPEED UP note that hasn't shown yet is dropped too
+#endif
     if (FuncIsActiveTask(Task_MapNamePopUpWindow))
     {
     #ifdef UBFIX
@@ -732,6 +740,14 @@ static void ShowMapNamePopUpWindow(void)
         }
         StringCopy(withoutPrefixPtr, mapDisplayHeaderSource);
     }
+#if IS_HNS
+    else if (gHoennPopUpText != NULL)
+    {
+        withoutPrefixPtr = &(mapDisplayHeader[6]);
+        StringCopy(withoutPrefixPtr, gHoennPopUpText);
+        gHoennPopUpText = NULL;
+    }
+#endif
     else
     {
         withoutPrefixPtr = &(mapDisplayHeader[6]);

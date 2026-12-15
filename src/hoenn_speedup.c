@@ -7,13 +7,21 @@
 // interrupt, so they keep their pace, and play time (PlayTimeCounter_Update) still
 // counts real frames.
 //
-// Only extra passes that fit before the next VBlank run: the longest pass of
-// recent frames (in scanlines, forgotten a line every 2 frames) is the estimate,
-// and another pass starts only if that many (plus a margin) are left before line
-// 160. A pass can still run long now and then (in a busy city at night a pass
-// takes 75-145 of a frame's 228 lines): that frame is then shown twice, like a
-// lag frame, and the estimate grows. A busy frame just gets fewer passes, so the
-// speed caps out: about x2.4 at x3 on an open route, about x1.3 in GOLDENROD at night.
+// Only extra passes that fit before the next VBlank run. The estimate is a
+// running average of recent passes (in scanlines) plus a quarter; another pass
+// starts only if that many (plus a small margin) are left before line 160.
+// Dec 15 (Aidan: "inconsistent, doesn't work in towns"): the estimate used to be
+// the longest pass of recent frames, and the longest pass is the one that spawns
+// objects coming into view (up to ~115 lines in GOLDENROD, against an average of
+// ~55), so busy towns got about x1.4 at both x2 and x3. And a pass that ran past
+// VBlank left the rest of that frame unused (WaitForVBlank waited for the next
+// one). Now a long pass just runs into the next frame, which starts at once
+// (HoennSpeedUpVBlankAlreadyPassed, src/main.c): that VBlank shows the last
+// finished pass, as at any lag frame, and nothing is thrown away. Measured
+// walking 90 frames (OFF / x2 / x3): Route 29 6 / 11 / 16 tiles, GOLDENROD
+// 6 / 11 / 14 (was 6 / 8 / 8); a wild battle's intro 424 / 216 / 152 frames.
+// Sound effects, cries and fanfares still play at normal speed, so anything that
+// waits for one (level-up jingles, cries in battle) doesn't get faster.
 //
 // Extra passes see no new key presses (newKeys and the repeat keys are cleared),
 // so a press is handled once; held keys stay held. While an extra pass runs,
@@ -27,13 +35,15 @@
 //
 // The setting is gSaveBlock2Ptr->optionsGameSpeed (0 off, 1 = x2, 2 = x3) and
 // optionsGameSpeedPaused, both in SaveBlock2's spare option bits, so older saves
-// read OFF. L in the field switches a set speed off and on (not in L=A mode).
+// read OFF. L in the field switches a set speed off and on (not in L=A mode),
+// and the map-name pop-up says SPEED UP OFF / x2 / x3 (gHoennPopUpText).
 
 #include "global.h"
 #include "main.h"
 #include "event_data.h"
 #include "gba/io_reg.h"
 #include "link.h"
+#include "map_name_popup.h"
 #include "overworld.h"
 #include "sound.h"
 #include "trainer_hill.h"
@@ -44,14 +54,20 @@
 
 #define LINES_PER_FRAME 228
 #define VBLANK_LINE     160
-#define SPEEDUP_MARGIN  16 // scanlines left over after the longest pass
-#define SPEEDUP_DECAY   2  // the remembered longest pass shrinks a scanline every this many frames
+#define SPEEDUP_MARGIN  8 // scanlines left over after the estimated pass
 
 EWRAM_DATA bool8 gHoennSpeedUpPass = FALSE;
 
 static EWRAM_DATA u32 sFrameVBlank = 0;
 static EWRAM_DATA u8 sFirstPassStart = 0;
-static EWRAM_DATA u8 sLongestPass = 0; // scanlines, the longest pass of recent frames
+static EWRAM_DATA bool8 sSpedUpFrame = FALSE; // this frame runs with SPEED UP on
+static EWRAM_DATA u16 sAveragePass8 = 0; // scanlines x 8, the running average of recent passes
+
+static const u8 sText_SpeedUpOff[] = _("SPEED UP OFF");
+static const u8 sText_SpeedUpX2[] = _("SPEED UP x2");
+static const u8 sText_SpeedUpX3[] = _("SPEED UP x3");
+
+extern const u8 *gHoennPopUpText; // src/map_name_popup.c
 
 bool32 HoennCreditsRolling(void); // src/credits_hns.c
 bool32 HoennIntroRunning(void); // src/intro_hns.c
@@ -98,28 +114,43 @@ void HoennSpeedUpFrameStart(void)
     sFirstPassStart = REG_VCOUNT;
 }
 
+// Folds one pass's length (scanlines) into the running average.
+static void NotePass(u32 lines)
+{
+    s32 avg = sAveragePass8;
+
+    if (lines > 255)
+        lines = 255;
+    avg += ((s32)(lines * 8) - avg) / 4;
+    sAveragePass8 = avg;
+}
+
+// How long a pass has taken lately (scanlines): the running average plus a quarter.
+static u32 PassEstimate(void)
+{
+    u32 avg = (sAveragePass8 + 7) / 8;
+    return avg + avg / 4;
+}
+
 // src/main.c, right after the frame's first callback pass: the extra passes.
 void HoennSpeedUpExtraPasses(void (*callbacks)(void))
 {
     u32 passes = SpeedUpPasses();
-    u32 measured, estimate, pass, start, lines;
+    u32 pass, start;
 
+    sSpedUpFrame = (passes > 1);
     if (passes <= 1)
     {
-        sLongestPass = 0;
+        sAveragePass8 = 0;
         return;
     }
     if (gMain.vblankCounter1 != sFrameVBlank)
         return; // the first pass already ran into the next frame
-    // A pass that crosses a tile (the camera draws a new row of the map) costs
-    // more than the ones before it, so the estimate is the longest pass of recent
-    // frames, forgotten slowly.
-    measured = LinesBetween(sFirstPassStart, REG_VCOUNT);
+    NotePass(LinesBetween(sFirstPassStart, REG_VCOUNT));
     for (pass = 1; pass < passes; pass++)
     {
-        estimate = measured > sLongestPass ? measured : sLongestPass;
         start = REG_VCOUNT;
-        if (LinesToVBlank(start) < estimate + SPEEDUP_MARGIN)
+        if (LinesToVBlank(start) < PassEstimate() + SPEEDUP_MARGIN)
             break;
         gMain.newKeys = 0;
         gMain.newKeysRaw = 0;
@@ -129,21 +160,22 @@ void HoennSpeedUpExtraPasses(void (*callbacks)(void))
         gHoennSpeedUpPass = FALSE;
         if (gMain.vblankCounter1 != sFrameVBlank)
         {
-            // It ran into the next frame (one frame shown twice): it took longer than
-            // the time that was left, so remember that.
-            lines = LinesToVBlank(start) + SPEEDUP_MARGIN;
-            if (lines > measured)
-                measured = lines;
+            // It ran past VBlank: the screen showed the last finished pass, and
+            // the next frame starts right away (HoennSpeedUpVBlankAlreadyPassed).
+            NotePass(LinesToVBlank(start) + LinesBetween(VBLANK_LINE, REG_VCOUNT));
             break;
         }
-        lines = LinesBetween(start, REG_VCOUNT);
-        if (lines > measured)
-            measured = lines;
+        NotePass(LinesBetween(start, REG_VCOUNT));
     }
-    if (measured > sLongestPass)
-        sLongestPass = measured;
-    else if ((sFrameVBlank % SPEEDUP_DECAY) == 0 && sLongestPass != 0)
-        sLongestPass--;
+}
+
+// src/main.c, instead of waiting for VBlank: TRUE when this frame ran sped up and
+// its passes already ran past a VBlank (the interrupt has run, so the display was
+// updated). Waiting for the next VBlank would leave a whole frame unused, which is
+// what made busy towns crawl; the next frame starts at once instead.
+bool32 HoennSpeedUpVBlankAlreadyPassed(void)
+{
+    return sSpedUpFrame && gMain.vblankCounter1 != sFrameVBlank;
 }
 
 // src/overworld.c (DoCB1_Overworld), while the player can move: L switches a set
@@ -156,4 +188,11 @@ void HoennSpeedUpFieldInput(u16 newKeys)
         return;
     gSaveBlock2Ptr->optionsGameSpeedPaused ^= 1;
     PlaySE(gSaveBlock2Ptr->optionsGameSpeedPaused ? SE_SELECT : SE_PIN);
+    // Say so on screen too, in the map-name pop-up: a click alone was easy to miss,
+    // and a stray L press looked like SPEED UP had stopped working.
+    if (gSaveBlock2Ptr->optionsGameSpeedPaused)
+        gHoennPopUpText = sText_SpeedUpOff;
+    else
+        gHoennPopUpText = gSaveBlock2Ptr->optionsGameSpeed == 1 ? sText_SpeedUpX2 : sText_SpeedUpX3;
+    ShowMapNamePopup();
 }

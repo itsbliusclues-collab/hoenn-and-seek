@@ -368,6 +368,7 @@ struct SpriteFrameImage;
 extern bool8 gHoennSpeedUpPass; // TRUE during an extra callback pass
 void HoennSpeedUpFrameStart(void);
 void HoennSpeedUpExtraPasses(void (*callbacks)(void));
+bool32 HoennSpeedUpVBlankAlreadyPassed(void);
 void HoennSpeedUpFieldInput(u16 newKeys);
 bool32 HoennSpeedUpReplaceSpriteCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images);
 
