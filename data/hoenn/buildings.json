@@ -1162,9 +1162,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
-          "x": 3,
-          "y": 7,
-          "facing": "up",
+          "x": 2,
+          "y": 5,
+          "facing": "right",
           "text": [
             "I come here after the dance at the theater.",
             "On FRIDAY nights the KIMONO GIRLS dance outside, and half the town ends up in here after."
@@ -1173,9 +1173,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
-          "x": 10,
-          "y": 7,
-          "facing": "up",
+          "x": 12,
+          "y": 6,
+          "facing": "left",
           "text": [
             "My grandmother says the old trees in ILEX FOREST remember everyone who's ever walked under them."
           ],
@@ -1199,9 +1199,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
-          "x": 5,
-          "y": 5,
-          "facing": "up",
+          "x": 6,
+          "y": 4,
+          "facing": "left",
           "text": [
             "I've poured tea in this house for sixty years.",
             "When I was a girl, the BURNED TOWER still had its roof. The whole sky was full of bells."
@@ -1234,8 +1234,8 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
-          "x": 9,
-          "y": 5,
+          "x": 8,
+          "y": 8,
           "facing": "up",
           "text": "I drew a GENGAR instead of the character for ghost. Teacher said it was close enough."
         },
@@ -1270,9 +1270,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_MAN_2_HNS",
-          "x": 7,
-          "y": 6,
-          "facing": "up",
+          "x": 5,
+          "y": 4,
+          "facing": "right",
           "text": [
             "Every paper lantern on the dance night comes from this room.",
             "Bamboo, rice paper, and patience. Mostly patience."
@@ -1282,15 +1282,15 @@
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WORKER_F_HNS",
           "x": 9,
-          "y": 5,
+          "y": 4,
           "facing": "left",
           "text": "I fold forty lanterns a week. My fingers dream about folding."
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
-          "x": 9,
-          "y": 7,
+          "x": 2,
+          "y": 6,
           "facing": "up",
           "text": "We hang the lanterns outside the theater for the dance.",
           "hints": [

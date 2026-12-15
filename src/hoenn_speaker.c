@@ -30,8 +30,22 @@
 // A scene where someone else speaks while a named character is the speaker
 // can set the card itself (`setspeaker`), or end the auto card with
 // `callnative HoennSeek_NoAutoSpeaker`.
+//
+// Dec 15 (Aidan's playtest):
+//   * One person, one card. Scripts spell some names several ways ("ELM:",
+//     "PROF.ELM:", the sprite's "PROF. ELM"); sAliases folds them into one.
+//   * The rival's card is "???" until you tell OFFICER JENNY his name in
+//     ELM's lab, then the name you gave him (RivalCard), never a fixed
+//     "SILVER".
+//   * A label holds until someone else speaks: after "ELM: …" ELM's next
+//     lines in the same script keep his card (sLabelSpeaker), until a scene
+//     moves someone, a new label starts, or the script ends.
+//   * Labels that name a role, not a person ("ROCKET:", "KIMONO GIRL:",
+//     "PROJECT: M"), never become a card: the label stays in the text, as
+//     HnS wrote it (sRoleLabels).
 
 #include "global.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_message_box.h"
 #include "field_name_box.h"
@@ -41,6 +55,7 @@
 #include "text.h"
 #include "constants/characters.h"
 #include "constants/event_objects.h"
+#include "constants/vars.h"
 
 void HoennSeek_NoAutoSpeaker(struct ScriptContext *ctx);
 
@@ -50,6 +65,7 @@ static EWRAM_DATA u16 sSpeakerGfx = 0;
 static EWRAM_DATA const u8 *sAutoName = NULL; // the card this file set, if any
 static EWRAM_DATA bool8 sPendingIsObject = FALSE;
 static EWRAM_DATA bool8 sFromSign = FALSE;   // the script came from a sign, TV, PC…
+static EWRAM_DATA const u8 *sLabelSpeaker = NULL; // the last "NAME: " label's card, while it holds
 #define LABEL_MAX 16
 static EWRAM_DATA u8 sLabelName[LABEL_MAX + 1] = {0};
 
@@ -223,6 +239,113 @@ static const struct NamedSprite sNamedSprites[] =
     { OBJ_EVENT_GFX_DAN, sName_Dan },
 };
 
+// ---------------------------------------------------------------- one card per person
+
+static const u8 sName_Unknown[] = _("???");
+static const u8 sName_Briney[] = _("MR. BRINEY");
+static const u8 sName_Cozmo[] = _("COZMO");
+static const u8 sName_Baoba[] = _("BAOBA");
+
+// The rival's card. HnS gives him the name "SILVER" from the start, but you
+// only learn it when OFFICER JENNY asks you in ELM's lab (the police scene
+// moves VAR_NEWBARKTOWN_LABSTATE from 4 to 5 right after NameRival). Before
+// that he is "???", like his trainer name in battle; after it, whatever you
+// named him.
+static const u8 *RivalCard(void)
+{
+    if (VarGet(VAR_NEWBARKTOWN_LABSTATE) < 5)
+        return sName_Unknown;
+    return GetExpandedPlaceholder(PLACEHOLDER_ID_RIVAL);
+}
+
+struct NameAlias
+{
+    const u8 *spelling;
+    const u8 *card;
+};
+
+// Other spellings of a name in the scripts, and the card each one shows.
+// The cards match sNamedSprites, so a person reads the same whether the
+// card came from their sprite, a label or a phone call.
+static const struct NameAlias sAliases[] =
+{
+    { COMPOUND_STRING("ELM"), sName_Elm },
+    { COMPOUND_STRING("PROF.ELM"), sName_Elm },
+    { COMPOUND_STRING("OAK"), sName_Oak },
+    { COMPOUND_STRING("PROF.OAK"), sName_Oak },
+    { COMPOUND_STRING("BIRCH"), sName_Birch },
+    { COMPOUND_STRING("SILVER"), sName_Silver },
+    { COMPOUND_STRING("SURGE"), sName_Surge },
+    { COMPOUND_STRING("MR.FUJI"), sName_Fuji },
+    { COMPOUND_STRING("OFFICER JENNY"), sName_Jenny },
+    { COMPOUND_STRING("BRINEY"), sName_Briney },
+    { COMPOUND_STRING("PROF. COZMO"), sName_Cozmo },
+    { COMPOUND_STRING("WARDEN BAOBA"), sName_Baoba },
+};
+
+// "NAME: " labels that are a role or a heading, not someone's name. They
+// stay in the text and never become a card (Aidan, Dec 15: "a grunt has no
+// name tag"). Signs, TVs and PCs keep every label anyway (LabelsAllowed).
+static const u8 *const sRoleLabels[] =
+{
+    // people with no name
+    COMPOUND_STRING("ROCKET"), COMPOUND_STRING("GRUNT"), COMPOUND_STRING("KIMONO GIRL"),
+    COMPOUND_STRING("MC"), COMPOUND_STRING("FANS"), COMPOUND_STRING("BIG SIS"),
+    COMPOUND_STRING("BIG BRO"), COMPOUND_STRING("REFEREE"), COMPOUND_STRING("INTERVIEWER"),
+    COMPOUND_STRING("MANAGER"), COMPOUND_STRING("CLERK"), COMPOUND_STRING("GUIDE"),
+    COMPOUND_STRING("UNCLE"), COMPOUND_STRING("BEAUTY"), COMPOUND_STRING("FOREMAN"),
+    COMPOUND_STRING("DIRECTOR"), COMPOUND_STRING("RUNNER"), COMPOUND_STRING("REPORTER"),
+    COMPOUND_STRING("OLD MAN"), COMPOUND_STRING("NURSE"), COMPOUND_STRING("MOTHER"),
+    COMPOUND_STRING("CARETAKER"), COMPOUND_STRING("BOY"), COMPOUND_STRING("GIRL"),
+    COMPOUND_STRING("BIKER"), COMPOUND_STRING("ANNOUNCER"), COMPOUND_STRING("SCIENTIST"),
+    COMPOUND_STRING("SAILOR"), COMPOUND_STRING("MAN"), COMPOUND_STRING("CAPTAIN"),
+    COMPOUND_STRING("ATTENDANT"), COMPOUND_STRING("GENTLEMAN"), COMPOUND_STRING("SECRETARY"),
+    COMPOUND_STRING("LINGUIST"), COMPOUND_STRING("ELDER"), COMPOUND_STRING("JUDGE"),
+    COMPOUND_STRING("PRESIDENT"), COMPOUND_STRING("CHAIRMAN"), COMPOUND_STRING("GURU"),
+    COMPOUND_STRING("VERMILION"), COMPOUND_STRING("SLATEPORT"),
+    // headings, not speakers
+    COMPOUND_STRING("PROJECT"), COMPOUND_STRING("PASS"), COMPOUND_STRING("RIGHT"),
+    COMPOUND_STRING("RADIO"), COMPOUND_STRING("LEADERS"), COMPOUND_STRING("ROOFTOP"),
+    COMPOUND_STRING("BATTLE TENT"),
+};
+
+// The card for a name, whichever way it was spelled.
+static const u8 *CardFor(const u8 *name)
+{
+    u32 i;
+
+    if (name == NULL)
+        return NULL;
+    for (i = 0; i < ARRAY_COUNT(sAliases); i++)
+    {
+        if (StringCompare(name, sAliases[i].spelling) == 0)
+        {
+            name = sAliases[i].card;
+            break;
+        }
+    }
+    if (name == sName_Silver)
+        return RivalCard();
+    return name;
+}
+
+static bool32 IsRoleLabel(const u8 *label)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRoleLabels); i++)
+    {
+        if (StringCompare(label, sRoleLabels[i]) == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 SameCard(const u8 *a, const u8 *b)
+{
+    return StringCompare(CardFor(a), CardFor(b)) == 0;
+}
+
 static const u8 *NameOfSprite(u32 stored)
 {
     u32 i, graphicsId;
@@ -233,7 +356,7 @@ static const u8 *NameOfSprite(u32 stored)
     for (i = 0; i < ARRAY_COUNT(sNamedSprites); i++)
     {
         if (sNamedSprites[i].graphicsId == graphicsId)
-            return sNamedSprites[i].name;
+            return CardFor(sNamedSprites[i].name);
     }
     return NULL;
 }
@@ -289,6 +412,7 @@ void HoennSpeakerSetPending(u32 objectEventId, const u8 *script)
 void HoennSpeakerTakePending(void)
 {
     sSpeakerGfx = sPendingGfx;
+    sLabelSpeaker = NULL;
     sFromSign = !sPendingIsObject;
     sPendingGfx = 0;
     sPendingIsObject = FALSE;
@@ -298,6 +422,7 @@ void HoennSpeakerTakePending(void)
 void HoennSpeakerOnScriptSetup(void)
 {
     sSpeakerGfx = 0;
+    sLabelSpeaker = NULL;
     sFromSign = FALSE;
 }
 
@@ -305,6 +430,7 @@ void HoennSpeakerOnScriptSetup(void)
 void HoennSpeakerNoteObject(u32 objectEventId)
 {
     sSpeakerGfx = SpriteOfObject(objectEventId);
+    sLabelSpeaker = NULL;
 }
 
 // applymovement: the object a scene moves is the one about to talk. The
@@ -322,11 +448,13 @@ void HoennSpeakerNoteLocalId(u32 localId)
     if (IS_OW_MON_OBJ(&gObjectEvents[objectEventId]))
         return;
     sSpeakerGfx = SpriteOfObject(objectEventId);
+    sLabelSpeaker = NULL; // someone else is about to talk
 }
 
 void HoennSeek_NoAutoSpeaker(struct ScriptContext *ctx)
 {
     sSpeakerGfx = 0;
+    sLabelSpeaker = NULL;
     if (gSpeakerName != NULL && gSpeakerName == sAutoName)
         gSpeakerName = NULL;
 }
@@ -405,7 +533,13 @@ void HoennAutoSpeaker(const u8 *str)
     if (gSpeakerName != NULL && gSpeakerName != sAutoName)
         return;
 
-    name = ScriptContext_IsEnabled() ? NameOfSprite(sSpeakerGfx) : NULL;
+    name = NULL;
+    if (ScriptContext_IsEnabled())
+    {
+        name = NameOfSprite(sSpeakerGfx);
+        if (name == NULL)
+            name = sLabelSpeaker; // "ELM: …" earlier in this script, still talking
+    }
     if (name != NULL && str != NULL && IsSpeech(str, name))
         gSpeakerName = name;
     else
@@ -436,9 +570,21 @@ static bool32 LabelsAllowed(void)
     return !sFromSign && !gMsgIsSignPost && ScriptContext_IsEnabled();
 }
 
+// Reads a "NAME: " label of length len at str into sLabelName. Returns its
+// card (the alias's, the rival's), or NULL for a role label.
+static const u8 *LabelCard(const u8 *str, u32 len)
+{
+    memcpy(sLabelName, str, len);
+    sLabelName[len] = EOS;
+    if (IsRoleLabel(sLabelName))
+        return NULL;
+    return CardFor(sLabelName);
+}
+
 void HoennLabelSpeaker(u8 *text)
 {
     u8 *start = text;
+    const u8 *card;
     u32 i;
 
     if (!LabelsAllowed())
@@ -449,18 +595,29 @@ void HoennLabelSpeaker(u8 *text)
     if (i == 0)
         return;
 
+    card = LabelCard(start, i);
+    if (card == NULL)
+    {
+        // "ROCKET: …": a role, so no card and the label stays. Whoever spoke
+        // before has stopped.
+        sLabelSpeaker = NULL;
+        if (gSpeakerName != NULL && gSpeakerName == sAutoName)
+            gSpeakerName = sAutoName = NULL;
+        return;
+    }
+
     // A card the script set itself wins over a different label.
     if (gSpeakerName != NULL && gSpeakerName != sAutoName)
     {
-        if (StringLength(gSpeakerName) != i || !StartsWith(start, gSpeakerName))
+        if (!SameCard(gSpeakerName, card))
             return;
     }
     else
     {
-        memcpy(sLabelName, start, i);
-        sLabelName[i] = EOS;
-        gSpeakerName = sLabelName;
+        gSpeakerName = card;
         sAutoName = gSpeakerName;
+        sLabelSpeaker = card;
+        sSpeakerGfx = 0;
     }
     // Take "NAME: " off the text.
     memmove(start, start + i + 2, StringLength(start + i + 2) + 1);
@@ -468,11 +625,12 @@ void HoennLabelSpeaker(u8 *text)
 
 // The field message printer cleared the box for a new page (text.c). A page
 // that opens with "NAME: " ("…\pMAY: Hi!") switches the card to that name and
-// skips the label; a page of narration (IsSpeech) drops a card this file
-// set. Other pages keep theirs.
+// skips the label (a role label drops the card and stays in the text); a page
+// of narration (IsSpeech) drops a card this file set. Other pages keep theirs.
 void HoennSpeakerNewPage(struct TextPrinter *printer)
 {
     const u8 *page = printer->printerTemplate.currentChar;
+    const u8 *card;
     u32 i;
 
     if (printer->printerTemplate.windowId != 0 || IsFieldMessageBoxHidden() || !LabelsAllowed())
@@ -485,13 +643,24 @@ void HoennSpeakerNewPage(struct TextPrinter *printer)
     i = LabelLength(page);
     if (i != 0)
     {
-        if (gSpeakerName == NULL || StringLength(gSpeakerName) != i || !StartsWith(page, gSpeakerName))
+        card = LabelCard(page, i);
+        if (card == NULL)
         {
-            memcpy(sLabelName, page, i);
-            sLabelName[i] = EOS;
-            TrySpawnAndShowNamebox(sLabelName, NAME_BOX_BASE_TILE_NUM);
+            sLabelSpeaker = NULL;
+            if (gSpeakerName != NULL)
+            {
+                TrySpawnAndShowNamebox(NULL, NAME_BOX_BASE_TILE_NUM);
+                sAutoName = NULL;
+            }
+            return;
+        }
+        if (gSpeakerName == NULL || !SameCard(gSpeakerName, card))
+        {
+            TrySpawnAndShowNamebox(card, NAME_BOX_BASE_TILE_NUM);
             sAutoName = gSpeakerName;
         }
+        sLabelSpeaker = card;
+        sSpeakerGfx = 0;
         printer->printerTemplate.currentChar = page + i + 2;
         return;
     }

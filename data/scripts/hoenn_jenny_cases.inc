@@ -327,10 +327,10 @@ HoennSeek_Text_Jenny_TAILS_LeadWon::
 	.string "No way! I'm a disgrace!$"
 
 HoennSeek_Text_Jenny_TAILS_LeadAfter::
-	.string "Fine, fine! Take the tails! Tell\nthat OFFICER I'm done with ROCKET.\lI'm going home to my mom!$"
+	.string "Fine, fine! I'm done with ROCKET.\nI'll go turn myself in to that\lOFFICER, tails and all.$"
 
 HoennSeek_Text_Jenny_TAILS_Report::
-	.string "He handed himself in? And the\ntails came back with him. The\lSLOWPOKE won't miss them, but I'm\lglad they're off the market.\pHere. You're better at this than\nhalf my backup.$"
+	.string "He walked in and turned himself\nin, tails and all! The SLOWPOKE\lwon't miss them, but I'm glad\lthey're off the market.\pHere. You're better at this than\nhalf my backup.$"
 
 HoennSeek_Text_Jenny_TAILS_Move::
 	.string "The grunt talked. He said ROCKET\nis raising money all over JOHTO.\lSelling things that aren't what\lthey say.\pI'm off to OLIVINE next. It's a\nport, and money moves\lthrough ports.$"

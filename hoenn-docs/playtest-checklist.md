@@ -1528,3 +1528,11 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] In scenes with several people (JENNY's arrests, the GOLDENROD takeover, BRENDAN & MAY together), the card follows whoever speaks; a wrong card in such a scene is worth a note (map and line).
 - [ ] Narration ("KESSLER's desk drawer is open.", "Obtained…") and signs show no card.
 - [ ] Lines labeled "NAME:" (BROCK, PROF. BIRCH, KESSLER…) show the card and no label in the text.
+
+## Playtest fixes (Dec 15, Aidan)
+- [ ] SILVER's card reads ??? in NEW BARK and ELM's lab until the police scene names him, then his name (also a name you typed yourself).
+- [ ] PROF. ELM's and PROF. OAK's card stays the same on every line: the lab intro, the phone, VIOLET, ROUTE 30, GOLDENROD, BLACKTHORN, VIRIDIAN. ELM once showed a SILVER card in Aidan's game, which wasn't reproduced here: note the place if it happens again.
+- [ ] ECRUTEAK's theater: the ROCKET and the KIMONO GIRLS have no card, and their "ROCKET:" / "KIMONO GIRL:" labels stay in the text. Other role labels (NURSE, MC, GRUNT…) behave the same.
+- [ ] AZALEA's TAILS case: the grunt says he'll turn himself in, and JENNY's report says he did.
+- [ ] ECRUTEAK's tea house (1F and 2F), calligraphy school and lantern maker: nothing cut off, every cushion can be walked over, nobody stands in a doorway or in front of the stairs.
+- [ ] Return SHUCKIE to KIRK in CIANWOOD: the SHUCKLE appears beside the table at once, and is still there after leaving and coming back. Letting him keep it with you leaves the house empty.

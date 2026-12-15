@@ -45,8 +45,8 @@
     {
       "local_id": "LOCALID_ECRUTEAK_CITY_CALLIGRAPHY_SCHOOL_HOENN_2",
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
-      "x": 9,
-      "y": 5,
+      "x": 8,
+      "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,

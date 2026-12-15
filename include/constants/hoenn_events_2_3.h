@@ -842,4 +842,9 @@
 #define FLAG_HOENN_E4_OPEN_HOUSE_AWAY   (HOENN_23_HOENN_FLAGS + 0xAB) // the table's usual EXPERT (and his MEDITITE) is out while they sit there
 #define FLAG_HOENN_E4_OPEN_HOUSE_MET    (HOENN_23_HOENN_FLAGS + 0xAC) // you talked to one of them
 
+// KIRK's SHUCKIE (Dec 15, Aidan): HnS's VAR_SHUCKIE is 3 whether you returned
+// it or he let you keep it; giving it back now sets this value instead, and
+// the SHUCKLE then sits in his CIANWOOD house (data/scripts/hoenn_tweaks.inc).
+#define HOENN_SHUCKIE_HOME              4
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H
