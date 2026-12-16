@@ -279,6 +279,27 @@ def animated(movement, folder, xy):
             "MOVEMENT_TYPE_LOOK_AROUND"][k]
 
 
+# Dec 15 2026 (Aidan): house pets move by temperament. Active species wander a tile or two
+# (every tile they can reach passes the pet tile rules, see Placer.temper), calm ones walk
+# in place or look around, sleepy ones stay put. The lists are peoples_pokemon.json's
+# "temperament"; a species in neither is calm. Towns keep 2.1.1's animated() pets.
+WANDER_RANGES = ((2, 2), (2, 1), (1, 2), (1, 1))   # largest first; never 0 (0 = no limit)
+
+
+def temperament(cfg, species):
+    t = cfg.get("temperament", {})
+    if species in t.get("active", []):
+        return "active"
+    if species in t.get("sleepy", []):
+        return "sleepy"
+    return "calm"
+
+
+def calm_movement(face, folder, xy):
+    k = zlib.crc32(("%s:%d,%d" % (folder, xy[0], xy[1])).encode()) % 2
+    return ["MOVEMENT_TYPE_WALK_IN_PLACE_" + face, "MOVEMENT_TYPE_LOOK_AROUND"][k]
+
+
 def pet_object(species, xy, elev, flag, movement):
     return {
         "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_" + species,
@@ -398,6 +419,9 @@ class Placer:
         elev = int(owner.get("elevation", 0))
         ox, oy = int(owner["x"]), int(owner["y"])
         for species in species_list:
+            if not self.room.outdoor and temperament(self.cfg, species) == "active" and \
+                    self.wander_beside(owner, species, elev):
+                return True
             for xy in beside(owner):
                 face = toward(xy, (ox, oy))
                 movement = animated(self.rng.choice(["MOVEMENT_TYPE_FACE_" + face, "MOVEMENT_TYPE_FACE_" + face,
@@ -406,6 +430,65 @@ class Placer:
                 if self.try_place(species, xy, elev, self.pet_flag(owner), movement):
                     return True
         return False
+
+    def wander_beside(self, owner, species, elev):
+        """Dec 15 2026: an active pet first tries the tiles beside its owner where it has
+        room to wander (beside the owner it is usually next to the tile you talk to them
+        from, which it must not walk onto). Uses no random numbers, so the other picks
+        stay as they were; a tile that fits is kept, the rest are undone."""
+        ox, oy = int(owner["x"]), int(owner["y"])
+        for xy in beside(owner):
+            saved = (set(self.room.blocked), set(self.used))
+            if not self.try_place(species, xy, elev, self.pet_flag(owner),
+                                  "MOVEMENT_TYPE_FACE_" + toward(xy, (ox, oy))):
+                continue
+            pet = self.added[-1]
+            if self.temper(pet) == "active":
+                pet["tempered"] = True
+                return True
+            self.m["object_events"].remove(pet)
+            self.added.pop()
+            self.room.blocked, self.used = saved
+        return False
+
+    def temper(self, pet):
+        """Dec 15 2026 (Aidan): give an indoor pet its temperament's movement. An active
+        pet wanders inside the largest box from WANDER_RANGES whose every walkable tile
+        is one a pet could be placed on (floor_ok against the room without this pet: off
+        doors, warps, signs, PCs, shelves, other objects and the tile in front of a person)
+        and cuts nothing off while the pet stands there (so never an aisle the player
+        needs). Walls and other objects' tiles in the box are fine: it can't step there.
+        No box fits: it jogs in place. Sleepy pets face their way and never move."""
+        species = pet["graphics_id"].split("SPECIES_")[1]
+        kind = temperament(self.cfg, species)
+        face = pet["movement_type"].rsplit("_", 1)[-1]
+        if face not in OPPOSITE:
+            face = "DOWN"
+        xy = (pet["x"], pet["y"])
+        if kind == "sleepy":
+            pet["movement_type"] = "MOVEMENT_TYPE_FACE_" + face
+            return kind
+        if kind == "calm":
+            pet["movement_type"] = calm_movement(face, self.folder, xy)
+            return kind
+        rest = dict(self.m)
+        rest["object_events"] = [o for o in self.m["object_events"] if o is not pet]
+        room = Room(self.folder, rest)
+        elev = int(pet["elevation"])
+        taken = {(int(o["x"]), int(o["y"])) for o in room.objs}
+        for rx, ry in WANDER_RANGES:
+            box = [(x, y) for x in range(xy[0] - rx, xy[0] + rx + 1) for y in range(xy[1] - ry, xy[1] + ry + 1)]
+            # Walls and people's tiles are simply where it can't step.
+            walk = [t for t in box if t in room.cells and not room.cells[t][0] and t not in taken]
+            if all(room.floor_ok(t, elev) and room.cuts_nothing(t) for t in walk) and len(walk) > 1:
+                pet["movement_type"] = "MOVEMENT_TYPE_WANDER_AROUND"
+                pet["movement_range_x"], pet["movement_range_y"] = rx, ry
+                o, p, t = screen_counts(self.m)
+                if o <= self.allow[0] and p <= self.allow[1] and t <= self.allow[2]:
+                    return "active"
+                pet["movement_range_x"] = pet["movement_range_y"] = 0
+        pet["movement_type"] = "MOVEMENT_TYPE_JOG_IN_PLACE_" + face
+        return "active-still"
 
     def town(self, pairs):
         owners = self.owners()
@@ -440,6 +523,18 @@ class Placer:
         elev = max((int(o.get("elevation", 0)) for o in self.room.objs), default=3) or 3
         tiles = sorted(xy for xy in self.room.cells)
         self.rng.shuffle(tiles)
+        if temperament(self.cfg, sp) == "active":
+            for xy in tiles:   # first where it has room to wander (Dec 15 2026)
+                saved = (set(self.room.blocked), set(self.used))
+                if not self.try_place(sp, xy, elev, "0", "MOVEMENT_TYPE_FACE_DOWN"):
+                    continue
+                pet = self.added[-1]
+                if self.temper(pet) == "active":
+                    pet["tempered"] = True
+                    return
+                self.m["object_events"].remove(pet)
+                self.added.pop()
+                self.room.blocked, self.used = saved
         for xy in tiles:
             mv = animated(self.rng.choice(["MOVEMENT_TYPE_FACE_DOWN", "MOVEMENT_TYPE_LOOK_AROUND",
                                            "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN"]), self.folder, xy)
@@ -500,6 +595,9 @@ def wanted(folder, m, cfg):
     return None
 
 
+TEMPER = {}
+
+
 def main():
     cfg = json.load(open(P("data/hoenn/peoples_pokemon.json")))
     never = never_species(cfg)
@@ -530,6 +628,9 @@ def main():
             else:
                 pl.interior()
                 rooms += bool(pl.added)
+                for pet in pl.added:
+                    kind = "active" if pet.pop("tempered", False) else pl.temper(pet)
+                    TEMPER[kind] = TEMPER.get(kind, 0) + 1
                 if not pl.added:
                     missed.append(folder)
             pets += len(pl.added)
@@ -538,6 +639,7 @@ def main():
             if new != text:
                 open(path, "w").write(new)
     print(f"{pets} people's Pokémon: {towns} towns, {rooms} rooms")
+    print("indoor temperaments: " + ", ".join("%s %d" % kv for kv in sorted(TEMPER.items())))
     if missed:
         print("no room for a pet in: " + ", ".join(missed))
 

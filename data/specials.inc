@@ -973,3 +973,6 @@ gSpecials::
 	def_special HoennE4OpenHouse            @ H68
 	def_special Mom_BufferGiftList          @ Mom's mixed gifts (Dec 14)
 	def_special HoennGoldenrodTakeoverForScript @ polish playthrough: WHITNEY waits out ROCKET
+	def_special HoennTradedMonShow           @ Dec 16: traded-away Pokémon (hoenn_trade_memory.c)
+	def_special HoennTradedMonTalk
+	def_special HoennTradeFollowerIsHome

@@ -219,6 +219,7 @@ void HoennClearAllFlagsAndVars(void)
     HoennClearEventFlagsAndVars();
     Hoenn21ClearFlagsAndVars();
     Hoenn23ClearFlagsAndVars();
+    HoennTradeMemoryClear(); // Dec 16: the traded-away Pokémon's nicknames (src/hoenn_trade_memory.c)
 }
 
 // Just the 2.0 arrays. Also used by the save version 6 upgrade: a 1.0 save

@@ -1437,6 +1437,8 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## SPEED UP (Dec 13, Bryan: OPTIONS → SPEED UP, L in the field)
 - [ ] Set x2 and x3 in OPTIONS: walking, surfing, biking, battles, menus and text all run faster; music and cries stay normal.
 - [ ] L in the field switches it off (a click) and on (a chime); it stays as you left it after saving and loading. In L=A mode, L stays A.
+- [ ] **Dec 15 fix (Aidan: inconsistent, slow in towns and battles):** at x2 and x3, walk through GOLDENROD, SAFFRON and LILYCOVE and fight a wild battle: towns should now feel close to the setting (x2 about 1.8×, x3 about 2.3× in GOLDENROD, measured), not stuck near 1.4×. Each L press shows SPEED UP OFF / x2 / x3 at the top left. Watch for a one-frame hitch or a sprite a pixel off its spot when new people come into view in a busy town (a long frame now runs into the next one instead of waiting). Waits on sound effects, cries and jingles (level-up, healing, item fanfares) still take real time: that's expected.
+- [ ] Which emulator do you play on? The speed is measured in mGBA; a less accurate emulator (some phone ones) can give a different speed. If it still feels slow, note the emulator and where.
 - [ ] Watch for flicker or one-frame glitches in busy places (GOLDENROD, SAFFRON, PANGEA) and in battle animations; these are the risky spots.
 - [ ] One press still does one thing at x3 (text pages, menu cursors, the battle menu).
 - [ ] It's off by itself in the Bug-Catching Contest, TRAINER HILL and the CYCLING ROAD time trial, and during the credits.
@@ -1528,3 +1530,25 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] In scenes with several people (JENNY's arrests, the GOLDENROD takeover, BRENDAN & MAY together), the card follows whoever speaks; a wrong card in such a scene is worth a note (map and line).
 - [ ] Narration ("KESSLER's desk drawer is open.", "Obtained…") and signs show no card.
 - [ ] Lines labeled "NAME:" (BROCK, PROF. BIRCH, KESSLER…) show the card and no label in the text.
+
+## Playtest fixes (Dec 15, Aidan)
+- [ ] House Pokémon by temperament: in a few houses and POKéMON CENTERS, the active ones (PIKACHU, GROWLITHE, ZIGZAGOON, MACHOP...) wander a few tiles but never stand on a door mat, in front of a PC, shelf or person you talk to, or in the only aisle; calm ones look around; SLOWPOKE, SHUCKLE and other sleepy ones never move. Talking to a wandering one still plays its cry and lines.
+- [ ] A trigger you step on starts with no card: ROUTE 46's "A sweet aroma…" line (no MOM card) and ELM's "Thanks, {PLAYER}! You're a great help!" in the lab (PROF. ELM, not SILVER) on a real new game.
+- [ ] SILVER's card reads ??? in NEW BARK and ELM's lab until the police scene names him, then his name (also a name you typed yourself).
+- [ ] PROF. ELM's and PROF. OAK's card stays the same on every line: the lab intro, the phone, VIOLET, ROUTE 30, GOLDENROD, BLACKTHORN, VIRIDIAN.
+- [ ] ECRUTEAK's theater: the ROCKET and the KIMONO GIRLS have no card, and their "ROCKET:" / "KIMONO GIRL:" labels stay in the text. Other role labels (NURSE, MC, GRUNT…) behave the same.
+- [ ] AZALEA's TAILS case: the grunt says he'll turn himself in, and JENNY's report says he did.
+- [ ] ECRUTEAK's tea house (1F and 2F), calligraphy school and lantern maker: nothing cut off, every cushion can be walked over, nobody stands in a doorway or in front of the stairs.
+- [ ] Return SHUCKIE to KIRK in CIANWOOD: the SHUCKLE appears beside the table at once, and is still there after leaving and coming back. Letting him keep it with you leaves the house empty.
+
+## Traded Pokémon at home (Dec 16, Aidan)
+- [ ] Make each JOHTO/KANTO trade on a new save (VIOLET's ONIX, GOLDENROD 6F's MACHOP, OLIVINE's VOLTORB, JASMINE's STEELIX, BLACKTHORN's MR. MIME, the POWER PLANT's MAGNETON, PEWTER's HAUNTER and BONSLY, MELEMELE's TAUROS): the Pokémon you gave appears in the room right away, with the nickname you gave it, and is still there after leaving and coming back.
+- [ ] HOENN trades (RUSTBORO, FORTREE, PACIFIDLOG, the FRONTIER LOUNGES): same check; trade a second time and the room shows the newer one.
+- [ ] The greeting fits how much it liked you (a freshly caught one vs a maxed-friendship one).
+- [ ] Lead with a Pokémon you got in a trade and talk to its old trainer: they notice it first. Talk to it while it follows in that room: it spots its old trainer.
+- [ ] Deliver KENYA on ROUTE 31: it stays by the man. Evolve it into FEAROW first and the FEAROW stays instead.
+- [ ] Return SHUCKIE to KIRK: it keeps your nickname (if you gave it one).
+- [ ] An old save that traded before Dec 16 shows no Pokémon in those rooms (expected: the names weren't kept).
+- [ ] VIOLET, OLIVINE, RUSTBORO, PACIFIDLOG, BLACKTHORN and GOLDENROD 6F lost their generated house pet (the traded Pokémon takes its place). Fine?
+- [ ] GOLDENROD during the takeover: JENNY's ARCANINE jogs in place and the KOFFING bobs.
+- [ ] BLACKTHORN: jump down the ledge by JENNY's spot; you no longer land on her or her GROWLITHE.

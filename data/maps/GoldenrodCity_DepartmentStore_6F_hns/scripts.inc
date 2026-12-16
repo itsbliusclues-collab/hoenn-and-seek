@@ -28,6 +28,7 @@ GoldenrodCity_DepartmentStore_6F_EventScript_Jose::
 	goto_if_set FLAG_GOLDENROD_NPC_TRADE_COMPLETED, GoldenrodCity_DepartmentStore_6F_EventScript_TradeCompleted
 	ingame_trade INGAME_TRADE_MACHOP, GoldenrodCity_DepartmentStore_6F_Text_YouWillTradeWontYou, GoldenrodCity_DepartmentStore_6F_EventScript_DeclineTrade, GoldenrodCity_DepartmentStore_6F_EventScript_NotRequestedMon, GoldenrodCity_DepartmentStore_6F_Text_MonYouTakeCare
 	setflag FLAG_GOLDENROD_NPC_TRADE_COMPLETED
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -43,6 +44,7 @@ GoldenrodCity_DepartmentStore_6F_EventScript_NotRequestedMon::
 	end
 
 GoldenrodCity_DepartmentStore_6F_EventScript_TradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox GoldenrodCity_DepartmentStore_6F_Text_After, MSGBOX_DEFAULT
 	release
 	end

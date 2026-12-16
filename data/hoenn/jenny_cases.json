@@ -248,9 +248,9 @@
           "…Hey, you're the brat from the WELL! You're not taking my last stock!"
         ],
         "lead_won": "No way! I'm a disgrace!",
-        "lead_after": "Fine, fine! Take the tails! Tell that OFFICER I'm done with ROCKET. I'm going home to my mom!",
+        "lead_after": "Fine, fine! I'm done with ROCKET. I'll go turn myself in to that OFFICER, tails and all.",
         "report": [
-          "He handed himself in? And the tails came back with him. The SLOWPOKE won't miss them, but I'm glad they're off the market.",
+          "He walked in and turned himself in, tails and all! The SLOWPOKE won't miss them, but I'm glad they're off the market.",
           "Here. You're better at this than half my backup."
         ],
         "move": [
@@ -474,8 +474,8 @@
       "region": "JOHTO",
       "city": {
         "map": "BlackthornCity_hns",
-        "x": 20,
-        "y": 42,
+        "x": 23,
+        "y": 43,
         "facing": "down"
       },
       "gate": [

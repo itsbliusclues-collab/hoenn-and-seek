@@ -6,6 +6,7 @@ CianwoodCity_EventScript_Kirk::
 	faceplayer
 	goto_if_eq VAR_SHUCKIE, 1, CianwoodCity_EventScript_KirkGivenShuckie
 	goto_if_eq VAR_SHUCKIE, 3, CianwoodCity_EventScript_KirkReturnedShuckie
+	goto_if_eq VAR_SHUCKIE, HOENN_SHUCKIE_HOME, CianwoodCity_EventScript_KirkReturnedShuckie @ Hoenn & Seek
 	msgbox CianwoodCity_Text_ManiacAskShuckle, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, CianwoodCity_EventScript_KirkDeclined
 
@@ -41,9 +42,7 @@ CianwoodCity_EventScript_KirkReturnShuckie::
 	msgbox CianwoodCity_Text_ManiacReturnedMon, MSGBOX_DEFAULT
 	waitse
 	msgbox CianwoodCity_Text_ManiacThankYou, MSGBOX_DEFAULT
-	setvar VAR_SHUCKIE, 3
-	release
-	end
+	goto HoennSeek_EventScript_KirkShuckieHome @ Hoenn & Seek: SHUCKIE back in the house
 
 CianwoodCity_EventScript_KirkDeclineReturnShuckie::
 	msgbox CianwoodCity_Text_ManiacRobbed2, MSGBOX_DEFAULT
@@ -65,6 +64,7 @@ CianwoodCity_EventScript_KirkKeepShuckie::
 	end
 
 CianwoodCity_EventScript_KirkReturnedShuckie::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): your follower is the one he lent you
 	msgbox CianwoodCity_Text_ManiacHappinessSpeech, MSGBOX_DEFAULT
 	closemessage
 	end

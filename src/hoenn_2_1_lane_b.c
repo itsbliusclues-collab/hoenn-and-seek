@@ -100,6 +100,7 @@ void HoennUpdateLeaderWeekends(void)
     HoennUpdateJenny();     // 2.3 P11: OFFICER JENNY is in her current city
     HoennUpdateStories();   // 2.3 stories: each story's people are where it says (src/hoenn_stories.c)
     HoennStarterWatchedFixup(); // Dec 9: your own starter's scene ticks its journal entry
+    HoennUpdateTradedMons(); // Dec 16: the Pokémon you traded away, at their new homes (src/hoenn_trade_memory.c)
 }
 
 // TRUE while any leader is at their weekend spot (May's call).

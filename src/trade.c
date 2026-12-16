@@ -52,6 +52,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/union_room.h"
+#include "hoenn.h"
 
 // IDs for RunTradeMenuCallback
 enum {
@@ -4578,6 +4579,9 @@ static void CreateInGameTradePokemonInternal(u8 whichPlayerMon, u8 whichInGameTr
     u8 mailNum;
     struct Pokemon *pokemon = &gEnemyParty[0];
 
+#if IS_HNS
+    HoennTradeMemoryRecord(whichInGameTrade, boxmon); // Hoenn & Seek (Dec 16): the one you hand over keeps living with them
+#endif
     CreateMon(pokemon, inGameTrade->species, level, inGameTrade->personality, OTID_STRUCT_PRESET(inGameTrade->otId));
     GiveMonInitialMoveset(pokemon);
 
@@ -4642,6 +4646,20 @@ static void GetInGameTradeMail(struct Mail *mail, const struct InGameTrade *trad
     mail->itemId = trade->heldItem;
 }
 
+#if IS_HNS
+// Hoenn & Seek (Dec 16, src/hoenn_trade_memory.c): TRUE if `mon` is the Pokémon
+// trade `tradeId` gives (or what it evolved into): its trainer's ID and name.
+bool32 HoennIsInGameTradeMon(struct Pokemon *mon, u32 tradeId)
+{
+    u8 otName[PLAYER_NAME_LENGTH + 1];
+
+    if (tradeId >= ARRAY_COUNT(sIngameTrades) || GetMonData(mon, MON_DATA_OT_ID) != sIngameTrades[tradeId].otId)
+        return FALSE;
+    GetMonData(mon, MON_DATA_OT_NAME, otName);
+    return StringCompare(otName, sIngameTrades[tradeId].otName) == 0;
+}
+
+#endif
 u16 GetTradeSpecies(void)
 {
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();

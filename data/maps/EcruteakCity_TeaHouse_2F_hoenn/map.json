@@ -17,10 +17,10 @@
     {
       "local_id": "LOCALID_ECRUTEAK_CITY_TEA_HOUSE_2_F_HOENN_0",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
-      "x": 5,
-      "y": 5,
+      "x": 6,
+      "y": 4,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",

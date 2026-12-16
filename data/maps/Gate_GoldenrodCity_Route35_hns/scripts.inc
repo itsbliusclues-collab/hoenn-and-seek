@@ -31,6 +31,7 @@ Gate_GoldenrodCity_Route35_EventScript_RandyCancel::
 
 Gate_GoldenrodCity_Route35_EventScript_RandyHaveKenya::
 	msgbox Route35GoldenrodGate_Text_RandyWeirdTree, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): your follower is the one he lent you
 	closemessage
 	release
 	end

@@ -49,10 +49,12 @@ WALKABLE_PIECES = {UP_MAT_BELOW, 228} # primary pieces that stay walkable when s
 # up stairs and mat, 2F's down stairs). Other primary furniture (tables, counters) has its own
 # room's floor on the bottom layer, so only its top layer is stacked.
 # Furniture of a room's own secondary that must block wherever it stands, whatever the vote says
-# (the vote comes from rooms that use these pieces differently: the theater's audience walks over
-# its cushions and its stage table's front row). 2.3 P4 cleanup.
+# (the vote comes from rooms that use these pieces differently: the theater's stage table's front
+# row is walkable there). 2.3 P4 cleanup.
 SOLID_PIECES = {
-    'gTileset_EcruteakTheater_Hns': {802, 803, 804, 805, 959, 778, 759, 780, 726, 734},
+    # Cushions (959) are not here: HnS's theater audience walks over them, and so can you
+    # (Aidan, Dec 15: "you can't walk over any of the seats"). 760 is the stone lantern's base.
+    'gTileset_EcruteakTheater_Hns': {802, 803, 804, 805, 778, 759, 760, 780, 726, 734},
 }
 # Whole pieces whose tileset gives them a warp behaviour that HnS never uses as a warp: the Power
 # Plant office's wall terminal (SilphCo_Hns 892, a south arrow on the wall's face row; no warp event

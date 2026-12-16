@@ -7,6 +7,7 @@ BlackthornCity_House2_EventScript_Emy::
 	goto_if_set FLAG_BLACKTHORN_NPC_TRADE_COMPLETED, BlackthornCity_House2_EventScript_TradeCompleted
 	ingame_trade INGAME_TRADE_MR_MIME, BlackthornCity_House2_Text_YouWillTradeWontYou, BlackthornCity_House2_EventScript_DeclineTrade, BlackthornCity_House2_EventScript_NotRequestedMon, BlackthornCity_House2_Text_MonYouTakeCare
 	setflag FLAG_BLACKTHORN_NPC_TRADE_COMPLETED
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -22,6 +23,7 @@ BlackthornCity_House2_EventScript_NotRequestedMon::
 	end
 
 BlackthornCity_House2_EventScript_TradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox BlackthornCity_House2_Text_After, MSGBOX_DEFAULT
 	release
 	end

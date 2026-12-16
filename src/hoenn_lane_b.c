@@ -369,6 +369,8 @@ const u8 *HoennFollowerScript(void)
         return HoennPangeaCelebiFollowerScript();
     if (HoennStoriesFollowerScript() != NULL) // 2.3 stories K25: the JYNX
         return HoennStoriesFollowerScript();
+    if (HoennTradeMemoryFollowerScript() != NULL) // Dec 16: a traded-in Pokémon by its old trainer
+        return HoennTradeMemoryFollowerScript();
     return KangaBabyFollowing() ? HoennSeek_EventScript_KangaBabyFollower : NULL;
 }
 

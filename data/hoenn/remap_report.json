@@ -1316,6 +1316,7 @@
   "VAR_SEAFLOOR_CAVERN_STATE": "remapped: aliased onto ['VAR_ROAMER_POKEMON_HNS']",
   "VAR_SECRET_BASE_INITIALIZED": "kept: HnS owns or uses this name (0x4089)",
   "VAR_SHOULD_END_ABNORMAL_WEATHER": "remapped: Emerald-only slot 0x4039",
+  "VAR_SHUCKIE": "kept: HnS owns or uses this name (0x40be)",
   "VAR_SKY_PILLAR_RAYQUAZA_CRY_DONE": "kept: engine var HnS deliberately shares (0x40d7)",
   "VAR_SKY_PILLAR_STATE": "remapped: aliased onto ['VAR_UNUSED_HNS_0x40CA']",
   "VAR_SLATEPORT_CITY_STATE": "remapped: aliased onto ['VAR_BUG_CONTEST_STATE']",

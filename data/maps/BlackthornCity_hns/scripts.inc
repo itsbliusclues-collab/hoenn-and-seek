@@ -37,7 +37,7 @@ BlackthornCity_EventScript_Call::
 	end
 
 BlackthornCity_Text_ElmName:
-	.string "PROF.ELM$"
+	.string "PROF. ELM$"
 
 BlackthornCity_Text_BaobaCall:
 	.string "WARDEN BAOBA: {PLAYER}!\p"

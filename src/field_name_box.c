@@ -53,7 +53,16 @@ void TrySpawnNamebox(u32 tileNum)
 
     if (sNameboxWindowId != WINDOW_NONE)
     {
+#if IS_HNS
+        // Hoenn & Seek (Dec 15): DestroyNamebox clears gSpeakerName, so a card
+        // shown over a box that already had one (two msgboxes with no
+        // closemessage between) lost its speaker and vanished on the next page.
+        const u8 *speaker = gSpeakerName;
         DestroyNamebox();
+        gSpeakerName = speaker;
+#else
+        DestroyNamebox();
+#endif
         RedrawDialogueFrame();
     }
 

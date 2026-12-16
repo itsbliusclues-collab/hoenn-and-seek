@@ -842,4 +842,47 @@
 #define FLAG_HOENN_E4_OPEN_HOUSE_AWAY   (HOENN_23_HOENN_FLAGS + 0xAB) // the table's usual EXPERT (and his MEDITITE) is out while they sit there
 #define FLAG_HOENN_E4_OPEN_HOUSE_MET    (HOENN_23_HOENN_FLAGS + 0xAC) // you talked to one of them
 
+// KIRK's SHUCKIE (Dec 15, Aidan): HnS's VAR_SHUCKIE is 3 whether you returned
+// it or he let you keep it; giving it back now sets this value instead, and
+// the SHUCKLE then sits in his CIANWOOD house (data/scripts/hoenn_tweaks.inc).
+#define HOENN_SHUCKIE_HOME              4
+
+// The Pokémon you trade away (Dec 16, Aidan's Johto playthrough): each one is
+// in its new trainer's house afterwards, with your nickname, and remembers you
+// (src/hoenn_trade_memory.c, data/scripts/hoenn_trade_memory.inc). Slots are
+// HOENN_TRADE_SLOT_*; the nicknames are in the save blocks (hoenn_layout.h).
+#define FLAG_HOENN_HIDE_TRADED_MON      (HOENN_23_FLAGS_SPARE + 0x02) // the traded Pokémon on this map (set on every load unless it's there)
+#define FLAG_HOENN_KENYA_FEAROW         (HOENN_23_FLAGS_SPARE + 0x03) // KENYA had evolved when you handed it over
+#define VAR_HOENN_TRADE_BONDS_LO        (HOENN_23_VARS_SPARE + 0x03) // 2 bits a slot (slots 0-7): how close you were (HOENN_TRADE_BOND_*)
+#define VAR_HOENN_TRADE_BONDS_HI        (HOENN_23_VARS_SPARE + 0x04) // slots 8-15
+#define VAR_HOENN_TRADE_SPECIES_JASMINE (HOENN_23_VARS_SPARE + 0x05) // what you gave JASMINE for RUSTY (she takes anything)
+#define VAR_HOENN_TRADE_SPECIES_JESSICA (HOENN_23_VARS_SPARE + 0x06) // what you gave JESSICA for a TAUROS (same)
+
+// Bond, from the Pokémon's friendship when you handed it over. 0 also means
+// "not recorded" (a trade made before this change), which reads as fond.
+#define HOENN_TRADE_BOND_NONE   0
+#define HOENN_TRADE_BOND_FAINT  1 // friendship under 70
+#define HOENN_TRADE_BOND_FOND   2 // 70-169
+#define HOENN_TRADE_BOND_CLOSE  3 // 170 and up
+
+// Trade slots. 0-12 have a saved nickname (HOENN_TRADE_NAMES_SB1 + _SB3);
+// KENYA and SHUCKIE belong to someone else, so their names can't change.
+#define HOENN_TRADE_SLOT_ONIX      0  // VIOLET, RUDY: your BELLSPROUT
+#define HOENN_TRADE_SLOT_MACHOP    1  // GOLDENROD DEPT. STORE 6F, JOSE: DROWZEE
+#define HOENN_TRADE_SLOT_VOLTORB   2  // OLIVINE, TIM: KRABBY
+#define HOENN_TRADE_SLOT_STEELIX   3  // OLIVINE GYM, JASMINE: anything
+#define HOENN_TRADE_SLOT_MR_MIME   4  // BLACKTHORN, EMY: DODRIO
+#define HOENN_TRADE_SLOT_MAGNETON  5  // POWER PLANT, LORENZO: DUGTRIO
+#define HOENN_TRADE_SLOT_HAUNTER   6  // PEWTER POKéMON CENTER, MONDO: XATU
+#define HOENN_TRADE_SLOT_BONSLY    7  // PEWTER GYM, BROCK: RHYHORN
+#define HOENN_TRADE_SLOT_TAUROS    8  // MELEMELE, JESSICA: anything
+#define HOENN_TRADE_SLOT_SEEDOT    9  // RUSTBORO: RALTS
+#define HOENN_TRADE_SLOT_PLUSLE    10 // FORTREE: VOLBEAT
+#define HOENN_TRADE_SLOT_HORSEA    11 // PACIFIDLOG: BAGON
+#define HOENN_TRADE_SLOT_MEOWTH    12 // BATTLE FRONTIER lounge: SKITTY
+#define HOENN_TRADE_SLOT_KENYA     13 // ROUTE 31's sleepy man: the SPEAROW you delivered
+#define HOENN_TRADE_SLOT_SHUCKIE   14 // CIANWOOD, KIRK: the SHUCKLE you gave back
+#define HOENN_TRADE_SLOTS          15
+#define HOENN_TRADE_NAMED_SLOTS    13
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

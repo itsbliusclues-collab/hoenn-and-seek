@@ -363,11 +363,23 @@ static inline void HoennRoamerBattleEnded(u32 roamerIndex) { }
 #endif
 
 
+// Traded-away Pokémon at their new homes (Dec 16, src/hoenn_trade_memory.c)
+struct BoxPokemon;
+struct Pokemon;
+void HoennTradeMemoryClear(void);
+void HoennTradeMemoryRecord(u32 tradeId, struct BoxPokemon *boxmon);
+void HoennTradeMemoryRecordNamed(u32 giftId, struct Pokemon *mon);
+void HoennUpdateTradedMons(void);
+const u8 *HoennTradeMemoryFollowerScript(void);
+bool32 HoennIsInGameTradeMon(struct Pokemon *mon, u32 tradeId); // src/trade.c
+const u8 *HoennMonGreetingSound(u16 species, bool32 happy);     // src/hoenn_specials.c
+
 // SPEED UP (OPTIONS, src/hoenn_speedup.c)
 struct SpriteFrameImage;
 extern bool8 gHoennSpeedUpPass; // TRUE during an extra callback pass
 void HoennSpeedUpFrameStart(void);
 void HoennSpeedUpExtraPasses(void (*callbacks)(void));
+bool32 HoennSpeedUpVBlankAlreadyPassed(void);
 void HoennSpeedUpFieldInput(u16 newKeys);
 bool32 HoennSpeedUpReplaceSpriteCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images);
 

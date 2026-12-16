@@ -682,6 +682,17 @@ static void BuildMonTalkText(u16 species, u32 style, u32 weatherBit)
     *p = EOS;
 }
 
+// Dec 16 (src/hoenn_trade_memory.c): the sound a Pokémon you traded away makes
+// when it sees you again: a happy one ("Pidgey! ♪"), or a puzzled one ("Pidgey?
+// Gey?") when it only half remembers you. No second box: the trade script
+// prints its own.
+const u8 *HoennMonGreetingSound(u16 species, bool32 happy)
+{
+    BuildMonTalkText(species, happy ? MON_TALK_HAPPY : MON_TALK_QUESTION, 0);
+    sMonTalkSecond = NULL;
+    return sMonTalkText;
+}
+
 // 2.2-35: the species' written lines, or NULL. Under 400 entries, looked up once a talk.
 static const struct HoennMonLines *FindMonLines(u16 species)
 {
