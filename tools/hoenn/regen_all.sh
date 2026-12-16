@@ -92,6 +92,10 @@ done
 echo "== living_dex"
 python3 tools/hoenn/living_dex.py --report hoenn-docs/living-dex.md --scope-header src/data/hoenn_pangea_dex_scope.h
 
+# Dec 16: the where-to-find sheet (every way to get each species), a doc only.
+echo "== where_to_find"
+python3 tools/hoenn/where_to_find.py --report hoenn-docs/where-to-find.md
+
 # 2.2-04: Pangea's species groups. Reads the in-scope list living_dex.py just
 # wrote, so it runs after it; stops the run if a species is missing or doubled.
 echo "== gen_hoenn_pangea_groups"

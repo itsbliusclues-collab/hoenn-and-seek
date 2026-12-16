@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoenn &amp; Seek Pokémon finder</title>
+<meta name="claude:search" content="A searchable where-to-find guide for every Pokémon in the Hoenn &amp; Seek ROM hack, sorted by National Dex number. Search by name, number or place, filter by region and method, and star the Pokémon you want to build a want list. Looks like a red Pokédex header over a list of cards, each with a table of places, methods, times, levels and encounter chances.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#151515,#f2eeee);--soft:light-dark(#5d5a5a,#b5adb0);--red:#d42f2a;--redd:light-dark(#a8201c,#ff6a5f);--line:light-dark(#e6e1e1,#2f282b);--panel:light-dark(#f6f3f3,#1d181a);--sun:#ffcb2e;--teal:light-dark(#0f6e78,#5fc6cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:22px max(4vw,16px) 18px;position:relative;overflow:hidden}
+header svg{pointer-events:none;position:absolute;right:-60px;top:-50px;width:260px;height:260px;opacity:.16}
+h1{font:700 clamp(30px,6vw,46px)/1.05 Rubik,system-ui,sans-serif;margin:0 0 6px;max-width:16ch}
+header p{margin:0;max-width:62ch;font-size:15px;color:#ffe9e7}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,16px) 10px}
+.qwrap{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(4vw,16px) 2px}
+[hidden]{display:none!important}
+#q{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);min-height:48px}
+#q:focus{outline:none;border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:600 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.star:focus-visible,.more:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chips .sep{width:100%;height:0}
+main{padding:12px max(4vw,16px) 60px;max-width:1240px;margin:0 auto}
+#count{color:var(--soft);font-size:14px;margin:4px 0 12px}
+.mon{border-top:2px solid var(--line);padding:14px 0 8px}
+.mon.out{opacity:.6}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{font:700 14px Rubik,sans-serif;color:var(--soft);width:3.2em}
+.name{font:700 22px/1.1 Rubik,sans-serif;margin:0;flex:1}
+.star{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:22px;line-height:1;cursor:pointer;color:var(--soft)}
+.star[aria-pressed=true]{background:var(--sun);border-color:#d9a800;color:#3a2a00}
+.sum{color:var(--soft);font-size:14px;margin:2px 0 8px 3.9em}
+.tag{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 7px;border-radius:6px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tag.Johto{background:light-dark(#fdecc8,#3d2f12)}.tag.Kanto{background:light-dark(#fbdcd9,#3e1d1b)}.tag.Hoenn{background:light-dark(#d5eef0,#12353a)}
+.tag.no{background:var(--red);color:#fff;border-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:13px;border-bottom:1px solid var(--line);padding:4px 8px 4px 0}
+td{border-bottom:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}
+td.how{font-weight:600}
+.ev td.how{color:var(--teal)}
+.note{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.more{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--redd);padding:10px 0;min-height:44px;cursor:pointer}
+#loadmore{display:block;margin:18px auto;padding:12px 22px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;min-height:48px;cursor:pointer}
+details{margin:6px 0 14px;background:var(--panel);border-radius:12px;padding:10px 14px;font-size:14px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+textarea{width:100%;min-height:80px;font:16px Inter,sans-serif;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row button{font:600 14px Inter,sans-serif;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+#status{color:var(--soft);font-size:14px}
+.foot{color:var(--soft);font-size:13px;margin-top:30px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:5.6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.2em;margin-inline-start:-5.6em;color:var(--soft);font-weight:400}.stack td:empty{display:none}.sum{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.star{transition:background .15s}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="8"/><path d="M4 50h92" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="13" fill="#fff"/></svg>
+<h1>Where to find every Pokémon</h1>
+<p>Hoenn &amp; Seek, the normal game with the randomizer off. Star the ones you want, then switch on “Starred only” to see just your list.</p>
+</header>
+<div class="qwrap"><input id="q" type="search" placeholder="Name, dex number or place (e.g. Ralts, 280, Route 113)" autocomplete="off" aria-label="Search"></div>
+<div class="bar">
+<div class="chips" id="regions"></div>
+<div class="chips" id="methods"></div>
+</div>
+<main>
+<details id="paste">
+<summary>Paste a list of Pokémon you want</summary>
+<p>One name per line, or separated by commas. They get starred.</p>
+<textarea id="list" aria-label="Pokémon you want"></textarea>
+<div class="row"><button id="addlist" type="button">Star these</button><button id="clear" type="button">Clear all stars</button><span id="status" role="status"></span></div>
+</details>
+<p id="count">Loading the dex…</p>
+<div id="out"></div>
+<button id="loadmore" type="button" hidden>Show more</button>
+<p class="foot" id="foot">Chance is the share of that method's encounters on that map at that time. “Day” means morning, day and evening, on maps with a separate night table. Weather rows only roll on that map's special-weather days. Pangea has no catching, so it isn't listed. Built from the game's own data by tools/hoenn/where_to_find.py.</p>
+</main>
+<script>
+{
+const REGIONS=['Johto','Kanto','Hoenn','Sinjoh','Alola isles','Ticket islands','Battle Frontier'];
+const GROUPS={wild:['Grass/cave','Swarm'],water:['Surf','Old Rod','Good Rod','Super Rod'],rock:['Rock Smash'],event:['Gift','Egg gift','Trade','Static battle','Roamer','Special','Game Corner prize'],evo:['Evolve','Breed']};
+const GLABEL={wild:'Grass & caves',water:'Surf & fishing',rock:'Rock Smash',event:'Gifts, trades & events',evo:'Evolve or breed'};
+const ORDER=[...GROUPS.event,...GROUPS.wild,...GROUPS.water,...GROUPS.rock,...GROUPS.evo,'Unobtainable'];
+const groupOf=m=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(m))||'none';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem('hns-stars')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('hns-stars',JSON.stringify([...stars]))}catch(e){}};
+const state={q:'',regions:new Set(),groups:new Set(),starred:false,hideOut:false,shown:40,open:new Set()};
+let mons=[];
+const $=id=>document.getElementById(id);
+
+function chips(){
+  $('regions').innerHTML=REGIONS.map(r=>`<button type="button" data-r="${esc(r)}" aria-pressed="${state.regions.has(r)}">${esc(r)}</button>`).join('');
+  $('methods').innerHTML=Object.keys(GLABEL).map(g=>`<button type="button" data-g="${g}" aria-pressed="${state.groups.has(g)}">${GLABEL[g]}</button>`).join('')
+   +`<button type="button" id="onlystar" aria-pressed="${state.starred}">★ Starred only (${stars.size})</button>`
+   +`<button type="button" id="hideout" aria-pressed="${state.hideOut}">Hide not in game</button>`;
+}
+function rowOk(r){
+  if(state.regions.size&&!(state.regions.has(r[0])||(r[0]==='—'&&!state.groups.size)))return false;
+  if(state.groups.size&&!state.groups.has(groupOf(r[2])))return false;
+  return true;
+}
+function matches(m,q){
+  if(!q)return true;
+  if(/^\d+$/.test(q))return String(m.dex)===String(+q);
+  if(m.lname.includes(q))return true;
+  return m.rows.some(r=>r[1].toLowerCase().includes(q));
+}
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  const placeSearch=q&&!/^\d+$/.test(q)&&!mons.some(m=>m.lname.includes(q));
+  return mons.filter(m=>{
+    if(state.starred&&!stars.has(m.key))return false;
+    if(state.hideOut&&m.out)return false;
+    if(!matches(m,q))return false;
+    if((state.regions.size||state.groups.size)&&!m.rows.some(rowOk))return false;
+    return true;
+  }).map(m=>({m,placeSearch,q}));
+}
+function lv(r){return r[5]===''?'':(r[5]==='scaled'?'scaled':'Lv '+r[5])}
+function when(r){
+  const t=r[3]==='Morning/Day/Evening'?'Day':(r[3]==='Any'?'Any time':r[3]);
+  return [t,r[8]].filter(Boolean).join(' · ');
+}
+function chance(r){return r[7]||(r[6]!==''?r[6]+'%':'')}
+function rowHtml(r){
+  const ev=groupOf(r[2])==='event';
+  const note=[r[4],r[9]&&('Journal: '+r[9])].filter(Boolean).join(' · ');
+  return `<tr class="${ev?'ev':''}"><td data-l="Where">${r[0]&&r[0]!=='—'?`<span class="tag ${esc(r[0].split(' ')[0])}">${esc(r[0])}</span> `:''}${esc(r[1])}</td><td class="how" data-l="How">${esc(r[2])}${note?`<span class="note">${esc(note)}</span>`:''}${r[10]?`<span class="note">${esc(r[10])}</span>`:''}</td><td data-l="When">${esc(when(r))}</td><td data-l="Level">${esc(lv(r))}</td><td data-l="Chance">${esc(chance(r))}</td></tr>`;
+}
+function summary(m){
+  const c={};for(const r of m.rows){const g=groupOf(r[2]);c[g]=(c[g]||0)+1}
+  if(m.out)return '<span class="tag no">Not in Hoenn &amp; Seek</span> Sinnoh-only line, no way to get it';
+  const bits=[];
+  if(c.event)bits.push(c.event+(c.event>1?' gifts/events':' gift/event'));
+  const wild=(c.wild||0)+(c.water||0)+(c.rock||0);
+  if(wild){const places=new Set(m.rows.filter(r=>['wild','water','rock'].includes(groupOf(r[2]))).map(r=>r[1]));bits.push('wild in '+places.size+(places.size>1?' places':' place'))}
+  const ev=m.rows.filter(r=>r[2]==='Evolve').map(r=>r[1].replace('Evolve ','')+' ('+r[4]+')');
+  if(ev.length)bits.push('evolve '+[...new Set(ev)].join(' or '));
+  const br=m.rows.find(r=>r[2]==='Breed');if(br)bits.push(br[1].toLowerCase());
+  if(!bits.length)return '<span class="tag no">No source found</span>';
+  return esc(bits.join(' · '));
+}
+function sortRows(rows){
+  return rows.slice().sort((a,b)=>ORDER.indexOf(a[2])-ORDER.indexOf(b[2])||REGIONS.indexOf(a[0])-REGIONS.indexOf(b[0])||(+b[6]||0)-(+a[6]||0)||a[1].localeCompare(b[1]));
+}
+function card({m,placeSearch,q}){
+  let rows=sortRows(m.rows.filter(r=>r[2]!=='Unobtainable'&&rowOk(r)));
+  if(placeSearch)rows=rows.filter(r=>r[1].toLowerCase().includes(q));
+  const open=state.open.has(m.key)||placeSearch;
+  const show=open?rows:rows.slice(0,6);
+  return `<section class="mon${m.out?' out':''}" id="m${m.dex}"><div class="top"><span class="num">#${String(m.dex).padStart(3,'0')}</span><h2 class="name">${esc(m.name)}</h2><button type="button" class="star" data-k="${esc(m.key)}" aria-pressed="${stars.has(m.key)}" aria-label="Star ${esc(m.name)}">★</button></div><p class="sum">${summary(m)}</p>`
+   +(show.length?`<div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>How</th><th>When</th><th>Level</th><th>Chance</th></tr></thead><tbody>${show.map(rowHtml).join('')}</tbody></table></div>`:'')
+   +(rows.length>show.length?`<button type="button" class="more" data-open="${esc(m.key)}">Show all ${rows.length} ways</button>`:'')+'</section>';
+}
+function render(){
+  const list=filtered();
+  $('count').textContent=list.length===mons.length?`${mons.length} Pokémon and forms, by National Dex number`:`${list.length} of ${mons.length} match`;
+  $('out').innerHTML=list.slice(0,state.shown).map(card).join('')||'<p>Nothing matches. Try fewer filters.</p>';
+  $('loadmore').hidden=list.length<=state.shown;
+  $('loadmore').textContent=`Show more (${list.length-state.shown} left)`;
+  chips();
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){state.regions.has(b.dataset.r)?state.regions.delete(b.dataset.r):state.regions.add(b.dataset.r);state.shown=40;render()}
+  else if(b.dataset.g){state.groups.has(b.dataset.g)?state.groups.delete(b.dataset.g):state.groups.add(b.dataset.g);state.shown=40;render()}
+  else if(b.id==='onlystar'){state.starred=!state.starred;state.shown=40;render()}
+  else if(b.id==='hideout'){state.hideOut=!state.hideOut;render()}
+  else if(b.dataset.k){const k=b.dataset.k;stars.has(k)?stars.delete(k):stars.add(k);save();b.setAttribute('aria-pressed',stars.has(k));chips()}
+  else if(b.dataset.open){state.open.add(b.dataset.open);render()}
+  else if(b.id==='loadmore'){state.shown+=60;render()}
+  else if(b.id==='addlist'){
+    const names=$('list').value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
+    const miss=[];let n=0;
+    for(const w of names){const k=norm(w);const m=mons.find(x=>norm(x.name)===k)||mons.find(x=>norm(x.name).startsWith(k));if(m){stars.add(m.key);n++}else miss.push(w)}
+    save();$('status').textContent=`Starred ${n}.`+(miss.length?` Not found: ${miss.join(', ')}`:'');state.starred=true;render();
+  }
+  else if(b.id==='clear'){stars.clear();save();$('status').textContent='Stars cleared.';render()}
+});
+let t;$('q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{state.q=e.target.value;state.shown=40;render()},120)});
+chips();
+fetch('data.json').then(r=>r.json()).then(d=>{
+  mons=d.mons.map(([dex,name,rows])=>({dex,name,rows,key:dex+':'+name,lname:name.toLowerCase(),out:rows.length===1&&rows[0][2]==='Unobtainable'}));
+  $('foot').textContent+=` Game data at commit ${d.commit}.`;
+  render();
+}).catch(()=>{$('count').textContent='The data file did not load. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
