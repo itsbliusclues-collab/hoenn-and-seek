@@ -176,6 +176,11 @@ void AgbMainLoop(void)
 
         PlayTimeCounter_Update();
         MapMusicMain();
+#if IS_HNS
+        // Hoenn & Seek: SPEED UP. If a sped-up frame's passes ran past VBlank, that
+        // VBlank has already been handled; start the next frame now, not one later.
+        if (!HoennSpeedUpVBlankAlreadyPassed())
+#endif
         WaitForVBlank();
     }
 }
