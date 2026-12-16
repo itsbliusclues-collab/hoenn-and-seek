@@ -1,5 +1,4 @@
 CianwoodHouse3_hns_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_KirkHouseOnTransition @ Hoenn & Seek: SHUCKIE home
 	.byte 0
 
 CianwoodCity_EventScript_Kirk::
@@ -65,6 +64,7 @@ CianwoodCity_EventScript_KirkKeepShuckie::
 	end
 
 CianwoodCity_EventScript_KirkReturnedShuckie::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): your follower is the one he lent you
 	msgbox CianwoodCity_Text_ManiacHappinessSpeech, MSGBOX_DEFAULT
 	closemessage
 	end

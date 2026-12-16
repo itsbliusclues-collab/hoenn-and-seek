@@ -25,23 +25,14 @@ HoennSeek_Text_BugContestNotToday:
 @ (HnS uses 3 both when you return it and when he lets you keep it), and
 @ HOENN_SHUCKIE_HOME (4) = returned, which only this script sets. A save that
 @ returned it before this change stays at 3, so no SHUCKLE shows there.
-@ The object (LOCALID_HOENN_KIRK_SHUCKIE) is hidden by FLAG_TEMP_1, which the
-@ house's OnTransition sets unless it's home.
-HoennSeek_EventScript_KirkHouseOnTransition::
-	goto_if_eq VAR_SHUCKIE, HOENN_SHUCKIE_HOME, HoennSeek_EventScript_KirkHouseShuckieIn
-	setflag FLAG_TEMP_1
-	end
-
-HoennSeek_EventScript_KirkHouseShuckieIn::
-	clearflag FLAG_TEMP_1
-	end
-
+@ Since Dec 16 the SHUCKLE is one of the traded-away Pokémon's homes
+@ (src/hoenn_trade_memory.c): it shows when VAR_SHUCKIE is HOENN_SHUCKIE_HOME
+@ and greets you by how close you two were when you gave it back.
 HoennSeek_EventScript_KirkShuckieHome::
 	setvar VAR_SHUCKIE, HOENN_SHUCKIE_HOME
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
-	clearflag FLAG_TEMP_1
-	addobject LOCALID_HOENN_KIRK_SHUCKIE
+	call HoennSeek_EventScript_TradedMonArrives
 	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end

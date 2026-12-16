@@ -1561,6 +1561,9 @@ bool8 ScrCmd_removenamedmon(struct ScriptContext *ctx)
                     }
                 }
 
+#if IS_HNS
+                HoennTradeMemoryRecordNamed(giftId, &gPlayerParty[i]); // Hoenn & Seek (Dec 16): KENYA/SHUCKIE at their new home
+#endif
                 ZeroMonData(&gPlayerParty[i]);
                 CompactPartySlots();
                 gSpecialVar_Result = MON_GIVEN_TO_PARTY;

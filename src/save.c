@@ -15,6 +15,7 @@
 #include "constants/rematches.h"
 #include "event_data.h"
 #include "hoenn_flags.h" // Hoenn & Seek
+#include "hoenn.h"
 #include "hoenn_save_stream.h" // Hoenn & Seek 2.1-36d
 
 static u16 CalculateChecksum(void *, u16);
@@ -1051,6 +1052,15 @@ u8 LoadGameSave(u8 saveType)
         Hoenn23ClearFlagsAndVars();
 #endif
         gSaveBlock1Ptr->saveVersion = 10;
+    }
+    if (gSaveBlock1Ptr->saveVersion < 11)
+    {
+#if IS_HNS
+        // Hoenn & Seek (Dec 16): the traded-away Pokémon's nicknames, in SaveBlock1's
+        // spare roamer slots and a new tail of SaveBlock3 (src/hoenn_trade_memory.c).
+        HoennTradeMemoryClear();
+#endif
+        gSaveBlock1Ptr->saveVersion = 11;
     }
 
     // Add version migration steps here:

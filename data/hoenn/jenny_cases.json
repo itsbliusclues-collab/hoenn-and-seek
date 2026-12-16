@@ -474,8 +474,8 @@
       "region": "JOHTO",
       "city": {
         "map": "BlackthornCity_hns",
-        "x": 20,
-        "y": 42,
+        "x": 23,
+        "y": 43,
         "facing": "down"
       },
       "gate": [

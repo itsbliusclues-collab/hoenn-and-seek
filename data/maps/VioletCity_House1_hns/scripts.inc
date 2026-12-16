@@ -15,6 +15,7 @@ VioletCity_House1_EventScript_Rudy::
 	goto_if_set FLAG_VIOLET_NPC_TRADE_COMPLETED, VioletCity_House1_EventScript_TradeCompleted
 	ingame_trade INGAME_TRADE_ONIX, VioletCity_House1_Text_YouWillTradeWontYou, VioletCity_House1_EventScript_DeclineTrade, VioletCity_House1_EventScript_NotRequestedMon, VioletCity_House1_Text_MonYouTakeCare
 	setflag FLAG_VIOLET_NPC_TRADE_COMPLETED
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -30,6 +31,7 @@ VioletCity_House1_EventScript_NotRequestedMon::
 	end
 
 VioletCity_House1_EventScript_TradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox VioletCity_House1_Text_After, MSGBOX_DEFAULT
 	release
 	end

@@ -1538,3 +1538,15 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] AZALEA's TAILS case: the grunt says he'll turn himself in, and JENNY's report says he did.
 - [ ] ECRUTEAK's tea house (1F and 2F), calligraphy school and lantern maker: nothing cut off, every cushion can be walked over, nobody stands in a doorway or in front of the stairs.
 - [ ] Return SHUCKIE to KIRK in CIANWOOD: the SHUCKLE appears beside the table at once, and is still there after leaving and coming back. Letting him keep it with you leaves the house empty.
+
+## Traded Pokémon at home (Dec 16, Aidan)
+- [ ] Make each JOHTO/KANTO trade on a new save (VIOLET's ONIX, GOLDENROD 6F's MACHOP, OLIVINE's VOLTORB, JASMINE's STEELIX, BLACKTHORN's MR. MIME, the POWER PLANT's MAGNETON, PEWTER's HAUNTER and BONSLY, MELEMELE's TAUROS): the Pokémon you gave appears in the room right away, with the nickname you gave it, and is still there after leaving and coming back.
+- [ ] HOENN trades (RUSTBORO, FORTREE, PACIFIDLOG, the FRONTIER LOUNGES): same check; trade a second time and the room shows the newer one.
+- [ ] The greeting fits how much it liked you (a freshly caught one vs a maxed-friendship one).
+- [ ] Lead with a Pokémon you got in a trade and talk to its old trainer: they notice it first. Talk to it while it follows in that room: it spots its old trainer.
+- [ ] Deliver KENYA on ROUTE 31: it stays by the man. Evolve it into FEAROW first and the FEAROW stays instead.
+- [ ] Return SHUCKIE to KIRK: it keeps your nickname (if you gave it one).
+- [ ] An old save that traded before Dec 16 shows no Pokémon in those rooms (expected: the names weren't kept).
+- [ ] VIOLET, OLIVINE, RUSTBORO, PACIFIDLOG, BLACKTHORN and GOLDENROD 6F lost their generated house pet (the traded Pokémon takes its place). Fine?
+- [ ] GOLDENROD during the takeover: JENNY's ARCANINE jogs in place and the KOFFING bobs.
+- [ ] BLACKTHORN: jump down the ledge by JENNY's spot; you no longer land on her or her GROWLITHE.

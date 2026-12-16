@@ -107,6 +107,7 @@ Alola_Melemele_Pokecenter_Jessica_TradeWater::
 	waitstate
 	msgbox Alola_Melemele_Pokecenter_Jessica_Text_TakeCare, MSGBOX_DEFAULT
 	setflag FLAG_COMPLETED_TAUROS_TRADE
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -123,6 +124,7 @@ Alola_Melemele_Pokecenter_Jessica_TradeFight::
 	waitstate
 	msgbox Alola_Melemele_Pokecenter_Jessica_Text_TakeCare, MSGBOX_DEFAULT
 	setflag FLAG_COMPLETED_TAUROS_TRADE
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -139,6 +141,7 @@ Alola_Melemele_Pokecenter_Jessica_TradeFire::
 	waitstate
 	msgbox Alola_Melemele_Pokecenter_Jessica_Text_TakeCare, MSGBOX_DEFAULT
 	setflag FLAG_COMPLETED_TAUROS_TRADE
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -148,6 +151,7 @@ Alola_Melemele_Pokecenter_Jessica_DeclineTrade::
 	end
 
 Alola_Melemele_Pokecenter_Jessica_TradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox Alola_Melemele_Pokecenter_Jessica_Text_TradeCompleted, MSGBOX_DEFAULT
 	release
 	end

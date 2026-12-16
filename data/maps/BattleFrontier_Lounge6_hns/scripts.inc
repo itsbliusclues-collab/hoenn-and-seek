@@ -7,6 +7,7 @@ BattleFrontier_Lounge6_EventScript_Trader_hns::
 	goto_if_set FLAG_BATTLE_FRONTIER_TRADE_DONE, BattleFrontier_Lounge6_EventScript_TradeCompleted_hns
 	ingame_trade INGAME_TRADE_MEOWTH, BattleFrontier_Lounge6_Text_WouldYouLikeToTrade_hns, BattleFrontier_Lounge6_EventScript_DeclineTrade_hns, BattleFrontier_Lounge6_EventScript_NotRequestedMon_hns, BattleFrontier_Lounge6_Text_PromiseIllBeGoodToIt_hns
 	setflag FLAG_BATTLE_FRONTIER_TRADE_DONE
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -22,6 +23,7 @@ BattleFrontier_Lounge6_EventScript_NotRequestedMon_hns::
 	end
 
 BattleFrontier_Lounge6_EventScript_TradeCompleted_hns::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox BattleFrontier_Lounge6_Text_SkittySoMuchCuterThanImagined_hns, MSGBOX_DEFAULT
 	release
 	end

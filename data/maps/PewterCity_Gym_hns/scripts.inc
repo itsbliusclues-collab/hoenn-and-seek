@@ -146,6 +146,7 @@ PewterCity_Gym_EventScript_Brock_Trade::
 	goto_if_set FLAG_PEWTER_GYM_NPC_TRADE_COMPLETED, PewterCity_Gym_EventScript_BrockTradeCompleted
 	ingame_trade INGAME_TRADE_BONSLY, PewterCity_Gym_Text_BrockWantToTrade, PewterCity_Gym_EventScript_BrockDeclineTrade, PewterCity_Gym_EventScript_BrockNotRequestedMon, PewterCity_Gym_Text_BrockTakeCare
 	setflag FLAG_PEWTER_GYM_NPC_TRADE_COMPLETED
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -161,6 +162,7 @@ PewterCity_Gym_EventScript_BrockNotRequestedMon::
 	end
 
 PewterCity_Gym_EventScript_BrockTradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox PewterCity_Gym_Text_BrockTradeCompleted, MSGBOX_DEFAULT
 	release
 	end

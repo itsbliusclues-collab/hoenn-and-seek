@@ -109,6 +109,12 @@
 #define HOENN_23_WEEKLY_FLAGS_START 0x2AC0 // 64 weekly flags
 #define HOENN_23_WEEKLY_FLAGS_END   0x2AFF
 
+// Dec 16: the nicknames of the Pokémon you trade away (src/hoenn_trade_memory.c),
+// one per trade slot: the first 7 in SaveBlock1's spare roamer slots (exactly the
+// 84 bytes three unused roamers took), the other 6 at the end of SaveBlock3.
+#define HOENN_TRADE_NAMES_SB1       7
+#define HOENN_TRADE_NAMES_SB3       6
+
 #define IS_HOENN_1_0_FLAG(id)  ((id) >= HOENN_FLAGS_START && (id) <= HOENN_FLAGS_END)
 #define IS_HOENN_EVENT_FLAG(id) ((id) >= HOENN_EVENT_FLAGS_START && (id) <= HOENN_EVENT_FLAGS_END)
 #define IS_HOENN_21_FLAG(id)   ((id) >= HOENN_21_FLAGS_START && (id) <= HOENN_21_FLAGS_END)

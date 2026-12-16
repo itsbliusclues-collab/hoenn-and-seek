@@ -28,6 +28,7 @@ PewterCity_PokemonCenter_EventScript_Mondo::
 	goto_if_set FLAG_PEWTER_NPC_TRADE_COMPLETED, PewterCity_PokemonCenter_EventScript_TradeCompleted
 	ingame_trade INGAME_TRADE_HAUNTER, PewterCity_PokemonCenter_Text_WantToTrade, PewterCity_PokemonCenter_EventScript_DeclineTrade, PewterCity_PokemonCenter_EventScript_NotRequestedMon, PewterCity_PokemonCenter_Text_TakeCare
 	setflag FLAG_PEWTER_NPC_TRADE_COMPLETED
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -43,6 +44,7 @@ PewterCity_PokemonCenter_EventScript_NotRequestedMon::
 	end
 
 PewterCity_PokemonCenter_EventScript_TradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox PewterCity_PokemonCenter_Text_TradeCompleted, MSGBOX_DEFAULT
 	release
 	end

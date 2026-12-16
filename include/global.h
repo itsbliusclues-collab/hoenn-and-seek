@@ -377,6 +377,10 @@ struct SaveBlock3
     // above moves: save version 10 clears them on older saves.
     u8 hoenn23Flags[HOENN_23_FLAGS_BYTES];
     u16 hoenn23Vars[HOENN_23_VARS_COUNT];
+    // Dec 16: the rest of the traded-away Pokémon's nicknames (the first ones are
+    // in SaveBlock1's spare roamer slots; src/hoenn_trade_memory.c). Last, so
+    // nothing above moves: save version 11 clears them on older saves.
+    u8 hoennTradeNames[HOENN_TRADE_NAMES_SB3][POKEMON_NAME_LENGTH];
 #endif
 }; /* max size 1624 bytes */
 
@@ -1303,7 +1307,15 @@ struct SaveBlock1
     /*0x31B3*/ struct ExternalEventData externalEventData;
     /*0x31C7*/ struct ExternalEventFlags externalEventFlags;
     /*0x31DC*/ struct Roamer roamer[ROAMER_COUNT];
+#if IS_HNS
+    // Hoenn & Seek (Dec 16): the first HOENN_TRADE_NAMES_SB1 nicknames of the Pokémon
+    // you traded away (src/hoenn_trade_memory.c) sit in the spare roamer slots,
+    // which nothing ever wrote. The padding keeps everything after it in place.
+    u8 hoennTradeNames[HOENN_TRADE_NAMES_SB1][POKEMON_NAME_LENGTH];
+    u8 roamerPadding[sizeof(struct Roamer) * (7 - ROAMER_COUNT) - HOENN_TRADE_NAMES_SB1 * POKEMON_NAME_LENGTH];
+#else
     /*0x3???*/ struct Roamer roamerPadding[7 - ROAMER_COUNT]; // Padding for extra roamers
+#endif
 #if FREE_ENIGMA_BERRY == FALSE
     /*0x31F8*/ struct EnigmaBerry enigmaBerry;
 #endif //FREE_ENIGMA_BERRY

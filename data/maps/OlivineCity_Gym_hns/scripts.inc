@@ -355,6 +355,7 @@ OlivineCity_Gym_EventScript_Jasmine_Trade::
 	waitstate
 	msgbox OlivineCity_Gym_Text_JasmineTakeCare, MSGBOX_DEFAULT
 	setflag FLAG_OLIVINE_GYM_NPC_TRADE_COMPLETED
+	call HoennSeek_EventScript_TradedMonArrives @ Hoenn & Seek (Dec 16): the Pokémon you gave steps out beside them
 	release
 	end
 
@@ -364,6 +365,7 @@ OlivineCity_Gym_EventScript_JasmineDeclineTrade::
 	end
 
 OlivineCity_Gym_EventScript_JasmineTradeCompleted::
+	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox OlivineCity_Gym_Text_JasmineTradeCompleted, MSGBOX_DEFAULT
 	release
 	end

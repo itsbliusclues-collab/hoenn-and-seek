@@ -1172,6 +1172,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_wallpapers.inc" @ Hoenn & Seek 2.1-33 (lane A): box wallpapers' news
 	.include "data/scripts/hoenn_2_1_lane_b.inc" @ Hoenn & Seek 2.1, builder lane B
 	.include "data/scripts/hoenn_tweaks.inc" @ Hoenn & Seek 2.1.3: small changes from playtests
+	.include "data/scripts/hoenn_trade_memory.inc" @ Hoenn & Seek (Dec 16): traded-away Pokémon at their new homes
 	.include "data/scripts/hoenn_pangea_lane_a.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane A
 	.include "data/scripts/hoenn_pangea_claude.inc" @ Hoenn & Seek 2.2-30: CLAUDE, the finale and the credits (lane A)
 	.include "data/scripts/hoenn_pangea_lane_b.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane B
