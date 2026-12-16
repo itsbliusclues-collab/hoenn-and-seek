@@ -296,6 +296,12 @@ void ScriptContext_SetupScript(const u8 *ptr)
 void ScriptContext_ContinueScript(struct ScriptContext *ctx)
 {
     sGlobalScriptContext = *ctx;
+#if IS_HNS
+    // Hoenn & Seek (Dec 15): coord triggers start here, not in
+    // ScriptContext_SetupScript, so they kept the last script's name card
+    // (MOM's on ROUTE 46's aroma line, SILVER's on ELM's "Thanks").
+    HoennSpeakerOnScriptSetup();
+#endif
     LockPlayerFieldControls();
     sGlobalScriptContextStatus = CONTEXT_RUNNING;
 }

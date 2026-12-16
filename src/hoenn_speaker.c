@@ -53,6 +53,7 @@
 #include "script.h"
 #include "string_util.h"
 #include "text.h"
+#include "window.h"
 #include "constants/characters.h"
 #include "constants/event_objects.h"
 #include "constants/vars.h"
@@ -424,6 +425,10 @@ void HoennSpeakerOnScriptSetup(void)
     sSpeakerGfx = 0;
     sLabelSpeaker = NULL;
     sFromSign = FALSE;
+    // A card set by an earlier script (setspeaker, a phone call) that never
+    // got a box of its own would otherwise win over this script's speaker.
+    if (GetNameboxWindowId() == WINDOW_NONE)
+        gSpeakerName = sAutoName = NULL;
 }
 
 // A trainer walking up to you after spotting you.

@@ -1531,8 +1531,9 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 ## Playtest fixes (Dec 15, Aidan)
 - [ ] House Pokémon by temperament: in a few houses and POKéMON CENTERS, the active ones (PIKACHU, GROWLITHE, ZIGZAGOON, MACHOP...) wander a few tiles but never stand on a door mat, in front of a PC, shelf or person you talk to, or in the only aisle; calm ones look around; SLOWPOKE, SHUCKLE and other sleepy ones never move. Talking to a wandering one still plays its cry and lines.
+- [ ] A trigger you step on starts with no card: ROUTE 46's "A sweet aroma…" line (no MOM card) and ELM's "Thanks, {PLAYER}! You're a great help!" in the lab (PROF. ELM, not SILVER) on a real new game.
 - [ ] SILVER's card reads ??? in NEW BARK and ELM's lab until the police scene names him, then his name (also a name you typed yourself).
-- [ ] PROF. ELM's and PROF. OAK's card stays the same on every line: the lab intro, the phone, VIOLET, ROUTE 30, GOLDENROD, BLACKTHORN, VIRIDIAN. ELM once showed a SILVER card in Aidan's game, which wasn't reproduced here: note the place if it happens again.
+- [ ] PROF. ELM's and PROF. OAK's card stays the same on every line: the lab intro, the phone, VIOLET, ROUTE 30, GOLDENROD, BLACKTHORN, VIRIDIAN.
 - [ ] ECRUTEAK's theater: the ROCKET and the KIMONO GIRLS have no card, and their "ROCKET:" / "KIMONO GIRL:" labels stay in the text. Other role labels (NURSE, MC, GRUNT…) behave the same.
 - [ ] AZALEA's TAILS case: the grunt says he'll turn himself in, and JENNY's report says he did.
 - [ ] ECRUTEAK's tea house (1F and 2F), calligraphy school and lantern maker: nothing cut off, every cushion can be walked over, nobody stands in a doorway or in front of the stairs.
