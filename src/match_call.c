@@ -12,6 +12,7 @@
 #include "field_player_avatar.h"
 #include "main.h"
 #include "match_call.h"
+#include "vs_seeker.h"
 #include "menu.h"
 #include "new_game.h"
 #include "overworld.h"
@@ -1217,14 +1218,14 @@ bool32 HnsUpdateRouteStepCounter(void)
                         VarSet(sHnsMatchCallTrainers[j].itemVar, sHnsMatchCallTrainers[j].giftItems[itemIdx]);
                         FlagSet(sHnsMatchCallTrainers[j].itemFlag);
                     }
-                    else
+                    else if (!IsVsSeekerEnabled()) // Hoenn & Seek: with the Seeker, calls don't arm rematches
                     {
                         UpdateRematchIfDefeated(chosen);
                     }
                     break;
                 }
             }
-            if (j == ARRAY_COUNT(sHnsMatchCallTrainers))
+            if (j == ARRAY_COUNT(sHnsMatchCallTrainers) && !IsVsSeekerEnabled())
                 UpdateRematchIfDefeated(chosen);
 
             sMatchCallState.trainerId = trainerId;
@@ -1819,7 +1820,7 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
     {
         if (sHnsMatchCallTrainers[i].trainerId == trainerId)
         {
-            if (rematchIdx >= 0 && gSaveBlock1Ptr->trainerRematches[rematchIdx] != 0)
+            if (rematchIdx >= 0 && gSaveBlock1Ptr->trainerRematches[rematchIdx] != 0 && !IsVsSeekerEnabled())
             {
                 text = sHnsMatchCallTrainers[i].battleRequestText;
                 newRematchRequest = TRUE;

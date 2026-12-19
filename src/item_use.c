@@ -1662,6 +1662,12 @@ static bool32 IsValidLocationForVsSeeker(void)
 
     if (IsMapTypeOutdoors(mapType))
         return TRUE;
+#if IS_HNS
+    // Hoenn & Seek: caves have rematch trainers too (METEOR FALLS, VICTORY
+    // ROAD, the ABANDONED SHIP's rooms are cave maps).
+    if (mapType == MAP_TYPE_UNDERGROUND)
+        return TRUE;
+#endif
 
     for (i = 0; i < ARRAY_COUNT(validIndoorLocations); i++)
     {

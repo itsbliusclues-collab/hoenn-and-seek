@@ -1552,3 +1552,13 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] VIOLET, OLIVINE, RUSTBORO, PACIFIDLOG, BLACKTHORN and GOLDENROD 6F lost their generated house pet (the traded Pokémon takes its place). Fine?
 - [ ] GOLDENROD during the takeover: JENNY's ARCANINE jogs in place and the KOFFING bobs.
 - [ ] BLACKTHORN: jump down the ledge by JENNY's spot; you no longer land on her or her GROWLITHE.
+
+## Vs. Seeker, part 1: the engine (Dec 18)
+Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debug menu: give item 714) on a save with 3+ badges.
+- [ ] Without it, nothing changes: rematch trainers still phone and ask for battles on their route, and trainers who used to spin still spin.
+- [ ] Use it next to rematch trainers you've beaten (ROUTE 30's JOEY, ROUTE 118's ROSE): some answer with `!!` and spin, others show `X`; trainers you haven't fought show `!`; trainers who never rematch show nothing.
+- [ ] Walk into an answering trainer's sight: they walk up and battle with the team your badges allow. After the battle they stop spinning.
+- [ ] Use it again straight away: it says how many steps it needs. After 100 steps it recharges and the answering trainers go back to normal.
+- [ ] Works in METEOR FALLS and VICTORY ROAD (cave maps); says it can't be used inside houses.
+- [ ] While you hold it, a trainer's call (255 steps on their route) is small talk, never a battle request. WALLY's calls still ask for his rematch.
+

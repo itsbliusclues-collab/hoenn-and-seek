@@ -76,6 +76,14 @@ struct VsSeekerStruct
 };
 
 #define END_TRAINER_INFO 0xFF
+
+#if IS_HNS
+// Hoenn & Seek: trainerRematches[] is u8, and Hoenn trainer IDs are 653+, so
+// "wants a rematch" is stored as 1; the team is picked when the battle starts.
+#define VSSEEKER_REMATCH_MARK(trainerId) ((trainerId) != 0)
+#else
+#define VSSEEKER_REMATCH_MARK(trainerId) (trainerId)
+#endif
 // static declarations
 static EWRAM_DATA struct VsSeekerStruct *sVsSeeker = NULL;
 
@@ -102,6 +110,9 @@ static void StartTrainerObjectMovementScript(struct VsSeekerTrainerInfo * traine
 static void StartAllRespondantIdleMovements(void);
 static bool8 ObjectEventIdIsSane(u8 objectEventId);
 static u8 GetRandomFaceDirectionMovementType();
+#if IS_HNS
+static bool32 IsHnsRematchObject(u8 localId);
+#endif
 
 static const u8 sMovementScript_Wait48[] = {
     MOVEMENT_ACTION_DELAY_16,
@@ -215,6 +226,10 @@ void VsSeekerResetObjectMovementAfterChargeComplete(void)
 
         if (templates[i].movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
             continue;
+#if IS_HNS
+        if (!IsHnsRematchObject(templates[i].localId))
+            continue;
+#endif
 
         movementType = GetRandomFaceDirectionMovementType();
         TryGetObjectEventIdByLocalIdAndMap(templates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
@@ -234,6 +249,12 @@ bool8 UpdateVsSeekerStepCounter(void)
     u8 x = 0;
 
     if (!I_VS_SEEKER_CHARGING) return FALSE;
+#if IS_HNS
+    // Hoenn & Seek: the counter is the phone's rematch counter until you hold
+    // the Seeker; the reset below would stop rematch calls for everyone else.
+    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
+        return FALSE;
+#endif
 
     // This condition helps in case your save file is switching between vs seeker and matchcall
     if (gSaveBlock1Ptr->trainerRematchStepCounter > VSSEEKER_RECHARGE_STEPS && gSaveBlock1Ptr->trainerRematchStepCounter <= 0xFF)
@@ -267,6 +288,10 @@ bool8 UpdateVsSeekerStepCounter(void)
 void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
 {
     if (!I_VS_SEEKER_CHARGING) return;
+#if IS_HNS
+    if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
+        return;
+#endif
 
     FlagClear(I_VS_SEEKER_CHARGING);
     VsSeekerResetChargingStepCounter();
@@ -289,6 +314,10 @@ static void ResetMovementOfRematchableTrainers(void)
 
         if (!objectEvent->active || gSprites[objectEvent->spriteId].data[0] != i)
             continue;
+#if IS_HNS
+        if (!IsHnsRematchObject(objectEvent->localId))
+            continue;
+#endif
 
         gSprites[objectEvent->spriteId].x2 = 0;
         gSprites[objectEvent->spriteId].y2 = 0;
@@ -476,13 +505,26 @@ static u8 GetVsSeekerResponseInArea(void)
         }
 
         rematchTrainerIdx = GetRematchTrainerIdVSSeeker(trainerIdx);
+#if IS_HNS
+        // Hoenn & Seek: trainers who never rematch don't react at all; the
+        // ones who do answer HOENN_VS_SEEKER_ANSWER_PERCENT of the time, and
+        // an X means "not today".
+        if (rematchTrainerIdx == 0)
+            continue;
+        if ((Random() % 100) >= HOENN_VS_SEEKER_ANSWER_PERCENT)
+        {
+            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
+            continue;
+        }
+#else
         if (rematchTrainerIdx == 0)
         {
             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
             continue;
         }
+#endif
 
-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)] = rematchTrainerIdx;
+        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)] = VSSEEKER_REMATCH_MARK(rematchTrainerIdx);
         ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
         sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
@@ -566,6 +608,18 @@ static u32 GetGameProgressFlags()
 
 u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 {
+#if IS_HNS
+    // Hoenn & Seek: Emerald's version counts Emerald story flags (usually 0,
+    // then reads trainerIds[-1]). The ordinary trainers' badge-gated picker
+    // chooses the team; leaders, WALLY and the Elite Four never answer.
+    s32 hnsTableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
+
+    if (!I_VS_SEEKER_CHARGING || hnsTableId < 0 || hnsTableId >= REMATCH_SPECIAL_TRAINER_START)
+        return 0;
+    if (!HasEnoughBadgesForRematch())
+        return 0;
+    return GetRematchTrainerIdFromTable(gRematchTable, trainerId);
+#endif
     u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
     u32 rematchTrainerIdx = GetGameProgressFlags();
 
@@ -758,7 +812,12 @@ static void ClearAllTrainerRematchStates(void)
     if (!CheckBagHasItem(ITEM_VS_SEEKER, 1))
         return;
 
+#if IS_HNS
+    // Hoenn & Seek: WALLY's calls still arm his rematch (special slots).
+    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
+#else
     for (i = 0; i < ARRAY_COUNT(gSaveBlock1Ptr->trainerRematches); i++)
+#endif
         gSaveBlock1Ptr->trainerRematches[i] = 0;
 #endif //FREE_MATCH_CALL
 }
@@ -831,7 +890,28 @@ static void StartAllRespondantIdleMovements(void)
                 SetTrainerMovementType(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
             TryOverrideTemplateCoordsForObjectEvent(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
         }
-        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId)] = GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx);
+        gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId)] = VSSEEKER_REMATCH_MARK(GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx));
     }
 #endif //FREE_MATCH_CALL
 }
+
+#if IS_HNS
+// Hoenn & Seek: an object on this map whose trainer has rematch teams. Only
+// those are ever set spinning by the Seeker, so only those are put back.
+static bool32 IsHnsRematchObject(u8 localId)
+{
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    u32 i;
+
+    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
+    {
+        s32 tableId;
+
+        if (templates[i].localId != localId)
+            continue;
+        tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, GetTrainerFlagFromScript(templates[i].script));
+        return tableId >= 0 && tableId < REMATCH_SPECIAL_TRAINER_START;
+    }
+    return FALSE;
+}
+#endif
