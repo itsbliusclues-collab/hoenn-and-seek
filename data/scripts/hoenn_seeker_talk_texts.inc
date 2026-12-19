@@ -9,6 +9,9 @@ HoennSeek_Text_Seeker_JoeyHns_Talk1::
 HoennSeek_Text_Seeker_JoeyHns_Talk2::
 	.string "My {STR_VAR_3}'s looking sharper\nthan before!\pI doubt there's a POKéMON as cool\nas this guy in your party!$"
 
+HoennSeek_Text_Seeker_JoeyHns_Training::
+	.string "Every SATURDAY morning I'm out\nhere training. Come find me then!$"
+
 HoennSeek_Text_Seeker_JoeyHns_AfterRematch::
 	.string "I'm checking out my RATTATA's\nmoves and devising\lsome strategies.\pWhen I come up with a good one,\nlet's battle!$"
 
@@ -23,6 +26,9 @@ HoennSeek_Text_Seeker_WadeHns_Talk2::
 
 HoennSeek_Text_Seeker_WadeHns_Talk3::
 	.string "Oh yeah, we KO'd a wild {STR_VAR_3}\nwith one hit a while back.\pIt went down so easily, I felt a\nlittle sorry for the poor thing.$"
+
+HoennSeek_Text_Seeker_WadeHns_Training::
+	.string "Every MONDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_WadeHns_AfterRematch::
 	.string "You'll hear from me as soon as I\nfind anything that you might like.$"
@@ -39,6 +45,9 @@ HoennSeek_Text_Seeker_RalphHns_Talk2::
 HoennSeek_Text_Seeker_RalphHns_Talk3::
 	.string "Listen to this! I just beat a\nwild {STR_VAR_3}.\pI told my kid, but he scoffed that\nhe could do the same thing easily.\pBoy, has he gotten cocky…$"
 
+HoennSeek_Text_Seeker_RalphHns_Training::
+	.string "Every TUESDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_RalphHns_AfterRematch::
 	.string "Fishing is a lifelong passion.\pPOKéMON are lifelong friends!$"
 
@@ -53,6 +62,9 @@ HoennSeek_Text_Seeker_LizHns_Talk2::
 
 HoennSeek_Text_Seeker_LizHns_Talk3::
 	.string "Listen, listen! Don't you think\nFALKNER of VIOLET GYM is cool\land handsome?\pBut they say his dad, who's out\ntraining on the road, is even\lcooler than FALKNER.\pI wish I could meet him!$"
+
+HoennSeek_Text_Seeker_LizHns_Training::
+	.string "Every WEDNESDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_LizHns_AfterRematch::
 	.string "I was having a nice chat too.$"
@@ -69,6 +81,9 @@ HoennSeek_Text_Seeker_AnthonyHns_Talk2::
 HoennSeek_Text_Seeker_AnthonyHns_Talk3::
 	.string "Lately, I've been running across\nwild {STR_VAR_3} quite often.\pThey're easily taken care of.$"
 
+HoennSeek_Text_Seeker_AnthonyHns_Training::
+	.string "Every THURSDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_AnthonyHns_AfterRematch::
 	.string "We HIKERS are at our best in\nthe mountains.$"
 
@@ -83,6 +98,9 @@ HoennSeek_Text_Seeker_ToddHns_Talk2::
 
 HoennSeek_Text_Seeker_ToddHns_Talk3::
 	.string "And, you know? Now we can KO\n{STR_VAR_3} easily.\pI should challenge the\nGOLDENROD GYM.$"
+
+HoennSeek_Text_Seeker_ToddHns_Training::
+	.string "Every FRIDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_ToddHns_AfterRematch::
 	.string "Maybe I should take one to\nDAY-CARE, or maybe use some items…$"
@@ -99,6 +117,9 @@ HoennSeek_Text_Seeker_GinaHns_Talk2::
 HoennSeek_Text_Seeker_GinaHns_Talk3::
 	.string "We battled a wild {STR_VAR_3} and\nmanaged to drop it in a\lclose match.\pWe're getting into the groove!$"
 
+HoennSeek_Text_Seeker_GinaHns_Training::
+	.string "Every SATURDAY I'm out here\ntraining all day. Come find\lme then!$"
+
 HoennSeek_Text_Seeker_GinaHns_AfterRematch::
 	.string "You're too strong to be a\npractice partner.$"
 
@@ -113,6 +134,9 @@ HoennSeek_Text_Seeker_IrwinHns_Talk2::
 
 HoennSeek_Text_Seeker_IrwinHns_Talk3::
 	.string "Hearing about your escapades rocks\nmy soul!\pIt sure does!$"
+
+HoennSeek_Text_Seeker_IrwinHns_Training::
+	.string "Every SUNDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_IrwinHns_AfterRematch::
 	.string "I was going to dazzle you with my\nprize POKéMON.\pBut your prowess electrified me!$"
@@ -129,6 +153,9 @@ HoennSeek_Text_Seeker_ArnieHns_Talk2::
 HoennSeek_Text_Seeker_ArnieHns_Talk3::
 	.string "Changing the topic here, I saw a\nwild {STR_VAR_3} for the first time.\pIt was easy to beat, actually.$"
 
+HoennSeek_Text_Seeker_ArnieHns_Training::
+	.string "Every TUESDAY morning I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_ArnieHns_AfterRematch::
 	.string "My VENONAT won me the Bug-Catching\nContest at the NATIONAL PARK.$"
 
@@ -143,6 +170,9 @@ HoennSeek_Text_Seeker_AlanHns_Talk2::
 
 HoennSeek_Text_Seeker_AlanHns_Talk3::
 	.string "By the way, we knocked out a wild\n{STR_VAR_3} just the other day.\pStudying up in advance worked!$"
+
+HoennSeek_Text_Seeker_AlanHns_Training::
+	.string "Every THURSDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_AlanHns_AfterRematch::
 	.string "Darn. I study five hours a\nday too.\pThere's more to learning than just\nreading books.$"
@@ -159,6 +189,9 @@ HoennSeek_Text_Seeker_DanaHns_Talk2::
 HoennSeek_Text_Seeker_DanaHns_Talk3::
 	.string "It took only an instant to KO a\nwild {STR_VAR_3}.\pIt must be because of the battling\ntips you gave me last time.$"
 
+HoennSeek_Text_Seeker_DanaHns_Training::
+	.string "Every MONDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_DanaHns_AfterRematch::
 	.string "I know something good!\pMOOMOO FARM's milk is famous for\nits flavor.$"
 
@@ -173,6 +206,9 @@ HoennSeek_Text_Seeker_ChadHns_Talk2::
 
 HoennSeek_Text_Seeker_ChadHns_Talk3::
 	.string "I'm going to study hard so PROF.\nOAK will make me his assistant!$"
+
+HoennSeek_Text_Seeker_ChadHns_Training::
+	.string "Every WEDNESDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_ChadHns_AfterRematch::
 	.string "I have to take so many tests, I\ndon't have much time for POKéMON.\pSo when I do get to play, I\nreally concentrate.$"
@@ -189,6 +225,9 @@ HoennSeek_Text_Seeker_DerekHns_Talk2::
 HoennSeek_Text_Seeker_DerekHns_Talk3::
 	.string "How is your PIKACHU doing?\pLet's get together and brag about\nour PIKACHU!$"
 
+HoennSeek_Text_Seeker_DerekHns_Training::
+	.string "Every FRIDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_DerekHns_AfterRematch::
 	.string "I'm not listening to\nyour bragging!\pWe POKé FANS have a policy of not\nlistening to bragging!$"
 
@@ -203,6 +242,9 @@ HoennSeek_Text_Seeker_TullyHns_Talk2::
 
 HoennSeek_Text_Seeker_TullyHns_Talk3::
 	.string "Oh yeah, I KO'd a wild {STR_VAR_3}.\pIt was huge! Bigger than I can\nstretch my arms, I swear!$"
+
+HoennSeek_Text_Seeker_TullyHns_Training::
+	.string "Every SATURDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_TullyHns_AfterRematch::
 	.string "I want to become the trainer CHAMP\nusing the POKéMON I caught myself.\pThat's the best part of fishing!$"
@@ -219,6 +261,9 @@ HoennSeek_Text_Seeker_BrentHns_Talk2::
 HoennSeek_Text_Seeker_BrentHns_Talk3::
 	.string "Did you know…? BILL's originally\nfrom GOLDENROD.\pEvidently, BILL isn't very good\nat battling.$"
 
+HoennSeek_Text_Seeker_BrentHns_Training::
+	.string "Every SUNDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_BrentHns_AfterRematch::
 	.string "I'd be happy just to own a single\nrare POKéMON.$"
 
@@ -233,6 +278,9 @@ HoennSeek_Text_Seeker_TiffanyHns_Talk2::
 
 HoennSeek_Text_Seeker_TiffanyHns_Talk3::
 	.string "Oh, and we had to battle a wild\n{STR_VAR_3} a while ago…\pMy CLEFAIRY came close\nto fainting!\pIsn't that awful? I hate those\nnasty {STR_VAR_3}!$"
+
+HoennSeek_Text_Seeker_TiffanyHns_Training::
+	.string "Every TUESDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_TiffanyHns_AfterRematch::
 	.string "I'm having a picnic with POKéMON.\pWon't you join us?$"
@@ -249,6 +297,9 @@ HoennSeek_Text_Seeker_VanceHns_Talk2::
 HoennSeek_Text_Seeker_VanceHns_Talk3::
 	.string "We can easily beat wild\n{STR_VAR_3} now!\p…Huh? You too? Isn't that great?$"
 
+HoennSeek_Text_Seeker_VanceHns_Training::
+	.string "Every THURSDAY I'm out here\ntraining all day. Come find\lme then!$"
+
 HoennSeek_Text_Seeker_VanceHns_AfterRematch::
 	.string "ARTICUNO, ZAPDOS and MOLTRES are\nthe three legendary bird POKéMON.\pI heard there are other legendary\nbirds, though.$"
 
@@ -263,6 +314,9 @@ HoennSeek_Text_Seeker_WiltonHns_Talk2::
 
 HoennSeek_Text_Seeker_WiltonHns_Talk3::
 	.string "We beat a wild {STR_VAR_3}…\pYou know, I have more fun fishing\nthan beating wild POKéMON.$"
+
+HoennSeek_Text_Seeker_WiltonHns_Training::
+	.string "Every MONDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_WiltonHns_AfterRematch::
 	.string "That POLIWAG that got away… it\nwas huge.\pI swear it must've been 16\nfeet long!$"
@@ -279,6 +333,9 @@ HoennSeek_Text_Seeker_KenjiHns_Talk2::
 HoennSeek_Text_Seeker_KenjiHns_Talk3::
 	.string "I'm in training now.\pI apologize, but come back\nanother time.\pOooooaaarrrgh!$"
 
+HoennSeek_Text_Seeker_KenjiHns_Training::
+	.string "Every WEDNESDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_KenjiHns_AfterRematch::
 	.string "This calls for extreme measures.\pI must take to the hills and train\nin solitude.$"
 
@@ -293,6 +350,9 @@ HoennSeek_Text_Seeker_ParryHns_Talk2::
 
 HoennSeek_Text_Seeker_ParryHns_Talk3::
 	.string "Yeah, we KO'd a wild {STR_VAR_3}!\pThat was okay, but I wanted to\ncatch it…$"
+
+HoennSeek_Text_Seeker_ParryHns_Training::
+	.string "Every FRIDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_ParryHns_AfterRematch::
 	.string "I'm not much good at\nthinking, see?\pSo, I just plow ahead with power!$"
@@ -309,6 +369,9 @@ HoennSeek_Text_Seeker_ErinHns_Talk2::
 HoennSeek_Text_Seeker_ErinHns_Talk3::
 	.string "And, and… I just battled and beat\na wild {STR_VAR_3}!\pI've raised my POKéMON properly!$"
 
+HoennSeek_Text_Seeker_ErinHns_Training::
+	.string "Every SATURDAY morning I'm out\nhere training. Come find me then!$"
+
 HoennSeek_Text_Seeker_ErinHns_AfterRematch::
 	.string "I've been to many GYMS, but the\nGYM in GOLDENROD is my favorite.\pIt's filled with pretty flowers!$"
 
@@ -323,6 +386,9 @@ HoennSeek_Text_Seeker_JackHns_Talk2::
 
 HoennSeek_Text_Seeker_JackHns_Talk3::
 	.string "Did you know? When it's raining,\nTHUNDER is sure to strike.\pMy friend heard some great tips.\nWhen he tells me, I'll tell you!$"
+
+HoennSeek_Text_Seeker_JackHns_Training::
+	.string "Every THURSDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_JackHns_AfterRematch::
 	.string "There is a lot to learn.\pFor example…\pThere are 92 kinds of TMs.\pTraded POKéMON level up faster.$"
@@ -339,6 +405,9 @@ HoennSeek_Text_Seeker_BeverlyHns_Talk2::
 HoennSeek_Text_Seeker_BeverlyHns_Talk3::
 	.string "Are your POKéMON in prime form?\pLet's chat about POKéMON\nagain sometime.$"
 
+HoennSeek_Text_Seeker_BeverlyHns_Training::
+	.string "Every SUNDAY morning I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_BeverlyHns_AfterRematch::
 	.string "I must say, your POKéMON are quite\ncute, too.$"
 
@@ -350,6 +419,9 @@ HoennSeek_Text_Seeker_HueyHns_Talk1::
 
 HoennSeek_Text_Seeker_HueyHns_Talk2::
 	.string "We have to battle again sometime.\pYou can bet I'm going to keep\nchallenging you till I win.$"
+
+HoennSeek_Text_Seeker_HueyHns_Training::
+	.string "Every MONDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_HueyHns_AfterRematch::
 	.string "What power! How would you like to\nsail the seas with me?$"
@@ -366,6 +438,9 @@ HoennSeek_Text_Seeker_GavenHns_Talk2::
 HoennSeek_Text_Seeker_GavenHns_Talk3::
 	.string "I obsess over how to beat you.$"
 
+HoennSeek_Text_Seeker_GavenHns_Training::
+	.string "Every TUESDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_GavenHns_AfterRematch::
 	.string "To get to POKéMON LEAGUE, you have\nto get through VICTORY ROAD.\pBut VICTORY ROAD is tough.\pPractically nobody goes there!$"
 
@@ -380,6 +455,9 @@ HoennSeek_Text_Seeker_BethHns_Talk2::
 
 HoennSeek_Text_Seeker_BethHns_Talk3::
 	.string "Let's battle again sometime!$"
+
+HoennSeek_Text_Seeker_BethHns_Training::
+	.string "Every WEDNESDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_BethHns_AfterRematch::
 	.string "POKéMON are invaluable,\nlifelong partners.$"
@@ -396,6 +474,9 @@ HoennSeek_Text_Seeker_JoseHns_Talk2::
 HoennSeek_Text_Seeker_JoseHns_Talk3::
 	.string "A while ago, my FARFETCH'D KO'd a\nwild {STR_VAR_3}.\pYou should have seen FARFETCH'D\nwield that stick.\pAmazing stuff!$"
 
+HoennSeek_Text_Seeker_JoseHns_Training::
+	.string "Every FRIDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_JoseHns_AfterRematch::
 	.string "BIRD KEEPERS like me mimic bird\nwhistles to command POKéMON.$"
 
@@ -411,6 +492,9 @@ HoennSeek_Text_Seeker_ReenaHns_Talk2::
 HoennSeek_Text_Seeker_ReenaHns_Talk3::
 	.string "Don't be too proud just because\nyou happened to beat me…\pIt was a fluke!$"
 
+HoennSeek_Text_Seeker_ReenaHns_Training::
+	.string "Every SUNDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_ReenaHns_AfterRematch::
 	.string "You're just a kid, but you're not\nto be underestimated either.$"
 
@@ -422,6 +506,9 @@ HoennSeek_Text_Seeker_AlexHns_Talk1::
 
 HoennSeek_Text_Seeker_AlexHns_Talk2::
 	.string "I heard other regions have kings\nand queens.\pWhy doesn't KANTO have\nany royalty?$"
+
+HoennSeek_Text_Seeker_AlexHns_Training::
+	.string "Every MONDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_AlexHns_AfterRematch::
 	.string "Maybe I'm just a pawn after all.$"
@@ -435,6 +522,9 @@ HoennSeek_Text_Seeker_RileyHns_Talk1::
 HoennSeek_Text_Seeker_RileyHns_Talk2::
 	.string "You JOHTO kids aren't bad. Maybe I\nmisjudged you.\pDon't let it go to your\nhead though!$"
 
+HoennSeek_Text_Seeker_RileyHns_Training::
+	.string "Every MONDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_RileyHns_AfterRematch::
 	.string "Maybe I should train in JOHTO\nafter all.$"
 
@@ -446,6 +536,9 @@ HoennSeek_Text_Seeker_TrevorHns_Talk1::
 
 HoennSeek_Text_Seeker_TrevorHns_Talk2::
 	.string "Some POKéMON moves are stronger\nwhen your POKéMON feels more\lfriendly toward you!$"
+
+HoennSeek_Text_Seeker_TrevorHns_Training::
+	.string "Every WEDNESDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_TrevorHns_AfterRematch::
 	.string "Friendship makes POKéMON stronger.\nI'm sure of it!$"
@@ -459,6 +552,9 @@ HoennSeek_Text_Seeker_KyleHns_Talk1::
 HoennSeek_Text_Seeker_KyleHns_Talk2::
 	.string "Do you remember? The secrets\nof fishing?\pPatience, and a good rod.$"
 
+HoennSeek_Text_Seeker_KyleHns_Training::
+	.string "Every SUNDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_KyleHns_AfterRematch::
 	.string "The thrill of battle is almost as\ngood as a big catch!$"
 
@@ -470,6 +566,9 @@ HoennSeek_Text_Seeker_CarterHns_Talk1::
 
 HoennSeek_Text_Seeker_CarterHns_Talk2::
 	.string "Did you know there are starter\nPOKéMON from many\ldifferent regions?\pI want to collect them all!$"
+
+HoennSeek_Text_Seeker_CarterHns_Training::
+	.string "Every THURSDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_CarterHns_AfterRematch::
 	.string "There are so many starters from\ndifferent regions to collect!$"
@@ -483,6 +582,9 @@ HoennSeek_Text_Seeker_HillaryHns_Talk1::
 HoennSeek_Text_Seeker_HillaryHns_Talk2::
 	.string "Are you playing games instead of\ndoing homework?$"
 
+HoennSeek_Text_Seeker_HillaryHns_Training::
+	.string "Every FRIDAY morning I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_HillaryHns_AfterRematch::
 	.string "Teaching POKéMON is just like\nteaching children. Patience!$"
 
@@ -494,6 +596,9 @@ HoennSeek_Text_Seeker_RobHns_Talk1::
 
 HoennSeek_Text_Seeker_RobHns_Talk2::
 	.string "I saw a BUG-type GYM LEADER in\nVIRIDIAN FOREST!$"
+
+HoennSeek_Text_Seeker_RobHns_Training::
+	.string "Every TUESDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_RobHns_AfterRematch::
 	.string "I caught every bug in VIRIDIAN. Is\nthere a better FOREST somewhere?$"
@@ -507,6 +612,9 @@ HoennSeek_Text_Seeker_NicoleHns_Talk1::
 HoennSeek_Text_Seeker_NicoleHns_Talk2::
 	.string "Swimming with POKéMON is the\nbest exercise.$"
 
+HoennSeek_Text_Seeker_NicoleHns_Training::
+	.string "Every SUNDAY morning I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_NicoleHns_AfterRematch::
 	.string "Win or lose, I'm getting fit and\nso are my POKéMON!$"
 
@@ -518,6 +626,9 @@ HoennSeek_Text_Seeker_BillyHns_Talk1::
 
 HoennSeek_Text_Seeker_BillyHns_Talk2::
 	.string "Tests are coming up, but I'd\nrather be battling.\pBook smarts aren't\neverything, right?$"
+
+HoennSeek_Text_Seeker_BillyHns_Training::
+	.string "Every SATURDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_BillyHns_AfterRematch::
 	.string "Book smarts aren't everything. I\nneed battle experience too!$"
@@ -531,6 +642,9 @@ HoennSeek_Text_Seeker_KennyHns_Talk1::
 HoennSeek_Text_Seeker_KennyHns_Talk2::
 	.string "I visited the PEWTER MUSEUM!\pDid you know the entire KANTO\nregion was once under water?$"
 
+HoennSeek_Text_Seeker_KennyHns_Training::
+	.string "Every TUESDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_KennyHns_AfterRematch::
 	.string "The power of POKéMON is like\nerosion. We will persevere!$"
 
@@ -542,6 +656,9 @@ HoennSeek_Text_Seeker_JoelHns_Talk1::
 
 HoennSeek_Text_Seeker_JoelHns_Talk2::
 	.string "There was an accident on\nCYCLING ROAD.\pBeing safe is the coolest thing\nyou can be.$"
+
+HoennSeek_Text_Seeker_JoelHns_Training::
+	.string "Every THURSDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_JoelHns_AfterRematch::
 	.string "I'll keep training to be as cool\nas you, kid!$"
@@ -555,6 +672,9 @@ HoennSeek_Text_Seeker_CharlesHns_Talk1::
 HoennSeek_Text_Seeker_CharlesHns_Talk2::
 	.string "CYCLING ROAD at night is\nsomething else.\pThe streetlights and the wind…\nit's freedom!$"
 
+HoennSeek_Text_Seeker_CharlesHns_Training::
+	.string "Every FRIDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_CharlesHns_AfterRematch::
 	.string "I met a trainer like you in UNOVA.\nDon't crash out!$"
 
@@ -566,6 +686,9 @@ HoennSeek_Text_Seeker_AmyAndLiv1_Talk1::
 
 HoennSeek_Text_Seeker_AmyAndLiv1_Talk2::
 	.string "LIV: We're training together\nevery day!\pAMY: Together is the best way!$"
+
+HoennSeek_Text_Seeker_AmyAndLiv1_Training::
+	.string "Every WEDNESDAY morning we're out\nhere training. Come find us then!$"
 
 HoennSeek_Text_Seeker_AmyAndLiv1_AfterRematch::
 	.string "AMY: You have to think about all\nkinds of things when you're\lbattling against two TRAINERS.$"
@@ -579,6 +702,9 @@ HoennSeek_Text_Seeker_AnnaAndMeg1_Talk1::
 HoennSeek_Text_Seeker_AnnaAndMeg1_Talk2::
 	.string "MEG: ANNA says I'm getting good!$"
 
+HoennSeek_Text_Seeker_AnnaAndMeg1_Training::
+	.string "Every MONDAY morning we're out\nhere training. Come find us then!$"
+
 HoennSeek_Text_Seeker_AnnaAndMeg1_AfterRematch::
 	.string "ANNA: Your POKéMON have some\ngood combinations.\pI'd say you're second only to us!$"
 
@@ -590,6 +716,9 @@ HoennSeek_Text_Seeker_Bernie1_Talk1::
 
 HoennSeek_Text_Seeker_Bernie1_Talk2::
 	.string "It's hot on ROUTE 114 today. Just\nperfect for training!$"
+
+HoennSeek_Text_Seeker_Bernie1_Training::
+	.string "Every SUNDAY I'm out here training\nall day. Come find me then!$"
 
 HoennSeek_Text_Seeker_Bernie1_AfterRematch::
 	.string "You really do have to be careful\nwith any sort of fire in a forest.\pDon't ever underestimate the power\nof fire.$"
@@ -603,6 +732,9 @@ HoennSeek_Text_Seeker_Brooke1_Talk1::
 HoennSeek_Text_Seeker_Brooke1_Talk2::
 	.string "I've been studying the JOHTO\nCHAMPION's style. Yours.\pIt's educational.$"
 
+HoennSeek_Text_Seeker_Brooke1_Training::
+	.string "Every TUESDAY I'm out here\ntraining all day. Come find\lme then!$"
+
 HoennSeek_Text_Seeker_Brooke1_AfterRematch::
 	.string "Maybe I should have stopped my\nPOKéMON from evolving until they\llearned better moves…$"
 
@@ -614,6 +746,9 @@ HoennSeek_Text_Seeker_Calvin1_Talk1::
 
 HoennSeek_Text_Seeker_Calvin1_Talk2::
 	.string "I've been training every day\nafter school!$"
+
+HoennSeek_Text_Seeker_Calvin1_Training::
+	.string "Every SUNDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Calvin1_AfterRematch::
 	.string "If you're going to get stronger,\nI'll get stronger, too.$"
@@ -627,6 +762,9 @@ HoennSeek_Text_Seeker_Catherine1_Talk1::
 HoennSeek_Text_Seeker_Catherine1_Talk2::
 	.string "The rain on ROUTE 119 makes\nus tougher.$"
 
+HoennSeek_Text_Seeker_Catherine1_Training::
+	.string "Every FRIDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_Catherine1_AfterRematch::
 	.string "In the same way that you, as a\nTRAINER, rely on your POKéMON,\lyour POKéMON rely on you.$"
 
@@ -638,6 +776,9 @@ HoennSeek_Text_Seeker_Cristin1_Talk1::
 
 HoennSeek_Text_Seeker_Cristin1_Talk2::
 	.string "Training on ROUTE 121 is\ngoing well.$"
+
+HoennSeek_Text_Seeker_Cristin1_Training::
+	.string "Every MONDAY I'm out here training\nall day. Come find me then!$"
 
 HoennSeek_Text_Seeker_Cristin1_AfterRematch::
 	.string "An opponent I just can't beat…\nSnivel… I can't believe this\lis happening…$"
@@ -651,6 +792,9 @@ HoennSeek_Text_Seeker_Cyndy1_Talk1::
 HoennSeek_Text_Seeker_Cyndy1_Talk2::
 	.string "I'm getting stronger every day!$"
 
+HoennSeek_Text_Seeker_Cyndy1_Training::
+	.string "Every MONDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_Cyndy1_AfterRematch::
 	.string "Even when I lose, I still get some\nenjoyment out of it. It must be\lthat I love POKéMON.$"
 
@@ -662,6 +806,9 @@ HoennSeek_Text_Seeker_Diana1_Talk1::
 
 HoennSeek_Text_Seeker_Diana1_Talk2::
 	.string "The view from up here is amazing!$"
+
+HoennSeek_Text_Seeker_Diana1_Training::
+	.string "Every MONDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Diana1_AfterRematch::
 	.string "I'll forget about losing and just\nenjoy this bumpy hike.$"
@@ -675,6 +822,9 @@ HoennSeek_Text_Seeker_Dylan1_Talk1::
 HoennSeek_Text_Seeker_Dylan1_Talk2::
 	.string "Cross-training is the secret.\nBattling too!$"
 
+HoennSeek_Text_Seeker_Dylan1_Training::
+	.string "Every TUESDAY morning I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Dylan1_AfterRematch::
 	.string "I was tops in swimming and\ncycling, but I'm not quite that\lconfident with POKéMON yet.$"
 
@@ -686,6 +836,9 @@ HoennSeek_Text_Seeker_Ethan1_Talk1::
 
 HoennSeek_Text_Seeker_Ethan1_Talk2::
 	.string "The ash makes great\ncampfire stories.$"
+
+HoennSeek_Text_Seeker_Ethan1_Training::
+	.string "Every TUESDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Ethan1_AfterRematch::
 	.string "I should get an ACRO BIKE from\nRYDEL in MAUVILLE CITY…$"
@@ -699,6 +852,9 @@ HoennSeek_Text_Seeker_Fernando1_Talk1::
 HoennSeek_Text_Seeker_Fernando1_Talk2::
 	.string "The acoustics on ROUTE 123\nare amazing.$"
 
+HoennSeek_Text_Seeker_Fernando1_Training::
+	.string "Every THURSDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Fernando1_AfterRematch::
 	.string "I thought you'd be so enthralled\nby my tune, you'd lose.$"
 
@@ -710,6 +866,9 @@ HoennSeek_Text_Seeker_Haley1_Talk1::
 
 HoennSeek_Text_Seeker_Haley1_Talk2::
 	.string "I'm training on ROUTE 104\nevery day!$"
+
+HoennSeek_Text_Seeker_Haley1_Training::
+	.string "Every THURSDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_Haley1_AfterRematch::
 	.string "I made the decision to battle, so\nI can accept this loss with grace.\pI am still upset about losing!$"
@@ -723,6 +882,9 @@ HoennSeek_Text_Seeker_Isaac1_Talk1::
 HoennSeek_Text_Seeker_Isaac1_Talk2::
 	.string "I raised a new team.\nThey're impressive.$"
 
+HoennSeek_Text_Seeker_Isaac1_Training::
+	.string "Every WEDNESDAY morning I'm out\nhere training. Come find me then!$"
+
 HoennSeek_Text_Seeker_Isaac1_AfterRematch::
 	.string "Your POKéMON are growing good! You\nshould enter them in CONTESTS.$"
 
@@ -734,6 +896,9 @@ HoennSeek_Text_Seeker_Isaiah1_Talk1::
 
 HoennSeek_Text_Seeker_Isaiah1_Talk2::
 	.string "Run, swim, battle. Repeat.$"
+
+HoennSeek_Text_Seeker_Isaiah1_Training::
+	.string "Every SATURDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_Isaiah1_AfterRematch::
 	.string "I'll eventually reach EVER GRANDE\nCITY where I can eventually win…$"
@@ -747,6 +912,9 @@ HoennSeek_Text_Seeker_Jackson1_Talk1::
 HoennSeek_Text_Seeker_Jackson1_Talk2::
 	.string "A ranger never stops training.$"
 
+HoennSeek_Text_Seeker_Jackson1_Training::
+	.string "Every SATURDAY I'm out here\ntraining all day. Come find\lme then!$"
+
 HoennSeek_Text_Seeker_Jackson1_AfterRematch::
 	.string "Believe in your POKéMON. Believe\nin yourself.\pThe road will reveal itself\nto you.$"
 
@@ -758,6 +926,9 @@ HoennSeek_Text_Seeker_Jessica1_Talk1::
 
 HoennSeek_Text_Seeker_Jessica1_Talk2::
 	.string "Beauty takes effort, you know. So\ndoes battling.$"
+
+HoennSeek_Text_Seeker_Jessica1_Training::
+	.string "Every TUESDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_Jessica1_AfterRematch::
 	.string "Maybe I'll go catch more POKéMON\nat the SAFARI.$"
@@ -771,6 +942,9 @@ HoennSeek_Text_Seeker_JohnAndJay1_Talk1::
 HoennSeek_Text_Seeker_JohnAndJay1_Talk2::
 	.string "JAY: JOHN says we're too old\nto battle.\pJOHN: I said no such thing!$"
 
+HoennSeek_Text_Seeker_JohnAndJay1_Training::
+	.string "Every WEDNESDAY we're out here\ntraining all day. Come find\lus then!$"
+
 HoennSeek_Text_Seeker_JohnAndJay1_AfterRematch::
 	.string "JOHN: Married for fifty years…\pOn reflection, the dear wife and\nI, we battled day in and day out…$"
 
@@ -782,6 +956,9 @@ HoennSeek_Text_Seeker_Karen1_Talk1::
 
 HoennSeek_Text_Seeker_Karen1_Talk2::
 	.string "My {STR_VAR_3} got a perfect score on\nits training!$"
+
+HoennSeek_Text_Seeker_Karen1_Training::
+	.string "Every SUNDAY morning I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Karen1_AfterRematch::
 	.string "You've beaten ROXANNE? I can't\nbeat you, then. Not yet.$"
@@ -795,6 +972,9 @@ HoennSeek_Text_Seeker_KiraAndDan1_Talk1::
 HoennSeek_Text_Seeker_KiraAndDan1_Talk2::
 	.string "DAN: KIRA wants a rematch.\pKIRA: You do too!$"
 
+HoennSeek_Text_Seeker_KiraAndDan1_Training::
+	.string "Every SUNDAY night we're out here\ntraining. Come find us then!$"
+
 HoennSeek_Text_Seeker_KiraAndDan1_AfterRematch::
 	.string "DAN: We can't find any treasures,\nwe lose at POKéMON…\pI want to go home… But if I say\nthat, she gets all angry with me…$"
 
@@ -806,6 +986,9 @@ HoennSeek_Text_Seeker_Koji1_Talk1::
 
 HoennSeek_Text_Seeker_Koji1_Talk2::
 	.string "The sea makes my legs strong. Hah!$"
+
+HoennSeek_Text_Seeker_Koji1_Training::
+	.string "Every SATURDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Koji1_AfterRematch::
 	.string "Want to go barefoot for a while?\nSo I can try your RUNNING SHOES?$"
@@ -819,6 +1002,9 @@ HoennSeek_Text_Seeker_Lao1_Talk1::
 HoennSeek_Text_Seeker_Lao1_Talk2::
 	.string "My {STR_VAR_3} is getting sneakier!$"
 
+HoennSeek_Text_Seeker_Lao1_Training::
+	.string "Every WEDNESDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Lao1_AfterRematch::
 	.string "My flawless concealment was let\ndown by my immature battle skills…\pI bid thee farewell.$"
 
@@ -830,6 +1016,9 @@ HoennSeek_Text_Seeker_LilaAndRoy1_Talk1::
 
 HoennSeek_Text_Seeker_LilaAndRoy1_Talk2::
 	.string "ROY: LILA says I'm slow.\pOur team's getting faster, though!$"
+
+HoennSeek_Text_Seeker_LilaAndRoy1_Training::
+	.string "Every FRIDAY morning we're out\nhere training. Come find us then!$"
 
 HoennSeek_Text_Seeker_LilaAndRoy1_AfterRematch::
 	.string "LILA: Sigh…\pIf I had a nice boyfriend, we'd\nbeat anyone with\llovely combinations…$"
@@ -843,6 +1032,9 @@ HoennSeek_Text_Seeker_Lola1_Talk1::
 HoennSeek_Text_Seeker_Lola1_Talk2::
 	.string "My big sister says I'm a real\ntrainer now.\pIsn't that cool?$"
 
+HoennSeek_Text_Seeker_Lola1_Training::
+	.string "Every FRIDAY morning I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Lola1_AfterRematch::
 	.string "If I have an inner tube, me and my\nPOKéMON's cuteness goes way up!$"
 
@@ -854,6 +1046,9 @@ HoennSeek_Text_Seeker_Madeline1_Talk1::
 
 HoennSeek_Text_Seeker_Madeline1_Talk2::
 	.string "A lady always trains with grace.$"
+
+HoennSeek_Text_Seeker_Madeline1_Training::
+	.string "Every SATURDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_Madeline1_AfterRematch::
 	.string "You've remained very good at this.\nI must say I'm impressed!$"
@@ -867,6 +1062,9 @@ HoennSeek_Text_Seeker_Nicolas1_Talk1::
 HoennSeek_Text_Seeker_Nicolas1_Talk2::
 	.string "Dragons respect strength. I\nrespect you.$"
 
+HoennSeek_Text_Seeker_Nicolas1_Training::
+	.string "Every THURSDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Nicolas1_AfterRematch::
 	.string "You've obviously kept up your\nPOKéMON training.\pSo long as you remain strong, I,\ntoo, can become stronger!$"
 
@@ -878,6 +1076,9 @@ HoennSeek_Text_Seeker_Nob1_Talk1::
 
 HoennSeek_Text_Seeker_Nob1_Talk2::
 	.string "I broke ten boards with one\nchop today!\pOSU!$"
+
+HoennSeek_Text_Seeker_Nob1_Training::
+	.string "Every THURSDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_Nob1_AfterRematch::
 	.string "My POKéMON will grow stronger!\nI'll redouble my training!$"
@@ -891,6 +1092,9 @@ HoennSeek_Text_Seeker_Robert1_Talk1::
 HoennSeek_Text_Seeker_Robert1_Talk2::
 	.string "The winds on ROUTE 120 are\nperfect today.$"
 
+HoennSeek_Text_Seeker_Robert1_Training::
+	.string "Every SUNDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_Robert1_AfterRematch::
 	.string "My POKéMON are growing stronger. I\nhave to grow stronger, too.$"
 
@@ -902,6 +1106,9 @@ HoennSeek_Text_Seeker_Rose1_Talk1::
 
 HoennSeek_Text_Seeker_Rose1_Talk2::
 	.string "The flowers on ROUTE 118\nare blooming.\pI've been training while I\npick them.$"
+
+HoennSeek_Text_Seeker_Rose1_Training::
+	.string "Every THURSDAY morning I'm out\nhere training. Come find me then!$"
 
 HoennSeek_Text_Seeker_Rose1_AfterRematch::
 	.string "If you use a sweet aroma properly,\nPOKéMON will be attracted by it.$"
@@ -915,6 +1122,9 @@ HoennSeek_Text_Seeker_Sawyer1_Talk1::
 HoennSeek_Text_Seeker_Sawyer1_Talk2::
 	.string "The volcano's quiet. Good\nfor training.$"
 
+HoennSeek_Text_Seeker_Sawyer1_Training::
+	.string "Every FRIDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Sawyer1_AfterRematch::
 	.string "Actually, it really is hot here.\nI'm overdressed for these parts.$"
 
@@ -926,6 +1136,9 @@ HoennSeek_Text_Seeker_Shelby1_Talk1::
 
 HoennSeek_Text_Seeker_Shelby1_Talk2::
 	.string "Old age is no excuse to\nstop training.$"
+
+HoennSeek_Text_Seeker_Shelby1_Training::
+	.string "Every SATURDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Shelby1_AfterRematch::
 	.string "Perhaps your heart has become one\nwith the hearts of your POKéMON.$"
@@ -939,6 +1152,9 @@ HoennSeek_Text_Seeker_Timothy1_Talk1::
 HoennSeek_Text_Seeker_Timothy1_Talk2::
 	.string "Mastery takes years. I have them.$"
 
+HoennSeek_Text_Seeker_Timothy1_Training::
+	.string "Every FRIDAY I'm out here training\nall day. Come find me then!$"
+
 HoennSeek_Text_Seeker_Timothy1_AfterRematch::
 	.string "All it takes is effort!\pI lost because I haven't put in\nenough effort!$"
 
@@ -950,6 +1166,9 @@ HoennSeek_Text_Seeker_Trent1_Talk1::
 
 HoennSeek_Text_Seeker_Trent1_Talk2::
 	.string "Mountains make you strong, hah!$"
+
+HoennSeek_Text_Seeker_Trent1_Training::
+	.string "Every TUESDAY night I'm out here\ntraining. Come find me then!$"
 
 HoennSeek_Text_Seeker_Trent1_AfterRematch::
 	.string "I hear there are some seriously\ntough TRAINERS on top\lof MT. CHIMNEY.\pI intend to get up there and give\nthem a challenge!$"
@@ -963,6 +1182,9 @@ HoennSeek_Text_Seeker_Valerie1_Talk1::
 HoennSeek_Text_Seeker_Valerie1_Talk2::
 	.string "I dreamed of our battle. You lost,\nin my dream.\pHehehe…$"
 
+HoennSeek_Text_Seeker_Valerie1_Training::
+	.string "Every MONDAY night I'm out here\ntraining. Come find me then!$"
+
 HoennSeek_Text_Seeker_Valerie1_AfterRematch::
 	.string "The POKéMON at rest here…\nSometimes, they play…$"
 
@@ -975,6 +1197,9 @@ HoennSeek_Text_Seeker_Walter1_Talk1::
 HoennSeek_Text_Seeker_Walter1_Talk2::
 	.string "A gentleman always returns\na challenge.$"
 
+HoennSeek_Text_Seeker_Walter1_Training::
+	.string "Every WEDNESDAY I'm out here\ntraining all day. Come find\lme then!$"
+
 HoennSeek_Text_Seeker_Walter1_AfterRematch::
 	.string "Your POKéMON and you…\pYour prowess together will be\nconsidered strong, even overseas.$"
 
@@ -986,6 +1211,9 @@ HoennSeek_Text_Seeker_Wilton1_Talk1::
 
 HoennSeek_Text_Seeker_Wilton1_Talk2::
 	.string "I keep losing to you in my head.\nNot for much longer.$"
+
+HoennSeek_Text_Seeker_Wilton1_Training::
+	.string "Every SATURDAY I'm out here\ntraining all day. Come find\lme then!$"
 
 HoennSeek_Text_Seeker_Wilton1_AfterRematch::
 	.string "Since you're that strong, you\nshould aim for the POKéMON LEAGUE.$"

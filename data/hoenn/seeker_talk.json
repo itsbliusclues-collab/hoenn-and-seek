@@ -11,9 +11,16 @@
     "  teams. Each talk shows the next line; the trainer's own after-rematch line is added at",
     "  the end of the list by the generator. A line is a string (one box) or a list of boxes.",
     "  {STR_VAR_3} is a Pokémon from the team you last beat, as in their calls. Two speakers:",
-    "  start each box with 'NAME: ' (it becomes the name card)."
+    "  start each box with 'NAME: ' (it becomes the name card).",
+    "train (part 4): the day and time of day they train, 'MON morning' / 'MON day' / 'MON night'.",
+    "  Then they always answer the VS. SEEKER (day also covers the evening; a night belongs to",
+    "  the day it began, HoennNightWeekday), the journal's TODAY tab lists them while you hold",
+    "  it, and the generator adds a line about it to their talk, before the after-rematch line.",
+    "  Assigned by hand-checked balance: at most 4 trainers per day and time, a few per region",
+    "  every day, trainers on one map on different days, kids never at night."
   ],
   "TRAINER_JOEY_HNS": {
+    "train": "SAT morning",
     "number": "Got a VS. SEEKER? Ping me when you're back on ROUTE 30. I'll be ready!",
     "talk": [
       ["How are your POKéMON doing?", "My {STR_VAR_3}'s raring to go, just like always.", "It's the only one I have. I'm going to become a great trainer with it!"],
@@ -21,6 +28,7 @@
     ]
   },
   "TRAINER_WADE_HNS": {
+    "train": "MON morning",
     "number": "You carry a VS. SEEKER? Ping me on ROUTE 31 sometime. I might have BERRIES for you, too!",
     "talk": [
       ["My POKéMON have too much energy to burn. It gets to be a problem.", "Of all my POKéMON, {STR_VAR_3} is the hardest to handle.", "Working with it is exhausting."],
@@ -29,6 +37,7 @@
     ]
   },
   "TRAINER_RALPH_HNS": {
+    "train": "TUE night",
     "number": "A VS. SEEKER, huh? Ping me when you're fishing ROUTE 32 again.",
     "talk": [
       ["How's the fishing? Are you taking good care of your POKéMON?", "You have to be good to your partners!"],
@@ -37,6 +46,7 @@
     ]
   },
   "TRAINER_LIZ_HNS": {
+    "train": "WED morning",
     "number": "Oh, you have a VS. SEEKER! Ping me on ROUTE 32. I'll hang up on whoever I'm talking to!",
     "talk": [
       ["So anyway, how are your POKéMON?", "Me, I take my {STR_VAR_3} to the POKéMON CENTER in VIOLET every day, so it's doing just fantastic!", "I'm friends with the receptionist!"],
@@ -45,6 +55,7 @@
     ]
   },
   "TRAINER_ANTHONY_HNS": {
+    "train": "THU night",
     "number": "A VS. SEEKER? Ping me on ROUTE 33. My POKéMON and I will come running!",
     "talk": [
       ["Are your POKéMON as feisty as ever?", "My {STR_VAR_3} and me, we have energy to burn.", "We hike up mountains every day to work it all out."],
@@ -53,6 +64,7 @@
     ]
   },
   "TRAINER_TODD_HNS": {
+    "train": "FRI morning",
     "number": "You've got a VS. SEEKER? Ping me on ROUTE 34 and we'll go again!",
     "talk": [
       ["How do you raise your POKéMON?", "I do all sorts of things, like leaving them at the DAY-CARE and toughening them up with items."],
@@ -61,6 +73,7 @@
     ]
   },
   "TRAINER_GINA_HNS": {
+    "train": "SAT day",
     "number": "Is that a VS. SEEKER? Ping me on ROUTE 34. I'll be training!",
     "talk": [
       ["Are your POKéMON still tough?", "I train every day with {STR_VAR_3}."],
@@ -69,6 +82,7 @@
     ]
   },
   "TRAINER_IRWIN_HNS": {
+    "train": "SUN night",
     "number": "You have a VS. SEEKER?! Ping me on ROUTE 35! I'll answer faster than anyone!",
     "talk": [
       ["I saw the most amazing battle the other day!", "I wish I could battle like that.", "Oh wait, I can! I just need someone to battle!"],
@@ -77,6 +91,7 @@
     ]
   },
   "TRAINER_ARNIE_HNS": {
+    "train": "TUE morning",
     "number": "A VS. SEEKER! Ping me on ROUTE 35 and I'll show you how my bugs have grown!",
     "talk": [
       "I bet your POKéMON are a lot stronger than before.",
@@ -85,6 +100,7 @@
     ]
   },
   "TRAINER_ALAN_HNS": {
+    "train": "THU morning",
     "number": "Is that a VS. SEEKER? Ping me on ROUTE 36. I sometimes find stones, you know!",
     "talk": [
       ["Are you raising your POKéMON properly?", "I read in a book that you should raise any POKéMON you catch with love and care."],
@@ -93,6 +109,7 @@
     ]
   },
   "TRAINER_DANA_HNS": {
+    "train": "MON day",
     "number": "You have a VS. SEEKER! Ping me on ROUTE 38. Maybe I'll have a present for you!",
     "talk": [
       ["My {STR_VAR_3} is so full of energy, it's a little scary.", "How are your POKéMON doing?"],
@@ -101,6 +118,7 @@
     ]
   },
   "TRAINER_CHAD_HNS": {
+    "train": "WED day",
     "number": "A VS. SEEKER? Fascinating. Ping me on ROUTE 38. I'll record our results.",
     "talk": [
       ["How are your POKéMON doing?", "You know PROF. OAK, so of course your POKéMON are fine!", "Mine are doing well too. But then, I am trying to become a POKéMON professor."],
@@ -109,6 +127,7 @@
     ]
   },
   "TRAINER_DEREK_HNS": {
+    "train": "FRI day",
     "number": "You've got a VS. SEEKER! Ping me on ROUTE 39. If I find a NUGGET, it's yours!",
     "talk": [
       ["You have to hear this! My lovable {STR_VAR_3} looked at me and grinned!", "It must be because our hearts beat together as one!"],
@@ -117,6 +136,7 @@
     ]
   },
   "TRAINER_TULLY_HNS": {
+    "train": "SAT night",
     "number": "A VS. SEEKER! Ping me on ROUTE 42. Sometimes I reel in more than POKéMON!",
     "talk": [
       ["How's your trip coming along?", "I can't complain about my fishing!"],
@@ -125,6 +145,7 @@
     ]
   },
   "TRAINER_BRENT_HNS": {
+    "train": "SUN day",
     "number": "Heh, a VS. SEEKER. Ping me on ROUTE 43, and maybe I'll show you something rare.",
     "talk": [
       ["Oh yeah, I saw you coming out of a POKéMON CENTER the other day.", "You heal your POKéMON regularly, don't you? I'm impressed.", "Heh, my {STR_VAR_3} is so tough, it hardly ever needs one, heheh!"],
@@ -133,6 +154,7 @@
     ]
   },
   "TRAINER_TIFFANY_HNS": {
+    "train": "TUE day",
     "number": "Ooh, a VS. SEEKER! Ping me on ROUTE 43. My CLEFAIRY wants to see you again!",
     "talk": [
       ["Are your POKéMON doing well?", "I hope you take them to a POKéMON CENTER every day. Don't push them too hard.", "My {STR_VAR_3} is cute and lively because I take it to a POKéMON CENTER every day."],
@@ -141,6 +163,7 @@
     ]
   },
   "TRAINER_VANCE_HNS": {
+    "train": "THU day",
     "number": "A VS. SEEKER! Ping me on ROUTE 44. My birds and I will swoop right over!",
     "talk": [
       ["Are you and your POKéMON fine?", "My {STR_VAR_3} looks like it will get tough enough to face the legendary bird POKéMON!"],
@@ -149,6 +172,7 @@
     ]
   },
   "TRAINER_WILTON_HNS": {
+    "train": "MON night",
     "number": "You have a VS. SEEKER? Ping me on ROUTE 44. I might have a catch to share.",
     "talk": [
       ["Have your POKéMON grown any?", "My {STR_VAR_3} has grown quite a bit."],
@@ -157,6 +181,7 @@
     ]
   },
   "TRAINER_KENJI_HNS": {
+    "train": "WED night",
     "number": "A VS. SEEKER. Ping me on ROUTE 45. I may have a PP UP for a worthy rival!",
     "talk": [
       "Beautiful weather, hey?",
@@ -165,6 +190,7 @@
     ]
   },
   "TRAINER_PARRY_HNS": {
+    "train": "FRI night",
     "number": "A VS. SEEKER! Hahah! Ping me on ROUTE 45 and I'll come charging!",
     "talk": [
       ["Are your POKéMON looking good?", "My {STR_VAR_3} and me, we're looking mighty dandy! Hahahah!"],
@@ -173,6 +199,7 @@
     ]
   },
   "TRAINER_ERIN_HNS": {
+    "train": "SAT morning",
     "number": "You have a VS. SEEKER? Ping me on ROUTE 46 so I can show you how we've grown!",
     "talk": [
       ["Are you raising your POKéMON?", "My {STR_VAR_3} is looking good!"],
@@ -181,6 +208,7 @@
     ]
   },
   "TRAINER_JACK_HNS": {
+    "train": "THU day",
     "number": "A VS. SEEKER? Ping me at the NATIONAL PARK. I'll have new tips by then!",
     "talk": [
       ["How are your POKéMON doing?", "My {STR_VAR_3} is so curious, it's a problem.", "Maybe it's like me…"],
@@ -189,6 +217,7 @@
     ]
   },
   "TRAINER_BEVERLY_HNS": {
+    "train": "SUN morning",
     "number": "Oh, a VS. SEEKER! Ping me at the NATIONAL PARK, dear. I might have a NUGGET for you.",
     "talk": [
       ["Keeping your POKéMON happy?", "My {STR_VAR_3} is healthy. It eats a lot every day."],
@@ -197,6 +226,7 @@
     ]
   },
   "TRAINER_HUEY_HNS": {
+    "train": "MON night",
     "number": "A VS. SEEKER, eh? Ping me at the LIGHTHOUSE. I'll be waiting, mate!",
     "talk": [
       "How's it going? Keeping your sea legs?",
@@ -204,6 +234,7 @@
     ]
   },
   "TRAINER_GAVEN_HNS": {
+    "train": "TUE night",
     "number": "You use a VS. SEEKER? Ping me on ROUTE 26. I'll always answer you.",
     "talk": [
       ["How are your POKéMON doing?", "My {STR_VAR_3}'s doing as great as ever.", "Let's keep at it and become POKéMON CHAMPIONS!"],
@@ -212,6 +243,7 @@
     ]
   },
   "TRAINER_BETH_HNS": {
+    "train": "WED night",
     "number": "A VS. SEEKER. Smart. Ping me on ROUTE 26 when you want a real battle.",
     "talk": [
       ["Are you the kind of person who goes to POKéMON CENTERS often?", "I go every day. Watching out for your POKéMON's health is a basic part of being a trainer."],
@@ -220,6 +252,7 @@
     ]
   },
   "TRAINER_JOSE_HNS": {
+    "train": "FRI night",
     "number": "A VS. SEEKER! Ping me on ROUTE 27. My FARFETCH'D finds the best things!",
     "talk": [
       ["Are your POKéMON still cooking?", "My {STR_VAR_3} has too much energy.", "Once it takes off, it won't come back for a while."],
@@ -228,6 +261,7 @@
     ]
   },
   "TRAINER_REENA_HNS": {
+    "train": "SUN night",
     "number": "A VS. SEEKER? Fine. Ping me on ROUTE 27, and I'll prove that loss was a fluke.",
     "talk": [
       ["How are your POKéMON doing? What? Great? I see…", "What? My POKéMON?", "Of course they're doing great! What kind of a question is that?"],
@@ -236,6 +270,7 @@
     ]
   },
   "TRAINER_ALEX_HNS": {
+    "train": "MON morning",
     "number": "A VS. SEEKER! Ping me on ROUTE 13. My regal POKéMON will grant you an audience.",
     "talk": [
       ["My regal POKéMON grow sharper by the day.", "{STR_VAR_3} is getting really tough!"],
@@ -243,6 +278,7 @@
     ]
   },
   "TRAINER_RILEY_HNS": {
+    "train": "MON night",
     "number": "Got a VS. SEEKER? Ping me on CYCLING ROAD. I'll be there in a flash.",
     "talk": [
       ["CYCLING ROAD is the best. Nothing beats the wind in your face.", "{STR_VAR_3} loves the speed too!"],
@@ -250,6 +286,7 @@
     ]
   },
   "TRAINER_TREVOR_HNS": {
+    "train": "WED night",
     "number": "You have a VS. SEEKER? Ping me on ROUTE 14. I'll juggle up a new trick!",
     "talk": [
       ["Did you know POKéMON get friendlier when you train in memorable places?", "{STR_VAR_3} seems to like it here."],
@@ -257,6 +294,7 @@
     ]
   },
   "TRAINER_KYLE_HNS": {
+    "train": "SUN night",
     "number": "A VS. SEEKER. Ping me on ROUTE 12. And remember the name: KYLE!",
     "talk": [
       ["Who are you again?!", "…Oh, right. Well, I'm KYLE. Don't forget!"],
@@ -264,6 +302,7 @@
     ]
   },
   "TRAINER_CARTER_HNS": {
+    "train": "THU morning",
     "number": "A VS. SEEKER! Ping me on ROUTE 14, and I'll show off my newest starter!",
     "talk": [
       ["I've been collecting rare starter POKéMON.", "My {STR_VAR_3} is my newest pride and joy!"],
@@ -271,6 +310,7 @@
     ]
   },
   "TRAINER_HILLARY_HNS": {
+    "train": "FRI morning",
     "number": "A VS. SEEKER? Ping me on ROUTE 15. Class is always in session.",
     "talk": [
       "Why aren't you in school?",
@@ -278,6 +318,7 @@
     ]
   },
   "TRAINER_ROB_HNS": {
+    "train": "TUE morning",
     "number": "Whoa, a VS. SEEKER! Ping me on ROUTE 2 and I'll show you my new bugs!",
     "talk": [
       "VIRIDIAN FOREST is full of cool bugs!",
@@ -285,6 +326,7 @@
     ]
   },
   "TRAINER_NICOLE_HNS": {
+    "train": "SUN morning",
     "number": "You have a VS. SEEKER? Ping me on ROUTE 20. I'll swim right over!",
     "talk": [
       ["The waves are great today! My POKéMON love swimming in the open sea.", "{STR_VAR_3} is getting so fast!"],
@@ -292,6 +334,7 @@
     ]
   },
   "TRAINER_BILLY_HNS": {
+    "train": "SAT day",
     "number": "A VS. SEEKER! Ping me on ROUTE 15 after class. Or during, honestly.",
     "talk": [
       ["I've been studying battle strategies in class.", "{STR_VAR_3} and I have been practicing them!"],
@@ -299,6 +342,7 @@
     ]
   },
   "TRAINER_KENNY_HNS": {
+    "train": "TUE night",
     "number": "A VS. SEEKER? Ping me on ROUTE 13. I'll tell you about the old seas!",
     "talk": [
       "Were all mountains really shaped by oceans and rivers?",
@@ -306,6 +350,7 @@
     ]
   },
   "TRAINER_JOEL_HNS": {
+    "train": "THU night",
     "number": "Got a VS. SEEKER? Cool. Ping me on CYCLING ROAD for a cool rematch.",
     "talk": [
       ["I've been working on looking cool in battle.", "{STR_VAR_3} has some flashy new moves!"],
@@ -313,6 +358,7 @@
     ]
   },
   "TRAINER_CHARLES_HNS": {
+    "train": "FRI night",
     "number": "A VS. SEEKER, kid? Ping me on CYCLING ROAD. Highway stars always answer.",
     "talk": [
       ["I was something of a heartbreaker in UNOVA.", "Now I'm a highway star!"],
@@ -320,6 +366,7 @@
     ]
   },
   "TRAINER_AMY_AND_LIV_1": {
+    "train": "WED morning",
     "number": "AMY: You have a VS. SEEKER! Ping us on ROUTE 103 and we'll battle together again!",
     "talk": [
       ["AMY: Our {STR_VAR_3} did a double flip!", "LIV: We've been practicing it all week!"],
@@ -327,6 +374,7 @@
     ]
   },
   "TRAINER_ANNA_AND_MEG_1": {
+    "train": "MON morning",
     "number": "ANNA: A VS. SEEKER! Ping us on ROUTE 117. MEG would love another battle.",
     "talk": [
       ["ANNA: MEG has been training so hard!", "MEG: My {STR_VAR_3} too!"],
@@ -334,6 +382,7 @@
     ]
   },
   "TRAINER_BERNIE_1": {
+    "train": "SUN day",
     "number": "A VS. SEEKER? Ping me on ROUTE 114, and my fire will be blazing!",
     "talk": [
       "My {STR_VAR_3}'s fire burns hotter than ever!",
@@ -341,6 +390,7 @@
     ]
   },
   "TRAINER_BROOKE_1": {
+    "train": "TUE day",
     "number": "You carry a VS. SEEKER. Good. Ping me on ROUTE 111 when you want a test.",
     "talk": [
       ["The desert wind on ROUTE 111 is great for stamina training.", "My {STR_VAR_3} barely blinks at sand now."],
@@ -348,6 +398,7 @@
     ]
   },
   "TRAINER_CALVIN_1": {
+    "train": "SUN morning",
     "number": "You've got a VS. SEEKER! Ping me on ROUTE 102 after school!",
     "talk": [
       ["My {STR_VAR_3} beat everyone on ROUTE 102!", "Except you."],
@@ -355,6 +406,7 @@
     ]
   },
   "TRAINER_CATHERINE_1": {
+    "train": "FRI day",
     "number": "A VS. SEEKER! A must-have, too. Ping me on ROUTE 119 anytime.",
     "talk": [
       "I helped a lost {STR_VAR_3} on ROUTE 119 today.",
@@ -362,6 +414,7 @@
     ]
   },
   "TRAINER_CRISTIN_1": {
+    "train": "MON day",
     "number": "A VS. SEEKER. Ping me on ROUTE 121. I don't plan on losing twice.",
     "talk": [
       ["I'm reviewing our last battle.", "My {STR_VAR_3} keeps asking for a rematch."],
@@ -369,6 +422,7 @@
     ]
   },
   "TRAINER_CYNDY_1": {
+    "train": "MON day",
     "number": "A VS. SEEKER! Ping me on ROUTE 115 and we'll spar again!",
     "talk": [
       "My {STR_VAR_3} and I sparred all morning!",
@@ -376,6 +430,7 @@
     ]
   },
   "TRAINER_DIANA_1": {
+    "train": "MON morning",
     "number": "Ooh, a VS. SEEKER! Ping me on JAGGED PASS. Bring sandwiches!",
     "talk": [
       ["I had a picnic on JAGGED PASS!", "My {STR_VAR_3} ate all the sandwiches."],
@@ -383,6 +438,7 @@
     ]
   },
   "TRAINER_DYLAN_1": {
+    "train": "TUE morning",
     "number": "A VS. SEEKER! Ping me on ROUTE 117 between runs!",
     "talk": [
       ["Just finished a run with my {STR_VAR_3}.", "Personal best!"],
@@ -390,6 +446,7 @@
     ]
   },
   "TRAINER_ETHAN_1": {
+    "train": "TUE morning",
     "number": "Hey, a VS. SEEKER! Ping me on JAGGED PASS once I'm used to the bumps!",
     "talk": [
       ["I camped on JAGGED PASS last night.", "My {STR_VAR_3} kept me warm."],
@@ -397,6 +454,7 @@
     ]
   },
   "TRAINER_FERNANDO_1": {
+    "train": "THU night",
     "number": "A VS. SEEKER?! Ping me on ROUTE 123 and I'll play you my new song!",
     "talk": [
       ["I wrote a new song about my {STR_VAR_3}.", "It's a power ballad!"],
@@ -404,6 +462,7 @@
     ]
   },
   "TRAINER_HALEY_1": {
+    "train": "THU morning",
     "number": "You have a VS. SEEKER… Should I answer it? Okay, sure. Ping me on ROUTE 104!",
     "talk": [
       "My {STR_VAR_3} is so cute and so strong now!",
@@ -411,6 +470,7 @@
     ]
   },
   "TRAINER_ISAAC_1": {
+    "train": "WED morning",
     "number": "A VS. SEEKER. Ping me on ROUTE 117. My new team will be ready.",
     "talk": [
       ["My {STR_VAR_3} is in perfect condition.", "Breeding is an art."],
@@ -418,6 +478,7 @@
     ]
   },
   "TRAINER_ISAIAH_1": {
+    "train": "SAT morning",
     "number": "A VS. SEEKER? Ping me on ROUTE 128. I'll swim over between laps.",
     "talk": [
       ["Swam ten laps of ROUTE 128 today.", "My {STR_VAR_3} kept pace."],
@@ -425,6 +486,7 @@
     ]
   },
   "TRAINER_JACKSON_1": {
+    "train": "SAT day",
     "number": "A VS. SEEKER. Ping me on ROUTE 119. A ranger's always on duty.",
     "talk": [
       "I patrolled ROUTE 119 all day with my {STR_VAR_3}.",
@@ -432,6 +494,7 @@
     ]
   },
   "TRAINER_JESSICA_1": {
+    "train": "TUE day",
     "number": "Oh, a VS. SEEKER! How elegant. Ping me on ROUTE 121.",
     "talk": [
       ["My {STR_VAR_3} got the prettiest new coat.", "Isn't that wonderful?"],
@@ -439,6 +502,7 @@
     ]
   },
   "TRAINER_JOHN_AND_JAY_1": {
+    "train": "WED day",
     "number": "JOHN: A VS. SEEKER! Ping us at METEOR FALLS, and we'll battle you again.",
     "talk": [
       ["JOHN: JAY and I hiked METEOR FALLS again today.", "JAY: Our {STR_VAR_3} did all the climbing!"],
@@ -446,6 +510,7 @@
     ]
   },
   "TRAINER_KAREN_1": {
+    "train": "SUN morning",
     "number": "A VS. SEEKER! I have a POKéGEAR, too! Ping me on ROUTE 116!",
     "talk": [
       ["We learned about type matchups in class today!", "I already knew them all."],
@@ -453,6 +518,7 @@
     ]
   },
   "TRAINER_KIRA_AND_DAN_1": {
+    "train": "SUN night",
     "number": "KIRA: A VS. SEEKER! Ping us here on the ship, and we'll battle you again!",
     "talk": [
       ["KIRA: DAN and I explored the old ship again.", "DAN: Our {STR_VAR_3} found a key!"],
@@ -460,6 +526,7 @@
     ]
   },
   "TRAINER_KOJI_1": {
+    "train": "SAT night",
     "number": "A VS. SEEKER! Ping me on ROUTE 127. I'll be punching waves!",
     "talk": [
       ["I train by punching waves on ROUTE 127.", "My {STR_VAR_3} laughs at me."],
@@ -467,6 +534,7 @@
     ]
   },
   "TRAINER_LAO_1": {
+    "train": "WED night",
     "number": "A VS. SEEKER! Ping me on ROUTE 113… if you can find me in the ash!",
     "talk": [
       ["I hid in the ash on ROUTE 113 all day!", "Nobody found me!"],
@@ -474,6 +542,7 @@
     ]
   },
   "TRAINER_LILA_AND_ROY_1": {
+    "train": "FRI morning",
     "number": "LILA: A VS. SEEKER! Ping us on ROUTE 124, and we'll race right over!",
     "talk": [
       ["LILA: ROY keeps racing my {STR_VAR_3} across the water.", "He never wins!"],
@@ -481,6 +550,7 @@
     ]
   },
   "TRAINER_LOLA_1": {
+    "train": "FRI morning",
     "number": "A VS. SEEKER! Ping me on ROUTE 109. I'll swim back from the buoys!",
     "talk": [
       ["I swam all the way out past the buoys today!", "My {STR_VAR_3} helped!"],
@@ -488,6 +558,7 @@
     ]
   },
   "TRAINER_MADELINE_1": {
+    "train": "SAT morning",
     "number": "A VS. SEEKER. Ping me on ROUTE 113, under my parasol.",
     "talk": [
       ["The ash on ROUTE 113 ruins my parasol.", "But my {STR_VAR_3} doesn't mind!"],
@@ -495,6 +566,7 @@
     ]
   },
   "TRAINER_NICOLAS_1": {
+    "train": "THU night",
     "number": "A VS. SEEKER. Ping me at METEOR FALLS. My dragons will answer.",
     "talk": [
       "My {STR_VAR_3} roared so loud the falls shook.",
@@ -502,6 +574,7 @@
     ]
   },
   "TRAINER_NOB_1": {
+    "train": "THU day",
     "number": "OSU! A VS. SEEKER! Ping me on ROUTE 115 and I'll come running!",
     "talk": [
       "OSU! My {STR_VAR_3} and I ran up and down ROUTE 115 a hundred times!",
@@ -509,6 +582,7 @@
     ]
   },
   "TRAINER_ROBERT_1": {
+    "train": "SUN day",
     "number": "A VS. SEEKER! Ping me on ROUTE 120. I'll fly right back!",
     "talk": [
       "My {STR_VAR_3} flew all the way to FORTREE and back!",
@@ -516,6 +590,7 @@
     ]
   },
   "TRAINER_ROSE_1": {
+    "train": "THU morning",
     "number": "Sniff… A VS. SEEKER! Ping me on ROUTE 118 when the flowers bloom!",
     "talk": [
       ["My {STR_VAR_3} loves the smell of the flowers here.", "HOENN's flowers agree with it."],
@@ -523,6 +598,7 @@
     ]
   },
   "TRAINER_SAWYER_1": {
+    "train": "FRI night",
     "number": "A VS. SEEKER! Ping me on MT. CHIMNEY, little fireball!",
     "talk": [
       "My {STR_VAR_3} dug up a shiny rock on MT. CHIMNEY!",
@@ -530,6 +606,7 @@
     ]
   },
   "TRAINER_SHELBY_1": {
+    "train": "SAT night",
     "number": "A VS. SEEKER, dear? Ping me on MT. CHIMNEY. I'm never far from the springs.",
     "talk": [
       "The hot springs did wonders for my {STR_VAR_3}.",
@@ -537,6 +614,7 @@
     ]
   },
   "TRAINER_TIMOTHY_1": {
+    "train": "FRI day",
     "number": "A VS. SEEKER. Ping me on ROUTE 115. Discipline answers every call.",
     "talk": [
       "My {STR_VAR_3} has reached a new level of discipline.",
@@ -544,6 +622,7 @@
     ]
   },
   "TRAINER_TRENT_1": {
+    "train": "TUE night",
     "number": "A VS. SEEKER! Ping me on ROUTE 112. I'll come down the mountain for it!",
     "talk": [
       ["I climbed ROUTE 112 twice today.", "My {STR_VAR_3} carried the pack!"],
@@ -551,6 +630,7 @@
     ]
   },
   "TRAINER_VALERIE_1": {
+    "train": "MON night",
     "number": "…A VS. SEEKER. Ping me on MT. PYRE. The spirits will tell me you're coming.",
     "talk": [
       ["The spirits on MT. PYRE say hello.", "My {STR_VAR_3} says hello too."],
@@ -558,6 +638,7 @@
     ]
   },
   "TRAINER_WALTER_1": {
+    "train": "WED day",
     "number": "A VS. SEEKER. Ping me on ROUTE 121. A gentleman always returns a challenge.",
     "talk": [
       "My {STR_VAR_3} enjoyed a fine stroll today.",
@@ -565,6 +646,7 @@
     ]
   },
   "TRAINER_WILTON_1": {
+    "train": "SAT day",
     "number": "A VS. SEEKER. Ping me on ROUTE 111. Not for much longer will I lose.",
     "talk": [
       ["I've rebuilt my strategy around {STR_VAR_3}.", "You'll see."],
