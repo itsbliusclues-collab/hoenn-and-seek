@@ -7,6 +7,7 @@ ViridianCity_Herbalist_hoenn_MapScripts::
 ViridianCity_Herbalist_hoenn_EventScript_Npc0::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_HERBALIST
 	goto_if_set FLAG_HOENN_DAILY_HERBALIST, ViridianCity_Herbalist_hoenn_EventScript_Npc0_Done
 	msgbox ViridianCity_Herbalist_hoenn_Text_Npc0_Intro, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, GetDayOfWeek

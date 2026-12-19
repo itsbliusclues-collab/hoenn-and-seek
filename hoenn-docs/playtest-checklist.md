@@ -1580,3 +1580,9 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] The 9 gift trainers (WADE, ALAN, DANA, DEREK, TULLY, WILTON, KENJI, BEVERLY, JOSE): with the Seeker, about one answer in four shows a heart instead of !!; talking hands over the gift, the next talk is the rematch. Their calls no longer offer gifts while you hold it.
 - [ ] A trainer beaten before this build (old save): no number line (that scene doesn't replay), but the small talk after a rematch works.
 
+
+## Errands, part 1: the engine (Dec 19; `region-content-plan.md`)
+Tested in the emulator: the herbalist's intro, backing out of the MINT menu (no MINT, week not used, her daily herb follows), ADAMANT given, nothing more that week, SERIOUS the next week. Still to try on real play:
+- [ ] VIRIDIAN herbalist (the house east of the GYM): talk to her on a real save; the intro, then the MINT menu. Pick a MINT; it should land in the ITEMS pocket and work on a Pokémon.
+- [ ] Talk again the same week: only her daily herb. After SUNDAY the MINT is offered again.
+- [ ] The VIRIDIAN POKéMON CENTER bug catcher mentions her MINTS before you've met her; her granddaughter mentions the drying leaves afterwards.

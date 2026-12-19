@@ -1,0 +1,17 @@
+{
+ "_comment": "Locked errand flag numbers (gen_hoenn_errands.py): name -> [region:kind, offset into that region's flag list]. Never edit or reuse an entry.",
+ "flags": {
+  "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED": [
+   "kanto:flag",
+   0
+  ],
+  "FLAG_HOENN_ERRAND_HERBALIST_MINT_DONE": [
+   "kanto:flag",
+   1
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_HERBALIST_MINT": [
+   "kanto:weekly",
+   0
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "_comment": [
+  "Hoenn & Seek (Dec 19): errands (hoenn-docs/region-content-plan.md). gen_hoenn_errands.py turns",
+  "this into scripts, flags and a table; src/hoenn_errands.c explains the states.",
+  "Each errand: key (ERRAND_<KEY>), giver (errands of one giver are tried in order by",
+  "HoennSeek_EventScript_Giver_<GIVER>, which the person's own script calls first), region",
+  "(kanto; picks the flag block), repeat once|daily|weekly, steps N (done over N days, one step",
+  "a day: texts.step holds N-1 texts), gate (hint conditions: all must hold or the errand stays",
+  "silent), needs (conditions to be ready) or needs_any (a list of condition lists, any one),",
+  "take [[ITEM, qty]] (asked for and removed), confirm (YES/NO before), service (a hand-written",
+  "script in hoenn_errand_services.inc, VAR_RESULT TRUE done / FALSE backed out), reward",
+  "[[ITEM, qty]], reward_first (instead of reward the first time, repeating errands), pool",
+  "[ITEM...] (one at random, pool_qty each), decoration (DECOR_ name without DECOR_).",
+  "Texts (a string, or a list = one box each): intro (first talk; gives the errand an ASKED",
+  "flag), wait (needs not met), ready, confirm, decline and cancel (after these the giver's",
+  "own script runs, as if the errand had been silent), thanks, thanks_first, today",
+  "(repeat already done this period; none = silent), after (once-errand finished; none =",
+  "silent), full (BAG full; default below), step (list).",
+  "Conditions are npc_hints.json's, plus item ITEM or [ITEM, qty], party_type TYPE,",
+  "kanto_badges_min N, weekday SUNDAY..SATURDAY."
+ ],
+ "full": "Oh, your BAG is full. Come back when you've made some room!",
+ "errands": [
+  {
+   "key": "HERBALIST_MINT", "giver": "HERBALIST", "region": "kanto", "repeat": "weekly",
+   "_note": "VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).",
+   "service": "HoennSeek_EventScript_ErrandMintService",
+   "texts": {
+    "intro": ["Oh, a TRAINER! Do you know about MINTS? Brew the right leaves into a tea, and a POKéMON's nature eases one way or another.",
+              "I can only dry enough leaves for one cup a week, but you're welcome to it."],
+    "ready": "Shall I brew this week's MINT?",
+    "cancel": "Another time, then. The leaves will keep.",
+    "thanks": "Give it to the POKéMON whose nature works against it. The leaves need a week to dry again."
+   }
+  }
+ ]
+}

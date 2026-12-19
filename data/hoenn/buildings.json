@@ -1529,6 +1529,7 @@
           "y": 3,
           "facing": "down",
           "daily_gift": {
+            "first_call": ["call HoennSeek_EventScript_Giver_HERBALIST"],
             "flag": "FLAG_HOENN_DAILY_HERBALIST",
             "items": [
               "REVIVAL_HERB",
@@ -1563,7 +1564,8 @@
           "facing": "left",
           "text": "Grandma says the forest is older than the city. Someone leaves offerings on the soil there.",
           "hints": [
-            "RUMOR_FOREST_OFFERINGS"
+            "RUMOR_FOREST_OFFERINGS",
+            "STORY_HERBALIST_MINT_AFTER"
           ]
         }
       ],
