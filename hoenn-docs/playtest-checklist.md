@@ -1580,3 +1580,17 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] The 9 gift trainers (WADE, ALAN, DANA, DEREK, TULLY, WILTON, KENJI, BEVERLY, JOSE): with the Seeker, about one answer in four shows a heart instead of !!; talking hands over the gift, the next talk is the rematch. Their calls no longer offer gifts while you hold it.
 - [ ] A trainer beaten before this build (old save): no number line (that scene doesn't replay), but the small talk after a rematch works.
 
+
+## Errands, part 1: the engine (Dec 19; `region-content-plan.md`)
+Tested in the emulator: the herbalist's intro, backing out of the MINT menu (no MINT, week not used, her daily herb follows), ADAMANT given, nothing more that week, SERIOUS the next week. Still to try on real play:
+- [ ] VIRIDIAN herbalist (the house east of the GYM): talk to her on a real save; the intro, then the MINT menu. Pick a MINT; it should land in the ITEMS pocket and work on a Pokémon.
+- [ ] Talk again the same week: only her daily herb. After SUNDAY the MINT is offered again.
+- [ ] The VIRIDIAN POKéMON CENTER bug catcher mentions her MINTS before you've met her; her granddaughter mentions the drying leaves afterwards.
+
+## Errands, Kanto part A: PALLET to CERULEAN (Dec 19; `region-content-plan.md`)
+Tested in the emulator: every errand start to finish (asks, waits without the need, rewards, nothing twice, the PEWTER kids walking off, the BADGE fan one reward a talk). Still to try on real play:
+- [ ] PALLET: RED's MOM with a PIKACHU in the party (LIGHT BALL); the MR. MIME next door gives one BERRY a day.
+- [ ] VIRIDIAN: the old man outside asks for a drink; give him FRESH WATER, SODA POP, LEMONADE or MOOMOO MILK from a real BAG (3 ULTRA BALLS). House 1's fisher with a VIRIDIAN FOREST Pokémon along, once a week.
+- [ ] PEWTER: House 2's grandpa, then find the four kids (MUSEUM 1F, the GYM, the MART, ROUTE 3); each fades out after their line; back to grandpa for the HARD STONE.
+- [ ] CERULEAN: the bike shop owner and a PIKACHU (PIKA CUSHION shows in your PC's decorations); House 1's BADGE fan at 2, 4, 6 and 8 Kanto BADGES, one item a talk; the swim coach with a SEEL, DEWGONG or LAPRAS.
+- [ ] The hint lines: PALLET's woman, VIRIDIAN's youngster, PEWTER's bug catcher and CERULEAN's boy mention these until each is done.

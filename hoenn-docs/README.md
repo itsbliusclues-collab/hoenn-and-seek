@@ -15,6 +15,7 @@ These docs live in the repo so any Claude session, on any account, sees the same
 | `2.1-plan.md` | **Hoenn & Seek 2.1** (after 2.0 ships): Bryan's Nov 27 ideas and decisions (Seeker's Journal, swarms, Silver, friend trainers, second rival, leaders' weekends, gym redesign, homage NPCs) and the 2.1 order (2.1-01 on). **Shipped Nov 29**; section 18 and the last order row are 2.2 |
 | `2.2-plan.md` | **Hoenn & Seek 2.2: Pangea** (Nov 29 plan): the design, Claude's defaults, the world, streaming and the 34 parts. Who builds what: `lanes/2.2-lanes.md` (branch `hoenn-2.2`, ID ranges). **Being built (Nov 29 on)** |
 | `where-to-find.md` | Generated (`tools/hoenn/where_to_find.py`, run by `regen_all.sh`): every way to get each species 1–493, wild tables with time, weather, level and chance, gifts, trades, events, evolutions; `--site DIR` builds the searchable phone page |
+| `region-content-plan.md` | **Plan only (Dec 17, written up Dec 19):** a purpose for 61 talk-only buildings (24 Kanto, 19 Hoenn, 18 Johto) via an errand engine, and GREEN "one step ahead" in Kanto; Aidan's decisions and the open items. Nothing built |
 | `review-notes.md` | Open items from Bryan's reviews (placement, look, unapproved choices) to adjust later. Mark them done when a part fixes one |
 | `../CLAUDE.md` | The technical memory: build commands, every subsystem's notes, conventions, ROM size table |
 

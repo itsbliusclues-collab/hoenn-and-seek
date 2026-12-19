@@ -1349,6 +1349,7 @@
           "x": 3,
           "y": 7,
           "facing": "right",
+          "first_call": "HoennSeek_EventScript_Giver_SWIM_COACH",
           "text": [
             "I taught MISTY to swim, you know. She hated putting her face in the water!",
             "Now she runs the GYM. I still watch every one of her matches from the back row."
@@ -1529,6 +1530,7 @@
           "y": 3,
           "facing": "down",
           "daily_gift": {
+            "first_call": ["call HoennSeek_EventScript_Giver_HERBALIST"],
             "flag": "FLAG_HOENN_DAILY_HERBALIST",
             "items": [
               "REVIVAL_HERB",
@@ -1563,7 +1565,8 @@
           "facing": "left",
           "text": "Grandma says the forest is older than the city. Someone leaves offerings on the soil there.",
           "hints": [
-            "RUMOR_FOREST_OFFERINGS"
+            "RUMOR_FOREST_OFFERINGS",
+            "STORY_HERBALIST_MINT_AFTER"
           ]
         }
       ],

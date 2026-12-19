@@ -32,6 +32,11 @@ enum HoennHintCondType
     HINT_IF_WEATHER,         // the weather here is in group id (HINT_WEATHER_*)
     HINT_IF_JOURNAL_MIN,     // at least value SEEKER'S JOURNAL entries found
     HINT_IF_IN_HOENN,        // value TRUE: in Hoenn; FALSE: in Johto/Kanto (or elsewhere)
+    // Dec 19 (errands, src/hoenn_errands.c):
+    HINT_IF_ITEM,             // at least value of item id in the BAG
+    HINT_IF_PARTY_TYPE,       // a party Pokémon (not an egg) has type id
+    HINT_IF_KANTO_BADGES_MIN, // at least value KANTO badges (FLAG_BADGE09_GET..16)
+    HINT_IF_WEEKDAY,          // GetDayOfWeek() == id (HOENN_SUNDAY...)
 };
 
 // HINT_IF_WEATHER's groups (gen_hoenn_hints.py's WEATHER_GROUPS).

@@ -33,6 +33,7 @@ ViridianCity_Text_OakCall:
 ViridianCity_EventScript_Gramps::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_COFFEE_GRAMPS @ Hoenn & Seek errand
 	msgbox ViridianCity_Text_CoffeeGramps_Question, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, ViridianCity_EventScript_GrampsDoubted
 	msgbox ViridianCity_Text_CoffeeGramps_Believed, MSGBOX_DEFAULT

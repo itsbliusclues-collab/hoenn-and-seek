@@ -1,0 +1,170 @@
+@ Hoenn & Seek (Dec 19): hand-written errand services (data/hoenn/errands.json's
+@ "service"). A service is called after the errand's ready text and any YES/NO; it
+@ sets VAR_RESULT TRUE when it did its job (the errand is then done for its period)
+@ or FALSE when the player backed out (the errand's cancel text, nothing used up).
+@ It handles its own BAG-space check, since only it knows what it gives.
+
+@ VIRIDIAN herbalist (HERBALIST_MINT): one MINT of the player's choice a week.
+@ The menu is in item order, so the MINT is ITEM_LONELY_MINT + the choice.
+HoennSeek_EventScript_ErrandMintService::
+	message HoennSeek_Text_MintWhich
+	waitmessage
+	dynmultichoice 10, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, HoennSeek_Text_MintLonely, HoennSeek_Text_MintAdamant, HoennSeek_Text_MintNaughty, HoennSeek_Text_MintBrave, HoennSeek_Text_MintBold, HoennSeek_Text_MintImpish, HoennSeek_Text_MintLax, HoennSeek_Text_MintRelaxed, HoennSeek_Text_MintModest, HoennSeek_Text_MintMild, HoennSeek_Text_MintRash, HoennSeek_Text_MintQuiet, HoennSeek_Text_MintCalm, HoennSeek_Text_MintGentle, HoennSeek_Text_MintCareful, HoennSeek_Text_MintSassy, HoennSeek_Text_MintTimid, HoennSeek_Text_MintHasty, HoennSeek_Text_MintJolly, HoennSeek_Text_MintNaive, HoennSeek_Text_MintSerious
+	goto_if_ge VAR_RESULT, 21, HoennSeek_EventScript_ErrandServiceCancel
+	copyvar VAR_0x8006, VAR_RESULT
+	addvar VAR_0x8006, ITEM_LONELY_MINT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ErrandMintFull
+	msgbox HoennSeek_Text_MintBrewing, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 1
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ErrandServiceCancel::
+	setvar VAR_RESULT, FALSE
+	return
+
+@ No room: say so here and end (the errand isn't used up).
+HoennSeek_EventScript_ErrandMintFull::
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_MintWhich:
+	.string "Which nature's MINT?$"
+
+HoennSeek_Text_MintBrewing:
+	.string "Steep the leaves, strain them, cool\n"
+	.string "them… There. Mind it doesn't spill!$"
+
+HoennSeek_Text_MintLonely:
+	.string "LONELY +ATK -DEF$"
+HoennSeek_Text_MintAdamant:
+	.string "ADAMANT +ATK -SP.A$"
+HoennSeek_Text_MintNaughty:
+	.string "NAUGHTY +ATK -SP.D$"
+HoennSeek_Text_MintBrave:
+	.string "BRAVE +ATK -SPE$"
+HoennSeek_Text_MintBold:
+	.string "BOLD +DEF -ATK$"
+HoennSeek_Text_MintImpish:
+	.string "IMPISH +DEF -SP.A$"
+HoennSeek_Text_MintLax:
+	.string "LAX +DEF -SP.D$"
+HoennSeek_Text_MintRelaxed:
+	.string "RELAXED +DEF -SPE$"
+HoennSeek_Text_MintModest:
+	.string "MODEST +SP.A -ATK$"
+HoennSeek_Text_MintMild:
+	.string "MILD +SP.A -DEF$"
+HoennSeek_Text_MintRash:
+	.string "RASH +SP.A -SP.D$"
+HoennSeek_Text_MintQuiet:
+	.string "QUIET +SP.A -SPE$"
+HoennSeek_Text_MintCalm:
+	.string "CALM +SP.D -ATK$"
+HoennSeek_Text_MintGentle:
+	.string "GENTLE +SP.D -DEF$"
+HoennSeek_Text_MintCareful:
+	.string "CAREFUL +SP.D -SP.A$"
+HoennSeek_Text_MintSassy:
+	.string "SASSY +SP.D -SPE$"
+HoennSeek_Text_MintTimid:
+	.string "TIMID +SPE -ATK$"
+HoennSeek_Text_MintHasty:
+	.string "HASTY +SPE -DEF$"
+HoennSeek_Text_MintJolly:
+	.string "JOLLY +SPE -SP.A$"
+HoennSeek_Text_MintNaive:
+	.string "NAIVE +SPE -SP.D$"
+HoennSeek_Text_MintSerious:
+	.string "SERIOUS no change$"
+
+@ VIRIDIAN's coffee gramps (COFFEE_GRAMPS): drinks the first drink you carry.
+HoennSeek_EventScript_ErrandCoffeeService::
+	msgbox HoennSeek_Text_CoffeeGive, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_ErrandServiceCancel
+	setvar VAR_0x8006, ITEM_FRESH_WATER
+	checkitem VAR_0x8006
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ErrandCoffeeDrink
+	setvar VAR_0x8006, ITEM_SODA_POP
+	checkitem VAR_0x8006
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ErrandCoffeeDrink
+	setvar VAR_0x8006, ITEM_LEMONADE
+	checkitem VAR_0x8006
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ErrandCoffeeDrink
+	setvar VAR_0x8006, ITEM_MOOMOO_MILK
+HoennSeek_EventScript_ErrandCoffeeDrink::
+	checkitemspace ITEM_ULTRA_BALL, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ErrandFullEnd
+	bufferitemname STR_VAR_1, VAR_0x8006
+	removeitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_CoffeeGulp, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ErrandFullEnd::
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CoffeeGive:
+	.string "Give the old man a drink?$"
+
+HoennSeek_Text_CoffeeGulp:
+	.string "{PLAYER} handed over the\n{STR_VAR_1}.\pGulp, gulp, gulp…$"
+
+@ ---- Kanto errand people and Pokémon (data/hoenn/errands.json) -------------
+@ Each calls its giver script first; if no errand has anything to say, its own
+@ line follows.
+
+@ PALLET, RED's house: MR. MIME (MIMEY_SWEEP), then its cry and description.
+HoennSeek_EventScript_ErrandMimey::
+	call HoennSeek_EventScript_Giver_MIMEY
+	goto HoennSeek_EventScript_TrainerFollower
+
+@ PEWTER: BROCK's four siblings hiding (PEWTER_KID_*). Each object's flag is
+@ its errand's DONE flag, so a found kid stays home.
+HoennSeek_EventScript_ErrandKidMuseum::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_MUSEUM
+	msgbox HoennSeek_Text_KidMuseumHide, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_ErrandKidGym::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_GYM
+	msgbox HoennSeek_Text_KidGymHide, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_ErrandKidMart::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_MART
+	msgbox HoennSeek_Text_KidMartHide, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_ErrandKidRoute3::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_ROUTE3
+	msgbox HoennSeek_Text_KidRoute3Hide, MSGBOX_NPC
+	end
+
+HoennSeek_Text_KidMuseumHide:
+	.string "Shh! I'm playing hide-and-seek.\nDon't tell anyone I'm here!$"
+
+HoennSeek_Text_KidGymHide:
+	.string "Shh! I'm hiding in BROCK's GYM.\nHe'll never find me here!$"
+
+HoennSeek_Text_KidMartHide:
+	.string "Shh! I'm hiding. Pretend you\ndidn't see me!$"
+
+HoennSeek_Text_KidRoute3Hide:
+	.string "Shh! Nobody will think to look for\nme out on ROUTE 3!$"
+
+@ CERULEAN bike shop: the owner behind the counter (BIKE_PIKACHU).
+HoennSeek_EventScript_ErrandBikeOwner::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_BIKE_OWNER
+	msgbox HoennSeek_Text_BikeOwner, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_BikeOwner:
+	.string "Welcome! Every bike in CERULEAN\nwas built right here.$"
