@@ -1580,3 +1580,7 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] The 9 gift trainers (WADE, ALAN, DANA, DEREK, TULLY, WILTON, KENJI, BEVERLY, JOSE): with the Seeker, about one answer in four shows a heart instead of !!; talking hands over the gift, the next talk is the rematch. Their calls no longer offer gifts while you hold it.
 - [ ] A trainer beaten before this build (old save): no number line (that scene doesn't replay), but the small talk after a rematch works.
 
+
+## Journal room (Dec 19)
+- [ ] Old save: the journal opens with the same rows heard and found as before this build (no row turns heard by itself), on every tab.
+- [ ] With PANGEA unlocked: its tab and TODAY's two PANGEA rows (by night, today's shiny) look and tick as before.
