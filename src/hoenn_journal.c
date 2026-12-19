@@ -282,6 +282,12 @@ u32 HoennJournalEntryState(u32 entry)
     return HOENN_JOURNAL_NOT_HEARD;
 }
 
+// Vs. Seeker part 5: the entry's region page.
+u32 HoennJournalEntryPage(u32 entry)
+{
+    return sJournalEntries[entry].page;
+}
+
 // The row's name: ??? until heard, then the rumor's short question, then
 // the found title.
 const u8 *HoennJournalEntryName(u32 entry)

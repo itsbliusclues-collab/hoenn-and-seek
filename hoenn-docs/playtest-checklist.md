@@ -1586,3 +1586,12 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] Their small talk after a rematch includes "Every SATURDAY morning I'm out here training…" (pairs say "we").
 - [ ] ETHAN or LYRA's how-to at GOLDENROD GYM mentions training days and the TODAY page; the journal's VS. SEEKER entry fits its box.
 
+
+## Vs. Seeker, part 5: area-news calls (Dec 19)
+- [ ] With the VS. SEEKER, a registered trainer's call (walk around their route, or call them from the POKéGEAR) is news about their own area: an opener naming their home, the news, a closer. Without the Seeker, calls are the old small talk and rematch requests.
+- [ ] An event you hadn't heard of near them (JOEY on ROUTE 30: DUNSPARCE in DARK CAVE) shows up in the journal as heard right after the call, and the same news never comes twice.
+- [ ] Today's swarm, a festival (GOLDENROD's market on a weekend, from ROUTE 34/35 trainers), special weather today or tomorrow (ROUTE 33's rain, from ANTHONY) and an OFFICER JENNY case in a nearby city come up at most once a day each.
+- [ ] A leader whose BADGE you have and whose weekend spot is near the caller comes up once (FALKNER at CHERRYGROVE from JOEY), and their journal row is heard afterwards.
+- [ ] Nothing names a place in a region you haven't reached yet (try a KANTO trainer's call before the JOHTO title, a HOENN one before SLATEPORT).
+- [ ] Every call fits its boxes: no line runs off the window and no box ends on a single word. Try a long player name.
+- [ ] Pairs (AMY & LIV, the twins, the couples) say "we".

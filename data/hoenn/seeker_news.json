@@ -1,0 +1,313 @@
+{
+  "_comment": [
+    "Vs. Seeker part 5 (Dec 19): area-news calls. tools/hoenn/gen_hoenn_seeker_news.py reads this, journal.json,",
+    "leader_weekends.json, the rematch table and every map.json, and writes src/data/hoenn_seeker_news.h.",
+    "While you hold the VS. SEEKER, a phone trainer's call (HnsUpdateRouteStepCounter, or you calling them) is news",
+    "from the trainer's own patch: their home map (the rematch table), maps two connections away, and the maps one",
+    "warp from those (caves, towers). src/hoenn_seeker_news.c picks the first topic with something near them:",
+    "an event you haven't heard of (a journal entry, told with its rumor text; the call marks it heard), today's",
+    "swarm, a festival, special weather today or tomorrow, a leader's weekend spot you haven't heard of (marks the",
+    "leader's journal row heard), an OFFICER JENNY case, else their old small talk. Swarm, festival, weather and",
+    "JENNY news is told once a day.",
+    "journal: a journal entry's place comes from the place names in its rumor (map sections). 'places' sets them",
+    "by hand (map section ids), 'skip' keeps an entry out of the news (covered by another topic, or no one place).",
+    "gates: a journal entry no hint line feeds (heard from its own scene) is news only if listed here, while",
+    "its conditions (npc_hints.json's) hold: [] means once its region is reached. An entry fed by hint lines is news",
+    "while one of those lines would be said now, so the news never runs ahead of the people who'd tell you.",
+    "voices: an opener page before the news and a closer after, picked at random; {HOME} is the caller's home map",
+    "section. A trainer's voice comes from its class (classes not listed are 'plain'); pairs (a name with &) are 'pair'.",
+    "topics: the lines for each topic. {STR_VAR_1} is the place, {STR_VAR_2} a Pokémon or a leader."
+  ],
+  "journal": {
+    "skip_prefixes": [
+      "LEADER_",
+      "JENNY_",
+      "FRIEND_",
+      "FESTIVAL_"
+    ],
+    "skip": [
+      "DAILY_SWARM",
+      "VS_SEEKER",
+      "DAN_SHOW",
+      "RYAN_RUNS",
+      "CASTFORM",
+      "MASQUERAIN",
+      "PC_LINK",
+      "UNOWN_RINGS",
+      "PUFF_SONG",
+      "MEWTWO_TRUST",
+      "PARTNER_PORTRAIT",
+      "SS_TIDAL_CRUISE",
+      "BM_KANTO",
+      "COZMO_MOON",
+      "TIDAL_STRAIT"
+    ],
+    "places": {
+      "BULBASAUR_GARDEN": [
+        "MAPSEC_ROUTE_25"
+      ],
+      "ICE_FROSLASS": [
+        "MAPSEC_SHOAL_CAVE"
+      ],
+      "BIRCH_PAGES": [
+        "MAPSEC_ROUTE_101",
+        "MAPSEC_ROUTE_102",
+        "MAPSEC_ROUTE_103"
+      ],
+      "BREEDER_RANDALL": [
+        "MAPSEC_PETALBURG_CITY"
+      ],
+      "BOG_READINGS": [
+        "MAPSEC_ROUTE_119",
+        "MAPSEC_ROUTE_120",
+        "MAPSEC_ROUTE_121"
+      ],
+      "CASTFORM_TEST": [
+        "MAPSEC_ROUTE_119"
+      ],
+      "NIGHT_DIVE": [
+        "MAPSEC_ROUTE_124"
+      ],
+      "OFF_THE_RAILS": [
+        "MAPSEC_SAFFRON_CITY"
+      ],
+      "SEA_VOICE": [
+        "MAPSEC_ROUTE_25"
+      ],
+      "BLACKOUT_BET": [
+        "MAPSEC_VERMILION_CITY"
+      ],
+      "MANSION_JOURNAL": [
+        "MAPSEC_CINNABAR_ISLAND"
+      ]
+    },
+    "gates": {
+      "UNOWN_SANCTUM": [
+        {
+          "flag": "FLAG_HOENN_CIPHER_TABLET"
+        }
+      ],
+      "WHITNEY_WEEKENDS": [
+        {
+          "flag": "FLAG_DEFEATED_GOLDENROD_CITY_GYM"
+        }
+      ],
+      "MORTY_WEEKENDS": [
+        {
+          "flag": "FLAG_DEFEATED_ECRUTEAK_CITY_GYM"
+        }
+      ],
+      "BROCK_WEEKENDS": [
+        {
+          "flag": "FLAG_DEFEATED_PEWTER_GYM"
+        }
+      ],
+      "MISTY_WEEKENDS": [
+        {
+          "flag": "FLAG_DEFEATED_CERULEAN_GYM"
+        }
+      ],
+      "BLUE_WEEKENDS": [
+        {
+          "flag": "FLAG_DEFEATED_VIRIDIAN_GYM"
+        }
+      ],
+      "SABRINA_WEEKENDS": [
+        {
+          "flag": "FLAG_DEFEATED_SAFFRON_GYM"
+        }
+      ],
+      "TWO_SCHOOLS": [
+        {
+          "flag": "FLAG_DEFEATED_SAFFRON_GYM"
+        }
+      ],
+      "ROUTE3_ROCKSLIDE": [
+        {
+          "flag": "FLAG_DEFEATED_PEWTER_GYM"
+        }
+      ],
+      "OLD_CHALLENGER": [
+        {
+          "flag": "FLAG_BADGE16_GET"
+        }
+      ],
+      "ERIKA_GARDEN": [
+        {
+          "var": "VAR_HOENN_JENNY_KANTO",
+          "min": 12
+        }
+      ],
+      "HIDDEN_STUDENTS": [
+        {
+          "flag": "FLAG_DEFEATED_FUCHSIA_GYM"
+        }
+      ],
+      "BLAINE_QUIZ": [
+        {
+          "flag": "FLAG_DEFEATED_CINNABAR_ISLAND_GYM"
+        }
+      ],
+      "FUJI_FAMILIES": [],
+      "HYPNO_NAPTIME": [],
+      "COPYCAT_DITTO": [],
+      "WAITING_MAIDEN": [],
+      "LOST_IN_CAVE": [],
+      "CLEFAIRY_SHIP": [],
+      "NUGGET_REUNION": [],
+      "SEA_VOICE": [],
+      "JYNX_HOME": [],
+      "CYCLING_GANG": [],
+      "JUAN_WEEKENDS": [
+        {
+          "flag": "FLAG_HOENN_STAMP_GYM_8"
+        }
+      ],
+      "BIRCH_PAGES": [
+        {
+          "flag": "FLAG_HOENN_RECEIVED_MUDKIP"
+        }
+      ],
+      "MAYS_RECIPE": []
+    }
+  },
+  "voices": {
+    "kid": {
+      "classes": [
+        "Youngster",
+        "Bug Catcher",
+        "School Kid",
+        "Camper",
+        "Picnicker",
+        "Lass",
+        "Twins",
+        "Tuber F",
+        "Tuber M",
+        "Ninja Boy",
+        "Sis And Bro",
+        "Sr And Jr"
+      ],
+      "openers": [
+        "Hey, {PLAYER}! Guess what everyone around {HOME} is talking about!",
+        "{PLAYER}! You'll never believe what I heard around {HOME}!",
+        "Psst, {PLAYER}! I've got news from {HOME}!"
+      ],
+      "closers": [
+        "Isn't that cool? Go check it out!",
+        "If you go, tell me everything!",
+        "I'd go myself, but it's almost dinner."
+      ]
+    },
+    "outdoor": {
+      "classes": [
+        "Hiker",
+        "Fisherman",
+        "Sailor",
+        "Biker",
+        "Black Belt",
+        "Battle Girl",
+        "Kindler",
+        "Guitarist",
+        "Juggler",
+        "Expert",
+        "Swimmer F",
+        "Swimmer M",
+        "Triathlete",
+        "Bird Keeper",
+        "Dragon Tamer"
+      ],
+      "openers": [
+        "Hey, {PLAYER}! Here's what folks around {HOME} are saying.",
+        "{PLAYER}! Got some news from out by {HOME}.",
+        "Yo, {PLAYER}! You hear what's going on around {HOME}?"
+      ],
+      "closers": [
+        "Thought you'd want to know. Later!",
+        "Worth a look, if you ask me.",
+        "Anyway, that's the news. See you around!"
+      ]
+    },
+    "polite": {
+      "classes": [
+        "Cooltrainer",
+        "Pkmn Ranger",
+        "Pokefan",
+        "Parasol Lady",
+        "Beauty",
+        "Aroma Lady",
+        "Gentleman",
+        "Pkmn Breeder",
+        "Old Couple",
+        "Young Couple",
+        "Hex Maniac",
+        "Pokemaniac",
+        "Lady",
+        "Psychic"
+      ],
+      "openers": [
+        "Hello, {PLAYER}. There's been some talk around {HOME} lately.",
+        "{PLAYER}, good to reach you. I heard something around {HOME}.",
+        "Oh, {PLAYER}! Have you heard the news from {HOME}?"
+      ],
+      "closers": [
+        "I thought of you right away.",
+        "Do let me know if you go.",
+        "Take care out there, {PLAYER}."
+      ]
+    },
+    "plain": {
+      "classes": [],
+      "openers": [
+        "Hi, {PLAYER}! Here's the news from around {HOME}.",
+        "{PLAYER}! I heard something around {HOME}."
+      ],
+      "closers": [
+        "Just thought you'd like to know!",
+        "Maybe I'll see you there!"
+      ]
+    },
+    "pair": {
+      "classes": [],
+      "openers": [
+        "Hi, {PLAYER}! It's both of us! We heard something around {HOME}.",
+        "{PLAYER}! We've got news from {HOME}, and we both want to tell it!"
+      ],
+      "closers": [
+        "We're going to go see it together!",
+        "Tell us if you go, okay?"
+      ]
+    }
+  },
+  "topics": {
+    "swarm": [
+      "{STR_VAR_1} is crawling with {STR_VAR_2} today. I've never seen so many!",
+      "There are {STR_VAR_2} everywhere on {STR_VAR_1} today. It's a swarm!"
+    ],
+    "festival": {
+      "HOENN_FESTIVAL_MARKET": "GOLDENROD's weekend market is on today. They've got snacks from other regions!",
+      "HOENN_FESTIVAL_DANCE": "The KIMONO GIRLS are dancing in ECRUTEAK tonight. It's something to see.",
+      "HOENN_FESTIVAL_LANTERNS": "It's lantern night at the top of MT. PYRE tonight. The whole summit glows.",
+      "HOENN_FESTIVAL_FISH": "SLATEPORT's fish market is on this morning, right on the beach."
+    },
+    "weather_today": {
+      "rain": "It's pouring on {STR_VAR_1} today. All sorts of POKéMON come out in the rain.",
+      "storm": "There's a big storm on {STR_VAR_1} today. Strange POKéMON show up in storms.",
+      "fog": "{STR_VAR_1} is all fogged in today. Folks say odd POKéMON come out in the fog.",
+      "snow": "It's snowing on {STR_VAR_1} today. You'll see POKéMON there you never see otherwise."
+    },
+    "weather_tomorrow": {
+      "rain": "Rain's coming to {STR_VAR_1} tomorrow. That's when the rain POKéMON come out.",
+      "storm": "There's a storm coming to {STR_VAR_1} tomorrow. Strange POKéMON show up in storms.",
+      "fog": "Fog's rolling into {STR_VAR_1} tomorrow. Folks say odd POKéMON come out in it.",
+      "snow": "Snow's coming to {STR_VAR_1} tomorrow. Some POKéMON only show up in the snow."
+    },
+    "leader": [
+      "{STR_VAR_2} spends weekends at {STR_VAR_1}, not far from here. Go say hi on a SATURDAY!",
+      "I keep seeing {STR_VAR_2} at {STR_VAR_1} on weekends. Away from the GYM, just relaxing."
+    ],
+    "jenny": [
+      "There's a police officer in {STR_VAR_1} asking everyone questions. Something's going on.",
+      "An OFFICER JENNY is in {STR_VAR_1}. She looks like she could use some help."
+    ]
+  }
+}

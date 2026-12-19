@@ -289,6 +289,19 @@ bool32 HoennIsSpecialWeatherDay(u16 mapGroup, u16 mapNum)
     return MapCycleStage(mapGroup, mapNum) == HOENN_SPECIAL_WEATHER_STAGE;
 }
 
+// Vs. Seeker part 5: the cycle maps, one by one.
+u32 HoennWeatherCycleCount(void)
+{
+    return ARRAY_COUNT(sWeatherCycleMaps);
+}
+
+void HoennWeatherCycleAt(u32 i, u8 *mapGroup, u8 *mapNum, u8 *weather)
+{
+    *mapGroup = sWeatherCycleMaps[i].map >> 8;
+    *mapNum = sWeatherCycleMaps[i].map & 0xFF;
+    *weather = sWeatherCycleMaps[i].weather;
+}
+
 // The same, `days` days from now (0 = today): the stage moves on by one a day.
 // Forecasts (part 7) ask about today and tomorrow.
 bool32 HoennIsSpecialWeatherInDays(u16 mapGroup, u16 mapNum, u32 days)

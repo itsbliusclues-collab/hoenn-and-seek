@@ -398,4 +398,20 @@ void HoennSeek_Forecast(struct ScriptContext *ctx)
         ctx->data[0] = (uintptr_t)text;
 }
 
+// Vs. Seeker part 5: TRUE if someone would tell you this journal entry now
+// (one of the hint lines that feed it holds), so trainers' news never runs
+// ahead of the people in the world.
+bool32 HoennJournalFlagCanBeHeard(u16 heardFlag)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sHintLines); i++)
+    {
+        if (sHintLineHeard[i] == heardFlag
+         && HoennHintConditionsHold(sHintLines[i].conds, sHintLines[i].condCount))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 #endif // IS_HNS
