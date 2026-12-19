@@ -229,6 +229,93 @@ HoennSeek_EventScript_Giver_VERDANTURF_WOMAN::
 	call HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_FORTREE_DEX_KID::
+	call HoennSeek_EventScript_Errand_FORTREE_DEX_100
+	call HoennSeek_EventScript_Errand_FORTREE_DEX_200
+	call HoennSeek_EventScript_Errand_FORTREE_DEX_300
+	call HoennSeek_EventScript_Errand_FORTREE_DEX_400
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_MOSSDEEP_TWIN::
+	call HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY
+	call HoennSeek_EventScript_Errand_MOSSDEEP_LETTER
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_FORTREE_LETTER_MAN::
+	call HoennSeek_EventScript_Errand_FORTREE_REPLY
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_MOSSDEEP_BASE_FAN::
+	call HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4
+	call HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8
+	call HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LILYCOVE_MAGICIAN::
+	call HoennSeek_EventScript_Errand_LILYCOVE_MAGIC
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_HARBOR_KIRLIA::
+	call HoennSeek_EventScript_Errand_HARBOR_KIRLIA
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LILYCOVE_SEAMSTRESS::
+	call HoennSeek_EventScript_Errand_LILYCOVE_SCARVES
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LILYCOVE_SEA_MAN::
+	call HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LOG_131_EAST::
+	call HoennSeek_EventScript_Errand_LOG_131_EAST
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LOG_131_WEST::
+	call HoennSeek_EventScript_Errand_LOG_131_WEST
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LOG_132_EAST::
+	call HoennSeek_EventScript_Errand_LOG_132_EAST
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LOG_132_WEST::
+	call HoennSeek_EventScript_Errand_LOG_132_WEST
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_PACIFIDLOG_RAFTER::
+	call HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_PACIFIDLOG_SKY_GIRL::
+	call HoennSeek_EventScript_Errand_PACIFIDLOG_SKY
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_SOOTOPOLIS_DANCER::
+	call HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_ROUTE119_WINGULL_WOMAN::
+	call HoennSeek_EventScript_Errand_ROUTE119_PELIPPER
+	call HoennSeek_EventScript_Errand_ROUTE119_WINGULL
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
@@ -2365,6 +2452,815 @@ HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Full:
 	release
 	end
 
+@ FORTREE_DEX_100: FORTREE House 3: the boy wants to see a POKéDEX with 100 species caught.
+HoennSeek_EventScript_Errand_FORTREE_DEX_100::
+	setvar VAR_0x8004, ERRAND_FORTREE_DEX_100
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_FORTREE_DEX_100_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_FORTREE_DEX_100_Wait
+	goto HoennSeek_EventScript_Errand_FORTREE_DEX_100_Ready
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_100_Wait:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_100_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_100_Intro:
+	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_100_ASKED
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_100_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_FORTREE_DEX_100
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_FORTREE_DEX_100_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_100_Ready:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_100_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_TIMER_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_100_Full
+	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_100_DONE
+	giveitem ITEM_TIMER_BALL, 5
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_100_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_100_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ FORTREE_DEX_200: FORTREE House 3: the boy wants to see a POKéDEX with 200 species caught.
+HoennSeek_EventScript_Errand_FORTREE_DEX_200::
+	setvar VAR_0x8004, ERRAND_FORTREE_DEX_200
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_FORTREE_DEX_200_Wait
+	goto HoennSeek_EventScript_Errand_FORTREE_DEX_200_Ready
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_200_Wait:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_200_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_200_Ready:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_200_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_200_Full
+	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_200_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_200_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_200_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ FORTREE_DEX_300: FORTREE House 3: the boy wants to see a POKéDEX with 300 species caught.
+HoennSeek_EventScript_Errand_FORTREE_DEX_300::
+	setvar VAR_0x8004, ERRAND_FORTREE_DEX_300
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_FORTREE_DEX_300_Wait
+	goto HoennSeek_EventScript_Errand_FORTREE_DEX_300_Ready
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_300_Wait:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_300_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_300_Ready:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_300_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_ABILITY_CAPSULE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_300_Full
+	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_300_DONE
+	giveitem ITEM_ABILITY_CAPSULE, 1
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_300_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_300_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ FORTREE_DEX_400: FORTREE House 3: the boy wants to see a POKéDEX with 400 species caught.
+HoennSeek_EventScript_Errand_FORTREE_DEX_400::
+	setvar VAR_0x8004, ERRAND_FORTREE_DEX_400
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_FORTREE_DEX_400_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_FORTREE_DEX_400_Wait
+	goto HoennSeek_EventScript_Errand_FORTREE_DEX_400_Ready
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_400_After:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_400_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_400_Wait:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_400_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_400_Ready:
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_400_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_ABILITY_PATCH, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_400_Full
+	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_400_DONE
+	giveitem ITEM_ABILITY_PATCH, 1
+	msgbox HoennSeek_Text_Errand_FORTREE_DEX_400_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_DEX_400_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ MOSSDEEP_LETTER_PAY: MOSSDEEP House 2: the girl pays a HEART SCALE once FORTREE's boyfriend has answered this week's letter.
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY::
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_LETTER_PAY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Today
+	goto HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Ready
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Today:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Ready:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_HEART_SCALE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Full
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_PAY_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER_PAY
+	giveitem ITEM_HEART_SCALE, 1
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ MOSSDEEP_LETTER: MOSSDEEP House 2: the girl's sister writes to a boy in FORTREE every week; carry the letter when the WINGULL is too tired.
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER::
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_LETTER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Intro
+	goto HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Ready
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Today:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Intro:
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_ASKED
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_LETTER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Ready:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ FORTREE_REPLY: FORTREE House 5: the boyfriend reads MOSSDEEP's letter and gives you his answer to take back.
+HoennSeek_EventScript_Errand_FORTREE_REPLY::
+	setvar VAR_0x8004, ERRAND_FORTREE_REPLY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_FORTREE_REPLY_Today
+	goto HoennSeek_EventScript_Errand_FORTREE_REPLY_Ready
+
+HoennSeek_EventScript_Errand_FORTREE_REPLY_Today:
+	msgbox HoennSeek_Text_Errand_FORTREE_REPLY_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_REPLY_Ready:
+	msgbox HoennSeek_Text_Errand_FORTREE_REPLY_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_FORTREE_REPLY_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_FORTREE_REPLY
+	msgbox HoennSeek_Text_Errand_FORTREE_REPLY_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FORTREE_REPLY_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ MOSSDEEP_BASE_4: MOSSDEEP House 4: the boy judges SECRET BASES; 4 decorations out in yours for a RED_TENT.
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4::
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_BASE_4
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Wait
+	goto HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Ready
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Wait:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_4_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Intro:
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_ASKED
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_4_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_BASE_4
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Ready:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_4_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_RED_TENT
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Full
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_DONE
+	givedecoration DECOR_RED_TENT
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_4_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ MOSSDEEP_BASE_8: MOSSDEEP House 4: the boy judges SECRET BASES; 8 decorations out in yours for a SILVER_SHIELD.
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8::
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_BASE_8
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Wait
+	goto HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Ready
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Wait:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_8_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Ready:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_8_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_SILVER_SHIELD
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Full
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_8_DONE
+	givedecoration DECOR_SILVER_SHIELD
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_8_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ MOSSDEEP_BASE_12: MOSSDEEP House 4: the boy judges SECRET BASES; 12 decorations out in yours for a GOLD_SHIELD.
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12::
+	setvar VAR_0x8004, ERRAND_MOSSDEEP_BASE_12
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Wait
+	goto HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Ready
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_After:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_12_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Wait:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_12_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Ready:
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_12_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_GOLD_SHIELD
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Full
+	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_12_DONE
+	givedecoration DECOR_GOLD_SHIELD
+	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_12_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LILYCOVE_MAGIC: LILYCOVE House 1: the retired magician's KIRLIA vanished in their last trick and never reappeared; it waits at the HARBOR.
+HoennSeek_EventScript_Errand_LILYCOVE_MAGIC::
+	setvar VAR_0x8004, ERRAND_LILYCOVE_MAGIC
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Wait
+	goto HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Ready
+
+HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_After:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_MAGIC_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Wait:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_MAGIC_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Intro:
+	setflag FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_ASKED
+	msgbox HoennSeek_Text_Errand_LILYCOVE_MAGIC_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_LILYCOVE_MAGIC
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Ready:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_MAGIC_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Full
+	setflag FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_LILYCOVE_MAGIC_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ HARBOR_KIRLIA: LILYCOVE HARBOR: the magician's KIRLIA watches the ships until you tell it to go home.
+HoennSeek_EventScript_Errand_HARBOR_KIRLIA::
+	setvar VAR_0x8004, ERRAND_HARBOR_KIRLIA
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_HARBOR_KIRLIA_Ready
+
+HoennSeek_EventScript_Errand_HARBOR_KIRLIA_Ready:
+	msgbox HoennSeek_Text_Errand_HARBOR_KIRLIA_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_HARBOR_KIRLIA_DONE
+	msgbox HoennSeek_Text_Errand_HARBOR_KIRLIA_thanks, MSGBOX_DEFAULT
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_EventScript_Errand_HARBOR_KIRLIA_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LILYCOVE_SCARVES: LILYCOVE House 3: she sews contest scarves; show her a POKéMON with a contest RIBBON once a week for one.
+HoennSeek_EventScript_Errand_LILYCOVE_SCARVES::
+	setvar VAR_0x8004, ERRAND_LILYCOVE_SCARVES
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Wait
+	goto HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Ready
+
+HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Today:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_SCARVES_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Wait:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_SCARVES_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Intro:
+	setflag FLAG_HOENN_ERRAND_LILYCOVE_SCARVES_ASKED
+	msgbox HoennSeek_Text_Errand_LILYCOVE_SCARVES_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_LILYCOVE_SCARVES
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Ready:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_SCARVES_ready, MSGBOX_DEFAULT
+	randomelement ITEM_RED_SCARF, ITEM_BLUE_SCARF, ITEM_PINK_SCARF, ITEM_GREEN_SCARF, ITEM_YELLOW_SCARF
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Full
+	setflag FLAG_HOENN_ERRAND_LILYCOVE_SCARVES_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_SCARVES
+	giveitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_Errand_LILYCOVE_SCARVES_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_SCARVES_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LILYCOVE_DEEP_SEA: LILYCOVE House 4: he studies the deep sea; show him a deep-sea POKéMON once a week for a find from his dives.
+HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA::
+	setvar VAR_0x8004, ERRAND_LILYCOVE_DEEP_SEA
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Wait
+	goto HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Ready
+
+HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Today:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Wait:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Intro:
+	setflag FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_ASKED
+	msgbox HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_LILYCOVE_DEEP_SEA
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Ready:
+	msgbox HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_ready, MSGBOX_DEFAULT
+	randomelement ITEM_MYSTIC_WATER, ITEM_DEEP_SEA_TOOTH, ITEM_DEEP_SEA_SCALE, ITEM_BIG_PEARL, ITEM_HEART_SCALE
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Full
+	setflag FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_DEEP_SEA
+	giveitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LOG_131_EAST: A drifted raft log caught on a sea rock on ROUTE 131, east of the island (PACIFIDLOG_LOGS).
+HoennSeek_EventScript_Errand_LOG_131_EAST::
+	setvar VAR_0x8004, ERRAND_LOG_131_EAST
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_LOG_131_EAST_Ready
+
+HoennSeek_EventScript_Errand_LOG_131_EAST_Ready:
+	msgbox HoennSeek_Text_Errand_LOG_131_EAST_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_LOG_131_EAST_DONE
+	msgbox HoennSeek_Text_Errand_LOG_131_EAST_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_LOG_131_EAST_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ LOG_131_WEST: A drifted raft log caught on a sea rock on ROUTE 131, near PACIFIDLOG (PACIFIDLOG_LOGS).
+HoennSeek_EventScript_Errand_LOG_131_WEST::
+	setvar VAR_0x8004, ERRAND_LOG_131_WEST
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_LOG_131_WEST_Ready
+
+HoennSeek_EventScript_Errand_LOG_131_WEST_Ready:
+	msgbox HoennSeek_Text_Errand_LOG_131_WEST_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_LOG_131_WEST_DONE
+	msgbox HoennSeek_Text_Errand_LOG_131_WEST_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_LOG_131_WEST_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ LOG_132_EAST: A drifted raft log caught on a sea rock on ROUTE 132, in the open water (PACIFIDLOG_LOGS).
+HoennSeek_EventScript_Errand_LOG_132_EAST::
+	setvar VAR_0x8004, ERRAND_LOG_132_EAST
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_LOG_132_EAST_Ready
+
+HoennSeek_EventScript_Errand_LOG_132_EAST_Ready:
+	msgbox HoennSeek_Text_Errand_LOG_132_EAST_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_LOG_132_EAST_DONE
+	msgbox HoennSeek_Text_Errand_LOG_132_EAST_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_LOG_132_EAST_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ LOG_132_WEST: A drifted raft log caught on a sea rock on ROUTE 132, close to the currents (PACIFIDLOG_LOGS).
+HoennSeek_EventScript_Errand_LOG_132_WEST::
+	setvar VAR_0x8004, ERRAND_LOG_132_WEST
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_LOG_132_WEST_Ready
+
+HoennSeek_EventScript_Errand_LOG_132_WEST_Ready:
+	msgbox HoennSeek_Text_Errand_LOG_132_WEST_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_LOG_132_WEST_DONE
+	msgbox HoennSeek_Text_Errand_LOG_132_WEST_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_LOG_132_WEST_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ PACIFIDLOG_LOGS: PACIFIDLOG House 1: a storm tore four logs off the town's rafts; find them on the rocks of ROUTES 131 and 132.
+HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS::
+	setvar VAR_0x8004, ERRAND_PACIFIDLOG_LOGS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Wait
+	goto HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Ready
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_After:
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Wait:
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Intro:
+	setflag FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_PACIFIDLOG_LOGS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Ready:
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_BIG_PEARL, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Full
+	checkitemspace ITEM_MYSTIC_WATER, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Full
+	setflag FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_DONE
+	giveitem ITEM_BIG_PEARL, 1
+	giveitem ITEM_MYSTIC_WATER, 1
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PACIFIDLOG_SKY: PACIFIDLOG House 4: the girl watches dragons fly over the sea; show her one.
+HoennSeek_EventScript_Errand_PACIFIDLOG_SKY::
+	setvar VAR_0x8004, ERRAND_PACIFIDLOG_SKY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Wait
+	goto HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Ready
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_After:
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_SKY_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Wait:
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_SKY_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Intro:
+	setflag FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_ASKED
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_SKY_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_PACIFIDLOG_SKY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Ready:
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_SKY_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Full
+	setflag FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_SKY_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ SOOTOPOLIS_DANCE: SOOTOPOLIS House 3: JUAN's fan teaches his water dance once a week; your lead POKéMON dances with her (+20 friendship).
+HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE::
+	setvar VAR_0x8004, ERRAND_SOOTOPOLIS_DANCE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Intro
+	goto HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Ready
+
+HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Today:
+	msgbox HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Intro:
+	setflag FLAG_HOENN_ERRAND_SOOTOPOLIS_DANCE_ASKED
+	msgbox HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_SOOTOPOLIS_DANCE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Ready:
+	msgbox HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_ready, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ErrandSootopolisDance
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Cancel
+	setflag FLAG_HOENN_ERRAND_SOOTOPOLIS_DANCE_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_SOOTOPOLIS_DANCE
+	msgbox HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Cancel:
+	msgbox HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_SOOTOPOLIS_DANCE_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ ROUTE119_PELIPPER: ROUTE 119 House: she raises WINGULL and wants to see one all grown up.
+HoennSeek_EventScript_Errand_ROUTE119_PELIPPER::
+	setvar VAR_0x8004, ERRAND_ROUTE119_PELIPPER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Wait
+	goto HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Ready
+
+HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Wait:
+	msgbox HoennSeek_Text_Errand_ROUTE119_PELIPPER_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Intro:
+	setflag FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_ASKED
+	msgbox HoennSeek_Text_Errand_ROUTE119_PELIPPER_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_ROUTE119_PELIPPER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Ready:
+	msgbox HoennSeek_Text_Errand_ROUTE119_PELIPPER_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_DAMP_ROCK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Full
+	setflag FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_DONE
+	giveitem ITEM_DAMP_ROCK, 1
+	msgbox HoennSeek_Text_Errand_ROUTE119_PELIPPER_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ ROUTE119_WINGULL: ROUTE 119 House: after the PELIPPER, she shares one of her WINGULL's finds each week.
+HoennSeek_EventScript_Errand_ROUTE119_WINGULL::
+	setvar VAR_0x8004, ERRAND_ROUTE119_WINGULL
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Today
+	goto HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Ready
+
+HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Today:
+	msgbox HoennSeek_Text_Errand_ROUTE119_WINGULL_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Ready:
+	msgbox HoennSeek_Text_Errand_ROUTE119_WINGULL_ready, MSGBOX_DEFAULT
+	randomelement ITEM_PRETTY_FEATHER, ITEM_HEART_SCALE, ITEM_PEARL, ITEM_SHOAL_SALT, ITEM_SHOAL_SHELL
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Full
+	setflag FLAG_HOENN_ERRAND_ROUTE119_WINGULL_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_ROUTE119_WINGULL
+	giveitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_Errand_ROUTE119_WINGULL_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
 HoennSeek_Text_ErrandFull::
 	.string "Oh, your BAG is full. Come back\nwhen you've made some room!$"
 
@@ -3018,3 +3914,249 @@ HoennSeek_Text_Errand_VERDANTURF_KIRLIA_thanks::
 
 HoennSeek_Text_Errand_VERDANTURF_KIRLIA_after::
 	.string "He's been out in the fresh air\nevery day since. Maybe he'll be a\lTRAINER after all.$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_100_intro::
+	.string "Is that a POKéDEX? My big sister\nhas one. She says the pages fill\lup as you catch POKéMON.\pWhen yours has 100 caught, will\nyou show me? I want to see what\lthat looks like!$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_100_wait::
+	.string "I want to see a POKéDEX with 100\nPOKéMON caught! Is yours\lthere yet?$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_100_ready::
+	.string "100 caught! Look at all those\npages. My sister only has 60!$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_100_thanks::
+	.string "My sister gave me these TIMER\nBALLS, but I'm too little to catch\lanything. You use them!$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_200_wait::
+	.string "I want to see a POKéDEX with 200\nPOKéMON caught! Is yours\lthere yet?$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_200_ready::
+	.string "200! That's more than everyone in\nmy class put together!$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_200_thanks::
+	.string "Here, two STAR PIECES. I found\nthem in the treetops. You've\learned them!$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_300_wait::
+	.string "I want to see a POKéDEX with 300\nPOKéMON caught! Is yours\lthere yet?$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_300_ready::
+	.string "300?! I can't even scroll to the\nend! Where did you find them all?$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_300_thanks::
+	.string "Grandpa traded for this ABILITY\nCAPSULE ages ago. He says it's for\la real TRAINER. That's you!$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_400_wait::
+	.string "I want to see a POKéDEX with 400\nPOKéMON caught! Is yours\lthere yet?$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_400_ready::
+	.string "400… That's almost every POKéMON\nthere is. You're a\lreal researcher.$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_400_thanks::
+	.string "This ABILITY PATCH was Grandpa's\ntreasure. He'd want a researcher\llike you to have it.$"
+
+HoennSeek_Text_Errand_FORTREE_DEX_400_after::
+	.string "When I grow up, I'm going to fill\na POKéDEX just like yours!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_ready::
+	.string "You brought his answer? He drew a\nSWABLU on it again. My sister's\lgoing to love this!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_thanks::
+	.string "Here, a HEART SCALE. That's what\nmy sister pays the WINGULL\lwith, too!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_today::
+	.string "My sister's writing her next\nletter already. Come back\lnext week!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_intro::
+	.string "My big sister writes to her\nboyfriend in FORTREE every week.\lOur WINGULL carries the letters.\pBut the WINGULL got tired flying\nall that way! Could you take this\lweek's letter? He lives in the\ltreehouse with the ZIGZAGOON.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_ready::
+	.string "Here's this week's letter. The\ntreehouse with the ZIGZAGOON, in\lFORTREE! Don't read it!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_thanks::
+	.string "You put the letter away.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_LETTER_today::
+	.string "Did you give him the letter yet?\nFORTREE, the treehouse with\lthe ZIGZAGOON!$"
+
+HoennSeek_Text_Errand_FORTREE_REPLY_ready::
+	.string "A letter from MOSSDEEP? From her!\nThe WINGULL couldn't make it\lthis week?$"
+
+HoennSeek_Text_Errand_FORTREE_REPLY_thanks::
+	.string "You handed over the letter. He\nreads it twice, grinning, then\lscribbles an answer.\pWould you take this back to her? I\ndrew a SWABLU on it. She\llikes those.$"
+
+HoennSeek_Text_Errand_FORTREE_REPLY_today::
+	.string "She'll get my answer once you're\nback in MOSSDEEP. Thanks again!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_4_intro::
+	.string "SECRET BASES are an art! Mine had\nevery inch filled. Now I just\ljudge other people's.\pFill yours with decorations and\ntell me. At four, eight and\ltwelve, I've got something\lfor you.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_4_wait::
+	.string "How many decorations are out in\nyour SECRET BASE? Come back when\lthere are 4.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_4_ready::
+	.string "Four decorations already. Not bad!\nIt's starting to feel like\lsomebody lives there.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_4_thanks::
+	.string "I won this RED TENT at a festival.\nSet it up in your base!$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_8_wait::
+	.string "How many decorations are out in\nyour SECRET BASE? Come back when\lthere are 8.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_8_ready::
+	.string "Eight! A base with real style.\nPeople must stop by to look.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_8_thanks::
+	.string "This SILVER SHIELD hung in my old\nbase. It deserves a better home.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_12_wait::
+	.string "How many decorations are out in\nyour SECRET BASE? Come back when\lthere are 12.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_12_ready::
+	.string "Twelve decorations?! That base is\nbetter than mine ever was.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_12_thanks::
+	.string "Take my GOLD SHIELD. A base like\nyours needs a trophy.$"
+
+HoennSeek_Text_Errand_MOSSDEEP_BASE_12_after::
+	.string "Your base is the one I tell\neverybody about now.$"
+
+HoennSeek_Text_Errand_LILYCOVE_MAGIC_intro::
+	.string "I was a stage magician. My KIRLIA\nand I did a vanishing act. Last\lweek it vanished… and didn't\lcome back.\pIt always loved watching the ships\ncome in. Would you look for it?$"
+
+HoennSeek_Text_Errand_LILYCOVE_MAGIC_wait::
+	.string "My KIRLIA loved the ships. Have\nyou looked down by the water?$"
+
+HoennSeek_Text_Errand_LILYCOVE_MAGIC_ready::
+	.string "It came home! It says it was\nwaiting for the S.S. TIDAL to clap\lfor it. What a show-off.$"
+
+HoennSeek_Text_Errand_LILYCOVE_MAGIC_thanks::
+	.string "Our act always ended with a STAR\nPIECE pulled from a hat. These two\lare real.$"
+
+HoennSeek_Text_Errand_LILYCOVE_MAGIC_after::
+	.string "We're working on a new trick. This\ntime, KIRLIA promises to reappear.$"
+
+HoennSeek_Text_Errand_HARBOR_KIRLIA_ready::
+	.string "Kirli? Kirlia!$"
+
+HoennSeek_Text_Errand_HARBOR_KIRLIA_thanks::
+	.string "The KIRLIA bows like it's on a\nstage, then teleports away. It\lmust have gone home!$"
+
+HoennSeek_Text_Errand_LILYCOVE_SCARVES_intro::
+	.string "I sew the scarves POKéMON wear in\ncontests. Every week I finish a\lnew one.\pShow me a POKéMON that's won a\nRIBBON, and the week's scarf\lis yours.$"
+
+HoennSeek_Text_Errand_LILYCOVE_SCARVES_wait::
+	.string "A POKéMON with a contest RIBBON…\nthat's who my scarves are for.$"
+
+HoennSeek_Text_Errand_LILYCOVE_SCARVES_ready::
+	.string "Oh, look at that RIBBON! This\nweek's scarf was made for a\lPOKéMON like yours.$"
+
+HoennSeek_Text_Errand_LILYCOVE_SCARVES_thanks::
+	.string "Wear it to the next contest. I'll\nbe watching!$"
+
+HoennSeek_Text_Errand_LILYCOVE_SCARVES_today::
+	.string "This week's scarf is gone. I'm\nsewing the next one already!$"
+
+HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_intro::
+	.string "The bottom of the sea is full of\nmysteries. RELICANTH, CLAMPERL,\lHUNTAIL, GOREBYSS, LANTURN…\pIf you ever bring one up, show me.\nI'll trade you something from my\lown dives.$"
+
+HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_wait::
+	.string "RELICANTH, CLAMPERL, HUNTAIL,\nGOREBYSS, LANTURN… Any of them\lwith you?$"
+
+HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_ready::
+	.string "A POKéMON from the deep! Let me\nlook… Fascinating.\lSimply fascinating.$"
+
+HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_thanks::
+	.string "Here, something I brought up on my\nlast dive.$"
+
+HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_today::
+	.string "I'm still writing up my notes.\nBring one by next week!$"
+
+HoennSeek_Text_Errand_LOG_131_EAST_ready::
+	.string "A big log is wedged against the\nrock. It has PACIFIDLOG's knot\lcarved into it!$"
+
+HoennSeek_Text_Errand_LOG_131_EAST_thanks::
+	.string "You tie a float to the log. The\ncurrent will carry it home\lto PACIFIDLOG.$"
+
+HoennSeek_Text_Errand_LOG_131_WEST_ready::
+	.string "A big log is wedged against the\nrock. It has PACIFIDLOG's knot\lcarved into it!$"
+
+HoennSeek_Text_Errand_LOG_131_WEST_thanks::
+	.string "You tie a float to the log. The\ncurrent will carry it home\lto PACIFIDLOG.$"
+
+HoennSeek_Text_Errand_LOG_132_EAST_ready::
+	.string "A big log is wedged against the\nrock. It has PACIFIDLOG's knot\lcarved into it!$"
+
+HoennSeek_Text_Errand_LOG_132_EAST_thanks::
+	.string "You tie a float to the log. The\ncurrent will carry it home\lto PACIFIDLOG.$"
+
+HoennSeek_Text_Errand_LOG_132_WEST_ready::
+	.string "A big log is wedged against the\nrock. It has PACIFIDLOG's knot\lcarved into it!$"
+
+HoennSeek_Text_Errand_LOG_132_WEST_thanks::
+	.string "You tie a float to the log. The\ncurrent will carry it home\lto PACIFIDLOG.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_LOGS_intro::
+	.string "The last storm tore four logs off\nour rafts. They're caught on the\lrocks out at sea, I'd bet.\pTwo on ROUTE 131 and two on ROUTE\n132. Each one has our knot carved\lin it. Tie a float on and the\lcurrent brings it home.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_LOGS_wait::
+	.string "Four logs, two on ROUTE 131 and\ntwo on ROUTE 132. Look for the\lsea rocks.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_LOGS_ready::
+	.string "All four logs floated home! The\nrafts are whole again.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_LOGS_thanks::
+	.string "The town wanted you to have these.\nEvery family chipped in.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_LOGS_after::
+	.string "Walk on the new logs! They're the\nsteadiest in PACIFIDLOG.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_SKY_intro::
+	.string "Sometimes dragons fly over the\nsea, way up high. SALAMENCE,\lALTARIA, FLYGON, DRAGONITE…\pI've never seen one up close. If\nyou have one, will you show me?$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_SKY_wait::
+	.string "A flying dragon… SALAMENCE,\nALTARIA, FLYGON, DRAGONITE. I'd\llove to see one up close!$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_SKY_ready::
+	.string "It's real! It's even bigger than\nit looks in the sky!$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_SKY_thanks::
+	.string "These STAR PIECES washed up on our\nraft. I was saving them for\lsomething special.$"
+
+HoennSeek_Text_Errand_PACIFIDLOG_SKY_after::
+	.string "I wave at every dragon that flies\nover now. Some of them wave back!$"
+
+HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_intro::
+	.string "JUAN taught me his water dance\nbefore he left for the CONTEST\lLOBBY! I practice it every week.\pYour POKéMON could dance with me.\nIt's the best way to grow closer.\lShall we?$"
+
+HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_ready::
+	.string "Ready? Follow my lead… one, two,\nand spin like the falls!$"
+
+HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_thanks::
+	.string "{STR_VAR_1} danced beautifully! You\ntwo look closer already.$"
+
+HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_today::
+	.string "My feet need a rest. Come dance\nwith me again next week!$"
+
+HoennSeek_Text_Errand_SOOTOPOLIS_DANCE_cancel::
+	.string "No POKéMON ready to dance? Come\nback with one.$"
+
+HoennSeek_Text_Errand_ROUTE119_PELIPPER_intro::
+	.string "I raise WINGULL. They fly all over\nthe routes and bring things back\lfor me.\pNone of mine has grown into a\nPELIPPER yet. Could I see one?\lJust to know what they'll become?$"
+
+HoennSeek_Text_Errand_ROUTE119_PELIPPER_wait::
+	.string "My WINGULL will grow up one day.\nI'd love to see a PELIPPER\lup close.$"
+
+HoennSeek_Text_Errand_ROUTE119_PELIPPER_ready::
+	.string "A PELIPPER! What a big beak. My\nWINGULL are staring!$"
+
+HoennSeek_Text_Errand_ROUTE119_PELIPPER_thanks::
+	.string "Take this DAMP ROCK. My WINGULL\nfound it in the rain. A PELIPPER\lwould make good use of it.$"
+
+HoennSeek_Text_Errand_ROUTE119_WINGULL_ready::
+	.string "My WINGULL brought back so much\nthis week. Pick… well, here, this\lone's for you.$"
+
+HoennSeek_Text_Errand_ROUTE119_WINGULL_thanks::
+	.string "They say thank you for letting\nthem meet a PELIPPER!$"
+
+HoennSeek_Text_Errand_ROUTE119_WINGULL_today::
+	.string "That's all they found this week.\nCome back next week!$"

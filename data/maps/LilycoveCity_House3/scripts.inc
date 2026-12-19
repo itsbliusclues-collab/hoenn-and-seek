@@ -12,6 +12,7 @@ LilycoveCity_House3_EventScript_PokefanF::
 	call HoennSeek_EventScript_PostLetter
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_LILYCOVE_SEAMSTRESS @ Hoenn & Seek errand
 	msgbox LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, LilycoveCity_House3_EventScript_DeclinePokeblockLearn
 	msgbox LilycoveCity_House3_Text_ExplainPokeblocks, MSGBOX_DEFAULT

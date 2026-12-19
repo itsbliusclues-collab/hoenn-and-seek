@@ -133,6 +133,30 @@
    "kanto:flag",
    43
   ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_100_ASKED": [
+   "hoenn:flag",
+   24
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_100_DONE": [
+   "hoenn:flag",
+   23
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_200_DONE": [
+   "hoenn:flag",
+   25
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_300_DONE": [
+   "hoenn:flag",
+   26
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_400_DONE": [
+   "hoenn:flag",
+   27
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_REPLY_DONE": [
+   "hoenn:flag",
+   31
+  ],
   "FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_ASKED": [
    "kanto:flag",
    58
@@ -148,6 +172,14 @@
   "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE": [
    "kanto:flag",
    42
+  ],
+  "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_DONE": [
+   "hoenn:flag",
+   38
+  ],
+  "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_HIDE": [
+   "hoenn:flag",
+   39
   ],
   "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED": [
    "kanto:flag",
@@ -173,9 +205,77 @@
    "kanto:flag",
    33
   ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_ASKED": [
+   "hoenn:flag",
+   43
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_DONE": [
+   "hoenn:flag",
+   42
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_ASKED": [
+   "hoenn:flag",
+   37
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_DONE": [
+   "hoenn:flag",
+   36
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_SCARVES_ASKED": [
+   "hoenn:flag",
+   41
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_SCARVES_DONE": [
+   "hoenn:flag",
+   40
+  ],
+  "FLAG_HOENN_ERRAND_LOG_131_EAST_DONE": [
+   "hoenn:flag",
+   44
+  ],
+  "FLAG_HOENN_ERRAND_LOG_131_WEST_DONE": [
+   "hoenn:flag",
+   45
+  ],
+  "FLAG_HOENN_ERRAND_LOG_132_EAST_DONE": [
+   "hoenn:flag",
+   46
+  ],
+  "FLAG_HOENN_ERRAND_LOG_132_WEST_DONE": [
+   "hoenn:flag",
+   47
+  ],
   "FLAG_HOENN_ERRAND_MIMEY_SWEEP_DONE": [
    "kanto:flag",
    3
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_12_DONE": [
+   "hoenn:flag",
+   35
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_ASKED": [
+   "hoenn:flag",
+   33
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_DONE": [
+   "hoenn:flag",
+   32
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_8_DONE": [
+   "hoenn:flag",
+   34
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_ASKED": [
+   "hoenn:flag",
+   30
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_DONE": [
+   "hoenn:flag",
+   29
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_PAY_DONE": [
+   "hoenn:flag",
+   28
   ],
   "FLAG_HOENN_ERRAND_MUSIC_BOX_DONE": [
    "kanto:flag",
@@ -196,6 +296,22 @@
   "FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_DONE": [
    "hoenn:flag",
    0
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED": [
+   "hoenn:flag",
+   49
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_DONE": [
+   "hoenn:flag",
+   48
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_ASKED": [
+   "hoenn:flag",
+   51
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_DONE": [
+   "hoenn:flag",
+   50
   ],
   "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_ASKED": [
    "kanto:flag",
@@ -289,6 +405,18 @@
    "kanto:flag",
    49
   ],
+  "FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_ASKED": [
+   "hoenn:flag",
+   55
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_DONE": [
+   "hoenn:flag",
+   54
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE119_WINGULL_DONE": [
+   "hoenn:flag",
+   56
+  ],
   "FLAG_HOENN_ERRAND_ROUTE16_FLY_ASKED": [
    "kanto:flag",
    61
@@ -320,6 +448,14 @@
   "FLAG_HOENN_ERRAND_SEA_ROCK_109_DONE": [
    "hoenn:flag",
    13
+  ],
+  "FLAG_HOENN_ERRAND_SOOTOPOLIS_DANCE_ASKED": [
+   "hoenn:flag",
+   53
+  ],
+  "FLAG_HOENN_ERRAND_SOOTOPOLIS_DANCE_DONE": [
+   "hoenn:flag",
+   52
   ],
   "FLAG_HOENN_ERRAND_STOCK_CLERK_ASKED": [
    "kanto:flag",
@@ -393,9 +529,37 @@
    "kanto:weekly",
    2
   ],
+  "FLAG_HOENN_WEEKLY_ERRAND_FORTREE_REPLY": [
+   "hoenn:weekly",
+   2
+  ],
   "FLAG_HOENN_WEEKLY_ERRAND_HERBALIST_MINT": [
    "kanto:weekly",
    0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_DEEP_SEA": [
+   "hoenn:weekly",
+   4
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_SCARVES": [
+   "hoenn:weekly",
+   3
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER": [
+   "hoenn:weekly",
+   1
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER_PAY": [
+   "hoenn:weekly",
+   0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_ROUTE119_WINGULL": [
+   "hoenn:weekly",
+   6
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_SOOTOPOLIS_DANCE": [
+   "hoenn:weekly",
+   5
   ],
   "FLAG_HOENN_WEEKLY_ERRAND_VIRIDIAN_FISHER": [
    "kanto:weekly",

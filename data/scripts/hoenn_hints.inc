@@ -2183,6 +2183,36 @@ HoennSeek_Text_Hint_LineStoryErrandHotEgg::
 HoennSeek_Text_Hint_LineStoryErrandKirliaBoy::
 	.string "A boy here moved in for the clean\nair, like WALLY did. He dreams of\lseeing a GARDEVOIR or a GALLADE.$"
 
+HoennSeek_Text_Hint_LineStoryErrandDexKid::
+	.string "A boy in FORTREE loves reading\nPOKéDEXES. Show him yours whenever\lyou've caught a hundred more.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLetters::
+	.string "A girl here writes to a pen pal in\nFORTREE. Her WINGULL usually\lcarries the letters, but it's been\ltoo tired lately.$"
+
+HoennSeek_Text_Hint_LineStoryErrandBaseFan::
+	.string "A boy in MOSSDEEP is crazy about\nSECRET BASES. He even gives away\lfurniture to people with\lfancy ones.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHarborKirlia::
+	.string "A retired magician in town lost a\nKIRLIA in their last vanishing\ltrick. Poor thing hasn't\lcome back.$"
+
+HoennSeek_Text_Hint_LineStoryErrandScarves::
+	.string "A lady in LILYCOVE sews scarves\nfor POKéMON with contest RIBBONS.\lShe says a RIBBON deserves a\lmatching scarf.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDeepSea::
+	.string "An old man in LILYCOVE dreams\nabout deep-sea POKéMON. Show him\lone and he'll share what the sea\lgave him.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLogs::
+	.string "A storm broke one of our rafts.\nIts logs drifted off toward ROUTES\l131 and 132.$"
+
+HoennSeek_Text_Hint_LineStoryErrandSky::
+	.string "A little girl in town wants to see\na dragon that flies. She watches\lthe sky all day.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDance::
+	.string "A fan of JUAN's practices his\nwater dance every week. She dances\lwith other people's POKéMON too.$"
+
+HoennSeek_Text_Hint_LineStoryErrandWingull::
+	.string "The lady in the house up the river\nraises WINGULL. She'd love to meet\la PELIPPER.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

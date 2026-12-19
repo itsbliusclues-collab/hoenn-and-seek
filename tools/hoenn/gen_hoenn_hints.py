@@ -53,6 +53,10 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     "knows_move": "HINT_IF_KNOWS_MOVE", "dolls_min": "HINT_IF_DOLLS_MIN",
     # Hoenn errands: party_egg true (an EGG in the party).
     "party_egg": "HINT_IF_PARTY_EGG",
+    # Hoenn errands part B: dex_caught_min N (national POKéDEX caught), base_decor_min N
+    # (decorations placed in your own SECRET BASE), party_ribbon true (a contest RIBBON).
+    "dex_caught_min": "HINT_IF_DEX_CAUGHT_MIN", "base_decor_min": "HINT_IF_BASE_DECOR_MIN",
+    "party_ribbon": "HINT_IF_PARTY_RIBBON",
 }
 WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
@@ -97,7 +101,7 @@ def cond_c(cond):
         return "{%s, SPECIES_%s, 0}" % (kind, val)
     if key in ("flag", "not_flag", "defeated"):
         return "{%s, %s, 0}" % (kind, val)
-    if key in ("level_cap", "follower_any", "follower_shiny", "party_egg"):
+    if key in ("level_cap", "follower_any", "follower_shiny", "party_egg", "party_ribbon"):
         return "{%s, 0, 0}" % kind
     if key == "follower_type":
         return "{%s, TYPE_%s, 0}" % (kind, val)

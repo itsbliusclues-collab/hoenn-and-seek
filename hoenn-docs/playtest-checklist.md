@@ -1628,3 +1628,16 @@ Tested in the emulator: all 17 errands start to finish (31 checks, `errands_hoen
 - [ ] LAVARIDGE: an EGG warmed in the springs hatches within a few steps; only once a day.
 - [ ] VERDANTURF with a GARDEVOIR (or GALLADE) in the party.
 - [ ] The six new hint lines mention these until each is done.
+
+## Errands, Hoenn part B: FORTREE to SOOTOPOLIS and ROUTE 119 (Dec 19; `region-content-plan.md`)
+Tested in the emulator: all 23 errands start to finish (`errands_hoenn_b_run.py`, every check passes). Still to try on real play:
+- [ ] FORTREE House 3 at 100, 200, 300 and 400 species caught.
+- [ ] Carry MOSSDEEP House 2's letter to FORTREE House 5 and his answer back; again the next week.
+- [ ] MOSSDEEP House 4 with 4, 8 and 12 decorations out in your own base (the prizes go to the decoration PC).
+- [ ] LILYCOVE: the magician asks, then the KIRLIA on the HARBOR goes home when you talk to it; back to the magician.
+- [ ] LILYCOVE House 3 with a contest RIBBON winner, and House 4 with CLAMPERL, HUNTAIL, GOREBYSS, RELICANTH or LANTURN; each once a week.
+- [ ] Surf to PACIFIDLOG's four logs on ROUTES 131 and 132 after the rafter asks, read each from the water, then back to him.
+- [ ] PACIFIDLOG House 4 with SALAMENCE, ALTARIA, FLYGON or DRAGONITE.
+- [ ] SOOTOPOLIS House 3 after JUAN's BADGE: the dance raises the lead's friendship, once a week.
+- [ ] ROUTE 119's house with a PELIPPER, then a WINGULL find each week.
+- [ ] The ten new hint lines mention these until each is done.

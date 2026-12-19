@@ -23,7 +23,7 @@
   "Conditions are npc_hints.json's, plus item ITEM or [ITEM, qty], party_type TYPE,",
   "kanto_badges_min N, weekday SUNDAY..SATURDAY, party_type_kinds [TYPE, N] (N different species),",
   "party_ball BALL (a party POKéMON caught in it, e.g. SAFARI), knows_move MOVE, dolls_min N (dolls owned), party_egg (an EGG in the party),",
-    "and var conditions: [VAR, value], or [VAR, op, value] with op one of == != < <= > >= (Hoenn part A)."
+  "and var conditions: [VAR, value], or [VAR, op, value] with op one of == != < <= > >= (Hoenn part A)."
  ],
  "full": "Oh, your BAG is full. Come back when you've made some room!",
  "errands": [
@@ -1669,6 +1669,604 @@
     "ready": "He's at the window! Look at his face. He's never smiled like that.",
     "thanks": "I don't have much, but please take these. I found them by the RUSTURF TUNNEL years ago.",
     "after": "He's been out in the fresh air every day since. Maybe he'll be a TRAINER after all."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "FORTREE_DEX_100",
+   "giver": "FORTREE_DEX_KID",
+   "repeat": "once",
+   "_note": "FORTREE House 3: the boy wants to see a POKéDEX with 100 species caught.",
+   "needs": [
+    {
+     "dex_caught_min": 100
+    }
+   ],
+   "reward": [
+    [
+     "TIMER_BALL",
+     5
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Is that a POKéDEX? My big sister has one. She says the pages fill up as you catch POKéMON.",
+     "When yours has 100 caught, will you show me? I want to see what that looks like!"
+    ],
+    "wait": "I want to see a POKéDEX with 100 POKéMON caught! Is yours there yet?",
+    "ready": "100 caught! Look at all those pages. My sister only has 60!",
+    "thanks": "My sister gave me these TIMER BALLS, but I'm too little to catch anything. You use them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "FORTREE_DEX_200",
+   "giver": "FORTREE_DEX_KID",
+   "repeat": "once",
+   "_note": "FORTREE House 3: the boy wants to see a POKéDEX with 200 species caught.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_FORTREE_DEX_100_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "dex_caught_min": 200
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "wait": "I want to see a POKéDEX with 200 POKéMON caught! Is yours there yet?",
+    "ready": "200! That's more than everyone in my class put together!",
+    "thanks": "Here, two STAR PIECES. I found them in the treetops. You've earned them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "FORTREE_DEX_300",
+   "giver": "FORTREE_DEX_KID",
+   "repeat": "once",
+   "_note": "FORTREE House 3: the boy wants to see a POKéDEX with 300 species caught.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_FORTREE_DEX_200_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "dex_caught_min": 300
+    }
+   ],
+   "reward": [
+    [
+     "ABILITY_CAPSULE",
+     1
+    ]
+   ],
+   "texts": {
+    "wait": "I want to see a POKéDEX with 300 POKéMON caught! Is yours there yet?",
+    "ready": "300?! I can't even scroll to the end! Where did you find them all?",
+    "thanks": "Grandpa traded for this ABILITY CAPSULE ages ago. He says it's for a real TRAINER. That's you!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "FORTREE_DEX_400",
+   "giver": "FORTREE_DEX_KID",
+   "repeat": "once",
+   "_note": "FORTREE House 3: the boy wants to see a POKéDEX with 400 species caught.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_FORTREE_DEX_300_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "dex_caught_min": 400
+    }
+   ],
+   "reward": [
+    [
+     "ABILITY_PATCH",
+     1
+    ]
+   ],
+   "texts": {
+    "wait": "I want to see a POKéDEX with 400 POKéMON caught! Is yours there yet?",
+    "ready": "400… That's almost every POKéMON there is. You're a real researcher.",
+    "thanks": "This ABILITY PATCH was Grandpa's treasure. He'd want a researcher like you to have it.",
+    "after": "When I grow up, I'm going to fill a POKéDEX just like yours!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "MOSSDEEP_LETTER_PAY",
+   "giver": "MOSSDEEP_TWIN",
+   "repeat": "weekly",
+   "_note": "MOSSDEEP House 2: the girl pays a HEART SCALE once FORTREE's boyfriend has answered this week's letter.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_WEEKLY_ERRAND_FORTREE_REPLY"
+    }
+   ],
+   "reward": [
+    [
+     "HEART_SCALE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "You brought his answer? He drew a SWABLU on it again. My sister's going to love this!",
+    "thanks": "Here, a HEART SCALE. That's what my sister pays the WINGULL with, too!",
+    "today": "My sister's writing her next letter already. Come back next week!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "MOSSDEEP_LETTER",
+   "giver": "MOSSDEEP_TWIN",
+   "repeat": "weekly",
+   "_note": "MOSSDEEP House 2: the girl's sister writes to a boy in FORTREE every week; carry the letter when the WINGULL is too tired.",
+   "texts": {
+    "intro": [
+     "My big sister writes to her boyfriend in FORTREE every week. Our WINGULL carries the letters.",
+     "But the WINGULL got tired flying all that way! Could you take this week's letter? He lives in the treehouse with the ZIGZAGOON."
+    ],
+    "ready": "Here's this week's letter. The treehouse with the ZIGZAGOON, in FORTREE! Don't read it!",
+    "thanks": "You put the letter away.",
+    "today": "Did you give him the letter yet? FORTREE, the treehouse with the ZIGZAGOON!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "FORTREE_REPLY",
+   "giver": "FORTREE_LETTER_MAN",
+   "repeat": "weekly",
+   "_note": "FORTREE House 5: the boyfriend reads MOSSDEEP's letter and gives you his answer to take back.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER"
+    }
+   ],
+   "texts": {
+    "ready": "A letter from MOSSDEEP? From her! The WINGULL couldn't make it this week?",
+    "thanks": [
+     "You handed over the letter. He reads it twice, grinning, then scribbles an answer.",
+     "Would you take this back to her? I drew a SWABLU on it. She likes those."
+    ],
+    "today": "She'll get my answer once you're back in MOSSDEEP. Thanks again!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "MOSSDEEP_BASE_4",
+   "giver": "MOSSDEEP_BASE_FAN",
+   "repeat": "once",
+   "_note": "MOSSDEEP House 4: the boy judges SECRET BASES; 4 decorations out in yours for a RED_TENT.",
+   "needs": [
+    {
+     "base_decor_min": 4
+    }
+   ],
+   "decoration": "RED_TENT",
+   "texts": {
+    "intro": [
+     "SECRET BASES are an art! Mine had every inch filled. Now I just judge other people's.",
+     "Fill yours with decorations and tell me. At four, eight and twelve, I've got something for you."
+    ],
+    "wait": "How many decorations are out in your SECRET BASE? Come back when there are 4.",
+    "ready": "Four decorations already. Not bad! It's starting to feel like somebody lives there.",
+    "thanks": "I won this RED TENT at a festival. Set it up in your base!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "MOSSDEEP_BASE_8",
+   "giver": "MOSSDEEP_BASE_FAN",
+   "repeat": "once",
+   "_note": "MOSSDEEP House 4: the boy judges SECRET BASES; 8 decorations out in yours for a SILVER_SHIELD.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "base_decor_min": 8
+    }
+   ],
+   "decoration": "SILVER_SHIELD",
+   "texts": {
+    "wait": "How many decorations are out in your SECRET BASE? Come back when there are 8.",
+    "ready": "Eight! A base with real style. People must stop by to look.",
+    "thanks": "This SILVER SHIELD hung in my old base. It deserves a better home."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "MOSSDEEP_BASE_12",
+   "giver": "MOSSDEEP_BASE_FAN",
+   "repeat": "once",
+   "_note": "MOSSDEEP House 4: the boy judges SECRET BASES; 12 decorations out in yours for a GOLD_SHIELD.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_8_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "base_decor_min": 12
+    }
+   ],
+   "decoration": "GOLD_SHIELD",
+   "texts": {
+    "wait": "How many decorations are out in your SECRET BASE? Come back when there are 12.",
+    "ready": "Twelve decorations?! That base is better than mine ever was.",
+    "thanks": "Take my GOLD SHIELD. A base like yours needs a trophy.",
+    "after": "Your base is the one I tell everybody about now."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LILYCOVE_MAGIC",
+   "giver": "LILYCOVE_MAGICIAN",
+   "repeat": "once",
+   "_note": "LILYCOVE House 1: the retired magician's KIRLIA vanished in their last trick and never reappeared; it waits at the HARBOR.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I was a stage magician. My KIRLIA and I did a vanishing act. Last week it vanished… and didn't come back.",
+     "It always loved watching the ships come in. Would you look for it?"
+    ],
+    "wait": "My KIRLIA loved the ships. Have you looked down by the water?",
+    "ready": "It came home! It says it was waiting for the S.S. TIDAL to clap for it. What a show-off.",
+    "thanks": "Our act always ended with a STAR PIECE pulled from a hat. These two are real.",
+    "after": "We're working on a new trick. This time, KIRLIA promises to reappear."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "HARBOR_KIRLIA",
+   "giver": "HARBOR_KIRLIA",
+   "repeat": "once",
+   "_note": "LILYCOVE HARBOR: the magician's KIRLIA watches the ships until you tell it to go home.",
+   "leave": true,
+   "show": [
+    {
+     "in_hoenn": true
+    }
+   ],
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_ASKED"
+    }
+   ],
+   "texts": {
+    "ready": "Kirli? Kirlia!",
+    "thanks": "The KIRLIA bows like it's on a stage, then teleports away. It must have gone home!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LILYCOVE_SCARVES",
+   "giver": "LILYCOVE_SEAMSTRESS",
+   "repeat": "weekly",
+   "_note": "LILYCOVE House 3: she sews contest scarves; show her a POKéMON with a contest RIBBON once a week for one.",
+   "needs": [
+    {
+     "party_ribbon": true
+    }
+   ],
+   "pool": [
+    "RED_SCARF",
+    "BLUE_SCARF",
+    "PINK_SCARF",
+    "GREEN_SCARF",
+    "YELLOW_SCARF"
+   ],
+   "texts": {
+    "intro": [
+     "I sew the scarves POKéMON wear in contests. Every week I finish a new one.",
+     "Show me a POKéMON that's won a RIBBON, and the week's scarf is yours."
+    ],
+    "wait": "A POKéMON with a contest RIBBON… that's who my scarves are for.",
+    "ready": "Oh, look at that RIBBON! This week's scarf was made for a POKéMON like yours.",
+    "thanks": "Wear it to the next contest. I'll be watching!",
+    "today": "This week's scarf is gone. I'm sewing the next one already!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LILYCOVE_DEEP_SEA",
+   "giver": "LILYCOVE_SEA_MAN",
+   "repeat": "weekly",
+   "_note": "LILYCOVE House 4: he studies the deep sea; show him a deep-sea POKéMON once a week for a find from his dives.",
+   "needs_any": [
+    [
+     {
+      "party": "RELICANTH"
+     }
+    ],
+    [
+     {
+      "party": "CLAMPERL"
+     }
+    ],
+    [
+     {
+      "party": "HUNTAIL"
+     }
+    ],
+    [
+     {
+      "party": "GOREBYSS"
+     }
+    ],
+    [
+     {
+      "party": "LANTURN"
+     }
+    ]
+   ],
+   "pool": [
+    "MYSTIC_WATER",
+    "DEEP_SEA_TOOTH",
+    "DEEP_SEA_SCALE",
+    "BIG_PEARL",
+    "HEART_SCALE"
+   ],
+   "texts": {
+    "intro": [
+     "The bottom of the sea is full of mysteries. RELICANTH, CLAMPERL, HUNTAIL, GOREBYSS, LANTURN…",
+     "If you ever bring one up, show me. I'll trade you something from my own dives."
+    ],
+    "wait": "RELICANTH, CLAMPERL, HUNTAIL, GOREBYSS, LANTURN… Any of them with you?",
+    "ready": "A POKéMON from the deep! Let me look… Fascinating. Simply fascinating.",
+    "thanks": "Here, something I brought up on my last dive.",
+    "today": "I'm still writing up my notes. Bring one by next week!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LOG_131_EAST",
+   "giver": "LOG_131_EAST",
+   "repeat": "once",
+   "_note": "A drifted raft log caught on a sea rock on ROUTE 131, east of the island (PACIFIDLOG_LOGS).",
+   "sign": true,
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED"
+    }
+   ],
+   "texts": {
+    "ready": "A big log is wedged against the rock. It has PACIFIDLOG's knot carved into it!",
+    "thanks": "You tie a float to the log. The current will carry it home to PACIFIDLOG."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LOG_131_WEST",
+   "giver": "LOG_131_WEST",
+   "repeat": "once",
+   "_note": "A drifted raft log caught on a sea rock on ROUTE 131, near PACIFIDLOG (PACIFIDLOG_LOGS).",
+   "sign": true,
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED"
+    }
+   ],
+   "texts": {
+    "ready": "A big log is wedged against the rock. It has PACIFIDLOG's knot carved into it!",
+    "thanks": "You tie a float to the log. The current will carry it home to PACIFIDLOG."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LOG_132_EAST",
+   "giver": "LOG_132_EAST",
+   "repeat": "once",
+   "_note": "A drifted raft log caught on a sea rock on ROUTE 132, in the open water (PACIFIDLOG_LOGS).",
+   "sign": true,
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED"
+    }
+   ],
+   "texts": {
+    "ready": "A big log is wedged against the rock. It has PACIFIDLOG's knot carved into it!",
+    "thanks": "You tie a float to the log. The current will carry it home to PACIFIDLOG."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LOG_132_WEST",
+   "giver": "LOG_132_WEST",
+   "repeat": "once",
+   "_note": "A drifted raft log caught on a sea rock on ROUTE 132, close to the currents (PACIFIDLOG_LOGS).",
+   "sign": true,
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED"
+    }
+   ],
+   "texts": {
+    "ready": "A big log is wedged against the rock. It has PACIFIDLOG's knot carved into it!",
+    "thanks": "You tie a float to the log. The current will carry it home to PACIFIDLOG."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PACIFIDLOG_LOGS",
+   "giver": "PACIFIDLOG_RAFTER",
+   "repeat": "once",
+   "_note": "PACIFIDLOG House 1: a storm tore four logs off the town's rafts; find them on the rocks of ROUTES 131 and 132.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_LOG_131_EAST_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_LOG_131_WEST_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_LOG_132_EAST_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_LOG_132_WEST_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "BIG_PEARL",
+     1
+    ],
+    [
+     "MYSTIC_WATER",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "The last storm tore four logs off our rafts. They're caught on the rocks out at sea, I'd bet.",
+     "Two on ROUTE 131 and two on ROUTE 132. Each one has our knot carved in it. Tie a float on and the current brings it home."
+    ],
+    "wait": "Four logs, two on ROUTE 131 and two on ROUTE 132. Look for the sea rocks.",
+    "ready": "All four logs floated home! The rafts are whole again.",
+    "thanks": "The town wanted you to have these. Every family chipped in.",
+    "after": "Walk on the new logs! They're the steadiest in PACIFIDLOG."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PACIFIDLOG_SKY",
+   "giver": "PACIFIDLOG_SKY_GIRL",
+   "repeat": "once",
+   "_note": "PACIFIDLOG House 4: the girl watches dragons fly over the sea; show her one.",
+   "needs_any": [
+    [
+     {
+      "party": "SALAMENCE"
+     }
+    ],
+    [
+     {
+      "party": "ALTARIA"
+     }
+    ],
+    [
+     {
+      "party": "FLYGON"
+     }
+    ],
+    [
+     {
+      "party": "DRAGONITE"
+     }
+    ]
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Sometimes dragons fly over the sea, way up high. SALAMENCE, ALTARIA, FLYGON, DRAGONITE…",
+     "I've never seen one up close. If you have one, will you show me?"
+    ],
+    "wait": "A flying dragon… SALAMENCE, ALTARIA, FLYGON, DRAGONITE. I'd love to see one up close!",
+    "ready": "It's real! It's even bigger than it looks in the sky!",
+    "thanks": "These STAR PIECES washed up on our raft. I was saving them for something special.",
+    "after": "I wave at every dragon that flies over now. Some of them wave back!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "SOOTOPOLIS_DANCE",
+   "giver": "SOOTOPOLIS_DANCER",
+   "repeat": "weekly",
+   "_note": "SOOTOPOLIS House 3: JUAN's fan teaches his water dance once a week; your lead POKéMON dances with her (+20 friendship).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_STAMP_GYM_8"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandSootopolisDance",
+   "texts": {
+    "intro": [
+     "JUAN taught me his water dance before he left for the CONTEST LOBBY! I practice it every week.",
+     "Your POKéMON could dance with me. It's the best way to grow closer. Shall we?"
+    ],
+    "ready": "Ready? Follow my lead… one, two, and spin like the falls!",
+    "thanks": "{STR_VAR_1} danced beautifully! You two look closer already.",
+    "today": "My feet need a rest. Come dance with me again next week!",
+    "cancel": "No POKéMON ready to dance? Come back with one."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "ROUTE119_PELIPPER",
+   "giver": "ROUTE119_WINGULL_WOMAN",
+   "repeat": "once",
+   "_note": "ROUTE 119 House: she raises WINGULL and wants to see one all grown up.",
+   "needs": [
+    {
+     "party": "PELIPPER"
+    }
+   ],
+   "reward": [
+    [
+     "DAMP_ROCK",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I raise WINGULL. They fly all over the routes and bring things back for me.",
+     "None of mine has grown into a PELIPPER yet. Could I see one? Just to know what they'll become?"
+    ],
+    "wait": "My WINGULL will grow up one day. I'd love to see a PELIPPER up close.",
+    "ready": "A PELIPPER! What a big beak. My WINGULL are staring!",
+    "thanks": "Take this DAMP ROCK. My WINGULL found it in the rain. A PELIPPER would make good use of it."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "ROUTE119_WINGULL",
+   "giver": "ROUTE119_WINGULL_WOMAN",
+   "repeat": "weekly",
+   "_note": "ROUTE 119 House: after the PELIPPER, she shares one of her WINGULL's finds each week.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_DONE"
+    }
+   ],
+   "pool": [
+    "PRETTY_FEATHER",
+    "HEART_SCALE",
+    "PEARL",
+    "SHOAL_SALT",
+    "SHOAL_SHELL"
+   ],
+   "texts": {
+    "ready": "My WINGULL brought back so much this week. Pick… well, here, this one's for you.",
+    "thanks": "They say thank you for letting them meet a PELIPPER!",
+    "today": "That's all they found this week. Come back next week!"
    }
   }
  ]

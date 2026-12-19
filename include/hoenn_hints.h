@@ -42,6 +42,9 @@ enum HoennHintCondType
     HINT_IF_KNOWS_MOVE,       // a party Pokémon (not an egg) knows move id
     HINT_IF_DOLLS_MIN,        // at least value dolls owned (decoration PC, DECORCAT_DOLL)
     HINT_IF_PARTY_EGG,        // an EGG in the party
+    HINT_IF_DEX_CAUGHT_MIN,   // at least value species caught (national POKéDEX)
+    HINT_IF_BASE_DECOR_MIN,   // at least value decorations placed in your own SECRET BASE
+    HINT_IF_PARTY_RIBBON,     // a party Pokémon (not an egg) has a contest RIBBON
 };
 
 // HINT_IF_WEATHER's groups (gen_hoenn_hints.py's WEATHER_GROUPS).

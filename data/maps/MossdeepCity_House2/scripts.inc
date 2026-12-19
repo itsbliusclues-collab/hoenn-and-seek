@@ -6,7 +6,11 @@ MossdeepCity_House2_EventScript_Man::
 	end
 
 MossdeepCity_House2_EventScript_Twin::
-	msgbox MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_MOSSDEEP_TWIN @ Hoenn & Seek errand
+	msgbox MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth, MSGBOX_DEFAULT
+	release
 	end
 
 MossdeepCity_House2_EventScript_Wingull::

@@ -42,6 +42,7 @@
 #include "rtc.h"
 #include "script.h"
 #include "string_util.h"
+#include "constants/decorations.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
 #include "constants/moves.h"
@@ -273,6 +274,40 @@ static bool32 PartyHasBallOrMove(u16 ball, u16 move)
     return FALSE;
 }
 
+// Decorations placed in your own SECRET BASE (secretBases[0], DECOR_NONE = 0 is an empty slot).
+static u32 BaseDecorCount(void)
+{
+    u32 i, n = 0;
+
+    if (gSaveBlock1Ptr->secretBases[0].secretBaseId == 0)
+        return 0;
+    for (i = 0; i < DECOR_MAX_SECRET_BASE; i++)
+    {
+        if (gSaveBlock1Ptr->secretBases[0].decorations[i] != DECOR_NONE)
+            n++;
+    }
+    return n;
+}
+
+// A party Pokémon (not an egg) with any of the five contest RIBBONS.
+static bool32 PartyHasContestRibbon(void)
+{
+    u32 i, data;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE
+         || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        for (data = MON_DATA_COOL_RIBBON; data <= MON_DATA_TOUGH_RIBBON; data++)
+        {
+            if (GetMonData(&gPlayerParty[i], data) != 0)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 static bool32 CondHolds(const struct HoennHintCond *cond)
 {
     switch (cond->type)
@@ -307,6 +342,9 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_KNOWS_MOVE:       return PartyHasBallOrMove(0, cond->id);
     case HINT_IF_DOLLS_MIN:        return GetNumOwnedDecorationsInCategory(DECORCAT_DOLL) >= cond->value;
     case HINT_IF_PARTY_EGG:        return HoennFirstPartyEgg() < PARTY_SIZE;
+    case HINT_IF_DEX_CAUGHT_MIN:   return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= cond->value;
+    case HINT_IF_BASE_DECOR_MIN:   return BaseDecorCount() >= cond->value;
+    case HINT_IF_PARTY_RIBBON:     return PartyHasContestRibbon();
     }
     return FALSE;
 }

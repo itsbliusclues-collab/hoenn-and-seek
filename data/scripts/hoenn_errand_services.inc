@@ -364,3 +364,63 @@ HoennSeek_EventScript_SeaRock109::
 HoennSeek_Text_SeaRock:
 	.string "A worn rock juts out of the sea.\n"
 	.string "Waves slap against its sides.$"
+
+@ SOOTOPOLIS_DANCE: JUAN's fan dances with your lead POKéMON
+@ (HoennFestivalDanceFriendship: +20 friendship, its name in STR_VAR_1;
+@ FALSE when no POKéMON in the party can dance).
+HoennSeek_EventScript_ErrandSootopolisDance::
+	closemessage
+	specialvar VAR_RESULT, HoennFestivalDanceFriendship
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ErrandSootopolisDanceEnd
+	fadescreenswapbuffers FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreenswapbuffers FADE_FROM_BLACK
+	setvar VAR_RESULT, TRUE
+HoennSeek_EventScript_ErrandSootopolisDanceEnd:
+	return
+
+@ HARBOR_KIRLIA: the LILYCOVE magician's KIRLIA, watching the ships at the
+@ HARBOR (its object takes FLAG_HOENN_ERRAND_HARBOR_KIRLIA_HIDE).
+HoennSeek_EventScript_HarborKirlia::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_HARBOR_KIRLIA
+	playmoncry SPECIES_KIRLIA, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_HarborKirlia, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_Text_HarborKirlia:
+	.string "Kirli…$"
+
+@ PACIFIDLOG_LOGS: four drifted raft logs on sea rocks of ROUTES 131 and 132
+@ (LOG_131_EAST/WEST, LOG_132_EAST/WEST), signs on the rocks' tiles.
+HoennSeek_EventScript_Log131East::
+	lockall
+	call HoennSeek_EventScript_Giver_LOG_131_EAST
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Log131West::
+	lockall
+	call HoennSeek_EventScript_Giver_LOG_131_WEST
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Log132East::
+	lockall
+	call HoennSeek_EventScript_Giver_LOG_132_EAST
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Log132West::
+	lockall
+	call HoennSeek_EventScript_Giver_LOG_132_WEST
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
