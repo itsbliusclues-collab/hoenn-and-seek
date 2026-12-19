@@ -331,8 +331,8 @@ static const struct MatchCallStructNPC sBrendanMatchCallHeader =
     .textData = sBrendanTextScripts
 };
 
-// Hoenn & Seek (part 16d): Wally registers after his Victory Road battle and is
-// the only special trainer who calls for rematches (src/hoenn_phone.c).
+// Hoenn & Seek (part 16d): Wally registers after his Victory Road battle. Since
+// 2.3 he rematches you by talking at PROF. BIRCH's lab, and his calls are news.
 static const match_call_text_data_t sWallyTextScripts[] = {
     { HoennSeek_Text_WallyPhone0, ALWAYS_AVAILABLE,              NO_FLAG_TO_SET },
     { HoennSeek_Text_WallyPhone1, FLAG_HOENN_STAMP_WALLACE,      NO_FLAG_TO_SET },
@@ -340,7 +340,7 @@ static const match_call_text_data_t sWallyTextScripts[] = {
 };
 
 static const struct MatchCallLocationOverride sWallyLocationData[] = {
-    { ALWAYS_AVAILABLE,                       MAPSEC_VICTORY_ROAD },
+    { ALWAYS_AVAILABLE,                       MAPSEC_LITTLEROOT_TOWN }, // 2.3: at PROF. BIRCH's lab once he registers
     { 0xFFFF,                                 MAPSEC_NONE }
 };
 

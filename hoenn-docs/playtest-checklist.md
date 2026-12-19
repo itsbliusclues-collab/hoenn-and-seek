@@ -1560,5 +1560,16 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] Walk into an answering trainer's sight: they walk up and battle with the team your badges allow. After the battle they stop spinning.
 - [ ] Use it again straight away: it says how many steps it needs. After 100 steps it recharges and the answering trainers go back to normal.
 - [ ] Works in METEOR FALLS and VICTORY ROAD (cave maps); says it can't be used inside houses.
-- [ ] While you hold it, a trainer's call (255 steps on their route) is small talk, never a battle request. WALLY's calls still ask for his rematch.
+- [ ] While you hold it, a trainer's call (255 steps on their route) is small talk, never a battle request. (Since part 2 WALLY's calls never ask for a battle either.)
+
+## Vs. Seeker, part 2: getting it, your reputation (Dec 19)
+- [ ] With 3+ JOHTO BADGES and ETHAN or LYRA's number, walk past GOLDENROD GYM: they spot you near the GYM sign, explain the VS. SEEKER, hand it over (no name box on "Obtained") and walk off. They're not there during ROCKET's takeover, and gone for good afterwards.
+- [ ] A save that's already in KANTO or HOENN gets the walk-up on its next GOLDENROD visit; with all 16 BADGES (they stayed on as OAK's aide) they say they're home visiting.
+- [ ] Beat 10 rematches: ETHAN or LYRA call and name the route where you've beaten the most trainers again; the Seeker then needs 75 steps (50 from 25 wins).
+- [ ] Beat ROUTE 30's JOEY again (its only rematch trainer): from then on he always answers the Seeker. Check a route with several rematch trainers answers every time only once all of them are beaten again.
+- [ ] From 50 rematch wins, a trainer who answered walks up from a couple of tiles further than their usual sight.
+- [ ] The journal's JOHTO page has "The VS. SEEKER" with your rematch count and the number of routes that always answer.
+- [ ] Carry it into HOENN with BRENDAN and MAY's numbers: BRENDAN calls once.
+- [ ] The GOLDENROD POKéMON CENTER granny mentions the researcher waiting by the GYM; CELADON's and SLATEPORT's POKéMON CENTER NPCs talk about the signal, and about you from 25 wins; SILVER at INDIGO scoffs at it.
+- [ ] Beat WALLY at VICTORY ROAD's exit: he gives his number, says he'll train at PROF. BIRCH's lab and leaves. At the lab he battles you (his rematch team) every time you talk to him; his contact says LITTLEROOT TOWN.
 

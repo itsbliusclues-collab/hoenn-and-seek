@@ -183,6 +183,7 @@ HoennSeek_EventScript_IlexBaseLesson::
 	checkitem ITEM_TM_SECRET_POWER
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_IlexBaseLessonHasTM
 	msgbox HoennSeek_Text_IlexNeighborGift, MSGBOX_DEFAULT
+	setspeaker SP_NAME_NONE @ no name box on "Obtained TM43!"
 	giveitem ITEM_TM_SECRET_POWER
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_IlexBaseLessonNoRoom
 	call HoennSeek_EventScript_NeighborSpeaker
