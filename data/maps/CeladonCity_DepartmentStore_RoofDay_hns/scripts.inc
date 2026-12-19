@@ -19,7 +19,11 @@ CeladonDept6_EventScript_Nerd::
 	msgbox CeladonDeptStore6F_Text_SuperNerd, MSGBOX_NPC
 	end
 CeladonDept6_EventScript_Youngster::
-	msgbox CeladonDeptStore6F_Text_Youngster, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_ROOF_WORKER @ Hoenn & Seek errand
+	msgbox CeladonDeptStore6F_Text_Youngster, MSGBOX_DEFAULT
+	release
 	end
 CeladonDept6_EventScript_Directory::
 	msgbox CeladonDeptStore6F_Text_Directory, MSGBOX_SIGN

@@ -903,4 +903,7 @@
 #define HOENN_TRADE_SLOTS          15
 #define HOENN_TRADE_NAMED_SLOTS    13
 
+// Errands (Dec 19, region content plan): generated flag names and ids.
+#include "constants/hoenn_errands.h"
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

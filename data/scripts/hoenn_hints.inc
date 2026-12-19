@@ -2090,6 +2090,81 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
 
+HoennSeek_Text_Hint_LineStoryHerbalistMint::
+	.string "The old lady in the house east of\nthe GYM brews MINTS from forest\lleaves. One cup changes how a\lPOKéMON's nature shows in\lits stats!$"
+
+HoennSeek_Text_Hint_LineStoryHerbalistMintAfter::
+	.string "Grandma's MINT leaves take a week\nto dry, so she only brews one cup\la week. Pick its nature carefully!$"
+
+HoennSeek_Text_Hint_LineStoryRedMomPikachu::
+	.string "The lady in the house by the sea\nhad a boy who never went anywhere\lwithout his PIKACHU. She lights up\lwhen she sees one.$"
+
+HoennSeek_Text_Hint_LineStoryMimeySweep::
+	.string "That house's MR. MIME sweeps all\nday long. Give it a hand and it\lmight share whatever it swept up.$"
+
+HoennSeek_Text_Hint_LineStoryCoffeeGramps::
+	.string "Grandpa by the trees was grumbling\nfor a drink again. He always pays\lback a kindness, you know.$"
+
+HoennSeek_Text_Hint_LineStoryViridianFisher::
+	.string "The fisherman across from the\nPOKéMON CENTER misses the forest\lbugs his niece used to bring him.$"
+
+HoennSeek_Text_Hint_LineStoryPewterKids::
+	.string "BROCK's little brothers and\nsisters love hide-and-seek. Their\lgrandpa can never find them all!$"
+
+HoennSeek_Text_Hint_LineStoryBikePikachu::
+	.string "The bike shop owner keeps an old\nscorched bike in the back. He says\la PIKACHU did that, years ago.$"
+
+HoennSeek_Text_Hint_LineStoryBadgeFan::
+	.string "The man in the house past the bike\nshop collects stories about\lKANTO's BADGES. Show him yours!$"
+
+HoennSeek_Text_Hint_LineStorySwimBallet::
+	.string "The swim coach wants a sea POKéMON\nfor her water ballet. Something\lgraceful, like SEEL or LAPRAS.$"
+
+HoennSeek_Text_Hint_LineStoryCeruleanBurglar::
+	.string "A thief keeps sneaking into a\nhouse here at night. The old man\lwho lives there is fed up.$"
+
+HoennSeek_Text_Hint_LineStoryVermilionKid::
+	.string "A kid swears there's a MEW under\nthe old truck by the harbor.\lNobody's strong enough to move it.$"
+
+HoennSeek_Text_Hint_LineStoryVermilionPikachu::
+	.string "An old man here never stops\ntalking about his old PIKACHU.\lHe'd love to see one walking with\lits TRAINER.$"
+
+HoennSeek_Text_Hint_LineStoryLavenderHaunter::
+	.string "A CHANNELER here worries about an\nold friend at SAFFRON's PSYCHIC\lSCHOOL who never laughs anymore.$"
+
+HoennSeek_Text_Hint_LineStoryMusicBox::
+	.string "The NAME RATER has an old music\nbox. They say it only plays at\lnight, a little more each night.$"
+
+HoennSeek_Text_Hint_LineStoryCeladonMeowth::
+	.string "The MANSION manager's MEOWTH\nsneaks out every night and comes\lhome with a COIN. Where does\lit go?$"
+
+HoennSeek_Text_Hint_LineStoryEatathon::
+	.string "A chef in town hates wasting food.\nHe says a SNORLAX could clear his\lkitchen in a minute.$"
+
+HoennSeek_Text_Hint_LineStoryPerfumer::
+	.string "The perfumer is stuck on a new\nscent. Something sweet and sharp,\llike a GLOOM.$"
+
+HoennSeek_Text_Hint_LineStoryStockClerk::
+	.string "The DEPT. STORE ROOF's drink\nmachines run dry every day. The\lstock house clerk can't manage\lthe stairs.$"
+
+HoennSeek_Text_Hint_LineStoryRoute16Fly::
+	.string "A guy in the house on ROUTE 16\ncan't stop talking about a\lcelebrity's PIDGEOT. He'd love to\lsee FLY up close.$"
+
+HoennSeek_Text_Hint_LineStoryDollCollector::
+	.string "A doll collector lives here. They\nsay she keeps a SILPH CO.\lprototype doll for a\ltrue collector.$"
+
+HoennSeek_Text_Hint_LineStoryReporter::
+	.string "The odd-news reporter here pays\nfor good stories. Fill your\ljournal and pay her a visit.$"
+
+HoennSeek_Text_Hint_LineStoryBugClub::
+	.string "The BUG CLUB on ROUTE 6 takes new\nmembers. You need three kinds of\lBUG POKéMON to join.$"
+
+HoennSeek_Text_Hint_LineStoryWardenGirl::
+	.string "The SAFARI WARDEN's granddaughter\nlives here. She'd love to hear\labout something you caught in the\lSAFARI ZONE.$"
+
+HoennSeek_Text_Hint_LineStoryCinnabarGlitch::
+	.string "Off CINNABAR's east coast, the\nwater flickers some weeks. I swear\lI saw something blocky out there.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

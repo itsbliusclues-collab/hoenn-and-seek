@@ -2,7 +2,11 @@ CeladonCity_Apartments_1F_hns_MapScripts::
 	.byte 0
 
 CeladonCity_Apartments_1F_EventScript_Manager::
-	msgbox CeladonMansion_Text_Manager, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_APT_MANAGER @ Hoenn & Seek errand
+	msgbox CeladonMansion_Text_Manager, MSGBOX_DEFAULT
+	release
 	end
 
 CeladonCity_Apartments_1F_EventScript_Sign::

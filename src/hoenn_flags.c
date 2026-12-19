@@ -284,6 +284,7 @@ static const u16 sNightlyFlags[] = {
     FLAG_HOENN_DAILY_SANCTUM_MURAL,   // part 28: once a night
     FLAG_HOENN_DAILY_AMPHAROS_BERRY,  // part 32: one BERRY a night
     FLAG_HOENN_DAILY_JIRACHI_GONE,    // part 37 (fixed in 38): knocked out tonight
+    FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX, // Kanto errands B: the music box plays a little each night
 };
 
 static bool32 IsNightlyFlag(u16 flag)

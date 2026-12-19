@@ -6,7 +6,11 @@ VermilionCity_House2_EventScript_PokefanF::
 	end
 
 VermilionCity_House2_EventScript_Youngster::
-	msgbox VermilionCity_House2_Text_Youngster, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_VERMILION_KID @ Hoenn & Seek errand
+	msgbox VermilionCity_House2_Text_Youngster, MSGBOX_DEFAULT
+	release
 	end
 
 VermilionCity_House2_Text_PokefanF:

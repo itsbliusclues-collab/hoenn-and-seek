@@ -2,7 +2,11 @@ Route16_House_hns_MapScripts::
 	.byte 0
 
 Route16FuchsiaSpeechHouse_EventScript_SuperNerd::
-	msgbox Route16FuchsiaSpeechHouse_Text_SuperNerd, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_R16_NERD @ Hoenn & Seek errand
+	msgbox Route16FuchsiaSpeechHouse_Text_SuperNerd, MSGBOX_DEFAULT
+	release
 	end
 
 Route16FuchsiaSpeechHouse_Text_SuperNerd:

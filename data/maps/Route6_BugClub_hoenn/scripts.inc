@@ -5,7 +5,11 @@ Route6_BugClub_hoenn_MapScripts::
 	.byte 0
 
 Route6_BugClub_hoenn_EventScript_Npc0::
-	msgbox Route6_BugClub_hoenn_Text_Npc0, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_BUG_CLUB
+	msgbox Route6_BugClub_hoenn_Text_Npc0, MSGBOX_DEFAULT
+	release
 	end
 
 Route6_BugClub_hoenn_EventScript_Npc1::

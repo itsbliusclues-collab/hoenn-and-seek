@@ -122,6 +122,13 @@ static const u8 DecorDesc_PONYTA_DOLL[] = _(
         "ROAD records.");
 static const u16 DecorGfx_PONYTA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PONYTA};
 
+// Dec 19 errands: SAFFRON's doll collector's prize for showing 25 dolls.
+static const u8 DecorDesc_PORYGON_DOLL[] = _(
+    "A SILPH CO. prototype\n"
+        "from SAFFRON's doll\n"
+        "collector.");
+static const u16 DecorGfx_PORYGON_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PORYGON};
+
 #define HOENN_DECORATION_HEADERS \
     [DECOR_SUDOWOODO_DOLL] = {.id = DECOR_SUDOWOODO_DOLL, .name = _("SUDOWOODO DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 6000, \
@@ -177,6 +184,9 @@ static const u16 DecorGfx_PONYTA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PONY
     [DECOR_PONYTA_DOLL] = {.id = DECOR_PONYTA_DOLL, .name = _("PONYTA DOLL"), .permission = DECORPERM_SPRITE, \
         .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
         .description = DecorDesc_PONYTA_DOLL, .tiles = DecorGfx_PONYTA_DOLL}, \
+    [DECOR_PORYGON_DOLL] = {.id = DECOR_PORYGON_DOLL, .name = _("PORYGON DOLL"), .permission = DECORPERM_SPRITE, \
+        .shape = DECORSHAPE_1x1, .category = DECORCAT_DOLL, .price = 0, \
+        .description = DecorDesc_PORYGON_DOLL, .tiles = DecorGfx_PORYGON_DOLL}, \
 
 #define HOENN_DECORATION_ICONS \
     [DECOR_SUDOWOODO_DOLL] = {NULL, NULL}, \
@@ -197,3 +207,4 @@ static const u16 DecorGfx_PONYTA_DOLL[] = {OBJ_EVENT_GFX_MON_BASE + SPECIES_PONY
     [DECOR_LUVDISC_DOLL] = {NULL, NULL}, \
     [DECOR_GROWLITHE_DOLL] = {NULL, NULL}, \
     [DECOR_PONYTA_DOLL] = {NULL, NULL}, \
+    [DECOR_PORYGON_DOLL] = {NULL, NULL}, \

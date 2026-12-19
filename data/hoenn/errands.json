@@ -1,0 +1,1158 @@
+{
+ "_comment": [
+  "Hoenn & Seek (Dec 19): errands (hoenn-docs/region-content-plan.md). gen_hoenn_errands.py turns",
+  "this into scripts, flags and a table; src/hoenn_errands.c explains the states.",
+  "Each errand: key (ERRAND_<KEY>), giver (errands of one giver are tried in order by",
+  "HoennSeek_EventScript_Giver_<GIVER>, which the person's own script calls first), region",
+  "(kanto; picks the flag block), repeat once|daily|weekly, steps N (done over N days, one step",
+  "a day: texts.step holds N-1 texts), gate (hint conditions: all must hold or the errand stays",
+  "silent), needs (conditions to be ready) or needs_any (a list of condition lists, any one),",
+  "take [[ITEM, qty]] (asked for and removed), confirm (YES/NO before), service (a hand-written",
+  "script in hoenn_errand_services.inc, VAR_RESULT TRUE done / FALSE backed out), reward",
+  "[[ITEM, qty]], reward_first (instead of reward the first time, repeating errands), pool",
+  "[ITEM...] (one at random, pool_qty each), decoration (DECOR_ name without DECOR_), leave true (the",
+  "giver's object fades out after its thanks: give the object the errand's DONE flag), sign true (a bg",
+  "event, not a person: lockall, no faceplayer, can't leave), service_each_step true (the service runs",
+  "on every step's talk, before the step text), show (conditions: makes FLAG_HOENN_ERRAND_<KEY>_HIDE,",
+  "set on every map load unless gate and show hold and the errand isn't done: the giver's object flag).",
+  "Texts (a string, or a list = one box each): intro (first talk; gives the errand an ASKED",
+  "flag), wait (needs not met), ready, confirm, decline and cancel (after these the giver's",
+  "own script runs, as if the errand had been silent; no wait text = silent while waiting), thanks, thanks_first, today",
+  "(repeat already done this period; none = silent), after (once-errand finished; none =",
+  "silent), full (BAG full; default below), step (list).",
+  "Conditions are npc_hints.json's, plus item ITEM or [ITEM, qty], party_type TYPE,",
+  "kanto_badges_min N, weekday SUNDAY..SATURDAY, party_type_kinds [TYPE, N] (N different species),",
+  "party_ball BALL (a party POKéMON caught in it, e.g. SAFARI), knows_move MOVE, dolls_min N (dolls owned)."
+ ],
+ "full": "Oh, your BAG is full. Come back when you've made some room!",
+ "errands": [
+  {
+   "key": "HERBALIST_MINT",
+   "giver": "HERBALIST",
+   "region": "kanto",
+   "repeat": "weekly",
+   "_note": "VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).",
+   "service": "HoennSeek_EventScript_ErrandMintService",
+   "texts": {
+    "intro": [
+     "Oh, a TRAINER! Do you know about MINTS? Brew the right leaves into a tea, and a POKéMON's nature eases one way or another.",
+     "I can only dry enough leaves for one cup a week, but you're welcome to it."
+    ],
+    "ready": "Shall I brew this week's MINT?",
+    "cancel": "Another time, then. The leaves will keep.",
+    "thanks": "Give it to the POKéMON whose nature works against it. The leaves need a week to dry again."
+   }
+  },
+  {
+   "key": "RED_MOM_PIKACHU",
+   "giver": "RED_MOM",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "PALLET, RED's MOM: show her a PIKACHU and she gives the LIGHT BALL RED left behind.",
+   "gate": [
+    {
+     "party": "PIKACHU"
+    }
+   ],
+   "reward": [
+    [
+     "LIGHT_BALL",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "Oh! A PIKACHU! RED had one just like it. It followed him everywhere, and it never would go in its POKé BALL.",
+     "He left this in his room before he went up the mountain. It's a ball his PIKACHU loved to hold. Please, take it."
+    ],
+    "thanks": "It glows a little when PIKACHU holds it. RED said it made his PIKACHU stronger. I hope it does the same for yours."
+   }
+  },
+  {
+   "key": "MIMEY_SWEEP",
+   "giver": "MIMEY",
+   "region": "kanto",
+   "repeat": "daily",
+   "_note": "PALLET, RED's house: help MR. MIME sweep once a day for a BERRY from MOM's garden.",
+   "confirm": true,
+   "pool": [
+    "ORAN_BERRY",
+    "SITRUS_BERRY",
+    "LUM_BERRY",
+    "LEPPA_BERRY",
+    "CHESTO_BERRY"
+   ],
+   "pool_qty": 2,
+   "texts": {
+    "ready": "Mime! Mime!",
+    "confirm": "MR. MIME holds out a spare broom. Help it sweep the floor?",
+    "decline": "MR. MIME goes back to sweeping on its own.",
+    "thanks": [
+     "You and MR. MIME sweep the whole floor until it shines.",
+     "MOM: Oh, thank you! MIMEY usually takes all morning. Here, a little something from the garden."
+    ],
+    "today": "MR. MIME is polishing the floor you swept. It looks very proud of itself."
+   }
+  },
+  {
+   "key": "COFFEE_GRAMPS",
+   "giver": "COFFEE_GRAMPS",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "VIRIDIAN: the coffee gramps' espresso wore off; bring him a drink.",
+   "needs_any": [
+    [
+     {
+      "item": "FRESH_WATER"
+     }
+    ],
+    [
+     {
+      "item": "SODA_POP"
+     }
+    ],
+    [
+     {
+      "item": "LEMONADE"
+     }
+    ],
+    [
+     {
+      "item": "MOOMOO_MILK"
+     }
+    ]
+   ],
+   "service": "HoennSeek_EventScript_ErrandCoffeeService",
+   "reward": [
+    [
+     "ULTRA_BALL",
+     3
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Ahh… that double shot of espresso has worn right off. I can barely keep my eyes open.",
+     "Be a dear and bring me something to drink, would you? Water, a soda, milk… anything!"
+    ],
+    "wait": "Something to drink… FRESH WATER, SODA POP, LEMONADE, MOOMOO MILK… My throat's as dry as a desert.",
+    "ready": "Is that a drink? For me?",
+    "cancel": "Oh. Never mind, then. I'll just rest my eyes a while.",
+    "thanks": [
+     "Now that's the stuff! I feel ten years younger. Take these ULTRA BALLS. I used to catch with the best of them.",
+     "Here's a tale from my sailing days: off the coast east of CINNABAR, the water does strange things. Strange POKéMON, too."
+    ]
+   }
+  },
+  {
+   "key": "VIRIDIAN_FISHER",
+   "giver": "VIRIDIAN_FISHER",
+   "region": "kanto",
+   "repeat": "weekly",
+   "_note": "VIRIDIAN House 1: the fisherman's niece misses VIRIDIAN FOREST's POKéMON; show him one each week.",
+   "needs_any": [
+    [
+     {
+      "party": "CATERPIE"
+     }
+    ],
+    [
+     {
+      "party": "METAPOD"
+     }
+    ],
+    [
+     {
+      "party": "BUTTERFREE"
+     }
+    ],
+    [
+     {
+      "party": "WEEDLE"
+     }
+    ],
+    [
+     {
+      "party": "KAKUNA"
+     }
+    ],
+    [
+     {
+      "party": "BEEDRILL"
+     }
+    ],
+    [
+     {
+      "party": "PIKACHU"
+     }
+    ],
+    [
+     {
+      "party": "ODDISH"
+     }
+    ],
+    [
+     {
+      "party": "PARAS"
+     }
+    ]
+   ],
+   "pool": [
+    "SITRUS_BERRY",
+    "MAX_REVIVE"
+   ],
+   "texts": {
+    "intro": [
+     "My niece used to play in VIRIDIAN FOREST every day. She moved to SAFFRON, and now all she talks about is the bugs she misses.",
+     "If you ever bring a POKéMON from the forest by, let me take a look. I'll write her all about it."
+    ],
+    "wait": "A POKéMON from VIRIDIAN FOREST, that's what she misses. CATERPIE, WEEDLE, PIKACHU, ODDISH, PARAS… any of them!",
+    "ready": "Ooh, that's one from the forest! Hold still while I get a good look… There. She's going to love this letter.",
+    "thanks": "Thanks! She writes back every week. Come show me another one next week, would you?",
+    "today": "I already mailed this week's letter. Come back next week and I'll write another!"
+   }
+  },
+  {
+   "key": "PEWTER_KIDS",
+   "giver": "PEWTER_GRAMPS",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "PEWTER House 2: BROCK asked the old man to watch his little siblings; find all four.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_MUSEUM_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_GYM_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_MART_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_ROUTE3_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "HARD_STONE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Oh, dear. BROCK asked me to watch his little brothers and sisters while he's at the GYM, and I dozed off with the radio on.",
+     "When I woke up, four of them had run off to play hide-and-seek! Could you find them for me? They can't have gone far."
+    ],
+    "wait": "Have you found all four? One said something about fossils, one about the GYM, one about shopping… and one about ROUTE 3.",
+    "ready": "All four are home safe! Thank you. BROCK would never have let me hear the end of it.",
+    "thanks": "BROCK left this for whoever helped out. A rock, of course. That boy loves his rocks.",
+    "after": "The little ones are napping now. So am I, if you don't mind…"
+   }
+  },
+  {
+   "key": "PEWTER_KID_MUSEUM",
+   "giver": "PEWTER_KID_MUSEUM",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in the MUSEUM.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "STARDUST",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "I was hiding behind the fossils! You found me fast.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "PEWTER_KID_GYM",
+   "giver": "PEWTER_KID_GYM",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in the GYM.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "EVERSTONE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "No fair! I was hiding where BROCK trains. Okay, okay, I'll go home.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "PEWTER_KID_MART",
+   "giver": "PEWTER_KID_MART",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in the MART.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "HONEY",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Aww, you found me! The MART lady said I could hide behind her shelves.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "PEWTER_KID_ROUTE3",
+   "giver": "PEWTER_KID_ROUTE3",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in ROUTE 3.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "TINY_MUSHROOM",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Huh? You found me all the way out here? I thought the grass would hide me.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "BIKE_PIKACHU",
+   "giver": "BIKE_OWNER",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN bike shop: the owner's bike was scorched by a PIKACHU; show one and he gives a PIKA CUSHION.",
+   "needs": [
+    {
+     "party": "PIKACHU"
+    }
+   ],
+   "decoration": "PIKA_CUSHION",
+   "texts": {
+    "intro": [
+     "Years ago a kid rode in here with a PIKACHU in the basket. It got a little excited, and zap! Black marks all over a brand-new red bike.",
+     "I still keep that bike in the back. Every shop needs a story. If you've got a PIKACHU, I'd love to meet one again."
+    ],
+    "wait": "No PIKACHU with you? I'd love to see one again. No zapping the merchandise, mind you.",
+    "ready": "A PIKACHU! Look at those cheeks… Easy, easy! The bikes are new!",
+    "thanks": "I had these made after the bike got zapped. It's a cushion shaped like the culprit. Put it in your room or your SECRET BASE!",
+    "after": "That scorched bike is still in the back room. I'll never sell it."
+   }
+  },
+  {
+   "key": "BADGE_FAN_2",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 2 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 2
+    }
+   ],
+   "reward": [
+    [
+     "POWER_HERB",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Two KANTO BADGES! Then you've earned this. It lets a POKéMON skip the charge-up turn of a move like SOLAR BEAM, once.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "BADGE_FAN_4",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 4 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 4
+    }
+   ],
+   "reward": [
+    [
+     "EJECT_BUTTON",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Four BADGES now? Here, a trick from my GYM days. When the holder is hit, it's pulled right out of battle.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "BADGE_FAN_6",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 6 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 6
+    }
+   ],
+   "reward": [
+    [
+     "SHED_SHELL",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Six! You're nearly there. With this, no POKéMON can ever trap the holder in battle.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "BADGE_FAN_8",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 8 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 8
+    }
+   ],
+   "reward": [
+    [
+     "LIFE_ORB",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "All eight KANTO BADGES! I knew you could do it. My best prize: it powers up every move the holder uses, at a small cost.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "SWIM_BALLET",
+   "giver": "SWIM_COACH",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN swim coach: show her a POKéMON for the SENSATIONAL SISTERS' water ballet.",
+   "needs_any": [
+    [
+     {
+      "party": "SEEL"
+     }
+    ],
+    [
+     {
+      "party": "DEWGONG"
+     }
+    ],
+    [
+     {
+      "party": "LAPRAS"
+     }
+    ]
+   ],
+   "reward": [
+    [
+     "MYSTIC_WATER",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "MISTY's sisters are putting on a water ballet, and they want a POKéMON that glides like ice on water.",
+     "SEEL, DEWGONG or LAPRAS would be perfect. If you have one, would you let me see how it swims?"
+    ],
+    "wait": "A SEEL, a DEWGONG or a LAPRAS… any of them would steal the show in the water ballet.",
+    "ready": "Oh, look at it glide! That's exactly what the SENSATIONAL SISTERS need. I'll tell them all about it.",
+    "thanks": "Here, from my old swim bag. MYSTIC WATER makes water moves stronger. MISTY swore by it.",
+    "after": "The water ballet is going to be beautiful. MISTY says she'll sit in the front row for once."
+   }
+  },
+  {
+   "key": "CERULEAN_LOOT",
+   "giver": "CERULEAN_GURU",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 2's old man: a petty thief, GUS, sneaks in at night; beat him (CERULEAN_BURGLAR) and the loot comes back.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_CERULEAN_BURGLAR_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "NUGGET",
+     1
+    ],
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Some sneak keeps creeping in here after dark. Not ROCKET, just a petty thief. He's had my wife's NUGGET and my lucky STAR PIECE!",
+     "He only comes at night, when we're nodding off in front of the TV. If you're up late, would you catch him in the act?"
+    ],
+    "wait": "That thief only shows his face at night. Catch him rummaging through our drawers and give him what for!",
+    "ready": "You ran that thief off? And he dropped our things on his way out? I don't believe it!",
+    "thanks": "Here, the NUGGET and the STAR PIECE. We talked it over: you've earned them more than we have.",
+    "after": "Not a peep at night since you ran that thief off. We sleep like DIGLETT now."
+   }
+  },
+  {
+   "key": "CERULEAN_BURGLAR",
+   "giver": "BURGLAR",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "GUS, the burglar in CERULEAN House 2 at night (hidden otherwise); a battle, then he runs out the door.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_CERULEAN_LOOT_ASKED"
+    }
+   ],
+   "show": [
+    {
+     "time": "night"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandBurglarService",
+   "texts": {
+    "ready": "Huh? Nobody's supposed to be awake! You didn't see me. I'm, uh… the plumber!",
+    "cancel": "Heh. Thought so.",
+    "thanks": "The thief dropped a sack on his way out. The old man's things are inside!"
+   }
+  },
+  {
+   "key": "VERMILION_KID",
+   "giver": "VERMILION_KID",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "VERMILION House 2's boy: a MEW under the old truck by the harbor (VERMILION_TRUCK); it was a DITTO.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_VERMILION_TRUCK_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "QUICK_POWDER",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "There's a MEW under the old truck by the harbor! I saw something pink under there. I swear!",
+     "Nobody's strong enough to move that truck, though. Maybe a POKéMON that knows STRENGTH could?"
+    ],
+    "wait": "The truck by the harbor! Something pink is hiding under it. I just know it's MEW!",
+    "ready": "You moved the truck? And it was… a DITTO pretending to be MEW? Aww. Well, I wasn't totally wrong. It was pink!",
+    "thanks": "I found this powder under the truck when I was looking for MEW. Grandpa says DITTO love it. You keep it.",
+    "after": "Next time I see something pink, I'm checking if it's a DITTO first."
+   }
+  },
+  {
+   "key": "VERMILION_TRUCK",
+   "giver": "TRUCK",
+   "region": "kanto",
+   "repeat": "once",
+   "steps": 3,
+   "sign": true,
+   "service_each_step": true,
+   "_note": "The old truck by VERMILION's harbor: three days of STRENGTH, then the 'MEW' underneath is a DITTO.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_VERMILION_KID_ASKED"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandTruckService",
+   "texts": {
+    "ready": "Something pink shifts in the shadow under the old truck.",
+    "step": [
+     "The truck rocked a little before your POKéMON had to stop for breath. Something under it squeaked!",
+     "The truck moved a whole tile, then stuck. The pink thing underneath is pressed flat against the ground."
+    ],
+    "today": "Your POKéMON is worn out from pushing. Better try again tomorrow.",
+    "cancel": "You left the truck where it is.",
+    "thanks": "So that's what was under the truck all along: a DITTO pretending to be MEW. Better tell the boy who saw it."
+   }
+  },
+  {
+   "key": "VERMILION_PIKACHU",
+   "giver": "PIKACHU_GENT",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "VERMILION House 3's gentleman: his old PIKACHU never wanted to evolve; walk with a PIKACHU and he gives you its THUNDER STONE.",
+   "needs": [
+    {
+     "follower": "PIKACHU"
+    }
+   ],
+   "reward": [
+    [
+     "THUNDER_STONE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "When I was young I had a PIKACHU. I bought it a THUNDER STONE, and it ran from that stone its whole life.",
+     "I've kept the stone ever since. I'd love to see a PIKACHU walking beside its TRAINER again, happy as it is."
+    ],
+    "wait": "A PIKACHU walking beside its TRAINER… That's how I'd like to remember mine.",
+    "ready": "Oh! A PIKACHU, right at your heels. It looks so happy. Mine used to walk just like that.",
+    "thanks": "Take the stone. Whether your PIKACHU ever wants it is up to the two of you. Mine never did.",
+    "after": "Your PIKACHU looks well. Never make it take a stone it doesn't want."
+   }
+  },
+  {
+   "key": "LAVENDER_HAUNTER",
+   "giver": "LAVENDER_CHANNELER",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "LAVENDER House 2's woman: her old classmate at the PSYCHIC SCHOOL never laughs; a HAUNTER or GENGAR's faces (SCHOOL_LAUGH) fix that.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_SCHOOL_LAUGH_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "SPELL_TAG",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "My old classmate teaches meditation at the PSYCHIC SCHOOL in SAFFRON. She hasn't laughed in years.",
+     "At school, a HAUNTER's silly faces always cracked her up. If you have a HAUNTER or a GENGAR, would you show her?"
+    ],
+    "wait": "Upstairs at the PSYCHIC SCHOOL in SAFFRON. A HAUNTER or a GENGAR might get a laugh out of her.",
+    "ready": "She laughed? Really? Oh, I can just picture it. Thank you!",
+    "thanks": "Take this SPELL TAG. My HAUNTER wore it at school, back when it made her laugh.",
+    "after": "I wrote to her. She says she's started teaching with a smile now."
+   }
+  },
+  {
+   "key": "SCHOOL_LAUGH",
+   "giver": "SCHOOL_TEACHER",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "SAFFRON PSYCHIC SCHOOL 2F's teacher laughs at your HAUNTER or GENGAR (for LAVENDER_HAUNTER).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_ASKED"
+    }
+   ],
+   "needs_any": [
+    [
+     {
+      "party": "HAUNTER"
+     }
+    ],
+    [
+     {
+      "party": "GENGAR"
+     }
+    ]
+   ],
+   "texts": {
+    "ready": "Breathe in… breathe… Hm? Your GHOST POKéMON is pulling faces at me… Pfft… Ahahaha!",
+    "thanks": "Oh, my. I haven't laughed like that since school. Did my old friend in LAVENDER put you up to this?"
+   }
+  },
+  {
+   "key": "MUSIC_BOX",
+   "giver": "MUSIC_BOX",
+   "region": "kanto",
+   "repeat": "once",
+   "steps": 3,
+   "sign": true,
+   "_note": "The NAME RATER's music box (LAVENDER House 3): it plays a little more each night; the third night the lid opens.",
+   "needs": [
+    {
+     "time": "night"
+    }
+   ],
+   "reward": [
+    [
+     "CLEANSE_TAG",
+     1
+    ]
+   ],
+   "texts": {
+    "wait": "An old music box sits in the glass cabinet. It won't wind. They say it only plays at night.",
+    "ready": "You wind the old music box…",
+    "step": [
+     "It plays a few soft notes, then stops.",
+     "It plays a little further tonight, then stops again."
+    ],
+    "today": "The music box is wound down. Maybe tomorrow night.",
+    "thanks": "The whole tune played through at last, the POKé FLUTE's lullaby. The lid sprang open: the CLEANSE TAG had been tucked inside.",
+    "after": "The music box plays its gentle lullaby."
+   }
+  },
+  {
+   "key": "CELADON_MEOWTH",
+   "giver": "APT_MANAGER",
+   "_note": "CELADON MANSION's manager: his MEOWTH leaves a coin on his pillow every morning; follow it to the GAME CORNER at night (GAMECORNER_MEOWTH).",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "LUCK_INCENSE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Every morning there's a COIN on my pillow. My MEOWTH brings them home, but from where?",
+     "It slips out at night. If you see where it goes, would you tell me?"
+    ],
+    "wait": "My MEOWTH sneaks out at night. Where does it find all those COINS?",
+    "ready": "The GAME CORNER? It picks up the COINS people drop under the machines? Ha! The little rascal.",
+    "thanks": "Here, take this LUCK INCENSE. I'd say MEOWTH has all the luck it needs.",
+    "after": "I keep MEOWTH's COINS in a jar now. It's almost full!"
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "GAMECORNER_MEOWTH",
+   "giver": "GC_MEOWTH",
+   "leave": true,
+   "_note": "The manager's MEOWTH in the GAME CORNER at night (for CELADON_MEOWTH).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_CELADON_MEOWTH_ASKED"
+    }
+   ],
+   "show": [
+    {
+     "time": "night"
+    }
+   ],
+   "texts": {
+    "ready": "Meowth? Mrrow!",
+    "thanks": "The MEOWTH bats a COIN out from under a slot machine, picks it up and trots off toward the MANSION."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "EATATHON",
+   "giver": "EATATHON_CHEF",
+   "repeat": "weekly",
+   "_note": "CELADON's chef: a weekly eating contest for a SNORLAX or MUNCHLAX; LEFTOVERS the first time.",
+   "needs_any": [
+    [
+     {
+      "party": "SNORLAX"
+     }
+    ],
+    [
+     {
+      "party": "MUNCHLAX"
+     }
+    ]
+   ],
+   "reward_first": [
+    [
+     "LEFTOVERS",
+     1
+    ]
+   ],
+   "pool": [
+    "SITRUS_BERRY",
+    "LUM_BERRY",
+    "LEPPA_BERRY"
+   ],
+   "pool_qty": 3,
+   "texts": {
+    "intro": [
+     "I cook for the DEPT. STORE staff, and every week there's food left over. A shame to waste it.",
+     "If you've got a POKéMON with a real appetite, a SNORLAX or a MUNCHLAX, bring it by. All it can eat!"
+    ],
+    "wait": "A SNORLAX or a MUNCHLAX could clear my kitchen in a minute. Bring one by!",
+    "ready": "Is that a hungry one I see? Dig in!",
+    "thanks_first": "It ate everything. Even the pot looks nervous. Here, keep these LEFTOVERS for the road.",
+    "thanks": "Clean plates all round! Take some BERRIES too.",
+    "today": "The kitchen's bare until next week. Your POKéMON saw to that."
+   },
+   "region": "kanto"
+  },
+  {
+   "key": "PERFUMER_GLOOM",
+   "giver": "PERFUMER",
+   "_note": "CELADON's perfumer: show her a GLOOM for a scent she can't name.",
+   "needs": [
+    {
+     "party": "GLOOM"
+    }
+   ],
+   "reward": [
+    [
+     "SMOKE_BALL",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I'm missing one scent for my new perfume. Sweet, a little sharp… people say a GLOOM smells like that.",
+     "If you have a GLOOM, may I take one breath?"
+    ],
+    "wait": "A GLOOM's scent is the last note I need. Do you have one?",
+    "ready": "Oh! That's it, that's the note! Hold still, little one…",
+    "thanks": "I have what I need. Take this SMOKE BALL: one of my failed perfumes. It clears a room in no time.",
+    "after": "The new perfume sells out every morning. Nobody asks what's in it."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "STOCK_CLERK",
+   "giver": "STOCK_CLERK",
+   "repeat": "daily",
+   "_note": "CELADON stock house clerk: carry a crate of drinks to the DEPT. STORE ROOF's worker (ROOF_RESTOCK), once a day.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_DAILY_ERRAND_ROOF_RESTOCK"
+    }
+   ],
+   "pool": [
+    "FRESH_WATER",
+    "SODA_POP",
+    "LEMONADE"
+   ],
+   "pool_qty": 2,
+   "texts": {
+    "intro": [
+     "The vending machines on the DEPT. STORE ROOF run dry every day, and my back's no good for the stairs.",
+     "Could you take a crate of drinks up to the worker there? Just tell him it's from the stock house."
+    ],
+    "wait": "The worker on the DEPT. STORE ROOF is waiting for today's crate.",
+    "ready": "He signed the slip? You're a lifesaver.",
+    "thanks": "Here, take a couple of drinks for yourself. Same time tomorrow?",
+    "today": "That's today's crate done. Thanks again!"
+   },
+   "region": "kanto"
+  },
+  {
+   "key": "ROOF_RESTOCK",
+   "giver": "ROOF_WORKER",
+   "repeat": "daily",
+   "_note": "CELADON DEPT. STORE ROOF's worker signs for the stock house's crate (for STOCK_CLERK).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_STOCK_CLERK_ASKED"
+    }
+   ],
+   "texts": {
+    "ready": "Is that the crate from the stock house? Perfect timing, the machines are empty.",
+    "thanks": "There, signed. Tell the clerk the ROOF says thanks.",
+    "today": "The machines are full for today. Thanks again for the help!"
+   },
+   "region": "kanto"
+  },
+  {
+   "key": "DOLLS_10",
+   "giver": "DOLL_COLLECTOR",
+   "_note": "SAFFRON's doll collector: own 10 dolls for a SEEDOT DOLL.",
+   "needs": [
+    {
+     "dolls_min": 10
+    }
+   ],
+   "decoration": "SEEDOT_DOLL",
+   "texts": {
+    "intro": [
+     "You like dolls too? I can tell. A true collector has a look.",
+     "Come back when you own ten dolls. I'll give you one from my spares."
+    ],
+    "wait": "Ten dolls, and you'll have a real collection. Keep at it!",
+    "ready": "Ten dolls! You're a true collector now.",
+    "thanks": "This SEEDOT DOLL is from my spares. It'll fit right in."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "DOLLS_25",
+   "giver": "DOLL_COLLECTOR",
+   "_note": "SAFFRON's doll collector: own 25 dolls for the PORYGON DOLL, a SILPH CO. prototype.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_DOLLS_10_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "dolls_min": 25
+    }
+   ],
+   "decoration": "PORYGON_DOLL",
+   "texts": {
+    "wait": "Twenty-five dolls, and I'll show you the rarest doll I have.",
+    "ready": "Twenty-five! You might have more dolls than I do.",
+    "thanks": "This PORYGON DOLL is a SILPH CO. prototype. They only made a handful. It's yours.",
+    "after": "Every doll deserves someone who loves it. Yours are in good hands."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "REPORTER_40",
+   "giver": "REPORTER",
+   "_note": "SAFFRON's reporter buys your stories: 40 journal finds.",
+   "needs": [
+    {
+     "journal_min": 40
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I write the odd-news column. Strange POKéMON, local legends, that sort of thing.",
+     "You travel a lot, don't you? Once your journal has forty finds, bring me your stories."
+    ],
+    "wait": "Forty finds in your journal, and you'll have a column's worth of stories.",
+    "ready": "Let me see your journal… Wonderful! These will run all month.",
+    "thanks": "My paper pays in STAR PIECES. Don't ask me why."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "REPORTER_80",
+   "giver": "REPORTER",
+   "_note": "SAFFRON's reporter: 80 journal finds.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_REPORTER_40_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "journal_min": 80
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "wait": "My readers want more! Eighty finds would make a whole page.",
+    "ready": "Eighty finds! My editor will be thrilled.",
+    "thanks": "Here's your STAR PIECE. The column has fan mail now."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "REPORTER_120",
+   "giver": "REPORTER",
+   "_note": "SAFFRON's reporter: 120 journal finds.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_REPORTER_80_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "journal_min": 120
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "wait": "A hundred and twenty finds, and I could fill a special issue.",
+    "ready": "A hundred and twenty! This is a special issue.",
+    "thanks": "Two STAR PIECES. You've earned every one.",
+    "after": "The special issue sold out. Everyone wants to go exploring now."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "FUCHSIA_SAFARI",
+   "giver": "WARDEN_GIRL",
+   "_note": "The SAFARI WARDEN's granddaughter: show her a POKéMON caught in a SAFARI BALL; grandpa pretends he isn't proud.",
+   "needs": [
+    {
+     "party_ball": "SAFARI"
+    }
+   ],
+   "reward": [
+    [
+     "LUCKY_PUNCH",
+     1
+    ],
+    [
+     "MAX_REVIVE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Grandpa phones every night to ask if anyone caught something nice in the SAFARI ZONE.",
+     "Could you show me a POKéMON you caught there? I'll tell him all about it."
+    ],
+    "wait": "A POKéMON caught in a SAFARI BALL would make Grandpa's day.",
+    "ready": "Caught in a SAFARI BALL! Grandpa will love hearing about it.",
+    "thanks": "He'd want you to have these. A LUCKY PUNCH from his old CHANSEY, and a MAX REVIVE.",
+    "after": "Grandpa cried a little on the phone. He'll say it was allergies."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "CINNABAR_GLITCH",
+   "giver": "CINNABAR_COAST",
+   "repeat": "weekly",
+   "sign": true,
+   "_note": "The water east of CINNABAR (VIRIDIAN's old man's tale): once a week, something strange surfaces. A wild PORYGON with a garbled name.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_DONE"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandGlitchService",
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "The water here flickers like a TV between channels…",
+    "cancel": "The water settles. Whatever it was has gone.",
+    "thanks": "Something glints where it vanished. A STAR PIECE!",
+    "today": "The water is still. Maybe next week."
+   },
+   "region": "kanto"
+  },
+  {
+   "key": "ROUTE16_FLY",
+   "giver": "R16_NERD",
+   "_note": "ROUTE 16 house's SUPER NERD: show him a POKéMON that knows FLY.",
+   "needs": [
+    {
+     "knows_move": "FLY"
+    }
+   ],
+   "reward": [
+    [
+     "SHARP_BEAK",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "A celebrity once flew in here on a PIDGEOT! It dropped this beak feather thing on the way out.",
+     "If you've got a POKéMON that knows FLY, I'd love to see it up close."
+    ],
+    "wait": "A POKéMON that knows FLY… show me one, would you?",
+    "ready": "It knows FLY! Look at those wings!",
+    "thanks": "Here, take the SHARP BEAK the celebrity's PIDGEOT left. It's better with someone who flies.",
+    "after": "I'm saving up for a PIDGEY. One day I'll fly too."
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "BUG_CLUB_JOIN",
+   "giver": "BUG_CLUB",
+   "_note": "ROUTE 6 BUG CLUB: bring three kinds of BUG POKéMON to join.",
+   "needs": [
+    {
+     "party_type_kinds": [
+      "BUG",
+      3
+     ]
+    }
+   ],
+   "reward": [
+    [
+     "SILVER_POWDER",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Welcome to the BUG CLUB! To join, bring three different BUG POKéMON in your party.",
+     "Club rules. I don't make them. Well, I do."
+    ],
+    "wait": "Three different BUG POKéMON, and you're in the club!",
+    "ready": "One, two, three different BUG POKéMON! Welcome to the club!",
+    "thanks": "Your membership gift: SILVER POWDER. Come to our weekly meeting with a BUG POKéMON!"
+   },
+   "region": "kanto",
+   "repeat": "once"
+  },
+  {
+   "key": "BUG_CLUB_WEEKLY",
+   "giver": "BUG_CLUB",
+   "repeat": "weekly",
+   "_note": "BUG CLUB weekly meeting: bring a BUG POKéMON.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "BUG"
+    }
+   ],
+   "pool": [
+    "SHED_SHELL",
+    "NET_BALL"
+   ],
+   "pool_qty": 1,
+   "texts": {
+    "wait": "Members bring a BUG POKéMON to the weekly meeting!",
+    "ready": "Meeting time! Show us your BUG POKéMON!",
+    "thanks": "A fine specimen. Here's this week's club prize.",
+    "today": "This week's meeting is over. See you next week!"
+   },
+   "region": "kanto"
+  }
+ ]
+}

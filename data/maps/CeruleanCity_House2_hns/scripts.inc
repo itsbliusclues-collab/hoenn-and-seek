@@ -6,7 +6,17 @@ CeruleanCity_House2_EventScript_Woman::
 	end
 
 CeruleanCity_House2_EventScript_Man::
-	msgbox CeruleanPolice_Text_FishingGuru, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_CERULEAN_GURU @ Hoenn & Seek errand
+	msgbox CeruleanPolice_Text_FishingGuru, MSGBOX_DEFAULT
+	release
+	end
+
+@ Hoenn & Seek errand: the night burglar (only out while the errand shows him)
+CeruleanCity_House2_EventScript_Burglar::
+	call HoennSeek_EventScript_Giver_BURGLAR
+	release
 	end
 
 CeruleanCity_House2_EventScript_Diglett::

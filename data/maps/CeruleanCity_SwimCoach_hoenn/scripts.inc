@@ -5,7 +5,11 @@ CeruleanCity_SwimCoach_hoenn_MapScripts::
 	.byte 0
 
 CeruleanCity_SwimCoach_hoenn_EventScript_Npc0::
-	msgbox CeruleanCity_SwimCoach_hoenn_Text_Npc0, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_SWIM_COACH
+	msgbox CeruleanCity_SwimCoach_hoenn_Text_Npc0, MSGBOX_DEFAULT
+	release
 	end
 
 CeruleanCity_SwimCoach_hoenn_EventScript_Sign0::

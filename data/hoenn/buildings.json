@@ -735,6 +735,7 @@
           "gfx": "OBJ_EVENT_GFX_BUG_CATCHER_HNS",
           "x": 2,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_BUG_CLUB",
           "facing": "right",
           "text": [
             "Welcome to the ROUTE 6 BUG CLUB! Members only… but you can look around.",
@@ -1349,6 +1350,7 @@
           "x": 3,
           "y": 7,
           "facing": "right",
+          "first_call": "HoennSeek_EventScript_Giver_SWIM_COACH",
           "text": [
             "I taught MISTY to swim, you know. She hated putting her face in the water!",
             "Now she runs the GYM. I still watch every one of her matches from the back row."
@@ -1529,6 +1531,7 @@
           "y": 3,
           "facing": "down",
           "daily_gift": {
+            "first_call": ["call HoennSeek_EventScript_Giver_HERBALIST"],
             "flag": "FLAG_HOENN_DAILY_HERBALIST",
             "items": [
               "REVIVAL_HERB",
@@ -1563,7 +1566,8 @@
           "facing": "left",
           "text": "Grandma says the forest is older than the city. Someone leaves offerings on the soil there.",
           "hints": [
-            "RUMOR_FOREST_OFFERINGS"
+            "RUMOR_FOREST_OFFERINGS",
+            "STORY_HERBALIST_MINT_AFTER"
           ]
         }
       ],
@@ -1583,6 +1587,7 @@
           "gfx": "OBJ_EVENT_GFX_BEAUTY_HNS",
           "x": 7,
           "y": 6,
+          "first_call": "HoennSeek_EventScript_Giver_PERFUMER",
           "facing": "left",
           "text": [
             "Every scent in my shop starts as a flower from ERIKA's garden.",
@@ -1617,6 +1622,7 @@
           "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
           "x": 5,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_STOCK_CLERK",
           "facing": "down",
           "text": [
             "Everything for the DEPT. STORE comes through here first.",
@@ -1825,7 +1831,8 @@
           "x": 5,
           "y": 4,
           "facing": "down",
-          "text": "Breathe in… breathe out… Shh. The ABRA is asleep. Again."
+          "text": "Breathe in… breathe out… Shh. The ABRA is asleep. Again.",
+          "first_call": "HoennSeek_EventScript_Giver_SCHOOL_TEACHER"
         },
         {
           "type": "mon",
@@ -1909,6 +1916,7 @@
           "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
           "x": 8,
           "y": 7,
+          "first_call": "HoennSeek_EventScript_Giver_DOLL_COLLECTOR",
           "facing": "left",
           "text": [
             "I collect POKéMON DOLLS from every DEPT. STORE there is.",
@@ -2052,6 +2060,7 @@
           "gfx": "OBJ_EVENT_GFX_WOMAN_3_HNS",
           "x": 3,
           "y": 7,
+          "first_call": "HoennSeek_EventScript_Giver_REPORTER",
           "facing": "right",
           "text": [
             "I report the news for the RADIO TOWER. Every story starts with somebody seeing something odd.",

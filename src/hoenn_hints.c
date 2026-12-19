@@ -28,6 +28,10 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "item.h"
+#include "decoration.h"
+#include "decoration_inventory.h"
+#include "party_menu.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "hoenn.h"
@@ -40,6 +44,8 @@
 #include "string_util.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
+#include "constants/moves.h"
+#include "constants/pokeball.h"
 #include "constants/species.h"
 #include "constants/weather.h"
 
@@ -111,6 +117,17 @@ static void NoteHeard(u16 flag)
 
 static const u8 sText_Today[] = _("today");
 static const u8 sText_Tomorrow[] = _("tomorrow");
+
+// Dec 19 (errands): KANTO's eight badges only.
+static u32 CountKantoBadges(void)
+{
+    u32 flag, count = 0;
+
+    for (flag = FLAG_BADGE09_GET; flag <= FLAG_BADGE16_GET; flag++)
+        if (FlagGet(flag))
+            count++;
+    return count;
+}
 
 static u32 CountHnsBadges(void)
 {
@@ -198,6 +215,64 @@ static bool32 InParty(u16 species)
     return FALSE;
 }
 
+// Dec 19 (errands): a party Pokémon (not an egg) of this type.
+static bool32 PartyHasType(u16 type)
+{
+    u32 i, species;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Dec 19 (errands, Kanto second half): how many different species of this
+// type are in the party (eggs left out).
+static u32 PartyTypeKinds(u16 type)
+{
+    u16 seen[PARTY_SIZE];
+    u32 i, j, count = 0, species;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (GetSpeciesType(species, 0) != type && GetSpeciesType(species, 1) != type)
+            continue;
+        for (j = 0; j < count; j++)
+        {
+            if (seen[j] == species)
+                break;
+        }
+        if (j == count)
+            seen[count++] = species;
+    }
+    return count;
+}
+
+// A party Pokémon (not an egg) caught in this ball, or knowing this move.
+static bool32 PartyHasBallOrMove(u16 ball, u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        if (ball != 0 && GetMonData(&gPlayerParty[i], MON_DATA_POKEBALL) == ball)
+            return TRUE;
+        if (move != 0 && MonKnowsMove(&gPlayerParty[i], move))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 CondHolds(const struct HoennHintCond *cond)
 {
     switch (cond->type)
@@ -223,6 +298,14 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_WEATHER:        return WeatherIs(cond->id);
     case HINT_IF_JOURNAL_MIN:    return JournalFound() >= cond->value;
     case HINT_IF_IN_HOENN:       return IsHoennMapSec(gMapHeader.regionMapSectionId) == (cond->value != 0);
+    case HINT_IF_ITEM:             return CheckBagHasItem(cond->id, cond->value);
+    case HINT_IF_PARTY_TYPE:       return PartyHasType(cond->id);
+    case HINT_IF_KANTO_BADGES_MIN: return CountKantoBadges() >= cond->value;
+    case HINT_IF_WEEKDAY:          return GetDayOfWeek() == cond->id;
+    case HINT_IF_PARTY_TYPE_KINDS: return PartyTypeKinds(cond->id) >= cond->value;
+    case HINT_IF_PARTY_BALL:       return PartyHasBallOrMove(cond->id, 0);
+    case HINT_IF_KNOWS_MOVE:       return PartyHasBallOrMove(0, cond->id);
+    case HINT_IF_DOLLS_MIN:        return GetNumOwnedDecorationsInCategory(DECORCAT_DOLL) >= cond->value;
     }
     return FALSE;
 }
