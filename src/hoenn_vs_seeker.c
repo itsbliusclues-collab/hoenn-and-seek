@@ -30,6 +30,14 @@
 //     (HoennSeek_RematchTalk, called by every phone trainer's talk script);
 //   - the 9 gift trainers can have a gift when they answer the Seeker
 //     (HnsVsSeekerGiftAnswer, src/match_call.c): a heart instead of !!.
+//
+// Part 4 (Dec 19), training days: every phone trainer has a day and time of
+// day ("train" in data/hoenn/seeker_talk.json). Then they always answer the
+// Seeker (HoennVsSeekerAnswerPercent). The DAY time also covers the evening, and
+// a night belongs to the weekday it began (HoennNightWeekday), like the
+// journal's night entries. While you hold the Seeker, the journal's TODAY tab
+// gets a row for each time of day someone you can rematch trains today
+// (HOENN_SEEKER_ROW_*, src/hoenn_journal_page.c), listing who and where.
 #include "global.h"
 #include "battle_setup.h"
 #include "event_data.h"
@@ -38,8 +46,10 @@
 #include "item.h"
 #include "overworld.h"
 #include "region_map.h"
+#include "rtc.h"
 #include "string_util.h"
 #include "vs_seeker.h"
+#include "constants/characters.h"
 #include "constants/event_objects.h"
 #include "constants/hoenn_custom.h"
 #include "constants/hoenn_phone.h"
@@ -121,11 +131,15 @@ u8 HoennVsSeekerRechargeSteps(void)
     return VSSEEKER_RECHARGE_STEPS_MAX;
 }
 
+static bool32 TrainingNow(u16 firstBattleTrainerId);
+
 u8 HoennVsSeekerAnswerPercent(u16 firstBattleTrainerId)
 {
     s32 slot = FirstBattleTrainerIdToRematchTableId(gRematchTable, firstBattleTrainerId);
 
     if (slot >= 0 && slot < REGULAR_SLOTS && RouteOwned(slot))
+        return 100;
+    if (TrainingNow(firstBattleTrainerId)) // part 4
         return 100;
     if (Wins() >= WINS_KNOWN)
         return 50;
@@ -253,6 +267,8 @@ struct HoennSeekerTalk
     const u8 *number;
     const u8 *const *talk;
     u8 count;
+    u8 day;  // part 4: training day (SUNDAY 0 … SATURDAY 6)
+    u8 time; // TIME_MORNING, TIME_DAY (and the evening) or TIME_NIGHT
 };
 
 #include "data/hoenn_seeker_talk.h"
@@ -324,6 +340,112 @@ void HoennSeek_RematchTalk(struct ScriptContext *ctx)
     ctx->data[0] = (uintptr_t)e->talk[sSeekerTalkTurn % e->count];
     sSeekerTalkTurn++;
     gSpecialVar_Result = TRUE;
+}
+
+// ---- Part 4: training days ------------------------------------------------
+
+static const u8 sText_TrainingMorning[] = _("Morning training");
+static const u8 sText_TrainingDay[] = _("Daytime training");
+static const u8 sText_TrainingNight[] = _("Night training");
+static const u8 sText_WhenMorning[] = _("6 to 10 AM.");
+static const u8 sText_WhenDay[] = _("10 AM to 7 PM.");
+static const u8 sText_WhenNight[] = _("From 7 PM until dawn.");
+static const u8 sText_TrainingPlace[] = _(", ");
+
+static const u8 sTrainingTimes[] = { TIME_MORNING, TIME_DAY, TIME_NIGHT };
+
+// The weekday a training time of today belongs to: a night is the day it began.
+static u32 TrainingWeekday(u32 time)
+{
+    return (time == TIME_NIGHT) ? HoennNightWeekday() : GetDayOfWeek();
+}
+
+static bool32 TrainingNow(u16 firstBattleTrainerId)
+{
+    const struct HoennSeekerTalk *e = FindSeekerTalk(firstBattleTrainerId);
+    u32 now = GetTimeOfDay();
+
+    if (e == NULL)
+        return FALSE;
+    if (now == TIME_EVENING)
+        now = TIME_DAY;
+    return e->time == now && e->day == TrainingWeekday(e->time);
+}
+
+// Someone you can rematch with the Seeker (fought, and a team for your badges).
+static bool32 TrainsToday(const struct HoennSeekerTalk *e, u32 time)
+{
+    return e->time == time
+        && e->day == TrainingWeekday(time)
+        && HasTrainerBeenFought(e->trainerId)
+        && GetRematchTrainerIdVSSeeker(e->trainerId) != 0;
+}
+
+u32 HoennVsSeekerJournalTodayRows(u8 *rows)
+{
+    u32 t, i, n = 0;
+
+    if (!IsVsSeekerEnabled())
+        return 0;
+    for (t = 0; t < ARRAY_COUNT(sTrainingTimes); t++)
+    {
+        for (i = 0; i < ARRAY_COUNT(sSeekerTalk); i++)
+        {
+            if (TrainsToday(&sSeekerTalk[i], sTrainingTimes[t]))
+            {
+                rows[n++] = HOENN_SEEKER_ROW_MORNING + t;
+                break;
+            }
+        }
+    }
+    return n;
+}
+
+const u8 *HoennVsSeekerJournalRowName(u32 row)
+{
+    if (row == HOENN_SEEKER_ROW_MORNING)
+        return sText_TrainingMorning;
+    if (row == HOENN_SEEKER_ROW_DAY)
+        return sText_TrainingDay;
+    return sText_TrainingNight;
+}
+
+const u8 *HoennVsSeekerJournalRowWhen(u32 row)
+{
+    if (row == HOENN_SEEKER_ROW_MORNING)
+        return sText_WhenMorning;
+    if (row == HOENN_SEEKER_ROW_DAY)
+        return sText_WhenDay;
+    return sText_WhenNight;
+}
+
+// "JOEY, ROUTE 30", one line each, into dest (at most 6: the entry box holds
+// 8 lines with the name and the when line; no day has more than 4).
+const u8 *HoennVsSeekerJournalRowText(u32 row, u8 *dest)
+{
+    u32 time = sTrainingTimes[row - HOENN_SEEKER_ROW_MORNING];
+    u32 i, lines = 0;
+    u8 *end = dest;
+    s32 slot;
+
+    *end = EOS;
+    for (i = 0; i < ARRAY_COUNT(sSeekerTalk) && lines < 6; i++)
+    {
+        const struct HoennSeekerTalk *e = &sSeekerTalk[i];
+
+        if (!TrainsToday(e, time))
+            continue;
+        slot = FirstBattleTrainerIdToRematchTableId(gRematchTable, e->trainerId);
+        if (slot < 0)
+            continue;
+        if (lines > 0)
+            *end++ = CHAR_NEWLINE;
+        end = StringCopy(end, GetTrainerNameFromId(e->trainerId));
+        end = StringCopy(end, sText_TrainingPlace);
+        end = GetMapName(end, Overworld_GetMapHeaderByGroupAndId(gRematchTable[slot].mapGroup, gRematchTable[slot].mapNum)->regionMapSectionId, 0);
+        lines++;
+    }
+    return dest;
 }
 
 #endif // IS_HNS

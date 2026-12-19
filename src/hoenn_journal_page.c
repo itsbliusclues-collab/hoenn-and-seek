@@ -48,7 +48,8 @@
 
 #define TAB_COUNT       (HOENN_JOURNAL_PAGE_COUNT + 1)
 #define PAGE_PANGEA     (HOENN_JOURNAL_PAGE_TODAY + 1) // 2.2-11: the last tab, once the final Red is beaten
-#define IS_PANGEA_ROW(e) ((e) >= HOENN_PANGEA_ROW_COND && (e) != ROW_NOTHING)
+#define IS_SEEKER_ROW(e) ((e) >= HOENN_SEEKER_ROW_MORNING && (e) <= HOENN_SEEKER_ROW_NIGHT) // Vs. Seeker part 4
+#define IS_PANGEA_ROW(e) ((e) >= HOENN_PANGEA_ROW_COND && (e) != ROW_NOTHING && !IS_SEEKER_ROW(e))
 #define ROW_NOTHING     0xFF // the empty TODAY's one row
 #define CHECK_TILE_TOP  0x5000 // BG3 palette 5, tiles 0 and 1 (check.png)
 #define CHECK_TILE_NONE 0x5002 // the list's own blank fill tile
@@ -249,6 +250,9 @@ static void BuildTabRows(struct Pokenav_Journal *journal)
     // 2.2-37: PANGEA's rows on TODAY (after the journal's own).
     if (sTabs[journal->tab] == HOENN_JOURNAL_PAGE_TODAY && n + 2 <= HOENN_JOURNAL_ENTRIES)
         n += HoennPangeaJournalTodayRows(entries + n);
+    // Vs. Seeker part 4: who's training today, while you hold the Seeker.
+    if (sTabs[journal->tab] == HOENN_JOURNAL_PAGE_TODAY && n + 3 <= HOENN_JOURNAL_ENTRIES)
+        n += HoennVsSeekerJournalTodayRows(entries + n);
 
     for (i = 0; i < n; i++)
         journal->rows[i].item.mon.data = entries[i];
@@ -463,6 +467,8 @@ static void BufferJournalRow(struct PokenavListItem *item, u8 *dest)
 
     if (entry == ROW_NOTHING)
         name = sText_NothingToday;
+    else if (IS_SEEKER_ROW(entry))
+        name = HoennVsSeekerJournalRowName(entry);
     else if (IS_PANGEA_ROW(entry))
         name = HoennPangeaJournalRowName(entry, gStringVar3);
     else if (HoennJournalEntryState(entry) == HOENN_JOURNAL_NOT_HEARD)
@@ -481,7 +487,9 @@ static void DrawJournalRowCheck(u16 windowId, u32 index, u32 tileOffset)
     u32 entry = journal->rows[index].item.mon.data;
     bool32 found;
 
-    if (IS_PANGEA_ROW(entry))
+    if (IS_SEEKER_ROW(entry))
+        found = FALSE;
+    else if (IS_PANGEA_ROW(entry))
         found = HoennPangeaJournalRowDone(entry);
     else
         found = (entry != ROW_NOTHING && HoennJournalEntryState(entry) == HOENN_JOURNAL_FOUND);
@@ -526,8 +534,9 @@ static void PrintTabInfo(struct Pokenav_JournalGfx *gfx)
         HoennBufferWeekdayName(); // STR_VAR_1 (TODAY is the calendar's day; night-only rows use the night's)
         PrintInfoLine(gfx->infoWindowId, gStringVar1, 1);
         {
-            u8 extra[2];
+            u8 extra[3];
             total += HoennPangeaJournalTodayRows(extra); // 2.2-37
+            total += HoennVsSeekerJournalTodayRows(extra); // Vs. Seeker part 4
         }
         ConvertIntToDecimalStringN(gStringVar2, total, STR_CONV_MODE_LEFT_ALIGN, 3);
         StringExpandPlaceholders(gStringVar4, sText_OnToday);
@@ -570,6 +579,14 @@ static void PrintEntry(struct Pokenav_JournalGfx *gfx)
     const u8 *when = NULL;
 
     FillWindowPixelBuffer(gfx->entryWindowId, PIXEL_FILL(1));
+    if (IS_SEEKER_ROW(entry))
+    {
+        line = PrintEntryLines(gfx->entryWindowId, HoennVsSeekerJournalRowName(entry), line, sEntryNameColors);
+        line = PrintEntryLines(gfx->entryWindowId, HoennVsSeekerJournalRowWhen(entry), line, sEntryWhenColors);
+        PrintEntryLines(gfx->entryWindowId, HoennVsSeekerJournalRowText(entry, gStringVar3), line, sEntryTextColors);
+        CopyWindowToVram(gfx->entryWindowId, COPYWIN_GFX);
+        return;
+    }
     if (IS_PANGEA_ROW(entry))
     {
         // The text first: filling its counts uses STR_VAR_1/2, which the

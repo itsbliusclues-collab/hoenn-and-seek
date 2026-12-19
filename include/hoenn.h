@@ -98,6 +98,13 @@ u16 HoennPangeaHeartGate(void);          // src/hoenn_pangea_lane_a.c (2.2-22): 
 #define HOENN_PANGEA_ROW_BIOME 0xE8 // then the twelve biomes (entry ids stay below 0xE0)
 #define HOENN_PANGEA_ROW_NIGHT 0xF4 // 2.2-37, TODAY rows: Pangea by night,
 #define HOENN_PANGEA_ROW_SHINY 0xF5 // and where today's shiny is
+#define HOENN_SEEKER_ROW_MORNING 0xF6 // Vs. Seeker part 4, TODAY rows: who trains this morning,
+#define HOENN_SEEKER_ROW_DAY     0xF7 // during the day (and evening),
+#define HOENN_SEEKER_ROW_NIGHT   0xF8 // and tonight (src/hoenn_vs_seeker.c)
+u32 HoennVsSeekerJournalTodayRows(u8 *rows);
+const u8 *HoennVsSeekerJournalRowName(u32 row);
+const u8 *HoennVsSeekerJournalRowWhen(u32 row);
+const u8 *HoennVsSeekerJournalRowText(u32 row, u8 *dest);
 u32 HoennPangeaJournalTodayRows(u8 *rows);   // 2.2-37: TODAY's Pangea rows
 s32 HoennPangeaShinyBiomeToday(void);        // 2.2-37, src/hoenn_pangea_stream.c: a visited biome with a shiny out today, or -1
 u32 HoennPangeaUnlockMask(void);

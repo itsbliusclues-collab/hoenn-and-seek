@@ -1580,3 +1580,9 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] The 9 gift trainers (WADE, ALAN, DANA, DEREK, TULLY, WILTON, KENJI, BEVERLY, JOSE): with the Seeker, about one answer in four shows a heart instead of !!; talking hands over the gift, the next talk is the rematch. Their calls no longer offer gifts while you hold it.
 - [ ] A trainer beaten before this build (old save): no number line (that scene doesn't replay), but the small talk after a rematch works.
 
+## Vs. Seeker, part 4: training days (Dec 19)
+- [ ] With the VS. SEEKER, TODAY lists "Morning training", "Daytime training" and "Night training" rows for trainers you've beaten who train today; each opens to the hours and "NAME, PLACE" lines. Without it, no rows. Check a few days in each region.
+- [ ] A trainer on their day and time answers every use (JOEY, ROUTE 30, SATURDAY morning; GINA, ROUTE 34, SATURDAY day, also in the evening; RALPH, ROUTE 32, TUESDAY night, also after midnight).
+- [ ] Their small talk after a rematch includes "Every SATURDAY morning I'm out here training…" (pairs say "we").
+- [ ] ETHAN or LYRA's how-to at GOLDENROD GYM mentions training days and the TODAY page; the journal's VS. SEEKER entry fits its box.
+
