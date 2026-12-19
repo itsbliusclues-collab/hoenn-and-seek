@@ -979,3 +979,4 @@ gSpecials::
 	def_special HoennVsSeekerBufferRoute     @ 2.3: the Vs. Seeker, part 2 (hoenn_vs_seeker.c)
 	def_special HoennErrandState             @ Dec 19: errand engine (hoenn_errands.c)
 	def_special HoennErrandGlitchName
+	def_special HoennErrandWarmEgg

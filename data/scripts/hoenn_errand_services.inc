@@ -326,3 +326,41 @@ HoennSeek_EventScript_GlitchRan:
 HoennSeek_Text_GlitchSurfaces:
 	.string "Something blocky and pink\n"
 	.string "rises out of the static!$"
+
+@ LAVARIDGE_EGG: his wife warms the first EGG in your party (HoennErrandWarmEgg
+@ leaves it 0 hatch cycles, so it hatches within the next 256 steps).
+HoennSeek_EventScript_ErrandWarmEggService::
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_EXP_MAX
+	waitse
+	special HoennErrandWarmEgg
+	fadescreenswapbuffers FADE_FROM_BLACK
+	return
+
+@ The PETALBURG traveler's three sea rocks (SEA_ROCK_105/108/109): signs on
+@ the boulders' tiles, read from the water.
+HoennSeek_EventScript_SeaRock105::
+	lockall
+	call HoennSeek_EventScript_Giver_SEA_ROCK_105
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_SeaRock108::
+	lockall
+	call HoennSeek_EventScript_Giver_SEA_ROCK_108
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_SeaRock109::
+	lockall
+	call HoennSeek_EventScript_Giver_SEA_ROCK_109
+	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_SeaRock:
+	.string "A worn rock juts out of the sea.\n"
+	.string "Waves slap against its sides.$"

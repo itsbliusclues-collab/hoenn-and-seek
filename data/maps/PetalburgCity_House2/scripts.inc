@@ -6,7 +6,11 @@ PetalburgCity_House2_EventScript_Woman::
 	end
 
 PetalburgCity_House2_EventScript_SchoolKid::
-	msgbox PetalburgCity_House2_Text_BattledNormanOnce, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_PETALBURG_KID @ Hoenn & Seek errand
+	msgbox PetalburgCity_House2_Text_BattledNormanOnce, MSGBOX_DEFAULT
+	release
 	end
 
 PetalburgCity_House2_Text_NormanBecameGymLeader:

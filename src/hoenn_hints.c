@@ -306,6 +306,7 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_PARTY_BALL:       return PartyHasBallOrMove(cond->id, 0);
     case HINT_IF_KNOWS_MOVE:       return PartyHasBallOrMove(0, cond->id);
     case HINT_IF_DOLLS_MIN:        return GetNumOwnedDecorationsInCategory(DECORCAT_DOLL) >= cond->value;
+    case HINT_IF_PARTY_EGG:        return HoennFirstPartyEgg() < PARTY_SIZE;
     }
     return FALSE;
 }

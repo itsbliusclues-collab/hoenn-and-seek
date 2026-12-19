@@ -34,6 +34,13 @@ FLAG_RANGES = {
         "daily": [("HOENN_23_KANTO_DAILY", 0x04, 0x18)],
         "weekly": [("HOENN_23_KANTO_WEEKLY", 0x07, 0x18)],
     },
+    # Hoenn errands start well past the Hoenn stories (up to +0xAC on Dec 19),
+    # leaving room for H69–H76.
+    "hoenn": {
+        "flag": [("HOENN_23_HOENN_FLAGS", 0x120, 0x180)],
+        "daily": [("HOENN_23_HOENN_DAILY", 0x18, 0x28)],
+        "weekly": [("HOENN_23_HOENN_WEEKLY", 0x18, 0x28)],
+    },
 }
 STATES = ["SILENT", "DONE", "TODAY", "ASK", "WAIT", "READY"]
 FIELDS = {"key", "giver", "region", "repeat", "steps", "gate", "needs", "needs_any", "take",
@@ -91,8 +98,9 @@ class Flags:
 def conds_list(conds):
     out = []
     for c in conds or []:
-        if not isinstance(c, dict) or len(c) != 1:
-            die(f"a condition must be one key: {c!r}")
+        is_var = isinstance(c, dict) and set(c) in ({"var", "min"}, {"var", "below"})
+        if not isinstance(c, dict) or (len(c) != 1 and not is_var):
+            die(f"a condition must be one key (or var with min or below): {c!r}")
         out.append(cond_c(c))
     return out
 

@@ -176,6 +176,59 @@ HoennSeek_EventScript_Giver_BUG_CLUB::
 	call HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_OLDALE_KID::
+	call HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_PETALBURG_KID::
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON
+	call HoennSeek_EventScript_Errand_PETALBURG_TYPES
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_SEA_ROCK_105::
+	call HoennSeek_EventScript_Errand_SEA_ROCK_105
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_SEA_ROCK_108::
+	call HoennSeek_EventScript_Errand_SEA_ROCK_108
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_SEA_ROCK_109::
+	call HoennSeek_EventScript_Errand_SEA_ROCK_109
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_PETALBURG_TRAVELER::
+	call HoennSeek_EventScript_Errand_SEA_MAP
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_DEWFORD_MAN::
+	call HoennSeek_EventScript_Errand_DEWFORD_BRAILLE
+	call HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LAVARIDGE_OLDMAN::
+	call HoennSeek_EventScript_Errand_LAVARIDGE_EGG
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_VERDANTURF_WOMAN::
+	call HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
@@ -1722,6 +1775,596 @@ HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Full:
 	release
 	end
 
+@ OLDALE_ZIGZAGOON: OLDALE House 2: after JENNY's first HOENN case the PICKUP ZIGZAGOON visits this boy's water bowl and leaves presents; he shares one a day.
+HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON::
+	setvar VAR_0x8004, ERRAND_OLDALE_ZIGZAGOON
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Intro
+	goto HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Ready
+
+HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Today:
+	msgbox HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Intro:
+	setflag FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_ASKED
+	msgbox HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_OLDALE_ZIGZAGOON
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Ready:
+	msgbox HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_ready, MSGBOX_DEFAULT
+	randomelement ITEM_ULTRA_BALL, ITEM_HYPER_POTION, ITEM_FULL_HEAL, ITEM_MAX_REPEL, ITEM_ETHER, ITEM_BIG_MUSHROOM
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Full
+	setflag FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_OLDALE_ZIGZAGOON
+	giveitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_OLDALE_ZIGZAGOON_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_FIRE: PETALBURG House 2: on SUNDAYS the kid studies FIRE types; show him one for 3 berries that soften FIRE hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_FIRE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_OCCA_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIRE_DONE
+	giveitem ITEM_OCCA_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_WATER: PETALBURG House 2: on MONDAYS the kid studies WATER types; show him one for 3 berries that soften WATER hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_WATER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_PASSHO_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_WATER_DONE
+	giveitem ITEM_PASSHO_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_GRASS: PETALBURG House 2: on TUESDAYS the kid studies GRASS types; show him one for 3 berries that soften GRASS hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_GRASS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_RINDO_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_GRASS_DONE
+	giveitem ITEM_RINDO_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_ELECTRIC: PETALBURG House 2: on WEDNESDAYS the kid studies ELECTRIC types; show him one for 3 berries that soften ELECTRIC hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_ELECTRIC
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_WACAN_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_ELECTRIC_DONE
+	giveitem ITEM_WACAN_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_ICE: PETALBURG House 2: on THURSDAYS the kid studies ICE types; show him one for 3 berries that soften ICE hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_ICE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_YACHE_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_ICE_DONE
+	giveitem ITEM_YACHE_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_FIGHTING: PETALBURG House 2: on FRIDAYS the kid studies FIGHTING types; show him one for 3 berries that soften FIGHTING hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_FIGHTING
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_CHOPLE_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIGHTING_DONE
+	giveitem ITEM_CHOPLE_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPE_POISON: PETALBURG House 2: on SATURDAYS the kid studies POISON types; show him one for 3 berries that soften POISON hits.
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPE_POISON
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_KEBIA_BERRY, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_POISON_DONE
+	giveitem ITEM_KEBIA_BERRY, 3
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PETALBURG_TYPES: PETALBURG House 2: NORMAN beat him, so he studies a type a day; after all seven, a COVERT CLOAK.
+HoennSeek_EventScript_Errand_PETALBURG_TYPES::
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPES
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_PETALBURG_TYPES_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_PETALBURG_TYPES_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PETALBURG_TYPES_Wait
+	goto HoennSeek_EventScript_Errand_PETALBURG_TYPES_Ready
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPES_After:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPES_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPES_Wait:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPES_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPES_Intro:
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPES_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_PETALBURG_TYPES
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_PETALBURG_TYPES_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPES_Ready:
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPES_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_COVERT_CLOAK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPES_Full
+	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPES_DONE
+	giveitem ITEM_COVERT_CLOAK, 1
+	msgbox HoennSeek_Text_Errand_PETALBURG_TYPES_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PETALBURG_TYPES_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ SEA_ROCK_105: A sea rock on ROUTE 105, by the cave on the little beach where the PETALBURG traveler hid a keepsake.
+HoennSeek_EventScript_Errand_SEA_ROCK_105::
+	setvar VAR_0x8004, ERRAND_SEA_ROCK_105
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_SEA_ROCK_105_Ready
+
+HoennSeek_EventScript_Errand_SEA_ROCK_105_Ready:
+	msgbox HoennSeek_Text_Errand_SEA_ROCK_105_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_BIG_PEARL, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_ROCK_105_Full
+	setflag FLAG_HOENN_ERRAND_SEA_ROCK_105_DONE
+	giveitem ITEM_BIG_PEARL, 1
+	msgbox HoennSeek_Text_Errand_SEA_ROCK_105_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_SEA_ROCK_105_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ SEA_ROCK_108: A sea rock on ROUTE 108, all alone in the open sea where the PETALBURG traveler hid a keepsake.
+HoennSeek_EventScript_Errand_SEA_ROCK_108::
+	setvar VAR_0x8004, ERRAND_SEA_ROCK_108
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_SEA_ROCK_108_Ready
+
+HoennSeek_EventScript_Errand_SEA_ROCK_108_Ready:
+	msgbox HoennSeek_Text_Errand_SEA_ROCK_108_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_HEART_SCALE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_ROCK_108_Full
+	setflag FLAG_HOENN_ERRAND_SEA_ROCK_108_DONE
+	giveitem ITEM_HEART_SCALE, 2
+	msgbox HoennSeek_Text_Errand_SEA_ROCK_108_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_SEA_ROCK_108_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ SEA_ROCK_109: A sea rock on ROUTE 109, south of the SEASHORE HOUSE where the PETALBURG traveler hid a keepsake.
+HoennSeek_EventScript_Errand_SEA_ROCK_109::
+	setvar VAR_0x8004, ERRAND_SEA_ROCK_109
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto HoennSeek_EventScript_Errand_SEA_ROCK_109_Ready
+
+HoennSeek_EventScript_Errand_SEA_ROCK_109_Ready:
+	msgbox HoennSeek_Text_Errand_SEA_ROCK_109_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_ROCK_109_Full
+	setflag FLAG_HOENN_ERRAND_SEA_ROCK_109_DONE
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_SEA_ROCK_109_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_SEA_ROCK_109_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ SEA_MAP: PETALBURG House 1: the old traveler hid keepsakes on three sea rocks when he was young; find them all.
+HoennSeek_EventScript_Errand_SEA_MAP::
+	setvar VAR_0x8004, ERRAND_SEA_MAP
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_SEA_MAP_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_SEA_MAP_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_SEA_MAP_Wait
+	goto HoennSeek_EventScript_Errand_SEA_MAP_Ready
+
+HoennSeek_EventScript_Errand_SEA_MAP_After:
+	msgbox HoennSeek_Text_Errand_SEA_MAP_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_SEA_MAP_Wait:
+	msgbox HoennSeek_Text_Errand_SEA_MAP_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_SEA_MAP_Intro:
+	setflag FLAG_HOENN_ERRAND_SEA_MAP_ASKED
+	msgbox HoennSeek_Text_Errand_SEA_MAP_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_SEA_MAP
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_SEA_MAP_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_SEA_MAP_Ready:
+	msgbox HoennSeek_Text_Errand_SEA_MAP_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_MAP_Full
+	setflag FLAG_HOENN_ERRAND_SEA_MAP_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_SEA_MAP_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_SEA_MAP_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ DEWFORD_BRAILLE: DEWFORD House 1: he learned braille from old island carvings; open the SEALED CHAMBER's doors for him.
+HoennSeek_EventScript_Errand_DEWFORD_BRAILLE::
+	setvar VAR_0x8004, ERRAND_DEWFORD_BRAILLE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Wait
+	goto HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Ready
+
+HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Wait:
+	msgbox HoennSeek_Text_Errand_DEWFORD_BRAILLE_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Intro:
+	setflag FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_ASKED
+	msgbox HoennSeek_Text_Errand_DEWFORD_BRAILLE_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_DEWFORD_BRAILLE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Ready:
+	msgbox HoennSeek_Text_Errand_DEWFORD_BRAILLE_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Full
+	setflag FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_DONE
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_DEWFORD_BRAILLE_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ DEWFORD_GUARDIANS: DEWFORD House 1: solve all three guardians' rooms for a REGIROCK DOLL.
+HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS::
+	setvar VAR_0x8004, ERRAND_DEWFORD_GUARDIANS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Wait
+	goto HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Ready
+
+HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_After:
+	msgbox HoennSeek_Text_Errand_DEWFORD_GUARDIANS_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Wait:
+	msgbox HoennSeek_Text_Errand_DEWFORD_GUARDIANS_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Ready:
+	msgbox HoennSeek_Text_Errand_DEWFORD_GUARDIANS_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_REGIROCK_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Full
+	setflag FLAG_HOENN_ERRAND_DEWFORD_GUARDIANS_DONE
+	givedecoration DECOR_REGIROCK_DOLL
+	msgbox HoennSeek_Text_Errand_DEWFORD_GUARDIANS_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LAVARIDGE_EGG: LAVARIDGE House: his wife warms EGGS in the hot springs; she warms your first party EGG once a day so it hatches soon.
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG::
+	setvar VAR_0x8004, ERRAND_LAVARIDGE_EGG
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Wait
+	goto HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Ready
+
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Today:
+	msgbox HoennSeek_Text_Errand_LAVARIDGE_EGG_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Wait:
+	msgbox HoennSeek_Text_Errand_LAVARIDGE_EGG_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Intro:
+	setflag FLAG_HOENN_ERRAND_LAVARIDGE_EGG_ASKED
+	msgbox HoennSeek_Text_Errand_LAVARIDGE_EGG_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_LAVARIDGE_EGG
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Ready:
+	msgbox HoennSeek_Text_Errand_LAVARIDGE_EGG_ready, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ErrandWarmEggService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Cancel
+	setflag FLAG_HOENN_ERRAND_LAVARIDGE_EGG_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_LAVARIDGE_EGG
+	msgbox HoennSeek_Text_Errand_LAVARIDGE_EGG_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Cancel:
+	msgbox HoennSeek_Text_Errand_LAVARIDGE_EGG_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_LAVARIDGE_EGG_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ VERDANTURF_KIRLIA: VERDANTURF House: her son came for the clean air, like WALLY; show her a GARDEVOIR or GALLADE, the POKéMON he dreams of.
+HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA::
+	setvar VAR_0x8004, ERRAND_VERDANTURF_KIRLIA
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Wait
+	goto HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Ready
+
+HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_After:
+	msgbox HoennSeek_Text_Errand_VERDANTURF_KIRLIA_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Wait:
+	msgbox HoennSeek_Text_Errand_VERDANTURF_KIRLIA_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Intro:
+	setflag FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_ASKED
+	msgbox HoennSeek_Text_Errand_VERDANTURF_KIRLIA_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_VERDANTURF_KIRLIA
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Ready:
+	msgbox HoennSeek_Text_Errand_VERDANTURF_KIRLIA_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Full
+	setflag FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_VERDANTURF_KIRLIA_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
 HoennSeek_Text_ErrandFull::
 	.string "Oh, your BAG is full. Come back\nwhen you've made some room!$"
 
@@ -2195,3 +2838,183 @@ HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_thanks::
 
 HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_today::
 	.string "This week's meeting is over. See\nyou next week!$"
+
+HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_intro::
+	.string "You know the ZIGZAGOON OFFICER\nJENNY caught leaving gifts? I fill\lthe water bowl for it every night!\pAnd every morning it leaves me\nsomething new. I've got way more\lthan I need. Want one?$"
+
+HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_ready::
+	.string "The ZIGZAGOON came by again! Here,\ntoday's present is for you.$"
+
+HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_thanks::
+	.string "It always looks so proud of what\nit finds. Come back tomorrow,\lthere'll be something new!$"
+
+HoennSeek_Text_Errand_OLDALE_ZIGZAGOON_today::
+	.string "I already gave you today's\npresent. The ZIGZAGOON comes back\levery morning!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_wait::
+	.string "It's SUNDAY, so today I'm studying\nFIRE types! Do you have one with\lyou? I want to see it up close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_ready::
+	.string "A FIRE type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use FIRE moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective FIRE hit.\lYou keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_wait::
+	.string "It's MONDAY, so today I'm studying\nWATER types! Do you have one with\lyou? I want to see it up close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_ready::
+	.string "A WATER type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use WATER moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective WATER\lhit. You keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_wait::
+	.string "It's TUESDAY, so today I'm\nstudying GRASS types! Do you have\lone with you? I want to see it\lup close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_ready::
+	.string "A GRASS type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use GRASS moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective GRASS\lhit. You keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_wait::
+	.string "It's WEDNESDAY, so today I'm\nstudying ELECTRIC types! Do you\lhave one with you? I want to see\lit up close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_ready::
+	.string "A ELECTRIC type! Look at that. Now\nI know what to watch out for when\lNORMAN's POKéMON use\lELECTRIC moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective ELECTRIC\lhit. You keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_wait::
+	.string "It's THURSDAY, so today I'm\nstudying ICE types! Do you have\lone with you? I want to see it\lup close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_ready::
+	.string "A ICE type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use ICE moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective ICE hit.\lYou keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_wait::
+	.string "It's FRIDAY, so today I'm studying\nFIGHTING types! Do you have one\lwith you? I want to see it\lup close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_ready::
+	.string "A FIGHTING type! Look at that. Now\nI know what to watch out for when\lNORMAN's POKéMON use\lFIGHTING moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective FIGHTING\lhit. You keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_wait::
+	.string "It's SATURDAY, so today I'm\nstudying POISON types! Do you have\lone with you? I want to see it\lup close.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_ready::
+	.string "A POISON type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use POISON moves.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_thanks::
+	.string "Here, my notes say these BERRIES\nsoften a super-effective POISON\lhit. You keep them!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPES_intro::
+	.string "I battled NORMAN once and got\nflattened. He says I lost because\lI don't know my types.\pSo I study one type a day! SUNDAY\nis FIRE, then WATER, GRASS,\lELECTRIC, ICE, FIGHTING and POISON\lon SATURDAY.\pIf you've got a POKéMON of the\nday's type, come show me!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPES_wait::
+	.string "Every day's a new type! SUNDAY\nFIRE, MONDAY WATER, TUESDAY GRASS,\lWEDNESDAY ELECTRIC, THURSDAY ICE,\lFRIDAY FIGHTING, SATURDAY POISON.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPES_ready::
+	.string "That's all seven! I know my types\nnow. NORMAN won't know what\lhit him.$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPES_thanks::
+	.string "I saved my allowance for this\nCOVERT CLOAK. It blocks the extra\leffects of moves. You earned\lit, teacher!$"
+
+HoennSeek_Text_Errand_PETALBURG_TYPES_after::
+	.string "I'm going to challenge NORMAN\nagain soon. This time I'll bring\lthe right types!$"
+
+HoennSeek_Text_Errand_SEA_ROCK_105_ready::
+	.string "There's a hollow in the rock, just\nabove the waterline. Something is\ltucked inside, wrapped in\lold oilcloth!$"
+
+HoennSeek_Text_Errand_SEA_ROCK_105_thanks::
+	.string "It's a BIG PEARL! The old traveler\nfrom PETALBURG must have hidden\lit here.$"
+
+HoennSeek_Text_Errand_SEA_ROCK_108_ready::
+	.string "There's a hollow in the rock, just\nabove the waterline. Something is\ltucked inside, wrapped in\lold oilcloth!$"
+
+HoennSeek_Text_Errand_SEA_ROCK_108_thanks::
+	.string "It's two HEART SCALES! The old\ntraveler from PETALBURG must have\lhidden it here.$"
+
+HoennSeek_Text_Errand_SEA_ROCK_109_ready::
+	.string "There's a hollow in the rock, just\nabove the waterline. Something is\ltucked inside, wrapped in\lold oilcloth!$"
+
+HoennSeek_Text_Errand_SEA_ROCK_109_thanks::
+	.string "It's a STAR PIECE! The old\ntraveler from PETALBURG must have\lhidden it here.$"
+
+HoennSeek_Text_Errand_SEA_MAP_intro::
+	.string "When I was young, I sailed these\nseas in a little boat. On three\llonely rocks, I hid something\lI'd found.\pOne on ROUTE 105, by the cave on\nthe little beach. One alone in the\lopen sea on ROUTE 108. One south\lof the SEASHORE HOUSE on\lROUTE 109.\pMy knees won't take a boat\nanymore. Would you see if they're\lstill there? Keep whatever\lyou find.$"
+
+HoennSeek_Text_Errand_SEA_MAP_wait::
+	.string "ROUTE 105, ROUTE 108 and ROUTE\n109. Three rocks out at sea. Face\leach one and have a good look.$"
+
+HoennSeek_Text_Errand_SEA_MAP_ready::
+	.string "You found all three? After all\nthese years! Then the sea kept my\lsecrets well.$"
+
+HoennSeek_Text_Errand_SEA_MAP_thanks::
+	.string "Here, from a sailor's last voyage.\nUse them well, young traveler.$"
+
+HoennSeek_Text_Errand_SEA_MAP_after::
+	.string "Traveling is wonderful. Hearing\nabout it again is nearly as good.$"
+
+HoennSeek_Text_Errand_DEWFORD_BRAILLE_intro::
+	.string "My grandfather carved those dotted\nletters into the rocks of GRANITE\lCAVE. Braille, he called it.\pHe said the same writing covers an\nold chamber at the bottom of the\lsea, past PACIFIDLOG. Nobody here\lcan dive that deep.\pIf you ever read those walls and\nopen whatever is sealed there,\ltell me. I'd love to know he\lwas right.$"
+
+HoennSeek_Text_Errand_DEWFORD_BRAILLE_wait::
+	.string "The chamber under the sea, past\nPACIFIDLOG… The walls tell you\lwhat to do, if you can read them.$"
+
+HoennSeek_Text_Errand_DEWFORD_BRAILLE_ready::
+	.string "The doors opened? Then the old\nstories were true. Grandfather\lwould be so happy.$"
+
+HoennSeek_Text_Errand_DEWFORD_BRAILLE_thanks::
+	.string "He left this for whoever proved\nhim right. I've kept it shining\lfor years.$"
+
+HoennSeek_Text_Errand_DEWFORD_GUARDIANS_wait::
+	.string "Grandfather wrote of three\nguardians: one of rock, one of\lice, one of steel. Each room has\lits own riddle on the wall.$"
+
+HoennSeek_Text_Errand_DEWFORD_GUARDIANS_ready::
+	.string "You solved every room? Then you've\nread more of his writing than\lanyone alive.$"
+
+HoennSeek_Text_Errand_DEWFORD_GUARDIANS_thanks::
+	.string "He carved this little REGIROCK out\nof island stone. It belongs with\lsomeone who's seen the real thing.$"
+
+HoennSeek_Text_Errand_DEWFORD_GUARDIANS_after::
+	.string "I read his notes every night now.\nThank you for giving them\lan ending.$"
+
+HoennSeek_Text_Errand_LAVARIDGE_EGG_intro::
+	.string "My wife warms EGGS in the hot\nsprings. She swears the volcano's\lheat makes them hatch in no time.\pIf you're ever carrying an EGG,\nlet her take a turn with it. She'd\lbe delighted.$"
+
+HoennSeek_Text_Errand_LAVARIDGE_EGG_wait::
+	.string "No EGG with you today? My wife is\nalways happy to warm one in the\lhot springs.$"
+
+HoennSeek_Text_Errand_LAVARIDGE_EGG_ready::
+	.string "Oh, you have an EGG! Let me take\nit down to my wife at the springs.$"
+
+HoennSeek_Text_Errand_LAVARIDGE_EGG_thanks::
+	.string "She says it's almost ready to\nhatch! Keep walking with it a\llittle longer.$"
+
+HoennSeek_Text_Errand_LAVARIDGE_EGG_today::
+	.string "My wife's resting after the last\nEGG. Bring another tomorrow!$"
+
+HoennSeek_Text_Errand_LAVARIDGE_EGG_cancel::
+	.string "Hm? The EGG's gone? Well, bring\none by any time.$"
+
+HoennSeek_Text_Errand_VERDANTURF_KIRLIA_intro::
+	.string "My son was sickly in the city, so\nwe moved here for the clean air. A\lboy named WALLY did the same,\lyou know.\pWALLY's RALTS grew into something\nwonderful. Now my son dreams about\lGARDEVOIR and GALLADE every night.\pIf you have one, would you let him\nsee it? It would make his\lwhole year.$"
+
+HoennSeek_Text_Errand_VERDANTURF_KIRLIA_wait::
+	.string "GARDEVOIR or GALLADE… My son draws\nthem on everything. Even\lthe walls!$"
+
+HoennSeek_Text_Errand_VERDANTURF_KIRLIA_ready::
+	.string "He's at the window! Look at his\nface. He's never smiled like that.$"
+
+HoennSeek_Text_Errand_VERDANTURF_KIRLIA_thanks::
+	.string "I don't have much, but please take\nthese. I found them by the RUSTURF\lTUNNEL years ago.$"
+
+HoennSeek_Text_Errand_VERDANTURF_KIRLIA_after::
+	.string "He's been out in the fresh air\nevery day since. Maybe he'll be a\lTRAINER after all.$"

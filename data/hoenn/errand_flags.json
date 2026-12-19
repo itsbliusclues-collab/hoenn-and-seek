@@ -1,6 +1,10 @@
 {
  "_comment": "Locked errand flag numbers (gen_hoenn_errands.py): name -> [region:kind, offset into that region's flag list]. Never edit or reuse an entry.",
  "flags": {
+  "FLAG_HOENN_DAILY_ERRAND_LAVARIDGE_EGG": [
+   "hoenn:daily",
+   1
+  ],
   "FLAG_HOENN_DAILY_ERRAND_MIMEY_SWEEP": [
    "kanto:daily",
    0
@@ -8,6 +12,10 @@
   "FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX": [
    "kanto:daily",
    2
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_OLDALE_ZIGZAGOON": [
+   "hoenn:daily",
+   0
   ],
   "FLAG_HOENN_DAILY_ERRAND_ROOF_RESTOCK": [
    "kanto:daily",
@@ -93,6 +101,18 @@
    "kanto:flag",
    4
   ],
+  "FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_ASKED": [
+   "hoenn:flag",
+   17
+  ],
+  "FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_DONE": [
+   "hoenn:flag",
+   16
+  ],
+  "FLAG_HOENN_ERRAND_DEWFORD_GUARDIANS_DONE": [
+   "hoenn:flag",
+   18
+  ],
   "FLAG_HOENN_ERRAND_DOLLS_10_ASKED": [
    "kanto:flag",
    51
@@ -137,6 +157,14 @@
    "kanto:flag",
    1
   ],
+  "FLAG_HOENN_ERRAND_LAVARIDGE_EGG_ASKED": [
+   "hoenn:flag",
+   20
+  ],
+  "FLAG_HOENN_ERRAND_LAVARIDGE_EGG_DONE": [
+   "hoenn:flag",
+   19
+  ],
   "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_ASKED": [
    "kanto:flag",
    34
@@ -161,6 +189,14 @@
    "kanto:flag",
    38
   ],
+  "FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_ASKED": [
+   "hoenn:flag",
+   1
+  ],
+  "FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_DONE": [
+   "hoenn:flag",
+   0
+  ],
   "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_ASKED": [
    "kanto:flag",
    46
@@ -168,6 +204,42 @@
   "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_DONE": [
    "kanto:flag",
    45
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED": [
+   "hoenn:flag",
+   10
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPES_DONE": [
+   "hoenn:flag",
+   9
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_ELECTRIC_DONE": [
+   "hoenn:flag",
+   5
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIGHTING_DONE": [
+   "hoenn:flag",
+   7
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIRE_DONE": [
+   "hoenn:flag",
+   2
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_GRASS_DONE": [
+   "hoenn:flag",
+   4
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_ICE_DONE": [
+   "hoenn:flag",
+   6
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_POISON_DONE": [
+   "hoenn:flag",
+   8
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_WATER_DONE": [
+   "hoenn:flag",
+   3
   ],
   "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED": [
    "kanto:flag",
@@ -229,6 +301,26 @@
    "kanto:flag",
    35
   ],
+  "FLAG_HOENN_ERRAND_SEA_MAP_ASKED": [
+   "hoenn:flag",
+   15
+  ],
+  "FLAG_HOENN_ERRAND_SEA_MAP_DONE": [
+   "hoenn:flag",
+   14
+  ],
+  "FLAG_HOENN_ERRAND_SEA_ROCK_105_DONE": [
+   "hoenn:flag",
+   11
+  ],
+  "FLAG_HOENN_ERRAND_SEA_ROCK_108_DONE": [
+   "hoenn:flag",
+   12
+  ],
+  "FLAG_HOENN_ERRAND_SEA_ROCK_109_DONE": [
+   "hoenn:flag",
+   13
+  ],
   "FLAG_HOENN_ERRAND_STOCK_CLERK_ASKED": [
    "kanto:flag",
    48
@@ -244,6 +336,14 @@
   "FLAG_HOENN_ERRAND_SWIM_BALLET_DONE": [
    "kanto:flag",
    20
+  ],
+  "FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_ASKED": [
+   "hoenn:flag",
+   22
+  ],
+  "FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_DONE": [
+   "hoenn:flag",
+   21
   ],
   "FLAG_HOENN_ERRAND_VERMILION_KID_ASKED": [
    "kanto:flag",

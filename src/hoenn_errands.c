@@ -126,4 +126,32 @@ void HoennErrandGlitchName(void)
     SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, name);
 }
 
+// The first EGG in the party, or PARTY_SIZE (the hint condition party_egg).
+u32 HoennFirstPartyEgg(void)
+{
+    u32 i;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            return i;
+    }
+    return PARTY_SIZE;
+}
+
+// LAVARIDGE_EGG: the old man's wife warms your first EGG in the hot springs.
+// An EGG keeps its remaining hatch cycles in MON_DATA_FRIENDSHIP; 0 means it
+// hatches within the next 256 steps. Sets VAR_RESULT FALSE if there's no EGG.
+void HoennErrandWarmEgg(void)
+{
+    u32 slot = HoennFirstPartyEgg();
+    u8 cycles = 0;
+
+    gSpecialVar_Result = FALSE;
+    if (slot >= PARTY_SIZE)
+        return;
+    SetMonData(&gPlayerParty[slot], MON_DATA_FRIENDSHIP, &cycles);
+    gSpecialVar_Result = TRUE;
+}
+
 #endif // IS_HNS

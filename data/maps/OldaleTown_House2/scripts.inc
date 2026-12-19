@@ -6,7 +6,11 @@ OldaleTown_House2_EventScript_Woman::
 	end
 
 OldaleTown_House2_EventScript_Man::
-	msgbox OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_OLDALE_KID @ Hoenn & Seek errand
+	msgbox OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon, MSGBOX_DEFAULT
+	release
 	end
 
 OldaleTown_House2_Text_PokemonLevelUp:

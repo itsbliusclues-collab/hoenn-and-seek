@@ -2165,6 +2165,24 @@ HoennSeek_Text_Hint_LineStoryWardenGirl::
 HoennSeek_Text_Hint_LineStoryCinnabarGlitch::
 	.string "Off CINNABAR's east coast, the\nwater flickers some weeks. I swear\lI saw something blocky out there.$"
 
+HoennSeek_Text_Hint_LineStoryErrandZigzagoonBowl::
+	.string "A boy in one of OLDALE's houses\nfills a water bowl for that\lgift-giving ZIGZAGOON every night.\lLucky kid!$"
+
+HoennSeek_Text_Hint_LineStoryErrandTypeKid::
+	.string "A boy here lost to NORMAN and now\nstudies a new type every day. He'd\llove to see a POKéMON of the\lday's type.$"
+
+HoennSeek_Text_Hint_LineStoryErrandSeaRocks::
+	.string "An old sailor in PETALBURG says he\nhid treasures on rocks out at sea\lwhen he was young. Tall\ltales, surely?$"
+
+HoennSeek_Text_Hint_LineStoryErrandBraille::
+	.string "An old islander here can read the\ndotted letters in GRANITE CAVE.\lHis grandfather carved them,\lhe says.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHotEgg::
+	.string "An old lady warms EGGS in the hot\nsprings every day. Her husband\llives in the house next to the\lHERB SHOP.$"
+
+HoennSeek_Text_Hint_LineStoryErrandKirliaBoy::
+	.string "A boy here moved in for the clean\nair, like WALLY did. He dreams of\lseeing a GARDEVOIR or a GALLADE.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

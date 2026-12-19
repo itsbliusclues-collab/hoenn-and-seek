@@ -1153,6 +1153,522 @@
     "today": "This week's meeting is over. See you next week!"
    },
    "region": "kanto"
+  },
+  {
+   "region": "hoenn",
+   "key": "OLDALE_ZIGZAGOON",
+   "giver": "OLDALE_KID",
+   "repeat": "daily",
+   "_note": "OLDALE House 2: after JENNY's first HOENN case the PICKUP ZIGZAGOON visits this boy's water bowl and leaves presents; he shares one a day.",
+   "gate": [
+    {
+     "var": "VAR_HOENN_JENNY_HOENN",
+     "min": 4
+    }
+   ],
+   "pool": [
+    "ULTRA_BALL",
+    "HYPER_POTION",
+    "FULL_HEAL",
+    "MAX_REPEL",
+    "ETHER",
+    "BIG_MUSHROOM"
+   ],
+   "texts": {
+    "intro": [
+     "You know the ZIGZAGOON OFFICER JENNY caught leaving gifts? I fill the water bowl for it every night!",
+     "And every morning it leaves me something new. I've got way more than I need. Want one?"
+    ],
+    "ready": "The ZIGZAGOON came by again! Here, today's present is for you.",
+    "thanks": "It always looks so proud of what it finds. Come back tomorrow, there'll be something new!",
+    "today": "I already gave you today's present. The ZIGZAGOON comes back every morning!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_FIRE",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on SUNDAYS the kid studies FIRE types; show him one for 3 berries that soften FIRE hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "SUNDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "FIRE"
+    }
+   ],
+   "reward": [
+    [
+     "OCCA_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's SUNDAY, so today I'm studying FIRE types! Do you have one with you? I want to see it up close.",
+    "ready": "A FIRE type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use FIRE moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective FIRE hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_WATER",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on MONDAYS the kid studies WATER types; show him one for 3 berries that soften WATER hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "MONDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "WATER"
+    }
+   ],
+   "reward": [
+    [
+     "PASSHO_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's MONDAY, so today I'm studying WATER types! Do you have one with you? I want to see it up close.",
+    "ready": "A WATER type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use WATER moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective WATER hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_GRASS",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on TUESDAYS the kid studies GRASS types; show him one for 3 berries that soften GRASS hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "TUESDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "GRASS"
+    }
+   ],
+   "reward": [
+    [
+     "RINDO_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's TUESDAY, so today I'm studying GRASS types! Do you have one with you? I want to see it up close.",
+    "ready": "A GRASS type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use GRASS moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective GRASS hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_ELECTRIC",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on WEDNESDAYS the kid studies ELECTRIC types; show him one for 3 berries that soften ELECTRIC hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "WEDNESDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "ELECTRIC"
+    }
+   ],
+   "reward": [
+    [
+     "WACAN_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's WEDNESDAY, so today I'm studying ELECTRIC types! Do you have one with you? I want to see it up close.",
+    "ready": "A ELECTRIC type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use ELECTRIC moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective ELECTRIC hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_ICE",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on THURSDAYS the kid studies ICE types; show him one for 3 berries that soften ICE hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "THURSDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "ICE"
+    }
+   ],
+   "reward": [
+    [
+     "YACHE_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's THURSDAY, so today I'm studying ICE types! Do you have one with you? I want to see it up close.",
+    "ready": "A ICE type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use ICE moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective ICE hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_FIGHTING",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on FRIDAYS the kid studies FIGHTING types; show him one for 3 berries that soften FIGHTING hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "FRIDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "FIGHTING"
+    }
+   ],
+   "reward": [
+    [
+     "CHOPLE_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's FRIDAY, so today I'm studying FIGHTING types! Do you have one with you? I want to see it up close.",
+    "ready": "A FIGHTING type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use FIGHTING moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective FIGHTING hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPE_POISON",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: on SATURDAYS the kid studies POISON types; show him one for 3 berries that soften POISON hits.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED"
+    },
+    {
+     "weekday": "SATURDAY"
+    }
+   ],
+   "needs": [
+    {
+     "party_type": "POISON"
+    }
+   ],
+   "reward": [
+    [
+     "KEBIA_BERRY",
+     3
+    ]
+   ],
+   "texts": {
+    "wait": "It's SATURDAY, so today I'm studying POISON types! Do you have one with you? I want to see it up close.",
+    "ready": "A POISON type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use POISON moves.",
+    "thanks": "Here, my notes say these BERRIES soften a super-effective POISON hit. You keep them!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "PETALBURG_TYPES",
+   "giver": "PETALBURG_KID",
+   "repeat": "once",
+   "_note": "PETALBURG House 2: NORMAN beat him, so he studies a type a day; after all seven, a COVERT CLOAK.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIRE_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_WATER_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_GRASS_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_ELECTRIC_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_ICE_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIGHTING_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PETALBURG_TYPE_POISON_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "COVERT_CLOAK",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I battled NORMAN once and got flattened. He says I lost because I don't know my types.",
+     "So I study one type a day! SUNDAY is FIRE, then WATER, GRASS, ELECTRIC, ICE, FIGHTING and POISON on SATURDAY.",
+     "If you've got a POKéMON of the day's type, come show me!"
+    ],
+    "wait": "Every day's a new type! SUNDAY FIRE, MONDAY WATER, TUESDAY GRASS, WEDNESDAY ELECTRIC, THURSDAY ICE, FRIDAY FIGHTING, SATURDAY POISON.",
+    "ready": "That's all seven! I know my types now. NORMAN won't know what hit him.",
+    "thanks": "I saved my allowance for this COVERT CLOAK. It blocks the extra effects of moves. You earned it, teacher!",
+    "after": "I'm going to challenge NORMAN again soon. This time I'll bring the right types!"
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "SEA_ROCK_105",
+   "giver": "SEA_ROCK_105",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A sea rock on ROUTE 105, by the cave on the little beach where the PETALBURG traveler hid a keepsake.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_SEA_MAP_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "BIG_PEARL",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "There's a hollow in the rock, just above the waterline. Something is tucked inside, wrapped in old oilcloth!",
+    "thanks": "It's a BIG PEARL! The old traveler from PETALBURG must have hidden it here."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "SEA_ROCK_108",
+   "giver": "SEA_ROCK_108",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A sea rock on ROUTE 108, all alone in the open sea where the PETALBURG traveler hid a keepsake.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_SEA_MAP_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "HEART_SCALE",
+     2
+    ]
+   ],
+   "texts": {
+    "ready": "There's a hollow in the rock, just above the waterline. Something is tucked inside, wrapped in old oilcloth!",
+    "thanks": "It's two HEART SCALES! The old traveler from PETALBURG must have hidden it here."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "SEA_ROCK_109",
+   "giver": "SEA_ROCK_109",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A sea rock on ROUTE 109, south of the SEASHORE HOUSE where the PETALBURG traveler hid a keepsake.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_SEA_MAP_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "There's a hollow in the rock, just above the waterline. Something is tucked inside, wrapped in old oilcloth!",
+    "thanks": "It's a STAR PIECE! The old traveler from PETALBURG must have hidden it here."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "SEA_MAP",
+   "giver": "PETALBURG_TRAVELER",
+   "repeat": "once",
+   "_note": "PETALBURG House 1: the old traveler hid keepsakes on three sea rocks when he was young; find them all.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_SEA_ROCK_105_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_SEA_ROCK_108_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_SEA_ROCK_109_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "When I was young, I sailed these seas in a little boat. On three lonely rocks, I hid something I'd found.",
+     "One on ROUTE 105, by the cave on the little beach. One alone in the open sea on ROUTE 108. One south of the SEASHORE HOUSE on ROUTE 109.",
+     "My knees won't take a boat anymore. Would you see if they're still there? Keep whatever you find."
+    ],
+    "wait": "ROUTE 105, ROUTE 108 and ROUTE 109. Three rocks out at sea. Face each one and have a good look.",
+    "ready": "You found all three? After all these years! Then the sea kept my secrets well.",
+    "thanks": "Here, from a sailor's last voyage. Use them well, young traveler.",
+    "after": "Traveling is wonderful. Hearing about it again is nearly as good."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "DEWFORD_BRAILLE",
+   "giver": "DEWFORD_MAN",
+   "repeat": "once",
+   "_note": "DEWFORD House 1: he learned braille from old island carvings; open the SEALED CHAMBER's doors for him.",
+   "needs": [
+    {
+     "flag": "FLAG_REGI_DOORS_OPENED"
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "My grandfather carved those dotted letters into the rocks of GRANITE CAVE. Braille, he called it.",
+     "He said the same writing covers an old chamber at the bottom of the sea, past PACIFIDLOG. Nobody here can dive that deep.",
+     "If you ever read those walls and open whatever is sealed there, tell me. I'd love to know he was right."
+    ],
+    "wait": "The chamber under the sea, past PACIFIDLOG… The walls tell you what to do, if you can read them.",
+    "ready": "The doors opened? Then the old stories were true. Grandfather would be so happy.",
+    "thanks": "He left this for whoever proved him right. I've kept it shining for years."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "DEWFORD_GUARDIANS",
+   "giver": "DEWFORD_MAN",
+   "repeat": "once",
+   "_note": "DEWFORD House 1: solve all three guardians' rooms for a REGIROCK DOLL.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "flag": "FLAG_SYS_REGIROCK_PUZZLE_COMPLETED"
+    },
+    {
+     "flag": "FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED"
+    },
+    {
+     "flag": "FLAG_SYS_BRAILLE_REGICE_COMPLETED"
+    }
+   ],
+   "decoration": "REGIROCK_DOLL",
+   "texts": {
+    "wait": "Grandfather wrote of three guardians: one of rock, one of ice, one of steel. Each room has its own riddle on the wall.",
+    "ready": "You solved every room? Then you've read more of his writing than anyone alive.",
+    "thanks": "He carved this little REGIROCK out of island stone. It belongs with someone who's seen the real thing.",
+    "after": "I read his notes every night now. Thank you for giving them an ending."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "LAVARIDGE_EGG",
+   "giver": "LAVARIDGE_OLDMAN",
+   "repeat": "daily",
+   "_note": "LAVARIDGE House: his wife warms EGGS in the hot springs; she warms your first party EGG once a day so it hatches soon.",
+   "needs": [
+    {
+     "party_egg": true
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandWarmEggService",
+   "texts": {
+    "intro": [
+     "My wife warms EGGS in the hot springs. She swears the volcano's heat makes them hatch in no time.",
+     "If you're ever carrying an EGG, let her take a turn with it. She'd be delighted."
+    ],
+    "wait": "No EGG with you today? My wife is always happy to warm one in the hot springs.",
+    "ready": "Oh, you have an EGG! Let me take it down to my wife at the springs.",
+    "thanks": "She says it's almost ready to hatch! Keep walking with it a little longer.",
+    "today": "My wife's resting after the last EGG. Bring another tomorrow!",
+    "cancel": "Hm? The EGG's gone? Well, bring one by any time."
+   }
+  },
+  {
+   "region": "hoenn",
+   "key": "VERDANTURF_KIRLIA",
+   "giver": "VERDANTURF_WOMAN",
+   "repeat": "once",
+   "_note": "VERDANTURF House: her son came for the clean air, like WALLY; show her a GARDEVOIR or GALLADE, the POKéMON he dreams of.",
+   "needs_any": [
+    [
+     {
+      "party": "GARDEVOIR"
+     }
+    ],
+    [
+     {
+      "party": "GALLADE"
+     }
+    ]
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "My son was sickly in the city, so we moved here for the clean air. A boy named WALLY did the same, you know.",
+     "WALLY's RALTS grew into something wonderful. Now my son dreams about GARDEVOIR and GALLADE every night.",
+     "If you have one, would you let him see it? It would make his whole year."
+    ],
+    "wait": "GARDEVOIR or GALLADE… My son draws them on everything. Even the walls!",
+    "ready": "He's at the window! Look at his face. He's never smiled like that.",
+    "thanks": "I don't have much, but please take these. I found them by the RUSTURF TUNNEL years ago.",
+    "after": "He's been out in the fresh air every day since. Maybe he'll be a TRAINER after all."
+   }
   }
  ]
 }

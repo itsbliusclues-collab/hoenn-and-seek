@@ -2,7 +2,11 @@ PetalburgCity_House1_MapScripts::
 	.byte 0
 
 PetalburgCity_House1_EventScript_Man::
-	msgbox PetalburgCity_House1_Text_TravelingIsWonderful, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_PETALBURG_TRAVELER @ Hoenn & Seek errand
+	msgbox PetalburgCity_House1_Text_TravelingIsWonderful, MSGBOX_DEFAULT
+	release
 	end
 
 PetalburgCity_House1_EventScript_Woman::
