@@ -1,6 +1,6 @@
 # Vs. Seeker instead of rematch calls (feasibility, Dec 17 2026)
 
-Status: **part 1 (the engine) built Dec 18** (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 1"); parts 2–5 not started, and nothing gives the Seeker until part 2. Before that: **study only.** Revised Dec 17 after Aidan's notes: ETHAN or LYRA gives it, it upgrades through rematch wins (trainer reputation), not technology, and trainer calls become news about the caller's own area. Claude Doc: https://claude.ai/artifact/2kn7yyeyQt1tVryeLXjABL (this file is its export).
+Status: **parts 1 (the engine, Dec 18) and 2 (getting it and your reputation, Dec 19) built** (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 1" and "part 2"); parts 3–5 not started. Before that: **study only.** Revised Dec 17 after Aidan's notes: ETHAN or LYRA gives it, it upgrades through rematch wins (trainer reputation), not technology, and trainer calls become news about the caller's own area. Claude Doc: https://claude.ai/artifact/2kn7yyeyQt1tVryeLXjABL (this file is its export).
 
 
 ## Short answer
@@ -123,7 +123,7 @@ Rules that keep it honest:
 Five parts, each ending with our usual deliverables (release and debug builds, the size row in CLAUDE.md, an emulator screenshot grid, the debug .ups, docs, a PR into `hoenn`). Part 1 alone already replaces the calls; 2 to 4 make it feel native.
 
 1. **Engine (code only, small). Done: PR #351, Dec 18; its CLAUDE.md note (2.3 notes, "Vs. Seeker, part 1") is the reference.** Turn the Seeker on with one free flag. Fix the four problems above: our badge-gated team picker, a 1-byte marker, caves and the ship, no rematch arming from the route call or WALLY’s calls. Trainers outside the rematch table show no reaction. Test in the emulator on JOEY (Route 30), ROSE (Route 118) and NICOLAS (METEOR FALLS), plus an old save loaded into the new build.
-2. **Getting it, and your reputation.** ETHAN or LYRA’s GOLDENROD walk-up (any save with 3 badges or more), the rematch-win counter and milestones, route reputation, the reputation line in the journal, ETHAN or LYRA’s milestone call, BRENDAN or MAY’s Hoenn line, SILVER’s line, NPC lines, WALLY’s talk rematch at Birch’s lab.
+2. **Getting it, and your reputation. Done: Dec 19 (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 2").** ETHAN or LYRA’s GOLDENROD walk-up (any save with 3 badges or more), the rematch-win counter and milestones, route reputation, the reputation line in the journal, ETHAN or LYRA’s milestone call, BRENDAN or MAY’s Hoenn line, SILVER’s line, NPC lines, WALLY’s talk rematch at Birch’s lab.
 3. **Trainer text.** 76 “here’s my number” lines rewritten, phone small talk moved to after-rematch lines, the 9 gift trainers handing items over in person. The Hoenn half is a generator change (`gen_hoenn_trainers.py`, `phone_texts.json`).
 4. **Training days.** A day and time of day per trainer (a small table in `data/hoenn/`), 100% on their day, and TODAY rows in the journal.
 5. **Area-news calls.** A `near` list on journal entries plus one call line each, a generator for each trainer’s nearby maps, the topic picker (event, swarm, festival, weather, weekend leader, JENNY case, old small talk), the topic templates in a few voices. A call that names a journal entry marks it heard.

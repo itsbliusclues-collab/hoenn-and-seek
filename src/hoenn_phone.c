@@ -33,7 +33,7 @@
 extern const u8 HoennSeek_EventScript_PhoneEvent[];
 extern const u8 HoennSeek_Text_WallyCall1[];
 extern const u8 HoennSeek_Text_WallyCall2[];
-extern const u8 HoennSeek_Text_WallyCallBattle[];
+extern const u8 HoennSeek_Text_WallyCallLab[];
 
 #define EVENT_CALL_STEP_INTERVAL 16 // look for a due call every 16 steps
 
@@ -199,20 +199,20 @@ bool32 HoennSpecialCallerAnswers(s32 rematchIdx)
 }
 
 // Text for a random call from a Hoenn special caller, or NULL to use HnS's tables.
-// Once you've beaten Wally, half his calls ask for a rematch (and arm it).
+// 2.3 (Vs. Seeker part 2): WALLY rematches you by talking at PROF. BIRCH's lab,
+// so his calls are just news and never arm a rematch.
 const u8 *HoennPhoneCallText(u16 trainerId, bool32 *newRematchRequest)
 {
     if (trainerId != TRAINER_WALLY_VR_2)
         return NULL;
 
-    if (gSaveBlock1Ptr->trainerRematches[REMATCH_WALLY_VR] == 0 && HasTrainerBeenFought(trainerId) && (Random() % 2))
-        UpdateRematchIfDefeated(REMATCH_WALLY_VR);
-    if (gSaveBlock1Ptr->trainerRematches[REMATCH_WALLY_VR] != 0)
+    *newRematchRequest = FALSE;
+    switch (Random() % 3)
     {
-        *newRematchRequest = TRUE;
-        return HoennSeek_Text_WallyCallBattle;
+    case 0:  return HoennSeek_Text_WallyCall1;
+    case 1:  return HoennSeek_Text_WallyCall2;
+    default: return HoennSeek_Text_WallyCallLab;
     }
-    return (Random() % 2) ? HoennSeek_Text_WallyCall1 : HoennSeek_Text_WallyCall2;
 }
 
 #endif // IS_HNS

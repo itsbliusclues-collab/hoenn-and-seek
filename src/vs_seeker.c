@@ -257,7 +257,7 @@ bool8 UpdateVsSeekerStepCounter(void)
 #endif
 
     // This condition helps in case your save file is switching between vs seeker and matchcall
-    if (gSaveBlock1Ptr->trainerRematchStepCounter > VSSEEKER_RECHARGE_STEPS && gSaveBlock1Ptr->trainerRematchStepCounter <= 0xFF)
+    if (gSaveBlock1Ptr->trainerRematchStepCounter > VSSEEKER_RECHARGE_STEPS_MAX && gSaveBlock1Ptr->trainerRematchStepCounter <= 0xFF)
         gSaveBlock1Ptr->trainerRematchStepCounter = 0;
     if (CheckBagHasItem(ITEM_VS_SEEKER, 1))
     {
@@ -272,7 +272,7 @@ bool8 UpdateVsSeekerStepCounter(void)
             x = (((gSaveBlock1Ptr->trainerRematchStepCounter >> 8) & 0xFF) + 1);
             gSaveBlock1Ptr->trainerRematchStepCounter = (gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) | (x << 8);
         }
-        if (((gSaveBlock1Ptr->trainerRematchStepCounter >> 8) & 0xFF) == VSSEEKER_RECHARGE_STEPS)
+        if (((gSaveBlock1Ptr->trainerRematchStepCounter >> 8) & 0xFF) >= VSSEEKER_RECHARGE_STEPS)
         {
             FlagClear(I_VS_SEEKER_CHARGING);
             VsSeekerResetChargingStepCounter();
@@ -465,10 +465,10 @@ static u8 CanUseVsSeeker(void)
 #if FREE_MATCH_CALL == FALSE
     u8 vsSeekerChargeSteps = gSaveBlock1Ptr->trainerRematchStepCounter;
 
-    if ((vsSeekerChargeSteps == VSSEEKER_RECHARGE_STEPS) && !HasFightableTrainers())
+    if ((vsSeekerChargeSteps >= VSSEEKER_RECHARGE_STEPS) && !HasFightableTrainers())
         return VSSEEKER_NO_ONE_IN_RANGE;
 
-    if (vsSeekerChargeSteps == VSSEEKER_RECHARGE_STEPS)
+    if (vsSeekerChargeSteps >= VSSEEKER_RECHARGE_STEPS)
         return VSSEEKER_CAN_USE;
 
     ConvertIntToDecimalStringN(gStringVar1, (VSSEEKER_RECHARGE_STEPS - vsSeekerChargeSteps), STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -507,11 +507,11 @@ static u8 GetVsSeekerResponseInArea(void)
         rematchTrainerIdx = GetRematchTrainerIdVSSeeker(trainerIdx);
 #if IS_HNS
         // Hoenn & Seek: trainers who never rematch don't react at all; the
-        // ones who do answer HOENN_VS_SEEKER_ANSWER_PERCENT of the time, and
-        // an X means "not today".
+        // ones who do answer HOENN_VS_SEEKER_ANSWER_PERCENT of the time (more
+        // with your reputation, src/hoenn_vs_seeker.c), and an X means "not today".
         if (rematchTrainerIdx == 0)
             continue;
-        if ((Random() % 100) >= HOENN_VS_SEEKER_ANSWER_PERCENT)
+        if ((Random() % 100) >= HoennVsSeekerAnswerPercent(trainerIdx))
         {
             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
             continue;

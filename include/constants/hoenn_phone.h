@@ -125,4 +125,10 @@
 #define HOENN_CALL_23_STORIES_LAST  229
 #define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
 
+// ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
+#define HOENN_CALL_23_SHARED_FIRST  230
+#define HOENN_CALL_23_SHARED_LAST   239
+#define HOENN_CALL_SEEKER_NAME  (HOENN_CALL_23_SHARED_FIRST + 0) // ETHAN or LYRA: trainers keep asking about you (10 rematch wins)
+#define HOENN_CALL_SEEKER_HOENN (HOENN_CALL_23_SHARED_FIRST + 1) // BRENDAN: HOENN's trainers know the signal too
+
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

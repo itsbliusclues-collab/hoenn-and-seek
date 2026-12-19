@@ -101,6 +101,7 @@ void HoennUpdateLeaderWeekends(void)
     HoennUpdateStories();   // 2.3 stories: each story's people are where it says (src/hoenn_stories.c)
     HoennStarterWatchedFixup(); // Dec 9: your own starter's scene ticks its journal entry
     HoennUpdateTradedMons(); // Dec 16: the Pokémon you traded away, at their new homes (src/hoenn_trade_memory.c)
+    HoennUpdateVsSeeker();   // 2.3: the GOLDENROD walk-up, WALLY at PROF. BIRCH's lab (src/hoenn_vs_seeker.c)
 }
 
 // TRUE while any leader is at their weekend spot (May's call).

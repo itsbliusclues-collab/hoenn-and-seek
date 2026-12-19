@@ -1802,6 +1802,9 @@ static void CB2_EndRematchBattle(void)
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         RegisterTrainerInMatchCall();
         SetBattledTrainersFlags();
+#if IS_HNS
+        HoennVsSeekerRematchWon(TRAINER_BATTLE_PARAM.opponentA); // 2.3: your reputation (src/hoenn_vs_seeker.c)
+#endif
         HandleRematchVarsOnBattleEnd();
         DowngradeBadPoison();
     }
