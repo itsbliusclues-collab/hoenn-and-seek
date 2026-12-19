@@ -328,7 +328,7 @@
        {"if": [{"var": "VAR_HOENN_JENNY_JOHTO", "min": 17}, {"flag": "FLAG_HOENN_SNEASEL_STASH"}], "text": "The ICE PATH thief was a SNEASEL, and you got its stash back. Tell OFFICER JENNY in BLACKTHORN."}]},
     {"key": "VS_SEEKER", "page": "johto", "hint": "A trainer signal?", "title": "The VS. SEEKER",
      "rumor": "PROF. ELM's field researcher has a gadget that calls trainers back for a rematch, and was waiting by GOLDENROD GYM.",
-     "found_text": "Rematches won: {STR_VAR_1}. At 10 it charges faster, at 25 more trainers answer, at 50 they come looking for you. Beat every trainer on a route again, and they'll always answer: {STR_VAR_2} so far.",
+     "found_text": "Rematches won: {STR_VAR_1}. At 10 it charges faster, at 25 more trainers answer, at 50 they come to you. Routes where you beat everyone again always answer: {STR_VAR_2}. So does anyone on their training day (see TODAY).",
      "found": [{"flag": "FLAG_HOENN_SEEKER_GIVEN"}],
      "heard": {"lines": ["STORY_VS_SEEKER_RUMOR"]}},
     {"key": "JENNY_SQUAD", "page": "kanto", "hint": "A SQUIRTLE gang?", "title": "Case: SQUIRTLES",
