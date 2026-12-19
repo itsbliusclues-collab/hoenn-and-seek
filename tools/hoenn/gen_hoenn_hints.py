@@ -45,7 +45,12 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     "follower_type": "HINT_IF_FOLLOWER_TYPE", "follower_any": "HINT_IF_FOLLOWER_ANY",
     "follower_shiny": "HINT_IF_FOLLOWER_SHINY", "time": "HINT_IF_TIME", "weather": "HINT_IF_WEATHER",
     "journal_min": "HINT_IF_JOURNAL_MIN", "in_hoenn": "HINT_IF_IN_HOENN",
+    # Dec 19 (errands): item ITEM name or [name, qty], party_type TYPE name,
+    # kanto_badges_min N, weekday SUNDAY...SATURDAY.
+    "item": "HINT_IF_ITEM", "party_type": "HINT_IF_PARTY_TYPE",
+    "kanto_badges_min": "HINT_IF_KANTO_BADGES_MIN", "weekday": "HINT_IF_WEEKDAY",
 }
+WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
 TIMES = ("morning", "day", "evening", "night")
 
@@ -100,6 +105,15 @@ def cond_c(cond):
         if val not in WEATHER_GROUPS:
             sys.exit(f"npc_hints.json: weather {val!r} is not one of {WEATHER_GROUPS}")
         return "{%s, HINT_WEATHER_%s, 0}" % (kind, val.upper())
+    if key == "item":
+        name, qty = (val, 1) if isinstance(val, str) else val
+        return "{%s, ITEM_%s, %d}" % (kind, name, qty)
+    if key == "party_type":
+        return "{%s, TYPE_%s, 0}" % (kind, val)
+    if key == "weekday":
+        if val not in WEEKDAYS:
+            sys.exit(f"weekday {val!r} is not one of {WEEKDAYS}")
+        return "{%s, HOENN_%s, 0}" % (kind, val)
     if key == "in_hoenn":
         return "{%s, 0, %d}" % (kind, 1 if val else 0)
     return "{%s, 0, %d}" % (kind, val)

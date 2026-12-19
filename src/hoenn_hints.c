@@ -28,6 +28,7 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "item.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "hoenn.h"
@@ -111,6 +112,17 @@ static void NoteHeard(u16 flag)
 
 static const u8 sText_Today[] = _("today");
 static const u8 sText_Tomorrow[] = _("tomorrow");
+
+// Dec 19 (errands): KANTO's eight badges only.
+static u32 CountKantoBadges(void)
+{
+    u32 flag, count = 0;
+
+    for (flag = FLAG_BADGE09_GET; flag <= FLAG_BADGE16_GET; flag++)
+        if (FlagGet(flag))
+            count++;
+    return count;
+}
 
 static u32 CountHnsBadges(void)
 {
@@ -198,6 +210,22 @@ static bool32 InParty(u16 species)
     return FALSE;
 }
 
+// Dec 19 (errands): a party Pokémon (not an egg) of this type.
+static bool32 PartyHasType(u16 type)
+{
+    u32 i, species;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 CondHolds(const struct HoennHintCond *cond)
 {
     switch (cond->type)
@@ -223,6 +251,10 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_WEATHER:        return WeatherIs(cond->id);
     case HINT_IF_JOURNAL_MIN:    return JournalFound() >= cond->value;
     case HINT_IF_IN_HOENN:       return IsHoennMapSec(gMapHeader.regionMapSectionId) == (cond->value != 0);
+    case HINT_IF_ITEM:             return CheckBagHasItem(cond->id, cond->value);
+    case HINT_IF_PARTY_TYPE:       return PartyHasType(cond->id);
+    case HINT_IF_KANTO_BADGES_MIN: return CountKantoBadges() >= cond->value;
+    case HINT_IF_WEEKDAY:          return GetDayOfWeek() == cond->id;
     }
     return FALSE;
 }

@@ -8720,3 +8720,36 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Reflect
 - Light Screen
 
+=== TRAINER_CORY_2 ===
+Name: GUS
+Class: Burglar Hns
+Pic: Burglar Hns
+Gender: Male
+Music: Hg Suspicious 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Persian
+Level: 50
+Ability: Technician
+- Fake Out
+- Knock Off
+- U-turn
+- Play Rough
+
+Weavile
+Level: 51
+- Knock Off
+- Ice Punch
+- Night Slash
+- Quick Attack
+
+Honchkrow
+Level: 52
+Ability: Super Luck
+- Brave Bird
+- Sucker Punch
+- Night Slash
+- Heat Wave
+
