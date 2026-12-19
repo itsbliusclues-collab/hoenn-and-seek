@@ -111,6 +111,7 @@ NationalPark_Normal_EventScript_Jack::
 	trainerbattle_single TRAINER_JACK_HNS, NationalPark_Normal_Text_SchoolboyJack1_Seen, NationalPark_Normal_Text_SchoolboyJack1_Beaten, NationalPark_Normal_EventScript_RegisterJack
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, NationalPark_Normal_EventScript_RematchJack
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox NationalPark_Normal_Text_SchoolboyJack_After, MSGBOX_AUTOCLOSE
 	end
 
@@ -132,6 +133,7 @@ NationalPark_Normal_EventScript_Beverly::
 	goto_if_set FLAG_BEVERLY_HAS_ITEM_HNS, NationalPark_Normal_EventScript_BeverlyGiveItem
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, NationalPark_Normal_EventScript_RematchBeverly
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox NationalPark_Normal_Text_PokefanFBeverly_After, MSGBOX_AUTOCLOSE
 	end
 

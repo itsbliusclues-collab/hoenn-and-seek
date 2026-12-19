@@ -20,6 +20,16 @@
 //   - WALLY rematches by talking at PROF. BIRCH's lab once you've beaten him at
 //     VICTORY ROAD (no call, no Seeker), so his calls no longer arm a rematch
 //     (src/hoenn_phone.c) and his VICTORY ROAD object is gone.
+//
+// Part 3 (Dec 19) is what the 76 phone trainers say (data/hoenn/seeker_talk.json,
+// tools/hoenn/gen_hoenn_seeker_talk.py):
+//   - a VS. SEEKER line after "Registered … in the POKéGEAR" if you hold it then
+//     (HoennSeek_SeekerNumberLine, called from Std_RegisteredInMatchCall);
+//   - once you've beaten one of their rematch teams, talking to them goes through
+//     their old phone small talk and their after-rematch line, one per talk
+//     (HoennSeek_RematchTalk, called by every phone trainer's talk script);
+//   - the 9 gift trainers can have a gift when they answer the Seeker
+//     (HnsVsSeekerGiftAnswer, src/match_call.c): a heart instead of !!.
 #include "global.h"
 #include "battle_setup.h"
 #include "event_data.h"
@@ -37,6 +47,9 @@
 #include "constants/maps.h"
 #include "constants/rematches.h"
 #include "constants/script_commands.h"
+#include "data.h"
+#include "pokemon.h"
+#include "script.h"
 
 #if IS_HNS
 
@@ -230,6 +243,87 @@ void HoennVsSeekerBufferJournal(void)
 {
     ConvertIntToDecimalStringN(gStringVar1, Wins(), STR_CONV_MODE_LEFT_ALIGN, 5);
     ConvertIntToDecimalStringN(gStringVar2, OwnedRouteCount(), STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
+// ---- Part 3: the phone trainers' VS. SEEKER lines --------------------------
+
+struct HoennSeekerTalk
+{
+    u16 trainerId;
+    const u8 *number;
+    const u8 *const *talk;
+    u8 count;
+};
+
+#include "data/hoenn_seeker_talk.h"
+
+// Which line comes next. Not saved: talking again gives the next one.
+static EWRAM_DATA u8 sSeekerTalkTurn = 0;
+
+static const struct HoennSeekerTalk *FindSeekerTalk(u16 firstBattleTrainerId)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sSeekerTalk); i++)
+    {
+        if (sSeekerTalk[i].trainerId == firstBattleTrainerId)
+            return &sSeekerTalk[i];
+    }
+    return NULL;
+}
+
+// You've won against one of their rematch teams (any of the table's later tiers).
+static bool32 BeatenARematchTeam(u16 firstBattleTrainerId)
+{
+    s32 slot = FirstBattleTrainerIdToRematchTableId(gRematchTable, firstBattleTrainerId);
+    u32 i;
+
+    if (slot < 0)
+        return FALSE;
+    for (i = 1; i < REMATCHES_COUNT; i++)
+    {
+        u16 id = gRematchTable[slot].trainerIds[i];
+        if (id != 0 && id != firstBattleTrainerId && HasTrainerBeenFought(id))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// From Std_RegisteredInMatchCall (VAR_0x8000 = the trainer): their VS. SEEKER line,
+// if you hold it. VAR_RESULT TRUE = the text is in data[0] for callstd.
+void HoennSeek_SeekerNumberLine(struct ScriptContext *ctx)
+{
+    const struct HoennSeekerTalk *e = FindSeekerTalk(VarGet(VAR_0x8000));
+
+    gSpecialVar_Result = FALSE;
+    if (e == NULL || !IsVsSeekerEnabled())
+        return;
+    ctx->data[0] = (uintptr_t)e->number;
+    gSpecialVar_Result = TRUE;
+}
+
+// From a phone trainer's talk script, after its rematch check (the trainer is the
+// one trainerbattle just loaded). VAR_RESULT TRUE = their next line is in data[0],
+// with a Pokémon from the team you last beat in STR_VAR_3, as their calls do.
+void HoennSeek_RematchTalk(struct ScriptContext *ctx)
+{
+    u16 trainerId = TRAINER_BATTLE_PARAM.opponentA;
+    const struct HoennSeekerTalk *e = FindSeekerTalk(trainerId);
+    u16 lastBeaten;
+    const struct TrainerMon *party;
+
+    gSpecialVar_Result = FALSE;
+    if (e == NULL || !BeatenARematchTeam(trainerId))
+        return;
+    lastBeaten = GetLastBeatenRematchTrainerId(trainerId);
+    party = GetTrainerPartyFromId(lastBeaten);
+    if (party != NULL)
+        StringCopy(gStringVar3, GetSpeciesName(party[sSeekerTalkTurn % GetTrainerPartySizeFromId(lastBeaten)].species));
+    else
+        StringCopy(gStringVar3, GetSpeciesName(SPECIES_NONE));
+    ctx->data[0] = (uintptr_t)e->talk[sSeekerTalkTurn % e->count];
+    sSeekerTalkTurn++;
+    gSpecialVar_Result = TRUE;
 }
 
 #endif // IS_HNS

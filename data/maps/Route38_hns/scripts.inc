@@ -16,6 +16,7 @@ Route38_EventScript_Chad::
 	trainerbattle_single TRAINER_CHAD_HNS, Route38_Text_SchoolboyChad1Seen, Route38_Text_SchoolboyChad1Beaten, Route38_EventScript_RegisterChad
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route38_EventScript_RematchChad
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route38_Text_SchoolboyChadAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -37,6 +38,7 @@ Route38_EventScript_Dana::
 	goto_if_set FLAG_DANA_HAS_ITEM_HNS, Route38_EventScript_DanaGiveItem
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route38_EventScript_RematchDana
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route38_Text_LassDanaAfter, MSGBOX_AUTOCLOSE
 	end
 

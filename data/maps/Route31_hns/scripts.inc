@@ -12,6 +12,7 @@ Route31_EventScript_Bugcatcher_Wade::
 	goto_if_set FLAG_WADE_HAS_ITEM_HNS, Route31_EventScript_WadeGiveItem
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route31_EventScript_RematchWade
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route31_Text_BugCatcherWade1_After, MSGBOX_AUTOCLOSE
 	end
 
