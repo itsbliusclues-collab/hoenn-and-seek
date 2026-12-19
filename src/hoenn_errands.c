@@ -31,6 +31,8 @@
 #include "constants/weather.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
+#include "constants/moves.h"
+#include "constants/pokeball.h"
 
 #if IS_HNS
 

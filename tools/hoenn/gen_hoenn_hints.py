@@ -49,6 +49,8 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     # kanto_badges_min N, weekday SUNDAY...SATURDAY.
     "item": "HINT_IF_ITEM", "party_type": "HINT_IF_PARTY_TYPE",
     "kanto_badges_min": "HINT_IF_KANTO_BADGES_MIN", "weekday": "HINT_IF_WEEKDAY",
+    "party_type_kinds": "HINT_IF_PARTY_TYPE_KINDS", "party_ball": "HINT_IF_PARTY_BALL",
+    "knows_move": "HINT_IF_KNOWS_MOVE", "dolls_min": "HINT_IF_DOLLS_MIN",
 }
 WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
@@ -110,6 +112,12 @@ def cond_c(cond):
         return "{%s, ITEM_%s, %d}" % (kind, name, qty)
     if key == "party_type":
         return "{%s, TYPE_%s, 0}" % (kind, val)
+    if key == "party_type_kinds":
+        return "{%s, TYPE_%s, %d}" % (kind, val[0], val[1])
+    if key == "party_ball":
+        return "{%s, BALL_%s, 0}" % (kind, val)
+    if key == "knows_move":
+        return "{%s, MOVE_%s, 0}" % (kind, val)
     if key == "weekday":
         if val not in WEEKDAYS:
             sys.exit(f"weekday {val!r} is not one of {WEEKDAYS}")

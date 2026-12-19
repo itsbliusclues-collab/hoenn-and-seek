@@ -37,6 +37,10 @@ enum HoennHintCondType
     HINT_IF_PARTY_TYPE,       // a party Pokémon (not an egg) has type id
     HINT_IF_KANTO_BADGES_MIN, // at least value KANTO badges (FLAG_BADGE09_GET..16)
     HINT_IF_WEEKDAY,          // GetDayOfWeek() == id (HOENN_SUNDAY...)
+    HINT_IF_PARTY_TYPE_KINDS, // at least value different species of type id in the party
+    HINT_IF_PARTY_BALL,       // a party Pokémon (not an egg) was caught in ball id (BALL_X)
+    HINT_IF_KNOWS_MOVE,       // a party Pokémon (not an egg) knows move id
+    HINT_IF_DOLLS_MIN,        // at least value dolls owned (decoration PC, DECORCAT_DOLL)
 };
 
 // HINT_IF_WEATHER's groups (gen_hoenn_hints.py's WEATHER_GROUPS).
