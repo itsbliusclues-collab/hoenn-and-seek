@@ -1,6 +1,6 @@
 # Vs. Seeker instead of rematch calls (feasibility, Dec 17 2026)
 
-Status: **study only, nothing built.** Revised Dec 17 after Aidan's notes: ETHAN or LYRA gives it, it upgrades through rematch wins (trainer reputation), not technology, and trainer calls become news about the caller's own area. Claude Doc: https://claude.ai/artifact/2kn7yyeyQt1tVryeLXjABL (this file is its export).
+Status: **part 1 (the engine) built Dec 18** (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 1"); parts 2–5 not started, and nothing gives the Seeker until part 2. Before that: **study only.** Revised Dec 17 after Aidan's notes: ETHAN or LYRA gives it, it upgrades through rematch wins (trainer reputation), not technology, and trainer calls become news about the caller's own area. Claude Doc: https://claude.ai/artifact/2kn7yyeyQt1tVryeLXjABL (this file is its export).
 
 
 ## Short answer
