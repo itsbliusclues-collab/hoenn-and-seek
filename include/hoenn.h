@@ -94,25 +94,28 @@ u16 Hoenn22LaneBDueCall(void);          // src/hoenn_pangea_lane_b.c (2.2-01)
 u16 HoennStoriesDueCall(void);          // src/hoenn_stories.c (2.3 stories: the end of the event-call chain)
 u16 HoennPangeaHeartGate(void);          // src/hoenn_pangea_lane_a.c (2.2-22): specialvar, the heart's gate is open; STR_VAR_1 = biomes visited
 // 2.2-11, src/hoenn_pangea_lane_a.c: the unlock (bit n = HOENN_PANGEA_COND_n) and the journal's PANGEA tab
-#define HOENN_PANGEA_ROW_COND  0xE0 // journal row ids of the PANGEA tab: the five conditions,
-#define HOENN_PANGEA_ROW_BIOME 0xE8 // then the twelve biomes (entry ids stay below 0xE0)
-#define HOENN_PANGEA_ROW_NIGHT 0xF4 // 2.2-37, TODAY rows: Pangea by night,
-#define HOENN_PANGEA_ROW_SHINY 0xF5 // and where today's shiny is
-#define HOENN_SEEKER_ROW_MORNING 0xF6 // Vs. Seeker part 4, TODAY rows: who trains this morning,
-#define HOENN_SEEKER_ROW_DAY     0xF7 // during the day (and evening),
-#define HOENN_SEEKER_ROW_NIGHT   0xF8 // and tonight (src/hoenn_vs_seeker.c)
-u32 HoennVsSeekerJournalTodayRows(u8 *rows);
+// Row ids are u16, and the journal's entry ids stay below HOENN_JOURNAL_MAX_ENTRIES
+// (src/hoenn_journal.c asserts it). Dec 19: moved up from 0xE0, which capped
+// the journal at 224 entries. Never saved, so they can move freely.
+#define HOENN_PANGEA_ROW_COND  0x8000 // journal row ids of the PANGEA tab: the five conditions,
+#define HOENN_PANGEA_ROW_BIOME 0x8008 // then the twelve biomes
+#define HOENN_PANGEA_ROW_NIGHT 0x8014 // 2.2-37, TODAY rows: Pangea by night,
+#define HOENN_PANGEA_ROW_SHINY 0x8015 // and where today's shiny is
+#define HOENN_SEEKER_ROW_MORNING 0x8016 // Vs. Seeker part 4, TODAY rows: who trains this morning,
+#define HOENN_SEEKER_ROW_DAY     0x8017 // during the day (and evening),
+#define HOENN_SEEKER_ROW_NIGHT   0x8018 // and tonight (src/hoenn_vs_seeker.c)
+u32 HoennVsSeekerJournalTodayRows(u16 *rows);
 const u8 *HoennVsSeekerJournalRowName(u32 row);
 const u8 *HoennVsSeekerJournalRowWhen(u32 row);
 const u8 *HoennVsSeekerJournalRowText(u32 row, u8 *dest);
-u32 HoennPangeaJournalTodayRows(u8 *rows);   // 2.2-37: TODAY's Pangea rows
+u32 HoennPangeaJournalTodayRows(u16 *rows);   // 2.2-37: TODAY's Pangea rows
 s32 HoennPangeaShinyBiomeToday(void);        // 2.2-37, src/hoenn_pangea_stream.c: a visited biome with a shiny out today, or -1
 u32 HoennPangeaUnlockMask(void);
 u16 HoennPangeaUnlockState(void);          // specialvar: conditions met (5 = open)
 void HoennPangeaDebugUnlock(void);         // special (debug menu)
 bool32 HoennPangeaJournalShown(void);
 const u8 *HoennPangeaJournalTabName(void);
-u32 HoennPangeaJournalRows(u8 *rows);
+u32 HoennPangeaJournalRows(u16 *rows);
 bool32 HoennPangeaJournalRowDone(u32 row);
 const u8 *HoennPangeaJournalRowName(u32 row, u8 *dest);
 const u8 *HoennPangeaJournalRowText(u32 row);
@@ -150,7 +153,7 @@ void HoennSeek_RyanLine(struct ScriptContext *ctx);      // callnative
 void HoennJournalHeardCall(u16 call); // an event call rang (HoennTryEventCall)
 // 2.1-06b: the POKéGEAR page's reading of the journal (src/hoenn_journal_page.c).
 enum { HOENN_JOURNAL_NOT_HEARD, HOENN_JOURNAL_HEARD, HOENN_JOURNAL_FOUND };
-u32 HoennJournalPageEntries(u32 page, u8 *entries); // entry ids on a page (TODAY too); returns how many
+u32 HoennJournalPageEntries(u32 page, u16 *entries); // entry ids on a page (TODAY too); returns how many
 u32 HoennJournalEntryCount(void);
 u32 HoennJournalEntryState(u32 entry);
 const u8 *HoennJournalEntryName(u32 entry);  // ??? / its question / its title

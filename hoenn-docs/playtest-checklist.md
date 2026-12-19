@@ -1586,3 +1586,7 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] Their small talk after a rematch includes "Every SATURDAY morning I'm out here training…" (pairs say "we").
 - [ ] ETHAN or LYRA's how-to at GOLDENROD GYM mentions training days and the TODAY page; the journal's VS. SEEKER entry fits its box.
 
+
+## Journal room (Dec 19)
+- [ ] Old save: the journal opens with the same rows heard and found as before this build (no row turns heard by itself), on every tab.
+- [ ] With PANGEA unlocked: its tab and TODAY's two PANGEA rows (by night, today's shiny) look and tick as before.
