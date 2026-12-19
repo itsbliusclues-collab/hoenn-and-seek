@@ -131,9 +131,12 @@ u32 HoennFirstPartyEgg(void)
 {
     u32 i;
 
-    for (i = 0; i < gPlayerPartyCount; i++)
+    // Every slot, as the hint engine's party checks do: gPlayerPartyCount can lag
+    // behind the party (debug parties, a slot freed mid-script).
+    for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE
+         && GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
             return i;
     }
     return PARTY_SIZE;

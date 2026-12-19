@@ -4,7 +4,7 @@
   "this into scripts, flags and a table; src/hoenn_errands.c explains the states.",
   "Each errand: key (ERRAND_<KEY>), giver (errands of one giver are tried in order by",
   "HoennSeek_EventScript_Giver_<GIVER>, which the person's own script calls first), region",
-  "(kanto; picks the flag block), repeat once|daily|weekly, steps N (done over N days, one step",
+  "(kanto or hoenn; picks the flag block), repeat once|daily|weekly, steps N (done over N days, one step",
   "a day: texts.step holds N-1 texts), gate (hint conditions: all must hold or the errand stays",
   "silent), needs (conditions to be ready) or needs_any (a list of condition lists, any one),",
   "take [[ITEM, qty]] (asked for and removed), confirm (YES/NO before), service (a hand-written",
@@ -22,7 +22,8 @@
   "silent), full (BAG full; default below), step (list).",
   "Conditions are npc_hints.json's, plus item ITEM or [ITEM, qty], party_type TYPE,",
   "kanto_badges_min N, weekday SUNDAY..SATURDAY, party_type_kinds [TYPE, N] (N different species),",
-  "party_ball BALL (a party POKéMON caught in it, e.g. SAFARI), knows_move MOVE, dolls_min N (dolls owned)."
+  "party_ball BALL (a party POKéMON caught in it, e.g. SAFARI), knows_move MOVE, dolls_min N (dolls owned), party_egg (an EGG in the party),",
+    "and var conditions: [VAR, value], or [VAR, op, value] with op one of == != < <= > >= (Hoenn part A)."
  ],
  "full": "Oh, your BAG is full. Come back when you've made some room!",
  "errands": [
@@ -1304,7 +1305,7 @@
    ],
    "texts": {
     "wait": "It's WEDNESDAY, so today I'm studying ELECTRIC types! Do you have one with you? I want to see it up close.",
-    "ready": "A ELECTRIC type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use ELECTRIC moves.",
+    "ready": "An ELECTRIC type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use ELECTRIC moves.",
     "thanks": "Here, my notes say these BERRIES soften a super-effective ELECTRIC hit. You keep them!"
    }
   },
@@ -1335,7 +1336,7 @@
    ],
    "texts": {
     "wait": "It's THURSDAY, so today I'm studying ICE types! Do you have one with you? I want to see it up close.",
-    "ready": "A ICE type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use ICE moves.",
+    "ready": "An ICE type! Look at that. Now I know what to watch out for when NORMAN's POKéMON use ICE moves.",
     "thanks": "Here, my notes say these BERRIES soften a super-effective ICE hit. You keep them!"
    }
   },

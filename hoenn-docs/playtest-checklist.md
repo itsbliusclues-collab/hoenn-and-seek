@@ -1618,3 +1618,13 @@ Tested in the emulator: all 16 errands start to finish (26 checks, `errands_kant
 - [ ] CINNABAR's east coast (58,22) after the VIRIDIAN old man's coffee tale: the glitch battle, its name, the STAR PIECE, once a week.
 - [ ] ROUTE 16's SUPER NERD with a FLY user; the BUG CLUB with three different BUG species, then a weekly meeting.
 - [ ] The ten new hint lines mention these until each is done.
+
+## Errands, Hoenn part A: OLDALE to VERDANTURF (Dec 19; `region-content-plan.md`)
+Tested in the emulator: all 17 errands start to finish (31 checks, `errands_hoenn_a_run.py`). Still to try on real play:
+- [ ] OLDALE House 2 after OFFICER JENNY's ZIGZAGOON case: one present a day, on two different days.
+- [ ] PETALBURG House 2 on each weekday with a POKéMON of that day's type (a FIRE type on SUNDAY…), then the COVERT CLOAK after all seven.
+- [ ] Surf to the three marked sea rocks (ROUTES 105, 108, 109) after the PETALBURG traveler asks, and read each from the water; then back to him.
+- [ ] DEWFORD House 1 after opening the SEALED CHAMBER's doors, and again after all three guardians' rooms (REGIROCK DOLL on a desk or mat).
+- [ ] LAVARIDGE: an EGG warmed in the springs hatches within a few steps; only once a day.
+- [ ] VERDANTURF with a GARDEVOIR (or GALLADE) in the party.
+- [ ] The six new hint lines mention these until each is done.

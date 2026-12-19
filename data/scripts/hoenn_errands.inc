@@ -2882,7 +2882,7 @@ HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_wait::
 	.string "It's WEDNESDAY, so today I'm\nstudying ELECTRIC types! Do you\lhave one with you? I want to see\lit up close.$"
 
 HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_ready::
-	.string "A ELECTRIC type! Look at that. Now\nI know what to watch out for when\lNORMAN's POKéMON use\lELECTRIC moves.$"
+	.string "An ELECTRIC type! Look at that.\nNow I know what to watch out for\lwhen NORMAN's POKéMON use\lELECTRIC moves.$"
 
 HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_thanks::
 	.string "Here, my notes say these BERRIES\nsoften a super-effective ELECTRIC\lhit. You keep them!$"
@@ -2891,7 +2891,7 @@ HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_wait::
 	.string "It's THURSDAY, so today I'm\nstudying ICE types! Do you have\lone with you? I want to see it\lup close.$"
 
 HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_ready::
-	.string "A ICE type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use ICE moves.$"
+	.string "An ICE type! Look at that. Now I\nknow what to watch out for when\lNORMAN's POKéMON use ICE moves.$"
 
 HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_thanks::
 	.string "Here, my notes say these BERRIES\nsoften a super-effective ICE hit.\lYou keep them!$"
