@@ -303,6 +303,7 @@ const u8 *HoennJournalEntryText(u32 entry)
     switch (HoennJournalEntryState(entry))
     {
     case HOENN_JOURNAL_FOUND:
+        HoennVsSeekerBufferJournal(); // 2.3: the VS_SEEKER entry's counts ({STR_VAR_1}, {STR_VAR_2})
         return sJournalEntries[entry].foundText;
     case HOENN_JOURNAL_HEARD:
     {

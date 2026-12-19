@@ -326,6 +326,11 @@
      "progress": [
        {"if": [{"var": "VAR_HOENN_JENNY_JOHTO", "min": 16}, {"var": "VAR_HOENN_JENNY_JOHTO", "below": 17}], "text": "Supplies keep vanishing off the ICE PATH overnight. OFFICER JENNY is heading to BLACKTHORN. Find her there."},
        {"if": [{"var": "VAR_HOENN_JENNY_JOHTO", "min": 17}, {"flag": "FLAG_HOENN_SNEASEL_STASH"}], "text": "The ICE PATH thief was a SNEASEL, and you got its stash back. Tell OFFICER JENNY in BLACKTHORN."}]},
+    {"key": "VS_SEEKER", "page": "johto", "hint": "A trainer signal?", "title": "The VS. SEEKER",
+     "rumor": "PROF. ELM's field researcher has a gadget that calls trainers back for a rematch, and was waiting by GOLDENROD GYM.",
+     "found_text": "Rematches won: {STR_VAR_1}. At 10 it charges faster, at 25 more trainers answer, at 50 they come looking for you. Beat every trainer on a route again, and they'll always answer: {STR_VAR_2} so far.",
+     "found": [{"flag": "FLAG_HOENN_SEEKER_GIVEN"}],
+     "heard": {"lines": ["STORY_VS_SEEKER_RUMOR"]}},
     {"key": "JENNY_SQUAD", "page": "kanto", "hint": "A SQUIRTLE gang?", "title": "Case: SQUIRTLES",
      "rumor": "OFFICER JENNY in VERMILION wants to know who's behind the pitfalls and soakings on ROUTE 6.",
      "found_text": "Not ROCKET: the SQUIRTLE SQUAD. The town helped heal one of them, and they've traded pranks for a garden.",

@@ -431,6 +431,7 @@
 #define FLAG_HOENN_HIDE_PORT_SILVER     (HOENN_23_FLAGS_SPARE + 0x00) // his object on the pier (set on every load unless the scene is due)
 #define FLAG_HOENN_SILVER_PORT_MET      (HOENN_23_FLAGS_SPARE + 0x01) // the scene played (MT. MOON's opening line follows it)
 #define HOENN_23_HOENN_VARS_SPARE     (HOENN_23_VARS_SPARE + 0x08)  // 0x7170, 16
+// (its last five, +0x0B..+0x0F, are the Vs. Seeker's: VAR_HOENN_VS_SEEKER_BEATEN_0)
 
 // ---- Line H-1: LITTLEROOT and PETALBURG WOODS
 
@@ -857,6 +858,19 @@
 // "charging" flag, set while the trainers it found want a rematch.
 // include/config/item.h's I_VS_SEEKER_CHARGING is this number.
 #define FLAG_HOENN_VS_SEEKER_CHARGING   (HOENN_23_FLAGS_SPARE + 0x04)
+// Part 2 (Dec 19): ETHAN or LYRA give it outside GOLDENROD GYM, and rematch wins
+// build your reputation (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc).
+#define FLAG_HOENN_HIDE_SEEKER_NEIGHBOR (HOENN_23_FLAGS_SPARE + 0x05) // their GOLDENROD object (set on every load unless the walk-up is due)
+#define FLAG_HOENN_SEEKER_GIVEN         (HOENN_23_FLAGS_SPARE + 0x06) // they gave you the VS. SEEKER
+#define FLAG_HOENN_CALL_SEEKER_NAME     (HOENN_23_FLAGS_SPARE + 0x07) // their call at 10 rematch wins (HOENN_CALL_SEEKER_NAME)
+#define FLAG_HOENN_CALL_SEEKER_HOENN    (HOENN_23_FLAGS_SPARE + 0x08) // BRENDAN's call once you're in HOENN with it (HOENN_CALL_SEEKER_HOENN)
+#define VAR_HOENN_VS_SEEKER_WINS        (HOENN_23_VARS_SPARE + 0x07)  // rematches won (the last shared/Kanto spare var)
+// "Beaten in a rematch at least once", a bit per regular rematch slot (REMATCH_*,
+// 0-75; slots never move). Five vars from the END of the Hoenn stories' spare
+// vars (HOENN_23_HOENN_VARS_SPARE + 0x0B..0x0F, 0x717B-0x717F): the Hoenn
+// thread takes its vars from +0x00 up and must stop at +0x0A.
+#define VAR_HOENN_VS_SEEKER_BEATEN_0    (HOENN_23_VARS_SPARE + 0x08 + 0x0B)
+#define HOENN_VS_SEEKER_BEATEN_VARS     5
 #define VAR_HOENN_TRADE_BONDS_LO        (HOENN_23_VARS_SPARE + 0x03) // 2 bits a slot (slots 0-7): how close you were (HOENN_TRADE_BOND_*)
 #define VAR_HOENN_TRADE_BONDS_HI        (HOENN_23_VARS_SPARE + 0x04) // slots 8-15
 #define VAR_HOENN_TRADE_SPECIES_JASMINE (HOENN_23_VARS_SPARE + 0x05) // what you gave JASMINE for RUSTY (she takes anything)

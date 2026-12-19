@@ -1,0 +1,574 @@
+{
+  "_comment": [
+    "Vs. Seeker part 3 (Dec 19): what the 76 phone trainers say about the VS. SEEKER.",
+    "tools/hoenn/gen_hoenn_seeker_talk.py turns this into src/data/hoenn_seeker_talk.h and",
+    "data/scripts/hoenn_seeker_talk_texts.inc (wrapped like the hint texts, 34 columns).",
+    "Keys are the trainer's first-battle ID (the rematch table's trainerIds[0]); every phone",
+    "trainer needs an entry, and nothing else may have one.",
+    "number: said once, right after 'Registered … in the POKéGEAR', if you hold the VS. SEEKER",
+    "  then (one box). Without it nothing changes: the phone still arms their rematches.",
+    "talk: their old phone small talk, said in person once you've beaten one of their rematch",
+    "  teams. Each talk shows the next line; the trainer's own after-rematch line is added at",
+    "  the end of the list by the generator. A line is a string (one box) or a list of boxes.",
+    "  {STR_VAR_3} is a Pokémon from the team you last beat, as in their calls. Two speakers:",
+    "  start each box with 'NAME: ' (it becomes the name card)."
+  ],
+  "TRAINER_JOEY_HNS": {
+    "number": "Got a VS. SEEKER? Ping me when you're back on ROUTE 30. I'll be ready!",
+    "talk": [
+      ["How are your POKéMON doing?", "My {STR_VAR_3}'s raring to go, just like always.", "It's the only one I have. I'm going to become a great trainer with it!"],
+      ["My {STR_VAR_3}'s looking sharper than before!", "I doubt there's a POKéMON as cool as this guy in your party!"]
+    ]
+  },
+  "TRAINER_WADE_HNS": {
+    "number": "You carry a VS. SEEKER? Ping me on ROUTE 31 sometime. I might have BERRIES for you, too!",
+    "talk": [
+      ["My POKéMON have too much energy to burn. It gets to be a problem.", "Of all my POKéMON, {STR_VAR_3} is the hardest to handle.", "Working with it is exhausting."],
+      ["Isn't it nice out? Are your POKéMON growing?", "Mine are growing a bit too quickly for me. It's overwhelming!", "{STR_VAR_3}'s growing especially quickly. I think it'll get tough."],
+      ["Oh yeah, we KO'd a wild {STR_VAR_3} with one hit a while back.", "It went down so easily, I felt a little sorry for the poor thing."]
+    ]
+  },
+  "TRAINER_RALPH_HNS": {
+    "number": "A VS. SEEKER, huh? Ping me when you're fishing ROUTE 32 again.",
+    "talk": [
+      ["How's the fishing? Are you taking good care of your POKéMON?", "You have to be good to your partners!"],
+      ["I've been spending more time with my {STR_VAR_3} than I have with my kids.", "That's a bit sad, actually."],
+      ["Listen to this! I just beat a wild {STR_VAR_3}.", "I told my kid, but he scoffed that he could do the same thing easily.", "Boy, has he gotten cocky…"]
+    ]
+  },
+  "TRAINER_LIZ_HNS": {
+    "number": "Oh, you have a VS. SEEKER! Ping me on ROUTE 32. I'll hang up on whoever I'm talking to!",
+    "talk": [
+      ["So anyway, how are your POKéMON?", "Me, I take my {STR_VAR_3} to the POKéMON CENTER in VIOLET every day, so it's doing just fantastic!", "I'm friends with the receptionist!"],
+      ["You have to hear this. My {STR_VAR_3} is so adorable!", "It always wants to nuzzle me!"],
+      ["Listen, listen! Don't you think FALKNER of VIOLET GYM is cool and handsome?", "But they say his dad, who's out training on the road, is even cooler than FALKNER.", "I wish I could meet him!"]
+    ]
+  },
+  "TRAINER_ANTHONY_HNS": {
+    "number": "A VS. SEEKER? Ping me on ROUTE 33. My POKéMON and I will come running!",
+    "talk": [
+      ["Are your POKéMON as feisty as ever?", "My {STR_VAR_3} and me, we have energy to burn.", "We hike up mountains every day to work it all out."],
+      ["The other day, I was watching my {STR_VAR_3} eat some BERRIES.", "It looked like it was enjoying its meal, so I decided to try some.", "I'm not sure if people should eat that stuff, but it was delicious!"],
+      ["Lately, I've been running across wild {STR_VAR_3} quite often.", "They're easily taken care of."]
+    ]
+  },
+  "TRAINER_TODD_HNS": {
+    "number": "You've got a VS. SEEKER? Ping me on ROUTE 34 and we'll go again!",
+    "talk": [
+      ["How do you raise your POKéMON?", "I do all sorts of things, like leaving them at the DAY-CARE and toughening them up with items."],
+      ["My {STR_VAR_3} is looking more and more like me.", "It's getting cuter!"],
+      ["And, you know? Now we can KO {STR_VAR_3} easily.", "I should challenge the GOLDENROD GYM."]
+    ]
+  },
+  "TRAINER_GINA_HNS": {
+    "number": "Is that a VS. SEEKER? Ping me on ROUTE 34. I'll be training!",
+    "talk": [
+      ["Are your POKéMON still tough?", "I train every day with {STR_VAR_3}."],
+      "My {STR_VAR_3} and I are getting more in sync with each other.",
+      ["We battled a wild {STR_VAR_3} and managed to drop it in a close match.", "We're getting into the groove!"]
+    ]
+  },
+  "TRAINER_IRWIN_HNS": {
+    "number": "You have a VS. SEEKER?! Ping me on ROUTE 35! I'll answer faster than anyone!",
+    "talk": [
+      ["I saw the most amazing battle the other day!", "I wish I could battle like that.", "Oh wait, I can! I just need someone to battle!"],
+      ["Hehe, I knew you'd come by!", "I think we can be good friends!"],
+      ["Hearing about your escapades rocks my soul!", "It sure does!"]
+    ]
+  },
+  "TRAINER_ARNIE_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 35 and I'll show you how my bugs have grown!",
+    "talk": [
+      "I bet your POKéMON are a lot stronger than before.",
+      ["I'm always with my {STR_VAR_3}!", "It's so cute! I just love it!"],
+      ["Changing the topic here, I saw a wild {STR_VAR_3} for the first time.", "It was easy to beat, actually."]
+    ]
+  },
+  "TRAINER_ALAN_HNS": {
+    "number": "Is that a VS. SEEKER? Ping me on ROUTE 36. I sometimes find stones, you know!",
+    "talk": [
+      ["Are you raising your POKéMON properly?", "I read in a book that you should raise any POKéMON you catch with love and care."],
+      "My {STR_VAR_3}'s getting stronger, exactly as I calculated!",
+      ["By the way, we knocked out a wild {STR_VAR_3} just the other day.", "Studying up in advance worked!"]
+    ]
+  },
+  "TRAINER_DANA_HNS": {
+    "number": "You have a VS. SEEKER! Ping me on ROUTE 38. Maybe I'll have a present for you!",
+    "talk": [
+      ["My {STR_VAR_3} is so full of energy, it's a little scary.", "How are your POKéMON doing?"],
+      ["My {STR_VAR_3} is getting prettier!", "I've been taking photos galore!"],
+      ["It took only an instant to KO a wild {STR_VAR_3}.", "It must be because of the battling tips you gave me last time."]
+    ]
+  },
+  "TRAINER_CHAD_HNS": {
+    "number": "A VS. SEEKER? Fascinating. Ping me on ROUTE 38. I'll record our results.",
+    "talk": [
+      ["How are your POKéMON doing?", "You know PROF. OAK, so of course your POKéMON are fine!", "Mine are doing well too. But then, I am trying to become a POKéMON professor."],
+      ["I recently began observing wild {STR_VAR_3}.", "I've been learning all sorts of new things through my observations.", "I wish I could become a POKéMON researcher like PROF. OAK soon."],
+      "I'm going to study hard so PROF. OAK will make me his assistant!"
+    ]
+  },
+  "TRAINER_DEREK_HNS": {
+    "number": "You've got a VS. SEEKER! Ping me on ROUTE 39. If I find a NUGGET, it's yours!",
+    "talk": [
+      ["You have to hear this! My lovable {STR_VAR_3} looked at me and grinned!", "It must be because our hearts beat together as one!"],
+      ["Listen to this. My {STR_VAR_3} grins happily when I pinch its cheek.", "But it never grins for anyone else. I must be special."],
+      ["How is your PIKACHU doing?", "Let's get together and brag about our PIKACHU!"]
+    ]
+  },
+  "TRAINER_TULLY_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 42. Sometimes I reel in more than POKéMON!",
+    "talk": [
+      ["How's your trip coming along?", "I can't complain about my fishing!"],
+      ["My {STR_VAR_3} has grown again.", "It was only about so big when I caught it, but now it's way bigger."],
+      ["Oh yeah, I KO'd a wild {STR_VAR_3}.", "It was huge! Bigger than I can stretch my arms, I swear!"]
+    ]
+  },
+  "TRAINER_BRENT_HNS": {
+    "number": "Heh, a VS. SEEKER. Ping me on ROUTE 43, and maybe I'll show you something rare.",
+    "talk": [
+      ["Oh yeah, I saw you coming out of a POKéMON CENTER the other day.", "You heal your POKéMON regularly, don't you? I'm impressed.", "Heh, my {STR_VAR_3} is so tough, it hardly ever needs one, heheh!"],
+      ["Oh yeah, I got an extremely rare POKéMON in a trade a while back.", "Do you want to know what it is?", "Hehe, I'm keeping it a secret!"],
+      ["Did you know…? BILL's originally from GOLDENROD.", "Evidently, BILL isn't very good at battling."]
+    ]
+  },
+  "TRAINER_TIFFANY_HNS": {
+    "number": "Ooh, a VS. SEEKER! Ping me on ROUTE 43. My CLEFAIRY wants to see you again!",
+    "talk": [
+      ["Are your POKéMON doing well?", "I hope you take them to a POKéMON CENTER every day. Don't push them too hard.", "My {STR_VAR_3} is cute and lively because I take it to a POKéMON CENTER every day."],
+      ["My {STR_VAR_3}'s adorable, don't you think so?", "I always sleep with it. It's so fluffy and warm!"],
+      ["Oh, and we had to battle a wild {STR_VAR_3} a while ago…", "My CLEFAIRY came close to fainting!", "Isn't that awful? I hate those nasty {STR_VAR_3}!"]
+    ]
+  },
+  "TRAINER_VANCE_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 44. My birds and I will swoop right over!",
+    "talk": [
+      ["Are you and your POKéMON fine?", "My {STR_VAR_3} looks like it will get tough enough to face the legendary bird POKéMON!"],
+      ["My {STR_VAR_3}'s become tougher.", "We've achieved liftoff!"],
+      ["We can easily beat wild {STR_VAR_3} now!", "…Huh? You too? Isn't that great?"]
+    ]
+  },
+  "TRAINER_WILTON_HNS": {
+    "number": "You have a VS. SEEKER? Ping me on ROUTE 44. I might have a catch to share.",
+    "talk": [
+      ["Have your POKéMON grown any?", "My {STR_VAR_3} has grown quite a bit."],
+      ["My {STR_VAR_3}'s grown impressive!", "My fishing skills have improved too!"],
+      ["We beat a wild {STR_VAR_3}…", "You know, I have more fun fishing than beating wild POKéMON."]
+    ]
+  },
+  "TRAINER_KENJI_HNS": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 45. I may have a PP UP for a worthy rival!",
+    "talk": [
+      "Beautiful weather, hey?",
+      ["Are you still on your journey?", "I remain dedicated to my training.", "Oooooaaarrrgh!"],
+      ["I'm in training now.", "I apologize, but come back another time.", "Oooooaaarrrgh!"]
+    ]
+  },
+  "TRAINER_PARRY_HNS": {
+    "number": "A VS. SEEKER! Hahah! Ping me on ROUTE 45 and I'll come charging!",
+    "talk": [
+      ["Are your POKéMON looking good?", "My {STR_VAR_3} and me, we're looking mighty dandy! Hahahah!"],
+      "Nothing can match my {STR_VAR_3} now.",
+      ["Yeah, we KO'd a wild {STR_VAR_3}!", "That was okay, but I wanted to catch it…"]
+    ]
+  },
+  "TRAINER_ERIN_HNS": {
+    "number": "You have a VS. SEEKER? Ping me on ROUTE 46 so I can show you how we've grown!",
+    "talk": [
+      ["Are you raising your POKéMON?", "My {STR_VAR_3} is looking good!"],
+      "My {STR_VAR_3} is much stronger than before!",
+      ["And, and… I just battled and beat a wild {STR_VAR_3}!", "I've raised my POKéMON properly!"]
+    ]
+  },
+  "TRAINER_JACK_HNS": {
+    "number": "A VS. SEEKER? Ping me at the NATIONAL PARK. I'll have new tips by then!",
+    "talk": [
+      ["How are your POKéMON doing?", "My {STR_VAR_3} is so curious, it's a problem.", "Maybe it's like me…"],
+      ["My {STR_VAR_3}'s intelligence keeps rising.", "It might be smarter than yours!"],
+      ["Did you know? When it's raining, THUNDER is sure to strike.", "My friend heard some great tips. When he tells me, I'll tell you!"]
+    ]
+  },
+  "TRAINER_BEVERLY_HNS": {
+    "number": "Oh, a VS. SEEKER! Ping me at the NATIONAL PARK, dear. I might have a NUGGET for you.",
+    "talk": [
+      ["Keeping your POKéMON happy?", "My {STR_VAR_3} is healthy. It eats a lot every day."],
+      "I fancied up my {STR_VAR_3} and made it even cuter than before!",
+      ["Are your POKéMON in prime form?", "Let's chat about POKéMON again sometime."]
+    ]
+  },
+  "TRAINER_HUEY_HNS": {
+    "number": "A VS. SEEKER, eh? Ping me at the LIGHTHOUSE. I'll be waiting, mate!",
+    "talk": [
+      "How's it going? Keeping your sea legs?",
+      ["We have to battle again sometime.", "You can bet I'm going to keep challenging you till I win."]
+    ]
+  },
+  "TRAINER_GAVEN_HNS": {
+    "number": "You use a VS. SEEKER? Ping me on ROUTE 26. I'll always answer you.",
+    "talk": [
+      ["How are your POKéMON doing?", "My {STR_VAR_3}'s doing as great as ever.", "Let's keep at it and become POKéMON CHAMPIONS!"],
+      ["My {STR_VAR_3} might be greater than I imagined.", "I doubt I'll see a POKéMON that's better than mine."],
+      "I obsess over how to beat you."
+    ]
+  },
+  "TRAINER_BETH_HNS": {
+    "number": "A VS. SEEKER. Smart. Ping me on ROUTE 26 when you want a real battle.",
+    "talk": [
+      ["Are you the kind of person who goes to POKéMON CENTERS often?", "I go every day. Watching out for your POKéMON's health is a basic part of being a trainer."],
+      ["Do you remember my sweet {STR_VAR_3}? It runs very fast.", "It's exhilarating to ride on its back when it really gets going."],
+      "Let's battle again sometime!"
+    ]
+  },
+  "TRAINER_JOSE_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 27. My FARFETCH'D finds the best things!",
+    "talk": [
+      ["Are your POKéMON still cooking?", "My {STR_VAR_3} has too much energy.", "Once it takes off, it won't come back for a while."],
+      ["Hey listen, my FARFETCH'D's stick has this really delicious aroma.", "That aroma gets my appetite going!"],
+      ["A while ago, my FARFETCH'D KO'd a wild {STR_VAR_3}.", "You should have seen FARFETCH'D wield that stick.", "Amazing stuff!"]
+    ]
+  },
+  "TRAINER_REENA_HNS": {
+    "number": "A VS. SEEKER? Fine. Ping me on ROUTE 27, and I'll prove that loss was a fluke.",
+    "talk": [
+      ["How are your POKéMON doing? What? Great? I see…", "What? My POKéMON?", "Of course they're doing great! What kind of a question is that?"],
+      ["Listen, dear… Do you recall my {STR_VAR_3}?", "Yes, exactly. That lovely {STR_VAR_3}.", "Wouldn't you agree it's a perfect match for me?"],
+      ["Don't be too proud just because you happened to beat me…", "It was a fluke!"]
+    ]
+  },
+  "TRAINER_ALEX_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 13. My regal POKéMON will grant you an audience.",
+    "talk": [
+      ["My regal POKéMON grow sharper by the day.", "{STR_VAR_3} is getting really tough!"],
+      ["I heard other regions have kings and queens.", "Why doesn't KANTO have any royalty?"]
+    ]
+  },
+  "TRAINER_RILEY_HNS": {
+    "number": "Got a VS. SEEKER? Ping me on CYCLING ROAD. I'll be there in a flash.",
+    "talk": [
+      ["CYCLING ROAD is the best. Nothing beats the wind in your face.", "{STR_VAR_3} loves the speed too!"],
+      ["You JOHTO kids aren't bad. Maybe I misjudged you.", "Don't let it go to your head though!"]
+    ]
+  },
+  "TRAINER_TREVOR_HNS": {
+    "number": "You have a VS. SEEKER? Ping me on ROUTE 14. I'll juggle up a new trick!",
+    "talk": [
+      ["Did you know POKéMON get friendlier when you train in memorable places?", "{STR_VAR_3} seems to like it here."],
+      "Some POKéMON moves are stronger when your POKéMON feels more friendly toward you!"
+    ]
+  },
+  "TRAINER_KYLE_HNS": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 12. And remember the name: KYLE!",
+    "talk": [
+      ["Who are you again?!", "…Oh, right. Well, I'm KYLE. Don't forget!"],
+      ["Do you remember? The secrets of fishing?", "Patience, and a good rod."]
+    ]
+  },
+  "TRAINER_CARTER_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 14, and I'll show off my newest starter!",
+    "talk": [
+      ["I've been collecting rare starter POKéMON.", "My {STR_VAR_3} is my newest pride and joy!"],
+      ["Did you know there are starter POKéMON from many different regions?", "I want to collect them all!"]
+    ]
+  },
+  "TRAINER_HILLARY_HNS": {
+    "number": "A VS. SEEKER? Ping me on ROUTE 15. Class is always in session.",
+    "talk": [
+      "Why aren't you in school?",
+      "Are you playing games instead of doing homework?"
+    ]
+  },
+  "TRAINER_ROB_HNS": {
+    "number": "Whoa, a VS. SEEKER! Ping me on ROUTE 2 and I'll show you my new bugs!",
+    "talk": [
+      "VIRIDIAN FOREST is full of cool bugs!",
+      "I saw a BUG-type GYM LEADER in VIRIDIAN FOREST!"
+    ]
+  },
+  "TRAINER_NICOLE_HNS": {
+    "number": "You have a VS. SEEKER? Ping me on ROUTE 20. I'll swim right over!",
+    "talk": [
+      ["The waves are great today! My POKéMON love swimming in the open sea.", "{STR_VAR_3} is getting so fast!"],
+      "Swimming with POKéMON is the best exercise."
+    ]
+  },
+  "TRAINER_BILLY_HNS": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 15 after class. Or during, honestly.",
+    "talk": [
+      ["I've been studying battle strategies in class.", "{STR_VAR_3} and I have been practicing them!"],
+      ["Tests are coming up, but I'd rather be battling.", "Book smarts aren't everything, right?"]
+    ]
+  },
+  "TRAINER_KENNY_HNS": {
+    "number": "A VS. SEEKER? Ping me on ROUTE 13. I'll tell you about the old seas!",
+    "talk": [
+      "Were all mountains really shaped by oceans and rivers?",
+      ["I visited the PEWTER MUSEUM!", "Did you know the entire KANTO region was once under water?"]
+    ]
+  },
+  "TRAINER_JOEL_HNS": {
+    "number": "Got a VS. SEEKER? Cool. Ping me on CYCLING ROAD for a cool rematch.",
+    "talk": [
+      ["I've been working on looking cool in battle.", "{STR_VAR_3} has some flashy new moves!"],
+      ["There was an accident on CYCLING ROAD.", "Being safe is the coolest thing you can be."]
+    ]
+  },
+  "TRAINER_CHARLES_HNS": {
+    "number": "A VS. SEEKER, kid? Ping me on CYCLING ROAD. Highway stars always answer.",
+    "talk": [
+      ["I was something of a heartbreaker in UNOVA.", "Now I'm a highway star!"],
+      ["CYCLING ROAD at night is something else.", "The streetlights and the wind… it's freedom!"]
+    ]
+  },
+  "TRAINER_AMY_AND_LIV_1": {
+    "number": "AMY: You have a VS. SEEKER! Ping us on ROUTE 103 and we'll battle together again!",
+    "talk": [
+      ["AMY: Our {STR_VAR_3} did a double flip!", "LIV: We've been practicing it all week!"],
+      ["LIV: We're training together every day!", "AMY: Together is the best way!"]
+    ]
+  },
+  "TRAINER_ANNA_AND_MEG_1": {
+    "number": "ANNA: A VS. SEEKER! Ping us on ROUTE 117. MEG would love another battle.",
+    "talk": [
+      ["ANNA: MEG has been training so hard!", "MEG: My {STR_VAR_3} too!"],
+      "MEG: ANNA says I'm getting good!"
+    ]
+  },
+  "TRAINER_BERNIE_1": {
+    "number": "A VS. SEEKER? Ping me on ROUTE 114, and my fire will be blazing!",
+    "talk": [
+      "My {STR_VAR_3}'s fire burns hotter than ever!",
+      "It's hot on ROUTE 114 today. Just perfect for training!"
+    ]
+  },
+  "TRAINER_BROOKE_1": {
+    "number": "You carry a VS. SEEKER. Good. Ping me on ROUTE 111 when you want a test.",
+    "talk": [
+      ["The desert wind on ROUTE 111 is great for stamina training.", "My {STR_VAR_3} barely blinks at sand now."],
+      ["I've been studying the JOHTO CHAMPION's style. Yours.", "It's educational."]
+    ]
+  },
+  "TRAINER_CALVIN_1": {
+    "number": "You've got a VS. SEEKER! Ping me on ROUTE 102 after school!",
+    "talk": [
+      ["My {STR_VAR_3} beat everyone on ROUTE 102!", "Except you."],
+      "I've been training every day after school!"
+    ]
+  },
+  "TRAINER_CATHERINE_1": {
+    "number": "A VS. SEEKER! A must-have, too. Ping me on ROUTE 119 anytime.",
+    "talk": [
+      "I helped a lost {STR_VAR_3} on ROUTE 119 today.",
+      "The rain on ROUTE 119 makes us tougher."
+    ]
+  },
+  "TRAINER_CRISTIN_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 121. I don't plan on losing twice.",
+    "talk": [
+      ["I'm reviewing our last battle.", "My {STR_VAR_3} keeps asking for a rematch."],
+      "Training on ROUTE 121 is going well."
+    ]
+  },
+  "TRAINER_CYNDY_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 115 and we'll spar again!",
+    "talk": [
+      "My {STR_VAR_3} and I sparred all morning!",
+      "I'm getting stronger every day!"
+    ]
+  },
+  "TRAINER_DIANA_1": {
+    "number": "Ooh, a VS. SEEKER! Ping me on JAGGED PASS. Bring sandwiches!",
+    "talk": [
+      ["I had a picnic on JAGGED PASS!", "My {STR_VAR_3} ate all the sandwiches."],
+      "The view from up here is amazing!"
+    ]
+  },
+  "TRAINER_DYLAN_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 117 between runs!",
+    "talk": [
+      ["Just finished a run with my {STR_VAR_3}.", "Personal best!"],
+      "Cross-training is the secret. Battling too!"
+    ]
+  },
+  "TRAINER_ETHAN_1": {
+    "number": "Hey, a VS. SEEKER! Ping me on JAGGED PASS once I'm used to the bumps!",
+    "talk": [
+      ["I camped on JAGGED PASS last night.", "My {STR_VAR_3} kept me warm."],
+      "The ash makes great campfire stories."
+    ]
+  },
+  "TRAINER_FERNANDO_1": {
+    "number": "A VS. SEEKER?! Ping me on ROUTE 123 and I'll play you my new song!",
+    "talk": [
+      ["I wrote a new song about my {STR_VAR_3}.", "It's a power ballad!"],
+      "The acoustics on ROUTE 123 are amazing."
+    ]
+  },
+  "TRAINER_HALEY_1": {
+    "number": "You have a VS. SEEKER… Should I answer it? Okay, sure. Ping me on ROUTE 104!",
+    "talk": [
+      "My {STR_VAR_3} is so cute and so strong now!",
+      "I'm training on ROUTE 104 every day!"
+    ]
+  },
+  "TRAINER_ISAAC_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 117. My new team will be ready.",
+    "talk": [
+      ["My {STR_VAR_3} is in perfect condition.", "Breeding is an art."],
+      "I raised a new team. They're impressive."
+    ]
+  },
+  "TRAINER_ISAIAH_1": {
+    "number": "A VS. SEEKER? Ping me on ROUTE 128. I'll swim over between laps.",
+    "talk": [
+      ["Swam ten laps of ROUTE 128 today.", "My {STR_VAR_3} kept pace."],
+      "Run, swim, battle. Repeat."
+    ]
+  },
+  "TRAINER_JACKSON_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 119. A ranger's always on duty.",
+    "talk": [
+      "I patrolled ROUTE 119 all day with my {STR_VAR_3}.",
+      "A ranger never stops training."
+    ]
+  },
+  "TRAINER_JESSICA_1": {
+    "number": "Oh, a VS. SEEKER! How elegant. Ping me on ROUTE 121.",
+    "talk": [
+      ["My {STR_VAR_3} got the prettiest new coat.", "Isn't that wonderful?"],
+      "Beauty takes effort, you know. So does battling."
+    ]
+  },
+  "TRAINER_JOHN_AND_JAY_1": {
+    "number": "JOHN: A VS. SEEKER! Ping us at METEOR FALLS, and we'll battle you again.",
+    "talk": [
+      ["JOHN: JAY and I hiked METEOR FALLS again today.", "JAY: Our {STR_VAR_3} did all the climbing!"],
+      ["JAY: JOHN says we're too old to battle.", "JOHN: I said no such thing!"]
+    ]
+  },
+  "TRAINER_KAREN_1": {
+    "number": "A VS. SEEKER! I have a POKéGEAR, too! Ping me on ROUTE 116!",
+    "talk": [
+      ["We learned about type matchups in class today!", "I already knew them all."],
+      "My {STR_VAR_3} got a perfect score on its training!"
+    ]
+  },
+  "TRAINER_KIRA_AND_DAN_1": {
+    "number": "KIRA: A VS. SEEKER! Ping us here on the ship, and we'll battle you again!",
+    "talk": [
+      ["KIRA: DAN and I explored the old ship again.", "DAN: Our {STR_VAR_3} found a key!"],
+      ["DAN: KIRA wants a rematch.", "KIRA: You do too!"]
+    ]
+  },
+  "TRAINER_KOJI_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 127. I'll be punching waves!",
+    "talk": [
+      ["I train by punching waves on ROUTE 127.", "My {STR_VAR_3} laughs at me."],
+      "The sea makes my legs strong. Hah!"
+    ]
+  },
+  "TRAINER_LAO_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 113… if you can find me in the ash!",
+    "talk": [
+      ["I hid in the ash on ROUTE 113 all day!", "Nobody found me!"],
+      "My {STR_VAR_3} is getting sneakier!"
+    ]
+  },
+  "TRAINER_LILA_AND_ROY_1": {
+    "number": "LILA: A VS. SEEKER! Ping us on ROUTE 124, and we'll race right over!",
+    "talk": [
+      ["LILA: ROY keeps racing my {STR_VAR_3} across the water.", "He never wins!"],
+      ["ROY: LILA says I'm slow.", "Our team's getting faster, though!"]
+    ]
+  },
+  "TRAINER_LOLA_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 109. I'll swim back from the buoys!",
+    "talk": [
+      ["I swam all the way out past the buoys today!", "My {STR_VAR_3} helped!"],
+      ["My big sister says I'm a real trainer now.", "Isn't that cool?"]
+    ]
+  },
+  "TRAINER_MADELINE_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 113, under my parasol.",
+    "talk": [
+      ["The ash on ROUTE 113 ruins my parasol.", "But my {STR_VAR_3} doesn't mind!"],
+      "A lady always trains with grace."
+    ]
+  },
+  "TRAINER_NICOLAS_1": {
+    "number": "A VS. SEEKER. Ping me at METEOR FALLS. My dragons will answer.",
+    "talk": [
+      "My {STR_VAR_3} roared so loud the falls shook.",
+      "Dragons respect strength. I respect you."
+    ]
+  },
+  "TRAINER_NOB_1": {
+    "number": "OSU! A VS. SEEKER! Ping me on ROUTE 115 and I'll come running!",
+    "talk": [
+      "OSU! My {STR_VAR_3} and I ran up and down ROUTE 115 a hundred times!",
+      ["I broke ten boards with one chop today!", "OSU!"]
+    ]
+  },
+  "TRAINER_ROBERT_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 120. I'll fly right back!",
+    "talk": [
+      "My {STR_VAR_3} flew all the way to FORTREE and back!",
+      "The winds on ROUTE 120 are perfect today."
+    ]
+  },
+  "TRAINER_ROSE_1": {
+    "number": "Sniff… A VS. SEEKER! Ping me on ROUTE 118 when the flowers bloom!",
+    "talk": [
+      ["My {STR_VAR_3} loves the smell of the flowers here.", "HOENN's flowers agree with it."],
+      ["The flowers on ROUTE 118 are blooming.", "I've been training while I pick them."]
+    ]
+  },
+  "TRAINER_SAWYER_1": {
+    "number": "A VS. SEEKER! Ping me on MT. CHIMNEY, little fireball!",
+    "talk": [
+      "My {STR_VAR_3} dug up a shiny rock on MT. CHIMNEY!",
+      "The volcano's quiet. Good for training."
+    ]
+  },
+  "TRAINER_SHELBY_1": {
+    "number": "A VS. SEEKER, dear? Ping me on MT. CHIMNEY. I'm never far from the springs.",
+    "talk": [
+      "The hot springs did wonders for my {STR_VAR_3}.",
+      "Old age is no excuse to stop training."
+    ]
+  },
+  "TRAINER_TIMOTHY_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 115. Discipline answers every call.",
+    "talk": [
+      "My {STR_VAR_3} has reached a new level of discipline.",
+      "Mastery takes years. I have them."
+    ]
+  },
+  "TRAINER_TRENT_1": {
+    "number": "A VS. SEEKER! Ping me on ROUTE 112. I'll come down the mountain for it!",
+    "talk": [
+      ["I climbed ROUTE 112 twice today.", "My {STR_VAR_3} carried the pack!"],
+      "Mountains make you strong, hah!"
+    ]
+  },
+  "TRAINER_VALERIE_1": {
+    "number": "…A VS. SEEKER. Ping me on MT. PYRE. The spirits will tell me you're coming.",
+    "talk": [
+      ["The spirits on MT. PYRE say hello.", "My {STR_VAR_3} says hello too."],
+      ["I dreamed of our battle. You lost, in my dream.", "Hehehe…"]
+    ]
+  },
+  "TRAINER_WALTER_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 121. A gentleman always returns a challenge.",
+    "talk": [
+      "My {STR_VAR_3} enjoyed a fine stroll today.",
+      "A gentleman always returns a challenge."
+    ]
+  },
+  "TRAINER_WILTON_1": {
+    "number": "A VS. SEEKER. Ping me on ROUTE 111. Not for much longer will I lose.",
+    "talk": [
+      ["I've rebuilt my strategy around {STR_VAR_3}.", "You'll see."],
+      "I keep losing to you in my head. Not for much longer."
+    ]
+  }
+}

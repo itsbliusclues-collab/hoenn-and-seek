@@ -72,10 +72,12 @@ HoennSeek_EventScript_BirchAfterBM::
 	end
 
 @ Wally visits the lab, then leaves (FLAG_HOENN_HIDE_LAB_WALLY). He waits at the
-@ end of Victory Road (part 14).
+@ end of Victory Road (part 14). Once you've beaten him there he trains at the lab
+@ and rematches you on the spot (2.3, Vs. Seeker part 2: hoenn_vs_seeker.inc).
 HoennSeek_EventScript_LabWally::
 	lock
 	faceplayer
+	goto_if_defeated TRAINER_WALLY_VR_2, HoennSeek_EventScript_LabWallyRematch @ 2.3: back for good, hoenn_vs_seeker.inc
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_LabWallyLate
 	msgbox HoennSeek_Text_LabWally, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_LabWallyLeave

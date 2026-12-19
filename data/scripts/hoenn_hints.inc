@@ -1697,6 +1697,18 @@ HoennSeek_Text_Hint_LineStorySilverTotodile::
 HoennSeek_Text_Hint_LineStorySilverChikorita::
 	.string "Hmph. There's a wild CHIKORITA in\na meadow off ROUTE 46.\pFollow the sweet smell by day.\nMine will never lose to it.$"
 
+HoennSeek_Text_Hint_LineStorySilverSeeker::
+	.string "SILVER: A VS. SEEKER? Tch.\pI don't need a gadget to find\nsomeone worth beating.$"
+
+HoennSeek_Text_Hint_LineStoryVsSeekerRumor::
+	.string "PROF. ELM's young field researcher\nwas in here, asking\labout trainers.\pSomething about a gadget that\ncalls trainers back for a rematch.\lThey're waiting by the GYM\lfor someone.$"
+
+HoennSeek_Text_Hint_LineStoryVsSeekerSignal::
+	.string "Trainers answer each other's VS.\nSEEKER signals all the time now.\pThe ones who lost to you are\nalways the first to answer. They\lwant another shot!$"
+
+HoennSeek_Text_Hint_LineStoryVsSeekerFame::
+	.string "Every trainer around here talks\nabout someone who beats them, then\lcomes back and beats them again.\pThat's you, isn't it, {PLAYER}?\nThey all keep their eyes open for\lyour signal now.$"
+
 HoennSeek_Text_Hint_LineStoryMomChikorita::
 	.string "PROF. ELM dropped by today.\pHe says CHIKORITA families\nsunbathe in a meadow off ROUTE 46.\pHe thought you'd like to see them,\nsince yours started it all!$"
 

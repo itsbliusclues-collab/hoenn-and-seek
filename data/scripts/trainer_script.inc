@@ -8,6 +8,9 @@ Std_RegisteredInMatchCall::
 	waitfanfare
 	closemessage
 	delay 30
+#if IS_HNS
+	call HoennSeek_EventScript_SeekerNumberLine @ Hoenn & Seek: Vs. Seeker part 3
+#endif
 	return
 
 EventScript_TryGetTrainerScript::

@@ -16,6 +16,7 @@ Route26_EventScript_Gaven::
 	trainerbattle_single TRAINER_GAVEN_HNS, Route26_Text_CooltrainermGavenSeen, Route26_Text_CooltrainermGavenBeaten, Route26_EventScript_RegisterGaven
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route26_EventScript_RematchGaven
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route26_Text_CooltrainermGavenAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -41,6 +42,7 @@ Route26_EventScript_Beth::
 	trainerbattle_single TRAINER_BETH_HNS, Route26_Text_CooltrainerfBethSeen, Route26_Text_CooltrainerfBethBeaten, Route26_EventScript_RegisterBeth
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route26_EventScript_RematchBeth
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route26_Text_CooltrainerfBethAfter, MSGBOX_AUTOCLOSE
 	end
 

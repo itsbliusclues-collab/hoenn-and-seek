@@ -437,6 +437,7 @@ def main():
             lines.append(f"\ttrainerbattle_single {t}, {intro}, {defeat}, {label}_Register")
         lines += ["\tspecialvar VAR_RESULT, ShouldTryRematchBattle",
                   f"\tgoto_if_eq VAR_RESULT, TRUE, {label}_Rematch",
+                  "\tcall HoennSeek_EventScript_RematchTalk",  # Vs. Seeker part 3: small talk after a rematch
                   f"\tmsgbox {after}, MSGBOX_AUTOCLOSE", "\tend", "",
                   f"{label}_Register::", "\tspecial PlayerFaceTrainerAfterBattle", "\twaitmovement 0",
                   f"\tmsgbox {gear_text(regtext)}, MSGBOX_DEFAULT", f"\tregister_matchcall {t}", "\trelease", "\tend", "",

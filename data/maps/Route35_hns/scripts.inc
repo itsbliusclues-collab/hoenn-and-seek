@@ -36,6 +36,7 @@ Route35_EventScript_JugglerIrwin::
 	trainerbattle_single TRAINER_IRWIN_HNS, Route35_Text_JugglerIrwinSeen, Route35_Text_JugglerIrwinBeaten, Route35_EventScript_RegisterIrwin
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route35_EventScript_RematchIrwin
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route35_Text_JugglerIrwinAfter, MSGBOX_AUTOCLOSE
 	end
 
@@ -56,6 +57,7 @@ Route35_EventScript_BugCatcherArnie::
 	trainerbattle_single TRAINER_ARNIE_HNS, Route35_Text_BugCatcherArnieSeen, Route35_Text_BugCatcherArnieBeaten, Route35_EventScript_RegisterArnie
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route35_EventScript_RematchArnie
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route35_Text_BugCatcherArnieAfter, MSGBOX_AUTOCLOSE
 	end
 

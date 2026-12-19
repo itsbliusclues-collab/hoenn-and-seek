@@ -223,6 +223,33 @@ static const struct HnsMatchCallTrainerInfo sHnsMatchCallTrainers[] =
     HNS_MC_ENTRY2(Charles,  TRAINER_CHARLES_HNS),
 #include "data/hoenn_match_call.h" // Hoenn & Seek: Hoenn phone trainers (part 16c)
 };
+
+// Hoenn & Seek (Vs. Seeker part 3, Dec 19): a gift trainer who answers the Seeker
+// has found something one time in HOENN_VS_SEEKER_GIFT_ODDS (their old 1-in-5 call,
+// in person). TRUE if they have a gift waiting, new or not: the Seeker shows a heart,
+// and their talk script hands it over before the rematch.
+#define HOENN_VS_SEEKER_GIFT_ODDS 4
+bool32 HnsVsSeekerGiftAnswer(u16 firstBattleTrainerId)
+{
+    u32 j;
+
+    for (j = 0; j < ARRAY_COUNT(sHnsMatchCallTrainers); j++)
+    {
+        const struct HnsMatchCallTrainerInfo *info = &sHnsMatchCallTrainers[j];
+
+        if (info->trainerId != firstBattleTrainerId)
+            continue;
+        if (info->itemFlag == 0)
+            return FALSE;
+        if (!FlagGet(info->itemFlag) && (Random() % HOENN_VS_SEEKER_GIFT_ODDS) == 0)
+        {
+            VarSet(info->itemVar, info->giftItems[Random() % info->numGiftItems]);
+            FlagSet(info->itemFlag);
+        }
+        return FlagGet(info->itemFlag);
+    }
+    return FALSE;
+}
 #endif
 
 struct MatchCallText
@@ -1212,7 +1239,7 @@ bool32 HnsUpdateRouteStepCounter(void)
             {
                 if (sHnsMatchCallTrainers[j].trainerId == trainerId)
                 {
-                    if (sHnsMatchCallTrainers[j].itemFlag != 0 && (Random() % 5) == 0)
+                    if (sHnsMatchCallTrainers[j].itemFlag != 0 && !IsVsSeekerEnabled() && (Random() % 5) == 0) // Hoenn & Seek: with the Seeker, gifts come in person (Vs. Seeker part 3)
                     {
                         u8 itemIdx = Random() % sHnsMatchCallTrainers[j].numGiftItems;
                         VarSet(sHnsMatchCallTrainers[j].itemVar, sHnsMatchCallTrainers[j].giftItems[itemIdx]);
