@@ -2078,6 +2078,12 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
 
+HoennSeek_Text_Hint_LineStoryHerbalistMint::
+	.string "The old lady in the house east of\nthe GYM brews MINTS from forest\lleaves. One cup changes how a\lPOKéMON's nature shows in\lits stats!$"
+
+HoennSeek_Text_Hint_LineStoryHerbalistMintAfter::
+	.string "Grandma's MINT leaves take a week\nto dry, so she only brews one cup\la week. Pick its nature carefully!$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

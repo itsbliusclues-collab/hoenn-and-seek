@@ -250,6 +250,8 @@ extern const u8 HoennSeek_Text_Hint_LineStoryFestivalLanterns[];
 extern const u8 HoennSeek_Text_Hint_LineStoryFestivalFish[];
 extern const u8 HoennSeek_Text_Hint_LineStorySsTidalCruise[];
 extern const u8 HoennSeek_Text_Hint_LineStorySquirtleSquad[];
+extern const u8 HoennSeek_Text_Hint_LineStoryHerbalistMint[];
+extern const u8 HoennSeek_Text_Hint_LineStoryHerbalistMintAfter[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowShiny[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowPikachu[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowEevee[];
@@ -560,6 +562,8 @@ static const struct HoennHintLine sHintLines[] = {
     { NULL, 0, NULL, HINT_RUMOR, 47 }, // RUMOR_FOREST_OFFERINGS
     { NULL, 0, NULL, HINT_RUMOR, 48 }, // RUMOR_SKY_PILLAR_MURAL
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_SQUIRTLE_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStorySquirtleSquad, HINT_STORY, 0 }, // STORY_SQUIRTLE_SQUAD
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED, 0}}, 1, HoennSeek_Text_Hint_LineStoryHerbalistMint, HINT_STORY, 0 }, // STORY_HERBALIST_MINT
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED, 0}}, 1, HoennSeek_Text_Hint_LineStoryHerbalistMintAfter, HINT_STORY, 0 }, // STORY_HERBALIST_MINT_AFTER
     { NULL, 0, NULL, HINT_FORECAST, 0 }, // FORECAST
 };
 
@@ -586,7 +590,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){42, 44, 55, 60, 108}, 5, FALSE, FALSE }, // FortreeCity_PokemonCenter_1F
     { (const u8[]){44, 20, 57, 138, 188, 190}, 6, FALSE, FALSE }, // LilycoveCity_PokemonCenter_1F
     { (const u8[]){41, 14, 8, 58, 135}, 5, FALSE, FALSE }, // MossdeepCity_PokemonCenter_1F
-    { (const u8[]){200}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
+    { (const u8[]){202}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
     { (const u8[]){15, 16, 17}, 3, FALSE, FALSE }, // CianwoodCity_hns
     { (const u8[]){15, 16, 17, 190}, 4, FALSE, FALSE }, // OlivineCity_hns
     { (const u8[]){18, 79}, 2, FALSE, FALSE }, // DewfordTown
@@ -621,7 +625,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){162, 141, 198}, 3, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
     { (const u8[]){164, 165, 163, 6}, 4, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
     { (const u8[]){148}, 1, FALSE, FALSE }, // BlackthornCity_Mart_hns
-    { (const u8[]){200, 149}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
+    { (const u8[]){202, 149}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
     { (const u8[]){150, 88}, 2, FALSE, FALSE }, // Route113_GlassWorkshop
     { (const u8[]){151}, 1, FALSE, FALSE }, // LavenderTown_hns
     { (const u8[]){152}, 1, FALSE, FALSE }, // VioletCity_hns
@@ -632,7 +636,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){156}, 1, FALSE, FALSE }, // Route19_hns
     { (const u8[]){157}, 1, FALSE, FALSE }, // SouthernIsland_Exterior_hns
     { (const u8[]){158}, 1, FALSE, FALSE }, // CinnabarIsland_PokemonCenter_hns
-    { (const u8[]){159, 160}, 2, FALSE, FALSE }, // ViridianCity_PokemonCenter_hns
+    { (const u8[]){159, 160, 200}, 3, FALSE, FALSE }, // ViridianCity_PokemonCenter_hns
     { (const u8[]){159}, 1, FALSE, FALSE }, // OldaleTown_PokemonCenter_1F
     { (const u8[]){169, 168}, 2, FALSE, FALSE }, // OlivineCity_Cafe_hns
     { (const u8[]){170}, 1, FALSE, FALSE }, // OlivineCity_Lighthouse_hns
@@ -719,7 +723,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){196}, 1, FALSE, FALSE }, // EcruteakCity_WoodsmansHut_hoenn
     { (const u8[]){158}, 1, FALSE, FALSE }, // CeruleanCity_FieldStation_hoenn
     { (const u8[]){199, 36}, 2, FALSE, FALSE }, // VermilionCity_Bunkhouse_hoenn
-    { (const u8[]){197}, 1, FALSE, FALSE }, // ViridianCity_Herbalist_hoenn
+    { (const u8[]){197, 201}, 2, FALSE, FALSE }, // ViridianCity_Herbalist_hoenn
     { (const u8[]){33}, 1, FALSE, FALSE }, // CeladonCity_Perfumer_hoenn
     { (const u8[]){154}, 1, FALSE, FALSE }, // CeladonCity_StockHouse_hoenn
     { (const u8[]){50}, 1, FALSE, FALSE }, // CeladonCity_StaffDorm_hoenn

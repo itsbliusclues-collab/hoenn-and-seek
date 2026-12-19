@@ -976,3 +976,4 @@ gSpecials::
 	def_special HoennTradedMonShow           @ Dec 16: traded-away Pokémon (hoenn_trade_memory.c)
 	def_special HoennTradedMonTalk
 	def_special HoennTradeFollowerIsHome
+	def_special HoennErrandState             @ Dec 19: errand engine (hoenn_errands.c)

@@ -1,6 +1,6 @@
 # Region content plan: buildings with a purpose + GREEN (Dec 17 2026)
 
-Status: **plan only, nothing is built.** Written up for the repo on Dec 19 so every Claude account sees the same version. The original Claude Doc (Dec 17) is https://claude.ai/artifact/TKK4CCwzQNhrqHZjArP9ic; this file now carries everything in it plus Aidan's decisions, and **this file wins** if the two differ.
+Status: **part 1 built (Dec 19, this file's "Built" section): the errand engine and the VIRIDIAN herbalist.** Kanto's first half is next. Written up for the repo on Dec 19 so every Claude account sees the same version. The original Claude Doc (Dec 17) is https://claude.ai/artifact/TKK4CCwzQNhrqHZjArP9ic; this file now carries everything in it plus Aidan's decisions, and **this file wins** if the two differ.
 
 Kanto comes first and is the most detailed, because it is the first region to be built and GREEN lives there.
 
@@ -22,7 +22,7 @@ Survey (scan of every building's script on `hoenn` after the Dec 16 merge, 76bb9
 
 | # | Decision | When |
 |---|---|---|
-| 1 | **Reward pool approved:** mid-tier items, berries, held items, evolution items, MINTS, TMs not sold anywhere, decorations, BOTTLE CAPS, EXP. CANDY. Never replaces a story reward. | Dec 17, 10:05 AM CT |
+| 1 | **Reward pool approved:** mid-tier items, berries, held items, evolution items, MINTS, TMs not sold anywhere, decorations, ~~BOTTLE CAPS~~ STAR PIECES (Brock, Dec 19: his Dec 11 rule stands, IVs come from the MOSSDEEP mind reader), EXP. CANDY. Never replaces a story reward. | Dec 17, 10:05 AM CT |
 | 2 | **Johto stays light** (18 buildings) for now. | Dec 17, 10:05 AM CT |
 | 3 | **Don't lean on the manga.** No Ho-Oh kidnapping, no legendary birds, no masked man, no SILVER "sister" tie. GREEN keeps only her name, look, DITTO tricks and team. | Dec 17, 10:05 AM CT |
 | 4 | **GREEN = "one step ahead"** (section below). | Dec 17, 10:09 AM CT |
@@ -101,9 +101,9 @@ Every errand, trade, cameo and GREEN's story must fit the game's existing text, 
 | CELADON | Perfumer (P4 room) | She wants a GLOOM's smell "for science". Show a GLOOM | Cameo | SMOKE BALL | Anime (Pokémon Scent-sation!) |
 | CELADON | Stock house (P4 room) | Carry a crate up to the rooftop vending machines, once a day | Chore, daily | A drink (FRESH WATER, SODA POP, LEMONADE) | Gen 1 tea and drinks |
 | SAFFRON | Doll house (P4 room) | The doll collector pays out at 10, 25 and every doll you own | Collector | Dolls you can't buy | Game mechanic |
-| SAFFRON | Reporter house (P4 room) | Pays for scoops: every five journal entries you finish | Collector | BOTTLE CAPS | Game mechanic |
+| SAFFRON | Reporter house (P4 room) | Pays for scoops: every five journal entries you finish | Collector | STAR PIECES | Game mechanic |
 | FUCHSIA | House 2 (warden's grandson) | The old WARDEN lost his GOLD TEETH in the SAFARI ZONE. Find them | Chore | A held item and MAX REVIVE | Gen 1 (Gold Teeth) |
-| CINNABAR | East coast (no building) | After the VIRIDIAN old man's tip, surfing the east coast meets one "glitched" Pokémon with a scrambled name | Urban legend | One BOTTLE CAP each week | Gen 1 MISSINGNO. |
+| CINNABAR | East coast (no building) | After the VIRIDIAN old man's tip, surfing the east coast meets one "glitched" Pokémon with a scrambled name | Urban legend | One STAR PIECE each week | Gen 1 MISSINGNO. |
 | ROUTE 16 | House ("a celebrity lived here") | The FLY girl's house from Gen 1. Show her a Pokémon that knows FLY | Chore | SHARP BEAK | Gen 1 HM02 house |
 | ROUTE 6 | Bug club (2.0 room) | SAMURAI is a member. Show a BUG type the club hasn't seen, once a week | Collector, weekly | SILVER POWDER, SHED SHELL, NET BALLS | Anime (Samurai) |
 
@@ -168,6 +168,22 @@ Total: two new scenes (BLUE in PALLET, ETHAN/LYRA's note) and about ten lines on
 - **PALLET's outdoor screen has no palette left** (found in K11). Her PALLET scenes stay indoors, or another object makes room.
 - The SEVII ISLANDS (her FRLG arc) are unreachable leftover maps. Out of scope.
 - Cost: one trainer slot, one partner slot, about 15 flags, two journal rows, an optional phone call, about seven scenes, almost no ROM besides text.
+
+## Review findings (Dec 19, before building)
+
+Checked against the build; each row is changed when its part is built:
+
+- **BOTTLE CAPS → STAR PIECES** (Brock's card, Dec 19). Nothing gives BOTTLE CAPS.
+- **FUCHSIA House 2's GOLD TEETH is story K32** (the WARDEN's teeth, built and merged). That house gets a different errand.
+- **VERMILION has no truck** in HnS. The MEW rumor needs another harbor object, or the row is swapped.
+- **ROUTE 16's house** is a SUPER NERD with a MAGNEMITE in HnS, not Gen 1's FLY girl: the errand is written around him.
+- **YELLOW's uncle WILTON:** WILTON is already a Hoenn COOLTRAINER's name, so the fisherman gets another name.
+- **Journal space:** 49 heard numbers are free (162, 163, 209–255) and entry ids are u8 (about 206 used), so only errands with real steps get a row (Brock, Dec 19: "use your discretion").
+- **Part 1's three test buildings:** only the VIRIDIAN herbalist is in part 1. FORTREE's aide goes with the Hoenn part and NEW BARK's lunch run with Johto's (Johto has no 2.3 flag block yet: that part needs a range, see Engine and budget).
+
+## Built
+
+- **Part 1, the errand engine (Dec 19):** `data/hoenn/errands.json` → `tools/hoenn/gen_hoenn_errands.py` (in `regen_all.sh` after the buildings) → `include/constants/hoenn_errands.h`, `src/data/hoenn_errands.h`, `data/scripts/hoenn_errands.inc`. Flags are locked in `data/hoenn/errand_flags.json` (Kanto errands from `HOENN_23_KANTO_FLAGS` + 0xB2, daily + 0x04, weekly + 0x07). Each errand has a giver, a `region`, `repeat` (once, daily, weekly), `needs` (hint-engine conditions plus the new `item`, `party_type`, `kanto_badges_min`, `weekday`), its texts and either a reward list or a `service` script. A giver's own script `call`s `HoennSeek_EventScript_Giver_<GIVER>`, which returns silently when no errand of theirs has anything to say, so their own talk follows. **VIRIDIAN herbalist:** weekly MINT of your choice (all 21 natures, B backs out without using the week); a VIRIDIAN POKéMON CENTER hint line and the herbalist's granddaughter point at it. Test `tools/hoenn/emu/playtest23/errands_herbalist_run.py`.
 
 ## Engine and budget
 

@@ -251,6 +251,11 @@
     "STORY_SQUIRTLE_SQUAD": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SQUIRTLE_DONE"}],
       "text": ["Have you been down ROUTE 6? A gang of SQUIRTLE plays south of the pond, mornings and days.", "Their leader wears sunglasses! And watch out for piles of leaves around there."]},
 
+    "STORY_HERBALIST_MINT": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED"}],
+      "text": ["The old lady in the house east of the GYM brews MINTS from forest leaves. One cup changes how a POKéMON's nature shows in its stats!"]},
+    "STORY_HERBALIST_MINT_AFTER": {"kind": "story", "if": [{"flag": "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED"}],
+      "text": ["Grandma's MINT leaves take a week to dry, so she only brews one cup a week. Pick its nature carefully!"]},
+
     "FORECAST":       {"kind": "forecast"}
   },
 
@@ -621,7 +626,7 @@
     {"map": "Route19_hns", "script": "Route19_EventScript_Fatman", "key": "Route19Fisher", "lines": ["RUMOR_SEAFOAM_TITANS"]},
     {"map": "SouthernIsland_Exterior_hns", "script": "SouthernIsland_Exterior_hns_EventScript_Sailor", "key": "SouthernIslandSailor", "lines": ["RUMOR_ENIGMA_SHARDS"]},
     {"map": "CinnabarIsland_PokemonCenter_hns", "script": "CinnabarIsland_PokemonCenter_EventScript_Fisher", "key": "CinnabarPCFisher", "lines": ["RUMOR_MANSION_JOURNAL"]},
-    {"map": "ViridianCity_PokemonCenter_hns", "script": "ViridianCity_PokemonCenter_EventScript_BugCatcher", "key": "ViridianPCBugCatcher", "lines": ["RUMOR_MEW_BLUR", "RUMOR_CELEBI_MEMORY"]},
+    {"map": "ViridianCity_PokemonCenter_hns", "script": "ViridianCity_PokemonCenter_EventScript_BugCatcher", "key": "ViridianPCBugCatcher", "lines": ["RUMOR_MEW_BLUR", "RUMOR_CELEBI_MEMORY", "STORY_HERBALIST_MINT"]},
     {"map": "OldaleTown_PokemonCenter_1F", "script": "OldaleTown_PokemonCenter_1F_EventScript_Boy", "key": "OldalePCBoy", "lines": ["RUMOR_MEW_BLUR"]},
     {"map": "OlivineCity_Cafe_hns",              "script": "OlivineCity_EventScript_SailorB", "key": "OlivineCafeSailor", "lines": ["STORY_LANTURN_LAGOON", "STORY_LANTURN_LIGHTS"]},
     {"map": "OlivineCity_Lighthouse_hns",        "script": "OlivineLighthouse_EventScript_1FSailor", "key": "LighthouseSailor", "lines": ["STORY_AMPHY_NIGHT"]},

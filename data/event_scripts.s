@@ -1192,6 +1192,8 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them
 	.include "data/scripts/hoenn_silver_port.inc" @ Hoenn & Seek (Dec 13): SILVER on VERMILION's pier, the start of KANTO
+	.include "data/scripts/hoenn_errands.inc" @ Hoenn & Seek (Dec 19): errands, generated from data/hoenn/errands.json
+	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
