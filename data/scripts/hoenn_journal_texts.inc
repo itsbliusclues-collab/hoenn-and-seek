@@ -716,7 +716,7 @@ HoennSeek_Text_JournalVsSeekerRumor::
 	.string "PROF. ELM's field researcher has a\ngadget that calls trainers back\lfor a rematch, and was waiting by\lGOLDENROD GYM.$"
 
 HoennSeek_Text_JournalVsSeekerFoundText::
-	.string "Rematches won: {STR_VAR_1}. At 10 it\ncharges faster, at 25 more\ltrainers answer, at 50 they come\llooking for you. Beat every\ltrainer on a route again, and\lthey'll always answer: {STR_VAR_2}\lso far.$"
+	.string "Rematches won: {STR_VAR_1}. At 10 it\ncharges faster, at 25 more\ltrainers answer, at 50 they come\lto you. Routes where you beat\leveryone again always answer:\l{STR_VAR_2}. So does anyone on their\ltraining day (see TODAY).$"
 
 HoennSeek_Text_JournalJennySquadHint::
 	.string "A SQUIRTLE gang?$"
