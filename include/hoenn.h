@@ -389,5 +389,8 @@ void HoennVsSeekerRematchWon(u16 rematchTrainerId); // CB2_EndRematchBattle
 u16 HoennVsSeekerDueCall(void);               // end of the event-call chain
 void HoennVsSeekerBufferJournal(void);        // the journal's VS_SEEKER found text
 void HoennVsSeekerBufferRoute(void);          // special: STR_VAR_1 = your best rematch route
+struct ScriptContext;
+void HoennSeek_SeekerNumberLine(struct ScriptContext *ctx); // Vs. Seeker part 3: a phone trainer's VS. SEEKER line
+void HoennSeek_RematchTalk(struct ScriptContext *ctx);      // and their small talk after a rematch
 
 #endif // GUARD_HOENN_H

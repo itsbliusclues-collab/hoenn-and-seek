@@ -12,6 +12,7 @@ Route44_EventScript_Wilton::
 	goto_if_set FLAG_WILTON_HAS_ITEM_HNS, Route44_EventScript_WiltonGiveItem
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route44_EventScript_RematchWilton
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route44_Text_FisherWiltonHugePoliwag, MSGBOX_AUTOCLOSE
 	end
 
@@ -49,6 +50,7 @@ Route44_EventScript_Vance::
 	trainerbattle_single TRAINER_VANCE_HNS, Route44_Text_BirdKeeperVance1Seen, Route44_Text_BirdKeeperVance1Beaten, Route44_EventScript_RegisterVance
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route44_EventScript_RematchVance
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route44_Text_BirdKeeperVanceBirds, MSGBOX_AUTOCLOSE
 	end
 

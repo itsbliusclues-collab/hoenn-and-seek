@@ -157,3 +157,23 @@ HoennSeek_Text_CallSeekerHoenn:
 	.string "KANTO, and everybody has one.\p"
 	.string "So go on, ping them! Anyone\n"
 	.string "you've beaten might answer.$"
+
+@ ---- Vs. Seeker part 3 (Dec 19): the phone trainers' lines ----------------
+@ Their VS. SEEKER line after "Registered … in the POKéGEAR" (Std_RegisteredInMatchCall,
+@ trainer in VAR_0x8000), if you hold it. Texts: hoenn_seeker_talk_texts.inc.
+HoennSeek_EventScript_SeekerNumberLine::
+	callnative HoennSeek_SeekerNumberLine
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeekerLineReturn
+	callstd MSGBOX_DEFAULT
+	closemessage
+HoennSeek_EventScript_SeekerLineReturn:
+	return
+
+@ Every phone trainer's talk script calls this after its rematch check: once you've
+@ beaten one of their rematch teams, their next small-talk line instead of the
+@ after-battle line (and the talk ends here).
+HoennSeek_EventScript_RematchTalk::
+	callnative HoennSeek_RematchTalk
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SeekerLineReturn
+	callstd MSGBOX_AUTOCLOSE
+	end

@@ -1573,3 +1573,10 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] The GOLDENROD POKéMON CENTER granny mentions the researcher waiting by the GYM; CELADON's and SLATEPORT's POKéMON CENTER NPCs talk about the signal, and about you from 25 wins; SILVER at INDIGO scoffs at it.
 - [ ] Beat WALLY at VICTORY ROAD's exit: he gives his number, says he'll train at PROF. BIRCH's lab and leaves. At the lab he battles you (his rematch team) every time you talk to him; his contact says LITTLEROOT TOWN.
 
+## Vs. Seeker, part 3: trainer text (Dec 19)
+- [ ] Beat a phone trainer for the first time while holding the VS. SEEKER: after "Registered … in the POKéGEAR" they add a VS. SEEKER line naming their route. Without it, nothing new. Read a few in each region (the lines are in `data/hoenn/seeker_talk.json`).
+- [ ] Once you've won a rematch against someone, talking to them goes through their old phone small talk, one line a talk, then their after-rematch line. Check the Pokémon they name is on their team and the line makes sense for it (lines tied to one species were reworded, e.g. JOSE's FARFETCH'D's stick).
+- [ ] Two-trainer pairs (AMY & LIV, ANNA & MEG, JOHN & JAY, LILA & ROY, KIRA & DAN): each speaker gets their own name card.
+- [ ] The 9 gift trainers (WADE, ALAN, DANA, DEREK, TULLY, WILTON, KENJI, BEVERLY, JOSE): with the Seeker, about one answer in four shows a heart instead of !!; talking hands over the gift, the next talk is the rematch. Their calls no longer offer gifts while you hold it.
+- [ ] A trainer beaten before this build (old save): no number line (that scene doesn't replay), but the small talk after a rematch works.
+

@@ -34,6 +34,8 @@ u8 HoennVsSeekerRechargeSteps(void);
 u8 HoennVsSeekerAnswerPercent(u16 firstBattleTrainerId);
 struct ObjectEvent;
 u8 HoennVsSeekerSightBonus(struct ObjectEvent *trainerObj);
+// Hoenn & Seek (Vs. Seeker part 3): a gift trainer answering has a gift waiting (src/match_call.c).
+bool32 HnsVsSeekerGiftAnswer(u16 firstBattleTrainerId);
 #else
 #define HNS_VS_SEEKER_APPROACH_OK() TRUE
 #endif

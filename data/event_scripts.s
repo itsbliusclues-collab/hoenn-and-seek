@@ -1193,6 +1193,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them
 	.include "data/scripts/hoenn_silver_port.inc" @ Hoenn & Seek (Dec 13): SILVER on VERMILION's pier, the start of KANTO
 	.include "data/scripts/hoenn_vs_seeker.inc" @ Hoenn & Seek 2.3: the Vs. Seeker (GOLDENROD walk-up, calls, WALLY's lab rematch)
+	.include "data/scripts/hoenn_seeker_talk_texts.inc" @ Hoenn & Seek 2.3: the phone trainers' VS. SEEKER lines (generated)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 

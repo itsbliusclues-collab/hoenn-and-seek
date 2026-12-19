@@ -142,6 +142,15 @@ static const u8 sMovementScript_TrainerRematch[] = {
     MOVEMENT_ACTION_STEP_END
 };
 
+#if IS_HNS
+// Hoenn & Seek (Vs. Seeker part 3): a gift trainer who has found something.
+static const u8 sMovementScript_TrainerGift[] = {
+    MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_DOWN,
+    MOVEMENT_ACTION_EMOTE_HEART,
+    MOVEMENT_ACTION_STEP_END
+};
+#endif
+
 static const u8 sFaceDirectionMovementTypeByFacingDirection[] = {
     MOVEMENT_TYPE_FACE_DOWN,
     MOVEMENT_TYPE_FACE_DOWN,
@@ -526,6 +535,11 @@ static u8 GetVsSeekerResponseInArea(void)
 
         gSaveBlock1Ptr->trainerRematches[VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId)] = VSSEEKER_REMATCH_MARK(rematchTrainerIdx);
         ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
+#if IS_HNS
+        if (HnsVsSeekerGiftAnswer(trainerIdx))
+            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerGift);
+        else
+#endif
         StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
         sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
         sVsSeeker->runningBehaviourEtcArray[sVsSeeker->numRematchableTrainers] = GetResponseMovementTypeFromTrainerGraphicsId(sVsSeeker->trainerInfo[vsSeekerIdx].graphicsId);
