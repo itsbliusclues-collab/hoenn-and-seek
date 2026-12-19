@@ -108,6 +108,15 @@ def main():
     keys = [e["key"] for e in errands]
     if len(set(keys)) != len(keys):
         die("two errands share a key")
+    # A finished errand's "after" line ends the giver's talk, so the giver's later
+    # errands never run: an errand that a later one of the same giver is gated on
+    # can't have one (that later errand speaks instead).
+    for i, e in enumerate(errands):
+        done = f"FLAG_HOENN_ERRAND_{e['key']}_DONE"
+        for later in errands[i + 1:]:
+            if later["giver"] == e["giver"] and {"flag": done} in later.get("gate", []) \
+                    and "after" in e.get("texts", {}):
+                die(f"{e['key']}: no after text, {later['key']} follows it")
 
     h = [HEADER, "#ifndef GUARD_CONSTANTS_HOENN_ERRANDS_H", "#define GUARD_CONSTANTS_HOENN_ERRANDS_H", ""]
     h += [f"#define HOENN_ERRAND_{s:<7}{i}" for i, s in enumerate(STATES)] + [""]

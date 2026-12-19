@@ -1601,3 +1601,15 @@ Tested in the emulator: every errand start to finish (the burglar only at night,
 - [ ] VERMILION: the kid, then the truck by the harbor with a STRENGTH Pokémon on three different days; the DITTO battle; the kid's QUICK POWDER. House 3's gentleman with a PIKACHU following you (not just in the party).
 - [ ] LAVENDER: House 2's channeler, then the SAFFRON PSYCHIC SCHOOL 2F teacher with a HAUNTER or GENGAR, then back for the SPELL TAG. House 3's music box on three nights (one try a night, even past midnight).
 - [ ] The five hint lines mention these until each is done.
+
+## Errands, Kanto part C: CELADON to ROUTE 16 (Dec 19; `region-content-plan.md`)
+Tested in the emulator: all 16 errands start to finish (26 checks, `errands_kanto_c_run.py`). Still to try on real play:
+- [ ] CELADON: the apartment manager, then the GAME CORNER at night (the MEOWTH by the slots, the juggler gone), back for the LUCK INCENSE. By day the juggler is back.
+- [ ] The eat-a-thon with a SNORLAX or MUNCHLAX on two different weeks (LEFTOVERS, then berries).
+- [ ] The perfumer with a GLOOM; the stock clerk's crate to the ROOF worker and back, then "full for today".
+- [ ] SAFFRON's doll collector at 10 and 25 dolls you really own (bought and gifted); the PORYGON DOLL looks right on a desk or mat.
+- [ ] The reporter at 40 journal finds (later 80 and 120).
+- [ ] FUCHSIA: a Pokémon you caught in the SAFARI ZONE in your party, then the granddaughter.
+- [ ] CINNABAR's east coast (58,22) after the VIRIDIAN old man's coffee tale: the glitch battle, its name, the STAR PIECE, once a week.
+- [ ] ROUTE 16's SUPER NERD with a FLY user; the BUG CLUB with three different BUG species, then a weekly meeting.
+- [ ] The ten new hint lines mention these until each is done.

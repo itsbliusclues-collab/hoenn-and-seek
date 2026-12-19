@@ -5,7 +5,11 @@ CeladonCity_Perfumer_hoenn_MapScripts::
 	.byte 0
 
 CeladonCity_Perfumer_hoenn_EventScript_Npc0::
-	msgbox CeladonCity_Perfumer_hoenn_Text_Npc0, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_PERFUMER
+	msgbox CeladonCity_Perfumer_hoenn_Text_Npc0, MSGBOX_DEFAULT
+	release
 	end
 
 CeladonCity_Perfumer_hoenn_EventScript_Npc1::

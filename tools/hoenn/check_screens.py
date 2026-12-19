@@ -177,6 +177,10 @@ EXCLUSIVE = [
     # 2.3 P6: ECRUTEAK's lass and her EEVEE step away while the KIMONO GIRLS dance on
     # their tiles (HoennUpdateFestivals sets one flag as it clears the other).
     ({"FLAG_HOENN_FESTIVAL_AWAY_DANCE"}, {"FLAG_HOENN_FESTIVAL_HIDE_DANCE"}),
+    # Kanto errands (Dec 19): the GAME CORNER's MEOWTH only sneaks in at night
+    # (its errand's show condition), when the juggler by the slots (FLAG_DAY_POKEMON,
+    # HnS's day-only flag) has gone home.
+    ({"FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE"}, {"FLAG_DAY_POKEMON"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They

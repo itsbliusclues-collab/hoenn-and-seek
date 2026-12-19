@@ -735,6 +735,7 @@
           "gfx": "OBJ_EVENT_GFX_BUG_CATCHER_HNS",
           "x": 2,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_BUG_CLUB",
           "facing": "right",
           "text": [
             "Welcome to the ROUTE 6 BUG CLUB! Members only… but you can look around.",
@@ -1586,6 +1587,7 @@
           "gfx": "OBJ_EVENT_GFX_BEAUTY_HNS",
           "x": 7,
           "y": 6,
+          "first_call": "HoennSeek_EventScript_Giver_PERFUMER",
           "facing": "left",
           "text": [
             "Every scent in my shop starts as a flower from ERIKA's garden.",
@@ -1620,6 +1622,7 @@
           "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
           "x": 5,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_STOCK_CLERK",
           "facing": "down",
           "text": [
             "Everything for the DEPT. STORE comes through here first.",
@@ -1913,6 +1916,7 @@
           "gfx": "OBJ_EVENT_GFX_WOMAN_2_HNS",
           "x": 8,
           "y": 7,
+          "first_call": "HoennSeek_EventScript_Giver_DOLL_COLLECTOR",
           "facing": "left",
           "text": [
             "I collect POKéMON DOLLS from every DEPT. STORE there is.",
@@ -2056,6 +2060,7 @@
           "gfx": "OBJ_EVENT_GFX_WOMAN_3_HNS",
           "x": 3,
           "y": 7,
+          "first_call": "HoennSeek_EventScript_Giver_REPORTER",
           "facing": "right",
           "text": [
             "I report the news for the RADIO TOWER. Every story starts with somebody seeing something odd.",

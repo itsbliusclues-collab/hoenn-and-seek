@@ -2,7 +2,11 @@ CeladonCity_House1_hns_MapScripts::
 	.byte 0
 
 CeladonCity_House1_EventScript_Chef::
-	msgbox CeladonCity_House1_Text_ChefEatathon, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_EATATHON_CHEF @ Hoenn & Seek errand
+	msgbox CeladonCity_House1_Text_ChefEatathon, MSGBOX_DEFAULT
+	release
 	end
 
 CeladonCity_House1_EventScript_Fisher1::

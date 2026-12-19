@@ -112,6 +112,70 @@ HoennSeek_EventScript_Giver_MUSIC_BOX::
 	call HoennSeek_EventScript_Errand_MUSIC_BOX
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_APT_MANAGER::
+	call HoennSeek_EventScript_Errand_CELADON_MEOWTH
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_GC_MEOWTH::
+	call HoennSeek_EventScript_Errand_GAMECORNER_MEOWTH
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_EATATHON_CHEF::
+	call HoennSeek_EventScript_Errand_EATATHON
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_PERFUMER::
+	call HoennSeek_EventScript_Errand_PERFUMER_GLOOM
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_STOCK_CLERK::
+	call HoennSeek_EventScript_Errand_STOCK_CLERK
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_ROOF_WORKER::
+	call HoennSeek_EventScript_Errand_ROOF_RESTOCK
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_DOLL_COLLECTOR::
+	call HoennSeek_EventScript_Errand_DOLLS_10
+	call HoennSeek_EventScript_Errand_DOLLS_25
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_REPORTER::
+	call HoennSeek_EventScript_Errand_REPORTER_40
+	call HoennSeek_EventScript_Errand_REPORTER_80
+	call HoennSeek_EventScript_Errand_REPORTER_120
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_WARDEN_GIRL::
+	call HoennSeek_EventScript_Errand_FUCHSIA_SAFARI
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CINNABAR_COAST::
+	call HoennSeek_EventScript_Errand_CINNABAR_GLITCH
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_R16_NERD::
+	call HoennSeek_EventScript_Errand_ROUTE16_FLY
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BUG_CLUB::
+	call HoennSeek_EventScript_Errand_BUG_CLUB_JOIN
+	call HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
@@ -1010,6 +1074,654 @@ HoennSeek_EventScript_Errand_MUSIC_BOX_Full:
 	releaseall
 	end
 
+@ CELADON_MEOWTH: CELADON MANSION's manager: his MEOWTH leaves a coin on his pillow every morning; follow it to the GAME CORNER at night (GAMECORNER_MEOWTH).
+HoennSeek_EventScript_Errand_CELADON_MEOWTH::
+	setvar VAR_0x8004, ERRAND_CELADON_MEOWTH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_CELADON_MEOWTH_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_CELADON_MEOWTH_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_CELADON_MEOWTH_Wait
+	goto HoennSeek_EventScript_Errand_CELADON_MEOWTH_Ready
+
+HoennSeek_EventScript_Errand_CELADON_MEOWTH_After:
+	msgbox HoennSeek_Text_Errand_CELADON_MEOWTH_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CELADON_MEOWTH_Wait:
+	msgbox HoennSeek_Text_Errand_CELADON_MEOWTH_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CELADON_MEOWTH_Intro:
+	setflag FLAG_HOENN_ERRAND_CELADON_MEOWTH_ASKED
+	msgbox HoennSeek_Text_Errand_CELADON_MEOWTH_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_CELADON_MEOWTH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_CELADON_MEOWTH_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_CELADON_MEOWTH_Ready:
+	msgbox HoennSeek_Text_Errand_CELADON_MEOWTH_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_LUCK_INCENSE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CELADON_MEOWTH_Full
+	setflag FLAG_HOENN_ERRAND_CELADON_MEOWTH_DONE
+	giveitem ITEM_LUCK_INCENSE, 1
+	msgbox HoennSeek_Text_Errand_CELADON_MEOWTH_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CELADON_MEOWTH_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ GAMECORNER_MEOWTH: The manager's MEOWTH in the GAME CORNER at night (for CELADON_MEOWTH).
+HoennSeek_EventScript_Errand_GAMECORNER_MEOWTH::
+	setvar VAR_0x8004, ERRAND_GAMECORNER_MEOWTH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_GAMECORNER_MEOWTH_Ready
+
+HoennSeek_EventScript_Errand_GAMECORNER_MEOWTH_Ready:
+	msgbox HoennSeek_Text_Errand_GAMECORNER_MEOWTH_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_DONE
+	msgbox HoennSeek_Text_Errand_GAMECORNER_MEOWTH_thanks, MSGBOX_DEFAULT
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+HoennSeek_EventScript_Errand_GAMECORNER_MEOWTH_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ EATATHON: CELADON's chef: a weekly eating contest for a SNORLAX or MUNCHLAX; LEFTOVERS the first time.
+HoennSeek_EventScript_Errand_EATATHON::
+	setvar VAR_0x8004, ERRAND_EATATHON
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_EATATHON_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_EATATHON_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_EATATHON_Wait
+	goto HoennSeek_EventScript_Errand_EATATHON_Ready
+
+HoennSeek_EventScript_Errand_EATATHON_Today:
+	msgbox HoennSeek_Text_Errand_EATATHON_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_EATATHON_Wait:
+	msgbox HoennSeek_Text_Errand_EATATHON_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_EATATHON_Intro:
+	setflag FLAG_HOENN_ERRAND_EATATHON_ASKED
+	msgbox HoennSeek_Text_Errand_EATATHON_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_EATATHON
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_EATATHON_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_EATATHON_Ready:
+	msgbox HoennSeek_Text_Errand_EATATHON_ready, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_ERRAND_EATATHON_DONE, HoennSeek_EventScript_Errand_EATATHON_Again
+	checkitemspace ITEM_LEFTOVERS, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_EATATHON_Full
+	setflag FLAG_HOENN_ERRAND_EATATHON_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_EATATHON
+	giveitem ITEM_LEFTOVERS, 1
+	msgbox HoennSeek_Text_Errand_EATATHON_thanks_first, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_EATATHON_Again:
+	randomelement ITEM_SITRUS_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_EATATHON_Full
+	setflag FLAG_HOENN_ERRAND_EATATHON_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_EATATHON
+	giveitem VAR_0x8006, 3
+	msgbox HoennSeek_Text_Errand_EATATHON_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_EATATHON_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PERFUMER_GLOOM: CELADON's perfumer: show her a GLOOM for a scent she can't name.
+HoennSeek_EventScript_Errand_PERFUMER_GLOOM::
+	setvar VAR_0x8004, ERRAND_PERFUMER_GLOOM
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_PERFUMER_GLOOM_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Wait
+	goto HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Ready
+
+HoennSeek_EventScript_Errand_PERFUMER_GLOOM_After:
+	msgbox HoennSeek_Text_Errand_PERFUMER_GLOOM_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Wait:
+	msgbox HoennSeek_Text_Errand_PERFUMER_GLOOM_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Intro:
+	setflag FLAG_HOENN_ERRAND_PERFUMER_GLOOM_ASKED
+	msgbox HoennSeek_Text_Errand_PERFUMER_GLOOM_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_PERFUMER_GLOOM
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Ready:
+	msgbox HoennSeek_Text_Errand_PERFUMER_GLOOM_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_SMOKE_BALL, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Full
+	setflag FLAG_HOENN_ERRAND_PERFUMER_GLOOM_DONE
+	giveitem ITEM_SMOKE_BALL, 1
+	msgbox HoennSeek_Text_Errand_PERFUMER_GLOOM_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ STOCK_CLERK: CELADON stock house clerk: carry a crate of drinks to the DEPT. STORE ROOF's worker (ROOF_RESTOCK), once a day.
+HoennSeek_EventScript_Errand_STOCK_CLERK::
+	setvar VAR_0x8004, ERRAND_STOCK_CLERK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_STOCK_CLERK_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_STOCK_CLERK_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_STOCK_CLERK_Wait
+	goto HoennSeek_EventScript_Errand_STOCK_CLERK_Ready
+
+HoennSeek_EventScript_Errand_STOCK_CLERK_Today:
+	msgbox HoennSeek_Text_Errand_STOCK_CLERK_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_STOCK_CLERK_Wait:
+	msgbox HoennSeek_Text_Errand_STOCK_CLERK_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_STOCK_CLERK_Intro:
+	setflag FLAG_HOENN_ERRAND_STOCK_CLERK_ASKED
+	msgbox HoennSeek_Text_Errand_STOCK_CLERK_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_STOCK_CLERK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_STOCK_CLERK_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_STOCK_CLERK_Ready:
+	msgbox HoennSeek_Text_Errand_STOCK_CLERK_ready, MSGBOX_DEFAULT
+	randomelement ITEM_FRESH_WATER, ITEM_SODA_POP, ITEM_LEMONADE
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_STOCK_CLERK_Full
+	setflag FLAG_HOENN_ERRAND_STOCK_CLERK_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_STOCK_CLERK
+	giveitem VAR_0x8006, 2
+	msgbox HoennSeek_Text_Errand_STOCK_CLERK_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_STOCK_CLERK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ ROOF_RESTOCK: CELADON DEPT. STORE ROOF's worker signs for the stock house's crate (for STOCK_CLERK).
+HoennSeek_EventScript_Errand_ROOF_RESTOCK::
+	setvar VAR_0x8004, ERRAND_ROOF_RESTOCK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_ROOF_RESTOCK_Today
+	goto HoennSeek_EventScript_Errand_ROOF_RESTOCK_Ready
+
+HoennSeek_EventScript_Errand_ROOF_RESTOCK_Today:
+	msgbox HoennSeek_Text_Errand_ROOF_RESTOCK_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROOF_RESTOCK_Ready:
+	msgbox HoennSeek_Text_Errand_ROOF_RESTOCK_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_ROOF_RESTOCK_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_ROOF_RESTOCK
+	msgbox HoennSeek_Text_Errand_ROOF_RESTOCK_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROOF_RESTOCK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ DOLLS_10: SAFFRON's doll collector: own 10 dolls for a SEEDOT DOLL.
+HoennSeek_EventScript_Errand_DOLLS_10::
+	setvar VAR_0x8004, ERRAND_DOLLS_10
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_DOLLS_10_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_DOLLS_10_Wait
+	goto HoennSeek_EventScript_Errand_DOLLS_10_Ready
+
+HoennSeek_EventScript_Errand_DOLLS_10_Wait:
+	msgbox HoennSeek_Text_Errand_DOLLS_10_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DOLLS_10_Intro:
+	setflag FLAG_HOENN_ERRAND_DOLLS_10_ASKED
+	msgbox HoennSeek_Text_Errand_DOLLS_10_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_DOLLS_10
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_DOLLS_10_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_DOLLS_10_Ready:
+	msgbox HoennSeek_Text_Errand_DOLLS_10_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_SEEDOT_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DOLLS_10_Full
+	setflag FLAG_HOENN_ERRAND_DOLLS_10_DONE
+	givedecoration DECOR_SEEDOT_DOLL
+	msgbox HoennSeek_Text_Errand_DOLLS_10_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DOLLS_10_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ DOLLS_25: SAFFRON's doll collector: own 25 dolls for the PORYGON DOLL, a SILPH CO. prototype.
+HoennSeek_EventScript_Errand_DOLLS_25::
+	setvar VAR_0x8004, ERRAND_DOLLS_25
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_DOLLS_25_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_DOLLS_25_Wait
+	goto HoennSeek_EventScript_Errand_DOLLS_25_Ready
+
+HoennSeek_EventScript_Errand_DOLLS_25_After:
+	msgbox HoennSeek_Text_Errand_DOLLS_25_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DOLLS_25_Wait:
+	msgbox HoennSeek_Text_Errand_DOLLS_25_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DOLLS_25_Ready:
+	msgbox HoennSeek_Text_Errand_DOLLS_25_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_PORYGON_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DOLLS_25_Full
+	setflag FLAG_HOENN_ERRAND_DOLLS_25_DONE
+	givedecoration DECOR_PORYGON_DOLL
+	msgbox HoennSeek_Text_Errand_DOLLS_25_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DOLLS_25_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ REPORTER_40: SAFFRON's reporter buys your stories: 40 journal finds.
+HoennSeek_EventScript_Errand_REPORTER_40::
+	setvar VAR_0x8004, ERRAND_REPORTER_40
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_REPORTER_40_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_REPORTER_40_Wait
+	goto HoennSeek_EventScript_Errand_REPORTER_40_Ready
+
+HoennSeek_EventScript_Errand_REPORTER_40_Wait:
+	msgbox HoennSeek_Text_Errand_REPORTER_40_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_40_Intro:
+	setflag FLAG_HOENN_ERRAND_REPORTER_40_ASKED
+	msgbox HoennSeek_Text_Errand_REPORTER_40_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_REPORTER_40
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_REPORTER_40_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_40_Ready:
+	msgbox HoennSeek_Text_Errand_REPORTER_40_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_REPORTER_40_Full
+	setflag FLAG_HOENN_ERRAND_REPORTER_40_DONE
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_REPORTER_40_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_40_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ REPORTER_80: SAFFRON's reporter: 80 journal finds.
+HoennSeek_EventScript_Errand_REPORTER_80::
+	setvar VAR_0x8004, ERRAND_REPORTER_80
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_REPORTER_80_Wait
+	goto HoennSeek_EventScript_Errand_REPORTER_80_Ready
+
+HoennSeek_EventScript_Errand_REPORTER_80_Wait:
+	msgbox HoennSeek_Text_Errand_REPORTER_80_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_80_Ready:
+	msgbox HoennSeek_Text_Errand_REPORTER_80_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_REPORTER_80_Full
+	setflag FLAG_HOENN_ERRAND_REPORTER_80_DONE
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_REPORTER_80_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_80_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ REPORTER_120: SAFFRON's reporter: 120 journal finds.
+HoennSeek_EventScript_Errand_REPORTER_120::
+	setvar VAR_0x8004, ERRAND_REPORTER_120
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_REPORTER_120_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_REPORTER_120_Wait
+	goto HoennSeek_EventScript_Errand_REPORTER_120_Ready
+
+HoennSeek_EventScript_Errand_REPORTER_120_After:
+	msgbox HoennSeek_Text_Errand_REPORTER_120_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_120_Wait:
+	msgbox HoennSeek_Text_Errand_REPORTER_120_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_120_Ready:
+	msgbox HoennSeek_Text_Errand_REPORTER_120_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_REPORTER_120_Full
+	setflag FLAG_HOENN_ERRAND_REPORTER_120_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_REPORTER_120_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_REPORTER_120_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ FUCHSIA_SAFARI: The SAFARI WARDEN's granddaughter: show her a POKéMON caught in a SAFARI BALL; grandpa pretends he isn't proud.
+HoennSeek_EventScript_Errand_FUCHSIA_SAFARI::
+	setvar VAR_0x8004, ERRAND_FUCHSIA_SAFARI
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Wait
+	goto HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Ready
+
+HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_After:
+	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Wait:
+	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Intro:
+	setflag FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_ASKED
+	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_FUCHSIA_SAFARI
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Ready:
+	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_LUCKY_PUNCH, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Full
+	checkitemspace ITEM_MAX_REVIVE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Full
+	setflag FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_DONE
+	giveitem ITEM_LUCKY_PUNCH, 1
+	giveitem ITEM_MAX_REVIVE, 1
+	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ CINNABAR_GLITCH: The water east of CINNABAR (VIRIDIAN's old man's tale): once a week, something strange surfaces. A wild PORYGON with a garbled name.
+HoennSeek_EventScript_Errand_CINNABAR_GLITCH::
+	setvar VAR_0x8004, ERRAND_CINNABAR_GLITCH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Today
+	goto HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Ready
+
+HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Today:
+	msgbox HoennSeek_Text_Errand_CINNABAR_GLITCH_today, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Ready:
+	msgbox HoennSeek_Text_Errand_CINNABAR_GLITCH_ready, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ErrandGlitchService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Cancel
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Full
+	setflag FLAG_HOENN_ERRAND_CINNABAR_GLITCH_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_CINNABAR_GLITCH
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_CINNABAR_GLITCH_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Cancel:
+	msgbox HoennSeek_Text_Errand_CINNABAR_GLITCH_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ROUTE16_FLY: ROUTE 16 house's SUPER NERD: show him a POKéMON that knows FLY.
+HoennSeek_EventScript_Errand_ROUTE16_FLY::
+	setvar VAR_0x8004, ERRAND_ROUTE16_FLY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_ROUTE16_FLY_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_ROUTE16_FLY_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_ROUTE16_FLY_Wait
+	goto HoennSeek_EventScript_Errand_ROUTE16_FLY_Ready
+
+HoennSeek_EventScript_Errand_ROUTE16_FLY_After:
+	msgbox HoennSeek_Text_Errand_ROUTE16_FLY_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE16_FLY_Wait:
+	msgbox HoennSeek_Text_Errand_ROUTE16_FLY_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE16_FLY_Intro:
+	setflag FLAG_HOENN_ERRAND_ROUTE16_FLY_ASKED
+	msgbox HoennSeek_Text_Errand_ROUTE16_FLY_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_ROUTE16_FLY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_ROUTE16_FLY_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE16_FLY_Ready:
+	msgbox HoennSeek_Text_Errand_ROUTE16_FLY_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_SHARP_BEAK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ROUTE16_FLY_Full
+	setflag FLAG_HOENN_ERRAND_ROUTE16_FLY_DONE
+	giveitem ITEM_SHARP_BEAK, 1
+	msgbox HoennSeek_Text_Errand_ROUTE16_FLY_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ROUTE16_FLY_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BUG_CLUB_JOIN: ROUTE 6 BUG CLUB: bring three kinds of BUG POKéMON to join.
+HoennSeek_EventScript_Errand_BUG_CLUB_JOIN::
+	setvar VAR_0x8004, ERRAND_BUG_CLUB_JOIN
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Wait
+	goto HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Ready
+
+HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Wait:
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_JOIN_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Intro:
+	setflag FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_ASKED
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_JOIN_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_BUG_CLUB_JOIN
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Ready:
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_JOIN_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_SILVER_POWDER, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Full
+	setflag FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_DONE
+	giveitem ITEM_SILVER_POWDER, 1
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_JOIN_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BUG_CLUB_WEEKLY: BUG CLUB weekly meeting: bring a BUG POKéMON.
+HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY::
+	setvar VAR_0x8004, ERRAND_BUG_CLUB_WEEKLY
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Wait
+	goto HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Ready
+
+HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Today:
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Wait:
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Ready:
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_ready, MSGBOX_DEFAULT
+	randomelement ITEM_SHED_SHELL, ITEM_NET_BALL
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Full
+	setflag FLAG_HOENN_ERRAND_BUG_CLUB_WEEKLY_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_BUG_CLUB_WEEKLY
+	giveitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
 HoennSeek_Text_ErrandFull::
 	.string "Oh, your BAG is full. Come back\nwhen you've made some room!$"
 
@@ -1282,3 +1994,204 @@ HoennSeek_Text_Errand_MUSIC_BOX_thanks::
 
 HoennSeek_Text_Errand_MUSIC_BOX_after::
 	.string "The music box plays its\ngentle lullaby.$"
+
+HoennSeek_Text_Errand_CELADON_MEOWTH_intro::
+	.string "Every morning there's a COIN on my\npillow. My MEOWTH brings them\lhome, but from where?\pIt slips out at night. If you see\nwhere it goes, would you tell me?$"
+
+HoennSeek_Text_Errand_CELADON_MEOWTH_wait::
+	.string "My MEOWTH sneaks out at night.\nWhere does it find all\lthose COINS?$"
+
+HoennSeek_Text_Errand_CELADON_MEOWTH_ready::
+	.string "The GAME CORNER? It picks up the\nCOINS people drop under the\lmachines? Ha! The little rascal.$"
+
+HoennSeek_Text_Errand_CELADON_MEOWTH_thanks::
+	.string "Here, take this LUCK INCENSE. I'd\nsay MEOWTH has all the luck\lit needs.$"
+
+HoennSeek_Text_Errand_CELADON_MEOWTH_after::
+	.string "I keep MEOWTH's COINS in a jar\nnow. It's almost full!$"
+
+HoennSeek_Text_Errand_GAMECORNER_MEOWTH_ready::
+	.string "Meowth? Mrrow!$"
+
+HoennSeek_Text_Errand_GAMECORNER_MEOWTH_thanks::
+	.string "The MEOWTH bats a COIN out from\nunder a slot machine, picks it up\land trots off toward the MANSION.$"
+
+HoennSeek_Text_Errand_EATATHON_intro::
+	.string "I cook for the DEPT. STORE staff,\nand every week there's food left\lover. A shame to waste it.\pIf you've got a POKéMON with a\nreal appetite, a SNORLAX or a\lMUNCHLAX, bring it by. All it\lcan eat!$"
+
+HoennSeek_Text_Errand_EATATHON_wait::
+	.string "A SNORLAX or a MUNCHLAX could\nclear my kitchen in a minute.\lBring one by!$"
+
+HoennSeek_Text_Errand_EATATHON_ready::
+	.string "Is that a hungry one I see?\nDig in!$"
+
+HoennSeek_Text_Errand_EATATHON_thanks_first::
+	.string "It ate everything. Even the pot\nlooks nervous. Here, keep these\lLEFTOVERS for the road.$"
+
+HoennSeek_Text_Errand_EATATHON_thanks::
+	.string "Clean plates all round! Take some\nBERRIES too.$"
+
+HoennSeek_Text_Errand_EATATHON_today::
+	.string "The kitchen's bare until next\nweek. Your POKéMON saw to that.$"
+
+HoennSeek_Text_Errand_PERFUMER_GLOOM_intro::
+	.string "I'm missing one scent for my new\nperfume. Sweet, a little sharp…\lpeople say a GLOOM smells\llike that.\pIf you have a GLOOM, may I take\none breath?$"
+
+HoennSeek_Text_Errand_PERFUMER_GLOOM_wait::
+	.string "A GLOOM's scent is the last note I\nneed. Do you have one?$"
+
+HoennSeek_Text_Errand_PERFUMER_GLOOM_ready::
+	.string "Oh! That's it, that's the note!\nHold still, little one…$"
+
+HoennSeek_Text_Errand_PERFUMER_GLOOM_thanks::
+	.string "I have what I need. Take this\nSMOKE BALL: one of my failed\lperfumes. It clears a room in\lno time.$"
+
+HoennSeek_Text_Errand_PERFUMER_GLOOM_after::
+	.string "The new perfume sells out every\nmorning. Nobody asks what's in it.$"
+
+HoennSeek_Text_Errand_STOCK_CLERK_intro::
+	.string "The vending machines on the DEPT.\nSTORE ROOF run dry every day, and\lmy back's no good for the stairs.\pCould you take a crate of drinks\nup to the worker there? Just tell\lhim it's from the stock house.$"
+
+HoennSeek_Text_Errand_STOCK_CLERK_wait::
+	.string "The worker on the DEPT. STORE ROOF\nis waiting for today's crate.$"
+
+HoennSeek_Text_Errand_STOCK_CLERK_ready::
+	.string "He signed the slip? You're\na lifesaver.$"
+
+HoennSeek_Text_Errand_STOCK_CLERK_thanks::
+	.string "Here, take a couple of drinks for\nyourself. Same time tomorrow?$"
+
+HoennSeek_Text_Errand_STOCK_CLERK_today::
+	.string "That's today's crate done.\nThanks again!$"
+
+HoennSeek_Text_Errand_ROOF_RESTOCK_ready::
+	.string "Is that the crate from the stock\nhouse? Perfect timing, the\lmachines are empty.$"
+
+HoennSeek_Text_Errand_ROOF_RESTOCK_thanks::
+	.string "There, signed. Tell the clerk the\nROOF says thanks.$"
+
+HoennSeek_Text_Errand_ROOF_RESTOCK_today::
+	.string "The machines are full for today.\nThanks again for the help!$"
+
+HoennSeek_Text_Errand_DOLLS_10_intro::
+	.string "You like dolls too? I can tell. A\ntrue collector has a look.\pCome back when you own ten dolls.\nI'll give you one from my spares.$"
+
+HoennSeek_Text_Errand_DOLLS_10_wait::
+	.string "Ten dolls, and you'll have a real\ncollection. Keep at it!$"
+
+HoennSeek_Text_Errand_DOLLS_10_ready::
+	.string "Ten dolls! You're a true\ncollector now.$"
+
+HoennSeek_Text_Errand_DOLLS_10_thanks::
+	.string "This SEEDOT DOLL is from my\nspares. It'll fit right in.$"
+
+HoennSeek_Text_Errand_DOLLS_25_wait::
+	.string "Twenty-five dolls, and I'll show\nyou the rarest doll I have.$"
+
+HoennSeek_Text_Errand_DOLLS_25_ready::
+	.string "Twenty-five! You might have more\ndolls than I do.$"
+
+HoennSeek_Text_Errand_DOLLS_25_thanks::
+	.string "This PORYGON DOLL is a SILPH CO.\nprototype. They only made a\lhandful. It's yours.$"
+
+HoennSeek_Text_Errand_DOLLS_25_after::
+	.string "Every doll deserves someone who\nloves it. Yours are in good hands.$"
+
+HoennSeek_Text_Errand_REPORTER_40_intro::
+	.string "I write the odd-news column.\nStrange POKéMON, local legends,\lthat sort of thing.\pYou travel a lot, don't you? Once\nyour journal has forty finds,\lbring me your stories.$"
+
+HoennSeek_Text_Errand_REPORTER_40_wait::
+	.string "Forty finds in your journal, and\nyou'll have a column's worth\lof stories.$"
+
+HoennSeek_Text_Errand_REPORTER_40_ready::
+	.string "Let me see your journal…\nWonderful! These will run\lall month.$"
+
+HoennSeek_Text_Errand_REPORTER_40_thanks::
+	.string "My paper pays in STAR PIECES.\nDon't ask me why.$"
+
+HoennSeek_Text_Errand_REPORTER_80_wait::
+	.string "My readers want more! Eighty finds\nwould make a whole page.$"
+
+HoennSeek_Text_Errand_REPORTER_80_ready::
+	.string "Eighty finds! My editor will\nbe thrilled.$"
+
+HoennSeek_Text_Errand_REPORTER_80_thanks::
+	.string "Here's your STAR PIECE. The column\nhas fan mail now.$"
+
+HoennSeek_Text_Errand_REPORTER_120_wait::
+	.string "A hundred and twenty finds, and I\ncould fill a special issue.$"
+
+HoennSeek_Text_Errand_REPORTER_120_ready::
+	.string "A hundred and twenty! This is a\nspecial issue.$"
+
+HoennSeek_Text_Errand_REPORTER_120_thanks::
+	.string "Two STAR PIECES. You've earned\nevery one.$"
+
+HoennSeek_Text_Errand_REPORTER_120_after::
+	.string "The special issue sold out.\nEveryone wants to go\lexploring now.$"
+
+HoennSeek_Text_Errand_FUCHSIA_SAFARI_intro::
+	.string "Grandpa phones every night to ask\nif anyone caught something nice in\lthe SAFARI ZONE.\pCould you show me a POKéMON you\ncaught there? I'll tell him all\labout it.$"
+
+HoennSeek_Text_Errand_FUCHSIA_SAFARI_wait::
+	.string "A POKéMON caught in a SAFARI BALL\nwould make Grandpa's day.$"
+
+HoennSeek_Text_Errand_FUCHSIA_SAFARI_ready::
+	.string "Caught in a SAFARI BALL! Grandpa\nwill love hearing about it.$"
+
+HoennSeek_Text_Errand_FUCHSIA_SAFARI_thanks::
+	.string "He'd want you to have these. A\nLUCKY PUNCH from his old CHANSEY,\land a MAX REVIVE.$"
+
+HoennSeek_Text_Errand_FUCHSIA_SAFARI_after::
+	.string "Grandpa cried a little on the\nphone. He'll say it was allergies.$"
+
+HoennSeek_Text_Errand_CINNABAR_GLITCH_ready::
+	.string "The water here flickers like a TV\nbetween channels…$"
+
+HoennSeek_Text_Errand_CINNABAR_GLITCH_cancel::
+	.string "The water settles. Whatever it was\nhas gone.$"
+
+HoennSeek_Text_Errand_CINNABAR_GLITCH_thanks::
+	.string "Something glints where it\nvanished. A STAR PIECE!$"
+
+HoennSeek_Text_Errand_CINNABAR_GLITCH_today::
+	.string "The water is still. Maybe\nnext week.$"
+
+HoennSeek_Text_Errand_ROUTE16_FLY_intro::
+	.string "A celebrity once flew in here on a\nPIDGEOT! It dropped this beak\lfeather thing on the way out.\pIf you've got a POKéMON that knows\nFLY, I'd love to see it up close.$"
+
+HoennSeek_Text_Errand_ROUTE16_FLY_wait::
+	.string "A POKéMON that knows FLY… show me\none, would you?$"
+
+HoennSeek_Text_Errand_ROUTE16_FLY_ready::
+	.string "It knows FLY! Look at those wings!$"
+
+HoennSeek_Text_Errand_ROUTE16_FLY_thanks::
+	.string "Here, take the SHARP BEAK the\ncelebrity's PIDGEOT left. It's\lbetter with someone who flies.$"
+
+HoennSeek_Text_Errand_ROUTE16_FLY_after::
+	.string "I'm saving up for a PIDGEY. One\nday I'll fly too.$"
+
+HoennSeek_Text_Errand_BUG_CLUB_JOIN_intro::
+	.string "Welcome to the BUG CLUB! To join,\nbring three different BUG POKéMON\lin your party.\pClub rules. I don't make them.\nWell, I do.$"
+
+HoennSeek_Text_Errand_BUG_CLUB_JOIN_wait::
+	.string "Three different BUG POKéMON, and\nyou're in the club!$"
+
+HoennSeek_Text_Errand_BUG_CLUB_JOIN_ready::
+	.string "One, two, three different BUG\nPOKéMON! Welcome to the club!$"
+
+HoennSeek_Text_Errand_BUG_CLUB_JOIN_thanks::
+	.string "Your membership gift: SILVER\nPOWDER. Come to our weekly meeting\lwith a BUG POKéMON!$"
+
+HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_wait::
+	.string "Members bring a BUG POKéMON to the\nweekly meeting!$"
+
+HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_ready::
+	.string "Meeting time! Show us your\nBUG POKéMON!$"
+
+HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_thanks::
+	.string "A fine specimen. Here's this\nweek's club prize.$"
+
+HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_today::
+	.string "This week's meeting is over. See\nyou next week!$"

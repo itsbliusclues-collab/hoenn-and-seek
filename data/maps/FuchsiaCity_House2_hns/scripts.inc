@@ -2,13 +2,18 @@ FuchsiaCity_House2_hns_MapScripts::
 	.byte 0
 
 FuchsiaCity_House2_EventScript_Granddaughter::	
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_WARDEN_GIRL @ Hoenn & Seek errand
 	goto_if_set FLAG_TEMP_1, FuchsiaCity_House2_EventScript_Granddaughter2
-	msgbox FuchsiaCity_House2_Text_WardensGranddaughter1, MSGBOX_NPC
+	msgbox FuchsiaCity_House2_Text_WardensGranddaughter1, MSGBOX_DEFAULT
+	release
 	setflag FLAG_TEMP_1
 	end
 
 FuchsiaCity_House2_EventScript_Granddaughter2::
-	msgbox FuchsiaCity_House2_Text_WardensGranddaughter2, MSGBOX_NPC
+	msgbox FuchsiaCity_House2_Text_WardensGranddaughter2, MSGBOX_DEFAULT
+	release
 	end
 
 FuchsiaCity_House2_EventScript_Photo::

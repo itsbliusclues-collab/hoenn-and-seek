@@ -273,3 +273,56 @@ HoennSeek_Text_TruckTooHeavy:
 HoennSeek_Text_TruckRolls:
 	.string "The truck rolled aside!\n"
 	.string "Something pink leaped out!$"
+
+@ CELADON_MEOWTH / GAMECORNER_MEOWTH: the MANSION manager's MEOWTH, in the
+@ GAME CORNER at night (its object takes FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE).
+HoennSeek_EventScript_GameCornerMeowth::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_GC_MEOWTH
+	playmoncry SPECIES_MEOWTH, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_GameCornerMeowth, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+HoennSeek_Text_GameCornerMeowth:
+	.string "Meowth!$"
+
+@ CINNABAR_GLITCH: the rock on CINNABAR's east coast, read from the water.
+HoennSeek_EventScript_CinnabarCoast::
+	lockall
+	call HoennSeek_EventScript_Giver_CINNABAR_COAST
+	msgbox HoennSeek_Text_CinnabarCoast, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_CinnabarCoast:
+	.string "Waves break against the rocks of\n"
+	.string "CINNABAR's east coast.$"
+
+@ CINNABAR_GLITCH's service: a wild PORYGON with a garbled name surfaces
+@ (VIRIDIAN's old man's tale). Running away is backing out (the week isn't
+@ used); a knockout or a catch is done.
+HoennSeek_EventScript_ErrandGlitchService::
+	msgbox HoennSeek_Text_GlitchSurfaces, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, SPECIES_PORYGON
+	setvar VAR_0x8005, 40
+	special HoennSetupProgressWildBattle
+	special HoennErrandGlitchName
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, HoennSeek_EventScript_GlitchRan
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_GlitchRan:
+	setvar VAR_RESULT, FALSE
+	return
+
+HoennSeek_Text_GlitchSurfaces:
+	.string "Something blocky and pink\n"
+	.string "rises out of the static!$"

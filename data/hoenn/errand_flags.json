@@ -9,6 +9,14 @@
    "kanto:daily",
    2
   ],
+  "FLAG_HOENN_DAILY_ERRAND_ROOF_RESTOCK": [
+   "kanto:daily",
+   4
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_STOCK_CLERK": [
+   "kanto:daily",
+   3
+  ],
   "FLAG_HOENN_DAILY_ERRAND_VERMILION_TRUCK": [
    "kanto:daily",
    1
@@ -37,6 +45,26 @@
    "kanto:flag",
    14
   ],
+  "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_ASKED": [
+   "kanto:flag",
+   63
+  ],
+  "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_DONE": [
+   "kanto:flag",
+   62
+  ],
+  "FLAG_HOENN_ERRAND_BUG_CLUB_WEEKLY_DONE": [
+   "kanto:flag",
+   64
+  ],
+  "FLAG_HOENN_ERRAND_CELADON_MEOWTH_ASKED": [
+   "kanto:flag",
+   40
+  ],
+  "FLAG_HOENN_ERRAND_CELADON_MEOWTH_DONE": [
+   "kanto:flag",
+   39
+  ],
   "FLAG_HOENN_ERRAND_CERULEAN_BURGLAR_DONE": [
    "kanto:flag",
    24
@@ -53,6 +81,10 @@
    "kanto:flag",
    22
   ],
+  "FLAG_HOENN_ERRAND_CINNABAR_GLITCH_DONE": [
+   "kanto:flag",
+   59
+  ],
   "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_ASKED": [
    "kanto:flag",
    5
@@ -60,6 +92,42 @@
   "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_DONE": [
    "kanto:flag",
    4
+  ],
+  "FLAG_HOENN_ERRAND_DOLLS_10_ASKED": [
+   "kanto:flag",
+   51
+  ],
+  "FLAG_HOENN_ERRAND_DOLLS_10_DONE": [
+   "kanto:flag",
+   50
+  ],
+  "FLAG_HOENN_ERRAND_DOLLS_25_DONE": [
+   "kanto:flag",
+   52
+  ],
+  "FLAG_HOENN_ERRAND_EATATHON_ASKED": [
+   "kanto:flag",
+   44
+  ],
+  "FLAG_HOENN_ERRAND_EATATHON_DONE": [
+   "kanto:flag",
+   43
+  ],
+  "FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_ASKED": [
+   "kanto:flag",
+   58
+  ],
+  "FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_DONE": [
+   "kanto:flag",
+   57
+  ],
+  "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_DONE": [
+   "kanto:flag",
+   41
+  ],
+  "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE": [
+   "kanto:flag",
+   42
   ],
   "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED": [
    "kanto:flag",
@@ -93,6 +161,14 @@
    "kanto:flag",
    38
   ],
+  "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_ASKED": [
+   "kanto:flag",
+   46
+  ],
+  "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_DONE": [
+   "kanto:flag",
+   45
+  ],
   "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED": [
    "kanto:flag",
    9
@@ -121,9 +197,45 @@
    "kanto:flag",
    2
   ],
+  "FLAG_HOENN_ERRAND_REPORTER_120_DONE": [
+   "kanto:flag",
+   56
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_40_ASKED": [
+   "kanto:flag",
+   54
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_40_DONE": [
+   "kanto:flag",
+   53
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_80_DONE": [
+   "kanto:flag",
+   55
+  ],
+  "FLAG_HOENN_ERRAND_ROOF_RESTOCK_DONE": [
+   "kanto:flag",
+   49
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE16_FLY_ASKED": [
+   "kanto:flag",
+   61
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE16_FLY_DONE": [
+   "kanto:flag",
+   60
+  ],
   "FLAG_HOENN_ERRAND_SCHOOL_LAUGH_DONE": [
    "kanto:flag",
    35
+  ],
+  "FLAG_HOENN_ERRAND_STOCK_CLERK_ASKED": [
+   "kanto:flag",
+   48
+  ],
+  "FLAG_HOENN_ERRAND_STOCK_CLERK_DONE": [
+   "kanto:flag",
+   47
   ],
   "FLAG_HOENN_ERRAND_SWIM_BALLET_ASKED": [
    "kanto:flag",
@@ -168,6 +280,18 @@
   "FLAG_HOENN_ERRAND_VIRIDIAN_FISHER_DONE": [
    "kanto:flag",
    6
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_BUG_CLUB_WEEKLY": [
+   "kanto:weekly",
+   4
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_CINNABAR_GLITCH": [
+   "kanto:weekly",
+   3
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_EATATHON": [
+   "kanto:weekly",
+   2
   ],
   "FLAG_HOENN_WEEKLY_ERRAND_HERBALIST_MINT": [
    "kanto:weekly",

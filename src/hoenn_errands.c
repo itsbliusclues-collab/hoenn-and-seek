@@ -26,6 +26,8 @@
 // nothing to say returns, so the giver's own script runs after it.
 #include "global.h"
 #include "event_data.h"
+#include "pokemon.h"
+#include "string_util.h"
 #include "hoenn_hints.h"
 #include "rtc.h"
 #include "constants/weather.h"
@@ -110,6 +112,18 @@ void HoennUpdateErrands(void)
         else
             FlagSet(e->hideFlag);
     }
+}
+
+// CINNABAR_GLITCH (the water east of CINNABAR): after HoennSetupProgressWildBattle
+// has made the wild PORYGON, give it a garbled name, as if the water had
+// scrambled it. Only the name changes; it's an ordinary PORYGON once caught.
+void HoennErrandGlitchName(void)
+{
+    static const u8 sGlitchName[] = _("{PK}{PK}♀▶9×");
+    u8 name[POKEMON_NAME_LENGTH + 1];
+
+    StringCopy(name, sGlitchName);
+    SetMonData(&gEnemyParty[0], MON_DATA_NICKNAME, name);
 }
 
 #endif // IS_HNS

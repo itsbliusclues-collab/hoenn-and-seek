@@ -2135,6 +2135,36 @@ HoennSeek_Text_Hint_LineStoryLavenderHaunter::
 HoennSeek_Text_Hint_LineStoryMusicBox::
 	.string "The NAME RATER has an old music\nbox. They say it only plays at\lnight, a little more each night.$"
 
+HoennSeek_Text_Hint_LineStoryCeladonMeowth::
+	.string "The MANSION manager's MEOWTH\nsneaks out every night and comes\lhome with a COIN. Where does\lit go?$"
+
+HoennSeek_Text_Hint_LineStoryEatathon::
+	.string "A chef in town hates wasting food.\nHe says a SNORLAX could clear his\lkitchen in a minute.$"
+
+HoennSeek_Text_Hint_LineStoryPerfumer::
+	.string "The perfumer is stuck on a new\nscent. Something sweet and sharp,\llike a GLOOM.$"
+
+HoennSeek_Text_Hint_LineStoryStockClerk::
+	.string "The DEPT. STORE ROOF's drink\nmachines run dry every day. The\lstock house clerk can't manage\lthe stairs.$"
+
+HoennSeek_Text_Hint_LineStoryRoute16Fly::
+	.string "A guy in the house on ROUTE 16\ncan't stop talking about a\lcelebrity's PIDGEOT. He'd love to\lsee FLY up close.$"
+
+HoennSeek_Text_Hint_LineStoryDollCollector::
+	.string "A doll collector lives here. They\nsay she keeps a SILPH CO.\lprototype doll for a\ltrue collector.$"
+
+HoennSeek_Text_Hint_LineStoryReporter::
+	.string "The odd-news reporter here pays\nfor good stories. Fill your\ljournal and pay her a visit.$"
+
+HoennSeek_Text_Hint_LineStoryBugClub::
+	.string "The BUG CLUB on ROUTE 6 takes new\nmembers. You need three kinds of\lBUG POKéMON to join.$"
+
+HoennSeek_Text_Hint_LineStoryWardenGirl::
+	.string "The SAFARI WARDEN's granddaughter\nlives here. She'd love to hear\labout something you caught in the\lSAFARI ZONE.$"
+
+HoennSeek_Text_Hint_LineStoryCinnabarGlitch::
+	.string "Off CINNABAR's east coast, the\nwater flickers some weeks. I swear\lI saw something blocky out there.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 
