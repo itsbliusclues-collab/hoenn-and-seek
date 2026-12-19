@@ -20,6 +20,7 @@ ViridianForest_EventScript_Rob::
 	trainerbattle_single TRAINER_ROB_HNS, Route2_Text_BugCatcherRob_Seen, Route2_Text_BugCatcherRob_Beaten, ViridianForest_EventScript_RegisterRob
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, ViridianForest_EventScript_RematchRob
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route2_Text_BugCatcherRob_AfterBattle, MSGBOX_AUTOCLOSE
 	end
 

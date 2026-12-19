@@ -15,6 +15,7 @@ Route20_EventScript_Nicole::
 	trainerbattle_single TRAINER_NICOLE_HNS, Route20_Text_SwimmerfNicoleSeen, Route20_Text_SwimmerfNicoleBeaten, Route20_EventScript_RegisterNicole
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_RematchNicole
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route20_Text_SwimmerfNicoleAfterBattle, MSGBOX_AUTOCLOSE
 	end
 

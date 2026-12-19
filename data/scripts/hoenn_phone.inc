@@ -238,9 +238,15 @@ HoennSeek_EventScript_VRWallyRegister::
 	playfanfare MUS_REGISTER_MATCH_CALL
 	msgbox HoennSeek_Text_WallyRegistered, MSGBOX_DEFAULT
 	waitfanfare
+	msgbox HoennSeek_Text_WallyToLab, MSGBOX_DEFAULT
 	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
+@ (Kept for a save that had his rematch armed by a call; since 2.3 his VICTORY
+@ ROAD object is hidden once you've beaten him, src/hoenn_vs_seeker.c.)
 HoennSeek_EventScript_VRWallyRematch::
 	trainerbattle_rematch TRAINER_WALLY_VR_2, HoennSeek_Text_WallyRematchIntro, VictoryRoad_1F_Text_WallyDefeat
 	msgbox HoennSeek_Text_WallyRematchAfter, MSGBOX_AUTOCLOSE
@@ -520,15 +526,15 @@ HoennSeek_Text_BrendanPhone7::
 	.string "mountain someday. You'll see.$"
 
 HoennSeek_Text_WallyPhone0::
-	.string "WALLY: Hi, {PLAYER}! I'm still\n"
-	.string "training at VICTORY ROAD.\p"
+	.string "WALLY: Hi, {PLAYER}! I'm\n"
+	.string "training at PROF. BIRCH's lab.\p"
 	.string "My GARDEVOIR and I get a\n"
 	.string "little stronger every day!$"
 
 HoennSeek_Text_WallyPhone1::
 	.string "WALLY: You beat WALLACE! I\n"
 	.string "knew you could!\p"
-	.string "I'm still at VICTORY ROAD.\n"
+	.string "I'm at PROF. BIRCH's lab.\n"
 	.string "Come battle me again sometime!$"
 
 HoennSeek_Text_WallyCall1::
@@ -543,17 +549,23 @@ HoennSeek_Text_WallyCall2::
 	.string "He says I've grown taller. I\n"
 	.string "think my GARDEVOIR did too!$"
 
-HoennSeek_Text_WallyCallBattle::
+HoennSeek_Text_WallyCallLab::
 	.string "{PLAYER}, it's WALLY!\p"
-	.string "I'm at VICTORY ROAD. I think\n"
-	.string "I'm ready for another battle.\l"
-	.string "Will you come?$"
+	.string "PROF. BIRCH lets me train with\n"
+	.string "the POKéMON at his lab.\p"
+	.string "Come by anytime. I'll always\n"
+	.string "be ready for a battle!$"
 
 HoennSeek_Text_WallyRegister::
 	.string "WALLY: That was amazing… Can I\n"
 	.string "have your number? I want to\l"
-	.string "call you when I'm ready to\l"
-	.string "battle again!$"
+	.string "tell you how my training goes!$"
+
+HoennSeek_Text_WallyToLab::
+	.string "WALLY: PROF. BIRCH said I can\n"
+	.string "train at his lab in LITTLEROOT.\p"
+	.string "Come find me there whenever you\n"
+	.string "want a battle. No call needed!$"
 
 HoennSeek_Text_WallyRegistered::
 	.string "Registered WALLY in\n"

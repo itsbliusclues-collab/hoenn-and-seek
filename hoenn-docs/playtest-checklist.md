@@ -1560,7 +1560,25 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] Walk into an answering trainer's sight: they walk up and battle with the team your badges allow. After the battle they stop spinning.
 - [ ] Use it again straight away: it says how many steps it needs. After 100 steps it recharges and the answering trainers go back to normal.
 - [ ] Works in METEOR FALLS and VICTORY ROAD (cave maps); says it can't be used inside houses.
-- [ ] While you hold it, a trainer's call (255 steps on their route) is small talk, never a battle request. WALLY's calls still ask for his rematch.
+- [ ] While you hold it, a trainer's call (255 steps on their route) is small talk, never a battle request. (Since part 2 WALLY's calls never ask for a battle either.)
+
+## Vs. Seeker, part 2: getting it, your reputation (Dec 19)
+- [ ] With 3+ JOHTO BADGES and ETHAN or LYRA's number, walk past GOLDENROD GYM: they spot you near the GYM sign, explain the VS. SEEKER, hand it over (no name box on "Obtained") and walk off. They're not there during ROCKET's takeover, and gone for good afterwards.
+- [ ] A save that's already in KANTO or HOENN gets the walk-up on its next GOLDENROD visit; with all 16 BADGES (they stayed on as OAK's aide) they say they're home visiting.
+- [ ] Beat 10 rematches: ETHAN or LYRA call and name the route where you've beaten the most trainers again; the Seeker then needs 75 steps (50 from 25 wins).
+- [ ] Beat ROUTE 30's JOEY again (its only rematch trainer): from then on he always answers the Seeker. Check a route with several rematch trainers answers every time only once all of them are beaten again.
+- [ ] From 50 rematch wins, a trainer who answered walks up from a couple of tiles further than their usual sight.
+- [ ] The journal's JOHTO page has "The VS. SEEKER" with your rematch count and the number of routes that always answer.
+- [ ] Carry it into HOENN with BRENDAN and MAY's numbers: BRENDAN calls once.
+- [ ] The GOLDENROD POKéMON CENTER granny mentions the researcher waiting by the GYM; CELADON's and SLATEPORT's POKéMON CENTER NPCs talk about the signal, and about you from 25 wins; SILVER at INDIGO scoffs at it.
+- [ ] Beat WALLY at VICTORY ROAD's exit: he gives his number, says he'll train at PROF. BIRCH's lab and leaves. At the lab he battles you (his rematch team) every time you talk to him; his contact says LITTLEROOT TOWN.
+
+## Vs. Seeker, part 3: trainer text (Dec 19)
+- [ ] Beat a phone trainer for the first time while holding the VS. SEEKER: after "Registered … in the POKéGEAR" they add a VS. SEEKER line naming their route. Without it, nothing new. Read a few in each region (the lines are in `data/hoenn/seeker_talk.json`).
+- [ ] Once you've won a rematch against someone, talking to them goes through their old phone small talk, one line a talk, then their after-rematch line. Check the Pokémon they name is on their team and the line makes sense for it (lines tied to one species were reworded, e.g. JOSE's FARFETCH'D's stick).
+- [ ] Two-trainer pairs (AMY & LIV, ANNA & MEG, JOHN & JAY, LILA & ROY, KIRA & DAN): each speaker gets their own name card.
+- [ ] The 9 gift trainers (WADE, ALAN, DANA, DEREK, TULLY, WILTON, KENJI, BEVERLY, JOSE): with the Seeker, about one answer in four shows a heart instead of !!; talking hands over the gift, the next talk is the rematch. Their calls no longer offer gifts while you hold it.
+- [ ] A trainer beaten before this build (old save): no number line (that scene doesn't replay), but the small talk after a rematch works.
 
 
 ## Errands, part 1: the engine (Dec 19; `region-content-plan.md`)

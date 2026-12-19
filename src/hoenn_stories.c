@@ -422,7 +422,7 @@ u16 HoennStoriesDueCall(void)
      && VarGet(VAR_HOENN_ROBIN_TRAINED) >= HOENN_ROBIN_SESSIONS
      && ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum) != MAP_ROUTE22_HNS)
         return HOENN_CALL_ROBIN;
-    return HOENN_CALL_NONE;
+    return HoennVsSeekerDueCall(); // 2.3: the Vs. Seeker's calls come last (src/hoenn_vs_seeker.c)
 }
 
 // K4: the foreman waits on CINNABAR's beach once BLAINE has his quiz book

@@ -15,6 +15,7 @@ HoennSeek_EventScript_T_KiraAndDan1::
 	trainerbattle_double TRAINER_KIRA_AND_DAN_1, HoennSeek_Text_Intro_hopeful_double_0, AbandonedShip_Rooms2_1F_Text_DanDefeat, AbandonedShip_Rooms2_1F_Text_DanNotEnoughMons, HoennSeek_EventScript_T_KiraAndDan1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_KiraAndDan1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox AbandonedShip_Rooms2_1F_Text_DanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -67,6 +68,7 @@ HoennSeek_EventScript_T_Ethan1::
 	trainerbattle_single TRAINER_ETHAN_1, JaggedPass_Text_EthanIntro, JaggedPass_Text_EthanDefeat, HoennSeek_EventScript_T_Ethan1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Ethan1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox JaggedPass_Text_EthanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -87,6 +89,7 @@ HoennSeek_EventScript_T_Diana1::
 	trainerbattle_single TRAINER_DIANA_1, JaggedPass_Text_DianaIntro, JaggedPass_Text_DianaDefeat, HoennSeek_EventScript_T_Diana1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Diana1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox JaggedPass_Text_DianaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -115,6 +118,7 @@ HoennSeek_EventScript_T_Nicolas1::
 	trainerbattle_single TRAINER_NICOLAS_1, HoennSeek_Text_Intro_strong_0, MeteorFalls_1F_2R_Text_NicolasDefeat, HoennSeek_EventScript_T_Nicolas1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Nicolas1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox MeteorFalls_1F_2R_Text_NicolasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -135,6 +139,7 @@ HoennSeek_EventScript_T_JohnAndJay1::
 	trainerbattle_double TRAINER_JOHN_AND_JAY_1, HoennSeek_Text_Intro_strong_double_0, MeteorFalls_1F_2R_Text_JohnDefeat, MeteorFalls_1F_2R_Text_JohnNotEnoughMons, HoennSeek_EventScript_T_JohnAndJay1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_JohnAndJay1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox MeteorFalls_1F_2R_Text_JohnPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -155,6 +160,7 @@ HoennSeek_EventScript_T_Shelby1::
 	trainerbattle_single TRAINER_SHELBY_1, HoennSeek_Text_Intro_strong_4, MtChimney_Text_ShelbyDefeat, HoennSeek_EventScript_T_Shelby1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Shelby1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox MtChimney_Text_ShelbyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -187,6 +193,7 @@ HoennSeek_EventScript_T_Sawyer1::
 	trainerbattle_single TRAINER_SAWYER_1, HoennSeek_Text_Intro_hopeful_1, MtChimney_Text_SawyerDefeat, HoennSeek_EventScript_T_Sawyer1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Sawyer1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox MtChimney_Text_SawyerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -261,6 +268,7 @@ HoennSeek_EventScript_T_Valerie1::
 	trainerbattle_single TRAINER_VALERIE_1, HoennSeek_Text_Intro_hopeful_2, MtPyre_6F_Text_ValerieDefeat, HoennSeek_EventScript_T_Valerie1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Valerie1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox MtPyre_6F_Text_ValeriePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -295,6 +303,7 @@ HoennSeek_EventScript_T_Calvin1::
 	trainerbattle_single TRAINER_CALVIN_1, Route102_Text_CalvinIntro, Route102_Text_CalvinDefeated, HoennSeek_EventScript_T_Calvin1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Calvin1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route102_Text_CalvinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -345,6 +354,7 @@ HoennSeek_EventScript_T_AmyAndLiv1::
 	trainerbattle_double TRAINER_AMY_AND_LIV_1, Route103_Text_LivIntro, Route103_Text_LivDefeated, Route103_Text_LivNotEnoughPokemon, HoennSeek_EventScript_T_AmyAndLiv1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_AmyAndLiv1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route103_Text_LivPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -403,6 +413,7 @@ HoennSeek_EventScript_T_Haley1::
 	trainerbattle_single TRAINER_HALEY_1, Route104_Text_HaleyIntro, Route104_Text_HaleyDefeat, HoennSeek_EventScript_T_Haley1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Haley1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route104_Text_HaleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -637,6 +648,7 @@ HoennSeek_EventScript_T_Lola1::
 	trainerbattle_single TRAINER_LOLA_1, Route109_Text_LolaIntro, Route109_Text_LolaDefeated, HoennSeek_EventScript_T_Lola1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Lola1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route109_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -914,6 +926,7 @@ HoennSeek_EventScript_T_Brooke1::
 	trainerbattle_single TRAINER_BROOKE_1, HoennSeek_Text_Intro_strong_1, Route111_Text_BrookeDefeat, HoennSeek_EventScript_T_Brooke1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Brooke1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route111_Text_BrookePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -934,6 +947,7 @@ HoennSeek_EventScript_T_Wilton1::
 	trainerbattle_single TRAINER_WILTON_1, HoennSeek_Text_Intro_strong_3, Route111_Text_WiltonDefeat, HoennSeek_EventScript_T_Wilton1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Wilton1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route111_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1004,6 +1018,7 @@ HoennSeek_EventScript_T_Trent1::
 	trainerbattle_single TRAINER_TRENT_1, HoennSeek_Text_Intro_hopeful_3, Route112_Text_TrentDefeat, HoennSeek_EventScript_T_Trent1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Trent1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route112_Text_TrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1061,6 +1076,7 @@ HoennSeek_EventScript_T_Madeline1::
 	trainerbattle_single TRAINER_MADELINE_1, HoennSeek_Text_Intro_hopeful_1, Route113_Text_MadelineDefeat, HoennSeek_EventScript_T_Madeline1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Madeline1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route113_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1081,6 +1097,7 @@ HoennSeek_EventScript_T_Lao1::
 	trainerbattle_single TRAINER_LAO_1, Route113_Text_LaoIntro, Route113_Text_LaoDefeat, HoennSeek_EventScript_T_Lao1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Lao1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route113_Text_LaoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1198,6 +1215,7 @@ HoennSeek_EventScript_T_Bernie1::
 	trainerbattle_single TRAINER_BERNIE_1, HoennSeek_Text_Intro_hopeful_1, Route114_Text_BernieDefeat, HoennSeek_EventScript_T_Bernie1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Bernie1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route114_Text_BerniePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1235,6 +1253,7 @@ HoennSeek_EventScript_T_Timothy1::
 	trainerbattle_single TRAINER_TIMOTHY_1, HoennSeek_Text_Intro_strong_2, Route115_Text_TimothyDefeat, HoennSeek_EventScript_T_Timothy1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Timothy1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route115_Text_TimothyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1255,6 +1274,7 @@ HoennSeek_EventScript_T_Nob1::
 	trainerbattle_single TRAINER_NOB_1, HoennSeek_Text_Intro_hopeful_1, Route115_Text_NobDefeat, HoennSeek_EventScript_T_Nob1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Nob1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route115_Text_NobPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1275,6 +1295,7 @@ HoennSeek_EventScript_T_Cyndy1::
 	trainerbattle_single TRAINER_CYNDY_1, HoennSeek_Text_Intro_hopeful_3, Route115_Text_CyndyDefeat, HoennSeek_EventScript_T_Cyndy1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Cyndy1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route115_Text_CyndyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1392,6 +1413,7 @@ HoennSeek_EventScript_T_Karen1::
 	trainerbattle_single TRAINER_KAREN_1, Route116_Text_KarenIntro, Route116_Text_KarenDefeat, HoennSeek_EventScript_T_Karen1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Karen1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route116_Text_KarenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1451,6 +1473,7 @@ HoennSeek_EventScript_T_Dylan1::
 	trainerbattle_single TRAINER_DYLAN_1, HoennSeek_Text_Intro_hopeful_4, Route117_Text_DylanDefeat, HoennSeek_EventScript_T_Dylan1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Dylan1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route117_Text_DylanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1486,6 +1509,7 @@ HoennSeek_EventScript_T_Isaac1::
 	trainerbattle_single TRAINER_ISAAC_1, HoennSeek_Text_Intro_hopeful_1, Route117_Text_IsaacDefeat, HoennSeek_EventScript_T_Isaac1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Isaac1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route117_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1515,6 +1539,7 @@ HoennSeek_EventScript_T_AnnaAndMeg1::
 	trainerbattle_double TRAINER_ANNA_AND_MEG_1, HoennSeek_Text_Intro_hopeful_double_0, Route117_Text_MegDefeat, Route117_Text_MegNotEnoughMons, HoennSeek_EventScript_T_AnnaAndMeg1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_AnnaAndMeg1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route117_Text_MegPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1552,6 +1577,7 @@ HoennSeek_EventScript_T_Rose1::
 	trainerbattle_single TRAINER_ROSE_1, HoennSeek_Text_Intro_hopeful_2, Route118_Text_RoseDefeat, HoennSeek_EventScript_T_Rose1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Rose1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route118_Text_RosePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1615,6 +1641,7 @@ HoennSeek_EventScript_T_Jackson1::
 	trainerbattle_single TRAINER_JACKSON_1, HoennSeek_Text_Intro_strong_0, Route119_Text_JacksonDefeat, HoennSeek_EventScript_T_Jackson1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Jackson1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route119_Text_JacksonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1639,6 +1666,7 @@ HoennSeek_EventScript_T_Catherine1::
 	trainerbattle_single TRAINER_CATHERINE_1, HoennSeek_Text_Intro_strong_3, Route119_Text_CatherineDefeat, HoennSeek_EventScript_T_Catherine1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Catherine1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route119_Text_CatherinePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1722,6 +1750,7 @@ HoennSeek_EventScript_T_Robert1::
 	trainerbattle_single TRAINER_ROBERT_1, HoennSeek_Text_Intro_hopeful_5, Route120_Text_RobertDefeat, HoennSeek_EventScript_T_Robert1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Robert1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route120_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1838,6 +1867,7 @@ HoennSeek_EventScript_T_Walter1::
 	trainerbattle_single TRAINER_WALTER_1, HoennSeek_Text_Intro_hopeful_3, Route121_Text_WalterDefeat, HoennSeek_EventScript_T_Walter1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Walter1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route121_Text_WalterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1862,6 +1892,7 @@ HoennSeek_EventScript_T_Jessica1::
 	trainerbattle_single TRAINER_JESSICA_1, HoennSeek_Text_Intro_hopeful_2, Route121_Text_JessicaDefeat, HoennSeek_EventScript_T_Jessica1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Jessica1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route121_Text_JessicaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1899,6 +1930,7 @@ HoennSeek_EventScript_T_Cristin1::
 	trainerbattle_single TRAINER_CRISTIN_1, HoennSeek_Text_Intro_strong_0, Route121_Text_CristinDefeat, HoennSeek_EventScript_T_Cristin1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Cristin1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route121_Text_CristinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -1990,6 +2022,7 @@ HoennSeek_EventScript_T_Fernando1::
 	trainerbattle_single TRAINER_FERNANDO_1, HoennSeek_Text_Intro_hopeful_3, Route123_Text_FernandoDefeat, HoennSeek_EventScript_T_Fernando1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Fernando1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route123_Text_FernandoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -2050,6 +2083,7 @@ HoennSeek_EventScript_T_LilaAndRoy1::
 	trainerbattle_double TRAINER_LILA_AND_ROY_1, HoennSeek_Text_Intro_hopeful_double_1, Route124_Text_LilaDefeat, Route124_Text_LilaNotEnoughMons, HoennSeek_EventScript_T_LilaAndRoy1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_LilaAndRoy1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route124_Text_LilaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -2220,6 +2254,7 @@ HoennSeek_EventScript_T_Koji1::
 	trainerbattle_single TRAINER_KOJI_1, HoennSeek_Text_Intro_hopeful_3, Route127_Text_KojiDefeat, HoennSeek_EventScript_T_Koji1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Koji1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route127_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -2245,6 +2280,7 @@ HoennSeek_EventScript_T_Isaiah1::
 	trainerbattle_single TRAINER_ISAIAH_1, HoennSeek_Text_Intro_hopeful_4, Route128_Text_IsaiahDefeat, HoennSeek_EventScript_T_Isaiah1_Register
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_T_Isaiah1_Rematch
+	call HoennSeek_EventScript_RematchTalk
 	msgbox Route128_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 

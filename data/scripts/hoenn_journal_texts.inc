@@ -706,6 +706,18 @@ HoennSeek_Text_JournalJennyIceThiefStep1::
 HoennSeek_Text_JournalJennyIceThiefStep2::
 	.string "The ICE PATH thief was a SNEASEL,\nand you got its stash back. Tell\lOFFICER JENNY in BLACKTHORN.$"
 
+HoennSeek_Text_JournalVsSeekerHint::
+	.string "A trainer signal?$"
+
+HoennSeek_Text_JournalVsSeekerTitle::
+	.string "The VS. SEEKER$"
+
+HoennSeek_Text_JournalVsSeekerRumor::
+	.string "PROF. ELM's field researcher has a\ngadget that calls trainers back\lfor a rematch, and was waiting by\lGOLDENROD GYM.$"
+
+HoennSeek_Text_JournalVsSeekerFoundText::
+	.string "Rematches won: {STR_VAR_1}. At 10 it\ncharges faster, at 25 more\ltrainers answer, at 50 they come\llooking for you. Beat every\ltrainer on a route again, and\lthey'll always answer: {STR_VAR_2}\lso far.$"
+
 HoennSeek_Text_JournalJennySquadHint::
 	.string "A SQUIRTLE gang?$"
 
