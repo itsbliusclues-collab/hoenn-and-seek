@@ -273,6 +273,17 @@
     "STORY_SWIM_BALLET": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_SWIM_BALLET_DONE"}],
       "text": ["The swim coach wants a sea POKéMON for her water ballet. Something graceful, like SEEL or LAPRAS."]},
 
+    "STORY_CERULEAN_BURGLAR": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_CERULEAN_LOOT_DONE"}],
+      "text": ["A thief keeps sneaking into a house here at night. The old man who lives there is fed up."]},
+    "STORY_VERMILION_KID": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_VERMILION_KID_DONE"}],
+      "text": ["A kid swears there's a MEW under the old truck by the harbor. Nobody's strong enough to move it."]},
+    "STORY_VERMILION_PIKACHU": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_VERMILION_PIKACHU_DONE"}],
+      "text": ["An old man here never stops talking about his old PIKACHU. He'd love to see one walking with its TRAINER."]},
+    "STORY_LAVENDER_HAUNTER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_DONE"}],
+      "text": ["A CHANNELER here worries about an old friend at SAFFRON's PSYCHIC SCHOOL who never laughs anymore."]},
+    "STORY_MUSIC_BOX": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_MUSIC_BOX_DONE"}],
+      "text": ["The NAME RATER has an old music box. They say it only plays at night, a little more each night."]},
+
     "FORECAST":       {"kind": "forecast"}
   },
 
@@ -634,7 +645,7 @@
     {"map": "BlackthornCity_Mart_hns",           "script": "BlackthornMart_EventScript_CoolTrainerM", "key": "BlackthornMartTrainer", "lines": ["RUMOR_HONEY_TRAIL"]},
     {"map": "Route10_PowerPlantEntrance_hns",    "script": "Route10_PowerPlantEntrance_EventScript_Engineer3", "key": "PowerPlantEngineer", "lines": ["FORECAST", "STORY_ZAPDOS_STORM"]},
     {"map": "Route113_GlassWorkshop",            "script": "Route113_GlassWorkshop_EventScript_NinjaBoy", "key": "GlassWorkshopBoy", "lines": ["RUMOR_MOLTRES_FLYOVER", "STORY_GLASS_ORDERS"]},
-    {"map": "LavenderTown_hns",                  "script": "LavenderTown_EventScript_PokefanM", "key": "LavenderPokefan", "lines": ["RUMOR_ONIX_BORE"]},
+    {"map": "LavenderTown_hns",                  "script": "LavenderTown_EventScript_PokefanM", "key": "LavenderPokefan", "lines": ["RUMOR_ONIX_BORE", "STORY_LAVENDER_HAUNTER", "STORY_MUSIC_BOX"]},
     {"map": "VioletCity_hns",                    "script": "VioletCity_EventScript_Youngster", "key": "VioletYoungster", "lines": ["RUMOR_DUNSPARCE_BURROW"]},
     {"map": "PalletTown_hns",                    "script": "PalletTown_EventScript_Fatman", "key": "PalletFatman", "lines": ["RUMOR_TANGELA_VINES"]},
     {"map": "FuchsiaCity_SafariZoneBrush_hns",   "script": "SafariZoneFuchsia_EventScript_Attendant1", "key": "SafariBrushWarden", "lines": ["RUMOR_KANGA_BABY"]},
@@ -666,8 +677,8 @@
     {"map": "PalletTown_hns", "script": "PalletTown_EventScript_Woman", "key": "React_PalletWoman", "lines": ["STORY_RED_MOM_PIKACHU", "STORY_MIMEY_SWEEP"], "react": true},
     {"map": "ViridianCity_hns", "script": "ViridianCity_EventScript_Youngster", "key": "React_ViridianYoungster", "lines": ["STORY_COFFEE_GRAMPS", "STORY_VIRIDIAN_FISHER"], "react": true},
     {"map": "PewterCity_hns", "script": "PewterCity_EventScript_Bugcatcher", "key": "React_PewterBugCatcher", "lines": ["STORY_PEWTER_KIDS"], "react": true},
-    {"map": "CeruleanCity_hns", "script": "CeruleanCity_EventScript_Boy", "key": "React_CeruleanBoy", "lines": ["STORY_BIKE_PIKACHU", "STORY_BADGE_FAN", "STORY_SWIM_BALLET"], "react": true},
-    {"map": "VermilionCity_hns", "script": "VermilionCity_EventScript_Teacher", "key": "React_VermilionTeacher", "lines": [], "react": true},
+    {"map": "CeruleanCity_hns", "script": "CeruleanCity_EventScript_Boy", "key": "React_CeruleanBoy", "lines": ["STORY_BIKE_PIKACHU", "STORY_BADGE_FAN", "STORY_SWIM_BALLET", "STORY_CERULEAN_BURGLAR"], "react": true},
+    {"map": "VermilionCity_hns", "script": "VermilionCity_EventScript_Teacher", "key": "React_VermilionTeacher", "lines": ["STORY_VERMILION_KID", "STORY_VERMILION_PIKACHU"], "react": true},
     {"map": "CeladonCity_hns", "script": "CeladonCity_EventScript_Lass", "key": "React_CeladonLass", "lines": [], "react": true},
     {"map": "FuchsiaCity_hns", "script": "FuchsiaCity_EventScript_Youngster", "key": "React_FuchsiaYoungster", "lines": [], "react": true},
     {"map": "SaffronCity_hns", "script": "SaffronCity_EventScript_Lass2", "key": "React_SaffronLass2", "lines": [], "react": true},

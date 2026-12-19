@@ -72,11 +72,52 @@ HoennSeek_EventScript_Giver_SWIM_COACH::
 	call HoennSeek_EventScript_Errand_SWIM_BALLET
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CERULEAN_GURU::
+	call HoennSeek_EventScript_Errand_CERULEAN_LOOT
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BURGLAR::
+	call HoennSeek_EventScript_Errand_CERULEAN_BURGLAR
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_VERMILION_KID::
+	call HoennSeek_EventScript_Errand_VERMILION_KID
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_TRUCK::
+	call HoennSeek_EventScript_Errand_VERMILION_TRUCK
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_PIKACHU_GENT::
+	call HoennSeek_EventScript_Errand_VERMILION_PIKACHU
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LAVENDER_CHANNELER::
+	call HoennSeek_EventScript_Errand_LAVENDER_HAUNTER
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_SCHOOL_TEACHER::
+	call HoennSeek_EventScript_Errand_SCHOOL_LAUGH
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_MUSIC_BOX::
+	call HoennSeek_EventScript_Errand_MUSIC_BOX
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_HERBALIST_MINT_Intro
@@ -115,6 +156,7 @@ HoennSeek_EventScript_Errand_RED_MOM_PIKACHU::
 	setvar VAR_0x8004, ERRAND_RED_MOM_PIKACHU
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_RED_MOM_PIKACHU_Ready
@@ -139,6 +181,7 @@ HoennSeek_EventScript_Errand_MIMEY_SWEEP::
 	setvar VAR_0x8004, ERRAND_MIMEY_SWEEP
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_MIMEY_SWEEP_Today
@@ -319,6 +362,7 @@ HoennSeek_EventScript_Errand_PEWTER_KID_MUSEUM::
 	setvar VAR_0x8004, ERRAND_PEWTER_KID_MUSEUM
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_PEWTER_KID_MUSEUM_Ready
@@ -346,6 +390,7 @@ HoennSeek_EventScript_Errand_PEWTER_KID_GYM::
 	setvar VAR_0x8004, ERRAND_PEWTER_KID_GYM
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_PEWTER_KID_GYM_Ready
@@ -373,6 +418,7 @@ HoennSeek_EventScript_Errand_PEWTER_KID_MART::
 	setvar VAR_0x8004, ERRAND_PEWTER_KID_MART
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_PEWTER_KID_MART_Ready
@@ -400,6 +446,7 @@ HoennSeek_EventScript_Errand_PEWTER_KID_ROUTE3::
 	setvar VAR_0x8004, ERRAND_PEWTER_KID_ROUTE3
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_PEWTER_KID_ROUTE3_Ready
@@ -473,6 +520,7 @@ HoennSeek_EventScript_Errand_BADGE_FAN_2::
 	setvar VAR_0x8004, ERRAND_BADGE_FAN_2
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_BADGE_FAN_2_Ready
@@ -497,6 +545,7 @@ HoennSeek_EventScript_Errand_BADGE_FAN_4::
 	setvar VAR_0x8004, ERRAND_BADGE_FAN_4
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_BADGE_FAN_4_Ready
@@ -521,6 +570,7 @@ HoennSeek_EventScript_Errand_BADGE_FAN_6::
 	setvar VAR_0x8004, ERRAND_BADGE_FAN_6
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_BADGE_FAN_6_Ready
@@ -545,6 +595,7 @@ HoennSeek_EventScript_Errand_BADGE_FAN_8::
 	setvar VAR_0x8004, ERRAND_BADGE_FAN_8
 	specialvar VAR_RESULT, HoennErrandState
 	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
 	lock
 	faceplayer
 	goto HoennSeek_EventScript_Errand_BADGE_FAN_8_Ready
@@ -608,6 +659,355 @@ HoennSeek_EventScript_Errand_SWIM_BALLET_Ready:
 HoennSeek_EventScript_Errand_SWIM_BALLET_Full:
 	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
 	release
+	end
+
+@ CERULEAN_LOOT: CERULEAN House 2's old man: a petty thief, GUS, sneaks in at night; beat him (CERULEAN_BURGLAR) and the loot comes back.
+HoennSeek_EventScript_Errand_CERULEAN_LOOT::
+	setvar VAR_0x8004, ERRAND_CERULEAN_LOOT
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_CERULEAN_LOOT_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_CERULEAN_LOOT_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_CERULEAN_LOOT_Wait
+	goto HoennSeek_EventScript_Errand_CERULEAN_LOOT_Ready
+
+HoennSeek_EventScript_Errand_CERULEAN_LOOT_After:
+	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CERULEAN_LOOT_Wait:
+	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CERULEAN_LOOT_Intro:
+	setflag FLAG_HOENN_ERRAND_CERULEAN_LOOT_ASKED
+	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_CERULEAN_LOOT
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_CERULEAN_LOOT_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_CERULEAN_LOOT_Ready:
+	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_NUGGET, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CERULEAN_LOOT_Full
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CERULEAN_LOOT_Full
+	setflag FLAG_HOENN_ERRAND_CERULEAN_LOOT_DONE
+	giveitem ITEM_NUGGET, 1
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CERULEAN_LOOT_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ CERULEAN_BURGLAR: GUS, the burglar in CERULEAN House 2 at night (hidden otherwise); a battle, then he runs out the door.
+HoennSeek_EventScript_Errand_CERULEAN_BURGLAR::
+	setvar VAR_0x8004, ERRAND_CERULEAN_BURGLAR
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_CERULEAN_BURGLAR_Ready
+
+HoennSeek_EventScript_Errand_CERULEAN_BURGLAR_Ready:
+	msgbox HoennSeek_Text_Errand_CERULEAN_BURGLAR_ready, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ErrandBurglarService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CERULEAN_BURGLAR_Cancel
+	setflag FLAG_HOENN_ERRAND_CERULEAN_BURGLAR_DONE
+	msgbox HoennSeek_Text_Errand_CERULEAN_BURGLAR_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CERULEAN_BURGLAR_Cancel:
+	msgbox HoennSeek_Text_Errand_CERULEAN_BURGLAR_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_CERULEAN_BURGLAR_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ VERMILION_KID: VERMILION House 2's boy: a MEW under the old truck by the harbor (VERMILION_TRUCK); it was a DITTO.
+HoennSeek_EventScript_Errand_VERMILION_KID::
+	setvar VAR_0x8004, ERRAND_VERMILION_KID
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_VERMILION_KID_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_VERMILION_KID_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_VERMILION_KID_Wait
+	goto HoennSeek_EventScript_Errand_VERMILION_KID_Ready
+
+HoennSeek_EventScript_Errand_VERMILION_KID_After:
+	msgbox HoennSeek_Text_Errand_VERMILION_KID_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_KID_Wait:
+	msgbox HoennSeek_Text_Errand_VERMILION_KID_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_KID_Intro:
+	setflag FLAG_HOENN_ERRAND_VERMILION_KID_ASKED
+	msgbox HoennSeek_Text_Errand_VERMILION_KID_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_VERMILION_KID
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_VERMILION_KID_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_KID_Ready:
+	msgbox HoennSeek_Text_Errand_VERMILION_KID_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_QUICK_POWDER, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERMILION_KID_Full
+	setflag FLAG_HOENN_ERRAND_VERMILION_KID_DONE
+	giveitem ITEM_QUICK_POWDER, 1
+	msgbox HoennSeek_Text_Errand_VERMILION_KID_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_KID_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ VERMILION_TRUCK: The old truck by VERMILION's harbor: three days of STRENGTH, then the 'MEW' underneath is a DITTO.
+HoennSeek_EventScript_Errand_VERMILION_TRUCK::
+	setvar VAR_0x8004, ERRAND_VERMILION_TRUCK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_VERMILION_TRUCK_Today
+	goto HoennSeek_EventScript_Errand_VERMILION_TRUCK_Ready
+
+HoennSeek_EventScript_Errand_VERMILION_TRUCK_Today:
+	msgbox HoennSeek_Text_Errand_VERMILION_TRUCK_today, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_TRUCK_Ready:
+	msgbox HoennSeek_Text_Errand_VERMILION_TRUCK_ready, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ErrandTruckService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERMILION_TRUCK_Cancel
+	goto_if_unset FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP1, HoennSeek_EventScript_Errand_VERMILION_TRUCK_Step1
+	goto_if_unset FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP2, HoennSeek_EventScript_Errand_VERMILION_TRUCK_Step2
+	setflag FLAG_HOENN_ERRAND_VERMILION_TRUCK_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_VERMILION_TRUCK
+	clearflag FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP1
+	clearflag FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP2
+	msgbox HoennSeek_Text_Errand_VERMILION_TRUCK_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_TRUCK_Step1:
+	setflag FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP1
+	setflag FLAG_HOENN_DAILY_ERRAND_VERMILION_TRUCK
+	msgbox HoennSeek_Text_Errand_VERMILION_TRUCK_step1, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_TRUCK_Step2:
+	setflag FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP2
+	setflag FLAG_HOENN_DAILY_ERRAND_VERMILION_TRUCK
+	msgbox HoennSeek_Text_Errand_VERMILION_TRUCK_step2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_TRUCK_Cancel:
+	msgbox HoennSeek_Text_Errand_VERMILION_TRUCK_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_VERMILION_TRUCK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ VERMILION_PIKACHU: VERMILION House 3's gentleman: his old PIKACHU never wanted to evolve; walk with a PIKACHU and he gives you its THUNDER STONE.
+HoennSeek_EventScript_Errand_VERMILION_PIKACHU::
+	setvar VAR_0x8004, ERRAND_VERMILION_PIKACHU
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_VERMILION_PIKACHU_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Wait
+	goto HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Ready
+
+HoennSeek_EventScript_Errand_VERMILION_PIKACHU_After:
+	msgbox HoennSeek_Text_Errand_VERMILION_PIKACHU_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Wait:
+	msgbox HoennSeek_Text_Errand_VERMILION_PIKACHU_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Intro:
+	setflag FLAG_HOENN_ERRAND_VERMILION_PIKACHU_ASKED
+	msgbox HoennSeek_Text_Errand_VERMILION_PIKACHU_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_VERMILION_PIKACHU
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Ready:
+	msgbox HoennSeek_Text_Errand_VERMILION_PIKACHU_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_THUNDER_STONE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Full
+	setflag FLAG_HOENN_ERRAND_VERMILION_PIKACHU_DONE
+	giveitem ITEM_THUNDER_STONE, 1
+	msgbox HoennSeek_Text_Errand_VERMILION_PIKACHU_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LAVENDER_HAUNTER: LAVENDER House 2's woman: her old classmate at the PSYCHIC SCHOOL never laughs; a HAUNTER or GENGAR's faces (SCHOOL_LAUGH) fix that.
+HoennSeek_EventScript_Errand_LAVENDER_HAUNTER::
+	setvar VAR_0x8004, ERRAND_LAVENDER_HAUNTER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Wait
+	goto HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Ready
+
+HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_After:
+	msgbox HoennSeek_Text_Errand_LAVENDER_HAUNTER_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Wait:
+	msgbox HoennSeek_Text_Errand_LAVENDER_HAUNTER_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Intro:
+	setflag FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_ASKED
+	msgbox HoennSeek_Text_Errand_LAVENDER_HAUNTER_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_LAVENDER_HAUNTER
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Ready:
+	msgbox HoennSeek_Text_Errand_LAVENDER_HAUNTER_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_SPELL_TAG, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Full
+	setflag FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_DONE
+	giveitem ITEM_SPELL_TAG, 1
+	msgbox HoennSeek_Text_Errand_LAVENDER_HAUNTER_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ SCHOOL_LAUGH: SAFFRON PSYCHIC SCHOOL 2F's teacher laughs at your HAUNTER or GENGAR (for LAVENDER_HAUNTER).
+HoennSeek_EventScript_Errand_SCHOOL_LAUGH::
+	setvar VAR_0x8004, ERRAND_SCHOOL_LAUGH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_SCHOOL_LAUGH_Ready
+
+HoennSeek_EventScript_Errand_SCHOOL_LAUGH_Ready:
+	msgbox HoennSeek_Text_Errand_SCHOOL_LAUGH_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_SCHOOL_LAUGH_DONE
+	msgbox HoennSeek_Text_Errand_SCHOOL_LAUGH_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_SCHOOL_LAUGH_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ MUSIC_BOX: The NAME RATER's music box (LAVENDER House 3): it plays a little more each night; the third night the lid opens.
+HoennSeek_EventScript_Errand_MUSIC_BOX::
+	setvar VAR_0x8004, ERRAND_MUSIC_BOX
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_MUSIC_BOX_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_MUSIC_BOX_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_MUSIC_BOX_Wait
+	goto HoennSeek_EventScript_Errand_MUSIC_BOX_Ready
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_After:
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_after, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_Today:
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_today, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_Wait:
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_wait, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_Ready:
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_ready, MSGBOX_DEFAULT
+	goto_if_unset FLAG_HOENN_ERRAND_MUSIC_BOX_STEP1, HoennSeek_EventScript_Errand_MUSIC_BOX_Step1
+	goto_if_unset FLAG_HOENN_ERRAND_MUSIC_BOX_STEP2, HoennSeek_EventScript_Errand_MUSIC_BOX_Step2
+	checkitemspace ITEM_CLEANSE_TAG, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MUSIC_BOX_Full
+	setflag FLAG_HOENN_ERRAND_MUSIC_BOX_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX
+	clearflag FLAG_HOENN_ERRAND_MUSIC_BOX_STEP1
+	clearflag FLAG_HOENN_ERRAND_MUSIC_BOX_STEP2
+	giveitem ITEM_CLEANSE_TAG, 1
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_Step1:
+	setflag FLAG_HOENN_ERRAND_MUSIC_BOX_STEP1
+	setflag FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_step1, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_Step2:
+	setflag FLAG_HOENN_ERRAND_MUSIC_BOX_STEP2
+	setflag FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX
+	msgbox HoennSeek_Text_Errand_MUSIC_BOX_step2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_MUSIC_BOX_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
 	end
 
 HoennSeek_Text_ErrandFull::
@@ -768,3 +1168,117 @@ HoennSeek_Text_Errand_SWIM_BALLET_thanks::
 
 HoennSeek_Text_Errand_SWIM_BALLET_after::
 	.string "The water ballet is going to be\nbeautiful. MISTY says she'll sit\lin the front row for once.$"
+
+HoennSeek_Text_Errand_CERULEAN_LOOT_intro::
+	.string "Some sneak keeps creeping in here\nafter dark. Not ROCKET, just a\lpetty thief. He's had my wife's\lNUGGET and my lucky STAR PIECE!\pHe only comes at night, when we're\nnodding off in front of the TV. If\lyou're up late, would you catch\lhim in the act?$"
+
+HoennSeek_Text_Errand_CERULEAN_LOOT_wait::
+	.string "That thief only shows his face at\nnight. Catch him rummaging through\lour drawers and give him what for!$"
+
+HoennSeek_Text_Errand_CERULEAN_LOOT_ready::
+	.string "You ran that thief off? And he\ndropped our things on his way out?\lI don't believe it!$"
+
+HoennSeek_Text_Errand_CERULEAN_LOOT_thanks::
+	.string "Here, the NUGGET and the STAR\nPIECE. We talked it over: you've\learned them more than we have.$"
+
+HoennSeek_Text_Errand_CERULEAN_LOOT_after::
+	.string "Not a peep at night since you ran\nthat thief off. We sleep like\lDIGLETT now.$"
+
+HoennSeek_Text_Errand_CERULEAN_BURGLAR_ready::
+	.string "Huh? Nobody's supposed to be\nawake! You didn't see me. I'm, uh…\lthe plumber!$"
+
+HoennSeek_Text_Errand_CERULEAN_BURGLAR_cancel::
+	.string "Heh. Thought so.$"
+
+HoennSeek_Text_Errand_CERULEAN_BURGLAR_thanks::
+	.string "The thief dropped a sack on his\nway out. The old man's things\lare inside!$"
+
+HoennSeek_Text_Errand_VERMILION_KID_intro::
+	.string "There's a MEW under the old truck\nby the harbor! I saw something\lpink under there. I swear!\pNobody's strong enough to move\nthat truck, though. Maybe a\lPOKéMON that knows STRENGTH could?$"
+
+HoennSeek_Text_Errand_VERMILION_KID_wait::
+	.string "The truck by the harbor! Something\npink is hiding under it. I just\lknow it's MEW!$"
+
+HoennSeek_Text_Errand_VERMILION_KID_ready::
+	.string "You moved the truck? And it was… a\nDITTO pretending to be MEW? Aww.\lWell, I wasn't totally wrong. It\lwas pink!$"
+
+HoennSeek_Text_Errand_VERMILION_KID_thanks::
+	.string "I found this powder under the\ntruck when I was looking for MEW.\lGrandpa says DITTO love it. You\lkeep it.$"
+
+HoennSeek_Text_Errand_VERMILION_KID_after::
+	.string "Next time I see something pink,\nI'm checking if it's a\lDITTO first.$"
+
+HoennSeek_Text_Errand_VERMILION_TRUCK_ready::
+	.string "Something pink shifts in the\nshadow under the old truck.$"
+
+HoennSeek_Text_Errand_VERMILION_TRUCK_step1::
+	.string "The truck rocked a little before\nyour POKéMON had to stop for\lbreath. Something under\lit squeaked!$"
+
+HoennSeek_Text_Errand_VERMILION_TRUCK_step2::
+	.string "The truck moved a whole tile, then\nstuck. The pink thing underneath\lis pressed flat against\lthe ground.$"
+
+HoennSeek_Text_Errand_VERMILION_TRUCK_today::
+	.string "Your POKéMON is worn out from\npushing. Better try\lagain tomorrow.$"
+
+HoennSeek_Text_Errand_VERMILION_TRUCK_cancel::
+	.string "You left the truck where it is.$"
+
+HoennSeek_Text_Errand_VERMILION_TRUCK_thanks::
+	.string "So that's what was under the truck\nall along: a DITTO pretending to\lbe MEW. Better tell the boy who\lsaw it.$"
+
+HoennSeek_Text_Errand_VERMILION_PIKACHU_intro::
+	.string "When I was young I had a PIKACHU.\nI bought it a THUNDER STONE, and\lit ran from that stone its\lwhole life.\pI've kept the stone ever since.\nI'd love to see a PIKACHU walking\lbeside its TRAINER again, happy as\lit is.$"
+
+HoennSeek_Text_Errand_VERMILION_PIKACHU_wait::
+	.string "A PIKACHU walking beside its\nTRAINER… That's how I'd like to\lremember mine.$"
+
+HoennSeek_Text_Errand_VERMILION_PIKACHU_ready::
+	.string "Oh! A PIKACHU, right at your\nheels. It looks so happy. Mine\lused to walk just like that.$"
+
+HoennSeek_Text_Errand_VERMILION_PIKACHU_thanks::
+	.string "Take the stone. Whether your\nPIKACHU ever wants it is up to the\ltwo of you. Mine never did.$"
+
+HoennSeek_Text_Errand_VERMILION_PIKACHU_after::
+	.string "Your PIKACHU looks well. Never\nmake it take a stone it\ldoesn't want.$"
+
+HoennSeek_Text_Errand_LAVENDER_HAUNTER_intro::
+	.string "My old classmate teaches\nmeditation at the PSYCHIC SCHOOL\lin SAFFRON. She hasn't laughed\lin years.\pAt school, a HAUNTER's silly faces\nalways cracked her up. If you have\la HAUNTER or a GENGAR, would you\lshow her?$"
+
+HoennSeek_Text_Errand_LAVENDER_HAUNTER_wait::
+	.string "Upstairs at the PSYCHIC SCHOOL in\nSAFFRON. A HAUNTER or a GENGAR\lmight get a laugh out of her.$"
+
+HoennSeek_Text_Errand_LAVENDER_HAUNTER_ready::
+	.string "She laughed? Really? Oh, I can\njust picture it. Thank you!$"
+
+HoennSeek_Text_Errand_LAVENDER_HAUNTER_thanks::
+	.string "Take this SPELL TAG. My HAUNTER\nwore it at school, back when it\lmade her laugh.$"
+
+HoennSeek_Text_Errand_LAVENDER_HAUNTER_after::
+	.string "I wrote to her. She says she's\nstarted teaching with a smile now.$"
+
+HoennSeek_Text_Errand_SCHOOL_LAUGH_ready::
+	.string "Breathe in… breathe… Hm? Your\nGHOST POKéMON is pulling faces at\lme… Pfft… Ahahaha!$"
+
+HoennSeek_Text_Errand_SCHOOL_LAUGH_thanks::
+	.string "Oh, my. I haven't laughed like\nthat since school. Did my old\lfriend in LAVENDER put you up\lto this?$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_wait::
+	.string "An old music box sits in the glass\ncabinet. It won't wind. They say\lit only plays at night.$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_ready::
+	.string "You wind the old music box…$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_step1::
+	.string "It plays a few soft notes,\nthen stops.$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_step2::
+	.string "It plays a little further tonight,\nthen stops again.$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_today::
+	.string "The music box is wound down. Maybe\ntomorrow night.$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_thanks::
+	.string "The whole tune played through at\nlast, the POKé FLUTE's lullaby.\lThe lid sprang open: the CLEANSE\lTAG had been tucked inside.$"
+
+HoennSeek_Text_Errand_MUSIC_BOX_after::
+	.string "The music box plays its\ngentle lullaby.$"

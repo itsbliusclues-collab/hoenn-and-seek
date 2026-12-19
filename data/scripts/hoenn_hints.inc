@@ -2108,6 +2108,21 @@ HoennSeek_Text_Hint_LineStoryBadgeFan::
 HoennSeek_Text_Hint_LineStorySwimBallet::
 	.string "The swim coach wants a sea POKéMON\nfor her water ballet. Something\lgraceful, like SEEL or LAPRAS.$"
 
+HoennSeek_Text_Hint_LineStoryCeruleanBurglar::
+	.string "A thief keeps sneaking into a\nhouse here at night. The old man\lwho lives there is fed up.$"
+
+HoennSeek_Text_Hint_LineStoryVermilionKid::
+	.string "A kid swears there's a MEW under\nthe old truck by the harbor.\lNobody's strong enough to move it.$"
+
+HoennSeek_Text_Hint_LineStoryVermilionPikachu::
+	.string "An old man here never stops\ntalking about his old PIKACHU.\lHe'd love to see one walking with\lits TRAINER.$"
+
+HoennSeek_Text_Hint_LineStoryLavenderHaunter::
+	.string "A CHANNELER here worries about an\nold friend at SAFFRON's PSYCHIC\lSCHOOL who never laughs anymore.$"
+
+HoennSeek_Text_Hint_LineStoryMusicBox::
+	.string "The NAME RATER has an old music\nbox. They say it only plays at\lnight, a little more each night.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

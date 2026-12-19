@@ -17,12 +17,18 @@
 //            first-time reward and the "after" lines in other people's mouths work);
 //   period - daily or weekly flag: done today / this week (repeating errands, and
 //            errands done in steps, one step a day);
-//   steps  - for an errand done over several days, one flag per step but the last.
+//   steps  - for an errand done over several days, one flag per step but the last;
+//   hide   - an errand with "show" conditions has a person (or thing) of its own
+//            that only turns up for it: HoennUpdateErrands sets this hide flag on
+//            every map load unless the errand is open (gate holds, not finished)
+//            and its show conditions hold (the CERULEAN burglar comes at night).
 // A giver's script calls each of their errands in order; an errand that has
 // nothing to say returns, so the giver's own script runs after it.
 #include "global.h"
 #include "event_data.h"
 #include "hoenn_hints.h"
+#include "rtc.h"
+#include "constants/weather.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
 
@@ -46,6 +52,9 @@ struct HoennErrand
     u8 once:1;       // DONE for good once doneFlag is set
     u8 hasAfter:1;   // has "after" lines (else silent once done)
     u8 hasToday:1;   // has "today" lines (else silent while periodFlag is set)
+    const struct HoennHintCond *show; // its own object is out while these hold
+    u8 showCount;
+    u16 hideFlag;    // 0: no object of its own
 };
 
 #include "data/hoenn_errands.h"
@@ -76,6 +85,29 @@ u16 HoennErrandState(void)
             return HOENN_ERRAND_READY;
     }
     return HOENN_ERRAND_WAIT;
+}
+
+// On every map load, before objects spawn (from HoennUpdateStories): each errand
+// with an object of its own shows it only while the errand is open.
+void HoennUpdateErrands(void)
+{
+    const struct HoennErrand *e;
+    u32 i;
+    bool32 out;
+
+    for (i = 0; i < ARRAY_COUNT(sHoennErrands); i++)
+    {
+        e = &sHoennErrands[i];
+        if (e->hideFlag == 0)
+            continue;
+        out = HoennHintConditionsHold(e->gate, e->gateCount)
+           && !(e->once && FlagGet(e->doneFlag))
+           && HoennHintConditionsHold(e->show, e->showCount);
+        if (out)
+            FlagClear(e->hideFlag);
+        else
+            FlagSet(e->hideFlag);
+    }
 }
 
 #endif // IS_HNS

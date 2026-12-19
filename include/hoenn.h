@@ -287,6 +287,7 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
 u16 HoennPartnerMonSpecies(u16 partnerId, u16 species);
 s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
+void HoennUpdateErrands(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);
 u16 HoennCyclingGate(void);

@@ -168,3 +168,108 @@ HoennSeek_EventScript_ErrandBikeOwner::
 
 HoennSeek_Text_BikeOwner:
 	.string "Welcome! Every bike in CERULEAN\nwas built right here.$"
+
+@ A service with nothing left to check: done.
+HoennSeek_EventScript_ErrandServiceDone::
+	setvar VAR_RESULT, TRUE
+	return
+
+@ CERULEAN House 2's burglar GUS (CERULEAN_BURGLAR): a battle, then he runs for
+@ the door. He waits at (10,4); the player talks to him from (9,4), (10,3) or
+@ (10,5). From (10,5) the way down is blocked, so he goes round the top of the
+@ room and down column 3 instead. Losing whites out, so the errand stays open.
+HoennSeek_EventScript_ErrandBurglarService::
+	cleartrainerflag TRAINER_CORY_2
+	trainerbattle_no_intro TRAINER_CORY_2, HoennSeek_Text_BurglarDefeat
+	msgbox HoennSeek_Text_BurglarFlees, MSGBOX_DEFAULT
+	closemessage
+	getplayerxy VAR_0x8005, VAR_0x8006
+	goto_if_eq VAR_0x8006, 5, HoennSeek_EventScript_BurglarFleeNorth
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_BurglarFleeSouth
+	goto HoennSeek_EventScript_BurglarGone
+HoennSeek_EventScript_BurglarFleeNorth:
+	applymovement VAR_LAST_TALKED, HoennSeek_Movement_BurglarFleeNorth
+HoennSeek_EventScript_BurglarGone:
+	waitmovement 0
+	playse SE_EXIT
+	removeobject VAR_LAST_TALKED
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_Movement_BurglarFleeSouth:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	step_end
+
+HoennSeek_Movement_BurglarFleeNorth:
+	walk_fast_up
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+HoennSeek_Text_BurglarDefeat:
+	.string "Aw, come on! It was supposed to be\n"
+	.string "an easy job!$"
+
+HoennSeek_Text_BurglarFlees:
+	.string "Fine, fine! Keep your junk!\n"
+	.string "I'm out of here!$"
+
+@ VERMILION's old truck (VERMILION_TRUCK): each day's push needs a POKéMON
+@ that knows STRENGTH; the third one rolls the truck aside and the "MEW" under
+@ it, a DITTO, jumps out. No STRENGTH or NO ends the talk here (nothing used up).
+HoennSeek_EventScript_ErrandTruckService::
+	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, HoennSeek_EventScript_TruckTooHeavy
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	msgbox HoennSeek_Text_TruckAskPush, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TruckLeave
+	goto_if_unset FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP2, HoennSeek_EventScript_ErrandServiceDone
+	msgbox HoennSeek_Text_TruckRolls, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, SPECIES_DITTO
+	setvar VAR_0x8005, 20
+	special HoennSetupProgressWildBattle
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	dowildbattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_TruckTooHeavy:
+	msgbox HoennSeek_Text_TruckTooHeavy, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_TruckLeave:
+	releaseall
+	end
+
+HoennSeek_Text_TruckAskPush:
+	.string "Have {STR_VAR_1} push the truck\n"
+	.string "with STRENGTH?$"
+
+HoennSeek_Text_TruckTooHeavy:
+	.string "The truck won't budge. It would take\n"
+	.string "a POKéMON that knows STRENGTH.$"
+
+HoennSeek_Text_TruckRolls:
+	.string "The truck rolled aside!\n"
+	.string "Something pink leaped out!$"

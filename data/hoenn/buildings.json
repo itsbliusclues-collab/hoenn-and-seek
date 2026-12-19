@@ -1828,7 +1828,8 @@
           "x": 5,
           "y": 4,
           "facing": "down",
-          "text": "Breathe in… breathe out… Shh. The ABRA is asleep. Again."
+          "text": "Breathe in… breathe out… Shh. The ABRA is asleep. Again.",
+          "first_call": "HoennSeek_EventScript_Giver_SCHOOL_TEACHER"
         },
         {
           "type": "mon",

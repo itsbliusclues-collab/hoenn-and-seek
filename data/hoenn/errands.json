@@ -11,10 +11,13 @@
   "script in hoenn_errand_services.inc, VAR_RESULT TRUE done / FALSE backed out), reward",
   "[[ITEM, qty]], reward_first (instead of reward the first time, repeating errands), pool",
   "[ITEM...] (one at random, pool_qty each), decoration (DECOR_ name without DECOR_), leave true (the",
-  "giver's object fades out after its thanks: give the object the errand's DONE flag).",
+  "giver's object fades out after its thanks: give the object the errand's DONE flag), sign true (a bg",
+  "event, not a person: lockall, no faceplayer, can't leave), service_each_step true (the service runs",
+  "on every step's talk, before the step text), show (conditions: makes FLAG_HOENN_ERRAND_<KEY>_HIDE,",
+  "set on every map load unless gate and show hold and the errand isn't done: the giver's object flag).",
   "Texts (a string, or a list = one box each): intro (first talk; gives the errand an ASKED",
   "flag), wait (needs not met), ready, confirm, decline and cancel (after these the giver's",
-  "own script runs, as if the errand had been silent), thanks, thanks_first, today",
+  "own script runs, as if the errand had been silent; no wait text = silent while waiting), thanks, thanks_first, today",
   "(repeat already done this period; none = silent), after (once-errand finished; none =",
   "silent), full (BAG full; default below), step (list).",
   "Conditions are npc_hints.json's, plus item ITEM or [ITEM, qty], party_type TYPE,",
@@ -485,6 +488,230 @@
     "ready": "Oh, look at it glide! That's exactly what the SENSATIONAL SISTERS need. I'll tell them all about it.",
     "thanks": "Here, from my old swim bag. MYSTIC WATER makes water moves stronger. MISTY swore by it.",
     "after": "The water ballet is going to be beautiful. MISTY says she'll sit in the front row for once."
+   }
+  },
+  {
+   "key": "CERULEAN_LOOT",
+   "giver": "CERULEAN_GURU",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 2's old man: a petty thief, GUS, sneaks in at night; beat him (CERULEAN_BURGLAR) and the loot comes back.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_CERULEAN_BURGLAR_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "NUGGET",
+     1
+    ],
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Some sneak keeps creeping in here after dark. Not ROCKET, just a petty thief. He's had my wife's NUGGET and my lucky STAR PIECE!",
+     "He only comes at night, when we're nodding off in front of the TV. If you're up late, would you catch him in the act?"
+    ],
+    "wait": "That thief only shows his face at night. Catch him rummaging through our drawers and give him what for!",
+    "ready": "You ran that thief off? And he dropped our things on his way out? I don't believe it!",
+    "thanks": "Here, the NUGGET and the STAR PIECE. We talked it over: you've earned them more than we have.",
+    "after": "Not a peep at night since you ran that thief off. We sleep like DIGLETT now."
+   }
+  },
+  {
+   "key": "CERULEAN_BURGLAR",
+   "giver": "BURGLAR",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "GUS, the burglar in CERULEAN House 2 at night (hidden otherwise); a battle, then he runs out the door.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_CERULEAN_LOOT_ASKED"
+    }
+   ],
+   "show": [
+    {
+     "time": "night"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandBurglarService",
+   "texts": {
+    "ready": "Huh? Nobody's supposed to be awake! You didn't see me. I'm, uh… the plumber!",
+    "cancel": "Heh. Thought so.",
+    "thanks": "The thief dropped a sack on his way out. The old man's things are inside!"
+   }
+  },
+  {
+   "key": "VERMILION_KID",
+   "giver": "VERMILION_KID",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "VERMILION House 2's boy: a MEW under the old truck by the harbor (VERMILION_TRUCK); it was a DITTO.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_VERMILION_TRUCK_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "QUICK_POWDER",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "There's a MEW under the old truck by the harbor! I saw something pink under there. I swear!",
+     "Nobody's strong enough to move that truck, though. Maybe a POKéMON that knows STRENGTH could?"
+    ],
+    "wait": "The truck by the harbor! Something pink is hiding under it. I just know it's MEW!",
+    "ready": "You moved the truck? And it was… a DITTO pretending to be MEW? Aww. Well, I wasn't totally wrong. It was pink!",
+    "thanks": "I found this powder under the truck when I was looking for MEW. Grandpa says DITTO love it. You keep it.",
+    "after": "Next time I see something pink, I'm checking if it's a DITTO first."
+   }
+  },
+  {
+   "key": "VERMILION_TRUCK",
+   "giver": "TRUCK",
+   "region": "kanto",
+   "repeat": "once",
+   "steps": 3,
+   "sign": true,
+   "service_each_step": true,
+   "_note": "The old truck by VERMILION's harbor: three days of STRENGTH, then the 'MEW' underneath is a DITTO.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_VERMILION_KID_ASKED"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandTruckService",
+   "texts": {
+    "ready": "Something pink shifts in the shadow under the old truck.",
+    "step": [
+     "The truck rocked a little before your POKéMON had to stop for breath. Something under it squeaked!",
+     "The truck moved a whole tile, then stuck. The pink thing underneath is pressed flat against the ground."
+    ],
+    "today": "Your POKéMON is worn out from pushing. Better try again tomorrow.",
+    "cancel": "You left the truck where it is.",
+    "thanks": "So that's what was under the truck all along: a DITTO pretending to be MEW. Better tell the boy who saw it."
+   }
+  },
+  {
+   "key": "VERMILION_PIKACHU",
+   "giver": "PIKACHU_GENT",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "VERMILION House 3's gentleman: his old PIKACHU never wanted to evolve; walk with a PIKACHU and he gives you its THUNDER STONE.",
+   "needs": [
+    {
+     "follower": "PIKACHU"
+    }
+   ],
+   "reward": [
+    [
+     "THUNDER_STONE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "When I was young I had a PIKACHU. I bought it a THUNDER STONE, and it ran from that stone its whole life.",
+     "I've kept the stone ever since. I'd love to see a PIKACHU walking beside its TRAINER again, happy as it is."
+    ],
+    "wait": "A PIKACHU walking beside its TRAINER… That's how I'd like to remember mine.",
+    "ready": "Oh! A PIKACHU, right at your heels. It looks so happy. Mine used to walk just like that.",
+    "thanks": "Take the stone. Whether your PIKACHU ever wants it is up to the two of you. Mine never did.",
+    "after": "Your PIKACHU looks well. Never make it take a stone it doesn't want."
+   }
+  },
+  {
+   "key": "LAVENDER_HAUNTER",
+   "giver": "LAVENDER_CHANNELER",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "LAVENDER House 2's woman: her old classmate at the PSYCHIC SCHOOL never laughs; a HAUNTER or GENGAR's faces (SCHOOL_LAUGH) fix that.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_SCHOOL_LAUGH_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "SPELL_TAG",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "My old classmate teaches meditation at the PSYCHIC SCHOOL in SAFFRON. She hasn't laughed in years.",
+     "At school, a HAUNTER's silly faces always cracked her up. If you have a HAUNTER or a GENGAR, would you show her?"
+    ],
+    "wait": "Upstairs at the PSYCHIC SCHOOL in SAFFRON. A HAUNTER or a GENGAR might get a laugh out of her.",
+    "ready": "She laughed? Really? Oh, I can just picture it. Thank you!",
+    "thanks": "Take this SPELL TAG. My HAUNTER wore it at school, back when it made her laugh.",
+    "after": "I wrote to her. She says she's started teaching with a smile now."
+   }
+  },
+  {
+   "key": "SCHOOL_LAUGH",
+   "giver": "SCHOOL_TEACHER",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "SAFFRON PSYCHIC SCHOOL 2F's teacher laughs at your HAUNTER or GENGAR (for LAVENDER_HAUNTER).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_ASKED"
+    }
+   ],
+   "needs_any": [
+    [
+     {
+      "party": "HAUNTER"
+     }
+    ],
+    [
+     {
+      "party": "GENGAR"
+     }
+    ]
+   ],
+   "texts": {
+    "ready": "Breathe in… breathe… Hm? Your GHOST POKéMON is pulling faces at me… Pfft… Ahahaha!",
+    "thanks": "Oh, my. I haven't laughed like that since school. Did my old friend in LAVENDER put you up to this?"
+   }
+  },
+  {
+   "key": "MUSIC_BOX",
+   "giver": "MUSIC_BOX",
+   "region": "kanto",
+   "repeat": "once",
+   "steps": 3,
+   "sign": true,
+   "_note": "The NAME RATER's music box (LAVENDER House 3): it plays a little more each night; the third night the lid opens.",
+   "needs": [
+    {
+     "time": "night"
+    }
+   ],
+   "reward": [
+    [
+     "CLEANSE_TAG",
+     1
+    ]
+   ],
+   "texts": {
+    "wait": "An old music box sits in the glass cabinet. It won't wind. They say it only plays at night.",
+    "ready": "You wind the old music box…",
+    "step": [
+     "It plays a few soft notes, then stops.",
+     "It plays a little further tonight, then stops again."
+    ],
+    "today": "The music box is wound down. Maybe tomorrow night.",
+    "thanks": "The whole tune played through at last, the POKé FLUTE's lullaby. The lid sprang open: the CLEANSE TAG had been tucked inside.",
+    "after": "The music box plays its gentle lullaby."
    }
   }
  ]

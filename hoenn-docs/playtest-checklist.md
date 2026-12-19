@@ -1576,3 +1576,10 @@ Tested in the emulator: every errand start to finish (asks, waits without the ne
 - [ ] PEWTER: House 2's grandpa, then find the four kids (MUSEUM 1F, the GYM, the MART, ROUTE 3); each fades out after their line; back to grandpa for the HARD STONE.
 - [ ] CERULEAN: the bike shop owner and a PIKACHU (PIKA CUSHION shows in your PC's decorations); House 1's BADGE fan at 2, 4, 6 and 8 Kanto BADGES, one item a talk; the swim coach with a SEEL, DEWGONG or LAPRAS.
 - [ ] The hint lines: PALLET's woman, VIRIDIAN's youngster, PEWTER's bug catcher and CERULEAN's boy mention these until each is done.
+
+## Errands, Kanto part B: CERULEAN to LAVENDER (Dec 19; `region-content-plan.md`)
+Tested in the emulator: every errand start to finish (the burglar only at night, his battle and escape, three truck days with the DITTO, the PIKACHU follower, the HAUNTER laugh, three music-box nights). Still to try on real play:
+- [ ] CERULEAN: House 2's guru by day, then come back at night and beat GUS; his escape walk looks right; the guru's NUGGET and STAR PIECE.
+- [ ] VERMILION: the kid, then the truck by the harbor with a STRENGTH Pokémon on three different days; the DITTO battle; the kid's QUICK POWDER. House 3's gentleman with a PIKACHU following you (not just in the party).
+- [ ] LAVENDER: House 2's channeler, then the SAFFRON PSYCHIC SCHOOL 2F teacher with a HAUNTER or GENGAR, then back for the SPELL TAG. House 3's music box on three nights (one try a night, even past midnight).
+- [ ] The five hint lines mention these until each is done.
