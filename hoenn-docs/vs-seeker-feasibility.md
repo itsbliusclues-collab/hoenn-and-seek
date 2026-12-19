@@ -137,6 +137,18 @@ Cost and risk:
 - **Flags:** one for the Seeker’s charge state, about 77 “beaten in a rematch” bits, a handful for the scenes, and one var for the win counter, from a lane range.
 - **Test watch item:** the Seeker freezes trainers on screen while it scans, so check that it can’t start mid-cutscene or while a follower walks.
 
+## Old saves (Dec 18, Aidan asked; the build is in another thread)
+
+Aidan picked the walk-up outside GOLDENROD GYM and asked that it never stack with another event there.
+
+- **No save layout change, no save version bump.** The step counter and `trainerRematches[100]` already exist in SaveBlock1. The Seeker's charge flag, the reputation counter and the "beaten in a rematch" bits come from unused lane ranges, so on an old save they read 0.
+- **Clear the old rematch bytes once.** The old code stored truncated trainer IDs in `trainerRematches`, so an old save can carry stale "wants a rematch" states. Clear the array on the first map load of the new build, using a one-time flag. That way no bump is needed.
+- **Getting the Seeker on a save that is already past GOLDENROD.** The walk-up arms whenever you have 3 or more Johto badges and no Vs. Seeker, so it plays on your next visit to GOLDENROD. That holds even after 16 badges, when ETHAN or LYRA has stayed on as OAK's aide: they're "visiting home". A save already in KANTO or HOENN gets it the next time it passes through GOLDENROD.
+- **Reputation starts at 0 on old saves.** Nothing recorded past rematch wins. Saves keep every trainer's first-battle flag, so the Seeker works on everyone already beaten.
+- **Registered phone numbers stay.** The contact list is unchanged, and the old registration flags still decide who can call. Calls just carry area news instead of rematch requests.
+- **A rematch armed by an old call** is lost once the bytes are cleared. The Seeker finds it again on its first use.
+- **Stacking:** the walk-up object, and the trigger or sight tiles it walks over, have to pass `tools/hoenn/check_stacking.py`. `regen_all.sh` runs it. GOLDENROD already has the market festival, JENNY's takeover standoff, WHITNEY's chain and the GYM's own scenes. If any of those can be out on the walk-up's tile, move the walk-up, or make its arm script skip while the other is on (for example `HoennGoldenrodTakeover`), rather than adding a `stack_exceptions.json` entry. Test it in the emulator during the takeover and on a market weekend.
+
 ## Decisions for Aidan
 
 Each has a recommendation; building can start on part 1 with these defaults.
