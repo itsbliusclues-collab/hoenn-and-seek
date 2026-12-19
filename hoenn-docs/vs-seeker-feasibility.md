@@ -122,7 +122,7 @@ Rules that keep it honest:
 
 Five parts, each ending with our usual deliverables (release and debug builds, the size row in CLAUDE.md, an emulator screenshot grid, the debug .ups, docs, a PR into `hoenn`). Part 1 alone already replaces the calls; 2 to 4 make it feel native.
 
-1. **Engine (code only, small).** Turn the Seeker on with one free flag. Fix the four problems above: our badge-gated team picker, a 1-byte marker, caves and the ship, no rematch arming from the route call or WALLY’s calls. Trainers outside the rematch table show no reaction. Test in the emulator on JOEY (Route 30), ROSE (Route 118) and NICOLAS (METEOR FALLS), plus an old save loaded into the new build.
+1. **Engine (code only, small). Done: PR #351, Dec 18; its CLAUDE.md note (2.3 notes, "Vs. Seeker, part 1") is the reference.** Turn the Seeker on with one free flag. Fix the four problems above: our badge-gated team picker, a 1-byte marker, caves and the ship, no rematch arming from the route call or WALLY’s calls. Trainers outside the rematch table show no reaction. Test in the emulator on JOEY (Route 30), ROSE (Route 118) and NICOLAS (METEOR FALLS), plus an old save loaded into the new build.
 2. **Getting it, and your reputation.** ETHAN or LYRA’s GOLDENROD walk-up (any save with 3 badges or more), the rematch-win counter and milestones, route reputation, the reputation line in the journal, ETHAN or LYRA’s milestone call, BRENDAN or MAY’s Hoenn line, SILVER’s line, NPC lines, WALLY’s talk rematch at Birch’s lab.
 3. **Trainer text.** 76 “here’s my number” lines rewritten, phone small talk moved to after-rematch lines, the 9 gift trainers handing items over in person. The Hoenn half is a generator change (`gen_hoenn_trainers.py`, `phone_texts.json`).
 4. **Training days.** A day and time of day per trainer (a small table in `data/hoenn/`), 100% on their day, and TODAY rows in the journal.
@@ -136,6 +136,34 @@ Cost and risk:
 - **Save:** no layout change. Old saves keep their registered flags, which do nothing afterwards.
 - **Flags:** one for the Seeker’s charge state, about 77 “beaten in a rematch” bits, a handful for the scenes, and one var for the win counter, from a lane range.
 - **Test watch item:** the Seeker freezes trainers on screen while it scans, so check that it can’t start mid-cutscene or while a follower walks.
+
+## Old saves (Dec 18, Aidan asked; the build is in another thread)
+
+Aidan picked the walk-up outside GOLDENROD GYM and asked that it never stack with another event there.
+
+- **No save layout change, no save version bump.** The step counter and `trainerRematches[100]` already exist in SaveBlock1. The Seeker's charge flag, the reputation counter and the "beaten in a rematch" bits come from unused lane ranges, so on an old save they read 0.
+- **Clear the old rematch bytes once.** The old code stored truncated trainer IDs in `trainerRematches`, so an old save can carry stale "wants a rematch" states. Clear the array on the first map load of the new build, using a one-time flag. That way no bump is needed.
+- **Getting the Seeker on a save that is already past GOLDENROD.** The walk-up arms whenever you have 3 or more Johto badges and no Vs. Seeker, so it plays on your next visit to GOLDENROD. That holds even after 16 badges, when ETHAN or LYRA has stayed on as OAK's aide: they're "visiting home". A save already in KANTO or HOENN gets it the next time it passes through GOLDENROD.
+- **Reputation starts at 0 on old saves.** Nothing recorded past rematch wins. Saves keep every trainer's first-battle flag, so the Seeker works on everyone already beaten.
+- **Registered phone numbers stay.** The contact list is unchanged, and the old registration flags still decide who can call. Calls just carry area news instead of rematch requests.
+- **A rematch armed by an old call** is lost once the bytes are cleared. The Seeker finds it again on its first use.
+- **Stacking:** the walk-up object, and the trigger or sight tiles it walks over, have to pass `tools/hoenn/check_stacking.py`. `regen_all.sh` runs it. GOLDENROD already has the market festival, JENNY's takeover standoff, WHITNEY's chain and the GYM's own scenes. If any of those can be out on the walk-up's tile, move the walk-up, or make its arm script skip while the other is on (for example `HoennGoldenrodTakeover`), rather than adding a `stack_exceptions.json` entry. Test it in the emulator during the takeover and on a market weekend.
+
+## Notes for the builder (Dec 19, for parts 2 to 5)
+
+Part 1 is merged (#351). Things that are easy to get wrong in the rest:
+
+- **The marker is 1, not a trainer ID.** Part 1 stores `VSSEEKER_REMATCH_MARK` in `trainerRematches[]` and every check reads "nonzero". Anything new (reputation, route reputation, the one-time clear) must keep that and index by rematch table slot.
+- **The one-time clear on old saves** must skip the special slots, as part 1's clear does, or WALLY's phone-armed rematch is lost before part 2 moves him to a talk rematch. Do the clear and the WALLY change in the same part.
+- **IDs:** the shared 2.3 spare flags have +0x05 to +0x3F left (59), too few for 77 "beaten in a rematch" bits. Keep them as a bitfield in `HOENN_23_VARS_SPARE` (5 vars hold 80 bits), indexed by `REMATCH_*` slot. Slots never move (the enum can't grow, CLAUDE.md part 16c), so bits stay valid across regenerations. The win counter is one more var. Scene flags come from the shared spare.
+- **Count a win, not a battle:** only a won rematch adds to reputation (a loss or a forfeit doesn't), and only once per armed rematch.
+- **The walk-up:** use `hoenn_neighbor_towns.inc`'s pattern (`OBJ_EVENT_GFX_VAR_E`, `NeighborSetGfx`, `NeighborSpeaker`, sight 4, `HoennNeighborLeaveDir`), but with a **new flag**: GOLDENROD's old town id is retired (`HOENN_NEIGHBOR_TOWN_RETIRED_2`) and saves can have its flag set. Arm it with 3+ Johto badges, their number (`FLAG_HOENN_NEIGHBOR_PHONE_*`) and no Seeker in the bag. GOLDENROD had no map scripts before 2.3, so check its ON_TRANSITION order against the takeover, the market and JENNY's standoff.
+- **Never stacked:** the object and its sight tiles must pass `check_stacking.py` and `check_screens.py` (GOLDENROD's street is near its palette and tile budgets: baseline 748 tiles). Skip the walk-up while `HoennGoldenrodTakeover()` is on and keep it clear of the market merchant (46,30) and JENNY's standoff (24,22). Test it during the takeover and on a SATURDAY.
+- **The key item:** add `ITEM_VS_SEEKER` to `key_item_audit.py`'s lists. `regen_all.sh` fails once the pocket bound is within 5 of 80.
+- **Calls and the journal:** today a hint line, rumor or call feeds one journal entry only (`gen_hoenn_journal.py` checks it), and `HoennJournalHeardCall` takes a call ID. Area-news calls name many entries, so give `HoennJournalHeardCall` the entry instead and relax the check for news calls only. Swarms and forecasts already skip regions you haven't reached (`HoennMapRegionReached`): news must too, and must never name an event you can't reach yet. Entry ids are u8 and heard flags stop at 255, so leave room for the region content plan (PR #353).
+- **Phone text rules:** Hoenn trainer text comes from `phone_texts.json` through `gen_hoenn_trainers.py` (wrapped at 26 columns). Johto and Kanto text is HnS's match-call text. Every line says how the caller knows. The dialogue pass rules apply (`…`, capitals for weekdays and places, okay). `text_audit.py` must pass.
+- **Freeze watch item:** the Seeker stops trainers on screen while it scans, so check it can't run during a cutscene, while a follower walks, or while a PANGEA vignette or a JENNY lead walks off.
+- **Every part:** `regen_all.sh --check`, `check_reach.py`, `vs_seeker_run.py` plus a test of the new scenes (one emulator test at a time; retries wait a different number of frames because the answer is `Random()`), a size row in the 2.3 table, CLAUDE.md notes, untested items in `playtest-checklist.md`.
 
 ## Decisions for Aidan
 
