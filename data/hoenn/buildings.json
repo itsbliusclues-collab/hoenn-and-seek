@@ -1349,6 +1349,7 @@
           "x": 3,
           "y": 7,
           "facing": "right",
+          "first_call": "HoennSeek_EventScript_Giver_SWIM_COACH",
           "text": [
             "I taught MISTY to swim, you know. She hated putting her face in the water!",
             "Now she runs the GYM. I still watch every one of her matches from the back row."

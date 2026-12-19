@@ -79,3 +79,92 @@ HoennSeek_Text_MintNaive:
 	.string "NAIVE +SPE -SP.D$"
 HoennSeek_Text_MintSerious:
 	.string "SERIOUS no change$"
+
+@ VIRIDIAN's coffee gramps (COFFEE_GRAMPS): drinks the first drink you carry.
+HoennSeek_EventScript_ErrandCoffeeService::
+	msgbox HoennSeek_Text_CoffeeGive, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_ErrandServiceCancel
+	setvar VAR_0x8006, ITEM_FRESH_WATER
+	checkitem VAR_0x8006
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ErrandCoffeeDrink
+	setvar VAR_0x8006, ITEM_SODA_POP
+	checkitem VAR_0x8006
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ErrandCoffeeDrink
+	setvar VAR_0x8006, ITEM_LEMONADE
+	checkitem VAR_0x8006
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ErrandCoffeeDrink
+	setvar VAR_0x8006, ITEM_MOOMOO_MILK
+HoennSeek_EventScript_ErrandCoffeeDrink::
+	checkitemspace ITEM_ULTRA_BALL, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ErrandFullEnd
+	bufferitemname STR_VAR_1, VAR_0x8006
+	removeitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_CoffeeGulp, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_EventScript_ErrandFullEnd::
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_CoffeeGive:
+	.string "Give the old man a drink?$"
+
+HoennSeek_Text_CoffeeGulp:
+	.string "{PLAYER} handed over the\n{STR_VAR_1}.\pGulp, gulp, gulp…$"
+
+@ ---- Kanto errand people and Pokémon (data/hoenn/errands.json) -------------
+@ Each calls its giver script first; if no errand has anything to say, its own
+@ line follows.
+
+@ PALLET, RED's house: MR. MIME (MIMEY_SWEEP), then its cry and description.
+HoennSeek_EventScript_ErrandMimey::
+	call HoennSeek_EventScript_Giver_MIMEY
+	goto HoennSeek_EventScript_TrainerFollower
+
+@ PEWTER: BROCK's four siblings hiding (PEWTER_KID_*). Each object's flag is
+@ its errand's DONE flag, so a found kid stays home.
+HoennSeek_EventScript_ErrandKidMuseum::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_MUSEUM
+	msgbox HoennSeek_Text_KidMuseumHide, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_ErrandKidGym::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_GYM
+	msgbox HoennSeek_Text_KidGymHide, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_ErrandKidMart::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_MART
+	msgbox HoennSeek_Text_KidMartHide, MSGBOX_NPC
+	end
+
+HoennSeek_EventScript_ErrandKidRoute3::
+	call HoennSeek_EventScript_Giver_PEWTER_KID_ROUTE3
+	msgbox HoennSeek_Text_KidRoute3Hide, MSGBOX_NPC
+	end
+
+HoennSeek_Text_KidMuseumHide:
+	.string "Shh! I'm playing hide-and-seek.\nDon't tell anyone I'm here!$"
+
+HoennSeek_Text_KidGymHide:
+	.string "Shh! I'm hiding in BROCK's GYM.\nHe'll never find me here!$"
+
+HoennSeek_Text_KidMartHide:
+	.string "Shh! I'm hiding. Pretend you\ndidn't see me!$"
+
+HoennSeek_Text_KidRoute3Hide:
+	.string "Shh! Nobody will think to look for\nme out on ROUTE 3!$"
+
+@ CERULEAN bike shop: the owner behind the counter (BIKE_PIKACHU).
+HoennSeek_EventScript_ErrandBikeOwner::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_BIKE_OWNER
+	msgbox HoennSeek_Text_BikeOwner, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_BikeOwner:
+	.string "Welcome! Every bike in CERULEAN\nwas built right here.$"

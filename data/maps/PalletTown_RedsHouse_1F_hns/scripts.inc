@@ -4,6 +4,7 @@ PalletTown_RedsHouse_1F_hns_MapScripts::
 PalletTown_RedsHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_RED_MOM @ Hoenn & Seek errand
 	goto_if_ge VAR_TEMP_0, 1, PalletTown_RedsHouse_1F_EventScript_MomAfter
 	msgbox RedsHouse_Text_Mom1, MSGBOX_DEFAULT
 	closemessage

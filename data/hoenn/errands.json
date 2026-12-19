@@ -10,7 +10,8 @@
   "take [[ITEM, qty]] (asked for and removed), confirm (YES/NO before), service (a hand-written",
   "script in hoenn_errand_services.inc, VAR_RESULT TRUE done / FALSE backed out), reward",
   "[[ITEM, qty]], reward_first (instead of reward the first time, repeating errands), pool",
-  "[ITEM...] (one at random, pool_qty each), decoration (DECOR_ name without DECOR_).",
+  "[ITEM...] (one at random, pool_qty each), decoration (DECOR_ name without DECOR_), leave true (the",
+  "giver's object fades out after its thanks: give the object the errand's DONE flag).",
   "Texts (a string, or a list = one box each): intro (first talk; gives the errand an ASKED",
   "flag), wait (needs not met), ready, confirm, decline and cancel (after these the giver's",
   "own script runs, as if the errand had been silent), thanks, thanks_first, today",
@@ -22,15 +23,468 @@
  "full": "Oh, your BAG is full. Come back when you've made some room!",
  "errands": [
   {
-   "key": "HERBALIST_MINT", "giver": "HERBALIST", "region": "kanto", "repeat": "weekly",
+   "key": "HERBALIST_MINT",
+   "giver": "HERBALIST",
+   "region": "kanto",
+   "repeat": "weekly",
    "_note": "VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).",
    "service": "HoennSeek_EventScript_ErrandMintService",
    "texts": {
-    "intro": ["Oh, a TRAINER! Do you know about MINTS? Brew the right leaves into a tea, and a POKéMON's nature eases one way or another.",
-              "I can only dry enough leaves for one cup a week, but you're welcome to it."],
+    "intro": [
+     "Oh, a TRAINER! Do you know about MINTS? Brew the right leaves into a tea, and a POKéMON's nature eases one way or another.",
+     "I can only dry enough leaves for one cup a week, but you're welcome to it."
+    ],
     "ready": "Shall I brew this week's MINT?",
     "cancel": "Another time, then. The leaves will keep.",
     "thanks": "Give it to the POKéMON whose nature works against it. The leaves need a week to dry again."
+   }
+  },
+  {
+   "key": "RED_MOM_PIKACHU",
+   "giver": "RED_MOM",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "PALLET, RED's MOM: show her a PIKACHU and she gives the LIGHT BALL RED left behind.",
+   "gate": [
+    {
+     "party": "PIKACHU"
+    }
+   ],
+   "reward": [
+    [
+     "LIGHT_BALL",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "Oh! A PIKACHU! RED had one just like it. It followed him everywhere, and it never would go in its POKé BALL.",
+     "He left this in his room before he went up the mountain. It's a ball his PIKACHU loved to hold. Please, take it."
+    ],
+    "thanks": "It glows a little when PIKACHU holds it. RED said it made his PIKACHU stronger. I hope it does the same for yours."
+   }
+  },
+  {
+   "key": "MIMEY_SWEEP",
+   "giver": "MIMEY",
+   "region": "kanto",
+   "repeat": "daily",
+   "_note": "PALLET, RED's house: help MR. MIME sweep once a day for a BERRY from MOM's garden.",
+   "confirm": true,
+   "pool": [
+    "ORAN_BERRY",
+    "SITRUS_BERRY",
+    "LUM_BERRY",
+    "LEPPA_BERRY",
+    "CHESTO_BERRY"
+   ],
+   "pool_qty": 2,
+   "texts": {
+    "ready": "Mime! Mime!",
+    "confirm": "MR. MIME holds out a spare broom. Help it sweep the floor?",
+    "decline": "MR. MIME goes back to sweeping on its own.",
+    "thanks": [
+     "You and MR. MIME sweep the whole floor until it shines.",
+     "MOM: Oh, thank you! MIMEY usually takes all morning. Here, a little something from the garden."
+    ],
+    "today": "MR. MIME is polishing the floor you swept. It looks very proud of itself."
+   }
+  },
+  {
+   "key": "COFFEE_GRAMPS",
+   "giver": "COFFEE_GRAMPS",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "VIRIDIAN: the coffee gramps' espresso wore off; bring him a drink.",
+   "needs_any": [
+    [
+     {
+      "item": "FRESH_WATER"
+     }
+    ],
+    [
+     {
+      "item": "SODA_POP"
+     }
+    ],
+    [
+     {
+      "item": "LEMONADE"
+     }
+    ],
+    [
+     {
+      "item": "MOOMOO_MILK"
+     }
+    ]
+   ],
+   "service": "HoennSeek_EventScript_ErrandCoffeeService",
+   "reward": [
+    [
+     "ULTRA_BALL",
+     3
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Ahh… that double shot of espresso has worn right off. I can barely keep my eyes open.",
+     "Be a dear and bring me something to drink, would you? Water, a soda, milk… anything!"
+    ],
+    "wait": "Something to drink… FRESH WATER, SODA POP, LEMONADE, MOOMOO MILK… My throat's as dry as a desert.",
+    "ready": "Is that a drink? For me?",
+    "cancel": "Oh. Never mind, then. I'll just rest my eyes a while.",
+    "thanks": [
+     "Now that's the stuff! I feel ten years younger. Take these ULTRA BALLS. I used to catch with the best of them.",
+     "Here's a tale from my sailing days: off the coast east of CINNABAR, the water does strange things. Strange POKéMON, too."
+    ]
+   }
+  },
+  {
+   "key": "VIRIDIAN_FISHER",
+   "giver": "VIRIDIAN_FISHER",
+   "region": "kanto",
+   "repeat": "weekly",
+   "_note": "VIRIDIAN House 1: the fisherman's niece misses VIRIDIAN FOREST's POKéMON; show him one each week.",
+   "needs_any": [
+    [
+     {
+      "party": "CATERPIE"
+     }
+    ],
+    [
+     {
+      "party": "METAPOD"
+     }
+    ],
+    [
+     {
+      "party": "BUTTERFREE"
+     }
+    ],
+    [
+     {
+      "party": "WEEDLE"
+     }
+    ],
+    [
+     {
+      "party": "KAKUNA"
+     }
+    ],
+    [
+     {
+      "party": "BEEDRILL"
+     }
+    ],
+    [
+     {
+      "party": "PIKACHU"
+     }
+    ],
+    [
+     {
+      "party": "ODDISH"
+     }
+    ],
+    [
+     {
+      "party": "PARAS"
+     }
+    ]
+   ],
+   "pool": [
+    "SITRUS_BERRY",
+    "MAX_REVIVE"
+   ],
+   "texts": {
+    "intro": [
+     "My niece used to play in VIRIDIAN FOREST every day. She moved to SAFFRON, and now all she talks about is the bugs she misses.",
+     "If you ever bring a POKéMON from the forest by, let me take a look. I'll write her all about it."
+    ],
+    "wait": "A POKéMON from VIRIDIAN FOREST, that's what she misses. CATERPIE, WEEDLE, PIKACHU, ODDISH, PARAS… any of them!",
+    "ready": "Ooh, that's one from the forest! Hold still while I get a good look… There. She's going to love this letter.",
+    "thanks": "Thanks! She writes back every week. Come show me another one next week, would you?",
+    "today": "I already mailed this week's letter. Come back next week and I'll write another!"
+   }
+  },
+  {
+   "key": "PEWTER_KIDS",
+   "giver": "PEWTER_GRAMPS",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "PEWTER House 2: BROCK asked the old man to watch his little siblings; find all four.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_MUSEUM_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_GYM_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_MART_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KID_ROUTE3_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "HARD_STONE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Oh, dear. BROCK asked me to watch his little brothers and sisters while he's at the GYM, and I dozed off with the radio on.",
+     "When I woke up, four of them had run off to play hide-and-seek! Could you find them for me? They can't have gone far."
+    ],
+    "wait": "Have you found all four? One said something about fossils, one about the GYM, one about shopping… and one about ROUTE 3.",
+    "ready": "All four are home safe! Thank you. BROCK would never have let me hear the end of it.",
+    "thanks": "BROCK left this for whoever helped out. A rock, of course. That boy loves his rocks.",
+    "after": "The little ones are napping now. So am I, if you don't mind…"
+   }
+  },
+  {
+   "key": "PEWTER_KID_MUSEUM",
+   "giver": "PEWTER_KID_MUSEUM",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in the MUSEUM.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "STARDUST",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "I was hiding behind the fossils! You found me fast.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "PEWTER_KID_GYM",
+   "giver": "PEWTER_KID_GYM",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in the GYM.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "EVERSTONE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "No fair! I was hiding where BROCK trains. Okay, okay, I'll go home.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "PEWTER_KID_MART",
+   "giver": "PEWTER_KID_MART",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in the MART.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "HONEY",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Aww, you found me! The MART lady said I could hide behind her shelves.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "PEWTER_KID_ROUTE3",
+   "giver": "PEWTER_KID_ROUTE3",
+   "region": "kanto",
+   "repeat": "once",
+   "leave": true,
+   "_note": "PEWTER: one of BROCK's siblings hiding in ROUTE 3.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED"
+    }
+   ],
+   "reward": [
+    [
+     "TINY_MUSHROOM",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Huh? You found me all the way out here? I thought the grass would hide me.",
+    "thanks": "Here, you can have my treasure. Bye! I'm going home to GRAMPS!"
+   }
+  },
+  {
+   "key": "BIKE_PIKACHU",
+   "giver": "BIKE_OWNER",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN bike shop: the owner's bike was scorched by a PIKACHU; show one and he gives a PIKA CUSHION.",
+   "needs": [
+    {
+     "party": "PIKACHU"
+    }
+   ],
+   "decoration": "PIKA_CUSHION",
+   "texts": {
+    "intro": [
+     "Years ago a kid rode in here with a PIKACHU in the basket. It got a little excited, and zap! Black marks all over a brand-new red bike.",
+     "I still keep that bike in the back. Every shop needs a story. If you've got a PIKACHU, I'd love to meet one again."
+    ],
+    "wait": "No PIKACHU with you? I'd love to see one again. No zapping the merchandise, mind you.",
+    "ready": "A PIKACHU! Look at those cheeks… Easy, easy! The bikes are new!",
+    "thanks": "I had these made after the bike got zapped. It's a cushion shaped like the culprit. Put it in your room or your SECRET BASE!",
+    "after": "That scorched bike is still in the back room. I'll never sell it."
+   }
+  },
+  {
+   "key": "BADGE_FAN_2",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 2 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 2
+    }
+   ],
+   "reward": [
+    [
+     "POWER_HERB",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Two KANTO BADGES! Then you've earned this. It lets a POKéMON skip the charge-up turn of a move like SOLAR BEAM, once.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "BADGE_FAN_4",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 4 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 4
+    }
+   ],
+   "reward": [
+    [
+     "EJECT_BUTTON",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Four BADGES now? Here, a trick from my GYM days. When the holder is hit, it's pulled right out of battle.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "BADGE_FAN_6",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 6 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 6
+    }
+   ],
+   "reward": [
+    [
+     "SHED_SHELL",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "Six! You're nearly there. With this, no POKéMON can ever trap the holder in battle.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "BADGE_FAN_8",
+   "giver": "BADGE_FAN",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN House 1: the badge collector rewards 8 KANTO BADGES.",
+   "gate": [
+    {
+     "kanto_badges_min": 8
+    }
+   ],
+   "reward": [
+    [
+     "LIFE_ORB",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "All eight KANTO BADGES! I knew you could do it. My best prize: it powers up every move the holder uses, at a small cost.",
+    "thanks": "Keep collecting! Show me your BADGES again when you have more."
+   }
+  },
+  {
+   "key": "SWIM_BALLET",
+   "giver": "SWIM_COACH",
+   "region": "kanto",
+   "repeat": "once",
+   "_note": "CERULEAN swim coach: show her a POKéMON for the SENSATIONAL SISTERS' water ballet.",
+   "needs_any": [
+    [
+     {
+      "party": "SEEL"
+     }
+    ],
+    [
+     {
+      "party": "DEWGONG"
+     }
+    ],
+    [
+     {
+      "party": "LAPRAS"
+     }
+    ]
+   ],
+   "reward": [
+    [
+     "MYSTIC_WATER",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "MISTY's sisters are putting on a water ballet, and they want a POKéMON that glides like ice on water.",
+     "SEEL, DEWGONG or LAPRAS would be perfect. If you have one, would you let me see how it swims?"
+    ],
+    "wait": "A SEEL, a DEWGONG or a LAPRAS… any of them would steal the show in the water ballet.",
+    "ready": "Oh, look at it glide! That's exactly what the SENSATIONAL SISTERS need. I'll tell them all about it.",
+    "thanks": "Here, from my old swim bag. MYSTIC WATER makes water moves stronger. MISTY swore by it.",
+    "after": "The water ballet is going to be beautiful. MISTY says she'll sit in the front row for once."
    }
   }
  ]

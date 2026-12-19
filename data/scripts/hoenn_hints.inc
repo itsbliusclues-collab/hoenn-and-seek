@@ -2084,6 +2084,30 @@ HoennSeek_Text_Hint_LineStoryHerbalistMint::
 HoennSeek_Text_Hint_LineStoryHerbalistMintAfter::
 	.string "Grandma's MINT leaves take a week\nto dry, so she only brews one cup\la week. Pick its nature carefully!$"
 
+HoennSeek_Text_Hint_LineStoryRedMomPikachu::
+	.string "The lady in the house by the sea\nhad a boy who never went anywhere\lwithout his PIKACHU. She lights up\lwhen she sees one.$"
+
+HoennSeek_Text_Hint_LineStoryMimeySweep::
+	.string "That house's MR. MIME sweeps all\nday long. Give it a hand and it\lmight share whatever it swept up.$"
+
+HoennSeek_Text_Hint_LineStoryCoffeeGramps::
+	.string "Grandpa by the trees was grumbling\nfor a drink again. He always pays\lback a kindness, you know.$"
+
+HoennSeek_Text_Hint_LineStoryViridianFisher::
+	.string "The fisherman across from the\nPOKéMON CENTER misses the forest\lbugs his niece used to bring him.$"
+
+HoennSeek_Text_Hint_LineStoryPewterKids::
+	.string "BROCK's little brothers and\nsisters love hide-and-seek. Their\lgrandpa can never find them all!$"
+
+HoennSeek_Text_Hint_LineStoryBikePikachu::
+	.string "The bike shop owner keeps an old\nscorched bike in the back. He says\la PIKACHU did that, years ago.$"
+
+HoennSeek_Text_Hint_LineStoryBadgeFan::
+	.string "The man in the house past the bike\nshop collects stories about\lKANTO's BADGES. Show him yours!$"
+
+HoennSeek_Text_Hint_LineStorySwimBallet::
+	.string "The swim coach wants a sea POKéMON\nfor her water ballet. Something\lgraceful, like SEEL or LAPRAS.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

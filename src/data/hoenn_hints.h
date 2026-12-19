@@ -252,6 +252,14 @@ extern const u8 HoennSeek_Text_Hint_LineStorySsTidalCruise[];
 extern const u8 HoennSeek_Text_Hint_LineStorySquirtleSquad[];
 extern const u8 HoennSeek_Text_Hint_LineStoryHerbalistMint[];
 extern const u8 HoennSeek_Text_Hint_LineStoryHerbalistMintAfter[];
+extern const u8 HoennSeek_Text_Hint_LineStoryRedMomPikachu[];
+extern const u8 HoennSeek_Text_Hint_LineStoryMimeySweep[];
+extern const u8 HoennSeek_Text_Hint_LineStoryCoffeeGramps[];
+extern const u8 HoennSeek_Text_Hint_LineStoryViridianFisher[];
+extern const u8 HoennSeek_Text_Hint_LineStoryPewterKids[];
+extern const u8 HoennSeek_Text_Hint_LineStoryBikePikachu[];
+extern const u8 HoennSeek_Text_Hint_LineStoryBadgeFan[];
+extern const u8 HoennSeek_Text_Hint_LineStorySwimBallet[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowShiny[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowPikachu[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowEevee[];
@@ -564,6 +572,14 @@ static const struct HoennHintLine sHintLines[] = {
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_SQUIRTLE_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStorySquirtleSquad, HINT_STORY, 0 }, // STORY_SQUIRTLE_SQUAD
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED, 0}}, 1, HoennSeek_Text_Hint_LineStoryHerbalistMint, HINT_STORY, 0 }, // STORY_HERBALIST_MINT
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED, 0}}, 1, HoennSeek_Text_Hint_LineStoryHerbalistMintAfter, HINT_STORY, 0 }, // STORY_HERBALIST_MINT_AFTER
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_RED_MOM_PIKACHU_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryRedMomPikachu, HINT_STORY, 0 }, // STORY_RED_MOM_PIKACHU
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_MIMEY_SWEEP_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryMimeySweep, HINT_STORY, 0 }, // STORY_MIMEY_SWEEP
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_COFFEE_GRAMPS_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryCoffeeGramps, HINT_STORY, 0 }, // STORY_COFFEE_GRAMPS
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_VIRIDIAN_FISHER_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryViridianFisher, HINT_STORY, 0 }, // STORY_VIRIDIAN_FISHER
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_PEWTER_KIDS_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryPewterKids, HINT_STORY, 0 }, // STORY_PEWTER_KIDS
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_BIKE_PIKACHU_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryBikePikachu, HINT_STORY, 0 }, // STORY_BIKE_PIKACHU
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_BADGE_FAN_8_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStoryBadgeFan, HINT_STORY, 0 }, // STORY_BADGE_FAN
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_ERRAND_SWIM_BALLET_DONE, 0}}, 1, HoennSeek_Text_Hint_LineStorySwimBallet, HINT_STORY, 0 }, // STORY_SWIM_BALLET
     { NULL, 0, NULL, HINT_FORECAST, 0 }, // FORECAST
 };
 
@@ -590,7 +606,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){42, 44, 55, 60, 108}, 5, FALSE, FALSE }, // FortreeCity_PokemonCenter_1F
     { (const u8[]){44, 20, 57, 138, 188, 190}, 6, FALSE, FALSE }, // LilycoveCity_PokemonCenter_1F
     { (const u8[]){41, 14, 8, 58, 135}, 5, FALSE, FALSE }, // MossdeepCity_PokemonCenter_1F
-    { (const u8[]){202}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
+    { (const u8[]){210}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
     { (const u8[]){15, 16, 17}, 3, FALSE, FALSE }, // CianwoodCity_hns
     { (const u8[]){15, 16, 17, 190}, 4, FALSE, FALSE }, // OlivineCity_hns
     { (const u8[]){18, 79}, 2, FALSE, FALSE }, // DewfordTown
@@ -625,7 +641,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){162, 141, 198}, 3, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
     { (const u8[]){164, 165, 163, 6}, 4, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
     { (const u8[]){148}, 1, FALSE, FALSE }, // BlackthornCity_Mart_hns
-    { (const u8[]){202, 149}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
+    { (const u8[]){210, 149}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
     { (const u8[]){150, 88}, 2, FALSE, FALSE }, // Route113_GlassWorkshop
     { (const u8[]){151}, 1, FALSE, FALSE }, // LavenderTown_hns
     { (const u8[]){152}, 1, FALSE, FALSE }, // VioletCity_hns
@@ -656,10 +672,10 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u8[]){0}, 0, FALSE, TRUE }, // CianwoodCity_hns
     { (const u8[]){0}, 0, FALSE, TRUE }, // LakeOfRage_hns
     { (const u8[]){0}, 0, FALSE, TRUE }, // BlackthornCity_hns
-    { (const u8[]){0}, 0, FALSE, TRUE }, // PalletTown_hns
-    { (const u8[]){0}, 0, FALSE, TRUE }, // ViridianCity_hns
-    { (const u8[]){0}, 0, FALSE, TRUE }, // PewterCity_hns
-    { (const u8[]){0}, 0, FALSE, TRUE }, // CeruleanCity_hns
+    { (const u8[]){202, 203}, 2, FALSE, TRUE }, // PalletTown_hns
+    { (const u8[]){204, 205}, 2, FALSE, TRUE }, // ViridianCity_hns
+    { (const u8[]){206}, 1, FALSE, TRUE }, // PewterCity_hns
+    { (const u8[]){207, 208, 209}, 3, FALSE, TRUE }, // CeruleanCity_hns
     { (const u8[]){0}, 0, FALSE, TRUE }, // VermilionCity_hns
     { (const u8[]){0}, 0, FALSE, TRUE }, // CeladonCity_hns
     { (const u8[]){0}, 0, FALSE, TRUE }, // FuchsiaCity_hns

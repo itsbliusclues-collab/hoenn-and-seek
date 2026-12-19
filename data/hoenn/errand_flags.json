@@ -1,6 +1,42 @@
 {
  "_comment": "Locked errand flag numbers (gen_hoenn_errands.py): name -> [region:kind, offset into that region's flag list]. Never edit or reuse an entry.",
  "flags": {
+  "FLAG_HOENN_DAILY_ERRAND_MIMEY_SWEEP": [
+   "kanto:daily",
+   0
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_2_DONE": [
+   "kanto:flag",
+   16
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_4_DONE": [
+   "kanto:flag",
+   17
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_6_DONE": [
+   "kanto:flag",
+   18
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_8_DONE": [
+   "kanto:flag",
+   19
+  ],
+  "FLAG_HOENN_ERRAND_BIKE_PIKACHU_ASKED": [
+   "kanto:flag",
+   15
+  ],
+  "FLAG_HOENN_ERRAND_BIKE_PIKACHU_DONE": [
+   "kanto:flag",
+   14
+  ],
+  "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_ASKED": [
+   "kanto:flag",
+   5
+  ],
+  "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_DONE": [
+   "kanto:flag",
+   4
+  ],
   "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED": [
    "kanto:flag",
    0
@@ -9,9 +45,61 @@
    "kanto:flag",
    1
   ],
+  "FLAG_HOENN_ERRAND_MIMEY_SWEEP_DONE": [
+   "kanto:flag",
+   3
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED": [
+   "kanto:flag",
+   9
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KIDS_DONE": [
+   "kanto:flag",
+   8
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_GYM_DONE": [
+   "kanto:flag",
+   11
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_MART_DONE": [
+   "kanto:flag",
+   12
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_MUSEUM_DONE": [
+   "kanto:flag",
+   10
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_ROUTE3_DONE": [
+   "kanto:flag",
+   13
+  ],
+  "FLAG_HOENN_ERRAND_RED_MOM_PIKACHU_DONE": [
+   "kanto:flag",
+   2
+  ],
+  "FLAG_HOENN_ERRAND_SWIM_BALLET_ASKED": [
+   "kanto:flag",
+   21
+  ],
+  "FLAG_HOENN_ERRAND_SWIM_BALLET_DONE": [
+   "kanto:flag",
+   20
+  ],
+  "FLAG_HOENN_ERRAND_VIRIDIAN_FISHER_ASKED": [
+   "kanto:flag",
+   7
+  ],
+  "FLAG_HOENN_ERRAND_VIRIDIAN_FISHER_DONE": [
+   "kanto:flag",
+   6
+  ],
   "FLAG_HOENN_WEEKLY_ERRAND_HERBALIST_MINT": [
    "kanto:weekly",
    0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_VIRIDIAN_FISHER": [
+   "kanto:weekly",
+   1
   ]
  }
 }
