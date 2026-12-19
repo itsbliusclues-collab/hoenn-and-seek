@@ -239,6 +239,30 @@ void HoennUpdateJenny(void)
         FlagSet(FLAG_HOENN_JENNY_HIDE_STANDOFF);
 }
 
+// Vs. Seeker part 5: the city of a region's current case while she's working
+// on it (briefing you, or waiting for your lead), for trainers' news. FALSE
+// while she's waiting on the story, done, or holding off ROCKET in GOLDENROD.
+bool32 HoennJennyNewsCity(u32 region, u16 *cityMap)
+{
+    const struct HoennJennyRegion *r;
+    const struct HoennJennyCase *c;
+
+    if (region >= HOENN_JENNY_REGIONS)
+        return FALSE;
+    r = &sJennyRegions[region];
+    if (r->caseCount == 0 || Solved(r) >= r->caseCount)
+        return FALSE;
+    if (region == HOENN_JENNY_JOHTO && RocketTakeover())
+        return FALSE;
+    c = CurrentCase(r);
+    if (!HoennHintConditionsHold(c->appears, c->appearsCount))
+        return FALSE;
+    if (Step(r) == HOENN_JENNY_STEP_NEW && !HoennHintConditionsHold(c->gate, c->gateCount))
+        return FALSE;
+    *cityMap = c->cityMap;
+    return TRUE;
+}
+
 // P11b: KANTO's executives and grunts (Emerald's unused slots, gen_hoenn_ids.py's
 // LATE_TRAINERS). src/hoenn_scaling.c gives them the progress ladder, never below
 // their own levels (60-71), so a case done late still fights at your level.

@@ -123,6 +123,17 @@ static bool32 IsToday(u32 festival)
     return (f->days & DAY(Weekday(FALSE))) || (f->byNight && IsOnNow(festival));
 }
 
+// Vs. Seeker part 5: is the festival on today (not called off), and its journal flag.
+bool32 HoennFestivalIsToday(u32 festival)
+{
+    return festival < HOENN_FESTIVAL_COUNT && IsToday(festival);
+}
+
+u16 HoennFestivalHeardFlag(u32 festival)
+{
+    return sFestivals[festival].heardFlag;
+}
+
 // After HoennUpdateRyan, on every map load.
 void HoennUpdateFestivals(void)
 {

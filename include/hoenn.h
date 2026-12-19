@@ -167,6 +167,17 @@ u16 HoennJournalPageDone(void); // specialvar, page in VAR_0x8004
 bool32 HoennMapRegionReached(u8 mapGroup, u8 mapNum); // polish playthrough: KANTO after the JOHTO title, HOENN once visited
 void HoennSwarmRoll(void);
 bool32 HoennSwarmHere(void);
+// Vs. Seeker part 5: area-news calls (src/hoenn_seeker_news.c) and what they read.
+bool32 HoennAreaNewsText(s32 rematchIdx, u8 *dest);
+bool32 HoennMapSecRegionReached(u32 sec);
+bool32 HoennSwarmToday(u8 *mapGroup, u8 *mapNum, u16 *species);
+bool32 HoennFestivalIsToday(u32 festival);
+u16 HoennFestivalHeardFlag(u32 festival);
+u32 HoennWeatherCycleCount(void);
+void HoennWeatherCycleAt(u32 i, u8 *mapGroup, u8 *mapNum, u8 *weather);
+u32 HoennJournalEntryPage(u32 entry);
+bool32 HoennJennyNewsCity(u32 region, u16 *cityMap);
+bool32 HoennJournalFlagCanBeHeard(u16 heardFlag);
 void HoennSwarmPick(u16 *species, u8 *level);
 void HoennSwarmMet(void);
 void HoennSwarmBufferNames(void); // special: STR_VAR_1 species, STR_VAR_2 map
