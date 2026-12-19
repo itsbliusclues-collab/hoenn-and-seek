@@ -163,6 +163,7 @@ Route14_EventScript_Carter::
 	trainerbattle_single TRAINER_CARTER_HNS, Route14_Text_PokefanmCarterSeen, Route14_Text_PokefanmCarterBeaten, Route14_EventScript_RegisterCarter
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_RematchCarter
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route14_Text_PokefanmCarterAfterBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -196,6 +197,7 @@ Route14_EventScript_Trevor::
 	trainerbattle_single TRAINER_TREVOR_HNS, Route14_Text_PokefanmTrevorSeen, Route14_Text_PokefanmTrevorBeaten, Route14_EventScript_RegisterTrevor
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_RematchTrevor
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route14_Text_PokefanmTrevorAfterBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -384,4 +384,14 @@ bool32 HoennSpeedUpVBlankAlreadyPassed(void);
 void HoennSpeedUpFieldInput(u16 newKeys);
 bool32 HoennSpeedUpReplaceSpriteCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images);
 
+// 2.3 Vs. Seeker part 2 (src/hoenn_vs_seeker.c)
+void HoennUpdateVsSeeker(void);               // map load: the GOLDENROD walk-up, WALLY at the lab
+void HoennVsSeekerRematchWon(u16 rematchTrainerId); // CB2_EndRematchBattle
+u16 HoennVsSeekerDueCall(void);               // end of the event-call chain
+void HoennVsSeekerBufferJournal(void);        // the journal's VS_SEEKER found text
+void HoennVsSeekerBufferRoute(void);          // special: STR_VAR_1 = your best rematch route
+struct ScriptContext;
+void HoennSeek_SeekerNumberLine(struct ScriptContext *ctx); // Vs. Seeker part 3: a phone trainer's VS. SEEKER line
+void HoennSeek_RematchTalk(struct ScriptContext *ctx);      // and their small talk after a rematch
+
 #endif // GUARD_HOENN_H

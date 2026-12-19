@@ -1,6 +1,6 @@
 # Vs. Seeker instead of rematch calls (feasibility, Dec 17 2026)
 
-Status: **part 1 (the engine) built Dec 18** (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 1"); parts 2–5 not started, and nothing gives the Seeker until part 2. Before that: **study only.** Revised Dec 17 after Aidan's notes: ETHAN or LYRA gives it, it upgrades through rematch wins (trainer reputation), not technology, and trainer calls become news about the caller's own area. Claude Doc: https://claude.ai/artifact/2kn7yyeyQt1tVryeLXjABL (this file is its export).
+Status: **parts 1 (the engine, Dec 18), 2 (getting it and your reputation, Dec 19) and 3 (trainer text, Dec 19) built** (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 1" to "part 3"); parts 4–5 not started. Before that: **study only.** Revised Dec 17 after Aidan's notes: ETHAN or LYRA gives it, it upgrades through rematch wins (trainer reputation), not technology, and trainer calls become news about the caller's own area. Claude Doc: https://claude.ai/artifact/2kn7yyeyQt1tVryeLXjABL (this file is its export).
 
 
 ## Short answer
@@ -18,7 +18,7 @@ A rematch only happens after the trainer phones you, and 77 trainers can do it.
 
 | Group | Count | Where it lives | Notes |
 | --- | --- | --- | --- |
-| Johto and Kanto phone trainers (JOEY, WADE, LIZ, ...) | 40 | HnS rows of `gRematchTable` (`src/battle_setup.c`), hand-written map scripts | Up to 5 teams each; 9 of them also phone about a gift (berries, stones, NUGGET, PP UP) |
+| Johto and Kanto phone trainers (JOEY, WADE, LIZ, ...; KANTO has 12 of them, ROUTES 2 and 12–20) | 40 | HnS rows of `gRematchTable` (`src/battle_setup.c`), hand-written map scripts | Up to 5 teams each; 9 of them also phone about a gift (berries, stones, NUGGET, PP UP) |
 | Hoenn phone trainers (ROSE, ETHAN, DIANA, ...) | 36 | Generated: `hoenn_rematches.h`, `hoenn_trainers.inc` | One fully evolved team, scaled to the gym-ace level |
 | WALLY | 1 | Special slot, `src/hoenn_phone.c` | Arms his rematch on half his calls |
 
@@ -123,8 +123,8 @@ Rules that keep it honest:
 Five parts, each ending with our usual deliverables (release and debug builds, the size row in CLAUDE.md, an emulator screenshot grid, the debug .ups, docs, a PR into `hoenn`). Part 1 alone already replaces the calls; 2 to 4 make it feel native.
 
 1. **Engine (code only, small). Done: PR #351, Dec 18; its CLAUDE.md note (2.3 notes, "Vs. Seeker, part 1") is the reference.** Turn the Seeker on with one free flag. Fix the four problems above: our badge-gated team picker, a 1-byte marker, caves and the ship, no rematch arming from the route call or WALLY’s calls. Trainers outside the rematch table show no reaction. Test in the emulator on JOEY (Route 30), ROSE (Route 118) and NICOLAS (METEOR FALLS), plus an old save loaded into the new build.
-2. **Getting it, and your reputation.** ETHAN or LYRA’s GOLDENROD walk-up (any save with 3 badges or more), the rematch-win counter and milestones, route reputation, the reputation line in the journal, ETHAN or LYRA’s milestone call, BRENDAN or MAY’s Hoenn line, SILVER’s line, NPC lines, WALLY’s talk rematch at Birch’s lab.
-3. **Trainer text.** 76 “here’s my number” lines rewritten, phone small talk moved to after-rematch lines, the 9 gift trainers handing items over in person. The Hoenn half is a generator change (`gen_hoenn_trainers.py`, `phone_texts.json`).
+2. **Getting it, and your reputation. Done: Dec 19 (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 2").** ETHAN or LYRA’s GOLDENROD walk-up (any save with 3 badges or more), the rematch-win counter and milestones, route reputation, the reputation line in the journal, ETHAN or LYRA’s milestone call, BRENDAN or MAY’s Hoenn line, SILVER’s line, NPC lines, WALLY’s talk rematch at Birch’s lab.
+3. **Trainer text. Done: Dec 19 (CLAUDE.md, 2.3 notes, "Vs. Seeker, part 3").** Checked first: no “here’s my number” line promised a rematch call (26 mention swapping numbers, the rest “let’s battle again”), and calls stay, so nothing was rewritten. Instead: a VS. SEEKER line after the registration if you hold it (76, `data/hoenn/seeker_talk.json`), the phone small talk (about 180 lines, phone openings cut) said in person after a rematch in turn with the after-rematch line, and the 9 gift trainers’ gifts in person (1 in 4 answers, a heart). Calls keep their small talk until part 5.
 4. **Training days.** A day and time of day per trainer (a small table in `data/hoenn/`), 100% on their day, and TODAY rows in the journal.
 5. **Area-news calls.** A `near` list on journal entries plus one call line each, a generator for each trainer’s nearby maps, the topic picker (event, swarm, festival, weather, weekend leader, JENNY case, old small talk), the topic templates in a few voices. A call that names a journal entry marks it heard.
 
@@ -171,5 +171,5 @@ Each has a recommendation; building can start on part 1 with these defaults.
 
 1. **Trainer small-talk calls (decided Dec 17, Aidan):** keep them, but as news about what’s happening near the caller (events, swarms, festivals, weather, leaders, JENNY cases). Rematch requests go away.
 2. **Who gives it, and how it upgrades (decided Dec 17, Aidan):** ETHAN or LYRA gives it; upgrades come from battling trainers, not technology. Still open: where exactly (recommended: a walk-up outside GOLDENROD GYM after WHITNEY), and the milestone numbers (recommended 10 / 25 / 50 rematch wins plus route reputation).
-3. **Which trainers answer?** Recommended for now: the 77 that already have rematch teams. Growing the roster is possible: the save has room for about 10 more rematch slots without a layout change, and more needs a new save scheme. Kanto has no phone trainers today, so a SAFFRON upgrade that adds Kanto trainers is the natural place to grow it.
+3. **Which trainers answer?** Recommended for now: the 77 that already have rematch teams. Growing the roster is possible: the save has room for about 10 more rematch slots without a layout change, and more needs a new save scheme. Kanto has 12 of the 40 HnS phone trainers (ROUTES 2 and 12–20; corrected Dec 19, this said none), so a SAFFRON upgrade that adds Kanto trainers would grow a small roster.
 4. **Training days (part 4): in or out?** Recommended: in, because it gives the journal’s TODAY tab something to say every day and brings back HGSS’s rhythm without the phone.

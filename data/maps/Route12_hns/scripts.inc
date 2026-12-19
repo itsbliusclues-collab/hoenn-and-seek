@@ -26,6 +26,7 @@ Route12_EventScript_Kyle::
 	trainerbattle_single TRAINER_KYLE_HNS, Route12_Text_FisherKyleSeen, Route12_Text_FisherKyleBeaten, Route12_EventScript_RegisterKyle
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_RematchKyle
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route12_Text_FisherKyleAfterBattle, MSGBOX_AUTOCLOSE
 	end
 

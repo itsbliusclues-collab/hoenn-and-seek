@@ -170,6 +170,7 @@ Route36_EventScript_Schoolboy::
 	goto_if_set FLAG_ALAN_HAS_ITEM_HNS, Route36_EventScript_AlanGiveItem
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route36_EventScript_RematchAlan
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route36_Text_SchoolboyAlanAfter, MSGBOX_AUTOCLOSE
 	end
 

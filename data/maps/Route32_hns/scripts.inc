@@ -16,6 +16,7 @@ Route32_EventScript_FisherRalph::
 	trainerbattle_single TRAINER_RALPH_HNS, Route32_Text_FisherRalph1_Seen, Route32_Text_FisherRalph1_Beaten, Route32_EventScript_RegisterRalph
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route32_EventScript_RematchRalph
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route32_Text_FisherRalph1_After, MSGBOX_AUTOCLOSE
 	end
 
@@ -56,6 +57,7 @@ Route32_EventScript_PicnickerLiz::
 	trainerbattle_single TRAINER_LIZ_HNS, Route32_Text_PicnickerLiz1_Seen, Route32_Text_PicnickerLiz1_Beaten, Route32_EventScript_RegisterLiz
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route32_EventScript_RematchLiz
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route32_Text_PicnickerLiz1_After, MSGBOX_AUTOCLOSE
 	end
 

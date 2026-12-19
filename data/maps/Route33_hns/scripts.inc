@@ -11,6 +11,7 @@ Route33_EventScript_HikerAnthony::
 	trainerbattle_single TRAINER_ANTHONY_HNS, Route33_Text_HikerAnthony2Seen, Route33_Text_HikerAnthony2Beaten, Route33_EventScript_RegisterAnthony
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, Route33_EventScript_RematchAnthony
+	call HoennSeek_EventScript_RematchTalk @ Hoenn & Seek: Vs. Seeker part 3
 	msgbox Route33_Text_HikerAnthony2After, MSGBOX_AUTOCLOSE
 	end
 
