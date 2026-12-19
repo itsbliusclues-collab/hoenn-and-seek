@@ -12,6 +12,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "trainer_see.h"
+#include "vs_seeker.h"
 #include "trainer_hill.h"
 #include "util.h"
 #include "battle_pyramid.h"
@@ -594,7 +595,7 @@ static u8 CheckTrainer(u8 objectEventId)
         if (GetTrainerFlagFromScriptPointer(trainerBattlePtr))
         {
             //If there is a rematch, we want to trigger the approach sequence
-            if (I_VS_SEEKER_CHARGING && GetRematchFromScriptPointer(trainerBattlePtr))
+            if (I_VS_SEEKER_CHARGING && HNS_VS_SEEKER_APPROACH_OK() && GetRematchFromScriptPointer(trainerBattlePtr))
             {
                 trainerBattlePtr = NULL;
                 numTrainers = 0xFF;

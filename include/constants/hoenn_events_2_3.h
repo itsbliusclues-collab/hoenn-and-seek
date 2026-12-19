@@ -853,6 +853,10 @@
 // HOENN_TRADE_SLOT_*; the nicknames are in the save blocks (hoenn_layout.h).
 #define FLAG_HOENN_HIDE_TRADED_MON      (HOENN_23_FLAGS_SPARE + 0x02) // the traded Pokémon on this map (set on every load unless it's there)
 #define FLAG_HOENN_KENYA_FEAROW         (HOENN_23_FLAGS_SPARE + 0x03) // KENYA had evolved when you handed it over
+// The Vs. Seeker (2.3, Dec 18; hoenn-docs/vs-seeker-feasibility.md): the engine's
+// "charging" flag, set while the trainers it found want a rematch.
+// include/config/item.h's I_VS_SEEKER_CHARGING is this number.
+#define FLAG_HOENN_VS_SEEKER_CHARGING   (HOENN_23_FLAGS_SPARE + 0x04)
 #define VAR_HOENN_TRADE_BONDS_LO        (HOENN_23_VARS_SPARE + 0x03) // 2 bits a slot (slots 0-7): how close you were (HOENN_TRADE_BOND_*)
 #define VAR_HOENN_TRADE_BONDS_HI        (HOENN_23_VARS_SPARE + 0x04) // slots 8-15
 #define VAR_HOENN_TRADE_SPECIES_JASMINE (HOENN_23_VARS_SPARE + 0x05) // what you gave JASMINE for RUSTY (she takes anything)

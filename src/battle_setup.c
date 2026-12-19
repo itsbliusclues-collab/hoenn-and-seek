@@ -2352,6 +2352,11 @@ void ClearCurrentTrainerWantRematchVsSeeker(void)
 #if FREE_MATCH_CALL == FALSE
     if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
     {
+#if IS_HNS
+        // Hoenn & Seek: the Seeker stores 1, not the trainer ID (vs_seeker.c).
+        ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
+        return;
+#endif
         for (u32 i = 0; i < REMATCH_TABLE_ENTRIES; i++)
         {
             if (gSaveBlock1Ptr->trainerRematches[i] == TRAINER_BATTLE_PARAM.opponentA)
