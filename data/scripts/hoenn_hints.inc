@@ -1747,6 +1747,12 @@ HoennSeek_Text_Hint_LineStoryBillGarden::
 HoennSeek_Text_Hint_LineStoryBillRunt::
 	.string "BILL says one little BULBASAUR in\nthe garden couldn't evolve with\lthe rest.\pA good meal, some strength, a seed\nof its own… That's all it needs,\lif you ask me!$"
 
+HoennSeek_Text_Hint_LineStoryGreenNotes::
+	.string "Someone's been leaving notes under\nrocks all over KANTO, signed with\la G.\pOne at MT. MOON, one at the SAFARI\nZONE's beach, one out on the\lCERULEAN CAPE. Always ahead\lof everyone!$"
+
+HoennSeek_Text_Hint_LineStoryGreenGramps::
+	.string "A note on the cape, signed G?\nYears ago a little girl came by\land bought my sea story for a\lPOKé DOLL.\pShe signed my guest book with a G.\nSaid she'd be the best TRAINER in\lKANTO before anyone noticed.$"
+
 HoennSeek_Text_Hint_LineStoryCeruleanCharmander::
 	.string "The NURSE keeps looking out at\nthe rain.\pShe saw a CHARMANDER by NUGGET\nBRIDGE one evening, at dusk.\pIt was waiting in the rain. Its\nflame was so small…$"
 

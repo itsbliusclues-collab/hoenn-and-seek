@@ -295,6 +295,7 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species);
 s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 void HoennUpdateErrands(void);
+void HoennUpdateGreen(void); // src/hoenn_green.c
 u32 HoennFirstPartyEgg(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);

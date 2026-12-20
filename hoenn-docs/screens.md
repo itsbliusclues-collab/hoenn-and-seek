@@ -122,7 +122,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | OlivineCity_hns | 13 | 9 | 624 | (16, 25), (16, 25) |
 | Route22_hns | 13 | 9 | 636 | (21, 10), (24, 10) |
 | Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
-| CeladonCity_hns | 12 | 9 | 520 | (46, 21), (33, 15) |
+| CeladonCity_hns | 12 | 9 | 536 | (46, 21), (43, 19) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
 | NationalPark_Normal_hns | 12 | 9 | 620 | (32, 8), (16, 42) |
 | Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |

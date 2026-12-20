@@ -153,6 +153,9 @@ DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
 # Flag groups whose objects are never visible at the same time: (side A, side B).
 # Each must be a story fact, checked in the scripts that set the flags.
 EXCLUSIVE = [
+    # Region plan part 6 (GREEN): she waits on ROUTE 25's cape only while K30's
+    # weekend tag party there is hidden (HoennUpdateGreen runs after the K30 update).
+    ({"FLAG_HOENN_HIDE_GREEN_CAPE"}, {"FLAG_HOENN_HIDE_TAG_CAPE"}),
     # 2.3 P11: GOLDENROD during ROCKET's takeover (state 6-9). Mahogany sets
     # FLAG_HIDE_GOLDENROD_NPCS and clears FLAG_HIDE_GOLDENROD_ROCKETS together;
     # the RADIO TOWER's rescue sets ROCKETS before it clears NPCS. JENNY's standoff

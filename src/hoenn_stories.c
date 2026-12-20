@@ -536,6 +536,7 @@ void HoennUpdateStories(void)
 
     HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
     HoennUpdateErrands();      // errands' own people (src/hoenn_errands.c)
+    HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
 
     // K17: the youngest brother and his EEVEE wait on ROUTE 7 while the two
     // middle brothers are there (state 1); they're all home after the battle.

@@ -147,6 +147,8 @@ LATE_TRAINERS = [
     # Errands, Johto part A
     "TRAINER_CORY_3",               # CHERRYGROVE's old hotshot, HOLLIS (story ladder)
     "TRAINER_CORY_4",               # GOLDENROD's coached POKéFAN, PERCY (fixed low levels)
+    # GREEN (region content plan part 6)
+    "TRAINER_CORY_5",               # GREEN at ROUTE 25's cape (top-90 ladder, like SILVER)
 ]
 
 def rd(p):

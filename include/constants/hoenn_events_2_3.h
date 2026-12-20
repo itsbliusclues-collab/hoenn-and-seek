@@ -866,6 +866,20 @@
 #define FLAG_HOENN_SEEKER_GIVEN         (HOENN_23_FLAGS_SPARE + 0x06) // they gave you the VS. SEEKER
 #define FLAG_HOENN_CALL_SEEKER_NAME     (HOENN_23_FLAGS_SPARE + 0x07) // their call at 10 rematch wins (HOENN_CALL_SEEKER_NAME)
 #define FLAG_HOENN_CALL_SEEKER_HOENN    (HOENN_23_FLAGS_SPARE + 0x08) // BRENDAN's call once you're in HOENN with it (HOENN_CALL_SEEKER_HOENN)
+// GREEN, one step ahead (region content plan part 6, Dec 20): src/hoenn_green.c,
+// data/scripts/hoenn_green.inc. Part A: her three notes, the CELADON stranger
+// (DITTO), the cape battle.
+#define FLAG_HOENN_GREEN_NOTE_MOON      (HOENN_23_FLAGS_SPARE + 0x09) // read her note by MT. MOON's CLEFAIRY dance
+#define FLAG_HOENN_GREEN_NOTE_SAFARI    (HOENN_23_FLAGS_SPARE + 0x0A) // ... by the SAFARI BEACH's DRATINI pool
+#define FLAG_HOENN_GREEN_NOTE_CAPE      (HOENN_23_FLAGS_SPARE + 0x0B) // ... on ROUTE 25's cape
+#define FLAG_HOENN_GREEN_TIP            (HOENN_23_FLAGS_SPARE + 0x0C) // the CELADON stranger gave her tip
+#define FLAG_HOENN_GREEN_TIP_CHECKED    (HOENN_23_FLAGS_SPARE + 0x0D) // you looked behind the POKeMON CENTER: nothing
+#define FLAG_HOENN_GREEN_DITTO_SEEN     (HOENN_23_FLAGS_SPARE + 0x0E) // the stranger turned into DITTO and hopped off
+#define FLAG_HOENN_GREEN_FOUGHT         (HOENN_23_FLAGS_SPARE + 0x0F) // her cape battle has started once
+#define FLAG_HOENN_GREEN_MET            (HOENN_23_FLAGS_SPARE + 0x10) // she told you who she is
+#define FLAG_HOENN_HIDE_GREEN_STRANGER  (HOENN_23_FLAGS_SPARE + 0x11) // CELADON's stranger (set on every load unless due)
+#define FLAG_HOENN_HIDE_GREEN_CAPE      (HOENN_23_FLAGS_SPARE + 0x12) // GREEN on ROUTE 25 (set on every load unless due)
+#define FLAG_HOENN_HIDE_GREEN_DITTO     (HOENN_23_FLAGS_SPARE + 0x13) // the DITTO the stranger turns into (only during the scene)
 #define VAR_HOENN_VS_SEEKER_WINS        (HOENN_23_VARS_SPARE + 0x07)  // rematches won (the last shared/Kanto spare var)
 // "Beaten in a rematch at least once", a bit per regular rematch slot (REMATCH_*,
 // 0-75; slots never move). Five vars from the END of the Hoenn stories' spare

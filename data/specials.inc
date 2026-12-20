@@ -980,3 +980,4 @@ gSpecials::
 	def_special HoennErrandState             @ Dec 19: errand engine (hoenn_errands.c)
 	def_special HoennErrandGlitchName
 	def_special HoennErrandWarmEgg
+	def_special HoennGreenNoteCount           @ Dec 20: GREEN, part A (hoenn_green.c)

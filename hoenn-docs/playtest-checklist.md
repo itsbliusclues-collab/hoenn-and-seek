@@ -1675,3 +1675,10 @@ Tested in the emulator: all four trades, the wrong-species and NO answers, and t
 - [ ] SOOTOPOLIS House 4: SWEETIE holds a HEART SCALE; the WAILMER you gave sits by the window.
 - [ ] VIOLET House 2: NOCTY sparkles when sent out (shiny); the SPEAROW you gave is in the house.
 - [ ] Each traded Pokémon greets you by its nickname when you talk to it later.
+
+## GREEN, part A (Dec 20; `region-content-plan.md` part 6)
+Tested in the emulator: the notes before and after the KANTO title, the stranger and the DITTO, the cape by day and at night, a won battle and a forfeit (`green_a_run.py`, every check passes). Still to try on real play:
+- [ ] Find the three notes in play (MT. MOON's square, the SAFARI BEACH, ROUTE 25's cape) and the journal row filling in.
+- [ ] CELADON's stranger: the DITTO reveal looks right in daylight and at night.
+- [ ] Her battle feels fair on the top-90 ladder (her team switches a lot and has LEFTOVERS).
+- [ ] On a weekend with MAY's KANTO tag party on the cape, GREEN isn't there; the next weekday night she is.

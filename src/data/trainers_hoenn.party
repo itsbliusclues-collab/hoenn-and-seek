@@ -8823,3 +8823,65 @@ Level: 19
 - Lick
 - Scary Face
 
+=== TRAINER_CORY_5 ===
+Name: GREEN
+Class: Rival Hns
+Pic: Leaf
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+Mugshot: Purple
+
+Blasty (Blastoise) (F) @ Leftovers
+Level: 66
+Ability: Rain Dish
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Rapid Spin
+- Protect
+
+Clefy (Clefable) (F) @ Sitrus Berry
+Level: 66
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Calm Mind
+- Moonlight
+- Flamethrower
+
+Jiggly (Wigglytuff) (F) @ Quick Claw
+Level: 66
+Ability: Competitive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Voice
+- Dazzling Gleam
+- Sing
+- Fire Blast
+
+Nido (Nidoqueen) (F) @ Black Sludge
+Level: 67
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Sludge Bomb
+- Ice Beam
+- Thunderbolt
+
+Granbull (F) @ Choice Band
+Level: 67
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Close Combat
+- Crunch
+- Earthquake
+
+Ditty (Ditto) @ Choice Scarf
+Level: 68
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Transform
+

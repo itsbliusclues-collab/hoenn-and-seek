@@ -1671,6 +1671,18 @@
      "found_text": "I met the ELITE FOUR out of uniform at EVER GRANDE's POKéMON CENTER. SIDNEY keeps losing at cards to DRAKE.",
      "found": [{"flag": "FLAG_HOENN_E4_OPEN_HOUSE_MET"}],
      "heard": {"lines": ["STORY_E4_OPEN_HOUSE"]},
-     "when": {"days": ["SUN"], "repeat": true}}
+     "when": {"days": ["SUN"], "repeat": true}},
+    {"key": "GREEN_G", "page": "kanto", "hint": "Notes signed G?", "title": "Someone signing G",
+     "rumor": "Since I became CHAMPION, someone has been leaving notes under rocks around KANTO, signed with a G: MT. MOON, the SAFARI ZONE's beach, the CERULEAN CAPE.",
+     "found_text": "G was GREEN, a girl from PALLET TOWN who left before RED and BLUE did. I finally caught up with her at the CERULEAN CAPE.",
+     "found": [{"flag": "FLAG_HOENN_GREEN_MET"}],
+     "heard": {"lines": ["STORY_GREEN_NOTES", "STORY_GREEN_GRAMPS"]},
+     "progress": [
+      {"list": [{"if": {"flag": "FLAG_HOENN_GREEN_NOTE_MOON"}, "name": "MT. MOON"}, {"if": {"flag": "FLAG_HOENN_GREEN_NOTE_SAFARI"}, "name": "SAFARI"}, {"if": {"flag": "FLAG_HOENN_GREEN_NOTE_CAPE"}, "name": "CAPE"}], "list_min": 1,
+       "text": "I've found {STR_VAR_1} of G's notes. Still to find: {STR_VAR_3}."},
+      {"if": [{"flag": "FLAG_HOENN_GREEN_TIP"}], "text": "A woman in CELADON saw G slip into the alley beside the POKéMON CENTER."},
+      {"if": [{"flag": "FLAG_HOENN_GREEN_TIP_CHECKED"}], "text": "The alley was empty. Maybe that woman in CELADON knows more than she said."},
+      {"if": [{"flag": "FLAG_HOENN_GREEN_DITTO_SEEN"}], "text": "The woman was a DITTO! Its note says G will be at the CERULEAN CAPE tonight."}
+     ]}
   ]
 }

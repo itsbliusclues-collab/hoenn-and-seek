@@ -1196,6 +1196,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_vs_seeker.inc" @ Hoenn & Seek 2.3: the Vs. Seeker (GOLDENROD walk-up, calls, WALLY's lab rematch)
 	.include "data/scripts/hoenn_seeker_talk_texts.inc" @ Hoenn & Seek 2.3: the phone trainers' VS. SEEKER lines (generated)
 	.include "data/scripts/hoenn_errands.inc" @ Hoenn & Seek (Dec 19): errands, generated from data/hoenn/errands.json
+	.include "data/scripts/hoenn_green.inc" @ Hoenn & Seek (Dec 20): plan part 6, GREEN (part A)
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
