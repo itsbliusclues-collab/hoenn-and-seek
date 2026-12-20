@@ -85,6 +85,7 @@ MauvilleCity_Gym_EventScript_Wattson::
 	call HoennSeek_EventScript_WattsonBet @ Hoenn & Seek 2.3 K28
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchWattson @ Hoenn & Seek (13b)
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_WATTSON @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 

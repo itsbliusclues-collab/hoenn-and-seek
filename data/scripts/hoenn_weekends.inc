@@ -520,6 +520,383 @@ HoennSeek_EventScript_WeekendGuide_JUAN_1:
 	msgbox HoennSeek_Text_WeekendGuide_JUAN_1, MSGBOX_NPC
 	end
 
+HoennSeek_EventScript_LeaderWhere_FALKNER::
+	goto_if_set FLAG_HIDE_CELADON_FALKNER, HoennSeek_EventScript_LeaderWhere_FALKNER_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_FALKNER, HoennSeek_EventScript_LeaderWhere_FALKNER_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_FALKNER, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_FALKNER_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_FALKNER, HoennSeek_EventScript_LeaderWhere_FALKNER_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_FALKNER, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_FALKNER_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_FALKNER, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_FALKNER:
+	.string "I'm going to KANTO soon to pick up\ngear for my birds. Look for me in\lthe CELADON DEPT. STORE.$"
+
+HoennSeek_Text_LeaderWhereDojo_FALKNER:
+	.string "Want to face me again? I train at\nthe FIGHTING DOJO in SAFFRON\lCITY now.\pOn weekends I take a day off on\nthe beach in CHERRYGROVE CITY.$"
+
+HoennSeek_Text_LeaderWhereWeekend_FALKNER:
+	.string "On weekends I take a day off on\nthe beach in CHERRYGROVE CITY.$"
+
+HoennSeek_EventScript_LeaderWhere_BUGSY::
+	goto_if_set FLAG_HIDE_VIRIDIAN_BUGSY, HoennSeek_EventScript_LeaderWhere_BUGSY_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_BUGSY, HoennSeek_EventScript_LeaderWhere_BUGSY_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_BUGSY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_BUGSY_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_BUGSY, HoennSeek_EventScript_LeaderWhere_BUGSY_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_BUGSY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_BUGSY_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_BUGSY, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_BUGSY:
+	.string "I'm off to VIRIDIAN FOREST in\nKANTO soon! There are bugs there\lI've only read about.$"
+
+HoennSeek_Text_LeaderWhereDojo_BUGSY:
+	.string "Ready for another match? I'm\ntraining at the FIGHTING DOJO in\lSAFFRON CITY!\pOn weekends I'm at the NATIONAL\nPARK with my notebooks.$"
+
+HoennSeek_Text_LeaderWhereWeekend_BUGSY:
+	.string "On weekends I'm at the NATIONAL\nPARK with my notebooks.$"
+
+HoennSeek_EventScript_LeaderWhere_WHITNEY::
+	goto_if_set FLAG_HIDE_DEPTSTORE_WHITNEY, HoennSeek_EventScript_LeaderWhere_WHITNEY_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_WHITNEY, HoennSeek_EventScript_LeaderWhere_WHITNEY_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_WHITNEY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_WHITNEY_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_WHITNEY, HoennSeek_EventScript_LeaderWhere_WHITNEY_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_WHITNEY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_WHITNEY_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_WHITNEY, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_WHITNEY:
+	.string "I'm going shopping for MILTANK\nsoon! Come find me at the\lGOLDENROD DEPT. STORE.$"
+
+HoennSeek_Text_LeaderWhereDojo_WHITNEY:
+	.string "Want a rematch? I'm at the\nFIGHTING DOJO in SAFFRON CITY now!\pWeekends, I help out at MOOMOO\nFARM on ROUTE 39!$"
+
+HoennSeek_Text_LeaderWhereWeekend_WHITNEY:
+	.string "Weekends, I help out at MOOMOO\nFARM on ROUTE 39!$"
+
+HoennSeek_EventScript_LeaderWhere_MORTY::
+	goto_if_set FLAG_HIDE_BELLCHIME_MORTY, HoennSeek_EventScript_LeaderWhere_MORTY_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_MORTY, HoennSeek_EventScript_LeaderWhere_MORTY_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_MORTY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_MORTY_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_MORTY, HoennSeek_EventScript_LeaderWhere_MORTY_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_MORTY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_MORTY_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_MORTY, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_MORTY:
+	.string "I'll be walking the BELLCHIME\nTRAIL by the TIN TOWER for a\lwhile. You'll find me there.$"
+
+HoennSeek_Text_LeaderWhereDojo_MORTY:
+	.string "If you seek another battle, I\ntrain at the FIGHTING DOJO in\lSAFFRON CITY.\pOn weekends I watch the KIMONO\nGIRLS dance at the DANCE THEATER.$"
+
+HoennSeek_Text_LeaderWhereWeekend_MORTY:
+	.string "On weekends I watch the KIMONO\nGIRLS dance at the DANCE THEATER.$"
+
+HoennSeek_EventScript_LeaderWhere_CHUCK::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_CHUCK, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_CHUCK:
+	.string "On weekends I train by the\nwaterfalls in MT. MORTAR! WAHAHAH!$"
+
+HoennSeek_EventScript_LeaderWhere_JASMINE::
+	goto_if_set FLAG_HIDE_CAFE_JASMINE, HoennSeek_EventScript_LeaderWhere_JASMINE_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_JASMINE, HoennSeek_EventScript_LeaderWhere_JASMINE_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_JASMINE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_JASMINE_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_JASMINE, HoennSeek_EventScript_LeaderWhere_JASMINE_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_JASMINE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_JASMINE_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_JASMINE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_JASMINE:
+	.string "I'll be at the CAFE here in\nOLIVINE CITY for a while… Please\lcome and see me.$"
+
+HoennSeek_Text_LeaderWhereDojo_JASMINE:
+	.string "If you'd like to battle again, I'm\nat the FIGHTING DOJO in\lSAFFRON CITY.\pOn weekends I go to the beach on\nROUTE 40, just west of town.$"
+
+HoennSeek_Text_LeaderWhereWeekend_JASMINE:
+	.string "On weekends I go to the beach on\nROUTE 40, just west of town.$"
+
+HoennSeek_EventScript_LeaderWhere_PRYCE::
+	goto_if_set FLAG_HIDE_LAKE_PRYCE, HoennSeek_EventScript_LeaderWhere_PRYCE_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_PRYCE, HoennSeek_EventScript_LeaderWhere_PRYCE_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_PRYCE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_PRYCE_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_PRYCE, HoennSeek_EventScript_LeaderWhere_PRYCE_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_PRYCE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_PRYCE_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_PRYCE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_PRYCE:
+	.string "I'm going up to the LAKE OF RAGE\nfor a while. The cold there keeps\lme sharp.$"
+
+HoennSeek_Text_LeaderWhereDojo_PRYCE:
+	.string "If you wish to battle again, I'm\nat the FIGHTING DOJO in\lSAFFRON CITY.\pOn weekends I sit by the pond on\nROUTE 44.$"
+
+HoennSeek_Text_LeaderWhereWeekend_PRYCE:
+	.string "On weekends I sit by the pond on\nROUTE 44.$"
+
+HoennSeek_EventScript_LeaderWhere_CLAIR::
+	goto_if_set FLAG_HIDE_DEN_CLAIR, HoennSeek_EventScript_LeaderWhere_CLAIR_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_CLAIR, HoennSeek_EventScript_LeaderWhere_CLAIR_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_CLAIR, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_CLAIR_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_CLAIR, HoennSeek_EventScript_LeaderWhere_CLAIR_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_CLAIR, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_CLAIR_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_CLAIR, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_CLAIR:
+	.string "I'll be training in the DRAGON'S\nDEN. Come if you think you can\lkeep up.$"
+
+HoennSeek_Text_LeaderWhereDojo_CLAIR:
+	.string "Want a rematch? I'm at the\nFIGHTING DOJO in SAFFRON CITY now.\pOn weekends I'm at the LAKE OF\nRAGE, looking for dragons.$"
+
+HoennSeek_Text_LeaderWhereWeekend_CLAIR:
+	.string "On weekends I'm at the LAKE OF\nRAGE, looking for dragons.$"
+
+HoennSeek_EventScript_LeaderWhere_BROCK::
+	goto_if_set FLAG_HIDE_DIGLETT_BROCK, HoennSeek_EventScript_LeaderWhere_BROCK_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_BROCK, HoennSeek_EventScript_LeaderWhere_BROCK_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_BROCK, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_BROCK_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_BROCK, HoennSeek_EventScript_LeaderWhere_BROCK_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_BROCK, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_BROCK_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_BROCK, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_BROCK:
+	.string "I'm heading to DIGLETT'S CAVE for\na while. It's nice and quiet in\lthere. Come and find me.$"
+
+HoennSeek_Text_LeaderWhereDojo_BROCK:
+	.string "Want a rematch? I'm training at\nthe FIGHTING DOJO in SAFFRON CITY.\pOn weekends I help out at the\nPEWTER MUSEUM.$"
+
+HoennSeek_Text_LeaderWhereWeekend_BROCK:
+	.string "On weekends I help out at the\nPEWTER MUSEUM.$"
+
+HoennSeek_EventScript_LeaderWhere_MISTY::
+	goto_if_set FLAG_HIDE_CAPE_MISTY, HoennSeek_EventScript_LeaderWhere_MISTY_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_MISTY, HoennSeek_EventScript_LeaderWhere_MISTY_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_MISTY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_MISTY_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_MISTY, HoennSeek_EventScript_LeaderWhere_MISTY_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_MISTY, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_MISTY_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_MISTY, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_MISTY:
+	.string "I'm going up to the CERULEAN CAPE\non ROUTE 25 to watch the sunset.\lCome and say hi!$"
+
+HoennSeek_Text_LeaderWhereDojo_MISTY:
+	.string "Ready for a real splash? Meet me\nat the FIGHTING DOJO in\lSAFFRON CITY.\pOn weekends I swim out to the\nSEAFOAM ISLANDS from ROUTE 20!$"
+
+HoennSeek_Text_LeaderWhereWeekend_MISTY:
+	.string "On weekends I swim out to the\nSEAFOAM ISLANDS from ROUTE 20!$"
+
+HoennSeek_EventScript_LeaderWhere_SURGE::
+	goto_if_set FLAG_HIDE_PLANT_SURGE, HoennSeek_EventScript_LeaderWhere_SURGE_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_SURGE, HoennSeek_EventScript_LeaderWhere_SURGE_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_SURGE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_SURGE_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_SURGE, HoennSeek_EventScript_LeaderWhere_SURGE_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_SURGE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_SURGE_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_SURGE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_SURGE:
+	.string "I'm heading out to ROUTE 10 to\ncheck on the POWER PLANT. Come and\lfind me, kid!$"
+
+HoennSeek_Text_LeaderWhereDojo_SURGE:
+	.string "Want a rematch? Report to the\nFIGHTING DOJO in SAFFRON CITY!\pWeekends, I'm down at the\nVERMILION docks watching\lthe ships!$"
+
+HoennSeek_Text_LeaderWhereWeekend_SURGE:
+	.string "Weekends, I'm down at the\nVERMILION docks watching\lthe ships!$"
+
+HoennSeek_EventScript_LeaderWhere_ERIKA::
+	goto_if_set FLAG_HIDE_FOUNTAIN_ERIKA, HoennSeek_EventScript_LeaderWhere_ERIKA_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_ERIKA, HoennSeek_EventScript_LeaderWhere_ERIKA_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_ERIKA, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_ERIKA_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_ERIKA, HoennSeek_EventScript_LeaderWhere_ERIKA_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_ERIKA, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_ERIKA_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_ERIKA, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_ERIKA:
+	.string "I may go and sit by the fountain\nin CELADON CITY for a while…\lDo visit.$"
+
+HoennSeek_Text_LeaderWhereDojo_ERIKA:
+	.string "If you wish for another battle,\nI'll be at the FIGHTING DOJO in\lSAFFRON CITY.\pOn weekends I visit the flowers in\nPALLET TOWN.$"
+
+HoennSeek_Text_LeaderWhereWeekend_ERIKA:
+	.string "On weekends I visit the flowers in\nPALLET TOWN.$"
+
+HoennSeek_EventScript_LeaderWhere_JANINE::
+	goto_if_set FLAG_HIDE_ROUTE22_JANINE, HoennSeek_EventScript_LeaderWhere_JANINE_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_JANINE, HoennSeek_EventScript_LeaderWhere_JANINE_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_JANINE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_JANINE_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_JANINE, HoennSeek_EventScript_LeaderWhere_JANINE_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_JANINE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_JANINE_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_JANINE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_JANINE:
+	.string "I'm taking Father his lunch soon.\nYou'll find me in the gate on\lROUTE 22.$"
+
+HoennSeek_Text_LeaderWhereDojo_JANINE:
+	.string "Want another battle? I'm at the\nFIGHTING DOJO in SAFFRON CITY!\pOn weekends I practice my ninja\narts on ROUTE 15. If you can\lfind me!$"
+
+HoennSeek_Text_LeaderWhereWeekend_JANINE:
+	.string "On weekends I practice my ninja\narts on ROUTE 15. If you can\lfind me!$"
+
+HoennSeek_EventScript_LeaderWhere_SABRINA::
+	goto_if_set FLAG_HIDE_OLIVINE_SABRINA, HoennSeek_EventScript_LeaderWhere_SABRINA_NoCameo
+	goto_if_unset FLAG_HIDE_DOJO_SABRINA, HoennSeek_EventScript_LeaderWhere_SABRINA_NoCameo
+	msgbox HoennSeek_Text_LeaderWhereCameo_SABRINA, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_SABRINA_NoCameo:
+	goto_if_unset FLAG_HIDE_DOJO_SABRINA, HoennSeek_EventScript_LeaderWhere_SABRINA_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_SABRINA, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_SABRINA_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_SABRINA, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereCameo_SABRINA:
+	.string "I foresee myself at OLIVINE CITY's\nport, looking at the sea. We will\lmeet there.$"
+
+HoennSeek_Text_LeaderWhereDojo_SABRINA:
+	.string "For a rematch, come to the\nFIGHTING DOJO, here in\lSAFFRON CITY.\pOn weekends I sit with the spirits\nat the SOUL HOUSE in\lLAVENDER TOWN.$"
+
+HoennSeek_Text_LeaderWhereWeekend_SABRINA:
+	.string "On weekends I sit with the spirits\nat the SOUL HOUSE in\lLAVENDER TOWN.$"
+
+HoennSeek_EventScript_LeaderWhere_BLAINE::
+	goto_if_unset FLAG_DEFEATED_VIRIDIAN_GYM, HoennSeek_EventScript_LeaderWhere_BLAINE_Before
+	msgbox HoennSeek_Text_LeaderWhereWeekend_BLAINE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_BLAINE_Before:
+	msgbox HoennSeek_Text_LeaderWhereBefore_BLAINE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereBefore_BLAINE:
+	.string "Once the VIRIDIAN GYM's LEADER has\nlost, I'm going home to CINNABAR.\lFind me there for a rematch!\pOn weekends I already go home and\nsit in CINNABAR's POKéMON CENTER.$"
+
+HoennSeek_Text_LeaderWhereWeekend_BLAINE:
+	.string "On weekends I already go home and\nsit in CINNABAR's POKéMON CENTER.$"
+
+HoennSeek_EventScript_LeaderWhere_BLUE::
+	goto_if_unset FLAG_HIDE_DOJO_BLUE, HoennSeek_EventScript_LeaderWhere_BLUE_Dojo
+	msgbox HoennSeek_Text_LeaderWhereWeekend_BLUE, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_LeaderWhere_BLUE_Dojo:
+	msgbox HoennSeek_Text_LeaderWhereDojo_BLUE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereDojo_BLUE:
+	.string "Want another shot at me? I'm at\nthe FIGHTING DOJO in SAFFRON CITY.\pWeekends, I train on ROUTE 22, on\nthe road to the LEAGUE.$"
+
+HoennSeek_Text_LeaderWhereWeekend_BLUE:
+	.string "Weekends, I train on ROUTE 22, on\nthe road to the LEAGUE.$"
+
+HoennSeek_EventScript_LeaderWhere_ROXANNE::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_ROXANNE, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_ROXANNE:
+	.string "On weekends I visit the FOSSIL\nMANIAC on ROUTE 114. A GYM LEADER\lshould never stop learning!$"
+
+HoennSeek_EventScript_LeaderWhere_BRAWLY::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_BRAWLY, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_BRAWLY:
+	.string "Weekends, I ride the big waves at\nSLATEPORT's beach on ROUTE 109!$"
+
+HoennSeek_EventScript_LeaderWhere_WATTSON::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_WATTSON, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_WATTSON:
+	.string "Wahahahah! Every weekend I watch\nthe bikes by the CYCLING ROAD on\lROUTE 110!$"
+
+HoennSeek_EventScript_LeaderWhere_FLANNERY::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_FLANNERY, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_FLANNERY:
+	.string "On weekends I go up MT. CHIMNEY,\nwhere my grandfather used to\ltake me.$"
+
+HoennSeek_EventScript_LeaderWhere_NORMAN::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_NORMAN, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_NORMAN:
+	.string "On weekends I go fishing on\nROUTE 104.$"
+
+HoennSeek_EventScript_LeaderWhere_WINONA::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_WINONA, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_WINONA:
+	.string "On weekends I watch the bird\nPOKéMON ride the wind on\lROUTE 120.$"
+
+HoennSeek_EventScript_LeaderWhere_TATE_LIZA::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_TATE_LIZA, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_TATE_LIZA:
+	.string "TATE: On weekends we help at the\nSPACE CENTER!\pLIZA: We count the rocket\nlaunches together!$"
+
+HoennSeek_EventScript_LeaderWhere_JUAN::
+	msgbox HoennSeek_Text_LeaderWhereWeekend_JUAN, MSGBOX_DEFAULT
+	return
+
+HoennSeek_Text_LeaderWhereWeekend_JUAN:
+	.string "On weekends I watch the CONTESTS\nin LILYCOVE CITY.$"
+
 HoennSeek_Text_Weekend_FALKNER:
 	.string "Oh, {PLAYER}! Weekends are my day\noff from the GYM.\pI come down to the beach to watch\nthe sea birds ride the wind off\lthe bay. My father used to bring\lme here.\pYou can learn a lot about flying\njust by watching.$"
 

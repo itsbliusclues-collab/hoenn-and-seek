@@ -27,6 +27,7 @@ FortreeCity_Gym_EventScript_Winona::
 	call HoennSeek_EventScript_WinonaSwablu @ 2.3 H55
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchWinona @ Hoenn & Seek (13b)
 	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_WINONA @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 

@@ -244,6 +244,7 @@ BlackthornGym_EventScript_ClairDuringChallenge::
 
 BlackthornGym_EventScript_Clair_Defeated::
 	msgbox BlackthornGym_Text_ClairText_League, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_CLAIR @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

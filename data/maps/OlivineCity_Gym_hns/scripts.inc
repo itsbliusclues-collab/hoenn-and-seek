@@ -269,6 +269,7 @@ OlivineCity_Gym_EventScript_Jasmine_Battle3::
 OlivineCity_Gym_EventScript_Jasmine_Defeated::
 	goto_if_unset FLAG_HIDE_DOJO_JASMINE, OlivineCity_Gym_EventScript_Jasmine_Trade
 	msgbox OlivineCity_Gym_Text_JasmineGoodLuck, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_JASMINE @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end
@@ -367,6 +368,7 @@ OlivineCity_Gym_EventScript_JasmineDeclineTrade::
 OlivineCity_Gym_EventScript_JasmineTradeCompleted::
 	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox OlivineCity_Gym_Text_JasmineTradeCompleted, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_JASMINE @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 
