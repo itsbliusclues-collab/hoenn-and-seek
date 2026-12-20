@@ -1473,6 +1473,24 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = FEMALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_SPEAROW
+    },
+    // GREEN's DITTO (Hoenn & Seek, plan part 6): DITTY's youngster, IMPOSTER,
+    // near-perfect IVs; she asks for a CLEFAIRY (data/scripts/hoenn_green.inc).
+    [INGAME_TRADE_DITTO] =
+    {
+        .nickname = _("DITTY JR."),
+        .species = SPECIES_DITTO,
+        .ivs = {31, 31, 31, 31, 31, 20},
+        .abilityNum = 2,
+        .otId = 30513,
+        .conditions = {5, 5, 5, 30, 5},
+        .personality = 0x2a7c11e5,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("GREEN"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_CLEFAIRY
     }
 };
 

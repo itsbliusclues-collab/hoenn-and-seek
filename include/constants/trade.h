@@ -39,6 +39,8 @@ enum InGameTradeID
     INGAME_TRADE_CORPHISH,
     INGAME_TRADE_LUVDISC,
     INGAME_TRADE_HOOTHOOT,
+    // Hoenn & Seek (Dec 20, plan part 6): GREEN's DITTO, PALLET House 3
+    INGAME_TRADE_DITTO,
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon

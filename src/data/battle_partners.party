@@ -365,3 +365,42 @@ IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
 - Ice Beam
 - Dark Pulse
+
+=== PARTNER_GREEN ===
+Name: GREEN
+Class: Rival
+Pic: Leaf
+Gender: Female
+Music: Female
+Back Pic: Leaf
+AI: Smart Trainer
+
+Blasty (Blastoise) (F) @ Leftovers
+Ability: Rain Dish
+Level: 52
+Nature: Modest
+EVs: 252 SpA / 128 HP
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Rapid Spin
+- Protect
+
+Clefy (Clefable) (F) @ Sitrus Berry
+Ability: Magic Guard
+Level: 51
+Nature: Calm
+EVs: 252 HP / 128 SpD
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Follow Me
+- Moonlight
+- Flamethrower
+
+Ditty (Ditto) @ Choice Scarf
+Ability: Imposter
+Level: 50
+Nature: Timid
+EVs: 252 HP / 128 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Transform

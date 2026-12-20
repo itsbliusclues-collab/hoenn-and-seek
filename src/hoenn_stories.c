@@ -208,7 +208,7 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species)
 // the gap his party file gives below its strongest (his EEVEE, Lv 50). ROBIN's
 // grow with training instead (above).
 // K30's BRENDAN and MAY: their ace (Lv 52 in the file) at your progress ace,
-// no gap: they're as strong as you.
+// no gap: they're as strong as you. GREEN (plan part 6) scales the same way.
 #define PARTNER_EEVEE_ACE_IN_FILE 50
 #define PARTNER_BM_ACE_IN_FILE    52
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
@@ -217,7 +217,7 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
 
     if (partnerId == PARTNER_ROBIN_BOY || partnerId == PARTNER_ROBIN_GIRL)
         return level + RobinLevelBonus();
-    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO)
+    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO || partnerId == PARTNER_GREEN)
         scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - (PARTNER_BM_ACE_IN_FILE - (s32)level);
     else if (partnerId == PARTNER_EEVEE_BROTHER)
         scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 2 - (PARTNER_EEVEE_ACE_IN_FILE - (s32)level);
