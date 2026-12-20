@@ -81,6 +81,7 @@ FuchsiaCity_Gym_EventScript_Janine::
 
 FuchsiaCity_Gym_EventScript_Janine_Defeated::
 	msgbox FuchsiaCity_Gym_Text_Janine_ApplyMyself, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_JANINE @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

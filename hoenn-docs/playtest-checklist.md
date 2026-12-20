@@ -1603,3 +1603,9 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] STEVEN in VERMILION (north exit): the new lines and the LATI color question; at SILPH CO. he remembers you from VERMILION.
 - [ ] The FUCHSIA SAFARI gate: the WARDEN's welcome on your first visit, the guide's line, BAOBA's call when you reach FUCHSIA.
 
+
+## Leaders say where they are (Dec 20)
+- [ ] After beating a KANTO leader, talk to them again in their GYM: they name their one-time sighting (BROCK DIGLETT'S CAVE, MISTY the CAPE, SURGE ROUTE 10, ERIKA the fountain, JANINE the ROUTE 22 gate, SABRINA OLIVINE's port). After you meet them there, the GYM line names the FIGHTING DOJO and their weekend spot.
+- [ ] JOHTO leaders name their weekend spot before you reach KANTO, then their KANTO-era sighting once you've arrived.
+- [ ] BLAINE at the SEAFOAM GYM says he goes home to CINNABAR once BLUE loses.
+- [ ] HOENN leaders (before WALLACE) name their weekend spot after their after-battle line.

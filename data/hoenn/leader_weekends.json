@@ -16,7 +16,8 @@
     "chain: (2.1-21) a fan chain's script the spot calls first (data/hoenn/fan_chains.json); it returns VAR_RESULT TRUE when it said its own line.",
     "spot: where the leader spends Saturdays and Sundays: map, x, y, facing, elevation. The leader's follower there",
     "comes from data/hoenn/trainer_followers.json (the trainer graphics_id is unique on the spot map).",
-    "line: what the leader says at the spot (before the rematch question). guide_line: the gym guide on a weekend. guide_chain_lines (2.1-35, leaders with a chain): the guide's line while the leader is at that chain place instead of the spot (place hide flag -> lines)."
+    "line: what the leader says at the spot (before the rematch question). guide_line: the gym guide on a weekend. guide_chain_lines (2.1-35, leaders with a chain): the guide's line while the leader is at that chain place instead of the spot (place hide flag -> lines).",
+    "where (Dec 20, Bryan: every leader says where to find them next): what the leader adds after their own after-battle line in the GYM. cameo: while the one-time cameo is out; dojo: once the DOJO rematch is open (said with the weekend line); before: {unless, line}: said while that flag is clear (BLAINE before BLUE); weekend: where they spend weekends. The generated HoennSeek_EventScript_LeaderWhere_<KEY> is called from the gym scripts."
   ],
   "leaders": [
     {
@@ -32,7 +33,8 @@
       "guide_line": [
         "FALKNER's out today! On weekends he goes down to the beach at CHERRYGROVE CITY to watch the birds.",
         "He's back on MONDAY, same as always."
-      ]
+      ],
+      "where": {"cameo": "I'm going to KANTO soon to pick up gear for my birds. Look for me in the CELADON DEPT. STORE.", "dojo": "Want to face me again? I train at the FIGHTING DOJO in SAFFRON CITY now.", "weekend": "On weekends I take a day off on the beach in CHERRYGROVE CITY."}
     },
     {
       "key": "BUGSY", "slot": 1, "part": "2.1-18",
@@ -47,7 +49,8 @@
       "guide_line": [
         "BUGSY? On weekends he's at the NATIONAL PARK with his notebooks.",
         "He'll be back on MONDAY, probably covered in leaves."
-      ]
+      ],
+      "where": {"cameo": "I'm off to VIRIDIAN FOREST in KANTO soon! There are bugs there I've only read about.", "dojo": "Ready for another match? I'm training at the FIGHTING DOJO in SAFFRON CITY!", "weekend": "On weekends I'm at the NATIONAL PARK with my notebooks."}
     },
     {
       "key": "WHITNEY", "slot": 2, "part": "2.1-18",
@@ -73,7 +76,8 @@
           "WHITNEY was on the radio this weekend! She's still at the RADIO TOWER, signing autographs.",
           "She'll be back on MONDAY. Probably with a cold from all the crying."
         ]
-      }
+      },
+      "where": {"cameo": "I'm going shopping for MILTANK soon! Come find me at the GOLDENROD DEPT. STORE.", "dojo": "Want a rematch? I'm at the FIGHTING DOJO in SAFFRON CITY now!", "weekend": "Weekends, I help out at MOOMOO FARM on ROUTE 39!"}
     },
     {
       "key": "MORTY", "slot": 3, "part": "2.1-18",
@@ -99,7 +103,8 @@
           "MORTY's at the dance teacher's house this weekend, learning the KIMONO GIRLS' steps.",
           "He'll be back on MONDAY. Probably with sore feet."
         ]
-      }
+      },
+      "where": {"cameo": "I'll be walking the BELLCHIME TRAIL by the TIN TOWER for a while. You'll find me there.", "dojo": "If you seek another battle, I train at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "On weekends I watch the KIMONO GIRLS dance at the DANCE THEATER."}
     },
     {
       "key": "CHUCK", "slot": 4, "part": "2.1-18",
@@ -111,7 +116,8 @@
         "Every weekend I train by these waterfalls! My wife says I need a day off. THIS is my day off!",
         "KIYO the KARATE KING trains deeper in. One day I'll beat him!"
       ],
-      "guide_line": []
+      "guide_line": [],
+      "where": {"weekend": "On weekends I train by the waterfalls in MT. MORTAR! WAHAHAH!"}
     },
     {
       "key": "JASMINE", "slot": 5, "part": "2.1-18",
@@ -126,7 +132,8 @@
       "guide_line": [
         "JASMINE spends her weekends on the beach on ROUTE 40, just west of town.",
         "She'll be back on MONDAY. Quiet as ever."
-      ]
+      ],
+      "where": {"cameo": "I'll be at the CAFE here in OLIVINE CITY for a while… Please come and see me.", "dojo": "If you'd like to battle again, I'm at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "On weekends I go to the beach on ROUTE 40, just west of town."}
     },
     {
       "key": "PRYCE", "slot": 6, "part": "2.1-18",
@@ -141,7 +148,8 @@
       "guide_line": [
         "PRYCE is out by the pond on ROUTE 44 this weekend. He's been going there for fifty years.",
         "He'll be back on MONDAY."
-      ]
+      ],
+      "where": {"cameo": "I'm going up to the LAKE OF RAGE for a while. The cold there keeps me sharp.", "dojo": "If you wish to battle again, I'm at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "On weekends I sit by the pond on ROUTE 44."}
     },
     {
       "key": "CLAIR", "slot": 7, "part": "2.1-18",
@@ -156,7 +164,8 @@
       "guide_line": [
         "CLAIR's at the LAKE OF RAGE this weekend. She's hunting for dragons. Of course she is.",
         "She'll be back on MONDAY, ready to battle."
-      ]
+      ],
+      "where": {"cameo": "I'll be training in the DRAGON'S DEN. Come if you think you can keep up.", "dojo": "Want a rematch? I'm at the FIGHTING DOJO in SAFFRON CITY now.", "weekend": "On weekends I'm at the LAKE OF RAGE, looking for dragons."}
     },
     {
       "key": "BROCK", "slot": 8, "part": "2.1-19",
@@ -182,7 +191,8 @@
           "BROCK went all the way to the DAY-CARE on ROUTE 34 this weekend. In JOHTO!",
           "He wants to learn breeding from the experts. He'll be back on MONDAY."
         ]
-      }
+      },
+      "where": {"cameo": "I'm heading to DIGLETT'S CAVE for a while. It's nice and quiet in there. Come and find me.", "dojo": "Want a rematch? I'm training at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "On weekends I help out at the PEWTER MUSEUM."}
     },
     {
       "key": "MISTY", "slot": 9, "part": "2.1-19",
@@ -207,7 +217,8 @@
           "The GYM's closed this weekend. MISTY's rehearsing her water show, and that's her in the pool!",
           "She won't battle until MONDAY, but you can go and say hi."
         ]
-      }
+      },
+      "where": {"cameo": "I'm going up to the CERULEAN CAPE on ROUTE 25 to watch the sunset. Come and say hi!", "dojo": "Ready for a real splash? Meet me at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "On weekends I swim out to the SEAFOAM ISLANDS from ROUTE 20!"}
     },
     {
       "key": "SURGE", "slot": 10, "part": "2.1-19",
@@ -223,7 +234,8 @@
       "guide_line": [
         "LT. SURGE is down at the VERMILION docks this weekend, watching the ships.",
         "He's back on MONDAY, loud as ever."
-      ]
+      ],
+      "where": {"cameo": "I'm heading out to ROUTE 10 to check on the POWER PLANT. Come and find me, kid!", "dojo": "Want a rematch? Report to the FIGHTING DOJO in SAFFRON CITY!", "weekend": "Weekends, I'm down at the VERMILION docks watching the ships!"}
     },
     {
       "key": "ERIKA", "slot": 11, "part": "2.1-19",
@@ -237,7 +249,8 @@
       ],
       "guide_line": [
 
-      ]
+      ],
+      "where": {"cameo": "I may go and sit by the fountain in CELADON CITY for a while… Do visit.", "dojo": "If you wish for another battle, I'll be at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "On weekends I visit the flowers in PALLET TOWN."}
     },
     {
       "key": "JANINE", "slot": 12, "part": "2.1-19",
@@ -254,7 +267,8 @@
       "guide_line": [
         "The real JANINE's not here. On weekends she trains on ROUTE 15, east of town.",
         "She'll be back on MONDAY. Or maybe she's here already, in disguise!"
-      ]
+      ],
+      "where": {"cameo": "I'm taking Father his lunch soon. You'll find me in the gate on ROUTE 22.", "dojo": "Want another battle? I'm at the FIGHTING DOJO in SAFFRON CITY!", "weekend": "On weekends I practice my ninja arts on ROUTE 15. If you can find me!"}
     },
     {
       "key": "SABRINA", "slot": 13, "part": "2.1-19",
@@ -280,7 +294,8 @@
           "SABRINA's at the MAGNET TRAIN station this weekend, right here in SAFFRON. She's never been inside.",
           "She'll be back on MONDAY. For once she didn't say what time."
         ]
-      }
+      },
+      "where": {"cameo": "I foresee myself at OLIVINE CITY's port, looking at the sea. We will meet there.", "dojo": "For a rematch, come to the FIGHTING DOJO, here in SAFFRON CITY.", "weekend": "On weekends I sit with the spirits at the SOUL HOUSE in LAVENDER TOWN."}
     },
     {
       "key": "BLAINE", "slot": 14, "part": "2.1-19",
@@ -296,7 +311,8 @@
       "guide_line": [
         "BLAINE goes home to CINNABAR ISLAND on weekends. He sits in the POKéMON CENTER there.",
         "He'll be back on MONDAY with a new riddle."
-      ]
+      ],
+      "where": {"before": {"unless": "FLAG_DEFEATED_VIRIDIAN_GYM", "line": "Once the VIRIDIAN GYM's LEADER has lost, I'm going home to CINNABAR. Find me there for a rematch!"}, "weekend": "On weekends I already go home and sit in CINNABAR's POKéMON CENTER."}
     },
     {
       "key": "BLUE", "slot": 15, "part": "2.1-19",
@@ -321,7 +337,8 @@
           "BLUE's in PALLET TOWN this weekend, at PROF. OAK's lab. Don't tell him I told you.",
           "He'll be back on MONDAY."
         ]
-      }
+      },
+      "where": {"dojo": "Want another shot at me? I'm at the FIGHTING DOJO in SAFFRON CITY.", "weekend": "Weekends, I train on ROUTE 22, on the road to the LEAGUE."}
     },
     {
       "key": "ROXANNE", "slot": 16, "part": "2.1-20",
@@ -338,7 +355,8 @@
       "guide_line": [
         "ROXANNE spends her weekends on ROUTE 114, talking fossils with the FOSSIL MANIAC.",
         "She'll be back on MONDAY with new notes."
-      ]
+      ],
+      "where": {"weekend": "On weekends I visit the FOSSIL MANIAC on ROUTE 114. A GYM LEADER should never stop learning!"}
     },
     {
       "key": "BRAWLY", "slot": 17, "part": "2.1-20",
@@ -355,7 +373,8 @@
       "guide_line": [
         "BRAWLY? He's riding the waves at SLATEPORT's beach on ROUTE 109 this weekend.",
         "He'll be back on MONDAY. Probably still dripping."
-      ]
+      ],
+      "where": {"weekend": "Weekends, I ride the big waves at SLATEPORT's beach on ROUTE 109!"}
     },
     {
       "key": "WATTSON", "slot": 18, "part": "2.1-20",
@@ -371,7 +390,8 @@
       "guide_line": [
         "WATTSON's out on ROUTE 110 by the CYCLING ROAD. He goes every weekend to watch the bikes.",
         "He'll be back on MONDAY, laughing as loud as ever."
-      ]
+      ],
+      "where": {"weekend": "Wahahahah! Every weekend I watch the bikes by the CYCLING ROAD on ROUTE 110!"}
     },
     {
       "key": "FLANNERY", "slot": 19, "part": "2.1-20",
@@ -388,7 +408,8 @@
       "guide_line": [
         "FLANNERY goes up MT. CHIMNEY every weekend. She says it's where her grandpa trained.",
         "She'll be back on MONDAY, all fired up."
-      ]
+      ],
+      "where": {"weekend": "On weekends I go up MT. CHIMNEY, where my grandfather used to take me."}
     },
     {
       "key": "NORMAN", "slot": 20, "part": "2.1-20",
@@ -404,7 +425,8 @@
       "guide_line": [
         "NORMAN goes fishing on ROUTE 104 every weekend. He says it clears his head.",
         "He's back on MONDAY, ready for challengers."
-      ]
+      ],
+      "where": {"weekend": "On weekends I go fishing on ROUTE 104."}
     },
     {
       "key": "WINONA", "slot": 21, "part": "2.1-20",
@@ -420,7 +442,8 @@
       "guide_line": [
         "WINONA spends her weekends on ROUTE 120, watching the birds in the wind.",
         "She'll be back on MONDAY."
-      ]
+      ],
+      "where": {"weekend": "On weekends I watch the bird POKéMON ride the wind on ROUTE 120."}
     },
     {
       "key": "TATE_LIZA", "slot": 22, "part": "2.1-20",
@@ -437,7 +460,8 @@
       "guide_line": [
         "TATE and LIZA are at the SPACE CENTER this weekend. They help count the launches.",
         "They'll be back on MONDAY. Both of them, at the same time."
-      ]
+      ],
+      "where": {"weekend": ["TATE: On weekends we help at the SPACE CENTER!", "LIZA: We count the rocket launches together!"]}
     },
     {
       "key": "JUAN", "slot": 23, "part": "2.1-20",
@@ -464,7 +488,8 @@
           "JUAN's right outside, on the island, rehearsing over the water. Don't tell him I told you.",
           "He'll be back inside on MONDAY."
         ]
-      }
+      },
+      "where": {"weekend": "On weekends I watch the CONTESTS in LILYCOVE CITY."}
     }
   ]
 }

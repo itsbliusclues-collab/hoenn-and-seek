@@ -30,6 +30,7 @@ SeafoamIslands_Gym_EventScript_Blaine::
 
 SeafoamIslands_Gym_EventScript_Blaine_Defeated::
 	msgbox SeafoamIslands_Gym_Text_BlaineAfterBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_BLAINE @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end
