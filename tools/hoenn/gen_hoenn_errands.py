@@ -31,7 +31,8 @@ P = lambda *a: os.path.join(ROOT, *a)
 FLAG_RANGES = {
     "kanto": {
         # The shared spare's first nine (0x00-0x08) are the PIER SILVER, traded-mon and VS. SEEKER flags.
-        "flag": [("HOENN_23_KANTO_FLAGS", 0xB2, 0x100), ("HOENN_23_FLAGS_SPARE", 0x09, 0x40)],
+        # Kanto +0xFC-0xFF are the four plan part 5 trades' done flags (hoenn_events_2_3.h).
+        "flag": [("HOENN_23_KANTO_FLAGS", 0xB2, 0xFC), ("HOENN_23_FLAGS_SPARE", 0x09, 0x40)],
         "daily": [("HOENN_23_KANTO_DAILY", 0x04, 0x18)],
         "weekly": [("HOENN_23_KANTO_WEEKLY", 0x07, 0x18)],
     },

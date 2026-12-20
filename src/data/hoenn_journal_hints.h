@@ -265,5 +265,9 @@ static const u16 sHintLineHeard[] = {
     0, // STORY_ERRAND_SKY
     0, // STORY_ERRAND_DANCE
     0, // STORY_ERRAND_WINGULL
+    0, // STORY_TRADE_MAGIKARP
+    0, // STORY_TRADE_HOOTHOOT
+    0, // STORY_TRADE_CORPHISH
+    0, // STORY_TRADE_LUVDISC
     0, // FORECAST
 };

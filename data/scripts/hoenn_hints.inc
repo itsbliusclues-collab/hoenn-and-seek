@@ -2266,6 +2266,18 @@ HoennSeek_Text_Hint_LineStoryErrandDance::
 HoennSeek_Text_Hint_LineStoryErrandWingull::
 	.string "The lady in the house up the river\nraises WINGULL. She'd love to meet\la PELIPPER.$"
 
+HoennSeek_Text_Hint_LineStoryTradeMagikarp::
+	.string "The FISHING DUDE in the house by\nthe GYM wants a GOLDEEN. He'd\ltrade his MAGIKARP for one, and\lit's a strong one.$"
+
+HoennSeek_Text_Hint_LineStoryTradeHoothoot::
+	.string "The girl who names her POKéMON\nafter food has a HOOTHOOT with odd\lfeathers. She wants a SPEAROW\lfor it.$"
+
+HoennSeek_Text_Hint_LineStoryTradeCorphish::
+	.string "The old man who loves nicknames\nwants a LOTAD. He'd give up\lCORPHY, his CORPHISH that\lknows CRABHAMMER.$"
+
+HoennSeek_Text_Hint_LineStoryTradeLuvdisc::
+	.string "A woman in town wants a WAILMER to\nswim the deep sea with. She'd\ltrade her LUVDISC, and its\lHEART SCALE.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

@@ -34,6 +34,11 @@ enum InGameTradeID
     INGAME_TRADE_ELECTRODE,
     INGAME_TRADE_TANGELA,
     INGAME_TRADE_SEEL,
+    // Hoenn & Seek (Dec 20, plan part 5)
+    INGAME_TRADE_MAGIKARP,
+    INGAME_TRADE_CORPHISH,
+    INGAME_TRADE_LUVDISC,
+    INGAME_TRADE_HOOTHOOT,
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon

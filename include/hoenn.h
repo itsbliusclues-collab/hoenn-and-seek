@@ -378,6 +378,7 @@ struct Pokemon;
 void HoennTradeMemoryClear(void);
 void HoennTradeMemoryRecord(u32 tradeId, struct BoxPokemon *boxmon);
 void HoennTradeMemoryRecordNamed(u32 giftId, struct Pokemon *mon);
+void HoennTradeMemoryTuneReceived(u32 tradeId, struct Pokemon *mon);
 void HoennUpdateTradedMons(void);
 const u8 *HoennTradeMemoryFollowerScript(void);
 bool32 HoennIsInGameTradeMon(struct Pokemon *mon, u32 tradeId); // src/trade.c

@@ -902,8 +902,22 @@
 #define HOENN_TRADE_SLOT_MEOWTH    12 // BATTLE FRONTIER lounge: SKITTY
 #define HOENN_TRADE_SLOT_KENYA     13 // ROUTE 31's sleepy man: the SPEAROW you delivered
 #define HOENN_TRADE_SLOT_SHUCKIE   14 // CIANWOOD, KIRK: the SHUCKLE you gave back
-#define HOENN_TRADE_SLOTS          15
-#define HOENN_TRADE_NAMED_SLOTS    13
+// Plan part 5 trades (Dec 20): named too, in SaveBlock1's tail (hoennTradeNames2).
+#define HOENN_TRADE_SLOT_MAGIKARP  15 // VERMILION, the FISHING DUDE: GOLDEEN
+#define HOENN_TRADE_SLOT_CORPHISH  16 // RUSTBORO House 3, the old man: LOTAD
+#define HOENN_TRADE_SLOT_LUVDISC   17 // SOOTOPOLIS House 4: WAILMER
+#define HOENN_TRADE_SLOT_HOOTHOOT  18 // VIOLET House 2, the food-name LASS: SPEAROW
+#define HOENN_TRADE_SLOTS          19
+#define HOENN_TRADE_NAMED_SLOTS    13 // slots 0-12 (the first block of names)
+#define HOENN_TRADE_EXTRA_FIRST    15 // slots 15-18 (the second block)
+#define HOENN_TRADE_EXTRA_SLOTS    4
+
+// Their done flags: the top of the Kanto stories block (the errand generator
+// stops at +0xFB). Each trade can be made once.
+#define FLAG_HOENN_TRADE_MAGIKARP_DONE  (HOENN_23_KANTO_FLAGS + 0xFC)
+#define FLAG_HOENN_TRADE_CORPHISH_DONE  (HOENN_23_KANTO_FLAGS + 0xFD)
+#define FLAG_HOENN_TRADE_LUVDISC_DONE   (HOENN_23_KANTO_FLAGS + 0xFE)
+#define FLAG_HOENN_TRADE_HOOTHOOT_DONE  (HOENN_23_KANTO_FLAGS + 0xFF)
 
 // Errands (Dec 19, region content plan): generated flag names and ids.
 #include "constants/hoenn_errands.h"

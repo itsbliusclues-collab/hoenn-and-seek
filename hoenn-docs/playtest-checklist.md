@@ -1668,3 +1668,10 @@ Tested in the emulator: all 7 errands start to finish (`errands_johto_c_run.py`,
 - [ ] After the fifth BADGE, CIANWOOD's granny's letter to the LIGHTHOUSE sailor, a few weeks running (one letter a week).
 - [ ] BLACKTHORN's granny and the ROUTE 34 breeder with a POKéMON you really hatched (a caught one doesn't count).
 
+## Trades (Dec 20; `region-content-plan.md` part 5)
+Tested in the emulator: all four trades, the wrong-species and NO answers, and the home Pokémon (`errands_trades_run.py`, every check passes). Still to try on real play:
+- [ ] VERMILION House 1: trade a GOLDEEN for SALESMAN; check its IVs at the MOSSDEEP mind reader.
+- [ ] RUSTBORO House 3: CORPHY knows CRABHAMMER and obeys you at your BADGE count.
+- [ ] SOOTOPOLIS House 4: SWEETIE holds a HEART SCALE; the WAILMER you gave sits by the window.
+- [ ] VIOLET House 2: NOCTY sparkles when sent out (shiny); the SPEAROW you gave is in the house.
+- [ ] Each traded Pokémon greets you by its nickname when you talk to it later.
