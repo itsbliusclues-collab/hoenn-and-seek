@@ -293,7 +293,7 @@
       "x": 26,
       "y": 21,
       "elevation": 0,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_MT_MOON_CAVE_REVIVE"
     },
     {

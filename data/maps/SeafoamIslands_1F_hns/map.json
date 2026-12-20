@@ -290,7 +290,7 @@
       "x": 45,
       "y": 11,
       "elevation": 0,
-      "item": "ITEM_ULTRA_BALL",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_ULTRA_BALL"
     },
     {
@@ -298,7 +298,7 @@
       "x": 31,
       "y": 14,
       "elevation": 0,
-      "item": "ITEM_ICE_HEAL",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_SEAFOAM_ISLANDS_1F_ICE_HEAL"
     },
     {

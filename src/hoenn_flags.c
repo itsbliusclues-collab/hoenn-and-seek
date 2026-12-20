@@ -30,6 +30,7 @@
 #include "constants/hoenn_events_2_1.h"
 #include "constants/hoenn_events_2_2.h"
 #include "constants/hoenn_events_2_3.h"
+#include "constants/trainers.h"
 
 #if IS_HNS
 
@@ -39,6 +40,12 @@
 // offsets into SaveBlock3. If one of these fails, a field was added in front
 // of them: update HOENN_*_SB3 in pt.py to the new offsets.
 STATIC_ASSERT(offsetof(struct SaveBlock3, hoennFlags) == 0x32, HoennHarnessFlagsOffset);
+#if IS_HNS
+// The special trainer IDs must stay off HnS's trainers (constants/trainers.h): the FRONTIER BRAIN
+// on 330, the slot HnS keeps free, and the record-mixing slots wide enough for the records.
+STATIC_ASSERT(TRAINER_FRONTIER_BRAIN == 330, HoennFrontierBrainId);
+STATIC_ASSERT(BATTLE_TOWER_RECORD_COUNT <= TRAINER_RECORD_MIXING_SLOTS, HoennRecordMixingSlots);
+#endif
 STATIC_ASSERT(offsetof(struct SaveBlock3, hoennVars) == 0x132, HoennHarnessVarsOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock3, hoennEventFlags) == 0x232, HoennHarnessEventFlagsOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock3, hoennEventVars) == 0x2B2, HoennHarnessEventVarsOffset);

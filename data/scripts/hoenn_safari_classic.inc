@@ -53,7 +53,8 @@ HoennSeek_EventScript_SafariWardenBaobaDone::
 	release
 	end
 
-@ The attendant who sold SAFARI LEVELS (gate map.json swap).
+@ The attendant who sold SAFARI LEVELS (gate map.json swap). Dec 20 (Bryan): none of
+@ the gate text mentions DEVON or the levels any more; the player never saw them.
 HoennSeek_EventScript_SafariGuide::
 	msgbox HoennSeek_Text_SafariGuide, MSGBOX_NPC
 	end
@@ -77,11 +78,10 @@ HoennSeek_Text_SafariWardenBaobaDone:
 	.string "Thank you, {PLAYER}.$"
 
 HoennSeek_Text_SafariGuide:
-	.string "There are four areas: the BEACH, the\n"
+	.string "From the BEACH, paths lead to the\n"
 	.string "BRUSH, the MOUNTAIN and the CAVE.\p"
-	.string "They're all open. No SAFARI LEVELS,\n"
-	.string "no fees past the gate. That's how\l"
-	.string "the old WARDEN ran it.$"
+	.string "Some POKéMON only live in one area,\n"
+	.string "so look around all four!$"
 
 @ ---- MOSSDEEP: STEVEN's letter (map.json swap) ----------------------------
 @ MossdeepCity_StevensHouse_EventScript_Letter, then the EON TICKET that STEVEN

@@ -219,15 +219,19 @@ FuchsiaCity_SafariZoneEntrance_Movement_ReturnToTable:
 	step_end
 
 FuchsiaCity_SafariZoneEntrance_Text_StevenWelcome:
-	@ Hoenn & Seek 2.3: the WARDEN of the reopened Safari greets you (it was STEVEN
-	@ welcoming you to DEVON's Safari of HOENN Pokémon).
-	.string "Welcome! You're one of our first\n"
-	.string "visitors since we reopened!\p"
-	.string "DEVON's lease is over, and its\n"
-	.string "HOENN POKéMON have gone home.\p"
-	.string "So this is the FUCHSIA SAFARI ZONE\n"
-	.string "again, the way BAOBA ran it: KANTO's\l"
-	.string "own POKéMON, and every area open.$"
+	@ Hoenn & Seek 2.3: the WARDEN greets you (it was STEVEN welcoming you to
+	@ DEVON's Safari of HOENN Pokémon). Dec 20 (Bryan): no backstory about DEVON,
+	@ which the player never saw here; it's just KANTO's SAFARI ZONE.
+	.string "Welcome to the FUCHSIA SAFARI ZONE!\n"
+	.string "I'm the WARDEN.\p"
+	.string "BAOBA built this place before he\n"
+	.string "moved to JOHTO. We still run it\l"
+	.string "his way.\p"
+	.string "KANTO's own POKéMON live in four\n"
+	.string "areas: the BEACH, the BRUSH, the\l"
+	.string "MOUNTAIN and the CAVE.\p"
+	.string "Pay at the counter, and you can go\n"
+	.string "anywhere you like.$"
 
 FuchsiaCity_SafariZoneEntrance_UpgradeGuy::
 	goto_if_eq VAR_KANTO_SAFARI_ZONE_PROGRESS, 1, FuchsiaCity_SafariZoneEntrance_UpgradeGuy1

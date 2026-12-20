@@ -1595,3 +1595,11 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] Nothing names a place in a region you haven't reached yet (try a KANTO trainer's call before the JOHTO title, a HOENN one before SLATEPORT).
 - [ ] Every call fits its boxes: no line runs off the window and no box ends on a single word. Try a long player name.
 - [ ] Pairs (AMY & LIV, the twins, the couples) say "we".
+
+## Dec 20 playtest fixes
+- [ ] ROUTE 9's PICNICKER HEIDI: her name, class and picture are hers ("You are challenged by PICNICKER HEIDI").
+- [ ] Doors: VERMILION's bunkhouse, CELADON's four blocks, CERULEAN's three houses, VIRIDIAN's herbalist and SAFFRON's five green houses each have a door with nothing behind it; walk in and back out of each (SAFFRON's doll house door is now at (13,38), the dojo master's at (22,38)).
+- [ ] A few hidden items in KANTO and HOENN (ROUTE 21's three STAR PIECES, VIRIDIAN FOREST, ROUTE 110) give the new items.
+- [ ] STEVEN in VERMILION (north exit): the new lines and the LATI color question; at SILPH CO. he remembers you from VERMILION.
+- [ ] The FUCHSIA SAFARI gate: the WARDEN's welcome on your first visit, the guide's line, BAOBA's call when you reach FUCHSIA.
+

@@ -504,34 +504,30 @@ VermilionCity_Movement_StevenWalkToPlayer:
 	step_end
 
 VermilionCity_Text_StevenIntro:
-	.string "Hi!\n"
-	.string "My name is Steven.\l"
-	.string "The Champion from the HOENN region.\p"
-	.string "Have we met...before?\p"
-	.string "That's not possible. \n"
-	.string "All the trainers I have battled\l"
-	.string "seem to have the same look, anyway.\p"
-	.string "Especially the ones who gave me\n"
-	.string "tough battles.\p"
-	.string "I'm in KANTO for business.\n"
-	.string "Recently many HOENN POKéMON have\l"
-	.string "migrated to this region.\l"
-	.string "This influx risks disrupting the\l"
-	.string "natural ecosystem here.\p"
-	.string "So with the help of my company,\n"
-	.string "I'm creating a special habitat\l"
-	.string "to attract and contain the most\l"
-	.string "invasive species.\p"
-	.string "Make sure you keep an eye out\n"
-	.string "and catch any HOENN POKéMON you see.\p"
-	.string "Some trainers have even reported\n"
-	.string "one that soars through the sky like\l"
-	.string "a jet... What color was it again?$"
+	@ Hoenn & Seek (Dec 20, Bryan): STEVEN is HOENN's former CHAMPION, in KANTO on
+	@ DEVON business. HnS had him catching HOENN POKéMON that had "invaded" KANTO
+	@ for DEVON's SAFARI; in Hoenn & Seek HOENN is a region you sail to, and the
+	@ FUCHSIA SAFARI is KANTO's own.
+	.string "Hi! I'm STEVEN.\n"
+	.string "I'm from HOENN, far to the south.\p"
+	.string "I used to be its CHAMPION. These\n"
+	.string "days I travel for my father's\l"
+	.string "company, DEVON.\p"
+	.string "Have we met before…?\n"
+	.string "No. Strong trainers just have the\l"
+	.string "same look in their eyes.\p"
+	.string "The sailors at the port told me\n"
+	.string "something odd.\p"
+	.string "They saw a POKéMON fly over the\n"
+	.string "sea, as fast as a jet.\p"
+	.string "It was red… or was it blue?\n"
+	.string "What color do you think it was?$"
 
 VermilionCity_Text_StevenOutro:
 	.string "Ah, that's right.\p"
-	.string "I must go.\n"
-	.string "May our journeys cross again.$"
+	.string "If you ever sail to HOENN, stop by\n"
+	.string "my house in MOSSDEEP CITY. I'll\l"
+	.string "leave something for you there.$"
 
 VermilionCity_EventScript_TriggerSamson::
 	lock

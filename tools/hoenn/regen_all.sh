@@ -27,6 +27,7 @@ GENERATORS=(
     gen_hoenn_lists          # data/hoenn/{maps,layouts}.json from exclude.json
     gen_hoenn_mapsecs        # Hoenn map sections
     gen_hoenn_wild           # Hoenn wild tables, item-ball upgrades
+    gen_hidden_items         # late-game hidden items in KANTO and HOENN (after gen_hoenn_wild)
     gen_hoenn_weather        # weather-cycle routes
     gen_hoenn_weather_wild   # special-weather wild tables (after wild + weather)
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
