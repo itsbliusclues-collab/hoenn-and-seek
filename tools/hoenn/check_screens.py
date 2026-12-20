@@ -189,6 +189,9 @@ EXCLUSIVE = [
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They
 # count only on that tile's screen, not wherever the player could walk.
 SCENE_ONLY = {
+    # GREEN part B: the two ROCKET grunts walk up behind you on ROUTE 25's cape
+    # while you talk to GREEN at (91,22); they're removed before the scene ends.
+    "FLAG_HOENN_HIDE_GREEN_ROCKETS": ("Route25_hns", (91, 23)),
     # 2.3 Squirtle Squad: the townspeople waiting on ROUTE 6 after the sick
     # SQUIRTLE is healed. You arrive at (38,25) and the frame script runs at once;
     # they walk off and are removed before it ends.

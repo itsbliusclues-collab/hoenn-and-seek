@@ -888,6 +888,7 @@
 #define FLAG_HOENN_HIDE_GREEN_HOME      (HOENN_23_FLAGS_SPARE + 0x17) // GREEN in PALLET House 3 (set on every load unless home)
 #define FLAG_HOENN_GREEN_TRADED         (HOENN_23_FLAGS_SPARE + 0x18) // her DITTO trade is done (traded-mon slot 19)
 #define FLAG_HOENN_GREEN_MOM_TOLD       (HOENN_23_FLAGS_SPARE + 0x19) // her mother told you about the daughter who left
+#define FLAG_HOENN_GREEN_HOMECOMING     (HOENN_23_FLAGS_SPARE + 0x1A) // the reunion with her mother has played
 #define FLAG_HOENN_WEEKLY_GREEN_BATTLE  (HOENN_23_KANTO_WEEKLY + 0x16) // beat GREEN at home this week
 #define FLAG_HOENN_WEEKLY_GREEN_RUMOR   (HOENN_23_KANTO_WEEKLY + 0x17) // she told you this week's rumor
 #define VAR_HOENN_VS_SEEKER_WINS        (HOENN_23_VARS_SPARE + 0x07)  // rematches won (the last shared/Kanto spare var)

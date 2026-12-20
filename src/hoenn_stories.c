@@ -111,6 +111,8 @@
 #define HOENN_STORY_TRAINER_TAG_DOJO_2    TRAINER_DYLAN_3
 #define HOENN_STORY_TRAINER_BURGLAR       TRAINER_CORY_2     // Errands, Kanto B: CERULEAN's night burglar
 #define HOENN_STORY_TRAINER_HOTSHOT       TRAINER_CORY_3     // Errands, Johto A: CHERRYGROVE's old hotshot
+#define HOENN_STORY_TRAINER_GREEN_ROCKET_1 TRAINER_EDWIN_2   // GREEN part B: the cape ambush
+#define HOENN_STORY_TRAINER_GREEN_ROCKET_2 TRAINER_EDWIN_3
 // (Errands, Johto A's PERCY, TRAINER_CORY_4, keeps his own low levels: you're coaching him.)
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
@@ -154,6 +156,8 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_TAG_DOJO_2,
     HOENN_STORY_TRAINER_BURGLAR,         // Errands, Kanto B
     HOENN_STORY_TRAINER_HOTSHOT,         // Errands, Johto A
+    HOENN_STORY_TRAINER_GREEN_ROCKET_1,  // GREEN part B
+    HOENN_STORY_TRAINER_GREEN_ROCKET_2,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)

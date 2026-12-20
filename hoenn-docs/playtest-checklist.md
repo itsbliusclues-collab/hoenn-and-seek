@@ -1682,3 +1682,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] CELADON's stranger: the DITTO reveal looks right in daylight and at night.
 - [ ] Her battle feels fair on the top-90 ladder (her team switches a lot and has LEFTOVERS).
 - [ ] On a weekend with MAY's KANTO tag party on the cape, GREEN isn't there; the next weekday night she is.
+
+## GREEN, part B (Dec 20; `region-content-plan.md` part 6)
+- [ ] After meeting GREEN on the cape, the two ROCKET leftovers walk in; the tag battle with GREEN plays well (her team, her moves, the half-party menu).
+- [ ] Saying NO, or losing, sends the ROCKETS off and she asks again next time.
+- [ ] Walking her home: PALLET's new house looks right next to the others; the homecoming scene with her mother.
+- [ ] PALLET's sign at the crossroads, ERIKA's weekend spot by the three flowers.
+- [ ] GREEN's weekly rumor and weekly rematch (RUN forfeits), the DITTO for CLEFAIRY trade, the CLEFAIRY in the house afterwards.

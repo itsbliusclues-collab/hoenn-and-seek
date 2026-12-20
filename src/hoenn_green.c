@@ -61,6 +61,12 @@ void HoennUpdateGreen(void)
     // K30's weekend tag battle stands on the same cape (HoennUpdateStories decides
     // FLAG_HOENN_HIDE_TAG_CAPE first); GREEN keeps away while MAY's party is there,
     // or the cape's screen runs out of sprite palettes.
+    // Once she's home in PALLET (part B), she isn't on the cape any more.
     FlagSetTo(FLAG_HOENN_HIDE_GREEN_CAPE, !(FlagGet(FLAG_HOENN_GREEN_DITTO_SEEN) && night
-                                            && FlagGet(FLAG_HOENN_HIDE_TAG_CAPE)));
+                                            && FlagGet(FLAG_HOENN_HIDE_TAG_CAPE)
+                                            && !FlagGet(FLAG_HOENN_GREEN_HOME)));
+    // The ROCKET grunts only exist during the cape scene, which shows them itself.
+    FlagSet(FLAG_HOENN_HIDE_GREEN_ROCKETS);
+    // GREEN is at home from the night you walk her there.
+    FlagSetTo(FLAG_HOENN_HIDE_GREEN_HOME, !FlagGet(FLAG_HOENN_GREEN_HOME));
 }
