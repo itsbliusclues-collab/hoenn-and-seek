@@ -199,7 +199,7 @@ static bool32 AnyBiomeVisited(void)
 }
 
 // Row ids: HOENN_PANGEA_ROW_COND + condition, HOENN_PANGEA_ROW_BIOME + biome.
-u32 HoennPangeaJournalRows(u8 *rows)
+u32 HoennPangeaJournalRows(u16 *rows)
 {
     u32 i, n = 0;
     for (i = 0; i < HOENN_PANGEA_COND_COUNT; i++)
@@ -212,7 +212,7 @@ u32 HoennPangeaJournalRows(u8 *rows)
 
 // 2.2-37: the rows TODAY adds once you've been to PANGEA: the night groups,
 // and the biome with a shiny out today (if you've been there).
-u32 HoennPangeaJournalTodayRows(u8 *rows)
+u32 HoennPangeaJournalTodayRows(u16 *rows)
 {
     u32 n = 0;
     if (!AnyBiomeVisited())

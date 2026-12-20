@@ -1609,3 +1609,6 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] JOHTO leaders name their weekend spot before you reach KANTO, then their KANTO-era sighting once you've arrived.
 - [ ] BLAINE at the SEAFOAM GYM says he goes home to CINNABAR once BLUE loses.
 - [ ] HOENN leaders (before WALLACE) name their weekend spot after their after-battle line.
+## Journal room (Dec 19)
+- [ ] Old save: the journal opens with the same rows heard and found as before this build (no row turns heard by itself), on every tab.
+- [ ] With PANGEA unlocked: its tab and TODAY's two PANGEA rows (by night, today's shiny) look and tick as before.
