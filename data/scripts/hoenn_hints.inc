@@ -2180,6 +2180,21 @@ HoennSeek_Text_Hint_LineStoryErrandBraille::
 HoennSeek_Text_Hint_LineStoryErrandHotEgg::
 	.string "An old lady warms EGGS in the hot\nsprings every day. Her husband\llives in the house next to the\lHERB SHOP.$"
 
+HoennSeek_Text_Hint_LineStoryErrandElmLunch::
+	.string "PROF. ELM forgets to eat when he's\nbusy. His wife packs him a lunch\levery day, if someone will carry\lit over.$"
+
+HoennSeek_Text_Hint_LineStoryErrandPichu::
+	.string "The girl in the house by the lab\nloves PICHU. She's never seen one\lup close.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHotshot::
+	.string "The old man who shows people\naround town was a hotshot TRAINER\lin KANTO once. He still\lbattles CHAMPIONS.$"
+
+HoennSeek_Text_Hint_LineStoryErrandCoach::
+	.string "A POKéFAN in town wants his team\nto train with a strong TRAINER.\lThree days, he says, and he\lpays well.$"
+
+HoennSeek_Text_Hint_LineStoryErrandMiltank::
+	.string "A man in town drinks MOOMOO MILK\nevery day. He shares a bottle with\lanyone who's beaten WHITNEY.$"
+
 HoennSeek_Text_Hint_LineStoryErrandKirliaBoy::
 	.string "A boy here moved in for the clean\nair, like WALLY did. He dreams of\lseeing a GARDEVOIR or a GALLADE.$"
 

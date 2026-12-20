@@ -4,6 +4,7 @@ GoldenrodCity_House3_hns_MapScripts::
 GoldenrodCity_House3_EventScript_PokefanM::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_GOLDENROD_POKEFAN @ Errands, Johto A
 	msgbox GoldenrodHappinessRater_Text_PokefanM, MSGBOX_DEFAULT
 	closemessage
 	release

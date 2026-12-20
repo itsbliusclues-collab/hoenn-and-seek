@@ -4,7 +4,7 @@
   "this into scripts, flags and a table; src/hoenn_errands.c explains the states.",
   "Each errand: key (ERRAND_<KEY>), giver (errands of one giver are tried in order by",
   "HoennSeek_EventScript_Giver_<GIVER>, which the person's own script calls first), region",
-  "(kanto or hoenn; picks the flag block), repeat once|daily|weekly, steps N (done over N days, one step",
+  "(kanto, hoenn or johto; picks the flag block), repeat once|daily|weekly, steps N (done over N days, one step",
   "a day: texts.step holds N-1 texts), gate (hint conditions: all must hold or the errand stays",
   "silent), needs (conditions to be ready) or needs_any (a list of condition lists, any one),",
   "take [[ITEM, qty]] (asked for and removed), confirm (YES/NO before), service (a hand-written",
@@ -2267,6 +2267,205 @@
     "ready": "My WINGULL brought back so much this week. Pick… well, here, this one's for you.",
     "thanks": "They say thank you for letting them meet a PELIPPER!",
     "today": "That's all they found this week. Come back next week!"
+   }
+  },
+  {
+   "region": "johto",
+   "key": "ELM_LUNCH_PACK",
+   "giver": "ELMS_WIFE",
+   "repeat": "daily",
+   "_note": "NEW BARK, ELM's house: his wife packs his lunch once a day; you carry it to the lab.",
+   "gate": [
+    {
+     "flag": "FLAG_BADGE01_GET"
+    }
+   ],
+   "texts": {
+    "intro": [
+     "Oh, you work with my husband now, don't you? He's at the lab from dawn to dusk.",
+     "He forgets to eat when he's busy. If you're heading that way, would you take him his lunch?"
+    ],
+    "ready": "Going to the lab? Here, take my husband his lunch. It's no good cold!",
+    "thanks": "You took ELM's lunch box."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "ELM_LUNCH",
+   "giver": "ELM",
+   "repeat": "daily",
+   "_note": "PROF. ELM eats the lunch you carried and gives an EVERSTONE the first time, then a BERRY.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH_PACK"
+    }
+   ],
+   "reward_first": [
+    [
+     "EVERSTONE",
+     1
+    ]
+   ],
+   "pool": [
+    "ORAN_BERRY",
+    "SITRUS_BERRY",
+    "LUM_BERRY",
+    "LEPPA_BERRY",
+    "PERSIM_BERRY"
+   ],
+   "pool_qty": 1,
+   "texts": {
+    "ready": "Is that my lunch? I completely forgot to eat again! Thank you, {PLAYER}!",
+    "thanks_first": [
+     "You handed over the lunch box. ELM eats while he reads his notes.",
+     "Here, for your trouble. An EVERSTONE keeps a POKéMON from evolving. I study them, you know!"
+    ],
+    "thanks": "You handed over the lunch box. ELM finds a BERRY in it. My wife always packs too many, he says, and hands it to you."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "PICHU_FAN",
+   "giver": "NEWBARK_DAUGHTER",
+   "repeat": "once",
+   "_note": "NEW BARK House 1: the girl amazed that PIKACHU is evolved wants to see its baby form.",
+   "needs": [
+    {
+     "party": "PICHU"
+    }
+   ],
+   "decoration": "PICHU_DOLL",
+   "texts": {
+    "intro": "If PIKACHU is an evolved POKéMON, its baby must be so tiny! PROF. ELM says it's called PICHU. I want to see one!",
+    "wait": "PICHU hatch from EGGS, PROF. ELM says. If you ever get one, show me!",
+    "ready": "Is that a PICHU? It's even tinier than I thought! Look at its little ears!",
+    "thanks": "I made this when I first read about PICHU. You should have it, since you've got a real one!",
+    "after": "I'm going to be a POKéMON PROFESSOR like ELM one day. I'll find out what PICHU evolve from!"
+   }
+  },
+  {
+   "region": "johto",
+   "key": "CHERRYGROVE_FISHING",
+   "giver": "CHERRYGROVE_ANGLER",
+   "repeat": "once",
+   "_note": "CHERRYGROVE House 1: the bald man lost the town fishing contest; show him a WATER POKéMON for LURE BALLS.",
+   "needs": [
+    {
+     "party_type": "WATER"
+    }
+   ],
+   "reward": [
+    [
+     "LURE_BALL",
+     5
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I used to win CHERRYGROVE's fishing contest every summer. Then a kid showed up with a TOTODILE that caught fish with its teeth!",
+     "I've hung up my rod. But I'd love to see a good WATER POKéMON again. It'd remind me why I loved the water."
+    ],
+    "wait": "Bring me a WATER POKéMON sometime. Just to look at, that's all.",
+    "ready": "Now that's a fine WATER POKéMON! Look at it. Makes me want to get my rod out again.",
+    "thanks": "Take these LURE BALLS. They work best on POKéMON you hook with a rod. I won't be needing them.",
+    "after": "I've been back at the pier this week. No TOTODILE in sight!"
+   }
+  },
+  {
+   "region": "johto",
+   "key": "CHERRYGROVE_HOTSHOT",
+   "giver": "CHERRYGROVE_GUIDE_GENT",
+   "repeat": "daily",
+   "_note": "CHERRYGROVE House 2: the guide gent's old KANTO team; once a day after the JOHTO title.",
+   "gate": [
+    {
+     "flag": "FLAG_SYS_GAME_CLEAR"
+    }
+   ],
+   "confirm": true,
+   "service": "HoennSeek_EventScript_ErrandHotshotService",
+   "reward": [
+    [
+     "EXP_CANDY_M",
+     2
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "You're the CHAMPION now? Ha! I knew it the day I showed you around town!",
+     "Before I settled here, I was a hotshot in KANTO. My name's HOLLIS. My old team still has some fight left."
+    ],
+    "confirm": "Will you battle an old hotshot? Once a day is all my back can take!",
+    "decline": "No? Well, my team's always ready.",
+    "cancel": "Hah! Maybe tomorrow.",
+    "thanks": "What a battle! Here, take these EXP. CANDIES. Gets the young ones up to speed.",
+    "today": "My team's resting. Come back tomorrow and we'll go again!"
+   }
+  },
+  {
+   "region": "johto",
+   "key": "GOLDENROD_COACH",
+   "giver": "GOLDENROD_POKEFAN",
+   "repeat": "once",
+   "steps": 3,
+   "service_each_step": true,
+   "_note": "GOLDENROD House 3: the POKéFAN who keeps losing asks you to train with him three days.",
+   "gate": [
+    {
+     "flag": "FLAG_BADGE02_GET"
+    }
+   ],
+   "service": "HoennSeek_EventScript_ErrandCoachService",
+   "reward": [
+    [
+     "LUCKY_EGG",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I keep losing in battles. My POKéMON are cute, but cute doesn't win.",
+     "Would you battle me? Once a day, for a few days. I want to see how a real TRAINER thinks."
+    ],
+    "ready": "Ready for today's lesson, coach? I'm PERCY, by the way!",
+    "step": [
+     "I lost again, but I saw what you did there. Switching out! Tomorrow, okay?",
+     "That was closer! My SNUBBULL's getting fierce. One more day!"
+    ],
+    "today": "My POKéMON are worn out. Let's battle again tomorrow!",
+    "cancel": "Okay. Tomorrow, then?",
+    "thanks": [
+     "I lost, but I actually had you worried, right? Thanks, coach!",
+     "Here. My grandma gave me this LUCKY EGG. Your POKéMON will learn faster than mine ever did."
+    ],
+    "after": "I won three battles this week! Okay, two. But it's a start!"
+   }
+  },
+  {
+   "region": "johto",
+   "key": "GOLDENROD_MILTANK",
+   "giver": "GOLDENROD_MILK_MAN",
+   "repeat": "daily",
+   "_note": "GOLDENROD House 2: the man who lost to WHITNEY's MILTANK hears you beat her; a MOOMOO MILK a day.",
+   "gate": [
+    {
+     "flag": "FLAG_BADGE03_GET"
+    }
+   ],
+   "reward": [
+    [
+     "MOOMOO_MILK",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "You beat WHITNEY? Her MILTANK flattened me six times! Six!",
+     "To celebrate, I'll share my MOOMOO MILK. I get a crate from the farm on ROUTE 39 every week."
+    ],
+    "ready": "Here's today's MOOMOO MILK. It's what MILTANK drink, er, make. You know what I mean.",
+    "thanks": "A bottle of MOOMOO MILK, still cold.",
+    "today": "One bottle a day! I need my strength for my seventh try."
    }
   }
  ]

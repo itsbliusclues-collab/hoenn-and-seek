@@ -4,6 +4,7 @@ GoldenrodCity_House2_hns_MapScripts::
 GoldenrodCity_House2_EventScript_Man::
 	faceplayer
 	lock
+	call HoennSeek_EventScript_Giver_GOLDENROD_MILK_MAN @ Errands, Johto A
 	msgbox GoldenrodPPSpeechHouse_Text_Man, MSGBOX_DEFAULT
 	closemessage
 	release

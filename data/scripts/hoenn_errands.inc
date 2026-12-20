@@ -316,6 +316,41 @@ HoennSeek_EventScript_Giver_ROUTE119_WINGULL_WOMAN::
 	call HoennSeek_EventScript_Errand_ROUTE119_WINGULL
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_ELMS_WIFE::
+	call HoennSeek_EventScript_Errand_ELM_LUNCH_PACK
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_ELM::
+	call HoennSeek_EventScript_Errand_ELM_LUNCH
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_NEWBARK_DAUGHTER::
+	call HoennSeek_EventScript_Errand_PICHU_FAN
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CHERRYGROVE_ANGLER::
+	call HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CHERRYGROVE_GUIDE_GENT::
+	call HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_GOLDENROD_POKEFAN::
+	call HoennSeek_EventScript_Errand_GOLDENROD_COACH
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_GOLDENROD_MILK_MAN::
+	call HoennSeek_EventScript_Errand_GOLDENROD_MILTANK
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
@@ -3261,6 +3296,337 @@ HoennSeek_EventScript_Errand_ROUTE119_WINGULL_Full:
 	release
 	end
 
+@ ELM_LUNCH_PACK: NEW BARK, ELM's house: his wife packs his lunch once a day; you carry it to the lab.
+HoennSeek_EventScript_Errand_ELM_LUNCH_PACK::
+	setvar VAR_0x8004, ERRAND_ELM_LUNCH_PACK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_ELM_LUNCH_PACK_Intro
+	goto HoennSeek_EventScript_Errand_ELM_LUNCH_PACK_Ready
+
+HoennSeek_EventScript_Errand_ELM_LUNCH_PACK_Intro:
+	setflag FLAG_HOENN_ERRAND_ELM_LUNCH_PACK_ASKED
+	msgbox HoennSeek_Text_Errand_ELM_LUNCH_PACK_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_ELM_LUNCH_PACK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_ELM_LUNCH_PACK_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_ELM_LUNCH_PACK_Ready:
+	msgbox HoennSeek_Text_Errand_ELM_LUNCH_PACK_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_ELM_LUNCH_PACK_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH_PACK
+	msgbox HoennSeek_Text_Errand_ELM_LUNCH_PACK_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ELM_LUNCH_PACK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ ELM_LUNCH: PROF. ELM eats the lunch you carried and gives an EVERSTONE the first time, then a BERRY.
+HoennSeek_EventScript_Errand_ELM_LUNCH::
+	setvar VAR_0x8004, ERRAND_ELM_LUNCH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_ELM_LUNCH_Ready
+
+HoennSeek_EventScript_Errand_ELM_LUNCH_Ready:
+	msgbox HoennSeek_Text_Errand_ELM_LUNCH_ready, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_ERRAND_ELM_LUNCH_DONE, HoennSeek_EventScript_Errand_ELM_LUNCH_Again
+	checkitemspace ITEM_EVERSTONE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ELM_LUNCH_Full
+	setflag FLAG_HOENN_ERRAND_ELM_LUNCH_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH
+	giveitem ITEM_EVERSTONE, 1
+	msgbox HoennSeek_Text_Errand_ELM_LUNCH_thanks_first, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ELM_LUNCH_Again:
+	randomelement ITEM_ORAN_BERRY, ITEM_SITRUS_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY, ITEM_PERSIM_BERRY
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ELM_LUNCH_Full
+	setflag FLAG_HOENN_ERRAND_ELM_LUNCH_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH
+	giveitem VAR_0x8006, 1
+	msgbox HoennSeek_Text_Errand_ELM_LUNCH_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_ELM_LUNCH_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ PICHU_FAN: NEW BARK House 1: the girl amazed that PIKACHU is evolved wants to see its baby form.
+HoennSeek_EventScript_Errand_PICHU_FAN::
+	setvar VAR_0x8004, ERRAND_PICHU_FAN
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_PICHU_FAN_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_PICHU_FAN_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_PICHU_FAN_Wait
+	goto HoennSeek_EventScript_Errand_PICHU_FAN_Ready
+
+HoennSeek_EventScript_Errand_PICHU_FAN_After:
+	msgbox HoennSeek_Text_Errand_PICHU_FAN_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PICHU_FAN_Wait:
+	msgbox HoennSeek_Text_Errand_PICHU_FAN_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PICHU_FAN_Intro:
+	setflag FLAG_HOENN_ERRAND_PICHU_FAN_ASKED
+	msgbox HoennSeek_Text_Errand_PICHU_FAN_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_PICHU_FAN
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_PICHU_FAN_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_PICHU_FAN_Ready:
+	msgbox HoennSeek_Text_Errand_PICHU_FAN_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_PICHU_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PICHU_FAN_Full
+	setflag FLAG_HOENN_ERRAND_PICHU_FAN_DONE
+	givedecoration DECOR_PICHU_DOLL
+	msgbox HoennSeek_Text_Errand_PICHU_FAN_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_PICHU_FAN_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ CHERRYGROVE_FISHING: CHERRYGROVE House 1: the bald man lost the town fishing contest; show him a WATER POKéMON for LURE BALLS.
+HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING::
+	setvar VAR_0x8004, ERRAND_CHERRYGROVE_FISHING
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Wait
+	goto HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Ready
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_After:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_FISHING_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Wait:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_FISHING_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Intro:
+	setflag FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_ASKED
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_FISHING_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_CHERRYGROVE_FISHING
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Ready:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_FISHING_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_LURE_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Full
+	setflag FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_DONE
+	giveitem ITEM_LURE_BALL, 5
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_FISHING_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ CHERRYGROVE_HOTSHOT: CHERRYGROVE House 2: the guide gent's old KANTO team; once a day after the JOHTO title.
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT::
+	setvar VAR_0x8004, ERRAND_CHERRYGROVE_HOTSHOT
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Intro
+	goto HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Ready
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Today:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Intro:
+	setflag FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_ASKED
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_CHERRYGROVE_HOTSHOT
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Ready:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_confirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Decline
+	call HoennSeek_EventScript_ErrandHotshotService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Cancel
+	checkitemspace ITEM_EXP_CANDY_M, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Full
+	setflag FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_CHERRYGROVE_HOTSHOT
+	giveitem ITEM_EXP_CANDY_M, 2
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Decline:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_decline, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Cancel:
+	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ GOLDENROD_COACH: GOLDENROD House 3: the POKéFAN who keeps losing asks you to train with him three days.
+HoennSeek_EventScript_Errand_GOLDENROD_COACH::
+	setvar VAR_0x8004, ERRAND_GOLDENROD_COACH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_GOLDENROD_COACH_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Intro
+	goto HoennSeek_EventScript_Errand_GOLDENROD_COACH_Ready
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_After:
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Today:
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Intro:
+	setflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_ASKED
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_GOLDENROD_COACH
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Ready:
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_ready, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_ErrandCoachService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Cancel
+	goto_if_unset FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP1, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Step1
+	goto_if_unset FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP2, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Step2
+	checkitemspace ITEM_LUCKY_EGG, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_GOLDENROD_COACH_Full
+	setflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_GOLDENROD_COACH
+	clearflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP1
+	clearflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP2
+	giveitem ITEM_LUCKY_EGG, 1
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Step1:
+	setflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP1
+	setflag FLAG_HOENN_DAILY_ERRAND_GOLDENROD_COACH
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_step1, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Step2:
+	setflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP2
+	setflag FLAG_HOENN_DAILY_ERRAND_GOLDENROD_COACH
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_step2, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Cancel:
+	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_GOLDENROD_COACH_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ GOLDENROD_MILTANK: GOLDENROD House 2: the man who lost to WHITNEY's MILTANK hears you beat her; a MOOMOO MILK a day.
+HoennSeek_EventScript_Errand_GOLDENROD_MILTANK::
+	setvar VAR_0x8004, ERRAND_GOLDENROD_MILTANK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Intro
+	goto HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Ready
+
+HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Today:
+	msgbox HoennSeek_Text_Errand_GOLDENROD_MILTANK_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Intro:
+	setflag FLAG_HOENN_ERRAND_GOLDENROD_MILTANK_ASKED
+	msgbox HoennSeek_Text_Errand_GOLDENROD_MILTANK_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_GOLDENROD_MILTANK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Ready:
+	msgbox HoennSeek_Text_Errand_GOLDENROD_MILTANK_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_MOOMOO_MILK, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Full
+	setflag FLAG_HOENN_ERRAND_GOLDENROD_MILTANK_DONE
+	setflag FLAG_HOENN_DAILY_ERRAND_GOLDENROD_MILTANK
+	giveitem ITEM_MOOMOO_MILK, 1
+	msgbox HoennSeek_Text_Errand_GOLDENROD_MILTANK_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
 HoennSeek_Text_ErrandFull::
 	.string "Oh, your BAG is full. Come back\nwhen you've made some room!$"
 
@@ -4160,3 +4526,105 @@ HoennSeek_Text_Errand_ROUTE119_WINGULL_thanks::
 
 HoennSeek_Text_Errand_ROUTE119_WINGULL_today::
 	.string "That's all they found this week.\nCome back next week!$"
+
+HoennSeek_Text_Errand_ELM_LUNCH_PACK_intro::
+	.string "Oh, you work with my husband now,\ndon't you? He's at the lab from\ldawn to dusk.\pHe forgets to eat when he's busy.\nIf you're heading that way, would\lyou take him his lunch?$"
+
+HoennSeek_Text_Errand_ELM_LUNCH_PACK_ready::
+	.string "Going to the lab? Here, take my\nhusband his lunch. It's no\lgood cold!$"
+
+HoennSeek_Text_Errand_ELM_LUNCH_PACK_thanks::
+	.string "You took ELM's lunch box.$"
+
+HoennSeek_Text_Errand_ELM_LUNCH_ready::
+	.string "Is that my lunch? I completely\nforgot to eat again! Thank\lyou, {PLAYER}!$"
+
+HoennSeek_Text_Errand_ELM_LUNCH_thanks_first::
+	.string "You handed over the lunch box. ELM\neats while he reads his notes.\pHere, for your trouble. An\nEVERSTONE keeps a POKéMON from\levolving. I study them, you know!$"
+
+HoennSeek_Text_Errand_ELM_LUNCH_thanks::
+	.string "You handed over the lunch box. ELM\nfinds a BERRY in it. My wife\lalways packs too many, he says,\land hands it to you.$"
+
+HoennSeek_Text_Errand_PICHU_FAN_intro::
+	.string "If PIKACHU is an evolved POKéMON,\nits baby must be so tiny! PROF.\lELM says it's called PICHU. I want\lto see one!$"
+
+HoennSeek_Text_Errand_PICHU_FAN_wait::
+	.string "PICHU hatch from EGGS, PROF. ELM\nsays. If you ever get one,\lshow me!$"
+
+HoennSeek_Text_Errand_PICHU_FAN_ready::
+	.string "Is that a PICHU? It's even tinier\nthan I thought! Look at its\llittle ears!$"
+
+HoennSeek_Text_Errand_PICHU_FAN_thanks::
+	.string "I made this when I first read\nabout PICHU. You should have it,\lsince you've got a real one!$"
+
+HoennSeek_Text_Errand_PICHU_FAN_after::
+	.string "I'm going to be a POKéMON\nPROFESSOR like ELM one day. I'll\lfind out what PICHU evolve from!$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_FISHING_intro::
+	.string "I used to win CHERRYGROVE's\nfishing contest every summer. Then\la kid showed up with a TOTODILE\lthat caught fish with its teeth!\pI've hung up my rod. But I'd love\nto see a good WATER POKéMON again.\lIt'd remind me why I loved\lthe water.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_FISHING_wait::
+	.string "Bring me a WATER POKéMON sometime.\nJust to look at, that's all.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_FISHING_ready::
+	.string "Now that's a fine WATER POKéMON!\nLook at it. Makes me want to get\lmy rod out again.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_FISHING_thanks::
+	.string "Take these LURE BALLS. They work\nbest on POKéMON you hook with a\lrod. I won't be needing them.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_FISHING_after::
+	.string "I've been back at the pier this\nweek. No TOTODILE in sight!$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_intro::
+	.string "You're the CHAMPION now? Ha! I\nknew it the day I showed you\laround town!\pBefore I settled here, I was a\nhotshot in KANTO. My name's\lHOLLIS. My old team still has some\lfight left.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_confirm::
+	.string "Will you battle an old hotshot?\nOnce a day is all my back\lcan take!$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_decline::
+	.string "No? Well, my team's always ready.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_cancel::
+	.string "Hah! Maybe tomorrow.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_thanks::
+	.string "What a battle! Here, take these\nEXP. CANDIES. Gets the young ones\lup to speed.$"
+
+HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_today::
+	.string "My team's resting. Come back\ntomorrow and we'll go again!$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_intro::
+	.string "I keep losing in battles. My\nPOKéMON are cute, but cute\ldoesn't win.\pWould you battle me? Once a day,\nfor a few days. I want to see how\la real TRAINER thinks.$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_ready::
+	.string "Ready for today's lesson, coach?\nI'm PERCY, by the way!$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_step1::
+	.string "I lost again, but I saw what you\ndid there. Switching out!\lTomorrow, okay?$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_step2::
+	.string "That was closer! My SNUBBULL's\ngetting fierce. One more day!$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_today::
+	.string "My POKéMON are worn out. Let's\nbattle again tomorrow!$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_cancel::
+	.string "Okay. Tomorrow, then?$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_thanks::
+	.string "I lost, but I actually had you\nworried, right? Thanks, coach!\pHere. My grandma gave me this\nLUCKY EGG. Your POKéMON will learn\lfaster than mine ever did.$"
+
+HoennSeek_Text_Errand_GOLDENROD_COACH_after::
+	.string "I won three battles this week!\nOkay, two. But it's a start!$"
+
+HoennSeek_Text_Errand_GOLDENROD_MILTANK_intro::
+	.string "You beat WHITNEY? Her MILTANK\nflattened me six times! Six!\pTo celebrate, I'll share my MOOMOO\nMILK. I get a crate from the farm\lon ROUTE 39 every week.$"
+
+HoennSeek_Text_Errand_GOLDENROD_MILTANK_ready::
+	.string "Here's today's MOOMOO MILK. It's\nwhat MILTANK drink, er, make. You\lknow what I mean.$"
+
+HoennSeek_Text_Errand_GOLDENROD_MILTANK_thanks::
+	.string "A bottle of MOOMOO MILK,\nstill cold.$"
+
+HoennSeek_Text_Errand_GOLDENROD_MILTANK_today::
+	.string "One bottle a day! I need my\nstrength for my seventh try.$"

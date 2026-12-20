@@ -30,7 +30,8 @@ P = lambda *a: os.path.join(ROOT, *a)
 # Each region's flag lists: (base constant, first offset, end offset), used in order.
 FLAG_RANGES = {
     "kanto": {
-        "flag": [("HOENN_23_KANTO_FLAGS", 0xB2, 0x100), ("HOENN_23_FLAGS_SPARE", 0x05, 0x40)],
+        # The shared spare's first nine (0x00-0x08) are the PIER SILVER, traded-mon and VS. SEEKER flags.
+        "flag": [("HOENN_23_KANTO_FLAGS", 0xB2, 0x100), ("HOENN_23_FLAGS_SPARE", 0x09, 0x40)],
         "daily": [("HOENN_23_KANTO_DAILY", 0x04, 0x18)],
         "weekly": [("HOENN_23_KANTO_WEEKLY", 0x07, 0x18)],
     },
@@ -38,8 +39,15 @@ FLAG_RANGES = {
     # leaving room for H69–H76.
     "hoenn": {
         "flag": [("HOENN_23_HOENN_FLAGS", 0x120, 0x180)],
-        "daily": [("HOENN_23_HOENN_DAILY", 0x18, 0x28)],
-        "weekly": [("HOENN_23_HOENN_WEEKLY", 0x18, 0x28)],
+        "daily": [("HOENN_23_HOENN_DAILY", 0x18, 0x20)],
+        "weekly": [("HOENN_23_HOENN_WEEKLY", 0x18, 0x20)],
+    },
+    # Johto errands (Dec 19, plan part 4): Johto has no 2.3 stories of its own, so they
+    # take the unused Hoenn spare block (0x29C0, 64) and the top of Hoenn's daily/weekly.
+    "johto": {
+        "flag": [("HOENN_23_FLAGS_SPARE", 0x40, 0x80)],
+        "daily": [("HOENN_23_HOENN_DAILY", 0x20, 0x28)],
+        "weekly": [("HOENN_23_HOENN_WEEKLY", 0x20, 0x28)],
     },
 }
 STATES = ["SILENT", "DONE", "TODAY", "ASK", "WAIT", "READY"]

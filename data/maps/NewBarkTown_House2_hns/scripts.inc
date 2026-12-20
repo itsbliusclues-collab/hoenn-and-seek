@@ -5,6 +5,7 @@ NewBarkTown_House2_hns_MapScripts::
 NewBarkTown_House2_EventScript_ElmsWife::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_ELMS_WIFE @ Errands, Johto A
 	msgbox NewBarkTown_House2_Text_ElmsWife, MSGBOX_DEFAULT
 	closemessage
 	release

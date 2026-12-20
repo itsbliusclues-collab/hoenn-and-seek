@@ -1,6 +1,26 @@
 {
  "_comment": "Locked errand flag numbers (gen_hoenn_errands.py): name -> [region:kind, offset into that region's flag list]. Never edit or reuse an entry.",
  "flags": {
+  "FLAG_HOENN_DAILY_ERRAND_CHERRYGROVE_HOTSHOT": [
+   "johto:daily",
+   2
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH": [
+   "johto:daily",
+   1
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH_PACK": [
+   "johto:daily",
+   0
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_GOLDENROD_COACH": [
+   "johto:daily",
+   3
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_GOLDENROD_MILTANK": [
+   "johto:daily",
+   4
+  ],
   "FLAG_HOENN_DAILY_ERRAND_LAVARIDGE_EGG": [
    "hoenn:daily",
    1
@@ -89,6 +109,22 @@
    "kanto:flag",
    22
   ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_ASKED": [
+   "johto:flag",
+   6
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_DONE": [
+   "johto:flag",
+   5
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_ASKED": [
+   "johto:flag",
+   8
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_DONE": [
+   "johto:flag",
+   7
+  ],
   "FLAG_HOENN_ERRAND_CINNABAR_GLITCH_DONE": [
    "kanto:flag",
    59
@@ -133,6 +169,18 @@
    "kanto:flag",
    43
   ],
+  "FLAG_HOENN_ERRAND_ELM_LUNCH_DONE": [
+   "johto:flag",
+   2
+  ],
+  "FLAG_HOENN_ERRAND_ELM_LUNCH_PACK_ASKED": [
+   "johto:flag",
+   1
+  ],
+  "FLAG_HOENN_ERRAND_ELM_LUNCH_PACK_DONE": [
+   "johto:flag",
+   0
+  ],
   "FLAG_HOENN_ERRAND_FORTREE_DEX_100_ASKED": [
    "hoenn:flag",
    24
@@ -172,6 +220,30 @@
   "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE": [
    "kanto:flag",
    42
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_ASKED": [
+   "johto:flag",
+   10
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_DONE": [
+   "johto:flag",
+   9
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP1": [
+   "johto:flag",
+   11
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP2": [
+   "johto:flag",
+   12
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_MILTANK_ASKED": [
+   "johto:flag",
+   14
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_MILTANK_DONE": [
+   "johto:flag",
+   13
   ],
   "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_DONE": [
    "hoenn:flag",
@@ -380,6 +452,14 @@
   "FLAG_HOENN_ERRAND_PEWTER_KID_ROUTE3_DONE": [
    "kanto:flag",
    13
+  ],
+  "FLAG_HOENN_ERRAND_PICHU_FAN_ASKED": [
+   "johto:flag",
+   4
+  ],
+  "FLAG_HOENN_ERRAND_PICHU_FAN_DONE": [
+   "johto:flag",
+   3
   ],
   "FLAG_HOENN_ERRAND_RED_MOM_PIKACHU_DONE": [
    "kanto:flag",

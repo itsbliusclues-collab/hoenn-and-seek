@@ -12,6 +12,7 @@ NewBarkTown_House1_EventScript_Mother::
 NewBarkTown_House1_EventScript_Daughter::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_NEWBARK_DAUGHTER @ Errands, Johto A
 	msgbox NewBarkTown_House1_Text_NeighborsDaughter, MSGBOX_DEFAULT
 	closemessage
 	release

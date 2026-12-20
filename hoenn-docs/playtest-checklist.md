@@ -1641,3 +1641,13 @@ Tested in the emulator: all 23 errands start to finish (`errands_hoenn_b_run.py`
 - [ ] SOOTOPOLIS House 3 after JUAN's BADGE: the dance raises the lead's friendship, once a week.
 - [ ] ROUTE 119's house with a PELIPPER, then a WINGULL find each week.
 - [ ] The ten new hint lines mention these until each is done.
+
+## Errands, Johto part A: NEW BARK to GOLDENROD (Dec 20; `region-content-plan.md`)
+Tested in the emulator: all 7 errands start to finish (`errands_johto_a_run.py`, every check passes). Still to try on real play:
+- [ ] After the first BADGE, ELM's wife packs his lunch; carry it to the lab (EVERSTONE), then again on later days (a BERRY each).
+- [ ] NEW BARK House 1's girl with a PICHU in the party (PICHU DOLL to the decoration PC).
+- [ ] CHERRYGROVE House 1's angler with a WATER POKéMON.
+- [ ] As JOHTO CHAMPION, battle HOLLIS in CHERRYGROVE House 2 (his levels should feel like a real fight); once a day.
+- [ ] After the second BADGE, three days of battles with PERCY in GOLDENROD House 3 for the LUCKY EGG.
+- [ ] GOLDENROD House 2's MOOMOO MILK after WHITNEY, once a day.
+- [ ] The five new hint lines mention these until each is done.

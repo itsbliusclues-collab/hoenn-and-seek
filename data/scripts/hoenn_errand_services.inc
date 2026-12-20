@@ -424,3 +424,25 @@ HoennSeek_EventScript_Log132West::
 	msgbox HoennSeek_Text_SeaRock, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Errands, Johto part A: CHERRYGROVE's old hotshot HOLLIS (once a day, on the story ladder).
+HoennSeek_EventScript_ErrandHotshotService::
+	cleartrainerflag TRAINER_CORY_3
+	trainerbattle_no_intro TRAINER_CORY_3, HoennSeek_Text_HotshotDefeat
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_Text_HotshotDefeat:
+	.string "Whew! That's how it felt in KANTO,\n"
+	.string "back in the day!$"
+
+@ Errands, Johto part A: GOLDENROD's PERCY, one training battle a day for three days.
+HoennSeek_EventScript_ErrandCoachService::
+	cleartrainerflag TRAINER_CORY_4
+	trainerbattle_no_intro TRAINER_CORY_4, HoennSeek_Text_CoachDefeat
+	setvar VAR_RESULT, TRUE
+	return
+
+HoennSeek_Text_CoachDefeat:
+	.string "Aww, I lost again!\n"
+	.string "But I'm learning!$"

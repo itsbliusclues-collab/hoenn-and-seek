@@ -424,6 +424,8 @@
 // split the spares: flags 0x2980-0x29BF Kanto, 0x29C0-0x29FF Hoenn; vars
 // 0x7168-0x716F Kanto, 0x7170-0x717F Hoenn.)
 #define HOENN_23_HOENN_FLAGS_SPARE    (HOENN_23_FLAGS_SPARE + 0x40) // 0x29C0, 64
+// (Dec 19: the Hoenn stories never used it, so it is the Johto errands' block, with
+// HOENN_23_HOENN_DAILY/WEEKLY + 0x20..0x27: gen_hoenn_errands.py's FLAG_RANGES.)
 
 // ==== Shared 2.3 flags (HOENN_23_FLAGS_SPARE + 0x00..0x3F) ===============
 // SILVER at VERMILION's port (Dec 13, Bryan: a rival scene near the start of

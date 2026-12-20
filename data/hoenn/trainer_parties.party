@@ -5332,3 +5332,73 @@ Ability: Super Luck
 - Sucker Punch
 - Night Slash
 - Heat Wave
+
+=== TRAINER_CORY_3 ===
+Name: HOLLIS
+Class: Expert Hns
+Pic: Expert M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Pidgeot
+Level: 48
+- Brave Bird
+- Quick Attack
+- Roost
+- Steel Wing
+
+Poliwrath
+Level: 48
+- Waterfall
+- Brick Break
+- Ice Punch
+- Bulk Up
+
+Nidoking
+Level: 49
+Ability: Sheer Force
+- Earth Power
+- Sludge Bomb
+- Ice Beam
+- Thunderbolt
+
+Arcanine
+Level: 50
+Ability: Intimidate
+- Flare Blitz
+- Extreme Speed
+- Crunch
+- Wild Charge
+
+=== TRAINER_CORY_4 ===
+Name: PERCY
+Class: Pokefan Hns
+Pic: Pokefan M
+Gender: Male
+Music: Hg Suspicious 2
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Sentret
+Level: 17
+- Scratch
+- Defense Curl
+- Quick Attack
+- Fury Swipes
+
+Hoothoot
+Level: 18
+- Peck
+- Hypnosis
+- Confusion
+- Tackle
+
+Snubbull
+Level: 19
+- Bite
+- Charm
+- Lick
+- Scary Face
