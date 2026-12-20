@@ -1,6 +1,6 @@
 # Sinnoh visitors: rough cameo plan
 
-Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved.
+Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved. Aidan answered the open questions the same day (see "Decisions" at the end): the cast stands, BRIDGETTE stays separate, characters share a scene only if they meet in the games, anime or Pokémon Masters, and only the fan favorites get weekend spots.
 
 ## Ground rules
 
@@ -30,7 +30,7 @@ Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and
 - **Where and when:** a three-region research trip about how legends link the regions.
   - JOHTO: RUINS OF ALPH lab, weekday afternoons. She compares the UNOWN here with the ones at Sinnoh's Solaceon Ruins.
   - HOENN: outside SKY PILLAR, then in SOOTOPOLIS, after the Rayquaza story. She talks about Groudon/Kyogre the way she talks about Dialga/Palkia.
-  - SINJOH RUINS: in this game STEVEN replaced her there, so she doesn't take his scene. She says Steven sent her his translation, and she visits once after you finish Sinjoh.
+  - SINJOH RUINS: in this game STEVEN took her HGSS scene. The two of them do meet in media (Pokémon Masters), so she joins his scene with a line or two (Aidan, Dec 20). STEVEN still leads it.
 - **Battle:** none until the last league is done, then one battle at the SKY PILLAR entrance (Garchomp ace, the toughest visitor team). Vs. Seeker rematch once a week.
 - **Ties:** STEVEN (Champion to Champion), PROF. ROWAN, the Alph scientists, journal rumor "a blonde woman sketching the ruins".
 
@@ -45,7 +45,7 @@ Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and
 - **Keep:** hyper, always running, crashes into you, threatens to "fine you 10 million!" (games and anime). Proud of his dad PALMER, the Tower Tycoon. Empoleon ace (he picks the starter weak to the player's, but here he just uses Empoleon).
 - **Where and when:** he's racing to see every region in a hurry. He shows up in a different town each week, crashes into you, and is gone (a moving journal row like GREEN's "one step ahead" plan, but he's *behind* you and mad about it).
 - **Battle:** one per region after its 4th badge, then a final one at the BATTLE FRONTIER with PALMER watching.
-- **Ties:** PALMER (tier 3), LUCAS/DAWN, BRIDGETTE (see "Open questions").
+- **Ties:** PALMER (tier 3), LUCAS/DAWN. Not BRIDGETTE: she stays separate from real characters (Aidan, Dec 20).
 
 ### LUCAS and DAWN (main characters)
 - **Keep:** in Platinum the one you don't play as is ROWAN's assistant filling in his Pokédex. Since the player here is ETHAN/LYRA, both come along as his assistants. LUCAS is the careful dex-filler with the red beret. DAWN keeps her anime side: Piplup always out, contests, and "No need to worry!" (in the anime it's always right before something goes wrong).
@@ -69,7 +69,7 @@ Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and
 
 ## Tier 2 (one visit + battle each)
 
-Each one: a spot that fits a local leader or place, talk-only before that region's league, one battle after, Vs. Seeker rematch.
+Each one: a spot that fits a local leader or place, talk-only before that region's league, one battle after, Vs. Seeker rematch. A pairing with a local leader is a shared scene only where the two have met in the games, anime or Masters (ROARK and BROCK did in the DP anime); otherwise the visitor just stands at a place that fits and the local character gets one line mentioning them. Each pairing is checked before it's built.
 
 | Who | Keep (games + anime) | Where | Fits because | Ace |
 |---|---|---|---|---|
@@ -108,9 +108,9 @@ Each one: a spot that fits a local leader or place, talk-only before that region
 - **Art:** about 22 front pics + overworlds, all placeholders first, mockups before real art.
 - **Build order (suggested):** a small shared "visitor" table (who, where, days, gate, lines) like `leader_weekends.json`, then Johto's visitors, Kanto's, Hoenn's, then the tier 1 arcs.
 
-## Open questions for Aidan
+## Decisions (Aidan, Dec 20)
 
-1. Is the cast right? Anyone to add or cut?
-2. BRIDGETTE (BROCK's character) is a girl from SINNOH in LILYCOVE waiting for friends who are always late. Should BARRY or LUCAS/DAWN turn out to be those friends? Only with Brock's OK, since those are his lines.
-3. CYNTHIA: keep STEVEN's SINJOH scene as is (this plan's choice), or give her a line inside it?
-4. Should the Sinnoh leaders also get weekend spots like the other leaders, or stay one-visit cameos?
+1. **Cast:** approved as listed.
+2. **BRIDGETTE** stays separate from real characters: her late friends are not BARRY, LUCAS or DAWN.
+3. **Shared scenes need a link in media.** Characters share a scene only if they meet in the games, the anime or Pokémon Masters. So CYNTHIA joins STEVEN's SINJOH scene (they meet in Masters); place-based pairings get one mention line, no joint scene.
+4. **Weekend spots only for the fan favorites.** Claude's pick, open to change: VOLKNER and FANTINA. Everyone else stays a one-visit cameo.
