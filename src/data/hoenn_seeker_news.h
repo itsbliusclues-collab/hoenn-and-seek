@@ -431,6 +431,8 @@ extern const u8 HoennSeek_Text_JournalCorsolaReefRumor[];
 static const u8 sPlaces_CORSOLA_REEF[] = { MAPSEC_PACIFIDLOG_TOWN };
 extern const u8 HoennSeek_Text_JournalE4OpenHouseRumor[];
 static const u8 sPlaces_E4_OPEN_HOUSE[] = { MAPSEC_EVER_GRANDE_CITY };
+extern const u8 HoennSeek_Text_JournalGreenGRumor[];
+static const u8 sPlaces_GREEN_G[] = { MAPSEC_SAFARI_ZONE, MAPSEC_CERULEAN_CITY, MAPSEC_MT_MOON };
 static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalChikoritaMeadowRumor, sPlaces_CHIKORITA_MEADOW, 1, 0, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, NULL, 0, FALSE }, // CHIKORITA_MEADOW
     { HoennSeek_Text_JournalCyndaquilTowerRumor, sPlaces_CYNDAQUIL_TOWER, 2, 1, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, NULL, 0, FALSE }, // CYNDAQUIL_TOWER
@@ -557,6 +559,7 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalDoorGuardRumor, sPlaces_DOOR_GUARD, 2, 204, FLAG_HOENN_HEARD_DOOR_GUARD, NULL, 0, FALSE }, // DOOR_GUARD
     { HoennSeek_Text_JournalCorsolaReefRumor, sPlaces_CORSOLA_REEF, 1, 205, FLAG_HOENN_HEARD_CORSOLA_REEF, NULL, 0, FALSE }, // CORSOLA_REEF
     { HoennSeek_Text_JournalE4OpenHouseRumor, sPlaces_E4_OPEN_HOUSE, 1, 206, FLAG_HOENN_HEARD_E4_OPEN_HOUSE, NULL, 0, FALSE }, // E4_OPEN_HOUSE
+    { HoennSeek_Text_JournalGreenGRumor, sPlaces_GREEN_G, 3, 207, FLAG_HOENN_HEARD_GREEN_G, NULL, 0, FALSE }, // GREEN_G
 };
 
 static const struct NewsLeader sNewsLeaders[] = {

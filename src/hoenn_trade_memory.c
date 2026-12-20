@@ -20,7 +20,9 @@
 //   - the species, only where the trade takes anything (JASMINE, JESSICA); the
 //     rest take one species, so the table knows it. KENYA's is one flag.
 // KENYA and SHUCKIE can't be renamed (another trainer's OT), so they have no
-// name slot.
+// name slot. Plan part 5's four trades (Dec 20, slots 15-18) keep their names
+// and bonds in SaveBlock1's tail (hoennTradeNames2, hoennTradeBonds2), since
+// both vars' 16 bits were taken.
 //
 // How it shows: each home map has one object running HoennSeek_EventScript_TradedMon,
 // hidden by FLAG_HOENN_HIDE_TRADED_MON. HoennUpdateTradedMons (map load, before
@@ -36,10 +38,12 @@
 // first call HoennSeek_EventScript_TradeOwnerSeesFollower.
 
 #include "global.h"
+#include "move.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "hoenn.h"
 #include "overworld.h"
+#include "party_menu.h"
 #include "pokemon.h"
 #include "script.h"
 #include "sound.h"
@@ -50,6 +54,7 @@
 #include "constants/hoenn_custom.h"
 #include "constants/hoenn_weekends.h"
 #include "constants/maps.h"
+#include "constants/moves.h"
 #include "constants/species.h"
 #include "constants/trade.h"
 
@@ -99,6 +104,11 @@ static const struct TradedMonHome sTradedMonHomes[] = {
     // waits at the ROUTE 35 gate (that's where your following KENYA knows him).
     { MAP_ROUTE31_HNS,                            HOENN_TRADE_SLOT_KENYA,    HOME_KENYA,   NO_TRADE, 0, 0, 0, SPECIES_SPEAROW },
     { MAP_CIANWOOD_HOUSE3_HNS,                    HOENN_TRADE_SLOT_SHUCKIE,  HOME_SHUCKIE, NO_TRADE, 0, 0, 0, SPECIES_SHUCKLE },
+    // Plan part 5 (Dec 20): one trade each, data/scripts/hoenn_trades_23.inc.
+    { MAP_VERMILION_CITY_HOUSE1_HNS,              HOENN_TRADE_SLOT_MAGIKARP, HOME_TRADE, INGAME_TRADE_MAGIKARP, FLAG_HOENN_TRADE_MAGIKARP_DONE,  0, 0, SPECIES_GOLDEEN },
+    { MAP_RUSTBORO_CITY_HOUSE3,                   HOENN_TRADE_SLOT_CORPHISH, HOME_TRADE, INGAME_TRADE_CORPHISH, FLAG_HOENN_TRADE_CORPHISH_DONE,  0, 0, SPECIES_LOTAD },
+    { MAP_SOOTOPOLIS_CITY_HOUSE4,                 HOENN_TRADE_SLOT_LUVDISC,  HOME_TRADE, INGAME_TRADE_LUVDISC,  FLAG_HOENN_TRADE_LUVDISC_DONE,   0, 0, SPECIES_WAILMER },
+    { MAP_VIOLET_CITY_HOUSE2_HNS,                 HOENN_TRADE_SLOT_HOOTHOOT, HOME_TRADE, INGAME_TRADE_HOOTHOOT, FLAG_HOENN_TRADE_HOOTHOOT_DONE,  0, 0, SPECIES_SPEAROW },
 };
 
 // The two loaned Pokémon's trainers, as givenamedmon (src/scrcmd.c) writes them.
@@ -108,7 +118,8 @@ static const u8 sKenyaOtName[] = _("RUDY"); // givenamedmon's; the gate officer 
 static const u8 sShuckieOtName[] = _("KIRK");
 
 STATIC_ASSERT(HOENN_TRADE_NAMES_SB1 + HOENN_TRADE_NAMES_SB3 == HOENN_TRADE_NAMED_SLOTS, HoennTradeNameSlots);
-STATIC_ASSERT(HOENN_TRADE_SLOTS <= 16, HoennTradeBondBits); // 2 bits a slot in two vars
+STATIC_ASSERT(HOENN_TRADE_EXTRA_FIRST > HOENN_TRADE_SLOT_SHUCKIE && HOENN_TRADE_EXTRA_FIRST + HOENN_TRADE_EXTRA_SLOTS == HOENN_TRADE_SLOTS, HoennTradeExtraSlots);
+STATIC_ASSERT(HOENN_TRADE_EXTRA_FIRST <= 16 && HOENN_TRADE_EXTRA_SLOTS * 2 <= 16, HoennTradeBondBits); // 2 bits a slot: two vars, then hoennTradeBonds2
 STATIC_ASSERT(sizeof(((struct SaveBlock1 *)0)->hoennTradeNames) + sizeof(((struct SaveBlock1 *)0)->roamerPadding)
               == sizeof(struct Roamer) * (7 - ROAMER_COUNT), HoennTradeNamesKeepSaveBlock1Layout);
 
@@ -116,8 +127,15 @@ static u32 PlaceTradedMon(void);
 
 // ---- Saved data -------------------------------------------------------------
 
+static bool32 IsExtraSlot(u32 slot)
+{
+    return slot >= HOENN_TRADE_EXTRA_FIRST && slot < HOENN_TRADE_SLOTS;
+}
+
 static u8 *NameSlot(u32 slot)
 {
+    if (IsExtraSlot(slot))
+        return gSaveBlock1Ptr->hoennTradeNames2[slot - HOENN_TRADE_EXTRA_FIRST];
     if (slot < HOENN_TRADE_NAMES_SB1)
         return gSaveBlock1Ptr->hoennTradeNames[slot];
     return gSaveBlock3Ptr->hoennTradeNames[slot - HOENN_TRADE_NAMES_SB1];
@@ -128,7 +146,7 @@ static bool32 NameRecorded(u32 slot)
     const u8 *name;
     u32 i;
 
-    if (slot >= HOENN_TRADE_NAMED_SLOTS)
+    if (slot >= HOENN_TRADE_NAMED_SLOTS && !IsExtraSlot(slot))
         return FALSE;
     name = NameSlot(slot);
     for (i = 0; i < POKEMON_NAME_LENGTH; i++)
@@ -139,7 +157,11 @@ static bool32 NameRecorded(u32 slot)
 
 static u32 GetBond(u32 slot)
 {
-    u16 bits = VarGet(slot < 8 ? VAR_HOENN_TRADE_BONDS_LO : VAR_HOENN_TRADE_BONDS_HI);
+    u16 bits;
+
+    if (IsExtraSlot(slot))
+        return (gSaveBlock1Ptr->hoennTradeBonds2 >> ((slot - HOENN_TRADE_EXTRA_FIRST) * 2)) & 3;
+    bits = VarGet(slot < 8 ? VAR_HOENN_TRADE_BONDS_LO : VAR_HOENN_TRADE_BONDS_HI);
     return (bits >> ((slot % 8) * 2)) & 3;
 }
 
@@ -147,6 +169,13 @@ static void SetBond(u32 slot, u32 bond)
 {
     u16 var = slot < 8 ? VAR_HOENN_TRADE_BONDS_LO : VAR_HOENN_TRADE_BONDS_HI;
     u32 shift = (slot % 8) * 2;
+
+    if (IsExtraSlot(slot))
+    {
+        shift = (slot - HOENN_TRADE_EXTRA_FIRST) * 2;
+        gSaveBlock1Ptr->hoennTradeBonds2 = (gSaveBlock1Ptr->hoennTradeBonds2 & ~(3 << shift)) | (bond << shift);
+        return;
+    }
 
     VarSet(var, (VarGet(var) & ~(3 << shift)) | (bond << shift));
 }
@@ -166,6 +195,8 @@ void HoennTradeMemoryClear(void)
 {
     memset(gSaveBlock1Ptr->hoennTradeNames, 0, sizeof(gSaveBlock1Ptr->hoennTradeNames));
     memset(gSaveBlock3Ptr->hoennTradeNames, 0, sizeof(gSaveBlock3Ptr->hoennTradeNames));
+    memset(gSaveBlock1Ptr->hoennTradeNames2, 0, sizeof(gSaveBlock1Ptr->hoennTradeNames2));
+    gSaveBlock1Ptr->hoennTradeBonds2 = 0;
 }
 
 static const struct TradedMonHome *HomeForTrade(u32 tradeId)
@@ -210,6 +241,38 @@ void HoennTradeMemoryRecordNamed(u32 giftId, struct Pokemon *mon)
             FlagSet(FLAG_HOENN_KENYA_FEAROW);
         else
             FlagClear(FLAG_HOENN_KENYA_FEAROW);
+    }
+}
+
+// Hook at the end of CreateInGameTradePokemonInternal (src/trade.c), on the
+// Pokémon you receive: what the table can't say. CORPHY knows CRABHAMMER (first
+// empty move slot, else the last), and NOCTY is the shiny HOOTHOOT the plan
+// promised (the table's personality alone isn't shiny against your trainer ID
+// either way: the flag is what counts).
+void HoennTradeMemoryTuneReceived(u32 tradeId, struct Pokemon *mon)
+{
+    u32 i;
+    u16 move;
+    u8 pp;
+    bool8 shiny = TRUE;
+
+    switch (tradeId)
+    {
+    case INGAME_TRADE_CORPHISH:
+        // At ELMER's level it may already know CRABHAMMER from its learnset.
+        if (MonKnowsMove(mon, MOVE_CRABHAMMER))
+            break;
+        for (i = 0; i < MAX_MON_MOVES - 1; i++)
+            if (GetMonData(mon, MON_DATA_MOVE1 + i) == MOVE_NONE)
+                break;
+        move = MOVE_CRABHAMMER;
+        pp = GetMovePP(move);
+        SetMonData(mon, MON_DATA_MOVE1 + i, &move);
+        SetMonData(mon, MON_DATA_PP1 + i, &pp);
+        break;
+    case INGAME_TRADE_HOOTHOOT:
+        SetMonData(mon, MON_DATA_IS_SHINY, &shiny);
+        break;
     }
 }
 

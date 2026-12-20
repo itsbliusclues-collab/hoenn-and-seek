@@ -45,7 +45,25 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     "follower_type": "HINT_IF_FOLLOWER_TYPE", "follower_any": "HINT_IF_FOLLOWER_ANY",
     "follower_shiny": "HINT_IF_FOLLOWER_SHINY", "time": "HINT_IF_TIME", "weather": "HINT_IF_WEATHER",
     "journal_min": "HINT_IF_JOURNAL_MIN", "in_hoenn": "HINT_IF_IN_HOENN",
+    # Dec 19 (errands): item ITEM name or [name, qty], party_type TYPE name,
+    # kanto_badges_min N, weekday SUNDAY...SATURDAY.
+    "item": "HINT_IF_ITEM", "party_type": "HINT_IF_PARTY_TYPE",
+    "kanto_badges_min": "HINT_IF_KANTO_BADGES_MIN", "weekday": "HINT_IF_WEEKDAY",
+    "party_type_kinds": "HINT_IF_PARTY_TYPE_KINDS", "party_ball": "HINT_IF_PARTY_BALL",
+    "knows_move": "HINT_IF_KNOWS_MOVE", "dolls_min": "HINT_IF_DOLLS_MIN",
+    # Hoenn errands: party_egg true (an EGG in the party).
+    "party_egg": "HINT_IF_PARTY_EGG",
+    # Hoenn errands part B: dex_caught_min N (national POKéDEX caught), base_decor_min N
+    # (decorations placed in your own SECRET BASE), party_ribbon true (a contest RIBBON).
+    "dex_caught_min": "HINT_IF_DEX_CAUGHT_MIN", "base_decor_min": "HINT_IF_BASE_DECOR_MIN",
+    "party_ribbon": "HINT_IF_PARTY_RIBBON",
+    # Johto errands part B: unown_letters_min N (different UNOWN letters in the party + PC boxes).
+    "unown_letters_min": "HINT_IF_UNOWN_LETTERS_MIN",
+    # Johto errands part C: party_hatched TYPE name, or true for any type (a party POKéMON
+    # hatched from an EGG).
+    "party_hatched": "HINT_IF_PARTY_HATCHED",
 }
+WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
 TIMES = ("morning", "day", "evening", "night")
 
@@ -88,7 +106,7 @@ def cond_c(cond):
         return "{%s, SPECIES_%s, 0}" % (kind, val)
     if key in ("flag", "not_flag", "defeated"):
         return "{%s, %s, 0}" % (kind, val)
-    if key in ("level_cap", "follower_any", "follower_shiny"):
+    if key in ("level_cap", "follower_any", "follower_shiny", "party_egg", "party_ribbon"):
         return "{%s, 0, 0}" % kind
     if key == "follower_type":
         return "{%s, TYPE_%s, 0}" % (kind, val)
@@ -100,6 +118,23 @@ def cond_c(cond):
         if val not in WEATHER_GROUPS:
             sys.exit(f"npc_hints.json: weather {val!r} is not one of {WEATHER_GROUPS}")
         return "{%s, HINT_WEATHER_%s, 0}" % (kind, val.upper())
+    if key == "item":
+        name, qty = (val, 1) if isinstance(val, str) else val
+        return "{%s, ITEM_%s, %d}" % (kind, name, qty)
+    if key == "party_hatched":
+        return "{%s, %s, 0}" % (kind, "TYPE_NONE" if val is True else "TYPE_" + val)
+    if key == "party_type":
+        return "{%s, TYPE_%s, 0}" % (kind, val)
+    if key == "party_type_kinds":
+        return "{%s, TYPE_%s, %d}" % (kind, val[0], val[1])
+    if key == "party_ball":
+        return "{%s, BALL_%s, 0}" % (kind, val)
+    if key == "knows_move":
+        return "{%s, MOVE_%s, 0}" % (kind, val)
+    if key == "weekday":
+        if val not in WEEKDAYS:
+            sys.exit(f"weekday {val!r} is not one of {WEEKDAYS}")
+        return "{%s, HOENN_%s, 0}" % (kind, val)
     if key == "in_hoenn":
         return "{%s, 0, %d}" % (kind, 1 if val else 0)
     return "{%s, 0, %d}" % (kind, val)
@@ -151,6 +186,10 @@ def main():
                 cfg["npcs"].append({"map": b["name"], "script": "%s_EventScript_Npc%d" % (b["name"], k),
                                     "lines": o["hints"], "key": "%s_Npc%d" % (b["name"], k),
                                     "building": True})
+                # An errand giver's hook runs on every talk, not only on the
+                # turns the hint toggle hands to the NPC's own script.
+                if o.get("first_call"):
+                    cfg["npcs"][-1]["first"] = o["first_call"]
     lines, rumors = cfg["lines"], cfg["rumors"]
     rumor_ids = list(rumors)
     line_ids = list(lines)
@@ -210,7 +249,7 @@ def main():
                 fh.write("\n")
             changed += 1
         ids = [line_ids.index(x) for x in npc["lines"]]
-        npc_rows.append("    { (const u8[]){%s}, %d, %s, %s }, // %s" % (", ".join(map(str, ids)) or "0", len(ids),
+        npc_rows.append("    { (const u16[]){%s}, %d, %s, %s }, // %s" % (", ".join(map(str, ids)) or "0", len(ids),
                                                                    "TRUE" if npc.get("always") else "FALSE",
                                                                    "TRUE" if npc.get("react") else "FALSE", npc["map"]))
         inc += ["@ %s" % npc["map"],
@@ -282,8 +321,6 @@ def main():
 
     open(P("src/data/hoenn_hints.h"), "w").write("\n".join(hdr) + "\n")
     open(P("data/scripts/hoenn_hints.inc"), "w").write("\n".join(inc) + "\n")
-    if len(line_ids) > 255:
-        sys.exit("npc_hints.json: %d lines; NPC line indices are u8 (255 at most)" % len(line_ids))
     print("%d NPCs, %d lines, %d rumors, %d reactions, %d forecasts; %d map.json objects swapped"
           % (len(cfg["npcs"]), len(line_ids), len(rumor_ids), len(react_rows), len(cfg["forecasts"]), changed))
 

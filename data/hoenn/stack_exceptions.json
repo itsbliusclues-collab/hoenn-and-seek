@@ -139,6 +139,11 @@
       "map": "ViridianCity_hns",
       "events": ["LOCALID_HOENN_GAUNTLET_GRUNT_M", "LOCALID_HOENN_GAUNTLET_GRUNT_F", "LOCALID_HOENN_GAUNTLET_PROTON", "LOCALID_HOENN_GAUNTLET_PETREL", "LOCALID_HOENN_GAUNTLET_ARCHER", "LOCALID_HOENN_GAUNTLET_ARIANA", "LOCALID_HOENN_GAUNTLET_ARBOK", "warp to MAP_VIRIDIAN_CITY_GYM_HNS"],
       "reason": "The gauntlet brings ROCKET out of the GYM's side door one at a time: each is added on the door and walks off before the next (hoenn_jenny_kanto.inc); their flags are set again on every load."
+    },
+    {
+      "map": "CeladonCity_hns",
+      "events": ["LOCALID_HOENN_GREEN_STRANGER", "LOCALID_HOENN_GREEN_DITTO"],
+      "reason": "GREEN's DITTO is the stranger: the reveal removes her and adds the DITTO on her tile (hoenn_green.inc), and HoennUpdateGreen sets the DITTO's flag on every load."
     }
   ]
 }

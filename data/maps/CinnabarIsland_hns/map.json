@@ -353,6 +353,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "HoennSeek_EventScript_QuizScroll1"
+    },
+    {
+      "type": "sign",
+      "x": 58,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HoennSeek_EventScript_CinnabarCoast"
     }
   ],
   "game_version": "hns",

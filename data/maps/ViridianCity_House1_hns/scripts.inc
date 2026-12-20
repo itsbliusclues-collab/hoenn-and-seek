@@ -2,7 +2,11 @@ ViridianCity_House1_hns_MapScripts::
 	.byte 0
 
 ViridianCity_House1_EventScript_Pokefan::
-	msgbox ViridianCity_House1_Text_PokefanM, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_VIRIDIAN_FISHER @ Hoenn & Seek errand
+	msgbox ViridianCity_House1_Text_PokefanM, MSGBOX_DEFAULT
+	release
 	end
 
 ViridianCity_House1_EventScript_Lass::

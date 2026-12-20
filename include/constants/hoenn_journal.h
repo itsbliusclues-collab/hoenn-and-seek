@@ -5,18 +5,22 @@
 #define GUARD_CONSTANTS_HOENN_JOURNAL_H
 
 #include "constants/hoenn_events_2_3.h" // the second block (2.3 stories)
+#include "constants/hoenn_layout.h"      // the third block (2.0's spare)
 
 #define HOENN_JOURNAL_FLAGS        HOENN_21_JOURNAL_FLAGS
 #define HOENN_JOURNAL_FLAGS_COUNT  0x80
 #define HOENN_JOURNAL_FLAGS_2      HOENN_23_JOURNAL_FLAGS // keys numbered 0x80 and up
 #define HOENN_JOURNAL_FLAGS_2_COUNT 0x80
+#define HOENN_JOURNAL_FLAGS_3      HOENN_EVENT_JOURNAL_FLAGS // keys numbered 0x100 and up
+#define HOENN_JOURNAL_FLAGS_3_COUNT 0x80
 
 #define HOENN_JOURNAL_PAGE_JOHTO  0
 #define HOENN_JOURNAL_PAGE_KANTO  1
 #define HOENN_JOURNAL_PAGE_HOENN  2
 #define HOENN_JOURNAL_PAGE_COUNT  3
 #define HOENN_JOURNAL_PAGE_TODAY  3 // 2.1-06: the TODAY page (the first tab; its id comes after the regions)
-#define HOENN_JOURNAL_ENTRIES     207 // 2.1-06b: all entries; the POKéGEAR page keeps their ids in a u8
+#define HOENN_JOURNAL_ENTRIES     208 // all entries (the POKéGEAR page's ids are u16 since Dec 19)
+#define HOENN_JOURNAL_MAX_ENTRIES 0x180 // one heard flag each: the three blocks' size
 
 #define FLAG_HOENN_HEARD_CHIKORITA_MEADOW        (HOENN_JOURNAL_FLAGS + 0x00)
 #define FLAG_HOENN_HEARD_CYNDAQUIL_TOWER         (HOENN_JOURNAL_FLAGS + 0x01)
@@ -225,5 +229,6 @@
 #define FLAG_HOENN_HEARD_DOOR_GUARD              (HOENN_JOURNAL_FLAGS_2 + 0x4E)
 #define FLAG_HOENN_HEARD_CORSOLA_REEF            (HOENN_JOURNAL_FLAGS_2 + 0x4F)
 #define FLAG_HOENN_HEARD_E4_OPEN_HOUSE           (HOENN_JOURNAL_FLAGS_2 + 0x50)
+#define FLAG_HOENN_HEARD_GREEN_G                 (HOENN_JOURNAL_FLAGS_2 + 0x23)
 
 #endif // GUARD_CONSTANTS_HOENN_JOURNAL_H

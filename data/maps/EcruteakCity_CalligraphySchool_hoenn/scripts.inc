@@ -17,7 +17,11 @@ EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc2::
 	end
 
 EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3::
-	msgbox EcruteakCity_CalligraphySchool_hoenn_Text_Npc3, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_CALLIGRAPHER
+	msgbox EcruteakCity_CalligraphySchool_hoenn_Text_Npc3, MSGBOX_DEFAULT
+	release
 	end
 
 EcruteakCity_CalligraphySchool_hoenn_Text_Npc0:

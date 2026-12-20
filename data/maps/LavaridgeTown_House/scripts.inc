@@ -2,7 +2,11 @@ LavaridgeTown_House_MapScripts::
 	.byte 0
 
 LavaridgeTown_House_EventScript_OldMan::
-	msgbox LavaridgeTown_House_Text_WifeWarmingEggInHotSprings, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_LAVARIDGE_OLDMAN @ Hoenn & Seek errand
+	msgbox LavaridgeTown_House_Text_WifeWarmingEggInHotSprings, MSGBOX_DEFAULT
+	release
 	end
 
 LavaridgeTown_House_EventScript_Zigzagoon::

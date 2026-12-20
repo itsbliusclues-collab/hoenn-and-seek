@@ -142,6 +142,13 @@ LATE_TRAINERS = [
     "TRAINER_MIGUEL_3",             # H57: the WEATHER INSTITUTE's scientist (fixed Lv 30: a show, not a test of you)
     # 2.3 stories, Hoenn line H-11
     "TRAINER_MIGUEL_4",             # H61: LESTER, the LOTTERY forger
+    # Errands, Kanto part B
+    "TRAINER_CORY_2",               # CERULEAN House 2's night burglar, GUS
+    # Errands, Johto part A
+    "TRAINER_CORY_3",               # CHERRYGROVE's old hotshot, HOLLIS (story ladder)
+    "TRAINER_CORY_4",               # GOLDENROD's coached POKéFAN, PERCY (fixed low levels)
+    # GREEN (region content plan part 6)
+    "TRAINER_CORY_5",               # GREEN at ROUTE 25's cape (top-90 ladder, like SILVER)
 ]
 
 def rd(p):

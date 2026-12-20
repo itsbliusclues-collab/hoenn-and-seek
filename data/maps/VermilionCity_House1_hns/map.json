@@ -24,21 +24,21 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VermilionCity_House1_EventScript_Fisher",
+      "script": "HoennSeek_EventScript_TradeFishingDude",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_POLIWAG",
-      "x": 4,
-      "y": 3,
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GOLDEEN",
+      "x": 3,
+      "y": 4,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "HoennSeek_EventScript_PeoplesPet",
-      "flag": "0"
+      "script": "HoennSeek_EventScript_TradedMon",
+      "flag": "FLAG_HOENN_HIDE_TRADED_MON"
     }
   ],
   "warp_events": [

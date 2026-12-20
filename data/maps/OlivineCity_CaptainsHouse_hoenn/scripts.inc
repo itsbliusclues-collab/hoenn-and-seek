@@ -8,7 +8,11 @@ OlivineCity_CaptainsHouse_hoenn_EventScript_Npc0::
 	goto HoennSeek_EventScript_OlivineCaptain
 
 OlivineCity_CaptainsHouse_hoenn_EventScript_Npc1::
-	msgbox OlivineCity_CaptainsHouse_hoenn_Text_Npc1, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_CAPTAIN_WIFE
+	msgbox OlivineCity_CaptainsHouse_hoenn_Text_Npc1, MSGBOX_DEFAULT
+	release
 	end
 
 OlivineCity_CaptainsHouse_hoenn_Text_Npc1:

@@ -2,7 +2,11 @@ BlackthornCity_House1_hns_MapScripts::
 	.byte 0
 
 BlackthornCity_House1EventScript_Granny::
-	msgbox BlackthornCity_House1_Text_Granny, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_DRAGON_GRANNY
+	msgbox BlackthornCity_House1_Text_Granny, MSGBOX_DEFAULT
+	release
 	end
 
 BlackthornCity_House1EventScript_Dratini::

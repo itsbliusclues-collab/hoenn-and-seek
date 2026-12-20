@@ -2,7 +2,11 @@ PewterCity_House2_hns_MapScripts::
 	.byte 0
 
 PewterCity_House2_EventScript_Gramps::
-	msgbox PewterCity_House2_Text_Gramps, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_PEWTER_GRAMPS @ Hoenn & Seek errand
+	msgbox PewterCity_House2_Text_Gramps, MSGBOX_DEFAULT
+	release
 	end
 
 PewterCity_House2_Text_Gramps:

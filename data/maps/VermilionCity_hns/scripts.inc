@@ -589,3 +589,15 @@ VermilionCity_Text_Samson:
 	.string "at the GIFT SHOP.\p"
 	.string "It's my ticket onto the ISLES.\p"
 	.string "Well, see-ya!$"
+
+@ Hoenn & Seek errand: the old truck by the harbor (VERMILION_TRUCK)
+VermilionCity_EventScript_OldTruck::
+	lockall
+	call HoennSeek_EventScript_Giver_TRUCK
+	msgbox VermilionCity_Text_OldTruck, MSGBOX_DEFAULT
+	releaseall
+	end
+
+VermilionCity_Text_OldTruck:
+	.string "It's an old delivery truck.\n"
+	.string "It hasn't moved in years.$"

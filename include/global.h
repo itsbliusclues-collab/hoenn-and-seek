@@ -1356,6 +1356,11 @@ struct SaveBlock1
 #endif
 #if IS_HNS
     struct MomSavingsData momSavings;
+    // Hoenn & Seek (Dec 20, plan part 5): the four later trades' nicknames and
+    // bonds (src/hoenn_trade_memory.c). In the slot's padding, which saves as
+    // zeros, so older saves read "not recorded".
+    u8 hoennTradeNames2[HOENN_TRADE_EXTRA_SLOTS][POKEMON_NAME_LENGTH];
+    u16 hoennTradeBonds2;
 #endif
     // sizeof: 0x3???
 };

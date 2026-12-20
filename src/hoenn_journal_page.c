@@ -50,7 +50,7 @@
 #define PAGE_PANGEA     (HOENN_JOURNAL_PAGE_TODAY + 1) // 2.2-11: the last tab, once the final Red is beaten
 #define IS_SEEKER_ROW(e) ((e) >= HOENN_SEEKER_ROW_MORNING && (e) <= HOENN_SEEKER_ROW_NIGHT) // Vs. Seeker part 4
 #define IS_PANGEA_ROW(e) ((e) >= HOENN_PANGEA_ROW_COND && (e) != ROW_NOTHING && !IS_SEEKER_ROW(e))
-#define ROW_NOTHING     0xFF // the empty TODAY's one row
+#define ROW_NOTHING     0xFFFF // the empty TODAY's one row
 #define CHECK_TILE_TOP  0x5000 // BG3 palette 5, tiles 0 and 1 (check.png)
 #define CHECK_TILE_NONE 0x5002 // the list's own blank fill tile
 
@@ -73,6 +73,7 @@ struct Pokenav_Journal
     u8 tab;        // index into sTabs
     u16 rowCount;
     struct PokenavListItem rows[HOENN_JOURNAL_ENTRIES]; // .item.mon.data = entry id (or ROW_NOTHING)
+    u16 ids[HOENN_JOURNAL_ENTRIES]; // BuildTabRows' scratch (here, not on the stack: 2 bytes an entry)
 };
 
 struct Pokenav_JournalGfx
@@ -240,7 +241,7 @@ void FreeJournalSubstruct1(void)
 
 static void BuildTabRows(struct Pokenav_Journal *journal)
 {
-    u8 entries[HOENN_JOURNAL_ENTRIES];
+    u16 *entries = journal->ids;
     u32 i, n;
 
     if (sTabs[journal->tab] == PAGE_PANGEA)
@@ -534,7 +535,7 @@ static void PrintTabInfo(struct Pokenav_JournalGfx *gfx)
         HoennBufferWeekdayName(); // STR_VAR_1 (TODAY is the calendar's day; night-only rows use the night's)
         PrintInfoLine(gfx->infoWindowId, gStringVar1, 1);
         {
-            u8 extra[3];
+            u16 extra[3];
             total += HoennPangeaJournalTodayRows(extra); // 2.2-37
             total += HoennVsSeekerJournalTodayRows(extra); // Vs. Seeker part 4
         }

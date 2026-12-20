@@ -333,6 +333,14 @@
       "script": "HoennSeek_EventScript_ShipPile"
     },
     {
+      "type": "sign",
+      "x": 15,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HoennSeek_EventScript_GreenNoteMoon"
+    },
+    {
       "type": "secret_base",
       "x": 10,
       "y": 7,

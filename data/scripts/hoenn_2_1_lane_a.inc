@@ -143,6 +143,7 @@ HoennSeek_EventScript_CallJournalHoenn::
 	goto HoennSeek_EventScript_CallEnd
 
 HoennSeek_EventScript_ElmJournal::
+	call HoennSeek_EventScript_Giver_ELM @ Errands, Johto A: the lunch you carried
 	call HoennSeek_EventScript_JennyMention_SENTRET_0 @ 2.3 P11: OFFICER JENNY phoned him
 	call HoennSeek_EventScript_ElmJournalDoll
 	goto NewBarkTown_Lab_EventScript_Elm

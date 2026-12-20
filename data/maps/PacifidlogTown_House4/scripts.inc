@@ -2,7 +2,11 @@ PacifidlogTown_House4_MapScripts::
 	.byte 0
 
 PacifidlogTown_House4_EventScript_LittleGirl::
-	msgbox PacifidlogTown_House4_Text_SkyPokemon, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_PACIFIDLOG_SKY_GIRL @ Hoenn & Seek errand
+	msgbox PacifidlogTown_House4_Text_SkyPokemon, MSGBOX_DEFAULT
+	release
 	end
 
 PacifidlogTown_House4_EventScript_Woman::

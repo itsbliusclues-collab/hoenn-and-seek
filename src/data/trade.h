@@ -1407,6 +1407,72 @@ static const struct InGameTrade sIngameTrades[] =
         .otGender = MALE,
         .sheen = 10,
         .requestedSpecies = SPECIES_PONYTA
+    },
+    // Hoenn & Seek (Dec 20, plan part 5). HoennTradeMemoryTuneReceived
+    // (src/hoenn_trade_memory.c) gives CORPHY its CRABHAMMER and makes NOCTY shiny.
+    [INGAME_TRADE_MAGIKARP] =
+    {
+        .nickname = _("SALESMAN"),
+        .species = SPECIES_MAGIKARP,
+        .ivs = {31, 31, 31, 31, 20, 20},
+        .abilityNum = 0,
+        .otId = 41208,
+        .conditions = {5, 5, 5, 5, 5},
+        .personality = 0x3a9c1e4f,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("CHIP"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_GOLDEEN
+    },
+    [INGAME_TRADE_CORPHISH] =
+    {
+        .nickname = _("CORPHY"),
+        .species = SPECIES_CORPHISH,
+        .ivs = {24, 31, 26, 22, 14, 20},
+        .abilityNum = 0,
+        .otId = 17352,
+        .conditions = {30, 5, 5, 5, 5},
+        .personality = 0x71d20b5e,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("ELMER"),
+        .otGender = MALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_LOTAD
+    },
+    [INGAME_TRADE_LUVDISC] =
+    {
+        .nickname = _("SWEETIE"),
+        .species = SPECIES_LUVDISC,
+        .ivs = {22, 12, 20, 31, 24, 26},
+        .abilityNum = 0,
+        .otId = 50613,
+        .conditions = {5, 30, 5, 5, 5},
+        .personality = 0x2c4e8a14,
+        .heldItem = ITEM_HEART_SCALE,
+        .mailNum = 255,
+        .otName = _("MARIN"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_WAILMER
+    },
+    [INGAME_TRADE_HOOTHOOT] =
+    {
+        .nickname = _("NOCTY"),
+        .species = SPECIES_HOOTHOOT,
+        .ivs = {26, 10, 22, 24, 31, 28},
+        .abilityNum = 0,
+        .otId = 8820,
+        .conditions = {5, 5, 30, 5, 5},
+        .personality = 0x58b31f34,
+        .heldItem = ITEM_NONE,
+        .mailNum = 255,
+        .otName = _("SUSIE"),
+        .otGender = FEMALE,
+        .sheen = 10,
+        .requestedSpecies = SPECIES_SPEAROW
     }
 };
 

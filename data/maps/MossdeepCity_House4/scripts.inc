@@ -17,6 +17,7 @@ MossdeepCity_House4_EventScript_CanBattleAtSecretBases::
 MossdeepCity_House4_EventScript_NinjaBoy::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_MOSSDEEP_BASE_FAN @ Hoenn & Seek errand
 	special CheckPlayerHasSecretBase
 	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_House4_EventScript_NoSecretBase
 	special GetSecretBaseNearbyMapName

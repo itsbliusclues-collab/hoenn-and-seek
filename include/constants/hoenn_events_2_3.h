@@ -424,6 +424,8 @@
 // split the spares: flags 0x2980-0x29BF Kanto, 0x29C0-0x29FF Hoenn; vars
 // 0x7168-0x716F Kanto, 0x7170-0x717F Hoenn.)
 #define HOENN_23_HOENN_FLAGS_SPARE    (HOENN_23_FLAGS_SPARE + 0x40) // 0x29C0, 64
+// (Dec 19: the Hoenn stories never used it, so it is the Johto errands' block, with
+// HOENN_23_HOENN_DAILY/WEEKLY + 0x20..0x27: gen_hoenn_errands.py's FLAG_RANGES.)
 
 // ==== Shared 2.3 flags (HOENN_23_FLAGS_SPARE + 0x00..0x3F) ===============
 // SILVER at VERMILION's port (Dec 13, Bryan: a rival scene near the start of
@@ -864,6 +866,20 @@
 #define FLAG_HOENN_SEEKER_GIVEN         (HOENN_23_FLAGS_SPARE + 0x06) // they gave you the VS. SEEKER
 #define FLAG_HOENN_CALL_SEEKER_NAME     (HOENN_23_FLAGS_SPARE + 0x07) // their call at 10 rematch wins (HOENN_CALL_SEEKER_NAME)
 #define FLAG_HOENN_CALL_SEEKER_HOENN    (HOENN_23_FLAGS_SPARE + 0x08) // BRENDAN's call once you're in HOENN with it (HOENN_CALL_SEEKER_HOENN)
+// GREEN, one step ahead (region content plan part 6, Dec 20): src/hoenn_green.c,
+// data/scripts/hoenn_green.inc. Part A: her three notes, the CELADON stranger
+// (DITTO), the cape battle.
+#define FLAG_HOENN_GREEN_NOTE_MOON      (HOENN_23_FLAGS_SPARE + 0x09) // read her note by MT. MOON's CLEFAIRY dance
+#define FLAG_HOENN_GREEN_NOTE_SAFARI    (HOENN_23_FLAGS_SPARE + 0x0A) // ... by the SAFARI BEACH's DRATINI pool
+#define FLAG_HOENN_GREEN_NOTE_CAPE      (HOENN_23_FLAGS_SPARE + 0x0B) // ... on ROUTE 25's cape
+#define FLAG_HOENN_GREEN_TIP            (HOENN_23_FLAGS_SPARE + 0x0C) // the CELADON stranger gave her tip
+#define FLAG_HOENN_GREEN_TIP_CHECKED    (HOENN_23_FLAGS_SPARE + 0x0D) // you looked behind the POKeMON CENTER: nothing
+#define FLAG_HOENN_GREEN_DITTO_SEEN     (HOENN_23_FLAGS_SPARE + 0x0E) // the stranger turned into DITTO and hopped off
+#define FLAG_HOENN_GREEN_FOUGHT         (HOENN_23_FLAGS_SPARE + 0x0F) // her cape battle has started once
+#define FLAG_HOENN_GREEN_MET            (HOENN_23_FLAGS_SPARE + 0x10) // she told you who she is
+#define FLAG_HOENN_HIDE_GREEN_STRANGER  (HOENN_23_FLAGS_SPARE + 0x11) // CELADON's stranger (set on every load unless due)
+#define FLAG_HOENN_HIDE_GREEN_CAPE      (HOENN_23_FLAGS_SPARE + 0x12) // GREEN on ROUTE 25 (set on every load unless due)
+#define FLAG_HOENN_HIDE_GREEN_DITTO     (HOENN_23_FLAGS_SPARE + 0x13) // the DITTO the stranger turns into (only during the scene)
 #define VAR_HOENN_VS_SEEKER_WINS        (HOENN_23_VARS_SPARE + 0x07)  // rematches won (the last shared/Kanto spare var)
 // "Beaten in a rematch at least once", a bit per regular rematch slot (REMATCH_*,
 // 0-75; slots never move). Five vars from the END of the Hoenn stories' spare
@@ -900,7 +916,24 @@
 #define HOENN_TRADE_SLOT_MEOWTH    12 // BATTLE FRONTIER lounge: SKITTY
 #define HOENN_TRADE_SLOT_KENYA     13 // ROUTE 31's sleepy man: the SPEAROW you delivered
 #define HOENN_TRADE_SLOT_SHUCKIE   14 // CIANWOOD, KIRK: the SHUCKLE you gave back
-#define HOENN_TRADE_SLOTS          15
-#define HOENN_TRADE_NAMED_SLOTS    13
+// Plan part 5 trades (Dec 20): named too, in SaveBlock1's tail (hoennTradeNames2).
+#define HOENN_TRADE_SLOT_MAGIKARP  15 // VERMILION, the FISHING DUDE: GOLDEEN
+#define HOENN_TRADE_SLOT_CORPHISH  16 // RUSTBORO House 3, the old man: LOTAD
+#define HOENN_TRADE_SLOT_LUVDISC   17 // SOOTOPOLIS House 4: WAILMER
+#define HOENN_TRADE_SLOT_HOOTHOOT  18 // VIOLET House 2, the food-name LASS: SPEAROW
+#define HOENN_TRADE_SLOTS          19
+#define HOENN_TRADE_NAMED_SLOTS    13 // slots 0-12 (the first block of names)
+#define HOENN_TRADE_EXTRA_FIRST    15 // slots 15-18 (the second block)
+#define HOENN_TRADE_EXTRA_SLOTS    4
+
+// Their done flags: the top of the Kanto stories block (the errand generator
+// stops at +0xFB). Each trade can be made once.
+#define FLAG_HOENN_TRADE_MAGIKARP_DONE  (HOENN_23_KANTO_FLAGS + 0xFC)
+#define FLAG_HOENN_TRADE_CORPHISH_DONE  (HOENN_23_KANTO_FLAGS + 0xFD)
+#define FLAG_HOENN_TRADE_LUVDISC_DONE   (HOENN_23_KANTO_FLAGS + 0xFE)
+#define FLAG_HOENN_TRADE_HOOTHOOT_DONE  (HOENN_23_KANTO_FLAGS + 0xFF)
+
+// Errands (Dec 19, region content plan): generated flag names and ids.
+#include "constants/hoenn_errands.h"
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

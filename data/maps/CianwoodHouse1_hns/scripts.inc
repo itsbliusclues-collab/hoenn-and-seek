@@ -4,6 +4,7 @@ CianwoodHouse1_hns_MapScripts::
 CianwoodHouse1_EventScript_Hermit::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_CIANWOOD_GRANNY
 	msgbox CianwoodCity_Text_OldManIntro, MSGBOX_DEFAULT
 	@ Hoenn & Seek: either bell gets its reaction, whichever path you're on
 	@ (the TIN TOWER sage gives the CLEAR BELL on LUGIA's path too, part 35b).

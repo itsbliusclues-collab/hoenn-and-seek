@@ -1,0 +1,781 @@
+{
+ "_comment": "Locked errand flag numbers (gen_hoenn_errands.py): name -> [region:kind, offset into that region's flag list]. Never edit or reuse an entry.",
+ "flags": {
+  "FLAG_HOENN_DAILY_ERRAND_CHERRYGROVE_HOTSHOT": [
+   "johto:daily",
+   2
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH": [
+   "johto:daily",
+   1
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH_PACK": [
+   "johto:daily",
+   0
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_GOLDENROD_COACH": [
+   "johto:daily",
+   3
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_GOLDENROD_MILTANK": [
+   "johto:daily",
+   4
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_LAVARIDGE_EGG": [
+   "hoenn:daily",
+   1
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_MIMEY_SWEEP": [
+   "kanto:daily",
+   0
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX": [
+   "kanto:daily",
+   2
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_OLDALE_ZIGZAGOON": [
+   "hoenn:daily",
+   0
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_ROOF_RESTOCK": [
+   "kanto:daily",
+   4
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_STOCK_CLERK": [
+   "kanto:daily",
+   3
+  ],
+  "FLAG_HOENN_DAILY_ERRAND_VERMILION_TRUCK": [
+   "kanto:daily",
+   1
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_2_DONE": [
+   "kanto:flag",
+   16
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_4_DONE": [
+   "kanto:flag",
+   17
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_6_DONE": [
+   "kanto:flag",
+   18
+  ],
+  "FLAG_HOENN_ERRAND_BADGE_FAN_8_DONE": [
+   "kanto:flag",
+   19
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_ENTEI_DONE": [
+   "johto:flag",
+   17
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_RAIKOU_ASKED": [
+   "johto:flag",
+   16
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_RAIKOU_DONE": [
+   "johto:flag",
+   15
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_SUICUNE_DONE": [
+   "johto:flag",
+   18
+  ],
+  "FLAG_HOENN_ERRAND_BIKE_PIKACHU_ASKED": [
+   "kanto:flag",
+   15
+  ],
+  "FLAG_HOENN_ERRAND_BIKE_PIKACHU_DONE": [
+   "kanto:flag",
+   14
+  ],
+  "FLAG_HOENN_ERRAND_BIRDS_ALL_DONE": [
+   "johto:flag",
+   35
+  ],
+  "FLAG_HOENN_ERRAND_BIRDS_ONE_ASKED": [
+   "johto:flag",
+   34
+  ],
+  "FLAG_HOENN_ERRAND_BIRDS_ONE_DONE": [
+   "johto:flag",
+   33
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_36_DONE": [
+   "johto:flag",
+   29
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_37_DONE": [
+   "johto:flag",
+   30
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_38_EAST_DONE": [
+   "johto:flag",
+   31
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_38_WEST_DONE": [
+   "johto:flag",
+   32
+  ],
+  "FLAG_HOENN_ERRAND_BREEDER_HATCHED_ASKED": [
+   "johto:flag",
+   44
+  ],
+  "FLAG_HOENN_ERRAND_BREEDER_HATCHED_DONE": [
+   "johto:flag",
+   43
+  ],
+  "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_ASKED": [
+   "kanto:flag",
+   63
+  ],
+  "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_DONE": [
+   "kanto:flag",
+   62
+  ],
+  "FLAG_HOENN_ERRAND_BUG_CLUB_WEEKLY_DONE": [
+   "kanto:flag",
+   64
+  ],
+  "FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_ASKED": [
+   "johto:flag",
+   37
+  ],
+  "FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_DONE": [
+   "johto:flag",
+   36
+  ],
+  "FLAG_HOENN_ERRAND_CELADON_MEOWTH_ASKED": [
+   "kanto:flag",
+   40
+  ],
+  "FLAG_HOENN_ERRAND_CELADON_MEOWTH_DONE": [
+   "kanto:flag",
+   39
+  ],
+  "FLAG_HOENN_ERRAND_CERULEAN_BURGLAR_DONE": [
+   "kanto:flag",
+   24
+  ],
+  "FLAG_HOENN_ERRAND_CERULEAN_BURGLAR_HIDE": [
+   "kanto:flag",
+   25
+  ],
+  "FLAG_HOENN_ERRAND_CERULEAN_LOOT_ASKED": [
+   "kanto:flag",
+   23
+  ],
+  "FLAG_HOENN_ERRAND_CERULEAN_LOOT_DONE": [
+   "kanto:flag",
+   22
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_ASKED": [
+   "johto:flag",
+   6
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_DONE": [
+   "johto:flag",
+   5
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_ASKED": [
+   "johto:flag",
+   8
+  ],
+  "FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_DONE": [
+   "johto:flag",
+   7
+  ],
+  "FLAG_HOENN_ERRAND_CINNABAR_GLITCH_DONE": [
+   "kanto:flag",
+   59
+  ],
+  "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_ASKED": [
+   "kanto:flag",
+   5
+  ],
+  "FLAG_HOENN_ERRAND_COFFEE_GRAMPS_DONE": [
+   "kanto:flag",
+   4
+  ],
+  "FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_ASKED": [
+   "hoenn:flag",
+   17
+  ],
+  "FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_DONE": [
+   "hoenn:flag",
+   16
+  ],
+  "FLAG_HOENN_ERRAND_DEWFORD_GUARDIANS_DONE": [
+   "hoenn:flag",
+   18
+  ],
+  "FLAG_HOENN_ERRAND_DOLLS_10_ASKED": [
+   "kanto:flag",
+   51
+  ],
+  "FLAG_HOENN_ERRAND_DOLLS_10_DONE": [
+   "kanto:flag",
+   50
+  ],
+  "FLAG_HOENN_ERRAND_DOLLS_25_DONE": [
+   "kanto:flag",
+   52
+  ],
+  "FLAG_HOENN_ERRAND_DRAGON_HATCHED_ASKED": [
+   "johto:flag",
+   42
+  ],
+  "FLAG_HOENN_ERRAND_DRAGON_HATCHED_DONE": [
+   "johto:flag",
+   41
+  ],
+  "FLAG_HOENN_ERRAND_EATATHON_ASKED": [
+   "kanto:flag",
+   44
+  ],
+  "FLAG_HOENN_ERRAND_EATATHON_DONE": [
+   "kanto:flag",
+   43
+  ],
+  "FLAG_HOENN_ERRAND_ELM_LUNCH_DONE": [
+   "johto:flag",
+   2
+  ],
+  "FLAG_HOENN_ERRAND_ELM_LUNCH_PACK_ASKED": [
+   "johto:flag",
+   1
+  ],
+  "FLAG_HOENN_ERRAND_ELM_LUNCH_PACK_DONE": [
+   "johto:flag",
+   0
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_100_ASKED": [
+   "hoenn:flag",
+   24
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_100_DONE": [
+   "hoenn:flag",
+   23
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_200_DONE": [
+   "hoenn:flag",
+   25
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_300_DONE": [
+   "hoenn:flag",
+   26
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_DEX_400_DONE": [
+   "hoenn:flag",
+   27
+  ],
+  "FLAG_HOENN_ERRAND_FORTREE_REPLY_DONE": [
+   "hoenn:flag",
+   31
+  ],
+  "FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_ASKED": [
+   "kanto:flag",
+   58
+  ],
+  "FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_DONE": [
+   "kanto:flag",
+   57
+  ],
+  "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_DONE": [
+   "kanto:flag",
+   41
+  ],
+  "FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE": [
+   "kanto:flag",
+   42
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_ASKED": [
+   "johto:flag",
+   10
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_DONE": [
+   "johto:flag",
+   9
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP1": [
+   "johto:flag",
+   11
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP2": [
+   "johto:flag",
+   12
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_MILTANK_ASKED": [
+   "johto:flag",
+   14
+  ],
+  "FLAG_HOENN_ERRAND_GOLDENROD_MILTANK_DONE": [
+   "johto:flag",
+   13
+  ],
+  "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_DONE": [
+   "hoenn:flag",
+   38
+  ],
+  "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_HIDE": [
+   "hoenn:flag",
+   39
+  ],
+  "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED": [
+   "kanto:flag",
+   0
+  ],
+  "FLAG_HOENN_ERRAND_HERBALIST_MINT_DONE": [
+   "kanto:flag",
+   1
+  ],
+  "FLAG_HOENN_ERRAND_LAVARIDGE_EGG_ASKED": [
+   "hoenn:flag",
+   20
+  ],
+  "FLAG_HOENN_ERRAND_LAVARIDGE_EGG_DONE": [
+   "hoenn:flag",
+   19
+  ],
+  "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_ASKED": [
+   "kanto:flag",
+   34
+  ],
+  "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_DONE": [
+   "kanto:flag",
+   33
+  ],
+  "FLAG_HOENN_ERRAND_LETTER_GRANDSON_DONE": [
+   "johto:flag",
+   40
+  ],
+  "FLAG_HOENN_ERRAND_LETTER_PACK_ASKED": [
+   "johto:flag",
+   39
+  ],
+  "FLAG_HOENN_ERRAND_LETTER_PACK_DONE": [
+   "johto:flag",
+   38
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_ASKED": [
+   "hoenn:flag",
+   43
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_DONE": [
+   "hoenn:flag",
+   42
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_ASKED": [
+   "hoenn:flag",
+   37
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_DONE": [
+   "hoenn:flag",
+   36
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_SCARVES_ASKED": [
+   "hoenn:flag",
+   41
+  ],
+  "FLAG_HOENN_ERRAND_LILYCOVE_SCARVES_DONE": [
+   "hoenn:flag",
+   40
+  ],
+  "FLAG_HOENN_ERRAND_LOG_131_EAST_DONE": [
+   "hoenn:flag",
+   44
+  ],
+  "FLAG_HOENN_ERRAND_LOG_131_WEST_DONE": [
+   "hoenn:flag",
+   45
+  ],
+  "FLAG_HOENN_ERRAND_LOG_132_EAST_DONE": [
+   "hoenn:flag",
+   46
+  ],
+  "FLAG_HOENN_ERRAND_LOG_132_WEST_DONE": [
+   "hoenn:flag",
+   47
+  ],
+  "FLAG_HOENN_ERRAND_MIMEY_SWEEP_DONE": [
+   "kanto:flag",
+   3
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_12_DONE": [
+   "hoenn:flag",
+   35
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_ASKED": [
+   "hoenn:flag",
+   33
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_DONE": [
+   "hoenn:flag",
+   32
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_BASE_8_DONE": [
+   "hoenn:flag",
+   34
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_ASKED": [
+   "hoenn:flag",
+   30
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_DONE": [
+   "hoenn:flag",
+   29
+  ],
+  "FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_PAY_DONE": [
+   "hoenn:flag",
+   28
+  ],
+  "FLAG_HOENN_ERRAND_MUSIC_BOX_DONE": [
+   "kanto:flag",
+   36
+  ],
+  "FLAG_HOENN_ERRAND_MUSIC_BOX_STEP1": [
+   "kanto:flag",
+   37
+  ],
+  "FLAG_HOENN_ERRAND_MUSIC_BOX_STEP2": [
+   "kanto:flag",
+   38
+  ],
+  "FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_ASKED": [
+   "hoenn:flag",
+   1
+  ],
+  "FLAG_HOENN_ERRAND_OLDALE_ZIGZAGOON_DONE": [
+   "hoenn:flag",
+   0
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_ASKED": [
+   "hoenn:flag",
+   49
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_DONE": [
+   "hoenn:flag",
+   48
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_ASKED": [
+   "hoenn:flag",
+   51
+  ],
+  "FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_DONE": [
+   "hoenn:flag",
+   50
+  ],
+  "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_ASKED": [
+   "kanto:flag",
+   46
+  ],
+  "FLAG_HOENN_ERRAND_PERFUMER_GLOOM_DONE": [
+   "kanto:flag",
+   45
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPES_ASKED": [
+   "hoenn:flag",
+   10
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPES_DONE": [
+   "hoenn:flag",
+   9
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_ELECTRIC_DONE": [
+   "hoenn:flag",
+   5
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIGHTING_DONE": [
+   "hoenn:flag",
+   7
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIRE_DONE": [
+   "hoenn:flag",
+   2
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_GRASS_DONE": [
+   "hoenn:flag",
+   4
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_ICE_DONE": [
+   "hoenn:flag",
+   6
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_POISON_DONE": [
+   "hoenn:flag",
+   8
+  ],
+  "FLAG_HOENN_ERRAND_PETALBURG_TYPE_WATER_DONE": [
+   "hoenn:flag",
+   3
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KIDS_ASKED": [
+   "kanto:flag",
+   9
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KIDS_DONE": [
+   "kanto:flag",
+   8
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_GYM_DONE": [
+   "kanto:flag",
+   11
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_MART_DONE": [
+   "kanto:flag",
+   12
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_MUSEUM_DONE": [
+   "kanto:flag",
+   10
+  ],
+  "FLAG_HOENN_ERRAND_PEWTER_KID_ROUTE3_DONE": [
+   "kanto:flag",
+   13
+  ],
+  "FLAG_HOENN_ERRAND_PICHU_FAN_ASKED": [
+   "johto:flag",
+   4
+  ],
+  "FLAG_HOENN_ERRAND_PICHU_FAN_DONE": [
+   "johto:flag",
+   3
+  ],
+  "FLAG_HOENN_ERRAND_RED_MOM_PIKACHU_DONE": [
+   "kanto:flag",
+   2
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_120_DONE": [
+   "kanto:flag",
+   56
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_40_ASKED": [
+   "kanto:flag",
+   54
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_40_DONE": [
+   "kanto:flag",
+   53
+  ],
+  "FLAG_HOENN_ERRAND_REPORTER_80_DONE": [
+   "kanto:flag",
+   55
+  ],
+  "FLAG_HOENN_ERRAND_ROOF_RESTOCK_DONE": [
+   "kanto:flag",
+   49
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_ASKED": [
+   "hoenn:flag",
+   55
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_DONE": [
+   "hoenn:flag",
+   54
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE119_WINGULL_DONE": [
+   "hoenn:flag",
+   56
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE16_FLY_ASKED": [
+   "kanto:flag",
+   61
+  ],
+  "FLAG_HOENN_ERRAND_ROUTE16_FLY_DONE": [
+   "kanto:flag",
+   60
+  ],
+  "FLAG_HOENN_ERRAND_SCHOOL_LAUGH_DONE": [
+   "kanto:flag",
+   35
+  ],
+  "FLAG_HOENN_ERRAND_SEA_MAP_ASKED": [
+   "hoenn:flag",
+   15
+  ],
+  "FLAG_HOENN_ERRAND_SEA_MAP_DONE": [
+   "hoenn:flag",
+   14
+  ],
+  "FLAG_HOENN_ERRAND_SEA_ROCK_105_DONE": [
+   "hoenn:flag",
+   11
+  ],
+  "FLAG_HOENN_ERRAND_SEA_ROCK_108_DONE": [
+   "hoenn:flag",
+   12
+  ],
+  "FLAG_HOENN_ERRAND_SEA_ROCK_109_DONE": [
+   "hoenn:flag",
+   13
+  ],
+  "FLAG_HOENN_ERRAND_SOOTOPOLIS_DANCE_ASKED": [
+   "hoenn:flag",
+   53
+  ],
+  "FLAG_HOENN_ERRAND_SOOTOPOLIS_DANCE_DONE": [
+   "hoenn:flag",
+   52
+  ],
+  "FLAG_HOENN_ERRAND_STOCK_CLERK_ASKED": [
+   "kanto:flag",
+   48
+  ],
+  "FLAG_HOENN_ERRAND_STOCK_CLERK_DONE": [
+   "kanto:flag",
+   47
+  ],
+  "FLAG_HOENN_ERRAND_SWIM_BALLET_ASKED": [
+   "kanto:flag",
+   21
+  ],
+  "FLAG_HOENN_ERRAND_SWIM_BALLET_DONE": [
+   "kanto:flag",
+   20
+  ],
+  "FLAG_HOENN_ERRAND_TEA_GUARD_DONE": [
+   "johto:flag",
+   22
+  ],
+  "FLAG_HOENN_ERRAND_TEA_PACK_DONE": [
+   "johto:flag",
+   21
+  ],
+  "FLAG_HOENN_ERRAND_TIN_BELLS_ASKED": [
+   "johto:flag",
+   20
+  ],
+  "FLAG_HOENN_ERRAND_TIN_BELLS_DONE": [
+   "johto:flag",
+   19
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_14_DONE": [
+   "johto:flag",
+   25
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_26_DONE": [
+   "johto:flag",
+   26
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_5_ASKED": [
+   "johto:flag",
+   24
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_5_DONE": [
+   "johto:flag",
+   23
+  ],
+  "FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_ASKED": [
+   "hoenn:flag",
+   22
+  ],
+  "FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_DONE": [
+   "hoenn:flag",
+   21
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_KID_ASKED": [
+   "kanto:flag",
+   27
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_KID_DONE": [
+   "kanto:flag",
+   26
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_PIKACHU_ASKED": [
+   "kanto:flag",
+   32
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_PIKACHU_DONE": [
+   "kanto:flag",
+   31
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_TRUCK_DONE": [
+   "kanto:flag",
+   28
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP1": [
+   "kanto:flag",
+   29
+  ],
+  "FLAG_HOENN_ERRAND_VERMILION_TRUCK_STEP2": [
+   "kanto:flag",
+   30
+  ],
+  "FLAG_HOENN_ERRAND_VIRIDIAN_FISHER_ASKED": [
+   "kanto:flag",
+   7
+  ],
+  "FLAG_HOENN_ERRAND_VIRIDIAN_FISHER_DONE": [
+   "kanto:flag",
+   6
+  ],
+  "FLAG_HOENN_ERRAND_WOODSMAN_ASKED": [
+   "johto:flag",
+   28
+  ],
+  "FLAG_HOENN_ERRAND_WOODSMAN_DONE": [
+   "johto:flag",
+   27
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_BUG_CLUB_WEEKLY": [
+   "kanto:weekly",
+   4
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_CINNABAR_GLITCH": [
+   "kanto:weekly",
+   3
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_EATATHON": [
+   "kanto:weekly",
+   2
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_FORTREE_REPLY": [
+   "hoenn:weekly",
+   2
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_HERBALIST_MINT": [
+   "kanto:weekly",
+   0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LETTER_GRANDSON": [
+   "johto:weekly",
+   2
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LETTER_PACK": [
+   "johto:weekly",
+   1
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_DEEP_SEA": [
+   "hoenn:weekly",
+   4
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_SCARVES": [
+   "hoenn:weekly",
+   3
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER": [
+   "hoenn:weekly",
+   1
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER_PAY": [
+   "hoenn:weekly",
+   0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_ROUTE119_WINGULL": [
+   "hoenn:weekly",
+   6
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_SOOTOPOLIS_DANCE": [
+   "hoenn:weekly",
+   5
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_TIN_BELLS": [
+   "johto:weekly",
+   0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_VIRIDIAN_FISHER": [
+   "kanto:weekly",
+   1
+  ]
+ }
+}

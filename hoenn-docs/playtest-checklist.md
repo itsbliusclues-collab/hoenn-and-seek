@@ -1609,3 +1609,102 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] JOHTO leaders name their weekend spot before you reach KANTO, then their KANTO-era sighting once you've arrived.
 - [ ] BLAINE at the SEAFOAM GYM says he goes home to CINNABAR once BLUE loses.
 - [ ] HOENN leaders (before WALLACE) name their weekend spot after their after-battle line.
+## Journal room (Dec 19)
+- [ ] Old save: the journal opens with the same rows heard and found as before this build (no row turns heard by itself), on every tab.
+- [ ] With PANGEA unlocked: its tab and TODAY's two PANGEA rows (by night, today's shiny) look and tick as before.
+## Errands, part 1: the engine (Dec 19; `region-content-plan.md`)
+Tested in the emulator: the herbalist's intro, backing out of the MINT menu (no MINT, week not used, her daily herb follows), ADAMANT given, nothing more that week, SERIOUS the next week. Still to try on real play:
+- [ ] VIRIDIAN herbalist (the house east of the GYM): talk to her on a real save; the intro, then the MINT menu. Pick a MINT; it should land in the ITEMS pocket and work on a Pokémon.
+- [ ] Talk again the same week: only her daily herb. After SUNDAY the MINT is offered again.
+- [ ] The VIRIDIAN POKéMON CENTER bug catcher mentions her MINTS before you've met her; her granddaughter mentions the drying leaves afterwards.
+
+## Errands, Kanto part A: PALLET to CERULEAN (Dec 19; `region-content-plan.md`)
+Tested in the emulator: every errand start to finish (asks, waits without the need, rewards, nothing twice, the PEWTER kids walking off, the BADGE fan one reward a talk). Still to try on real play:
+- [ ] PALLET: RED's MOM with a PIKACHU in the party (LIGHT BALL); the MR. MIME next door gives one BERRY a day.
+- [ ] VIRIDIAN: the old man outside asks for a drink; give him FRESH WATER, SODA POP, LEMONADE or MOOMOO MILK from a real BAG (3 ULTRA BALLS). House 1's fisher with a VIRIDIAN FOREST Pokémon along, once a week.
+- [ ] PEWTER: House 2's grandpa, then find the four kids (MUSEUM 1F, the GYM, the MART, ROUTE 3); each fades out after their line; back to grandpa for the HARD STONE.
+- [ ] CERULEAN: the bike shop owner and a PIKACHU (PIKA CUSHION shows in your PC's decorations); House 1's BADGE fan at 2, 4, 6 and 8 Kanto BADGES, one item a talk; the swim coach with a SEEL, DEWGONG or LAPRAS.
+- [ ] The hint lines: PALLET's woman, VIRIDIAN's youngster, PEWTER's bug catcher and CERULEAN's boy mention these until each is done.
+
+## Errands, Kanto part B: CERULEAN to LAVENDER (Dec 19; `region-content-plan.md`)
+Tested in the emulator: every errand start to finish (the burglar only at night, his battle and escape, three truck days with the DITTO, the PIKACHU follower, the HAUNTER laugh, three music-box nights). Still to try on real play:
+- [ ] CERULEAN: House 2's guru by day, then come back at night and beat GUS; his escape walk looks right; the guru's NUGGET and STAR PIECE.
+- [ ] VERMILION: the kid, then the truck by the harbor with a STRENGTH Pokémon on three different days; the DITTO battle; the kid's QUICK POWDER. House 3's gentleman with a PIKACHU following you (not just in the party).
+- [ ] LAVENDER: House 2's channeler, then the SAFFRON PSYCHIC SCHOOL 2F teacher with a HAUNTER or GENGAR, then back for the SPELL TAG. House 3's music box on three nights (one try a night, even past midnight).
+- [ ] The five hint lines mention these until each is done.
+
+## Errands, Kanto part C: CELADON to ROUTE 16 (Dec 19; `region-content-plan.md`)
+Tested in the emulator: all 16 errands start to finish (26 checks, `errands_kanto_c_run.py`). Still to try on real play:
+- [ ] CELADON: the apartment manager, then the GAME CORNER at night (the MEOWTH by the slots, the juggler gone), back for the LUCK INCENSE. By day the juggler is back.
+- [ ] The eat-a-thon with a SNORLAX or MUNCHLAX on two different weeks (LEFTOVERS, then berries).
+- [ ] The perfumer with a GLOOM; the stock clerk's crate to the ROOF worker and back, then "full for today".
+- [ ] SAFFRON's doll collector at 10 and 25 dolls you really own (bought and gifted); the PORYGON DOLL looks right on a desk or mat.
+- [ ] The reporter at 40 journal finds (later 80 and 120).
+- [ ] FUCHSIA: a Pokémon you caught in the SAFARI ZONE in your party, then the granddaughter.
+- [ ] CINNABAR's east coast (58,22) after the VIRIDIAN old man's coffee tale: the glitch battle, its name, the STAR PIECE, once a week.
+- [ ] ROUTE 16's SUPER NERD with a FLY user; the BUG CLUB with three different BUG species, then a weekly meeting.
+- [ ] The ten new hint lines mention these until each is done.
+
+## Errands, Hoenn part A: OLDALE to VERDANTURF (Dec 19; `region-content-plan.md`)
+Tested in the emulator: all 17 errands start to finish (31 checks, `errands_hoenn_a_run.py`). Still to try on real play:
+- [ ] OLDALE House 2 after OFFICER JENNY's ZIGZAGOON case: one present a day, on two different days.
+- [ ] PETALBURG House 2 on each weekday with a POKéMON of that day's type (a FIRE type on SUNDAY…), then the COVERT CLOAK after all seven.
+- [ ] Surf to the three marked sea rocks (ROUTES 105, 108, 109) after the PETALBURG traveler asks, and read each from the water; then back to him.
+- [ ] DEWFORD House 1 after opening the SEALED CHAMBER's doors, and again after all three guardians' rooms (REGIROCK DOLL on a desk or mat).
+- [ ] LAVARIDGE: an EGG warmed in the springs hatches within a few steps; only once a day.
+- [ ] VERDANTURF with a GARDEVOIR (or GALLADE) in the party.
+- [ ] The six new hint lines mention these until each is done.
+
+## Errands, Hoenn part B: FORTREE to SOOTOPOLIS and ROUTE 119 (Dec 19; `region-content-plan.md`)
+Tested in the emulator: all 23 errands start to finish (`errands_hoenn_b_run.py`, every check passes). Still to try on real play:
+- [ ] FORTREE House 3 at 100, 200, 300 and 400 species caught.
+- [ ] Carry MOSSDEEP House 2's letter to FORTREE House 5 and his answer back; again the next week.
+- [ ] MOSSDEEP House 4 with 4, 8 and 12 decorations out in your own base (the prizes go to the decoration PC).
+- [ ] LILYCOVE: the magician asks, then the KIRLIA on the HARBOR goes home when you talk to it; back to the magician.
+- [ ] LILYCOVE House 3 with a contest RIBBON winner, and House 4 with CLAMPERL, HUNTAIL, GOREBYSS, RELICANTH or LANTURN; each once a week.
+- [ ] Surf to PACIFIDLOG's four logs on ROUTES 131 and 132 after the rafter asks, read each from the water, then back to him.
+- [ ] PACIFIDLOG House 4 with SALAMENCE, ALTARIA, FLYGON or DRAGONITE.
+- [ ] SOOTOPOLIS House 3 after JUAN's BADGE: the dance raises the lead's friendship, once a week.
+- [ ] ROUTE 119's house with a PELIPPER, then a WINGULL find each week.
+- [ ] The ten new hint lines mention these until each is done.
+
+## Errands, Johto part A: NEW BARK to GOLDENROD (Dec 20; `region-content-plan.md`)
+Tested in the emulator: all 7 errands start to finish (`errands_johto_a_run.py`, every check passes). Still to try on real play:
+- [ ] After the first BADGE, ELM's wife packs his lunch; carry it to the lab (EVERSTONE), then again on later days (a BERRY each).
+- [ ] NEW BARK House 1's girl with a PICHU in the party (PICHU DOLL to the decoration PC).
+- [ ] CHERRYGROVE House 1's angler with a WATER POKéMON.
+- [ ] As JOHTO CHAMPION, battle HOLLIS in CHERRYGROVE House 2 (his levels should feel like a real fight); once a day.
+- [ ] After the second BADGE, three days of battles with PERCY in GOLDENROD House 3 for the LUCKY EGG.
+- [ ] GOLDENROD House 2's MOOMOO MILK after WHITNEY, once a day.
+- [ ] The five new hint lines mention these until each is done.
+
+## Errands, Johto part B: ECRUTEAK (Dec 20; `region-content-plan.md`)
+Tested in the emulator: all 14 errands start to finish (`errands_johto_b_run.py`, every check passes). Still to try on real play:
+- [ ] ECRUTEAK House 1's old man with RAIKOU, ENTEI and SUICUNE caught over a real game (each gives its item and a STAR PIECE).
+- [ ] After the fourth BADGE, the BELL sage's weekly bell polish: SACRED ASH the first week, BERRIES after; once a week.
+- [ ] As JOHTO CHAMPION, the TEA HOUSE granny's TEA, then SAFFRON's ROUTE 5 gate guard (LEFTOVERS).
+- [ ] The calligraphy sage at 5, 14 and 26 UNOWN letters caught for real (boxes count).
+- [ ] The woodsman's branches: ROUTE 36 (34–35,14), ROUTE 37 (10–11,16), ROUTE 38 (40–41,10) and (5,23) are easy to find and reachable on foot; CUT clears each.
+- [ ] The five new hint lines mention these until each is done; ROUTE 6's BUG CLUB now speaks its errand on every talk.
+
+## Errands, Johto part C: OLIVINE, CIANWOOD, BLACKTHORN, ROUTE 34 (Dec 20; `region-content-plan.md`)
+Tested in the emulator: all 7 errands start to finish (`errands_johto_c_run.py`, every check passes). Still to try on real play:
+- [ ] MELODY in OLIVINE House 2 (9,3) with a real ARTICUNO, ZAPDOS or MOLTRES, then again once all three are caught.
+- [ ] The captain's wife with a LAPRAS in the party (LAPRAS DOLL goes to the PC).
+- [ ] After the fifth BADGE, CIANWOOD's granny's letter to the LIGHTHOUSE sailor, a few weeks running (one letter a week).
+- [ ] BLACKTHORN's granny and the ROUTE 34 breeder with a POKéMON you really hatched (a caught one doesn't count).
+
+## Trades (Dec 20; `region-content-plan.md` part 5)
+Tested in the emulator: all four trades, the wrong-species and NO answers, and the home Pokémon (`errands_trades_run.py`, every check passes). Still to try on real play:
+- [ ] VERMILION House 1: trade a GOLDEEN for SALESMAN; check its IVs at the MOSSDEEP mind reader.
+- [ ] RUSTBORO House 3: CORPHY knows CRABHAMMER and obeys you at your BADGE count.
+- [ ] SOOTOPOLIS House 4: SWEETIE holds a HEART SCALE; the WAILMER you gave sits by the window.
+- [ ] VIOLET House 2: NOCTY sparkles when sent out (shiny); the SPEAROW you gave is in the house.
+- [ ] Each traded Pokémon greets you by its nickname when you talk to it later.
+
+## GREEN, part A (Dec 20; `region-content-plan.md` part 6)
+Tested in the emulator: the notes before and after the KANTO title, the stranger and the DITTO, the cape by day and at night, a won battle and a forfeit (`green_a_run.py`, every check passes). Still to try on real play:
+- [ ] Find the three notes in play (MT. MOON's square, the SAFARI BEACH, ROUTE 25's cape) and the journal row filling in.
+- [ ] CELADON's stranger: the DITTO reveal looks right in daylight and at night.
+- [ ] Her battle feels fair on the top-90 ladder (her team switches a lot and has LEFTOVERS).
+- [ ] On a weekend with MAY's KANTO tag party on the cape, GREEN isn't there; the next weekday night she is.

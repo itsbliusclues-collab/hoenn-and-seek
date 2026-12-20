@@ -2,7 +2,11 @@ VerdanturfTown_House_MapScripts::
 	.byte 0
 
 VerdanturfTown_House_EventScript_Woman1::
-	msgbox VerdanturfTown_House_Text_TrainersGatherAtPokemonLeague, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_VERDANTURF_WOMAN @ Hoenn & Seek errand
+	msgbox VerdanturfTown_House_Text_TrainersGatherAtPokemonLeague, MSGBOX_DEFAULT
+	release
 	end
 
 VerdanturfTown_House_EventScript_Woman2::

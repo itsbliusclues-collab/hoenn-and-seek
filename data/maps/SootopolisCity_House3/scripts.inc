@@ -4,6 +4,7 @@ SootopolisCity_House3_MapScripts::
 SootopolisCity_House3_EventScript_Woman::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_SOOTOPOLIS_DANCER @ Hoenn & Seek errand
 	msgbox SootopolisCity_House3_Text_JuanHasManyFansDoYou, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, SootopolisCity_House3_EventScript_HaveFans
 	msgbox SootopolisCity_House3_Text_LonesomeTryWorkingHarder, MSGBOX_DEFAULT

@@ -3787,3 +3787,27 @@ HoennSeek_Text_JournalE4OpenHouseFoundText::
 HoennSeek_Text_JournalE4OpenHouseWhen::
 	.string "All day.$"
 
+HoennSeek_Text_JournalGreenGHint::
+	.string "Notes signed G?$"
+
+HoennSeek_Text_JournalGreenGTitle::
+	.string "Someone signing G$"
+
+HoennSeek_Text_JournalGreenGRumor::
+	.string "Since I became CHAMPION, someone\nhas been leaving notes under rocks\laround KANTO, signed with a G: MT.\lMOON, the SAFARI ZONE's beach, the\lCERULEAN CAPE.$"
+
+HoennSeek_Text_JournalGreenGFoundText::
+	.string "G was GREEN, a girl from PALLET\nTOWN who left before RED and BLUE\ldid. I finally caught up with her\lat the CERULEAN CAPE.$"
+
+HoennSeek_Text_JournalGreenGStep1::
+	.string "I've found {STR_VAR_1} of G's notes.\nStill to\lfind: {STR_VAR_3}.$"
+
+HoennSeek_Text_JournalGreenGStep2::
+	.string "A woman in CELADON saw G slip into\nthe alley beside the\lPOKéMON CENTER.$"
+
+HoennSeek_Text_JournalGreenGStep3::
+	.string "The alley was empty. Maybe that\nwoman in CELADON knows more than\lshe said.$"
+
+HoennSeek_Text_JournalGreenGStep4::
+	.string "The woman was a DITTO! Its note\nsays G will be at the CERULEAN\lCAPE tonight.$"
+
