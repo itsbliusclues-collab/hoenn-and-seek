@@ -22,7 +22,7 @@
   "silent), full (BAG full; default below), step (list).",
   "Conditions are npc_hints.json's, plus item ITEM or [ITEM, qty], party_type TYPE,",
   "kanto_badges_min N, weekday SUNDAY..SATURDAY, party_type_kinds [TYPE, N] (N different species),",
-  "party_ball BALL (a party POKéMON caught in it, e.g. SAFARI), knows_move MOVE, dolls_min N (dolls owned), party_egg (an EGG in the party),",
+  "party_ball BALL (a party POKéMON caught in it, e.g. SAFARI), knows_move MOVE, dolls_min N (dolls owned), party_egg (an EGG in the party), party_hatched TYPE or true (a party POKéMON hatched from an EGG),",
   "and var conditions: [VAR, value], or [VAR, op, value] with op one of == != < <= > >= (Hoenn part A)."
  ],
  "full": "Oh, your BAG is full. Come back when you've made some room!",
@@ -2900,6 +2900,234 @@
     "wait": "A dead branch hangs over the path. A POKéMON that knows CUT could take it down.",
     "ready": "A dead branch hangs over the path. The woodsman's mark is on the trunk.",
     "thanks": "Your POKéMON used CUT! The branch dropped. The woodsman will gather the wood."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BIRDS_ONE",
+   "giver": "MELODY",
+   "repeat": "once",
+   "_note": "OLIVINE House 2: MELODY, the flute player from the islands, wants to see one of the three legendary birds (BIRDS_ALL follows).",
+   "needs_any": [
+    [
+     {
+      "party": "ARTICUNO"
+     }
+    ],
+    [
+     {
+      "party": "ZAPDOS"
+     }
+    ],
+    [
+     {
+      "party": "MOLTRES"
+     }
+    ]
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "I grew up on an island where we play a flute for the guardians of the sea. ARTICUNO, ZAPDOS and MOLTRES.",
+     "The old song says the three birds keep the ocean calm, and a great one sleeps beneath it.",
+     "I came to OLIVINE to hear the sea from the LIGHTHOUSE. If you ever meet one of the birds, will you let me see it?"
+    ],
+    "wait": "ARTICUNO, ZAPDOS or MOLTRES. Just one of them, in your party, so I can see it for myself.",
+    "ready": [
+     "Oh! It's real! The guardian from the song!",
+     "Let me play for it, just a few notes."
+    ],
+    "thanks": [
+     "It listened! Please, take this. Islanders give a STAR PIECE to anyone the guardians trust.",
+     "If you ever catch all three of them, I'd play the whole song for you."
+    ]
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BIRDS_ALL",
+   "giver": "MELODY",
+   "repeat": "once",
+   "_note": "OLIVINE House 2: MELODY plays the whole song once ARTICUNO, ZAPDOS and MOLTRES are all caught.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_BIRDS_ONE_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "caught": "ARTICUNO"
+    },
+    {
+     "caught": "ZAPDOS"
+    },
+    {
+     "caught": "MOLTRES"
+    }
+   ],
+   "reward": [
+    [
+     "PP_MAX",
+     1
+    ],
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "You've caught all three! ARTICUNO, ZAPDOS and MOLTRES!",
+     "Then listen. This is the whole song."
+    ],
+    "thanks": [
+     "…That's the first time I've played it all the way through for anyone.",
+     "My grandmother kept these for the one who gathered the three. They're yours."
+    ],
+    "after": "Whenever the sea is rough, I play the song. Somewhere, the great one beneath the waves hears it."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "CAPTAIN_LAPRAS",
+   "giver": "CAPTAIN_WIFE",
+   "repeat": "once",
+   "_note": "OLIVINE, the captain's house: his wife wants to see a LAPRAS like the one that led his ship through the fog.",
+   "needs": [
+    {
+     "party": "LAPRAS"
+    }
+   ],
+   "decoration": "LAPRAS_DOLL",
+   "texts": {
+    "intro": [
+     "My husband talks about the LAPRAS that led his ship home through the fog. Every night, the same story.",
+     "I've never seen one myself. If you ever have a LAPRAS with you, would you show me?"
+    ],
+    "wait": "A LAPRAS, dear. The kind that sings in the fog. I'd love to see one before I believe all his stories.",
+    "ready": [
+     "So that's a LAPRAS! It's just like he said. Those kind eyes…",
+     "Now I'll have to believe the rest of his stories too."
+    ],
+    "thanks": "He carved this when he came home from that voyage. I think it belongs with someone who travels with a LAPRAS.",
+    "after": "He's been telling the LAPRAS story twice as often since you came by. I don't mind."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "LETTER_PACK",
+   "giver": "CIANWOOD_GRANNY",
+   "repeat": "weekly",
+   "_note": "CIANWOOD House 1: the old woman writes to her grandson at the OLIVINE LIGHTHOUSE each week; carry the letter (LETTER_GRANDSON).",
+   "gate": [
+    {
+     "flag": "FLAG_BADGE05_GET"
+    }
+   ],
+   "confirm": true,
+   "texts": {
+    "intro": [
+     "My grandson keeps the OLIVINE LIGHTHOUSE. He never takes the boat over, and I'm too old to cross the sea."
+    ],
+    "ready": "I write him a letter every week, but no one sails to OLIVINE from here.",
+    "confirm": "Would you carry my letter to the LIGHTHOUSE?",
+    "decline": "That's all right. It'll keep for another week.",
+    "thanks": [
+     "Thank you, dear. He's the sailor on the ground floor.",
+     "Tell him to eat properly."
+    ],
+    "today": "Did my grandson get my letter? Bless you for carrying it."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "LETTER_GRANDSON",
+   "giver": "LIGHTHOUSE_GRANDSON",
+   "repeat": "weekly",
+   "_note": "OLIVINE LIGHTHOUSE 1F: the sailor reads his grandmother's letter (LETTER_PACK) and sends a BERRY JUICE back with you.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_WEEKLY_ERRAND_LETTER_PACK"
+    }
+   ],
+   "reward": [
+    [
+     "BERRY_JUICE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "A letter? That's Grandma's handwriting!",
+     "'Eat properly.' She says that every time."
+    ],
+    "thanks": [
+     "Here, take this. She makes it from the BERRIES on CIANWOOD's cliffs and sends me more than I can drink.",
+     "Tell her I'm eating properly. Well, mostly."
+    ],
+    "today": "Grandma's letters keep me going on the night watch. Thanks for bringing this week's."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "DRAGON_HATCHED",
+   "giver": "DRAGON_GRANNY",
+   "repeat": "once",
+   "_note": "BLACKTHORN House 1: the dragon clan's old woman wants to see a DRAGON-type POKéMON you hatched from an EGG yourself.",
+   "needs": [
+    {
+     "party_hatched": "DRAGON"
+    }
+   ],
+   "reward": [
+    [
+     "DRAGON_FANG",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "In the clan, a TRAINER isn't trusted with a dragon they didn't raise from the EGG.",
+     "If you hatch a dragon yourself, come and show me. Then I'll know you're one of us at heart."
+    ],
+    "wait": "A DRAGON-type POKéMON that hatched from your own EGG. Catching one doesn't count, child.",
+    "ready": [
+     "This one hatched in your hands, didn't it? I can see it in how it looks at you."
+    ],
+    "thanks": "This FANG was my first dragon's. Raise yours well.",
+    "after": "A dragon raised from the EGG never forgets who held it first."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BREEDER_HATCHED",
+   "giver": "BREEDER",
+   "repeat": "once",
+   "_note": "ROUTE 34, the breeder's house: she wants to see any POKéMON you hatched from an EGG; DESTINY KNOT.",
+   "needs": [
+    {
+     "party_hatched": true
+    }
+   ],
+   "reward": [
+    [
+     "DESTINY_KNOT",
+     1
+    ]
+   ],
+   "texts": {
+    "intro": [
+     "Have you ever hatched an EGG? Watching a POKéMON come into the world is the best part of this job.",
+     "Show me one you hatched yourself and I'll give you something every breeder needs."
+    ],
+    "wait": "A POKéMON that hatched from an EGG you carried. The DAY-CARE next door can help you get one.",
+    "ready": "Oh, you hatched this one yourself! It's so attached to you already.",
+    "thanks": "Here's a DESTINY KNOT. Have a parent hold it at the DAY-CARE, and its babies take after it."
    }
   }
  ]

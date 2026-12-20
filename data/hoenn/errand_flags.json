@@ -89,6 +89,18 @@
    "kanto:flag",
    14
   ],
+  "FLAG_HOENN_ERRAND_BIRDS_ALL_DONE": [
+   "johto:flag",
+   35
+  ],
+  "FLAG_HOENN_ERRAND_BIRDS_ONE_ASKED": [
+   "johto:flag",
+   34
+  ],
+  "FLAG_HOENN_ERRAND_BIRDS_ONE_DONE": [
+   "johto:flag",
+   33
+  ],
   "FLAG_HOENN_ERRAND_BRANCH_36_DONE": [
    "johto:flag",
    29
@@ -105,6 +117,14 @@
    "johto:flag",
    32
   ],
+  "FLAG_HOENN_ERRAND_BREEDER_HATCHED_ASKED": [
+   "johto:flag",
+   44
+  ],
+  "FLAG_HOENN_ERRAND_BREEDER_HATCHED_DONE": [
+   "johto:flag",
+   43
+  ],
   "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_ASKED": [
    "kanto:flag",
    63
@@ -116,6 +136,14 @@
   "FLAG_HOENN_ERRAND_BUG_CLUB_WEEKLY_DONE": [
    "kanto:flag",
    64
+  ],
+  "FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_ASKED": [
+   "johto:flag",
+   37
+  ],
+  "FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_DONE": [
+   "johto:flag",
+   36
   ],
   "FLAG_HOENN_ERRAND_CELADON_MEOWTH_ASKED": [
    "kanto:flag",
@@ -192,6 +220,14 @@
   "FLAG_HOENN_ERRAND_DOLLS_25_DONE": [
    "kanto:flag",
    52
+  ],
+  "FLAG_HOENN_ERRAND_DRAGON_HATCHED_ASKED": [
+   "johto:flag",
+   42
+  ],
+  "FLAG_HOENN_ERRAND_DRAGON_HATCHED_DONE": [
+   "johto:flag",
+   41
   ],
   "FLAG_HOENN_ERRAND_EATATHON_ASKED": [
    "kanto:flag",
@@ -308,6 +344,18 @@
   "FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_DONE": [
    "kanto:flag",
    33
+  ],
+  "FLAG_HOENN_ERRAND_LETTER_GRANDSON_DONE": [
+   "johto:flag",
+   40
+  ],
+  "FLAG_HOENN_ERRAND_LETTER_PACK_ASKED": [
+   "johto:flag",
+   39
+  ],
+  "FLAG_HOENN_ERRAND_LETTER_PACK_DONE": [
+   "johto:flag",
+   38
   ],
   "FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_ASKED": [
    "hoenn:flag",
@@ -688,6 +736,14 @@
   "FLAG_HOENN_WEEKLY_ERRAND_HERBALIST_MINT": [
    "kanto:weekly",
    0
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LETTER_GRANDSON": [
+   "johto:weekly",
+   2
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_LETTER_PACK": [
+   "johto:weekly",
+   1
   ],
   "FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_DEEP_SEA": [
    "hoenn:weekly",

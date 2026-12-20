@@ -233,6 +233,27 @@ static bool32 PartyHasType(u16 type)
     return FALSE;
 }
 
+// Johto errands part C: a party Pokémon that hatched from an EGG (an EGG sets
+// MON_DATA_MET_LEVEL to 0 when it hatches, egg_hatch.c), of this type, or any
+// type for TYPE_NONE. Loops over every slot: gPlayerPartyCount can read 0 on
+// debug saves.
+static bool32 PartyHasHatched(u16 type)
+{
+    u32 i, species;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        if (GetMonData(&gPlayerParty[i], MON_DATA_MET_LEVEL) != 0)
+            continue;
+        if (type == TYPE_NONE || GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // Dec 19 (errands, Kanto second half): how many different species of this
 // type are in the party (eggs left out).
 static u32 PartyTypeKinds(u16 type)
@@ -389,6 +410,7 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_BASE_DECOR_MIN:   return BaseDecorCount() >= cond->value;
     case HINT_IF_PARTY_RIBBON:     return PartyHasContestRibbon();
     case HINT_IF_UNOWN_LETTERS_MIN: return UnownLetterCount() >= cond->value;
+    case HINT_IF_PARTY_HATCHED:    return PartyHasHatched(cond->id);
     }
     return FALSE;
 }

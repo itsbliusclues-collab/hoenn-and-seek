@@ -1661,3 +1661,10 @@ Tested in the emulator: all 14 errands start to finish (`errands_johto_b_run.py`
 - [ ] The woodsman's branches: ROUTE 36 (34–35,14), ROUTE 37 (10–11,16), ROUTE 38 (40–41,10) and (5,23) are easy to find and reachable on foot; CUT clears each.
 - [ ] The five new hint lines mention these until each is done; ROUTE 6's BUG CLUB now speaks its errand on every talk.
 
+## Errands, Johto part C: OLIVINE, CIANWOOD, BLACKTHORN, ROUTE 34 (Dec 20; `region-content-plan.md`)
+Tested in the emulator: all 7 errands start to finish (`errands_johto_c_run.py`, every check passes). Still to try on real play:
+- [ ] MELODY in OLIVINE House 2 (9,3) with a real ARTICUNO, ZAPDOS or MOLTRES, then again once all three are caught.
+- [ ] The captain's wife with a LAPRAS in the party (LAPRAS DOLL goes to the PC).
+- [ ] After the fifth BADGE, CIANWOOD's granny's letter to the LIGHTHOUSE sailor, a few weeks running (one letter a week).
+- [ ] BLACKTHORN's granny and the ROUTE 34 breeder with a POKéMON you really hatched (a caught one doesn't count).
+

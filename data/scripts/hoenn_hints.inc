@@ -577,6 +577,7 @@ HoennSeek_EventScript_Hint_OlivineCafeSailor::
 
 @ OlivineCity_Lighthouse_hns
 HoennSeek_EventScript_Hint_LighthouseSailor::
+	call HoennSeek_EventScript_Giver_LIGHTHOUSE_GRANDSON
 	callnative HoennSeek_NpcHint
 	.2byte 71
 	goto_if_eq VAR_RESULT, FALSE, OlivineLighthouse_EventScript_1FSailor
@@ -1129,6 +1130,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 
 @ Route34_BreedersHouse_hoenn
 HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
+	call HoennSeek_EventScript_Giver_BREEDER
 	callnative HoennSeek_NpcHint
 	.2byte 140
 	goto_if_eq VAR_RESULT, FALSE, Route34_BreedersHouse_hoenn_EventScript_Npc0
@@ -2206,6 +2208,24 @@ HoennSeek_Text_Hint_LineStoryErrandPichu::
 
 HoennSeek_Text_Hint_LineStoryErrandHotshot::
 	.string "The old man who shows people\naround town was a hotshot TRAINER\lin KANTO once. He still\lbattles CHAMPIONS.$"
+
+HoennSeek_Text_Hint_LineStoryErrandMelody::
+	.string "A girl from the far islands is\nstaying in town. She plays a flute\lsong about the three\llegendary birds.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLaprasCaptain::
+	.string "The old captain's wife has heard\nhis LAPRAS story a hundred times.\lShe's never seen one herself.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLetter::
+	.string "An old lady here writes to her\ngrandson at the OLIVINE LIGHTHOUSE\levery week. No boat goes\lover, though.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLetterGrandson::
+	.string "My grandmother lives in CIANWOOD.\nHer letters reach me when some\lkind TRAINER carries them over.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDragonHatched::
+	.string "The clan's old woman says a dragon\nyou hatch yourself is worth ten\lyou catch.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHatched::
+	.string "The breeder next to the ROUTE 34\nDAY-CARE loves seeing POKéMON\lhatched from EGGS. Bring her one!$"
 
 HoennSeek_Text_Hint_LineStoryErrandCoach::
 	.string "A POKéFAN in town wants his team\nto train with a strong TRAINER.\lThree days, he says, and he\lpays well.$"

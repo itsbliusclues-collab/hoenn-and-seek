@@ -59,6 +59,9 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     "party_ribbon": "HINT_IF_PARTY_RIBBON",
     # Johto errands part B: unown_letters_min N (different UNOWN letters in the party + PC boxes).
     "unown_letters_min": "HINT_IF_UNOWN_LETTERS_MIN",
+    # Johto errands part C: party_hatched TYPE name, or true for any type (a party POKéMON
+    # hatched from an EGG).
+    "party_hatched": "HINT_IF_PARTY_HATCHED",
 }
 WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
@@ -118,6 +121,8 @@ def cond_c(cond):
     if key == "item":
         name, qty = (val, 1) if isinstance(val, str) else val
         return "{%s, ITEM_%s, %d}" % (kind, name, qty)
+    if key == "party_hatched":
+        return "{%s, %s, 0}" % (kind, "TYPE_NONE" if val is True else "TYPE_" + val)
     if key == "party_type":
         return "{%s, TYPE_%s, 0}" % (kind, val)
     if key == "party_type_kinds":

@@ -497,3 +497,17 @@ HoennSeek_EventScript_Branch38West::
 HoennSeek_Text_RouteTree:
 	.string "An old tree with a thick trunk.\n"
 	.string "Its bark is rough and scarred.$"
+
+@ BIRDS_ONE / BIRDS_ALL: MELODY, the flute player from the islands, visiting OLIVINE House 2.
+HoennSeek_EventScript_Melody::
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_MELODY
+	msgbox HoennSeek_Text_Melody, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_Text_Melody:
+	.string "MELODY: I play the island song for the\n"
+	.string "sea every evening. OLIVINE's waves\l"
+	.string "always seem to answer.$"

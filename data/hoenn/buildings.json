@@ -313,6 +313,7 @@
           "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
           "x": 9,
           "y": 5,
+          "first_call": "HoennSeek_EventScript_Giver_CAPTAIN_WIFE",
           "facing": "left",
           "text": [
             "My husband still tells the story of the night a LAPRAS led his ship through the fog off CIANWOOD.",
@@ -574,6 +575,7 @@
           "gfx": "OBJ_EVENT_GFX_WOMAN_3_HNS",
           "x": 9,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_BREEDER",
           "facing": "left",
           "text": [
             "We moved here to be next door to the DAY-CARE.",

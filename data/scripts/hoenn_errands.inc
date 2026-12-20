@@ -405,6 +405,37 @@ HoennSeek_EventScript_Giver_BRANCH_38_WEST::
 	call HoennSeek_EventScript_Errand_BRANCH_38_WEST
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_MELODY::
+	call HoennSeek_EventScript_Errand_BIRDS_ONE
+	call HoennSeek_EventScript_Errand_BIRDS_ALL
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CAPTAIN_WIFE::
+	call HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CIANWOOD_GRANNY::
+	call HoennSeek_EventScript_Errand_LETTER_PACK
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_LIGHTHOUSE_GRANDSON::
+	call HoennSeek_EventScript_Errand_LETTER_GRANDSON
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_DRAGON_GRANNY::
+	call HoennSeek_EventScript_Errand_DRAGON_HATCHED
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BREEDER::
+	call HoennSeek_EventScript_Errand_BREEDER_HATCHED
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
@@ -4151,6 +4182,289 @@ HoennSeek_EventScript_Errand_BRANCH_38_WEST_Full:
 	releaseall
 	end
 
+@ BIRDS_ONE: OLIVINE House 2: MELODY, the flute player from the islands, wants to see one of the three legendary birds (BIRDS_ALL follows).
+HoennSeek_EventScript_Errand_BIRDS_ONE::
+	setvar VAR_0x8004, ERRAND_BIRDS_ONE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_BIRDS_ONE_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BIRDS_ONE_Wait
+	goto HoennSeek_EventScript_Errand_BIRDS_ONE_Ready
+
+HoennSeek_EventScript_Errand_BIRDS_ONE_Wait:
+	msgbox HoennSeek_Text_Errand_BIRDS_ONE_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BIRDS_ONE_Intro:
+	setflag FLAG_HOENN_ERRAND_BIRDS_ONE_ASKED
+	msgbox HoennSeek_Text_Errand_BIRDS_ONE_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_BIRDS_ONE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_BIRDS_ONE_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_BIRDS_ONE_Ready:
+	msgbox HoennSeek_Text_Errand_BIRDS_ONE_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BIRDS_ONE_Full
+	setflag FLAG_HOENN_ERRAND_BIRDS_ONE_DONE
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_BIRDS_ONE_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BIRDS_ONE_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BIRDS_ALL: OLIVINE House 2: MELODY plays the whole song once ARTICUNO, ZAPDOS and MOLTRES are all caught.
+HoennSeek_EventScript_Errand_BIRDS_ALL::
+	setvar VAR_0x8004, ERRAND_BIRDS_ALL
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_BIRDS_ALL_After
+	goto HoennSeek_EventScript_Errand_BIRDS_ALL_Ready
+
+HoennSeek_EventScript_Errand_BIRDS_ALL_After:
+	msgbox HoennSeek_Text_Errand_BIRDS_ALL_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BIRDS_ALL_Ready:
+	msgbox HoennSeek_Text_Errand_BIRDS_ALL_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_PP_MAX, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BIRDS_ALL_Full
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BIRDS_ALL_Full
+	setflag FLAG_HOENN_ERRAND_BIRDS_ALL_DONE
+	giveitem ITEM_PP_MAX, 1
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_BIRDS_ALL_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BIRDS_ALL_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ CAPTAIN_LAPRAS: OLIVINE, the captain's house: his wife wants to see a LAPRAS like the one that led his ship through the fog.
+HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS::
+	setvar VAR_0x8004, ERRAND_CAPTAIN_LAPRAS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Wait
+	goto HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Ready
+
+HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_After:
+	msgbox HoennSeek_Text_Errand_CAPTAIN_LAPRAS_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Wait:
+	msgbox HoennSeek_Text_Errand_CAPTAIN_LAPRAS_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Intro:
+	setflag FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_ASKED
+	msgbox HoennSeek_Text_Errand_CAPTAIN_LAPRAS_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_CAPTAIN_LAPRAS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Ready:
+	msgbox HoennSeek_Text_Errand_CAPTAIN_LAPRAS_ready, MSGBOX_DEFAULT
+	checkdecorspace DECOR_LAPRAS_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Full
+	setflag FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_DONE
+	givedecoration DECOR_LAPRAS_DOLL
+	msgbox HoennSeek_Text_Errand_CAPTAIN_LAPRAS_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LETTER_PACK: CIANWOOD House 1: the old woman writes to her grandson at the OLIVINE LIGHTHOUSE each week; carry the letter (LETTER_GRANDSON).
+HoennSeek_EventScript_Errand_LETTER_PACK::
+	setvar VAR_0x8004, ERRAND_LETTER_PACK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_LETTER_PACK_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_LETTER_PACK_Intro
+	goto HoennSeek_EventScript_Errand_LETTER_PACK_Ready
+
+HoennSeek_EventScript_Errand_LETTER_PACK_Today:
+	msgbox HoennSeek_Text_Errand_LETTER_PACK_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LETTER_PACK_Intro:
+	setflag FLAG_HOENN_ERRAND_LETTER_PACK_ASKED
+	msgbox HoennSeek_Text_Errand_LETTER_PACK_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_LETTER_PACK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_LETTER_PACK_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_LETTER_PACK_Ready:
+	msgbox HoennSeek_Text_Errand_LETTER_PACK_ready, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Errand_LETTER_PACK_confirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_Errand_LETTER_PACK_Decline
+	setflag FLAG_HOENN_ERRAND_LETTER_PACK_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_LETTER_PACK
+	msgbox HoennSeek_Text_Errand_LETTER_PACK_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LETTER_PACK_Decline:
+	msgbox HoennSeek_Text_Errand_LETTER_PACK_decline, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_LETTER_PACK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ LETTER_GRANDSON: OLIVINE LIGHTHOUSE 1F: the sailor reads his grandmother's letter (LETTER_PACK) and sends a BERRY JUICE back with you.
+HoennSeek_EventScript_Errand_LETTER_GRANDSON::
+	setvar VAR_0x8004, ERRAND_LETTER_GRANDSON
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_LETTER_GRANDSON_Today
+	goto HoennSeek_EventScript_Errand_LETTER_GRANDSON_Ready
+
+HoennSeek_EventScript_Errand_LETTER_GRANDSON_Today:
+	msgbox HoennSeek_Text_Errand_LETTER_GRANDSON_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LETTER_GRANDSON_Ready:
+	msgbox HoennSeek_Text_Errand_LETTER_GRANDSON_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_BERRY_JUICE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LETTER_GRANDSON_Full
+	setflag FLAG_HOENN_ERRAND_LETTER_GRANDSON_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_LETTER_GRANDSON
+	giveitem ITEM_BERRY_JUICE, 1
+	msgbox HoennSeek_Text_Errand_LETTER_GRANDSON_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_LETTER_GRANDSON_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ DRAGON_HATCHED: BLACKTHORN House 1: the dragon clan's old woman wants to see a DRAGON-type POKéMON you hatched from an EGG yourself.
+HoennSeek_EventScript_Errand_DRAGON_HATCHED::
+	setvar VAR_0x8004, ERRAND_DRAGON_HATCHED
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_DRAGON_HATCHED_After
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_DRAGON_HATCHED_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_DRAGON_HATCHED_Wait
+	goto HoennSeek_EventScript_Errand_DRAGON_HATCHED_Ready
+
+HoennSeek_EventScript_Errand_DRAGON_HATCHED_After:
+	msgbox HoennSeek_Text_Errand_DRAGON_HATCHED_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DRAGON_HATCHED_Wait:
+	msgbox HoennSeek_Text_Errand_DRAGON_HATCHED_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DRAGON_HATCHED_Intro:
+	setflag FLAG_HOENN_ERRAND_DRAGON_HATCHED_ASKED
+	msgbox HoennSeek_Text_Errand_DRAGON_HATCHED_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_DRAGON_HATCHED
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_DRAGON_HATCHED_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_DRAGON_HATCHED_Ready:
+	msgbox HoennSeek_Text_Errand_DRAGON_HATCHED_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_DRAGON_FANG, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DRAGON_HATCHED_Full
+	setflag FLAG_HOENN_ERRAND_DRAGON_HATCHED_DONE
+	giveitem ITEM_DRAGON_FANG, 1
+	msgbox HoennSeek_Text_Errand_DRAGON_HATCHED_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_DRAGON_HATCHED_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BREEDER_HATCHED: ROUTE 34, the breeder's house: she wants to see any POKéMON you hatched from an EGG; DESTINY KNOT.
+HoennSeek_EventScript_Errand_BREEDER_HATCHED::
+	setvar VAR_0x8004, ERRAND_BREEDER_HATCHED
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_BREEDER_HATCHED_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BREEDER_HATCHED_Wait
+	goto HoennSeek_EventScript_Errand_BREEDER_HATCHED_Ready
+
+HoennSeek_EventScript_Errand_BREEDER_HATCHED_Wait:
+	msgbox HoennSeek_Text_Errand_BREEDER_HATCHED_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BREEDER_HATCHED_Intro:
+	setflag FLAG_HOENN_ERRAND_BREEDER_HATCHED_ASKED
+	msgbox HoennSeek_Text_Errand_BREEDER_HATCHED_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_BREEDER_HATCHED
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_BREEDER_HATCHED_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_BREEDER_HATCHED_Ready:
+	msgbox HoennSeek_Text_Errand_BREEDER_HATCHED_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_DESTINY_KNOT, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BREEDER_HATCHED_Full
+	setflag FLAG_HOENN_ERRAND_BREEDER_HATCHED_DONE
+	giveitem ITEM_DESTINY_KNOT, 1
+	msgbox HoennSeek_Text_Errand_BREEDER_HATCHED_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BREEDER_HATCHED_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
 HoennSeek_Text_ErrandFull::
 	.string "Oh, your BAG is full. Come back\nwhen you've made some room!$"
 
@@ -5290,3 +5604,93 @@ HoennSeek_Text_Errand_BRANCH_38_WEST_ready::
 
 HoennSeek_Text_Errand_BRANCH_38_WEST_thanks::
 	.string "Your POKéMON used CUT! The branch\ndropped. The woodsman will gather\lthe wood.$"
+
+HoennSeek_Text_Errand_BIRDS_ONE_intro::
+	.string "I grew up on an island where we\nplay a flute for the guardians of\lthe sea. ARTICUNO, ZAPDOS\land MOLTRES.\pThe old song says the three birds\nkeep the ocean calm, and a great\lone sleeps beneath it.\pI came to OLIVINE to hear the sea\nfrom the LIGHTHOUSE. If you ever\lmeet one of the birds, will you\llet me see it?$"
+
+HoennSeek_Text_Errand_BIRDS_ONE_wait::
+	.string "ARTICUNO, ZAPDOS or MOLTRES. Just\none of them, in your party, so I\lcan see it for myself.$"
+
+HoennSeek_Text_Errand_BIRDS_ONE_ready::
+	.string "Oh! It's real! The guardian from\nthe song!\pLet me play for it, just a\nfew notes.$"
+
+HoennSeek_Text_Errand_BIRDS_ONE_thanks::
+	.string "It listened! Please, take this.\nIslanders give a STAR PIECE to\lanyone the guardians trust.\pIf you ever catch all three of\nthem, I'd play the whole song\lfor you.$"
+
+HoennSeek_Text_Errand_BIRDS_ALL_ready::
+	.string "You've caught all three! ARTICUNO,\nZAPDOS and MOLTRES!\pThen listen. This is the\nwhole song.$"
+
+HoennSeek_Text_Errand_BIRDS_ALL_thanks::
+	.string "…That's the first time I've played\nit all the way through for anyone.\pMy grandmother kept these for the\none who gathered the three.\lThey're yours.$"
+
+HoennSeek_Text_Errand_BIRDS_ALL_after::
+	.string "Whenever the sea is rough, I play\nthe song. Somewhere, the great one\lbeneath the waves hears it.$"
+
+HoennSeek_Text_Errand_CAPTAIN_LAPRAS_intro::
+	.string "My husband talks about the LAPRAS\nthat led his ship home through the\lfog. Every night, the same story.\pI've never seen one myself. If you\never have a LAPRAS with you, would\lyou show me?$"
+
+HoennSeek_Text_Errand_CAPTAIN_LAPRAS_wait::
+	.string "A LAPRAS, dear. The kind that\nsings in the fog. I'd love to see\lone before I believe all\lhis stories.$"
+
+HoennSeek_Text_Errand_CAPTAIN_LAPRAS_ready::
+	.string "So that's a LAPRAS! It's just like\nhe said. Those kind eyes…\pNow I'll have to believe the rest\nof his stories too.$"
+
+HoennSeek_Text_Errand_CAPTAIN_LAPRAS_thanks::
+	.string "He carved this when he came home\nfrom that voyage. I think it\lbelongs with someone who travels\lwith a LAPRAS.$"
+
+HoennSeek_Text_Errand_CAPTAIN_LAPRAS_after::
+	.string "He's been telling the LAPRAS story\ntwice as often since you came by.\lI don't mind.$"
+
+HoennSeek_Text_Errand_LETTER_PACK_intro::
+	.string "My grandson keeps the OLIVINE\nLIGHTHOUSE. He never takes the\lboat over, and I'm too old to\lcross the sea.$"
+
+HoennSeek_Text_Errand_LETTER_PACK_ready::
+	.string "I write him a letter every week,\nbut no one sails to OLIVINE\lfrom here.$"
+
+HoennSeek_Text_Errand_LETTER_PACK_confirm::
+	.string "Would you carry my letter to\nthe LIGHTHOUSE?$"
+
+HoennSeek_Text_Errand_LETTER_PACK_decline::
+	.string "That's all right. It'll keep for\nanother week.$"
+
+HoennSeek_Text_Errand_LETTER_PACK_thanks::
+	.string "Thank you, dear. He's the sailor\non the ground floor.\pTell him to eat properly.$"
+
+HoennSeek_Text_Errand_LETTER_PACK_today::
+	.string "Did my grandson get my letter?\nBless you for carrying it.$"
+
+HoennSeek_Text_Errand_LETTER_GRANDSON_ready::
+	.string "A letter? That's\nGrandma's handwriting!\p'Eat properly.' She says that\nevery time.$"
+
+HoennSeek_Text_Errand_LETTER_GRANDSON_thanks::
+	.string "Here, take this. She makes it from\nthe BERRIES on CIANWOOD's cliffs\land sends me more than I\lcan drink.\pTell her I'm eating properly.\nWell, mostly.$"
+
+HoennSeek_Text_Errand_LETTER_GRANDSON_today::
+	.string "Grandma's letters keep me going on\nthe night watch. Thanks for\lbringing this week's.$"
+
+HoennSeek_Text_Errand_DRAGON_HATCHED_intro::
+	.string "In the clan, a TRAINER isn't\ntrusted with a dragon they didn't\lraise from the EGG.\pIf you hatch a dragon yourself,\ncome and show me. Then I'll know\lyou're one of us at heart.$"
+
+HoennSeek_Text_Errand_DRAGON_HATCHED_wait::
+	.string "A DRAGON-type POKéMON that hatched\nfrom your own EGG. Catching one\ldoesn't count, child.$"
+
+HoennSeek_Text_Errand_DRAGON_HATCHED_ready::
+	.string "This one hatched in your hands,\ndidn't it? I can see it in how it\llooks at you.$"
+
+HoennSeek_Text_Errand_DRAGON_HATCHED_thanks::
+	.string "This FANG was my first dragon's.\nRaise yours well.$"
+
+HoennSeek_Text_Errand_DRAGON_HATCHED_after::
+	.string "A dragon raised from the EGG never\nforgets who held it first.$"
+
+HoennSeek_Text_Errand_BREEDER_HATCHED_intro::
+	.string "Have you ever hatched an EGG?\nWatching a POKéMON come into the\lworld is the best part of\lthis job.\pShow me one you hatched yourself\nand I'll give you something every\lbreeder needs.$"
+
+HoennSeek_Text_Errand_BREEDER_HATCHED_wait::
+	.string "A POKéMON that hatched from an EGG\nyou carried. The DAY-CARE next\ldoor can help you get one.$"
+
+HoennSeek_Text_Errand_BREEDER_HATCHED_ready::
+	.string "Oh, you hatched this one yourself!\nIt's so attached to you already.$"
+
+HoennSeek_Text_Errand_BREEDER_HATCHED_thanks::
+	.string "Here's a DESTINY KNOT. Have a\nparent hold it at the DAY-CARE,\land its babies take after it.$"
