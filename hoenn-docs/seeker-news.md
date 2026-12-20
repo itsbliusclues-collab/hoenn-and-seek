@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-125 entries can be news; 76 trainers have a nearby list.
+126 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -132,6 +132,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - DOOR_GUARD: CAVE_OF_ORIGIN, SOOTOPOLIS_CITY (no phone trainer near it)
 - CORSOLA_REEF: PACIFIDLOG_TOWN (no phone trainer near it)
 - E4_OPEN_HOUSE: EVER_GRANDE_CITY
+- GREEN_G: SAFARI_ZONE, CERULEAN_CITY, MT_MOON (no phone trainer near it)
 
 ## Left out
 
