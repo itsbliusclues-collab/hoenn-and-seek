@@ -333,7 +333,7 @@
       "x": 16,
       "y": 161,
       "elevation": 0,
-      "item": "ITEM_MAX_ETHER",
+      "item": "ITEM_PP_UP",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE17_MAX_ETHER_HNS"
     },
     {

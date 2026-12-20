@@ -660,7 +660,7 @@
       "x": 76,
       "y": 29,
       "elevation": 0,
-      "item": "ITEM_DIRE_HIT",
+      "item": "ITEM_PP_MAX",
       "flag": "FLAG_ITEM_VIRIDIANFOREST_DIRE_HIT"
     },
     {
@@ -668,7 +668,7 @@
       "x": 15,
       "y": 64,
       "elevation": 0,
-      "item": "ITEM_MAX_POTION",
+      "item": "ITEM_FULL_RESTORE",
       "flag": "FLAG_ITEM_VIRIDIANFOREST_MAX_POTION"
     },
     {
@@ -676,7 +676,7 @@
       "x": 38,
       "y": 30,
       "elevation": 0,
-      "item": "ITEM_ELIXIR",
+      "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_ITEM_VIRIDIANFOREST_ELIXIR"
     },
     {
@@ -684,7 +684,7 @@
       "x": 45,
       "y": 13,
       "elevation": 0,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_ITEM_VIRIDIANFOREST_REVIVE"
     },
     {
@@ -700,7 +700,7 @@
       "x": 55,
       "y": 41,
       "elevation": 0,
-      "item": "ITEM_BIG_MUSHROOM",
+      "item": "ITEM_BALM_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_BIG_MUSHROOM_1"
     },
     {
@@ -708,7 +708,7 @@
       "x": 30,
       "y": 15,
       "elevation": 0,
-      "item": "ITEM_BIG_MUSHROOM",
+      "item": "ITEM_BALM_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_BIG_MUSHROOM_2"
     },
     {

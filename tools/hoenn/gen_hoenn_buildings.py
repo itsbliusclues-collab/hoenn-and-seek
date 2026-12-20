@@ -141,6 +141,10 @@ def build(b, templates):
         # 1. The door: a warp on the outside map (reused if a re-run already added it).
         warps = outside.setdefault("warp_events", [])
         idx = next((i for i, w in enumerate(warps) if (w["x"], w["y"]) == (dx, dy)), None)
+        if idx is None:  # a door that moved (Dec 20, SAFFRON's fronts) keeps its warp's number
+            idx = next((i for i, w in enumerate(warps) if w["dest_map"] == mid), None)
+            if idx is not None:
+                warps[idx]["x"], warps[idx]["y"] = dx, dy
         if idx is None:
             warps.append({"x": dx, "y": dy, "elevation": 0, "dest_map": mid, "dest_warp_id": "0"})
             idx = len(warps) - 1

@@ -1333,6 +1333,7 @@
   "VAR_STEVENS_HOUSE_STATE": "remapped: aliased onto ['VAR_UNUSED_HNS_0x40C6']",
   "VAR_TRAINER_BATTLE_OPPONENT_A": "kept: HnS owns or uses this name (0x8015)",
   "VAR_TRAINER_HILL_IS_ACTIVE": "kept: HnS owns or uses this name (0x40d6)",
+  "VAR_VERMILION_CITY_STEVEN": "kept: HnS owns or uses this name (0x40a3)",
   "VAR_VICTORY_ROAD_1F_STATE": "remapped: aliased onto ['VAR_WILTON_ITEM_HNS']",
   "VAR_WALLY_CALL_STEP_COUNTER": "remapped: aliased onto ['VAR_UNUSED_HNS_0x40F2']",
   "VAR_WEATHER_INSTITUTE_STATE": "remapped: aliased onto ['VAR_TRIGGER_ELM_ROCKET_CALL']",
