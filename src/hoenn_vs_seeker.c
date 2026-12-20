@@ -227,7 +227,7 @@ u16 HoennVsSeekerDueCall(void)
     if (!FlagGet(FLAG_HOENN_CALL_SEEKER_HOENN) && FlagGet(FLAG_HOENN_SEEKER_GIVEN)
      && FlagGet(FLAG_HOENN_BM_PHONE) && IsHoennMapSec(gMapHeader.regionMapSectionId))
         return HOENN_CALL_SEEKER_HOENN;
-    return HOENN_CALL_NONE;
+    return HoennGreenDueCall(); // GREEN's call comes after these (src/hoenn_green.c)
 }
 
 // special HoennVsSeekerBufferRoute: STR_VAR_1 = the map where you've beaten the

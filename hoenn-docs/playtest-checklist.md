@@ -1689,3 +1689,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Walking her home: PALLET's new house looks right next to the others; the homecoming scene with her mother.
 - [ ] PALLET's sign at the crossroads, ERIKA's weekend spot by the three flowers.
 - [ ] GREEN's weekly rumor and weekly rematch (RUN forfeits), the DITTO for CLEFAIRY trade, the CLEFAIRY in the house afterwards.
+
+## GREEN, part C (Dec 20; `region-content-plan.md` part 6)
+- [ ] After meeting GREEN: PROF. OAK's GREEN line (once), ETHAN or LYRA's old note in OAK's lab, OFFICER JENNY's DITTO file in VIRIDIAN, DAISY's lines, BILL's GRANDPA and SILVER at INDIGO.
+- [ ] Once she's home: BLUE is in her house the first time you go in; the scene reads well (each speaker's own name card) and he walks out; he's gone after.
+- [ ] BRENDAN's call about GREEN rings once, some steps after walking her home.
+

@@ -85,6 +85,10 @@
     "STORY_BILL_RUNT": {"kind": "story", "if": [{"flag": "FLAG_HOENN_BULBASAUR_SCENE"}, {"not_flag": "FLAG_HOENN_BULBASAUR_DONE"}], "text": ["BILL says one little BULBASAUR in the garden couldn't evolve with the rest.", "A good meal, some strength, a seed of its own… That's all it needs, if you ask me!"]},
     "STORY_GREEN_NOTES": {"kind": "story", "if": [{"flag": "FLAG_IS_KANTO_CHAMPION"}, {"not_flag": "FLAG_HOENN_GREEN_DITTO_SEEN"}], "text": ["Someone's been leaving notes under rocks all over KANTO, signed with a G.", "One at MT. MOON, one at the SAFARI ZONE's beach, one out on the CERULEAN CAPE. Always ahead of everyone!"]},
     "STORY_GREEN_GRAMPS": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GREEN_NOTE_CAPE"}, {"not_flag": "FLAG_HOENN_GREEN_MET"}], "text": ["A note on the cape, signed G? Years ago a little girl came by and bought my sea story for a POKé DOLL.", "She signed my guest book with a G. Said she'd be the best TRAINER in KANTO before anyone noticed."]},
+    "STORY_GREEN_GRAMPS_MET": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GREEN_MET"}], "text": ["So that G girl was GREEN, all grown up! She bought stories from BILL too, back then.", "BILL says she still owes him for a map of the SEAFOAM caves."]},
+    "STORY_SILVER_GREEN": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GREEN_MET"}], "text": ["SILVER: That girl with the DITTO tried to sell me a rock once. Said it was a MOON STONE.", "Tch. I knew it wasn't. I bought it anyway."]},
+    "STORY_GREEN_DAISY_MET": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GREEN_MET"}, {"not_flag": "FLAG_HOENN_GREEN_HOME"}], "text": ["You met GREEN? I used to babysit her, you know.", "She sends me postcards from all over KANTO. Never with a return address."]},
+    "STORY_GREEN_DAISY_HOME": {"kind": "story", "if": [{"flag": "FLAG_HOENN_GREEN_HOME"}], "text": ["GREEN came by for tea! She's back in her mother's house, just across town.", "She and my little brother bickered the whole time. Just like old times."]},
     "STORY_CERULEAN_CHARMANDER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHARMANDER_DONE"}], "text": ["The NURSE keeps looking out at the rain.", "She saw a CHARMANDER by NUGGET BRIDGE one evening, at dusk.", "It was waiting in the rain. Its flame was so small…"]},
     "STORY_FERRY":    {"kind": "story", "if": [{"badges_min": 16}, {"stamps_below": 1}], "text": ["PROF. OAK is said to give TRAINERS with all 16 BADGES a ticket for the ship to HOENN.", "Ships leave from VERMILION's port."]},
     "STORY_RYAN_J":   {"kind": "story", "if": [{"badges_min": 16}, {"not_flag": "FLAG_HOENN_RYAN_MET"}], "text": ["I once sailed a man out to the BATTLE FRONTIER who only spoke Mandarin. Every time, he started by asking if he could say something.", "Then he talked the whole way there! They say he's in a different building every day."]},
@@ -711,10 +715,10 @@
     {"map": "CianwoodCity_hns",                  "script": "CianwoodCity_EventScript_Youngster",                   "lines": ["STORY_STRAIT_CLOSED", "STORY_STRAIT_OPEN", "STORY_STRAIT_DONE_J"]},
     {"map": "OlivineCity_hns",                   "script": "OlivineCity_EventScript_Sailor1",                      "lines": ["STORY_STRAIT_CLOSED", "STORY_STRAIT_OPEN", "STORY_STRAIT_DONE_J", "STORY_SS_TIDAL_CRUISE"]},
     {"map": "DewfordTown",                       "script": "DewfordTown_EventScript_Woman",                        "lines": ["STORY_STRAIT_H", "STORY_TRENDY", "STORY_ERRAND_SEA_ROCKS", "STORY_ERRAND_BRAILLE"]},
-    {"map": "IndigoPlateau_PokemonCenter_hns",   "script": "HoennSeek_EventScript_IndigoSilver", "first": "HoennSeek_EventScript_SilverCelebiLine", "lines": ["STORY_SILVER_CYNDAQUIL", "STORY_SILVER_TOTODILE", "STORY_SILVER_CHIKORITA", "STORY_SILVER_SEEKER"]},
+    {"map": "IndigoPlateau_PokemonCenter_hns",   "script": "HoennSeek_EventScript_IndigoSilver", "first": "HoennSeek_EventScript_SilverCelebiLine", "lines": ["STORY_SILVER_CYNDAQUIL", "STORY_SILVER_TOTODILE", "STORY_SILVER_CHIKORITA", "STORY_SILVER_SEEKER", "STORY_SILVER_GREEN"]},
     {"map": "NewBarkTown_PlayersHouse_1F_hns",   "script": "NewBarkTown_PlayersHouse_1F_EventScript_Mom",          "lines": ["STORY_MOM_CHIKORITA", "STORY_MOM_CYNDAQUIL", "STORY_MOM_TOTODILE"]},
     {"map": "NewBarkTown_Lab_hns",               "script": "NewBarkTown_EventScript_Aide2", "first": "HoennSeek_EventScript_ElmAideJournal",                        "lines": ["STORY_AIDE_RUNAWAY_TOTODILE", "STORY_AIDE_RUNAWAY_CHIKORITA", "STORY_AIDE_RUNAWAY_CYNDAQUIL", "STORY_AIDE_CHIKORITA", "STORY_AIDE_CYNDAQUIL", "STORY_AIDE_TOTODILE", "STORY_ERRAND_ELM_LUNCH"]},
-    {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps", "first": "HoennSeek_EventScript_GrampsDragonite", "lines": ["STORY_BILL_GARDEN", "STORY_BILL_RUNT", "STORY_GREEN_GRAMPS"]},
+    {"map": "Route25_BillsHouse_hns",            "script": "Route25_BillsHouse_EventScript_Gramps", "first": "HoennSeek_EventScript_GrampsDragonite", "lines": ["STORY_BILL_GARDEN", "STORY_BILL_RUNT", "STORY_GREEN_GRAMPS", "STORY_GREEN_GRAMPS_MET"]},
     {"map": "Route102",                          "script": "Route102_EventScript_LittleBoy",                       "lines": ["STORY_RALTS"]},
     {"map": "Route102",                          "script": "Route102_EventScript_Boy",                             "lines": ["STORY_POND"]},
     {"map": "PetalburgCity_PokemonCenter_1F",    "script": "PetalburgCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["TIP_TIMES", "RUMOR_SLAKING", "RUMOR_RALTS", "STORY_ERRAND_TYPE_KID"]},
@@ -817,7 +821,8 @@
     {"map": "SootopolisCity", "script": "SootopolisCity_EventScript_Woman1", "key": "H65_SootopolisWoman", "lines": ["STORY_DIVING_DARE", "STORY_SHOAL_BELL", "STORY_ERRAND_DANCE", "STORY_TRADE_LUVDISC"]},
     {"map": "SootopolisCity", "script": "SootopolisCity_EventScript_NinjaBoy", "key": "H66_SootopolisNinjaBoy", "lines": ["STORY_DOOR_GUARD"]},
     {"map": "PacifidlogTown_PokemonCenter_1F", "script": "PacifidlogTown_PokemonCenter_1F_EventScript_Woman", "key": "H67_PacifidlogPCWoman", "lines": ["STORY_CORSOLA_REEF"]},
-    {"map": "EverGrandeCity_PokemonCenter_1F", "script": "EverGrandeCity_PokemonCenter_1F_EventScript_Woman", "key": "H68_EverGrandePCWoman", "lines": ["STORY_E4_OPEN_HOUSE"]}
+    {"map": "EverGrandeCity_PokemonCenter_1F", "script": "EverGrandeCity_PokemonCenter_1F_EventScript_Woman", "key": "H68_EverGrandePCWoman", "lines": ["STORY_E4_OPEN_HOUSE"]},
+    {"map": "PalletTown_House2_hns", "script": "PalletTown_House2_EventScript_Daisy", "key": "GREEN_Daisy", "lines": ["STORY_GREEN_DAISY_MET", "STORY_GREEN_DAISY_HOME"]}
   ],
 
   "reactions": {

@@ -889,6 +889,13 @@
 #define FLAG_HOENN_GREEN_TRADED         (HOENN_23_FLAGS_SPARE + 0x18) // her DITTO trade is done (traded-mon slot 19)
 #define FLAG_HOENN_GREEN_MOM_TOLD       (HOENN_23_FLAGS_SPARE + 0x19) // her mother told you about the daughter who left
 #define FLAG_HOENN_GREEN_HOMECOMING     (HOENN_23_FLAGS_SPARE + 0x1A) // the reunion with her mother has played
+// Part C: her ties to the people around her (BLUE's visit, OAK, ETHAN or LYRA,
+// BRENDAN's call). The other ties are hint lines and one-line hooks.
+#define FLAG_HOENN_GREEN_BLUE_SCENE     (HOENN_23_FLAGS_SPARE + 0x1B) // BLUE's visit to her house has played
+#define FLAG_HOENN_HIDE_GREEN_BLUE      (HOENN_23_FLAGS_SPARE + 0x1C) // BLUE in PALLET House 3 (only during his visit)
+#define FLAG_HOENN_GREEN_NEIGHBOR_NOTE  (HOENN_23_FLAGS_SPARE + 0x1D) // ETHAN or LYRA asked about the note in OAK's files
+#define FLAG_HOENN_GREEN_OAK_TOLD       (HOENN_23_FLAGS_SPARE + 0x1E) // OAK told you she used to read his notes
+#define FLAG_HOENN_CALL_GREEN_HOME      (HOENN_23_FLAGS_SPARE + 0x1F) // BRENDAN's call once she's home (HOENN_CALL_GREEN_HOME)
 #define FLAG_HOENN_WEEKLY_GREEN_BATTLE  (HOENN_23_KANTO_WEEKLY + 0x16) // beat GREEN at home this week
 #define FLAG_HOENN_WEEKLY_GREEN_RUMOR   (HOENN_23_KANTO_WEEKLY + 0x17) // she told you this week's rumor
 #define VAR_HOENN_VS_SEEKER_WINS        (HOENN_23_VARS_SPARE + 0x07)  // rematches won (the last shared/Kanto spare var)

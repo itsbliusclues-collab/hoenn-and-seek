@@ -257,16 +257,66 @@ HoennSeek_Movement_GreenRocketsOut:
 @ GREEN steps in ahead of you the first time; her mother comes over.
 HoennSeek_EventScript_GreenHouseOnTransition::
 	goto_if_unset FLAG_HOENN_GREEN_HOME, HoennSeek_EventScript_GreenHouseNone
-	goto_if_set FLAG_HOENN_GREEN_HOMECOMING, HoennSeek_EventScript_GreenHouseNone
+	goto_if_set FLAG_HOENN_GREEN_HOMECOMING, HoennSeek_EventScript_GreenHouseBlue
 	setvar VAR_TEMP_1, 1
 	setobjectxyperm LOCALID_HOENN_GREEN_HOME, 4, 6
 	setobjectmovementtype LOCALID_HOENN_GREEN_HOME, MOVEMENT_TYPE_FACE_UP
 HoennSeek_EventScript_GreenHouseNone:
 	end
 
+@ Part C: BLUE drops in once, the next time you come by after the homecoming.
+HoennSeek_EventScript_GreenHouseBlue:
+	goto_if_set FLAG_HOENN_GREEN_BLUE_SCENE, HoennSeek_EventScript_GreenHouseNone
+	setvar VAR_TEMP_1, 2
+	end
+
 HoennSeek_GreenHouseOnFrame::
 	map_script_2 VAR_TEMP_1, 1, HoennSeek_EventScript_GreenHomecoming
+	map_script_2 VAR_TEMP_1, 2, HoennSeek_EventScript_GreenBlueVisit
 	.2byte 0
+
+HoennSeek_EventScript_GreenBlueVisit::
+	lockall
+	applymovement LOCALID_HOENN_GREEN_BLUE, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_GreenBlue1, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_GREEN_HOME, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox HoennSeek_Text_GreenBlue1b, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_GREEN_BLUE, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox HoennSeek_Text_GreenBlue2, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HOENN_GREEN_BLUE, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox HoennSeek_Text_GreenBlue3, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_GreenStepAside
+	waitmovement 0
+	applymovement LOCALID_HOENN_GREEN_BLUE, HoennSeek_Movement_GreenBlueOut
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_HOENN_GREEN_BLUE
+	applymovement LOCALID_HOENN_GREEN_HOME, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox HoennSeek_Text_GreenBlue4, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_GREEN_BLUE_SCENE
+	setvar VAR_TEMP_1, 0
+	releaseall
+	end
+
+HoennSeek_Movement_GreenStepAside:
+	walk_right
+	face_left
+	step_end
+
+HoennSeek_Movement_GreenBlueOut:
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
 HoennSeek_EventScript_GreenHomecoming::
 	lockall
@@ -419,6 +469,60 @@ HoennSeek_EventScript_GreenPhoto::
 	msgbox HoennSeek_Text_GreenPhoto, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ ---------------------------------------------------------------- part C: ties
+@ PROF. OAK, once you've met her (one call at the end of OakJournal).
+HoennSeek_EventScript_OakGreen::
+	goto_if_unset FLAG_HOENN_GREEN_MET, HoennSeek_EventScript_GreenTieNone
+	goto_if_set FLAG_HOENN_GREEN_OAK_TOLD, HoennSeek_EventScript_GreenTieNone
+	lock
+	faceplayer
+	msgbox HoennSeek_Text_OakGreen, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_GREEN_OAK_TOLD
+	release
+	end
+
+HoennSeek_EventScript_GreenTieNone:
+	return
+
+@ ETHAN or LYRA at OAK's lab (called after their speaker is set).
+HoennSeek_EventScript_NeighborGreen::
+	goto_if_unset FLAG_HOENN_GREEN_MET, HoennSeek_EventScript_GreenTieNone
+	goto_if_set FLAG_HOENN_GREEN_HOME, HoennSeek_EventScript_NeighborGreenHome
+	goto_if_set FLAG_HOENN_GREEN_NEIGHBOR_NOTE, HoennSeek_EventScript_GreenTieNone
+	msgbox HoennSeek_Text_NeighborGreenNote, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_GREEN_NEIGHBOR_NOTE
+	release
+	end
+
+HoennSeek_EventScript_NeighborGreenHome:
+	random 2
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_GreenTieNone
+	msgbox HoennSeek_Text_NeighborGreenHome, MSGBOX_DEFAULT
+	release
+	end
+
+@ JENNY in VIRIDIAN after the safe (her talk is already locked).
+HoennSeek_EventScript_JennyGreenFile::
+	goto_if_unset FLAG_HOENN_GREEN_DITTO_SEEN, HoennSeek_EventScript_GreenTieNone
+	goto_if_set FLAG_HOENN_GREEN_HOME, HoennSeek_EventScript_JennyGreenClosed
+	msgbox HoennSeek_Text_JennyGreenFile, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_JennyGreenClosed:
+	random 2
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_GreenTieNone
+	msgbox HoennSeek_Text_JennyGreenClosed, MSGBOX_DEFAULT
+	release
+	end
+
+@ BRENDAN once she's home.
+HoennSeek_EventScript_CallGreenHome::
+	setflag FLAG_HOENN_CALL_GREEN_HOME
+	setspeaker HoennSeek_Text_NameBrendan
+	pokenavcall HoennSeek_Text_CallGreenHome
+	goto HoennSeek_EventScript_CallEnd
 
 @ ---------------------------------------------------------------- texts
 HoennSeek_Text_GreenNoteMoon:
@@ -660,3 +764,76 @@ HoennSeek_Text_GreenPhoto:
 	.string "PROF. OAK's lab.\p"
 	.string "A girl in a white hat, a boy with a\n"
 	.string "red cap and a boy with spiky hair.$"
+
+HoennSeek_Text_GreenBlue1:
+	.string "BLUE: So the rumors were true.\n"
+	.string "You really came home.$"
+
+HoennSeek_Text_GreenBlue1b:
+	.string "GREEN: Hello to you too, BLUE.\n"
+	.string "Still sulking about the LEAGUE?$"
+
+HoennSeek_Text_GreenBlue2:
+	.string "BLUE: Hey, {PLAYER}.\p"
+	.string "Those 'Too slow!' notes all over\n"
+	.string "KANTO… I knew that handwriting.\p"
+	.string "She used to leave them on my\n"
+	.string "bike when we were kids.$"
+
+HoennSeek_Text_GreenBlue3:
+	.string "BLUE: Don't vanish again without\n"
+	.string "telling anyone, got it?\p"
+	.string "Gramps worried. Your mom worried.\n"
+	.string "I… Well. Smell ya later!$"
+
+HoennSeek_Text_GreenBlue4:
+	.string "GREEN: He missed me.\n"
+	.string "He'll never say it, though.$"
+
+HoennSeek_Text_OakGreen:
+	.string "PROF. OAK: You found GREEN?\n"
+	.string "So she's back in KANTO!\p"
+	.string "As a girl she used to sneak into\n"
+	.string "my lab to read my notes on\l"
+	.string "legendary POKéMON.\p"
+	.string "Her rumors and your journal are\n"
+	.string "the same list, you know.\p"
+	.string "The two of you should compare\n"
+	.string "notes sometime!$"
+
+HoennSeek_Text_NeighborGreenNote:
+	.string "Hey, {PLAYER}! Look what I found\n"
+	.string "in PROF. OAK's old notes.\p"
+	.string "A scrap of paper that says\n"
+	.string "'Too slow! -G'. Years old, too!\p"
+	.string "Whoever G is, she beat even\n"
+	.string "PROF. OAK to his own research.$"
+
+HoennSeek_Text_NeighborGreenHome:
+	.string "GREEN came by the lab to trade\n"
+	.string "rumors with PROF. OAK.\p"
+	.string "She knew three I'd never heard!\n"
+	.string "I've got some catching up to do.$"
+
+HoennSeek_Text_JennyGreenFile:
+	.string "JENNY: By the way, CHAMPION…\p"
+	.string "I have a file on a girl with a\n"
+	.string "DITTO, selling fake MOON STONES\l"
+	.string "around CELADON.\p"
+	.string "If you ever run into her, tell\n"
+	.string "her I'd like a word.$"
+
+HoennSeek_Text_JennyGreenClosed:
+	.string "JENNY: That girl with the DITTO\n"
+	.string "paid back every customer.\p"
+	.string "I've closed her file. She even\n"
+	.string "sent a thank-you note!$"
+
+HoennSeek_Text_CallGreenHome:
+	.string "Hey, {PLAYER}! It's BRENDAN.\p"
+	.string "PROF. OAK told my dad you found\n"
+	.string "the girl who signs her notes G.\p"
+	.string "And that you walked her home to\n"
+	.string "PALLET TOWN! That's really nice.\p"
+	.string "Dad says she was always one step\n"
+	.string "ahead of everyone. Not of you!$"

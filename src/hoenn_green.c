@@ -18,12 +18,18 @@
 // The scripts are in data/scripts/hoenn_green.inc. This file only decides who is
 // out (HoennUpdateGreen, on every map load from HoennUpdateStories) and counts
 // the notes. Flags: HOENN_23_FLAGS_SPARE + 0x09..0x13 (hoenn_events_2_3.h).
+//
+// Part C, her ties: BLUE drops by her house once after the homecoming (a frame
+// scene in House 3, FLAG_HOENN_HIDE_GREEN_BLUE decided here), PROF. OAK, ETHAN or
+// LYRA at the lab, JENNY's case file, DAISY, BILL's GRANDPA and SILVER mention
+// her, and BRENDAN calls once she's home (HoennGreenDueCall, HOENN_CALL_GREEN_HOME).
 
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
 #include "rtc.h"
 #include "constants/flags.h"
+#include "constants/hoenn_phone.h"
 #include "constants/hoenn_events_2_3.h"
 
 static void FlagSetTo(u16 flag, bool32 set)
@@ -69,4 +75,16 @@ void HoennUpdateGreen(void)
     FlagSet(FLAG_HOENN_HIDE_GREEN_ROCKETS);
     // GREEN is at home from the night you walk her there.
     FlagSetTo(FLAG_HOENN_HIDE_GREEN_HOME, !FlagGet(FLAG_HOENN_GREEN_HOME));
+    // BLUE visits once, the first time you come back after the homecoming.
+    FlagSetTo(FLAG_HOENN_HIDE_GREEN_BLUE, !(FlagGet(FLAG_HOENN_GREEN_HOMECOMING)
+                                            && !FlagGet(FLAG_HOENN_GREEN_BLUE_SCENE)));
+}
+
+// BRENDAN's call once she's home (he heard it from PROF. OAK, through BIRCH).
+u16 HoennGreenDueCall(void)
+{
+    if (!FlagGet(FLAG_HOENN_CALL_GREEN_HOME) && FlagGet(FLAG_HOENN_GREEN_HOME)
+     && FlagGet(FLAG_HOENN_BM_PHONE))
+        return HOENN_CALL_GREEN_HOME;
+    return HOENN_CALL_NONE;
 }

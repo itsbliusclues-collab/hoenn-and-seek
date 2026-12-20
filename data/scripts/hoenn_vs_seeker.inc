@@ -61,6 +61,7 @@ HoennSeek_EventScript_PhoneEventVsSeeker::
 	switch VAR_0x8004
 	case HOENN_CALL_SEEKER_NAME, HoennSeek_EventScript_CallSeekerName
 	case HOENN_CALL_SEEKER_HOENN, HoennSeek_EventScript_CallSeekerHoenn
+	case HOENN_CALL_GREEN_HOME, HoennSeek_EventScript_CallGreenHome
 	releaseall @ no call matched: the end of the chain
 	end
 
