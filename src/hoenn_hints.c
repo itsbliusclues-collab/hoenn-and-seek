@@ -39,6 +39,7 @@
 #include "hoenn_time.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "rtc.h"
 #include "script.h"
 #include "string_util.h"
@@ -79,7 +80,7 @@ struct HoennHintLine
 
 struct HoennHintNpc
 {
-    const u8 *lines;  // indices into sHintLines, in priority order
+    const u16 *lines; // indices into sHintLines, in priority order (u16 since Dec 20: 256+ lines)
     u8 lineCount;
     bool8 always;     // skip the toggle: the line comes first whenever one holds
     bool8 react;      // 2.3 P8: the reaction pool is one more holding line
@@ -308,6 +309,48 @@ static bool32 PartyHasContestRibbon(void)
     return FALSE;
 }
 
+// Johto errands part B (the ECRUTEAK calligraphy teacher): how many of the 28 UNOWN letters
+// you own, in the party or the PC boxes. A plain SPECIES_UNOWN's letter comes from its
+// personality; the other letters are their own form species (SPECIES_UNOWN_B on).
+static u32 UnownLetterOf(u32 species, u32 personality)
+{
+    if (species == SPECIES_UNOWN)
+        return GET_UNOWN_LETTER(personality);
+    if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QUESTION)
+        return species - SPECIES_UNOWN_B + 1;
+    return NUM_UNOWN_FORMS;
+}
+
+static u32 UnownLetterCount(void)
+{
+    u32 mask = 0, letter, i, j, n = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        letter = UnownLetterOf(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES),
+                               GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
+        if (letter < NUM_UNOWN_FORMS)
+            mask |= 1u << letter;
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            struct BoxPokemon *box = GetBoxedMonPtr(i, j);
+            if (GetBoxMonData(box, MON_DATA_IS_EGG))
+                continue;
+            letter = UnownLetterOf(GetBoxMonData(box, MON_DATA_SPECIES), GetBoxMonData(box, MON_DATA_PERSONALITY));
+            if (letter < NUM_UNOWN_FORMS)
+                mask |= 1u << letter;
+        }
+    }
+    for (; mask != 0; mask &= mask - 1)
+        n++;
+    return n;
+}
+
 static bool32 CondHolds(const struct HoennHintCond *cond)
 {
     switch (cond->type)
@@ -345,6 +388,7 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_DEX_CAUGHT_MIN:   return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= cond->value;
     case HINT_IF_BASE_DECOR_MIN:   return BaseDecorCount() >= cond->value;
     case HINT_IF_PARTY_RIBBON:     return PartyHasContestRibbon();
+    case HINT_IF_UNOWN_LETTERS_MIN: return UnownLetterCount() >= cond->value;
     }
     return FALSE;
 }

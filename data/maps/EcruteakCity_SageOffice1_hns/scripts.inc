@@ -78,6 +78,7 @@ EcruteakCity_SageOffice2_EventScript_B2::
 EcruteakCity_SageOffice2_EventScript_SageC::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_BELL_SAGE
 	msgbox EcruteakTinTowerEntrance_Text_Gramps, MSGBOX_DEFAULT
 	closemessage
 	release

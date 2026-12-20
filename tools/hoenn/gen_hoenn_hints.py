@@ -57,6 +57,8 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     # (decorations placed in your own SECRET BASE), party_ribbon true (a contest RIBBON).
     "dex_caught_min": "HINT_IF_DEX_CAUGHT_MIN", "base_decor_min": "HINT_IF_BASE_DECOR_MIN",
     "party_ribbon": "HINT_IF_PARTY_RIBBON",
+    # Johto errands part B: unown_letters_min N (different UNOWN letters in the party + PC boxes).
+    "unown_letters_min": "HINT_IF_UNOWN_LETTERS_MIN",
 }
 WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
@@ -179,6 +181,10 @@ def main():
                 cfg["npcs"].append({"map": b["name"], "script": "%s_EventScript_Npc%d" % (b["name"], k),
                                     "lines": o["hints"], "key": "%s_Npc%d" % (b["name"], k),
                                     "building": True})
+                # An errand giver's hook runs on every talk, not only on the
+                # turns the hint toggle hands to the NPC's own script.
+                if o.get("first_call"):
+                    cfg["npcs"][-1]["first"] = o["first_call"]
     lines, rumors = cfg["lines"], cfg["rumors"]
     rumor_ids = list(rumors)
     line_ids = list(lines)
@@ -238,7 +244,7 @@ def main():
                 fh.write("\n")
             changed += 1
         ids = [line_ids.index(x) for x in npc["lines"]]
-        npc_rows.append("    { (const u8[]){%s}, %d, %s, %s }, // %s" % (", ".join(map(str, ids)) or "0", len(ids),
+        npc_rows.append("    { (const u16[]){%s}, %d, %s, %s }, // %s" % (", ".join(map(str, ids)) or "0", len(ids),
                                                                    "TRUE" if npc.get("always") else "FALSE",
                                                                    "TRUE" if npc.get("react") else "FALSE", npc["map"]))
         inc += ["@ %s" % npc["map"],
@@ -310,8 +316,6 @@ def main():
 
     open(P("src/data/hoenn_hints.h"), "w").write("\n".join(hdr) + "\n")
     open(P("data/scripts/hoenn_hints.inc"), "w").write("\n".join(inc) + "\n")
-    if len(line_ids) > 255:
-        sys.exit("npc_hints.json: %d lines; NPC line indices are u8 (255 at most)" % len(line_ids))
     print("%d NPCs, %d lines, %d rumors, %d reactions, %d forecasts; %d map.json objects swapped"
           % (len(cfg["npcs"]), len(line_ids), len(rumor_ids), len(react_rows), len(cfg["forecasts"]), changed))
 

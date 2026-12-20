@@ -5,7 +5,11 @@ EcruteakCity_TeaHouse_2F_hoenn_MapScripts::
 	.byte 0
 
 EcruteakCity_TeaHouse_2F_hoenn_EventScript_Npc0::
-	msgbox EcruteakCity_TeaHouse_2F_hoenn_Text_Npc0, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_TEA_GRANNY
+	msgbox EcruteakCity_TeaHouse_2F_hoenn_Text_Npc0, MSGBOX_DEFAULT
+	release
 	end
 
 EcruteakCity_TeaHouse_2F_hoenn_Text_Npc0:

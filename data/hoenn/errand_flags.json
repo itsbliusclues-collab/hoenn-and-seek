@@ -65,6 +65,22 @@
    "kanto:flag",
    19
   ],
+  "FLAG_HOENN_ERRAND_BEAST_ENTEI_DONE": [
+   "johto:flag",
+   17
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_RAIKOU_ASKED": [
+   "johto:flag",
+   16
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_RAIKOU_DONE": [
+   "johto:flag",
+   15
+  ],
+  "FLAG_HOENN_ERRAND_BEAST_SUICUNE_DONE": [
+   "johto:flag",
+   18
+  ],
   "FLAG_HOENN_ERRAND_BIKE_PIKACHU_ASKED": [
    "kanto:flag",
    15
@@ -72,6 +88,22 @@
   "FLAG_HOENN_ERRAND_BIKE_PIKACHU_DONE": [
    "kanto:flag",
    14
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_36_DONE": [
+   "johto:flag",
+   29
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_37_DONE": [
+   "johto:flag",
+   30
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_38_EAST_DONE": [
+   "johto:flag",
+   31
+  ],
+  "FLAG_HOENN_ERRAND_BRANCH_38_WEST_DONE": [
+   "johto:flag",
+   32
   ],
   "FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_ASKED": [
    "kanto:flag",
@@ -553,6 +585,38 @@
    "kanto:flag",
    20
   ],
+  "FLAG_HOENN_ERRAND_TEA_GUARD_DONE": [
+   "johto:flag",
+   22
+  ],
+  "FLAG_HOENN_ERRAND_TEA_PACK_DONE": [
+   "johto:flag",
+   21
+  ],
+  "FLAG_HOENN_ERRAND_TIN_BELLS_ASKED": [
+   "johto:flag",
+   20
+  ],
+  "FLAG_HOENN_ERRAND_TIN_BELLS_DONE": [
+   "johto:flag",
+   19
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_14_DONE": [
+   "johto:flag",
+   25
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_26_DONE": [
+   "johto:flag",
+   26
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_5_ASKED": [
+   "johto:flag",
+   24
+  ],
+  "FLAG_HOENN_ERRAND_UNOWN_5_DONE": [
+   "johto:flag",
+   23
+  ],
   "FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_ASKED": [
    "hoenn:flag",
    22
@@ -597,6 +661,14 @@
    "kanto:flag",
    6
   ],
+  "FLAG_HOENN_ERRAND_WOODSMAN_ASKED": [
+   "johto:flag",
+   28
+  ],
+  "FLAG_HOENN_ERRAND_WOODSMAN_DONE": [
+   "johto:flag",
+   27
+  ],
   "FLAG_HOENN_WEEKLY_ERRAND_BUG_CLUB_WEEKLY": [
    "kanto:weekly",
    4
@@ -640,6 +712,10 @@
   "FLAG_HOENN_WEEKLY_ERRAND_SOOTOPOLIS_DANCE": [
    "hoenn:weekly",
    5
+  ],
+  "FLAG_HOENN_WEEKLY_ERRAND_TIN_BELLS": [
+   "johto:weekly",
+   0
   ],
   "FLAG_HOENN_WEEKLY_ERRAND_VIRIDIAN_FISHER": [
    "kanto:weekly",

@@ -45,6 +45,7 @@ enum HoennHintCondType
     HINT_IF_DEX_CAUGHT_MIN,   // at least value species caught (national POKéDEX)
     HINT_IF_BASE_DECOR_MIN,   // at least value decorations placed in your own SECRET BASE
     HINT_IF_PARTY_RIBBON,     // a party Pokémon (not an egg) has a contest RIBBON
+    HINT_IF_UNOWN_LETTERS_MIN, // at least value different UNOWN letters in the party and the PC boxes
 };
 
 // HINT_IF_WEATHER's groups (gen_hoenn_hints.py's WEATHER_GROUPS).

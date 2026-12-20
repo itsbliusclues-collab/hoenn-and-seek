@@ -4,6 +4,7 @@ EcruteakCity_House1_hns_MapScripts::
 EcruteakCity_House1_EventScript_Gramps::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_BEAST_GRAMPS
 	msgbox EcruteakLugiaSpeechHouse_Text_Gramps, MSGBOX_DEFAULT
 	closemessage
 	release

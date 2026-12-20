@@ -446,3 +446,54 @@ HoennSeek_EventScript_ErrandCoachService::
 HoennSeek_Text_CoachDefeat:
 	.string "Aww, I lost again!\n"
 	.string "But I'm learning!$"
+
+@ TIN_BELLS: polishing TIN TOWER's bells with the ECRUTEAK sage (a fade and three
+@ rings of the bell).
+HoennSeek_EventScript_ErrandTinBellsService::
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_M_HEAL_BELL
+	waitse
+	delay 20
+	playse SE_M_HEAL_BELL
+	waitse
+	delay 20
+	playse SE_M_HEAL_BELL
+	waitse
+	fadescreenswapbuffers FADE_FROM_BLACK
+	setvar VAR_RESULT, TRUE
+	return
+
+@ BRANCH_*: the dead branches over ROUTES 36-38 (WOODSMAN). Each sign runs its
+@ errand first; otherwise it's just a tree.
+HoennSeek_EventScript_Branch36::
+	lockall
+	call HoennSeek_EventScript_Giver_BRANCH_36
+	msgbox HoennSeek_Text_RouteTree, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Branch37::
+	lockall
+	call HoennSeek_EventScript_Giver_BRANCH_37
+	msgbox HoennSeek_Text_RouteTree, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Branch38East::
+	lockall
+	call HoennSeek_EventScript_Giver_BRANCH_38_EAST
+	msgbox HoennSeek_Text_RouteTree, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Branch38West::
+	lockall
+	call HoennSeek_EventScript_Giver_BRANCH_38_WEST
+	msgbox HoennSeek_Text_RouteTree, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_Text_RouteTree:
+	.string "An old tree with a thick trunk.\n"
+	.string "Its bark is rough and scarred.$"

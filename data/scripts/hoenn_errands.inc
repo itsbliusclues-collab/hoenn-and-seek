@@ -351,6 +351,60 @@ HoennSeek_EventScript_Giver_GOLDENROD_MILK_MAN::
 	call HoennSeek_EventScript_Errand_GOLDENROD_MILTANK
 	return
 
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BEAST_GRAMPS::
+	call HoennSeek_EventScript_Errand_BEAST_RAIKOU
+	call HoennSeek_EventScript_Errand_BEAST_ENTEI
+	call HoennSeek_EventScript_Errand_BEAST_SUICUNE
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BELL_SAGE::
+	call HoennSeek_EventScript_Errand_TIN_BELLS
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_TEA_GRANNY::
+	call HoennSeek_EventScript_Errand_TEA_PACK
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_SAFFRON_GUARD::
+	call HoennSeek_EventScript_Errand_TEA_GUARD
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_CALLIGRAPHER::
+	call HoennSeek_EventScript_Errand_UNOWN_5
+	call HoennSeek_EventScript_Errand_UNOWN_14
+	call HoennSeek_EventScript_Errand_UNOWN_26
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_WOODSMAN::
+	call HoennSeek_EventScript_Errand_WOODSMAN
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BRANCH_36::
+	call HoennSeek_EventScript_Errand_BRANCH_36
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BRANCH_37::
+	call HoennSeek_EventScript_Errand_BRANCH_37
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BRANCH_38_EAST::
+	call HoennSeek_EventScript_Errand_BRANCH_38_EAST
+	return
+
+@ Called at the top of the giver's own script: returns if no errand had anything to say.
+HoennSeek_EventScript_Giver_BRANCH_38_WEST::
+	call HoennSeek_EventScript_Errand_BRANCH_38_WEST
+	return
+
 @ HERBALIST_MINT: VIRIDIAN herbalist: one MINT of your choice a week (the engine's test errand).
 HoennSeek_EventScript_Errand_HERBALIST_MINT::
 	setvar VAR_0x8004, ERRAND_HERBALIST_MINT
@@ -3627,6 +3681,476 @@ HoennSeek_EventScript_Errand_GOLDENROD_MILTANK_Full:
 	release
 	end
 
+@ BEAST_RAIKOU: ECRUTEAK House 1: the old man collects stories of the three beasts; show him RAIKOU for a MAGNET and a STAR PIECE.
+HoennSeek_EventScript_Errand_BEAST_RAIKOU::
+	setvar VAR_0x8004, ERRAND_BEAST_RAIKOU
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_BEAST_RAIKOU_Intro
+	goto HoennSeek_EventScript_Errand_BEAST_RAIKOU_Ready
+
+HoennSeek_EventScript_Errand_BEAST_RAIKOU_Intro:
+	setflag FLAG_HOENN_ERRAND_BEAST_RAIKOU_ASKED
+	msgbox HoennSeek_Text_Errand_BEAST_RAIKOU_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_BEAST_RAIKOU
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_BEAST_RAIKOU_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_BEAST_RAIKOU_Ready:
+	msgbox HoennSeek_Text_Errand_BEAST_RAIKOU_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_MAGNET, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_RAIKOU_Full
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_RAIKOU_Full
+	setflag FLAG_HOENN_ERRAND_BEAST_RAIKOU_DONE
+	giveitem ITEM_MAGNET, 1
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_BEAST_RAIKOU_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BEAST_RAIKOU_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BEAST_ENTEI: ECRUTEAK House 1: the old man collects stories of the three beasts; show him ENTEI for a CHARCOAL and a STAR PIECE.
+HoennSeek_EventScript_Errand_BEAST_ENTEI::
+	setvar VAR_0x8004, ERRAND_BEAST_ENTEI
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_BEAST_ENTEI_Ready
+
+HoennSeek_EventScript_Errand_BEAST_ENTEI_Ready:
+	msgbox HoennSeek_Text_Errand_BEAST_ENTEI_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_CHARCOAL, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_ENTEI_Full
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_ENTEI_Full
+	setflag FLAG_HOENN_ERRAND_BEAST_ENTEI_DONE
+	giveitem ITEM_CHARCOAL, 1
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_BEAST_ENTEI_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BEAST_ENTEI_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BEAST_SUICUNE: ECRUTEAK House 1: the old man collects stories of the three beasts; show him SUICUNE for a MYSTIC WATER and a STAR PIECE.
+HoennSeek_EventScript_Errand_BEAST_SUICUNE::
+	setvar VAR_0x8004, ERRAND_BEAST_SUICUNE
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_BEAST_SUICUNE_After
+	goto HoennSeek_EventScript_Errand_BEAST_SUICUNE_Ready
+
+HoennSeek_EventScript_Errand_BEAST_SUICUNE_After:
+	msgbox HoennSeek_Text_Errand_BEAST_SUICUNE_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BEAST_SUICUNE_Ready:
+	msgbox HoennSeek_Text_Errand_BEAST_SUICUNE_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_MYSTIC_WATER, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_SUICUNE_Full
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_SUICUNE_Full
+	setflag FLAG_HOENN_ERRAND_BEAST_SUICUNE_DONE
+	giveitem ITEM_MYSTIC_WATER, 1
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_BEAST_SUICUNE_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_BEAST_SUICUNE_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ TIN_BELLS: ECRUTEAK's sage office: help the old sage polish TIN TOWER's bells once a week; SACRED ASH the first time, then BERRIES.
+HoennSeek_EventScript_Errand_TIN_BELLS::
+	setvar VAR_0x8004, ERRAND_TIN_BELLS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_TODAY, HoennSeek_EventScript_Errand_TIN_BELLS_Today
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_TIN_BELLS_Intro
+	goto HoennSeek_EventScript_Errand_TIN_BELLS_Ready
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Today:
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_today, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Intro:
+	setflag FLAG_HOENN_ERRAND_TIN_BELLS_ASKED
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_TIN_BELLS
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_TIN_BELLS_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Ready:
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_ready, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_confirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_Errand_TIN_BELLS_Decline
+	call HoennSeek_EventScript_ErrandTinBellsService
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TIN_BELLS_Cancel
+	goto_if_set FLAG_HOENN_ERRAND_TIN_BELLS_DONE, HoennSeek_EventScript_Errand_TIN_BELLS_Again
+	checkitemspace ITEM_SACRED_ASH, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TIN_BELLS_Full
+	setflag FLAG_HOENN_ERRAND_TIN_BELLS_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_TIN_BELLS
+	giveitem ITEM_SACRED_ASH, 1
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_thanks_first, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Again:
+	randomelement ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY, ITEM_SITRUS_BERRY, ITEM_LUM_BERRY, ITEM_LEPPA_BERRY
+	copyvar VAR_0x8006, VAR_RESULT
+	checkitemspace VAR_0x8006, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TIN_BELLS_Full
+	setflag FLAG_HOENN_ERRAND_TIN_BELLS_DONE
+	setflag FLAG_HOENN_WEEKLY_ERRAND_TIN_BELLS
+	giveitem VAR_0x8006, 3
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Decline:
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_decline, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Cancel:
+	msgbox HoennSeek_Text_Errand_TIN_BELLS_cancel, MSGBOX_DEFAULT
+	return
+
+HoennSeek_EventScript_Errand_TIN_BELLS_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ TEA_PACK: ECRUTEAK tea house 2F: the old woman gives you her TEA for the thirsty officer at SAFFRON's north gate (TEA_GUARD).
+HoennSeek_EventScript_Errand_TEA_PACK::
+	setvar VAR_0x8004, ERRAND_TEA_PACK
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_TEA_PACK_After
+	goto HoennSeek_EventScript_Errand_TEA_PACK_Ready
+
+HoennSeek_EventScript_Errand_TEA_PACK_After:
+	msgbox HoennSeek_Text_Errand_TEA_PACK_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TEA_PACK_Ready:
+	msgbox HoennSeek_Text_Errand_TEA_PACK_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_TEA, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TEA_PACK_Full
+	setflag FLAG_HOENN_ERRAND_TEA_PACK_DONE
+	giveitem ITEM_TEA, 1
+	msgbox HoennSeek_Text_Errand_TEA_PACK_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TEA_PACK_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ TEA_GUARD: SAFFRON's north gate (ROUTE 5): the officer drinks the ECRUTEAK TEA and gives you LEFTOVERS from his lunches.
+HoennSeek_EventScript_Errand_TEA_GUARD::
+	setvar VAR_0x8004, ERRAND_TEA_GUARD
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_DONE, HoennSeek_EventScript_Errand_TEA_GUARD_After
+	goto HoennSeek_EventScript_Errand_TEA_GUARD_Ready
+
+HoennSeek_EventScript_Errand_TEA_GUARD_After:
+	msgbox HoennSeek_Text_Errand_TEA_GUARD_after, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TEA_GUARD_Ready:
+	msgbox HoennSeek_Text_Errand_TEA_GUARD_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_LEFTOVERS, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TEA_GUARD_Full
+	removeitem ITEM_TEA, 1
+	setflag FLAG_HOENN_ERRAND_TEA_GUARD_DONE
+	giveitem ITEM_LEFTOVERS, 1
+	msgbox HoennSeek_Text_Errand_TEA_GUARD_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_TEA_GUARD_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ UNOWN_5: ECRUTEAK calligraphy school: the teacher copies UNOWN shapes; show 5 different letters (party and PC boxes).
+HoennSeek_EventScript_Errand_UNOWN_5::
+	setvar VAR_0x8004, ERRAND_UNOWN_5
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_UNOWN_5_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_UNOWN_5_Wait
+	goto HoennSeek_EventScript_Errand_UNOWN_5_Ready
+
+HoennSeek_EventScript_Errand_UNOWN_5_Wait:
+	msgbox HoennSeek_Text_Errand_UNOWN_5_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_UNOWN_5_Intro:
+	setflag FLAG_HOENN_ERRAND_UNOWN_5_ASKED
+	msgbox HoennSeek_Text_Errand_UNOWN_5_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_UNOWN_5
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_UNOWN_5_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_UNOWN_5_Ready:
+	msgbox HoennSeek_Text_Errand_UNOWN_5_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_5_Full
+	setflag FLAG_HOENN_ERRAND_UNOWN_5_DONE
+	giveitem ITEM_STAR_PIECE, 1
+	msgbox HoennSeek_Text_Errand_UNOWN_5_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_UNOWN_5_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ UNOWN_14: ECRUTEAK calligraphy school: the teacher copies UNOWN shapes; show 14 different letters (party and PC boxes).
+HoennSeek_EventScript_Errand_UNOWN_14::
+	setvar VAR_0x8004, ERRAND_UNOWN_14
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_UNOWN_14_Ready
+
+HoennSeek_EventScript_Errand_UNOWN_14_Ready:
+	msgbox HoennSeek_Text_Errand_UNOWN_14_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 2
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_14_Full
+	setflag FLAG_HOENN_ERRAND_UNOWN_14_DONE
+	giveitem ITEM_STAR_PIECE, 2
+	msgbox HoennSeek_Text_Errand_UNOWN_14_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_UNOWN_14_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ UNOWN_26: ECRUTEAK calligraphy school: the teacher copies UNOWN shapes; show 26 different letters (party and PC boxes).
+HoennSeek_EventScript_Errand_UNOWN_26::
+	setvar VAR_0x8004, ERRAND_UNOWN_26
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto HoennSeek_EventScript_Errand_UNOWN_26_Ready
+
+HoennSeek_EventScript_Errand_UNOWN_26_Ready:
+	msgbox HoennSeek_Text_Errand_UNOWN_26_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_STAR_PIECE, 3
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_26_Full
+	checkdecorspace DECOR_UNOWN_DOLL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_26_Full
+	setflag FLAG_HOENN_ERRAND_UNOWN_26_DONE
+	giveitem ITEM_STAR_PIECE, 3
+	givedecoration DECOR_UNOWN_DOLL
+	msgbox HoennSeek_Text_Errand_UNOWN_26_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_UNOWN_26_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ WOODSMAN: ECRUTEAK woodsman's hut: CUT the dead branches off four trees on ROUTES 36-38 (the BRANCH_* signs); he carves you a HEAVY DESK.
+HoennSeek_EventScript_Errand_WOODSMAN::
+	setvar VAR_0x8004, ERRAND_WOODSMAN
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_ASK, HoennSeek_EventScript_Errand_WOODSMAN_Intro
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_WOODSMAN_Wait
+	goto HoennSeek_EventScript_Errand_WOODSMAN_Ready
+
+HoennSeek_EventScript_Errand_WOODSMAN_Wait:
+	msgbox HoennSeek_Text_Errand_WOODSMAN_wait, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_WOODSMAN_Intro:
+	setflag FLAG_HOENN_ERRAND_WOODSMAN_ASKED
+	msgbox HoennSeek_Text_Errand_WOODSMAN_intro, MSGBOX_DEFAULT
+	setvar VAR_0x8004, ERRAND_WOODSMAN
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_READY, HoennSeek_EventScript_Errand_WOODSMAN_Ready
+	release
+	end
+
+HoennSeek_EventScript_Errand_WOODSMAN_Ready:
+	msgbox HoennSeek_Text_Errand_WOODSMAN_ready, MSGBOX_DEFAULT
+	checkitemspace ITEM_MIRACLE_SEED, 1
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_WOODSMAN_Full
+	checkdecorspace DECOR_HEAVY_DESK
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_WOODSMAN_Full
+	setflag FLAG_HOENN_ERRAND_WOODSMAN_DONE
+	giveitem ITEM_MIRACLE_SEED, 1
+	givedecoration DECOR_HEAVY_DESK
+	msgbox HoennSeek_Text_Errand_WOODSMAN_thanks, MSGBOX_DEFAULT
+	release
+	end
+
+HoennSeek_EventScript_Errand_WOODSMAN_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	release
+	end
+
+@ BRANCH_36: A dead branch over the path on ROUTE 36 (WOODSMAN).
+HoennSeek_EventScript_Errand_BRANCH_36::
+	setvar VAR_0x8004, ERRAND_BRANCH_36
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BRANCH_36_Wait
+	goto HoennSeek_EventScript_Errand_BRANCH_36_Ready
+
+HoennSeek_EventScript_Errand_BRANCH_36_Wait:
+	msgbox HoennSeek_Text_Errand_BRANCH_36_wait, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_36_Ready:
+	msgbox HoennSeek_Text_Errand_BRANCH_36_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_BRANCH_36_DONE
+	msgbox HoennSeek_Text_Errand_BRANCH_36_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_36_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ BRANCH_37: A dead branch over the path on ROUTE 37 (WOODSMAN).
+HoennSeek_EventScript_Errand_BRANCH_37::
+	setvar VAR_0x8004, ERRAND_BRANCH_37
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BRANCH_37_Wait
+	goto HoennSeek_EventScript_Errand_BRANCH_37_Ready
+
+HoennSeek_EventScript_Errand_BRANCH_37_Wait:
+	msgbox HoennSeek_Text_Errand_BRANCH_37_wait, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_37_Ready:
+	msgbox HoennSeek_Text_Errand_BRANCH_37_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_BRANCH_37_DONE
+	msgbox HoennSeek_Text_Errand_BRANCH_37_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_37_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ BRANCH_38_EAST: A dead branch over the path on ROUTE 38, east (WOODSMAN).
+HoennSeek_EventScript_Errand_BRANCH_38_EAST::
+	setvar VAR_0x8004, ERRAND_BRANCH_38_EAST
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BRANCH_38_EAST_Wait
+	goto HoennSeek_EventScript_Errand_BRANCH_38_EAST_Ready
+
+HoennSeek_EventScript_Errand_BRANCH_38_EAST_Wait:
+	msgbox HoennSeek_Text_Errand_BRANCH_38_EAST_wait, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_38_EAST_Ready:
+	msgbox HoennSeek_Text_Errand_BRANCH_38_EAST_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_BRANCH_38_EAST_DONE
+	msgbox HoennSeek_Text_Errand_BRANCH_38_EAST_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_38_EAST_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ BRANCH_38_WEST: A dead branch over the path on ROUTE 38, west (WOODSMAN).
+HoennSeek_EventScript_Errand_BRANCH_38_WEST::
+	setvar VAR_0x8004, ERRAND_BRANCH_38_WEST
+	specialvar VAR_RESULT, HoennErrandState
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_SILENT, HoennSeek_EventScript_ErrandReturn
+	lockall
+	goto_if_eq VAR_RESULT, HOENN_ERRAND_WAIT, HoennSeek_EventScript_Errand_BRANCH_38_WEST_Wait
+	goto HoennSeek_EventScript_Errand_BRANCH_38_WEST_Ready
+
+HoennSeek_EventScript_Errand_BRANCH_38_WEST_Wait:
+	msgbox HoennSeek_Text_Errand_BRANCH_38_WEST_wait, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_38_WEST_Ready:
+	msgbox HoennSeek_Text_Errand_BRANCH_38_WEST_ready, MSGBOX_DEFAULT
+	setflag FLAG_HOENN_ERRAND_BRANCH_38_WEST_DONE
+	msgbox HoennSeek_Text_Errand_BRANCH_38_WEST_thanks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSeek_EventScript_Errand_BRANCH_38_WEST_Full:
+	msgbox HoennSeek_Text_ErrandFull, MSGBOX_DEFAULT
+	releaseall
+	end
+
 HoennSeek_Text_ErrandFull::
 	.string "Oh, your BAG is full. Come back\nwhen you've made some room!$"
 
@@ -4628,3 +5152,141 @@ HoennSeek_Text_Errand_GOLDENROD_MILTANK_thanks::
 
 HoennSeek_Text_Errand_GOLDENROD_MILTANK_today::
 	.string "One bottle a day! I need my\nstrength for my seventh try.$"
+
+HoennSeek_Text_Errand_BEAST_RAIKOU_ready::
+	.string "That… that's RAIKOU! The one born\nof the thunder!\pI saw it run from the BURNED TOWER\nwhen I was a boy. I never thought\lI'd see it so close.$"
+
+HoennSeek_Text_Errand_BEAST_RAIKOU_thanks::
+	.string "Take this. I've kept it for the\nday one of the three came back\lto ECRUTEAK.$"
+
+HoennSeek_Text_Errand_BEAST_RAIKOU_intro::
+	.string "Three POKéMON ran from the BURNED\nTOWER the night it burned. RAIKOU,\lENTEI and SUICUNE.\pThey've roamed JOHTO ever since.\nI'm too old to chase them now.\pIf you ever catch one, bring it\nhere. I'd give anything to see one\lagain before I go.$"
+
+HoennSeek_Text_Errand_BEAST_ENTEI_ready::
+	.string "That… that's ENTEI! The one born\nof the fire!\pI saw it run from the BURNED TOWER\nwhen I was a boy. I never thought\lI'd see it so close.$"
+
+HoennSeek_Text_Errand_BEAST_ENTEI_thanks::
+	.string "Take this. I've kept it for the\nday one of the three came back\lto ECRUTEAK.$"
+
+HoennSeek_Text_Errand_BEAST_SUICUNE_ready::
+	.string "That… that's SUICUNE! The one born\nof the rain!\pI saw it run from the BURNED TOWER\nwhen I was a boy. I never thought\lI'd see it so close.$"
+
+HoennSeek_Text_Errand_BEAST_SUICUNE_thanks::
+	.string "Take this. I've kept it for the\nday one of the three came back\lto ECRUTEAK.$"
+
+HoennSeek_Text_Errand_BEAST_SUICUNE_after::
+	.string "All three beasts, in my own house!\nNow I can tell my stories and say\lI saw them myself.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_intro::
+	.string "MORTY told me you carry his FOG\nBADGE. Then you have the patience\lfor bells.\pEach week the sages polish the\nbells that hang in the TIN TOWER's\leaves. My arms aren't what\lthey were.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_ready::
+	.string "The bells are dull again. The wind\noff the mountains does it.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_confirm::
+	.string "Will you help me polish the bells?$"
+
+HoennSeek_Text_Errand_TIN_BELLS_decline::
+	.string "Another time, then. The bells will\nwait. They always have.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_thanks_first::
+	.string "Listen! They ring true again.\pLong ago a sage gave me this for\nmy first polishing. Now it's\lyours. Keep it safe.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_thanks::
+	.string "Listen to them ring! Here, from\nthe tower's garden.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_today::
+	.string "The bells still shine from this\nweek. Come again next week.$"
+
+HoennSeek_Text_Errand_TIN_BELLS_cancel::
+	.string "Another time, then. The bells\nwill wait.$"
+
+HoennSeek_Text_Errand_TEA_PACK_ready::
+	.string "You've been to KANTO, haven't you?\nI went once, when I was young.\pThe officer at SAFFRON's north\ngate looked so thirsty, standing\lthere all day. I've thought about\lhim for sixty years.\pHis grandson must stand there now.\nTake him a cup of my TEA,\lwould you?$"
+
+HoennSeek_Text_Errand_TEA_PACK_thanks::
+	.string "Mind you don't spill it. Tell him\nit's from ECRUTEAK.$"
+
+HoennSeek_Text_Errand_TEA_PACK_after::
+	.string "Did the officer like my TEA? Of\ncourse he did.$"
+
+HoennSeek_Text_Errand_TEA_GUARD_ready::
+	.string "Is that TEA? From ECRUTEAK's\ntea house?\pMy grandfather stood at this gate\ntoo. He always said a lady from\lJOHTO looked at him like he needed\la drink.$"
+
+HoennSeek_Text_Errand_TEA_GUARD_thanks::
+	.string "Ahh… That's the best cup I've had\non duty.\pHere. My lunches always leave\nsomething over. My POKéMON loves\lnibbling on these.$"
+
+HoennSeek_Text_Errand_TEA_GUARD_after::
+	.string "Tell the lady in ECRUTEAK thank\nyou. From both of us.$"
+
+HoennSeek_Text_Errand_UNOWN_5_ready::
+	.string "5 different UNOWN letters! Let me\ncopy their shapes while I can.$"
+
+HoennSeek_Text_Errand_UNOWN_5_thanks::
+	.string "My pupils will learn from these\nstrokes for years. Please,\ltake this.\pIf you ever have 14 different\nletters, show me again.$"
+
+HoennSeek_Text_Errand_UNOWN_5_intro::
+	.string "The UNOWN write the oldest script\nthere is. Every letter is\la POKéMON.\pIf you catch UNOWN, show me their\nshapes. Even five different\lletters would teach my pupils\lso much.$"
+
+HoennSeek_Text_Errand_UNOWN_5_wait::
+	.string "Five different UNOWN letters, in\nyour party or your PC boxes. The\lRUINS OF ALPH is full of them.$"
+
+HoennSeek_Text_Errand_UNOWN_14_ready::
+	.string "14 different UNOWN letters! Let me\ncopy their shapes while I can.$"
+
+HoennSeek_Text_Errand_UNOWN_14_thanks::
+	.string "Fourteen! My pupils can almost\nwrite a sentence. Please,\ltake these.\pAll twenty-six… that's what I\ndream of copying one day.$"
+
+HoennSeek_Text_Errand_UNOWN_26_ready::
+	.string "26 different UNOWN letters! Let me\ncopy their shapes while I can.$"
+
+HoennSeek_Text_Errand_UNOWN_26_thanks::
+	.string "The whole alphabet! I never\nthought I'd see it in my lifetime.\pThis doll was my first teacher's.\nIt belongs with someone who knows\levery letter.$"
+
+HoennSeek_Text_Errand_WOODSMAN_intro::
+	.string "Storm season left dead branches\nhanging over the roads. One on\lROUTE 36, one on ROUTE 37, two on\lROUTE 38.\pI can't climb like I used to. If\nyour POKéMON can CUT, take them\ldown. Good wood shouldn't rot.$"
+
+HoennSeek_Text_Errand_WOODSMAN_wait::
+	.string "Four dead branches: one on ROUTE\n36, one on ROUTE 37, two on ROUTE\l38. A POKéMON that knows CUT can\ltake them down.$"
+
+HoennSeek_Text_Errand_WOODSMAN_ready::
+	.string "You took them all down! I gathered\nthe wood on my morning walk.\lSeasoned beautifully, too.$"
+
+HoennSeek_Text_Errand_WOODSMAN_thanks::
+	.string "I carved this from that wood.\nHeavy as a SNORLAX, and it'll\loutlast us both.$"
+
+HoennSeek_Text_Errand_BRANCH_36_wait::
+	.string "A dead branch hangs over the path.\nA POKéMON that knows CUT could\ltake it down.$"
+
+HoennSeek_Text_Errand_BRANCH_36_ready::
+	.string "A dead branch hangs over the path.\nThe woodsman's mark is on\lthe trunk.$"
+
+HoennSeek_Text_Errand_BRANCH_36_thanks::
+	.string "Your POKéMON used CUT! The branch\ndropped. The woodsman will gather\lthe wood.$"
+
+HoennSeek_Text_Errand_BRANCH_37_wait::
+	.string "A dead branch hangs over the path.\nA POKéMON that knows CUT could\ltake it down.$"
+
+HoennSeek_Text_Errand_BRANCH_37_ready::
+	.string "A dead branch hangs over the path.\nThe woodsman's mark is on\lthe trunk.$"
+
+HoennSeek_Text_Errand_BRANCH_37_thanks::
+	.string "Your POKéMON used CUT! The branch\ndropped. The woodsman will gather\lthe wood.$"
+
+HoennSeek_Text_Errand_BRANCH_38_EAST_wait::
+	.string "A dead branch hangs over the path.\nA POKéMON that knows CUT could\ltake it down.$"
+
+HoennSeek_Text_Errand_BRANCH_38_EAST_ready::
+	.string "A dead branch hangs over the path.\nThe woodsman's mark is on\lthe trunk.$"
+
+HoennSeek_Text_Errand_BRANCH_38_EAST_thanks::
+	.string "Your POKéMON used CUT! The branch\ndropped. The woodsman will gather\lthe wood.$"
+
+HoennSeek_Text_Errand_BRANCH_38_WEST_wait::
+	.string "A dead branch hangs over the path.\nA POKéMON that knows CUT could\ltake it down.$"
+
+HoennSeek_Text_Errand_BRANCH_38_WEST_ready::
+	.string "A dead branch hangs over the path.\nThe woodsman's mark is on\lthe trunk.$"
+
+HoennSeek_Text_Errand_BRANCH_38_WEST_thanks::
+	.string "Your POKéMON used CUT! The branch\ndropped. The woodsman will gather\lthe wood.$"

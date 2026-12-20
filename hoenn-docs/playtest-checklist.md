@@ -1651,3 +1651,13 @@ Tested in the emulator: all 7 errands start to finish (`errands_johto_a_run.py`,
 - [ ] After the second BADGE, three days of battles with PERCY in GOLDENROD House 3 for the LUCKY EGG.
 - [ ] GOLDENROD House 2's MOOMOO MILK after WHITNEY, once a day.
 - [ ] The five new hint lines mention these until each is done.
+
+## Errands, Johto part B: ECRUTEAK (Dec 20; `region-content-plan.md`)
+Tested in the emulator: all 14 errands start to finish (`errands_johto_b_run.py`, every check passes). Still to try on real play:
+- [ ] ECRUTEAK House 1's old man with RAIKOU, ENTEI and SUICUNE caught over a real game (each gives its item and a STAR PIECE).
+- [ ] After the fourth BADGE, the BELL sage's weekly bell polish: SACRED ASH the first week, BERRIES after; once a week.
+- [ ] As JOHTO CHAMPION, the TEA HOUSE granny's TEA, then SAFFRON's ROUTE 5 gate guard (LEFTOVERS).
+- [ ] The calligraphy sage at 5, 14 and 26 UNOWN letters caught for real (boxes count).
+- [ ] The woodsman's branches: ROUTE 36 (34–35,14), ROUTE 37 (10–11,16), ROUTE 38 (40–41,10) and (5,23) are easy to find and reachable on foot; CUT clears each.
+- [ ] The five new hint lines mention these until each is done; ROUTE 6's BUG CLUB now speaks its errand on every talk.
+

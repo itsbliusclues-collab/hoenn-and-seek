@@ -1153,6 +1153,7 @@ HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 
 @ Route6_BugClub_hoenn
 HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
+	call HoennSeek_EventScript_Giver_BUG_CLUB
 	callnative HoennSeek_NpcHint
 	.2byte 143
 	goto_if_eq VAR_RESULT, FALSE, Route6_BugClub_hoenn_EventScript_Npc0
@@ -1209,6 +1210,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 
 @ EcruteakCity_CalligraphySchool_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
+	call HoennSeek_EventScript_Giver_CALLIGRAPHER
 	callnative HoennSeek_NpcHint
 	.2byte 150
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3
@@ -1225,6 +1227,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 
 @ EcruteakCity_WoodsmansHut_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
+	call HoennSeek_EventScript_Giver_WOODSMAN
 	callnative HoennSeek_NpcHint
 	.2byte 152
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_WoodsmansHut_hoenn_EventScript_Npc0
@@ -2179,6 +2182,21 @@ HoennSeek_Text_Hint_LineStoryErrandBraille::
 
 HoennSeek_Text_Hint_LineStoryErrandHotEgg::
 	.string "An old lady warms EGGS in the hot\nsprings every day. Her husband\llives in the house next to the\lHERB SHOP.$"
+
+HoennSeek_Text_Hint_LineStoryErrandBeasts::
+	.string "The old man in the house by the\nDANCE THEATER saw the three beasts\lrun from the BURNED TOWER. He'd\llove to see one again.$"
+
+HoennSeek_Text_Hint_LineStoryErrandTinBells::
+	.string "The old sage in the office by the\nTIN TOWER polishes its bells every\lweek. He could use a younger pair\lof hands.$"
+
+HoennSeek_Text_Hint_LineStoryErrandWoodsman::
+	.string "The woodsman in the southwest hut\nworries about the dead branches\lover ROUTES 36 to 38 since the\llast storms.$"
+
+HoennSeek_Text_Hint_LineStoryErrandUnownShapes::
+	.string "ECRUTEAK's calligraphy teacher\ncopies UNOWN letters. Show him the\lones you catch and he'll pay you\lfor the lesson.$"
+
+HoennSeek_Text_Hint_LineStoryErrandTeaGuard::
+	.string "The officer at the north gate\nstands there all day. His\lgrandfather got a cup of TEA from\la JOHTO lady once and still talks\labout it.$"
 
 HoennSeek_Text_Hint_LineStoryErrandElmLunch::
 	.string "PROF. ELM forgets to eat when he's\nbusy. His wife packs him a lunch\levery day, if someone will carry\lit over.$"

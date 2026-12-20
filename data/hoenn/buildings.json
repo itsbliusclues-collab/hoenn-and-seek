@@ -1202,6 +1202,7 @@
           "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
           "x": 6,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_TEA_GRANNY",
           "facing": "left",
           "text": [
             "I've poured tea in this house for sixty years.",
@@ -1245,6 +1246,7 @@
           "gfx": "OBJ_EVENT_GFX_SAGE_HNS",
           "x": 6,
           "y": 2,
+          "first_call": "HoennSeek_EventScript_Giver_CALLIGRAPHER",
           "facing": "down",
           "text": [
             "Writing is older than any of us. The UNOWN wrote long before people did.",
@@ -1315,6 +1317,7 @@
           "gfx": "OBJ_EVENT_GFX_HIKER_HNS",
           "x": 9,
           "y": 4,
+          "first_call": "HoennSeek_EventScript_Giver_WOODSMAN",
           "facing": "left",
           "text": [
             "I cut the beams for the old tower when I was young. Then the lightning came.",

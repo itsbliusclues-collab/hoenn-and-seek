@@ -2467,6 +2467,440 @@
     "thanks": "A bottle of MOOMOO MILK, still cold.",
     "today": "One bottle a day! I need my strength for my seventh try."
    }
+  },
+  {
+   "region": "johto",
+   "key": "BEAST_RAIKOU",
+   "giver": "BEAST_GRAMPS",
+   "repeat": "once",
+   "_note": "ECRUTEAK House 1: the old man collects stories of the three beasts; show him RAIKOU for a MAGNET and a STAR PIECE.",
+   "needs": [
+    {
+     "party": "RAIKOU"
+    }
+   ],
+   "reward": [
+    [
+     "MAGNET",
+     1
+    ],
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "That… that's RAIKOU! The one born of the thunder!",
+     "I saw it run from the BURNED TOWER when I was a boy. I never thought I'd see it so close."
+    ],
+    "thanks": "Take this. I've kept it for the day one of the three came back to ECRUTEAK.",
+    "intro": [
+     "Three POKéMON ran from the BURNED TOWER the night it burned. RAIKOU, ENTEI and SUICUNE.",
+     "They've roamed JOHTO ever since. I'm too old to chase them now.",
+     "If you ever catch one, bring it here. I'd give anything to see one again before I go."
+    ]
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BEAST_ENTEI",
+   "giver": "BEAST_GRAMPS",
+   "repeat": "once",
+   "_note": "ECRUTEAK House 1: the old man collects stories of the three beasts; show him ENTEI for a CHARCOAL and a STAR PIECE.",
+   "needs": [
+    {
+     "party": "ENTEI"
+    }
+   ],
+   "reward": [
+    [
+     "CHARCOAL",
+     1
+    ],
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "That… that's ENTEI! The one born of the fire!",
+     "I saw it run from the BURNED TOWER when I was a boy. I never thought I'd see it so close."
+    ],
+    "thanks": "Take this. I've kept it for the day one of the three came back to ECRUTEAK."
+   },
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_BEAST_RAIKOU_ASKED"
+    }
+   ]
+  },
+  {
+   "region": "johto",
+   "key": "BEAST_SUICUNE",
+   "giver": "BEAST_GRAMPS",
+   "repeat": "once",
+   "_note": "ECRUTEAK House 1: the old man collects stories of the three beasts; show him SUICUNE for a MYSTIC WATER and a STAR PIECE.",
+   "needs": [
+    {
+     "party": "SUICUNE"
+    }
+   ],
+   "reward": [
+    [
+     "MYSTIC_WATER",
+     1
+    ],
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "That… that's SUICUNE! The one born of the rain!",
+     "I saw it run from the BURNED TOWER when I was a boy. I never thought I'd see it so close."
+    ],
+    "thanks": "Take this. I've kept it for the day one of the three came back to ECRUTEAK.",
+    "after": "All three beasts, in my own house! Now I can tell my stories and say I saw them myself."
+   },
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_BEAST_RAIKOU_ASKED"
+    }
+   ]
+  },
+  {
+   "region": "johto",
+   "key": "TIN_BELLS",
+   "giver": "BELL_SAGE",
+   "repeat": "weekly",
+   "_note": "ECRUTEAK's sage office: help the old sage polish TIN TOWER's bells once a week; SACRED ASH the first time, then BERRIES.",
+   "gate": [
+    {
+     "flag": "FLAG_BADGE04_GET"
+    }
+   ],
+   "confirm": true,
+   "service": "HoennSeek_EventScript_ErrandTinBellsService",
+   "reward_first": [
+    [
+     "SACRED_ASH",
+     1
+    ]
+   ],
+   "pool": [
+    "CHESTO_BERRY",
+    "PECHA_BERRY",
+    "SITRUS_BERRY",
+    "LUM_BERRY",
+    "LEPPA_BERRY"
+   ],
+   "pool_qty": 3,
+   "texts": {
+    "intro": [
+     "MORTY told me you carry his FOG BADGE. Then you have the patience for bells.",
+     "Each week the sages polish the bells that hang in the TIN TOWER's eaves. My arms aren't what they were."
+    ],
+    "ready": "The bells are dull again. The wind off the mountains does it.",
+    "confirm": "Will you help me polish the bells?",
+    "decline": "Another time, then. The bells will wait. They always have.",
+    "thanks_first": [
+     "Listen! They ring true again.",
+     "Long ago a sage gave me this for my first polishing. Now it's yours. Keep it safe."
+    ],
+    "thanks": "Listen to them ring! Here, from the tower's garden.",
+    "today": "The bells still shine from this week. Come again next week.",
+    "cancel": "Another time, then. The bells will wait."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "TEA_PACK",
+   "giver": "TEA_GRANNY",
+   "repeat": "once",
+   "_note": "ECRUTEAK tea house 2F: the old woman gives you her TEA for the thirsty officer at SAFFRON's north gate (TEA_GUARD).",
+   "gate": [
+    {
+     "flag": "FLAG_SYS_GAME_CLEAR"
+    }
+   ],
+   "reward": [
+    [
+     "TEA",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "You've been to KANTO, haven't you? I went once, when I was young.",
+     "The officer at SAFFRON's north gate looked so thirsty, standing there all day. I've thought about him for sixty years.",
+     "His grandson must stand there now. Take him a cup of my TEA, would you?"
+    ],
+    "thanks": "Mind you don't spill it. Tell him it's from ECRUTEAK.",
+    "after": "Did the officer like my TEA? Of course he did."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "TEA_GUARD",
+   "giver": "SAFFRON_GUARD",
+   "repeat": "once",
+   "_note": "SAFFRON's north gate (ROUTE 5): the officer drinks the ECRUTEAK TEA and gives you LEFTOVERS from his lunches.",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_TEA_PACK_DONE"
+    }
+   ],
+   "needs": [
+    {
+     "item": "TEA"
+    }
+   ],
+   "take": [
+    [
+     "TEA",
+     1
+    ]
+   ],
+   "reward": [
+    [
+     "LEFTOVERS",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": [
+     "Is that TEA? From ECRUTEAK's tea house?",
+     "My grandfather stood at this gate too. He always said a lady from JOHTO looked at him like he needed a drink."
+    ],
+    "thanks": [
+     "Ahh… That's the best cup I've had on duty.",
+     "Here. My lunches always leave something over. My POKéMON loves nibbling on these."
+    ],
+    "after": "Tell the lady in ECRUTEAK thank you. From both of us."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "UNOWN_5",
+   "giver": "CALLIGRAPHER",
+   "repeat": "once",
+   "_note": "ECRUTEAK calligraphy school: the teacher copies UNOWN shapes; show 5 different letters (party and PC boxes).",
+   "needs": [
+    {
+     "unown_letters_min": 5
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     1
+    ]
+   ],
+   "texts": {
+    "ready": "5 different UNOWN letters! Let me copy their shapes while I can.",
+    "thanks": [
+     "My pupils will learn from these strokes for years. Please, take this.",
+     "If you ever have 14 different letters, show me again."
+    ],
+    "intro": [
+     "The UNOWN write the oldest script there is. Every letter is a POKéMON.",
+     "If you catch UNOWN, show me their shapes. Even five different letters would teach my pupils so much."
+    ],
+    "wait": "Five different UNOWN letters, in your party or your PC boxes. The RUINS OF ALPH is full of them."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "UNOWN_14",
+   "giver": "CALLIGRAPHER",
+   "repeat": "once",
+   "_note": "ECRUTEAK calligraphy school: the teacher copies UNOWN shapes; show 14 different letters (party and PC boxes).",
+   "needs": [
+    {
+     "unown_letters_min": 14
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     2
+    ]
+   ],
+   "texts": {
+    "ready": "14 different UNOWN letters! Let me copy their shapes while I can.",
+    "thanks": [
+     "Fourteen! My pupils can almost write a sentence. Please, take these.",
+     "All twenty-six… that's what I dream of copying one day."
+    ]
+   },
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_UNOWN_5_DONE"
+    }
+   ]
+  },
+  {
+   "region": "johto",
+   "key": "UNOWN_26",
+   "giver": "CALLIGRAPHER",
+   "repeat": "once",
+   "_note": "ECRUTEAK calligraphy school: the teacher copies UNOWN shapes; show 26 different letters (party and PC boxes).",
+   "needs": [
+    {
+     "unown_letters_min": 26
+    }
+   ],
+   "reward": [
+    [
+     "STAR_PIECE",
+     3
+    ]
+   ],
+   "texts": {
+    "ready": "26 different UNOWN letters! Let me copy their shapes while I can.",
+    "thanks": [
+     "The whole alphabet! I never thought I'd see it in my lifetime.",
+     "This doll was my first teacher's. It belongs with someone who knows every letter."
+    ]
+   },
+   "decoration": "UNOWN_DOLL",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_UNOWN_14_DONE"
+    }
+   ]
+  },
+  {
+   "region": "johto",
+   "key": "WOODSMAN",
+   "giver": "WOODSMAN",
+   "repeat": "once",
+   "_note": "ECRUTEAK woodsman's hut: CUT the dead branches off four trees on ROUTES 36-38 (the BRANCH_* signs); he carves you a HEAVY DESK.",
+   "needs": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_BRANCH_36_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_BRANCH_37_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_BRANCH_38_EAST_DONE"
+    },
+    {
+     "flag": "FLAG_HOENN_ERRAND_BRANCH_38_WEST_DONE"
+    }
+   ],
+   "reward": [
+    [
+     "MIRACLE_SEED",
+     1
+    ]
+   ],
+   "decoration": "HEAVY_DESK",
+   "texts": {
+    "intro": [
+     "Storm season left dead branches hanging over the roads. One on ROUTE 36, one on ROUTE 37, two on ROUTE 38.",
+     "I can't climb like I used to. If your POKéMON can CUT, take them down. Good wood shouldn't rot."
+    ],
+    "wait": "Four dead branches: one on ROUTE 36, one on ROUTE 37, two on ROUTE 38. A POKéMON that knows CUT can take them down.",
+    "ready": "You took them all down! I gathered the wood on my morning walk. Seasoned beautifully, too.",
+    "thanks": "I carved this from that wood. Heavy as a SNORLAX, and it'll outlast us both."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BRANCH_36",
+   "giver": "BRANCH_36",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A dead branch over the path on ROUTE 36 (WOODSMAN).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_WOODSMAN_ASKED"
+    }
+   ],
+   "needs": [
+    {
+     "knows_move": "CUT"
+    }
+   ],
+   "texts": {
+    "wait": "A dead branch hangs over the path. A POKéMON that knows CUT could take it down.",
+    "ready": "A dead branch hangs over the path. The woodsman's mark is on the trunk.",
+    "thanks": "Your POKéMON used CUT! The branch dropped. The woodsman will gather the wood."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BRANCH_37",
+   "giver": "BRANCH_37",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A dead branch over the path on ROUTE 37 (WOODSMAN).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_WOODSMAN_ASKED"
+    }
+   ],
+   "needs": [
+    {
+     "knows_move": "CUT"
+    }
+   ],
+   "texts": {
+    "wait": "A dead branch hangs over the path. A POKéMON that knows CUT could take it down.",
+    "ready": "A dead branch hangs over the path. The woodsman's mark is on the trunk.",
+    "thanks": "Your POKéMON used CUT! The branch dropped. The woodsman will gather the wood."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BRANCH_38_EAST",
+   "giver": "BRANCH_38_EAST",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A dead branch over the path on ROUTE 38, east (WOODSMAN).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_WOODSMAN_ASKED"
+    }
+   ],
+   "needs": [
+    {
+     "knows_move": "CUT"
+    }
+   ],
+   "texts": {
+    "wait": "A dead branch hangs over the path. A POKéMON that knows CUT could take it down.",
+    "ready": "A dead branch hangs over the path. The woodsman's mark is on the trunk.",
+    "thanks": "Your POKéMON used CUT! The branch dropped. The woodsman will gather the wood."
+   }
+  },
+  {
+   "region": "johto",
+   "key": "BRANCH_38_WEST",
+   "giver": "BRANCH_38_WEST",
+   "repeat": "once",
+   "sign": true,
+   "_note": "A dead branch over the path on ROUTE 38, west (WOODSMAN).",
+   "gate": [
+    {
+     "flag": "FLAG_HOENN_ERRAND_WOODSMAN_ASKED"
+    }
+   ],
+   "needs": [
+    {
+     "knows_move": "CUT"
+    }
+   ],
+   "texts": {
+    "wait": "A dead branch hangs over the path. A POKéMON that knows CUT could take it down.",
+    "ready": "A dead branch hangs over the path. The woodsman's mark is on the trunk.",
+    "thanks": "Your POKéMON used CUT! The branch dropped. The woodsman will gather the wood."
+   }
   }
  ]
 }
