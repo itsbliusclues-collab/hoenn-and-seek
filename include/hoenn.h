@@ -308,6 +308,9 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level);
 u16 HoennPartnerMonSpecies(u16 partnerId, u16 species);
 s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
+void HoennUpdateErrands(void);
+void HoennUpdateGreen(void); // src/hoenn_green.c
+u32 HoennFirstPartyEgg(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);
 u16 HoennCyclingGate(void);
@@ -390,6 +393,7 @@ struct Pokemon;
 void HoennTradeMemoryClear(void);
 void HoennTradeMemoryRecord(u32 tradeId, struct BoxPokemon *boxmon);
 void HoennTradeMemoryRecordNamed(u32 giftId, struct Pokemon *mon);
+void HoennTradeMemoryTuneReceived(u32 tradeId, struct Pokemon *mon);
 void HoennUpdateTradedMons(void);
 const u8 *HoennTradeMemoryFollowerScript(void);
 bool32 HoennIsInGameTradeMon(struct Pokemon *mon, u32 tradeId); // src/trade.c

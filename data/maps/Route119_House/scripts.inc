@@ -2,7 +2,11 @@ Route119_House_MapScripts::
 	.byte 0
 
 Route119_House_EventScript_Woman::
-	msgbox Route119_House_Text_RumorAboutCaveOfOrigin, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_ROUTE119_WINGULL_WOMAN @ Hoenn & Seek errand
+	msgbox Route119_House_Text_RumorAboutCaveOfOrigin, MSGBOX_DEFAULT
+	release
 	end
 
 Route119_House_EventScript_Wingull::

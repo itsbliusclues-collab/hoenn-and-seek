@@ -287,7 +287,16 @@
       "script": "SafariZoneFuchsia_Trigger2"
     }
   ],
-  "bg_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "HoennSeek_EventScript_GreenNoteSafari"
+    }
+  ],
   "game_version": "hns",
   "region": "REGION_KANTO"
 }

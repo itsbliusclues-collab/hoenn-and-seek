@@ -2,7 +2,11 @@ LilycoveCity_House1_MapScripts::
 	.byte 0
 
 LilycoveCity_House1_EventScript_ExpertM::
-	msgbox LilycoveCity_House1_Text_PokemonPartnersNotTools, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_LILYCOVE_MAGICIAN @ Hoenn & Seek errand
+	msgbox LilycoveCity_House1_Text_PokemonPartnersNotTools, MSGBOX_DEFAULT
+	release
 	end
 
 LilycoveCity_House1_EventScript_Kecleon::

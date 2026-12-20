@@ -4,6 +4,7 @@ CherrygroveCity_House2_hns_MapScripts::
 CherrygroveCity_House2_EventScript_GuideGent::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_CHERRYGROVE_GUIDE_GENT @ Errands, Johto A
 	msgbox CherrygroveCity_GuideHouse_Text_GuideGent, MSGBOX_DEFAULT
 	closemessage
 	release

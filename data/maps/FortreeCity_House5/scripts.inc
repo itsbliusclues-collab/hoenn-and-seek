@@ -8,7 +8,11 @@ FortreeCity_House5_EventScript_PokefanF::
 FortreeCity_House5_EventScript_Man::
 	setvar VAR_0x8004, 1 @ 2.3 H58: the bird post's letter 1
 	call HoennSeek_EventScript_PostLetter
-	msgbox FortreeCity_House5_Text_AdaptedToNature, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_FORTREE_LETTER_MAN @ Hoenn & Seek errand
+	msgbox FortreeCity_House5_Text_AdaptedToNature, MSGBOX_DEFAULT
+	release
 	end
 
 FortreeCity_House5_EventScript_Zigzagoon::

@@ -577,6 +577,7 @@ HoennSeek_EventScript_Hint_OlivineCafeSailor::
 
 @ OlivineCity_Lighthouse_hns
 HoennSeek_EventScript_Hint_LighthouseSailor::
+	call HoennSeek_EventScript_Giver_LIGHTHOUSE_GRANDSON
 	callnative HoennSeek_NpcHint
 	.2byte 71
 	goto_if_eq VAR_RESULT, FALSE, OlivineLighthouse_EventScript_1FSailor
@@ -1129,6 +1130,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 
 @ Route34_BreedersHouse_hoenn
 HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
+	call HoennSeek_EventScript_Giver_BREEDER
 	callnative HoennSeek_NpcHint
 	.2byte 140
 	goto_if_eq VAR_RESULT, FALSE, Route34_BreedersHouse_hoenn_EventScript_Npc0
@@ -1153,6 +1155,7 @@ HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 
 @ Route6_BugClub_hoenn
 HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
+	call HoennSeek_EventScript_Giver_BUG_CLUB
 	callnative HoennSeek_NpcHint
 	.2byte 143
 	goto_if_eq VAR_RESULT, FALSE, Route6_BugClub_hoenn_EventScript_Npc0
@@ -1209,6 +1212,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 
 @ EcruteakCity_CalligraphySchool_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
+	call HoennSeek_EventScript_Giver_CALLIGRAPHER
 	callnative HoennSeek_NpcHint
 	.2byte 150
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3
@@ -1225,6 +1229,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 
 @ EcruteakCity_WoodsmansHut_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
+	call HoennSeek_EventScript_Giver_WOODSMAN
 	callnative HoennSeek_NpcHint
 	.2byte 152
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_WoodsmansHut_hoenn_EventScript_Npc0
@@ -1742,6 +1747,12 @@ HoennSeek_Text_Hint_LineStoryBillGarden::
 HoennSeek_Text_Hint_LineStoryBillRunt::
 	.string "BILL says one little BULBASAUR in\nthe garden couldn't evolve with\lthe rest.\pA good meal, some strength, a seed\nof its own… That's all it needs,\lif you ask me!$"
 
+HoennSeek_Text_Hint_LineStoryGreenNotes::
+	.string "Someone's been leaving notes under\nrocks all over KANTO, signed with\la G.\pOne at MT. MOON, one at the SAFARI\nZONE's beach, one out on the\lCERULEAN CAPE. Always ahead\lof everyone!$"
+
+HoennSeek_Text_Hint_LineStoryGreenGramps::
+	.string "A note on the cape, signed G?\nYears ago a little girl came by\land bought my sea story for a\lPOKé DOLL.\pShe signed my guest book with a G.\nSaid she'd be the best TRAINER in\lKANTO before anyone noticed.$"
+
 HoennSeek_Text_Hint_LineStoryCeruleanCharmander::
 	.string "The NURSE keeps looking out at\nthe rain.\pShe saw a CHARMANDER by NUGGET\nBRIDGE one evening, at dusk.\pIt was waiting in the rain. Its\nflame was so small…$"
 
@@ -2089,6 +2100,189 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
+
+HoennSeek_Text_Hint_LineStoryHerbalistMint::
+	.string "The old lady in the house east of\nthe GYM brews MINTS from forest\lleaves. One cup changes how a\lPOKéMON's nature shows in\lits stats!$"
+
+HoennSeek_Text_Hint_LineStoryHerbalistMintAfter::
+	.string "Grandma's MINT leaves take a week\nto dry, so she only brews one cup\la week. Pick its nature carefully!$"
+
+HoennSeek_Text_Hint_LineStoryRedMomPikachu::
+	.string "The lady in the house by the sea\nhad a boy who never went anywhere\lwithout his PIKACHU. She lights up\lwhen she sees one.$"
+
+HoennSeek_Text_Hint_LineStoryMimeySweep::
+	.string "That house's MR. MIME sweeps all\nday long. Give it a hand and it\lmight share whatever it swept up.$"
+
+HoennSeek_Text_Hint_LineStoryCoffeeGramps::
+	.string "Grandpa by the trees was grumbling\nfor a drink again. He always pays\lback a kindness, you know.$"
+
+HoennSeek_Text_Hint_LineStoryViridianFisher::
+	.string "The fisherman across from the\nPOKéMON CENTER misses the forest\lbugs his niece used to bring him.$"
+
+HoennSeek_Text_Hint_LineStoryPewterKids::
+	.string "BROCK's little brothers and\nsisters love hide-and-seek. Their\lgrandpa can never find them all!$"
+
+HoennSeek_Text_Hint_LineStoryBikePikachu::
+	.string "The bike shop owner keeps an old\nscorched bike in the back. He says\la PIKACHU did that, years ago.$"
+
+HoennSeek_Text_Hint_LineStoryBadgeFan::
+	.string "The man in the house past the bike\nshop collects stories about\lKANTO's BADGES. Show him yours!$"
+
+HoennSeek_Text_Hint_LineStorySwimBallet::
+	.string "The swim coach wants a sea POKéMON\nfor her water ballet. Something\lgraceful, like SEEL or LAPRAS.$"
+
+HoennSeek_Text_Hint_LineStoryCeruleanBurglar::
+	.string "A thief keeps sneaking into a\nhouse here at night. The old man\lwho lives there is fed up.$"
+
+HoennSeek_Text_Hint_LineStoryVermilionKid::
+	.string "A kid swears there's a MEW under\nthe old truck by the harbor.\lNobody's strong enough to move it.$"
+
+HoennSeek_Text_Hint_LineStoryVermilionPikachu::
+	.string "An old man here never stops\ntalking about his old PIKACHU.\lHe'd love to see one walking with\lits TRAINER.$"
+
+HoennSeek_Text_Hint_LineStoryLavenderHaunter::
+	.string "A CHANNELER here worries about an\nold friend at SAFFRON's PSYCHIC\lSCHOOL who never laughs anymore.$"
+
+HoennSeek_Text_Hint_LineStoryMusicBox::
+	.string "The NAME RATER has an old music\nbox. They say it only plays at\lnight, a little more each night.$"
+
+HoennSeek_Text_Hint_LineStoryCeladonMeowth::
+	.string "The MANSION manager's MEOWTH\nsneaks out every night and comes\lhome with a COIN. Where does\lit go?$"
+
+HoennSeek_Text_Hint_LineStoryEatathon::
+	.string "A chef in town hates wasting food.\nHe says a SNORLAX could clear his\lkitchen in a minute.$"
+
+HoennSeek_Text_Hint_LineStoryPerfumer::
+	.string "The perfumer is stuck on a new\nscent. Something sweet and sharp,\llike a GLOOM.$"
+
+HoennSeek_Text_Hint_LineStoryStockClerk::
+	.string "The DEPT. STORE ROOF's drink\nmachines run dry every day. The\lstock house clerk can't manage\lthe stairs.$"
+
+HoennSeek_Text_Hint_LineStoryRoute16Fly::
+	.string "A guy in the house on ROUTE 16\ncan't stop talking about a\lcelebrity's PIDGEOT. He'd love to\lsee FLY up close.$"
+
+HoennSeek_Text_Hint_LineStoryDollCollector::
+	.string "A doll collector lives here. They\nsay she keeps a SILPH CO.\lprototype doll for a\ltrue collector.$"
+
+HoennSeek_Text_Hint_LineStoryReporter::
+	.string "The odd-news reporter here pays\nfor good stories. Fill your\ljournal and pay her a visit.$"
+
+HoennSeek_Text_Hint_LineStoryBugClub::
+	.string "The BUG CLUB on ROUTE 6 takes new\nmembers. You need three kinds of\lBUG POKéMON to join.$"
+
+HoennSeek_Text_Hint_LineStoryWardenGirl::
+	.string "The SAFARI WARDEN's granddaughter\nlives here. She'd love to hear\labout something you caught in the\lSAFARI ZONE.$"
+
+HoennSeek_Text_Hint_LineStoryCinnabarGlitch::
+	.string "Off CINNABAR's east coast, the\nwater flickers some weeks. I swear\lI saw something blocky out there.$"
+
+HoennSeek_Text_Hint_LineStoryErrandZigzagoonBowl::
+	.string "A boy in one of OLDALE's houses\nfills a water bowl for that\lgift-giving ZIGZAGOON every night.\lLucky kid!$"
+
+HoennSeek_Text_Hint_LineStoryErrandTypeKid::
+	.string "A boy here lost to NORMAN and now\nstudies a new type every day. He'd\llove to see a POKéMON of the\lday's type.$"
+
+HoennSeek_Text_Hint_LineStoryErrandSeaRocks::
+	.string "An old sailor in PETALBURG says he\nhid treasures on rocks out at sea\lwhen he was young. Tall\ltales, surely?$"
+
+HoennSeek_Text_Hint_LineStoryErrandBraille::
+	.string "An old islander here can read the\ndotted letters in GRANITE CAVE.\lHis grandfather carved them,\lhe says.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHotEgg::
+	.string "An old lady warms EGGS in the hot\nsprings every day. Her husband\llives in the house next to the\lHERB SHOP.$"
+
+HoennSeek_Text_Hint_LineStoryErrandBeasts::
+	.string "The old man in the house by the\nDANCE THEATER saw the three beasts\lrun from the BURNED TOWER. He'd\llove to see one again.$"
+
+HoennSeek_Text_Hint_LineStoryErrandTinBells::
+	.string "The old sage in the office by the\nTIN TOWER polishes its bells every\lweek. He could use a younger pair\lof hands.$"
+
+HoennSeek_Text_Hint_LineStoryErrandWoodsman::
+	.string "The woodsman in the southwest hut\nworries about the dead branches\lover ROUTES 36 to 38 since the\llast storms.$"
+
+HoennSeek_Text_Hint_LineStoryErrandUnownShapes::
+	.string "ECRUTEAK's calligraphy teacher\ncopies UNOWN letters. Show him the\lones you catch and he'll pay you\lfor the lesson.$"
+
+HoennSeek_Text_Hint_LineStoryErrandTeaGuard::
+	.string "The officer at the north gate\nstands there all day. His\lgrandfather got a cup of TEA from\la JOHTO lady once and still talks\labout it.$"
+
+HoennSeek_Text_Hint_LineStoryErrandElmLunch::
+	.string "PROF. ELM forgets to eat when he's\nbusy. His wife packs him a lunch\levery day, if someone will carry\lit over.$"
+
+HoennSeek_Text_Hint_LineStoryErrandPichu::
+	.string "The girl in the house by the lab\nloves PICHU. She's never seen one\lup close.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHotshot::
+	.string "The old man who shows people\naround town was a hotshot TRAINER\lin KANTO once. He still\lbattles CHAMPIONS.$"
+
+HoennSeek_Text_Hint_LineStoryErrandMelody::
+	.string "A girl from the far islands is\nstaying in town. She plays a flute\lsong about the three\llegendary birds.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLaprasCaptain::
+	.string "The old captain's wife has heard\nhis LAPRAS story a hundred times.\lShe's never seen one herself.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLetter::
+	.string "An old lady here writes to her\ngrandson at the OLIVINE LIGHTHOUSE\levery week. No boat goes\lover, though.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLetterGrandson::
+	.string "My grandmother lives in CIANWOOD.\nHer letters reach me when some\lkind TRAINER carries them over.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDragonHatched::
+	.string "The clan's old woman says a dragon\nyou hatch yourself is worth ten\lyou catch.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHatched::
+	.string "The breeder next to the ROUTE 34\nDAY-CARE loves seeing POKéMON\lhatched from EGGS. Bring her one!$"
+
+HoennSeek_Text_Hint_LineStoryErrandCoach::
+	.string "A POKéFAN in town wants his team\nto train with a strong TRAINER.\lThree days, he says, and he\lpays well.$"
+
+HoennSeek_Text_Hint_LineStoryErrandMiltank::
+	.string "A man in town drinks MOOMOO MILK\nevery day. He shares a bottle with\lanyone who's beaten WHITNEY.$"
+
+HoennSeek_Text_Hint_LineStoryErrandKirliaBoy::
+	.string "A boy here moved in for the clean\nair, like WALLY did. He dreams of\lseeing a GARDEVOIR or a GALLADE.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDexKid::
+	.string "A boy in FORTREE loves reading\nPOKéDEXES. Show him yours whenever\lyou've caught a hundred more.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLetters::
+	.string "A girl here writes to a pen pal in\nFORTREE. Her WINGULL usually\lcarries the letters, but it's been\ltoo tired lately.$"
+
+HoennSeek_Text_Hint_LineStoryErrandBaseFan::
+	.string "A boy in MOSSDEEP is crazy about\nSECRET BASES. He even gives away\lfurniture to people with\lfancy ones.$"
+
+HoennSeek_Text_Hint_LineStoryErrandHarborKirlia::
+	.string "A retired magician in town lost a\nKIRLIA in their last vanishing\ltrick. Poor thing hasn't\lcome back.$"
+
+HoennSeek_Text_Hint_LineStoryErrandScarves::
+	.string "A lady in LILYCOVE sews scarves\nfor POKéMON with contest RIBBONS.\lShe says a RIBBON deserves a\lmatching scarf.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDeepSea::
+	.string "An old man in LILYCOVE dreams\nabout deep-sea POKéMON. Show him\lone and he'll share what the sea\lgave him.$"
+
+HoennSeek_Text_Hint_LineStoryErrandLogs::
+	.string "A storm broke one of our rafts.\nIts logs drifted off toward ROUTES\l131 and 132.$"
+
+HoennSeek_Text_Hint_LineStoryErrandSky::
+	.string "A little girl in town wants to see\na dragon that flies. She watches\lthe sky all day.$"
+
+HoennSeek_Text_Hint_LineStoryErrandDance::
+	.string "A fan of JUAN's practices his\nwater dance every week. She dances\lwith other people's POKéMON too.$"
+
+HoennSeek_Text_Hint_LineStoryErrandWingull::
+	.string "The lady in the house up the river\nraises WINGULL. She'd love to meet\la PELIPPER.$"
+
+HoennSeek_Text_Hint_LineStoryTradeMagikarp::
+	.string "The FISHING DUDE in the house by\nthe GYM wants a GOLDEEN. He'd\ltrade his MAGIKARP for one, and\lit's a strong one.$"
+
+HoennSeek_Text_Hint_LineStoryTradeHoothoot::
+	.string "The girl who names her POKéMON\nafter food has a HOOTHOOT with odd\lfeathers. She wants a SPEAROW\lfor it.$"
+
+HoennSeek_Text_Hint_LineStoryTradeCorphish::
+	.string "The old man who loves nicknames\nwants a LOTAD. He'd give up\lCORPHY, his CORPHISH that\lknows CRABHAMMER.$"
+
+HoennSeek_Text_Hint_LineStoryTradeLuvdisc::
+	.string "A woman in town wants a WAILMER to\nswim the deep sea with. She'd\ltrade her LUVDISC, and its\lHEART SCALE.$"
 
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"

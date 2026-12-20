@@ -109,6 +109,9 @@
 #define HOENN_STORY_TRAINER_CAPE_2        TRAINER_CRISTIN_3
 #define HOENN_STORY_TRAINER_TAG_DOJO_1    TRAINER_DYLAN_2    // K30: KOJI and MIKA at SAFFRON's DOJO
 #define HOENN_STORY_TRAINER_TAG_DOJO_2    TRAINER_DYLAN_3
+#define HOENN_STORY_TRAINER_BURGLAR       TRAINER_CORY_2     // Errands, Kanto B: CERULEAN's night burglar
+#define HOENN_STORY_TRAINER_HOTSHOT       TRAINER_CORY_3     // Errands, Johto A: CHERRYGROVE's old hotshot
+// (Errands, Johto A's PERCY, TRAINER_CORY_4, keeps his own low levels: you're coaching him.)
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
 // low levels too: a beginner's soft battles.
@@ -149,6 +152,8 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_CAPE_2,
     HOENN_STORY_TRAINER_TAG_DOJO_1,
     HOENN_STORY_TRAINER_TAG_DOJO_2,
+    HOENN_STORY_TRAINER_BURGLAR,         // Errands, Kanto B
+    HOENN_STORY_TRAINER_HOTSHOT,         // Errands, Johto A
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -530,6 +535,8 @@ void HoennUpdateStories(void)
     bool32 hypnoOut = IsNight() && !FlagGet(FLAG_HOENN_HYPNO_DONE);
 
     HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
+    HoennUpdateErrands();      // errands' own people (src/hoenn_errands.c)
+    HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
 
     // K17: the youngest brother and his EEVEE wait on ROUTE 7 while the two
     // middle brothers are there (state 1); they're all home after the battle.

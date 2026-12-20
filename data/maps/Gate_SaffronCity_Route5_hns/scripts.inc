@@ -2,7 +2,11 @@ Gate_SaffronCity_Route5_hns_MapScripts::
 	.byte 0
 
 Gate_SaffronCity_Route5_EventScript_Guard::
-	msgbox Route5_Text_SaffronGateOfficer, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_SAFFRON_GUARD
+	msgbox Route5_Text_SaffronGateOfficer, MSGBOX_DEFAULT
+	release
 	end
 
 Route5_Text_SaffronGateOfficer:

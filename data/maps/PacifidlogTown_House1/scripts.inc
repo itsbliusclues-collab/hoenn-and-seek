@@ -2,7 +2,11 @@ PacifidlogTown_House1_MapScripts::
 	.byte 0
 
 PacifidlogTown_House1_EventScript_Man::
-	msgbox PacifidlogTown_House1_Text_RegiStory, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_PACIFIDLOG_RAFTER @ Hoenn & Seek errand
+	msgbox PacifidlogTown_House1_Text_RegiStory, MSGBOX_DEFAULT
+	release
 	end
 
 PacifidlogTown_House1_EventScript_Woman::

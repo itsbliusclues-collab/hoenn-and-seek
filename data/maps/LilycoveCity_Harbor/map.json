@@ -83,6 +83,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_LILYCOVE_HARBOR_EVENT_TICKET_TAKER"
+    },
+    {
+      "local_id": "LOCALID_HOENN_HARBOR_KIRLIA",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_KIRLIA",
+      "x": 14,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_HarborKirlia",
+      "flag": "FLAG_HOENN_ERRAND_HARBOR_KIRLIA_HIDE"
     }
   ],
   "warp_events": [

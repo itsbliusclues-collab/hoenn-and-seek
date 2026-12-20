@@ -977,3 +977,7 @@ gSpecials::
 	def_special HoennTradedMonTalk
 	def_special HoennTradeFollowerIsHome
 	def_special HoennVsSeekerBufferRoute     @ 2.3: the Vs. Seeker, part 2 (hoenn_vs_seeker.c)
+	def_special HoennErrandState             @ Dec 19: errand engine (hoenn_errands.c)
+	def_special HoennErrandGlitchName
+	def_special HoennErrandWarmEgg
+	def_special HoennGreenNoteCount           @ Dec 20: GREEN, part A (hoenn_green.c)

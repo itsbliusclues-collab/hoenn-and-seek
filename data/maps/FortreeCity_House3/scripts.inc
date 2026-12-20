@@ -6,7 +6,11 @@ FortreeCity_House3_EventScript_Maniac::
 	end
 
 FortreeCity_House3_EventScript_SchoolKidM::
-	msgbox FortreeCity_House3_Text_OhYouHavePokedex, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_FORTREE_DEX_KID @ Hoenn & Seek errand
+	msgbox FortreeCity_House3_Text_OhYouHavePokedex, MSGBOX_DEFAULT
+	release
 	end
 
 FortreeCity_House3_Text_MetStevenHadAmazingPokemon:

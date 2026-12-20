@@ -4625,6 +4625,9 @@ static void CreateInGameTradePokemonInternal(u8 whichPlayerMon, u8 whichInGameTr
             SetMonData(pokemon, MON_DATA_HELD_ITEM, &inGameTrade->heldItem);
         }
     }
+#if IS_HNS
+    HoennTradeMemoryTuneReceived(whichInGameTrade, pokemon); // Hoenn & Seek (Dec 20): CORPHY's CRABHAMMER, NOCTY's shine
+#endif
     CalculateMonStats(&gEnemyParty[0]);
 }
 

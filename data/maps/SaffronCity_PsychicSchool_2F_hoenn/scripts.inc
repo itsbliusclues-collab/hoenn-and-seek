@@ -5,7 +5,11 @@ SaffronCity_PsychicSchool_2F_hoenn_MapScripts::
 	.byte 0
 
 SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc0::
-	msgbox SaffronCity_PsychicSchool_2F_hoenn_Text_Npc0, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_SCHOOL_TEACHER
+	msgbox SaffronCity_PsychicSchool_2F_hoenn_Text_Npc0, MSGBOX_DEFAULT
+	release
 	end
 
 SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc2::

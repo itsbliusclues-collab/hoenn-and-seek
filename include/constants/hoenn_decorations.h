@@ -29,8 +29,10 @@
 #define DECOR_GROWLITHE_DOLL 137
 // 2.3 stories H41: RYDEL's trophy for beating both CYCLING ROAD records (not sold)
 #define DECOR_PONYTA_DOLL 138
+// Dec 19 errands: SAFFRON's doll collector's prize for 25 dolls (not sold)
+#define DECOR_PORYGON_DOLL 139
 
 #define HOENN_DECORATIONS_START DECOR_SUDOWOODO_DOLL
-#define HOENN_DECORATIONS_END   DECOR_PONYTA_DOLL
+#define HOENN_DECORATIONS_END   DECOR_PORYGON_DOLL
 
 #endif

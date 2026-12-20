@@ -28,6 +28,10 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "item.h"
+#include "decoration.h"
+#include "decoration_inventory.h"
+#include "party_menu.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "hoenn.h"
@@ -35,11 +39,15 @@
 #include "hoenn_time.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "rtc.h"
 #include "script.h"
 #include "string_util.h"
+#include "constants/decorations.h"
 #include "constants/flags.h"
 #include "constants/hoenn_events.h"
+#include "constants/moves.h"
+#include "constants/pokeball.h"
 #include "constants/species.h"
 #include "constants/weather.h"
 
@@ -72,7 +80,7 @@ struct HoennHintLine
 
 struct HoennHintNpc
 {
-    const u8 *lines;  // indices into sHintLines, in priority order
+    const u16 *lines; // indices into sHintLines, in priority order (u16 since Dec 20: 256+ lines)
     u8 lineCount;
     bool8 always;     // skip the toggle: the line comes first whenever one holds
     bool8 react;      // 2.3 P8: the reaction pool is one more holding line
@@ -111,6 +119,17 @@ static void NoteHeard(u16 flag)
 
 static const u8 sText_Today[] = _("today");
 static const u8 sText_Tomorrow[] = _("tomorrow");
+
+// Dec 19 (errands): KANTO's eight badges only.
+static u32 CountKantoBadges(void)
+{
+    u32 flag, count = 0;
+
+    for (flag = FLAG_BADGE09_GET; flag <= FLAG_BADGE16_GET; flag++)
+        if (FlagGet(flag))
+            count++;
+    return count;
+}
 
 static u32 CountHnsBadges(void)
 {
@@ -198,6 +217,161 @@ static bool32 InParty(u16 species)
     return FALSE;
 }
 
+// Dec 19 (errands): a party Pokémon (not an egg) of this type.
+static bool32 PartyHasType(u16 type)
+{
+    u32 i, species;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Johto errands part C: a party Pokémon that hatched from an EGG (an EGG sets
+// MON_DATA_MET_LEVEL to 0 when it hatches, egg_hatch.c), of this type, or any
+// type for TYPE_NONE. Loops over every slot: gPlayerPartyCount can read 0 on
+// debug saves.
+static bool32 PartyHasHatched(u16 type)
+{
+    u32 i, species;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        if (GetMonData(&gPlayerParty[i], MON_DATA_MET_LEVEL) != 0)
+            continue;
+        if (type == TYPE_NONE || GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Dec 19 (errands, Kanto second half): how many different species of this
+// type are in the party (eggs left out).
+static u32 PartyTypeKinds(u16 type)
+{
+    u16 seen[PARTY_SIZE];
+    u32 i, j, count = 0, species;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (GetSpeciesType(species, 0) != type && GetSpeciesType(species, 1) != type)
+            continue;
+        for (j = 0; j < count; j++)
+        {
+            if (seen[j] == species)
+                break;
+        }
+        if (j == count)
+            seen[count++] = species;
+    }
+    return count;
+}
+
+// A party Pokémon (not an egg) caught in this ball, or knowing this move.
+static bool32 PartyHasBallOrMove(u16 ball, u16 move)
+{
+    u32 i;
+
+    for (i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        if (ball != 0 && GetMonData(&gPlayerParty[i], MON_DATA_POKEBALL) == ball)
+            return TRUE;
+        if (move != 0 && MonKnowsMove(&gPlayerParty[i], move))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Decorations placed in your own SECRET BASE (secretBases[0], DECOR_NONE = 0 is an empty slot).
+static u32 BaseDecorCount(void)
+{
+    u32 i, n = 0;
+
+    if (gSaveBlock1Ptr->secretBases[0].secretBaseId == 0)
+        return 0;
+    for (i = 0; i < DECOR_MAX_SECRET_BASE; i++)
+    {
+        if (gSaveBlock1Ptr->secretBases[0].decorations[i] != DECOR_NONE)
+            n++;
+    }
+    return n;
+}
+
+// A party Pokémon (not an egg) with any of the five contest RIBBONS.
+static bool32 PartyHasContestRibbon(void)
+{
+    u32 i, data;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE
+         || GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        for (data = MON_DATA_COOL_RIBBON; data <= MON_DATA_TOUGH_RIBBON; data++)
+        {
+            if (GetMonData(&gPlayerParty[i], data) != 0)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// Johto errands part B (the ECRUTEAK calligraphy teacher): how many of the 28 UNOWN letters
+// you own, in the party or the PC boxes. A plain SPECIES_UNOWN's letter comes from its
+// personality; the other letters are their own form species (SPECIES_UNOWN_B on).
+static u32 UnownLetterOf(u32 species, u32 personality)
+{
+    if (species == SPECIES_UNOWN)
+        return GET_UNOWN_LETTER(personality);
+    if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QUESTION)
+        return species - SPECIES_UNOWN_B + 1;
+    return NUM_UNOWN_FORMS;
+}
+
+static u32 UnownLetterCount(void)
+{
+    u32 mask = 0, letter, i, j, n = 0;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            continue;
+        letter = UnownLetterOf(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES),
+                               GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
+        if (letter < NUM_UNOWN_FORMS)
+            mask |= 1u << letter;
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            struct BoxPokemon *box = GetBoxedMonPtr(i, j);
+            if (GetBoxMonData(box, MON_DATA_IS_EGG))
+                continue;
+            letter = UnownLetterOf(GetBoxMonData(box, MON_DATA_SPECIES), GetBoxMonData(box, MON_DATA_PERSONALITY));
+            if (letter < NUM_UNOWN_FORMS)
+                mask |= 1u << letter;
+        }
+    }
+    for (; mask != 0; mask &= mask - 1)
+        n++;
+    return n;
+}
+
 static bool32 CondHolds(const struct HoennHintCond *cond)
 {
     switch (cond->type)
@@ -223,6 +397,20 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_WEATHER:        return WeatherIs(cond->id);
     case HINT_IF_JOURNAL_MIN:    return JournalFound() >= cond->value;
     case HINT_IF_IN_HOENN:       return IsHoennMapSec(gMapHeader.regionMapSectionId) == (cond->value != 0);
+    case HINT_IF_ITEM:             return CheckBagHasItem(cond->id, cond->value);
+    case HINT_IF_PARTY_TYPE:       return PartyHasType(cond->id);
+    case HINT_IF_KANTO_BADGES_MIN: return CountKantoBadges() >= cond->value;
+    case HINT_IF_WEEKDAY:          return GetDayOfWeek() == cond->id;
+    case HINT_IF_PARTY_TYPE_KINDS: return PartyTypeKinds(cond->id) >= cond->value;
+    case HINT_IF_PARTY_BALL:       return PartyHasBallOrMove(cond->id, 0);
+    case HINT_IF_KNOWS_MOVE:       return PartyHasBallOrMove(0, cond->id);
+    case HINT_IF_DOLLS_MIN:        return GetNumOwnedDecorationsInCategory(DECORCAT_DOLL) >= cond->value;
+    case HINT_IF_PARTY_EGG:        return HoennFirstPartyEgg() < PARTY_SIZE;
+    case HINT_IF_DEX_CAUGHT_MIN:   return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= cond->value;
+    case HINT_IF_BASE_DECOR_MIN:   return BaseDecorCount() >= cond->value;
+    case HINT_IF_PARTY_RIBBON:     return PartyHasContestRibbon();
+    case HINT_IF_UNOWN_LETTERS_MIN: return UnownLetterCount() >= cond->value;
+    case HINT_IF_PARTY_HATCHED:    return PartyHasHatched(cond->id);
     }
     return FALSE;
 }

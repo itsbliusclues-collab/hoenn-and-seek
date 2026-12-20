@@ -32,6 +32,21 @@ enum HoennHintCondType
     HINT_IF_WEATHER,         // the weather here is in group id (HINT_WEATHER_*)
     HINT_IF_JOURNAL_MIN,     // at least value SEEKER'S JOURNAL entries found
     HINT_IF_IN_HOENN,        // value TRUE: in Hoenn; FALSE: in Johto/Kanto (or elsewhere)
+    // Dec 19 (errands, src/hoenn_errands.c):
+    HINT_IF_ITEM,             // at least value of item id in the BAG
+    HINT_IF_PARTY_TYPE,       // a party Pokémon (not an egg) has type id
+    HINT_IF_KANTO_BADGES_MIN, // at least value KANTO badges (FLAG_BADGE09_GET..16)
+    HINT_IF_WEEKDAY,          // GetDayOfWeek() == id (HOENN_SUNDAY...)
+    HINT_IF_PARTY_TYPE_KINDS, // at least value different species of type id in the party
+    HINT_IF_PARTY_BALL,       // a party Pokémon (not an egg) was caught in ball id (BALL_X)
+    HINT_IF_KNOWS_MOVE,       // a party Pokémon (not an egg) knows move id
+    HINT_IF_DOLLS_MIN,        // at least value dolls owned (decoration PC, DECORCAT_DOLL)
+    HINT_IF_PARTY_EGG,        // an EGG in the party
+    HINT_IF_DEX_CAUGHT_MIN,   // at least value species caught (national POKéDEX)
+    HINT_IF_BASE_DECOR_MIN,   // at least value decorations placed in your own SECRET BASE
+    HINT_IF_PARTY_RIBBON,     // a party Pokémon (not an egg) has a contest RIBBON
+    HINT_IF_UNOWN_LETTERS_MIN, // at least value different UNOWN letters in the party and the PC boxes
+    HINT_IF_PARTY_HATCHED,    // a party Pokémon hatched from an EGG (met at level 0); id a TYPE, or TYPE_NONE for any
 };
 
 // HINT_IF_WEATHER's groups (gen_hoenn_hints.py's WEATHER_GROUPS).

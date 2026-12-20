@@ -229,6 +229,9 @@ static s32 BattleFriend(void)
 // During a battle (and right after it): is it against a friend?
 bool32 HoennIsFriendBattle(void)
 {
+    // GREEN's cape battle (src/hoenn_green.c) takes the friends' RUN = forfeit too.
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && TRAINER_BATTLE_PARAM.opponentA == TRAINER_CORY_5)
+        return TRUE;
     return BattleFriend() >= 0;
 }
 

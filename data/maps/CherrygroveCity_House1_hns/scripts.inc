@@ -4,6 +4,7 @@ CherrygroveCity_House1_hns_MapScripts::
 CherrygroveCity_House1_EventScript_Baldingman::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_Giver_CHERRYGROVE_ANGLER @ Errands, Johto A
 	msgbox CherrygroveCity_GymSpeechHouse_Text_PokefanM, MSGBOX_DEFAULT
 	closemessage
 	release

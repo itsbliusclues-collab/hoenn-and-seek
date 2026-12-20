@@ -2,7 +2,11 @@ LilycoveCity_House4_MapScripts::
 	.byte 0
 
 LilycoveCity_House4_EventScript_Man1::
-	msgbox LilycoveCity_House4_Text_MysteriesAtBottomOfSea, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_LILYCOVE_SEA_MAN @ Hoenn & Seek errand
+	msgbox LilycoveCity_House4_Text_MysteriesAtBottomOfSea, MSGBOX_DEFAULT
+	release
 	end
 
 LilycoveCity_House4_EventScript_Man2::

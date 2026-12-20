@@ -2,7 +2,11 @@ DewfordTown_House1_MapScripts::
 	.byte 0
 
 DewfordTown_House1_EventScript_Man::
-	msgbox DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland, MSGBOX_NPC
+	lock
+	faceplayer
+	call HoennSeek_EventScript_Giver_DEWFORD_MAN @ Hoenn & Seek errand
+	msgbox DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland, MSGBOX_DEFAULT
+	release
 	end
 
 DewfordTown_House1_EventScript_Woman::

@@ -191,6 +191,13 @@ def build(b, templates):
             # The object still runs a generated label, so gen_hoenn_hints.py can wrap it.
             gfx, script = o["gfx"], "%s_EventScript_Npc%d" % (name, k)
             scripts += ["%s::" % script, "\tgoto %s" % o["script"], ""]
+        elif "first_call" in o:
+            # A plain talker with a script called first (an errand's giver script, Dec 19):
+            # it returns when it has nothing to say, then the NPC's own text follows.
+            gfx, script = o["gfx"], "%s_EventScript_Npc%d" % (name, k)
+            scripts += ["%s::" % script, "\tlock", "\tfaceplayer", "\tcall %s" % o["first_call"],
+                        "\tmsgbox %s_Text_Npc%d, MSGBOX_DEFAULT" % (name, k), "\trelease", "\tend", ""]
+            texts += ["%s_Text_Npc%d:" % (name, k), '\t.string "%s$"' % wrap(o["text"]), ""]
         else:
             gfx, script = o["gfx"], "%s_EventScript_Npc%d" % (name, k)
             scripts += ["%s::" % script, "\tmsgbox %s_Text_Npc%d, MSGBOX_NPC" % (name, k), "\tend", ""]
