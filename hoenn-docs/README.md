@@ -1,57 +1,56 @@
-# Hoenn & Seek: start here
+# What's in this folder
 
-Hoenn & Seek is Bryan's fork of Pokémon Heart & Soul (HnS) 2.0.6 that adds Hoenn as an open, post-Emerald region. **1.0, 2.0 and 2.1 are done** (2.1 shipped to playtesters on Nov 29: `hoenn` = 2.1, tag `v2.1`). **2.2 (Pangea)** is next. Playtesters get the [Playtester Guide](https://claude.ai/artifact/4F64tXvVLbFpSGpPC1Jw2H) (a Claude Doc): what's in the game, how to patch it, what to report.
+`../CLAUDE.md` is where a session starts: how to build, the rules, the traps, and which notes to read. This page lists everything else, so you can tell what's current from what's history.
 
-These docs live in the repo so any Claude session, on any account, sees the same version. **The repo is the source of truth**: update these files in the same PR as the code they describe.
+These docs live in the repo because Bryan's, Aidan's and Brock's Claude accounts share nothing else. Change them in the same PR as the code they describe.
 
-## The docs
-| File | What it's for |
+**For players:** the [Playtester Guide](https://claude.ai/artifact/4F64tXvVLbFpSGpPC1Jw2H) (a Claude Doc) says what's in the game, how to patch it and what to report.
+
+## Kept up to date by hand
+
+| Where | What |
 |---|---|
-| `README.md` (this file) | How to start a session and how Bryan likes to work |
-| `2.0-roadmap.md` | **The build order and status.** Find the next part here |
-| `2.0-plan.md` | Every 2.0 design decision, the repo check results and a master to-do list |
-| `playtest-checklist.md` | Things the emulator couldn't test, for Bryan's real playthrough. Add to it at the end of every part |
-| `lanes/` | **Two builder lanes + a reviewer (Nov 27):** the rules (`README.md`) and each lane's status. Read it before claiming a part. **2.1 (Nov 28 on):** `lanes/2.1-lanes.md` (branch `hoenn-2.1`, the 2.1 split, ID ranges) and `2.1-lane-a.md` / `2.1-lane-b.md` |
-| `2.1-plan.md` | **Hoenn & Seek 2.1** (after 2.0 ships): Bryan's Nov 27 ideas and decisions (Seeker's Journal, swarms, Silver, friend trainers, second rival, leaders' weekends, gym redesign, homage NPCs) and the 2.1 order (2.1-01 on). **Shipped Nov 29**; section 18 and the last order row are 2.2 |
-| `2.2-plan.md` | **Hoenn & Seek 2.2: Pangea** (Nov 29 plan): the design, Claude's defaults, the world, streaming and the 34 parts. Who builds what: `lanes/2.2-lanes.md` (branch `hoenn-2.2`, ID ranges). **Being built (Nov 29 on)** |
-| `where-to-find.md` | Generated (`tools/hoenn/where_to_find.py`, run by `regen_all.sh`): every way to get each species 1–493, wild tables with time, weather, level and chance, gifts, trades, events, evolutions; `--site DIR` builds the searchable phone page |
-| `region-content-plan.md` | **Plan only (Dec 17, written up Dec 19):** a purpose for 61 talk-only buildings (24 Kanto, 19 Hoenn, 18 Johto) via an errand engine, and GREEN "one step ahead" in Kanto; Aidan's decisions and the open items. Nothing built |
-| `review-notes.md` | Open items from Bryan's reviews (placement, look, unapproved choices) to adjust later. Mark them done when a part fixes one |
-| `../CLAUDE.md` | The technical memory: build commands, every subsystem's notes, conventions, ROM size table |
+| `notes/` | **How everything works today**, one file per topic. The list is in `CLAUDE.md` |
+| `size-history.md` | ROM and EWRAM after every part. Add your row at the end |
+| `playtest-checklist.md` | What the emulator couldn't show, for a real playthrough. Every part adds to it |
 
-Older 1.0 background (design decisions, teams, the Aqua/Magma quests, world details, the original audit, Claude's 1.0 playtest log) is in Bryan's first claude.ai Project, "Pokemon". Everything a 2.0 part needs from it is already in `CLAUDE.md` and `2.0-plan.md`.
+## Plans that aren't finished
 
-## Starting a session
-1. **Repo:** clone `itsbliusclues-collab/hoenn-and-seek` and check out `hoenn` (on a shallow clone: `git fetch --depth 1 origin hoenn && git checkout -b hoenn origin/hoenn`).
-2. **Check for an open PR** (`gh api repos/itsbliusclues-collab/hoenn-and-seek/pulls`) and your lane file in `lanes/`. Since Nov 27, "next" means: start your lane's next part. The reviewer merges PRs; builders don't.
-3. **Toolchain** (a fresh cloud session has none): `apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi libpng-dev libmgba-dev` (gcc 13.2.1, the same as every earlier build), then `make -j$(nproc) tools`.
-4. **Build:** `make hns -j$(nproc)` (debug, with the warp menu) and `make hns RELEASE=1 -j$(nproc)`. Never plain `make`. A cold build takes ~5–10 minutes; run it in the background.
-5. **Base ROM:** `baserom/emerald.gba` (Pokémon Emerald, US; sha1 `f3ae0881…`) is not in git and must never be committed. It's only needed for the `.ups` patches; ask Bryan to attach it. `tools/hoenn/build_patch.sh --debug` then makes the debug patch.
-6. **Emulator:** `tools/hoenn/emu/setup.sh` builds the headless mGBA harness in `~/emu`; `tools/hoenn/emu/pt.py` drives it (warp, talk, fight, read text, poke flags). See `CLAUDE.md` → Conventions → Emulator tests.
-7. **Git limits in cloud sessions:** branch pushes and PRs (via `gh api`, not GraphQL) work; tag pushes don't, so Bryan makes tags on GitHub.
+Each says at the top what's built and what's left.
 
-## Every part ends with
-- a release and a debug build, and the ROM size row in `CLAUDE.md`
-- the debug `.ups` patch sent to Bryan (if he attached the base ROM)
-- emulator tests, with screenshots sent to him as a labeled grid
-- an edge-case pass for every event (wrong time/day/weather, coming back after, caught vs. knocked out vs. ran, full party and boxes, save and reload mid-chain, every text box read)
-- `CLAUDE.md` notes, the part's status in `2.0-roadmap.md`, untested items in `playtest-checklist.md`
-- a PR into `hoenn` from a `v2-NN-<slug>` branch (fixes to 1.0: `v1.1-<slug>`). Never commit to `master`; no force pushes
+| File | What |
+|---|---|
+| `2.3-plan.md` | 2.3's parts, P1 to P17 |
+| `2.3-stories/` | 2.3's story lines, K1 to K34 (Kanto, all built) and H1 to H76 (Hoenn, H24 to H68 built), with Brock's decisions. Its `README.md` has the status table |
+| `2.3-dec9-plan.md` | Bryan's Dec 9 and 11 notes: ABSOL, starters, MEW, LUGIA and HO-OH, CELEBI |
+| `sinnoh-cameos-plan.md` | Aidan's Sinnoh visitors (being built in PR #374) |
 
-## How Bryan likes to work
-- **Quality over speed.** It's a hobby with no deadline. He'd rather a part take longer and be done well. Don't cut scope or testing to save time.
-- **Readable code, documented in the code.** Explain what a file is for and why it's built that way at the top; comment the non-obvious parts. It should be fun to read.
-- **Direct answers and pushback, not flattery.** If something in the plan is wrong or a better option exists, say so.
-- **Summaries with headings and bullets**, kept short; no repeated lists.
-- **He tests in mGBA** on a debug patch, often from his phone.
-- **Approval first** for scene text in story-heavy scenes (starters, legendary chains, cameos) and for any new art.
-- **Phone rule:** every new quest, area or battle gets a Brendan/May contact line or an event call, and every line says who told the caller.
-- **Touch upstream HnS files as little as possible:** new code in `hoenn`-named files; small hooks in shared files. Data-driven where it fits: JSON in `data/hoenn/` plus a generator in `tools/hoenn/`.
-- **No Megas.**
+## Finished designs, still useful as reference
 
-## Working from three Claude accounts (since Nov 27)
-Aidan runs **two builders and a reviewer**, each on its own Claude account. They share nothing except GitHub, so the rules are in **`lanes/README.md`**; read it before starting anything. In short:
-- Each builder owns a **lane** (A or B) of parts, maps and ID ranges; status per lane in `lanes/lane-a.md` and `lanes/lane-b.md`. If you don't know which lane you are, ask Aidan.
-- Work on **one part at a time** in your lane. Open the PR as a draft, merge `hoenn` into your branch (no rebase, no force push), run `tools/hoenn/regen_all.sh`, rebuild, then mark it ready.
-- **The reviewer merges**, one PR at a time. Builders never merge their own PRs. Aidan's "next" means "start your lane's next part".
-- Never keep decisions only in a chat: put them in `2.0-plan.md`, your lane file or the part's roadmap row in the PR.
+| File | What |
+|---|---|
+| `region-content-plan.md` | Errands, trades and GREEN: the rules, Aidan's decisions, what each building got |
+| `2.3-jenny.md` | OFFICER JENNY's sisters, all fifteen cases and their texts |
+| `vs-seeker-feasibility.md` | The VS. SEEKER: the study and the five parts |
+| `safari-rework.md` | The classic Safari Zones |
+| `pc-boxes.md` | How 18 PC boxes fit in the save |
+| `dialogue-pass.md` | The Dec 7 pass over every text, line by line, with its style rules |
+| `polish-playthrough.md` | The Dec 14 pass: who walks off, what waits for what, name cards |
+| `buildings.md`, `2.3-doorless-buildings.md`, `2.3-p3-interiors.md` | Which buildings open, which rooms they got, the approved mockups |
+| `2.1-ryan.md` | RYAN's lines in hanzi, pinyin and English |
+
+## Generated (don't edit; `tools/hoenn/regen_all.sh` rewrites them)
+
+`where-to-find.md` (every way to get every species), `living-dex.md`, `weather-tables.md`, `screens.md`, `key-items.md`, `errand-refs.md`, `seeker-news.md`, `trainer-builds.md`, `2.2-groups.md`.
+
+## History
+
+Finished plans, logs and reviews. They say what was decided and why, but not how things are now, and their process rules (branches, lanes, who merges) no longer apply. Where they mention a section of `CLAUDE.md`, look for the same part number in `notes/`.
+
+- **2.0:** `2.0-plan.md`, `2.0-roadmap.md`, `2.0-prepass.md`, `review-notes.md`
+- **2.1:** `2.1-plan.md`, `2.1-prepass.md`, `2.1-playtest.md`, `2.1-review-notes.md`, `full-playtest.md`
+- **2.2:** `2.2-plan.md`, `2.2-prepass.md`, `2.2-review-notes.md`, `2.2-full-playtest.md`, `2.2-patch-notes.md`, `2.2-release-notes.md`, `2.2.1-fixes.md`, `2.2.1-release-notes.md`
+- **`lanes/`:** how two builders and a reviewer worked in parallel, Nov 27 to Dec 4
+- **1.0:** its design decisions, teams, world details, audit and playtest log are in Bryan's claude.ai Project "Pokemon", which only his account can open. What still matters from them is in `notes/`.
+
+Pictures are in `2.1-mockups/`, `2.2-mockups/`, `2.3-mockups/` and `polish-playthrough/`.

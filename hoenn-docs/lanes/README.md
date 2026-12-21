@@ -1,5 +1,7 @@
 # Two builder lanes + one reviewer
 
+**History since Dec 21, 2026:** the lanes ended with 2.2. How to work now is in `CLAUDE.md` at the top of the repo; the notes and size tables this file mentions are in `hoenn-docs/notes/` and `hoenn-docs/size-history.md`.
+
 **Status: approved by Aidan (Nov 27), who asked for the setup PR (section 5).** Decided: the reviewer Claude merges every builder PR; 35a is in lane B; the lane A builder builds the setup PR. Written against `hoenn` at `d16b90e4b8` (parts 1–26b merged, PR #79 = 24r open).
 
 **Who is who.** Aidan runs three Claude accounts that share only this repo:

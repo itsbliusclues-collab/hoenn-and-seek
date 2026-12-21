@@ -167,7 +167,7 @@ u16 HoennDanFinishedCount(void)
 
 // special HoennDanPushEpisodes: fills the dynmultistack list with the finished
 // episodes' titles (ids = episode indexes). Dynamic menus free every name when
-// they close, so each is an Alloc'ed copy (CLAUDE.md, part 14a).
+// they close, so each is an Alloc'ed copy (notes/scripting.md, 14a).
 void HoennDanPushEpisodes(void)
 {
     u32 i, n = FinishedEpisodes();

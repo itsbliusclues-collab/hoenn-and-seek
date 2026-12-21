@@ -25,9 +25,9 @@
 // task per vignette" became this single pass: the game has 16 tasks and many
 // vignettes, and a pass over 16 objects costs less than any task.
 //
-// Cost (measured, 2.2-08): the stream and this pass take 2-4 scanlines a frame on
-// average on Pangea_Test's busiest screens, at most PEAK_LINES; see the CLAUDE.md
-// note for how it was measured.
+// Cost (measured, 2.2-08): the stream and this pass take 4-6 scanlines a frame on
+// average on Pangea_Test's busiest screens, and 24 of 228 at most;
+// hoenn-docs/notes/pangea-systems.md says how it was measured.
 //
 // The behaviours (enum HoennPangeaBehaviour, include/hoenn_pangea.h):
 //   GRAZE      waits, then looks about, nibbles (a slow step in place) or takes
