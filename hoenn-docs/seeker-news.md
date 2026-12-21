@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-126 entries can be news; 76 trainers have a nearby list.
+132 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -133,6 +133,12 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - CORSOLA_REEF: PACIFIDLOG_TOWN (no phone trainer near it)
 - E4_OPEN_HOUSE: EVER_GRANDE_CITY
 - GREEN_G: SAFARI_ZONE, CERULEAN_CITY, MT_MOON (no phone trainer near it)
+- VISITOR_MAYLENE: CIANWOOD_CITY (no phone trainer near it)
+- VISITOR_WAKE: LAKE_OF_RAGE
+- VISITOR_CANDICE: MAHOGANY_TOWN, ICE_PATH
+- VISITOR_AARON: NATIONAL_PARK
+- VISITOR_ROARK: PEWTER_CITY (no phone trainer near it)
+- VISITOR_LUCIAN: SAFFRON_CITY (no phone trainer near it)
 
 ## Left out
 
@@ -157,6 +163,10 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - AQUA_SCANNER: no hint line feeds it
 - MAGMA_TORKOAL: no hint line feeds it
 - TEAMS_SUMMIT: no hint line feeds it
+- VISITOR_FANTINA: no place in its rumor
+- VISITOR_GARDENIA: no place in its rumor
+- VISITOR_BYRON: no place in its rumor
+- VISITOR_BERTHA: no place in its rumor
 
 ## Trainers
 

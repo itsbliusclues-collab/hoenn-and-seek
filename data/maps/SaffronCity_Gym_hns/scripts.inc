@@ -58,6 +58,7 @@ SaffronCity_Gym_EventScript_Sabrina_Defeated::
 	call HoennSeek_EventScript_SabrinaHM10Late @ Hoenn & Seek 2.3 P13
 	msgbox SaffronCity_Gym_Text_SabrinaPostBattle, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_SABRINA @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionLucian @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	closemessage
 	release
 	end

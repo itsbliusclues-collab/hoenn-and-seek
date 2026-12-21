@@ -5,15 +5,22 @@
 // certain times of day (sVisitors). Before you hold JOHTO's title they only talk;
 // after it, each offers a battle once a week, and the first win earns a gift.
 //
-// Part S1 is the engine and JOHTO's five: MAYLENE in CIANWOOD (with CHUCK, her
+// Part S1 was the engine and JOHTO's five: MAYLENE in CIANWOOD (with CHUCK, her
 // teacher in the anime's spirit), CRASHER WAKE at the LAKE OF RAGE, FANTINA at
 // ECRUTEAK's dance teacher's house, CANDICE in MAHOGANY on her way to the ICE PATH, and
 // AARON at the NATIONAL PARK on Bug-Catching Contest days.
+// Part S2 adds KANTO's three (ROARK at the PEWTER MUSEUM, GARDENIA by ERIKA's
+// GYM, LUCIAN by SABRINA's) and HOENN's two (BYRON in RUSTBORO, BERTHA at
+// LAVARIDGE's hot springs). Each region's visitors battle once you hold that
+// region's title (gate). With the VS. SEEKER in the BAG, a visitor you've
+// beaten once battles again once a day after the week's battle.
 //
 // State (constants/hoenn_events_sinnoh.h, the Sinnoh save block):
 //   HIDE + i    the visitor and their Pokémon are away (set on every map load)
 //   MET + i     you've talked to them once
 //   BEAT + i    you've won once and got their gift
+//   MENTION + i a local character has told you about them (data/scripts)
+//   DAILY + i   battled today through the VS. SEEKER (cleared every day)
 //   WEEKLY + i  battled this week (cleared when a new week starts)
 // Visitor numbers are saved through these flags: append new visitors, never
 // renumber one.
@@ -30,6 +37,7 @@
 #include "battle.h"
 #include "battle_setup.h"
 #include "data.h"
+#include "item.h"
 #include "constants/battle.h"
 #include "constants/flags.h"
 #include "constants/items.h"
@@ -47,6 +55,7 @@ struct HoennVisitor
     u16 rewardItem;
     u8 days;          // bit per weekday, HOENN_SUNDAY = bit 0
     u8 times;         // bit per TIME_* (rtc.h)
+    u16 gate;         // the flag that unlocks their battle (their region's title)
     const u8 *texts[HOENN_VISITOR_TEXT_COUNT];
 };
 
@@ -74,6 +83,15 @@ VISITOR_TEXT_DECLS(Wake)
 VISITOR_TEXT_DECLS(Fantina)
 VISITOR_TEXT_DECLS(Candice)
 VISITOR_TEXT_DECLS(Aaron)
+VISITOR_TEXT_DECLS(Roark)
+VISITOR_TEXT_DECLS(Gardenia)
+VISITOR_TEXT_DECLS(Lucian)
+VISITOR_TEXT_DECLS(Byron)
+VISITOR_TEXT_DECLS(Bertha)
+
+#define JOHTO_TITLE FLAG_SYS_GAME_CLEAR
+#define KANTO_TITLE FLAG_IS_KANTO_CHAMPION
+#define HOENN_TITLE FLAG_HOENN_STAMP_WALLACE
 
 static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
 {
@@ -82,6 +100,7 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .trainerId = TRAINER_GABRIELLE_2, .rewardItem = ITEM_FOCUS_SASH,
         .days = DAY(MONDAY) | DAY(WEDNESDAY) | DAY(FRIDAY),
         .times = TIMES(MORNING) | TIMES(DAY),
+        .gate = JOHTO_TITLE,
         .texts = VISITOR_TEXTS(Maylene),
     },
     // CRASHER WAKE wants to see the lake that made a GYARADOS red.
@@ -89,6 +108,7 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .trainerId = TRAINER_GABRIELLE_3, .rewardItem = ITEM_CHOICE_BAND,
         .days = DAY(TUESDAY) | DAY(SATURDAY),
         .times = TIMES(DAY) | TIMES(EVENING),
+        .gate = JOHTO_TITLE,
         .texts = VISITOR_TEXTS(Wake),
     },
     // FANTINA watches the dance teacher's students, evenings and nights only, in
@@ -99,6 +119,7 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .trainerId = TRAINER_GABRIELLE_4, .rewardItem = ITEM_DUSK_STONE,
         .days = DAY(TUESDAY) | DAY(THURSDAY),
         .times = TIMES(EVENING) | TIMES(NIGHT),
+        .gate = JOHTO_TITLE,
         .texts = VISITOR_TEXTS(Fantina),
     },
     // CANDICE stops in MAHOGANY on the way to the ICE PATH, any time but night.
@@ -106,6 +127,7 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .trainerId = TRAINER_GABRIELLE_5, .rewardItem = ITEM_ICY_ROCK,
         .days = DAY(WEDNESDAY) | DAY(SATURDAY) | DAY(SUNDAY),
         .times = TIMES(MORNING) | TIMES(DAY) | TIMES(EVENING),
+        .gate = JOHTO_TITLE,
         .texts = VISITOR_TEXTS(Candice),
     },
     // AARON comes for the Bug-Catching Contest (TUESDAY, THURSDAY, SATURDAY).
@@ -113,12 +135,56 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .trainerId = TRAINER_THALIA_2, .rewardItem = ITEM_BRIGHT_POWDER,
         .days = DAY(TUESDAY) | DAY(THURSDAY) | DAY(SATURDAY),
         .times = TIMES(MORNING) | TIMES(DAY),
+        .gate = JOHTO_TITLE,
         .texts = VISITOR_TEXTS(Aaron),
+    },
+    // ROARK spends weekends at the PEWTER MUSEUM's fossils, with BROCK (his
+    // weekend spot is the same room: the two met in the DP anime).
+    [HOENN_VISITOR_ROARK] = {
+        .trainerId = TRAINER_THALIA_3, .rewardItem = ITEM_WEAKNESS_POLICY,
+        .days = DAY(SATURDAY) | DAY(SUNDAY),
+        .times = TIMES(MORNING) | TIMES(DAY),
+        .gate = KANTO_TITLE,
+        .texts = VISITOR_TEXTS(Roark),
+    },
+    // GARDENIA waits outside ERIKA's GYM hoping for a look at her garden.
+    [HOENN_VISITOR_GARDENIA] = {
+        .trainerId = TRAINER_THALIA_4, .rewardItem = ITEM_BIG_ROOT,
+        .days = DAY(MONDAY) | DAY(WEDNESDAY) | DAY(FRIDAY),
+        .times = TIMES(MORNING) | TIMES(DAY),
+        .gate = KANTO_TITLE,
+        .texts = VISITOR_TEXTS(Gardenia),
+    },
+    // LUCIAN reads on SAFFRON's south street in the quiet hours.
+    [HOENN_VISITOR_LUCIAN] = {
+        .trainerId = TRAINER_THALIA_5, .rewardItem = ITEM_WISE_GLASSES,
+        .days = DAY(TUESDAY) | DAY(THURSDAY) | DAY(SUNDAY),
+        .times = TIMES(EVENING) | TIMES(NIGHT),
+        .gate = KANTO_TITLE,
+        .texts = VISITOR_TEXTS(Lucian),
+    },
+    // BYRON came to see DEVON's steel; RUSTBORO on weekdays by day.
+    [HOENN_VISITOR_BYRON] = {
+        .trainerId = TRAINER_KATELYN_2, .rewardItem = ITEM_ASSAULT_VEST,
+        .days = DAY(MONDAY) | DAY(TUESDAY) | DAY(THURSDAY),
+        .times = TIMES(MORNING) | TIMES(DAY),
+        .gate = HOENN_TITLE,
+        .texts = VISITOR_TEXTS(Byron),
+    },
+    // BERTHA soaks in LAVARIDGE's hot springs, evenings mostly.
+    [HOENN_VISITOR_BERTHA] = {
+        .trainerId = TRAINER_KATELYN_3, .rewardItem = ITEM_LEFTOVERS,
+        .days = DAY(WEDNESDAY) | DAY(FRIDAY) | DAY(SATURDAY),
+        .times = TIMES(DAY) | TIMES(EVENING),
+        .gate = HOENN_TITLE,
+        .texts = VISITOR_TEXTS(Bertha),
     },
 };
 
 STATIC_ASSERT(HOENN_VISITOR_COUNT <= HOENN_VISITOR_MAX, HoennVisitorCount);
 STATIC_ASSERT(HOENN_VISITOR_WEEKLY_FLAGS + HOENN_VISITOR_MAX - 1 <= HOENN_SINNOH_WEEKLY_FLAGS_END, HoennVisitorWeekly);
+STATIC_ASSERT(HOENN_VISITOR_DAILY_FLAGS + HOENN_VISITOR_MAX - 1 <= HOENN_SINNOH_DAILY_FLAGS_END, HoennVisitorDaily);
+STATIC_ASSERT(HOENN_VISITOR_MENTION_FLAGS + HOENN_VISITOR_MAX - 1 < HOENN_VISITOR_MET_FLAGS, HoennVisitorMention);
 
 static bool32 VisitorOutNow(const struct HoennVisitor *v)
 {
@@ -182,11 +248,17 @@ u16 HoennVisitorTalkState(void)
         FlagSet(HOENN_VISITOR_MET_FLAGS + i);
         return HOENN_VISITOR_TALK_FIRST;
     }
-    if (!FlagGet(FLAG_SYS_GAME_CLEAR))
+    if (!FlagGet(sVisitors[i].gate))
         return HOENN_VISITOR_TALK_AGAIN;
-    if (FlagGet(HOENN_VISITOR_WEEKLY_FLAGS + i))
-        return HOENN_VISITOR_TALK_DONE;
-    return HOENN_VISITOR_TALK_CHALLENGE;
+    if (!FlagGet(HOENN_VISITOR_WEEKLY_FLAGS + i))
+        return HOENN_VISITOR_TALK_CHALLENGE;
+    // The week's battle is done. A VS. SEEKER (Vs. Seeker part 2: ETHAN or
+    // LYRA give it) gets a beaten visitor to battle again, once a day.
+    if (FlagGet(HOENN_VISITOR_BEAT_FLAGS + i)
+     && !FlagGet(HOENN_VISITOR_DAILY_FLAGS + i)
+     && CheckBagHasItem(ITEM_VS_SEEKER, 1))
+        return HOENN_VISITOR_TALK_SEEKER;
+    return HOENN_VISITOR_TALK_DONE;
 }
 
 // callnative HoennSeek_VisitorText, .byte HOENN_VISITOR_TEXT_*: data[0] = that
@@ -212,6 +284,8 @@ u16 HoennVisitorBattleEnded(void)
         return 0;
     gSpecialVar_0x8004 = i;
     gSpecialVar_0x8005 = sVisitors[i].rewardItem;
+    if (FlagGet(HOENN_VISITOR_WEEKLY_FLAGS + i))
+        FlagSet(HOENN_VISITOR_DAILY_FLAGS + i); // the VS. SEEKER's battle
     FlagSet(HOENN_VISITOR_WEEKLY_FLAGS + i);
     return FlagGet(HOENN_VISITOR_BEAT_FLAGS + i) ? 1 : 2;
 }

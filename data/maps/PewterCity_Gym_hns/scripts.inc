@@ -34,6 +34,7 @@ PewterCity_Gym_EventScript_Brock_Defeated::
 	goto_if_unset FLAG_HIDE_DOJO_BROCK, PewterCity_Gym_EventScript_Brock_Trade
 	msgbox PewterCity_Gym_Text_Brock_FightDone, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_BROCK @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionRoark @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	closemessage
 	release
 	end
@@ -166,6 +167,7 @@ PewterCity_Gym_EventScript_BrockTradeCompleted::
 	call HoennSeek_EventScript_TradeOwnerSeesFollower @ Hoenn & Seek (Dec 16): ends the talk if your follower is the one they gave you
 	msgbox PewterCity_Gym_Text_BrockTradeCompleted, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_BROCK @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionRoark @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	release
 	end
 

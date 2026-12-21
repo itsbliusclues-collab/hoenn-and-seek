@@ -3811,3 +3811,153 @@ HoennSeek_Text_JournalGreenGStep3::
 HoennSeek_Text_JournalGreenGStep4::
 	.string "The woman was a DITTO! Its note\nsays G will be at the CERULEAN\lCAPE tonight.$"
 
+HoennSeek_Text_JournalVisitorMayleneHint::
+	.string "A fighter at dawn?$"
+
+HoennSeek_Text_JournalVisitorMayleneTitle::
+	.string "SINNOH's MAYLENE$"
+
+HoennSeek_Text_JournalVisitorMayleneRumor::
+	.string "A girl from SINNOH trains barefoot\nwith CHUCK's students by the\lCIANWOOD shore. They say she's a\lGYM LEADER, MAYLENE. MONDAY,\lWEDNESDAY and FRIDAY by day.$"
+
+HoennSeek_Text_JournalVisitorMayleneFoundText::
+	.string "MAYLENE, VEILSTONE's GYM LEADER,\ntrains by CIANWOOD's shore with\lher LUCARIO.$"
+
+HoennSeek_Text_JournalVisitorMayleneWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorWakeHint::
+	.string "A masked wrestler?$"
+
+HoennSeek_Text_JournalVisitorWakeTitle::
+	.string "CRASHER WAKE$"
+
+HoennSeek_Text_JournalVisitorWakeRumor::
+	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about the red\lGYARADOS. CRASHER WAKE, a SINNOH\lGYM LEADER! TUESDAYS and\lSATURDAYS, I think.$"
+
+HoennSeek_Text_JournalVisitorWakeFoundText::
+	.string "CRASHER WAKE of PASTORIA came to\nsee the lake that made a\lGYARADOS red.$"
+
+HoennSeek_Text_JournalVisitorWakeWhen::
+	.string "By day or in the evening.$"
+
+HoennSeek_Text_JournalVisitorFantinaHint::
+	.string "A singing dancer?$"
+
+HoennSeek_Text_JournalVisitorFantinaTitle::
+	.string "SINNOH's FANTINA$"
+
+HoennSeek_Text_JournalVisitorFantinaRumor::
+	.string "A lady from SINNOH sings along at\nthe dance teacher's house on\lTUESDAY and THURSDAY evenings. Her\lname is FANTINA. She leads a GYM\lthere, with ghosts!$"
+
+HoennSeek_Text_JournalVisitorFantinaFoundText::
+	.string "FANTINA, HEARTHOME's GYM LEADER,\ncomes to watch the dance\lteacher's students.$"
+
+HoennSeek_Text_JournalVisitorFantinaWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorCandiceHint::
+	.string "Who loves snow?$"
+
+HoennSeek_Text_JournalVisitorCandiceTitle::
+	.string "SINNOH's CANDICE$"
+
+HoennSeek_Text_JournalVisitorCandiceRumor::
+	.string "A cheerful girl from SINNOH stops\nin MAHOGANY on her way to the ICE\lPATH. CANDICE, a GYM LEADER.\lWEDNESDAYS and weekends, any time\lbut night.$"
+
+HoennSeek_Text_JournalVisitorCandiceFoundText::
+	.string "CANDICE, SNOWPOINT's GYM LEADER,\nstops in MAHOGANY on her way to\lthe ICE PATH.$"
+
+HoennSeek_Text_JournalVisitorCandiceWhen::
+	.string "In the morning, by day or in\nthe evening.$"
+
+HoennSeek_Text_JournalVisitorAaronHint::
+	.string "A bug lover?$"
+
+HoennSeek_Text_JournalVisitorAaronTitle::
+	.string "SINNOH's AARON$"
+
+HoennSeek_Text_JournalVisitorAaronRumor::
+	.string "A SINNOH ELITE FOUR member, AARON,\ncomes for the Bug-Catching\lContest. He watches the NATIONAL\lPARK on contest days.$"
+
+HoennSeek_Text_JournalVisitorAaronFoundText::
+	.string "AARON of SINNOH's ELITE FOUR\nwatches the Bug-Catching Contest\lin the NATIONAL PARK.$"
+
+HoennSeek_Text_JournalVisitorAaronWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorRoarkHint::
+	.string "A miner, here?$"
+
+HoennSeek_Text_JournalVisitorRoarkTitle::
+	.string "SINNOH's ROARK$"
+
+HoennSeek_Text_JournalVisitorRoarkRumor::
+	.string "A man in a miner's helmet looks at\nthe fossils in the PEWTER MUSEUM\lon weekends. ROARK, a SINNOH GYM\lLEADER. He and BROCK talk rocks\lfor hours.$"
+
+HoennSeek_Text_JournalVisitorRoarkFoundText::
+	.string "ROARK, OREBURGH's GYM LEADER,\nstudies the PEWTER MUSEUM's\lfossils on weekends.$"
+
+HoennSeek_Text_JournalVisitorRoarkWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorGardeniaHint::
+	.string "Who's by the GYM?$"
+
+HoennSeek_Text_JournalVisitorGardeniaTitle::
+	.string "SINNOH's GARDENIA$"
+
+HoennSeek_Text_JournalVisitorGardeniaRumor::
+	.string "A girl from SINNOH waits outside\nERIKA's GYM, hoping to see her\lgarden. GARDENIA, a GRASS GYM\lLEADER. MONDAY, WEDNESDAY and\lFRIDAY by day.$"
+
+HoennSeek_Text_JournalVisitorGardeniaFoundText::
+	.string "GARDENIA, ETERNA's GYM LEADER,\nwaits outside CELADON GYM to see\lERIKA's garden.$"
+
+HoennSeek_Text_JournalVisitorGardeniaWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorLucianHint::
+	.string "A quiet reader?$"
+
+HoennSeek_Text_JournalVisitorLucianTitle::
+	.string "SINNOH's LUCIAN$"
+
+HoennSeek_Text_JournalVisitorLucianRumor::
+	.string "A man reads on SAFFRON's south\nstreet in the evenings. TUESDAY,\lTHURSDAY and SUNDAY. LUCIAN of\lSINNOH's ELITE FOUR. Don't\linterrupt his book!$"
+
+HoennSeek_Text_JournalVisitorLucianFoundText::
+	.string "LUCIAN of SINNOH's ELITE FOUR\nreads on SAFFRON's south street in\lthe quiet hours.$"
+
+HoennSeek_Text_JournalVisitorLucianWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorByronHint::
+	.string "A steel man?$"
+
+HoennSeek_Text_JournalVisitorByronTitle::
+	.string "SINNOH's BYRON$"
+
+HoennSeek_Text_JournalVisitorByronRumor::
+	.string "A loud man from SINNOH came to see\nDEVON's steel. He laughs like a\lfoghorn. BYRON, a GYM LEADER! In\ltown MONDAY, TUESDAY and THURSDAY\lby day.$"
+
+HoennSeek_Text_JournalVisitorByronFoundText::
+	.string "BYRON, CANALAVE's GYM LEADER and\nROARK's father, came to RUSTBORO\lfor DEVON's steel.$"
+
+HoennSeek_Text_JournalVisitorByronWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorBerthaHint::
+	.string "A kind old lady?$"
+
+HoennSeek_Text_JournalVisitorBerthaTitle::
+	.string "SINNOH's BERTHA$"
+
+HoennSeek_Text_JournalVisitorBerthaRumor::
+	.string "A kind old lady from SINNOH soaks\nin our hot springs. She calls\leveryone dear. BERTHA of SINNOH's\lELITE FOUR! WEDNESDAY, FRIDAY\land SATURDAY.$"
+
+HoennSeek_Text_JournalVisitorBerthaFoundText::
+	.string "BERTHA of SINNOH's ELITE FOUR\nsoaks in LAVARIDGE's hot springs.$"
+
+HoennSeek_Text_JournalVisitorBerthaWhen::
+	.string "By day or in the evening.$"
+

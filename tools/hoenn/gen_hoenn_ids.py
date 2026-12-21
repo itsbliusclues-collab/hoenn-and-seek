@@ -155,6 +155,11 @@ LATE_TRAINERS = [
     "TRAINER_GABRIELLE_4",          # FANTINA, at ECRUTEAK's DANCE THEATER
     "TRAINER_GABRIELLE_5",          # CANDICE, in MAHOGANY
     "TRAINER_THALIA_2",             # AARON, at the NATIONAL PARK
+    "TRAINER_THALIA_3",             # ROARK, at the PEWTER MUSEUM
+    "TRAINER_THALIA_4",             # GARDENIA, in CELADON
+    "TRAINER_THALIA_5",             # LUCIAN, in SAFFRON
+    "TRAINER_KATELYN_2",            # BYRON, in RUSTBORO
+    "TRAINER_KATELYN_3",            # BERTHA, in LAVARIDGE
 ]
 
 def rd(p):

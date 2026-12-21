@@ -2284,6 +2284,36 @@ HoennSeek_Text_Hint_LineStoryTradeCorphish::
 HoennSeek_Text_Hint_LineStoryTradeLuvdisc::
 	.string "A woman in town wants a WAILMER to\nswim the deep sea with. She'd\ltrade her LUVDISC, and its\lHEART SCALE.$"
 
+HoennSeek_Text_Hint_LineStoryVisitorMaylene::
+	.string "A girl from SINNOH trains barefoot\nwith CHUCK's students by the\lCIANWOOD shore.\pThey say she's a GYM LEADER,\nMAYLENE. MONDAY, WEDNESDAY and\lFRIDAY by day.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorWake::
+	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about the\lred GYARADOS.\pCRASHER WAKE, a SINNOH GYM LEADER!\nTUESDAYS and SATURDAYS, I think.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorFantina::
+	.string "A lady from SINNOH sings along at\nthe dance teacher's house on\lTUESDAY and THURSDAY evenings.\pHer name is FANTINA. She leads a\nGYM there, with ghosts!$"
+
+HoennSeek_Text_Hint_LineStoryVisitorCandice::
+	.string "A cheerful girl from SINNOH stops\nin MAHOGANY on her way to the\lICE PATH.\pCANDICE, a GYM LEADER. WEDNESDAYS\nand weekends, any time but night.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorAaron::
+	.string "A SINNOH ELITE FOUR member, AARON,\ncomes for the\lBug-Catching Contest.\pHe watches the NATIONAL PARK on\ncontest days.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorRoark::
+	.string "A man in a miner's helmet looks at\nthe fossils in the PEWTER MUSEUM\lon weekends.\pROARK, a SINNOH GYM LEADER. He and\nBROCK talk rocks for hours.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorGardenia::
+	.string "A girl from SINNOH waits outside\nERIKA's GYM, hoping to see\lher garden.\pGARDENIA, a GRASS GYM LEADER.\nMONDAY, WEDNESDAY and FRIDAY\lby day.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorLucian::
+	.string "A man reads on SAFFRON's south\nstreet in the evenings. TUESDAY,\lTHURSDAY and SUNDAY.\pLUCIAN of SINNOH's ELITE FOUR.\nDon't interrupt his book!$"
+
+HoennSeek_Text_Hint_LineStoryVisitorByron::
+	.string "A loud man from SINNOH came to see\nDEVON's steel. He laughs like\la foghorn.\pBYRON, a GYM LEADER! In town\nMONDAY, TUESDAY and THURSDAY\lby day.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorBertha::
+	.string "A kind old lady from SINNOH soaks\nin our hot springs. She calls\leveryone dear.\pBERTHA of SINNOH's ELITE FOUR!\nWEDNESDAY, FRIDAY and SATURDAY.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

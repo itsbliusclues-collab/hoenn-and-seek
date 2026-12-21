@@ -9205,3 +9205,323 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earthquake
 - Swords Dance
 
+=== TRAINER_THALIA_3 ===
+Name: ROARK
+Class: Leader Hns
+Pic: Hiker
+Gender: Male
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Aerodactyl @ Focus Sash
+Level: 58
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Earthquake
+- Stealth Rock
+- Taunt
+
+Golem @ Leftovers
+Level: 58
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Rock Slide
+- Explosion
+- Sucker Punch
+
+Omastar @ White Herb
+Level: 59
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shell Smash
+- Surf
+- Ancient Power
+- Ice Beam
+
+Kabutops @ Life Orb
+Level: 59
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Stone Edge
+- Swords Dance
+- Aqua Jet
+
+Probopass @ Sitrus Berry
+Level: 60
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Earth Power
+- Thunder Wave
+- Flash Cannon
+
+Rampardos @ Choice Scarf
+Level: 62
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Earthquake
+- Fire Punch
+- Crunch
+
+=== TRAINER_THALIA_4 ===
+Name: GARDENIA
+Class: Leader Hns
+Pic: Picnicker
+Gender: Female
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Cherrim @ Sitrus Berry
+Level: 58
+Ability: Flower Gift
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sunny Day
+- Solar Beam
+- Weather Ball
+- Healing Wish
+
+Shiftry @ Life Orb
+Level: 58
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Sucker Punch
+- Fake Out
+- Swords Dance
+
+Leafeon @ Leftovers
+Level: 59
+Ability: Leaf Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- X-Scissor
+- Swords Dance
+- Synthesis
+
+Tangrowth @ Rocky Helmet
+Level: 59
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Knock Off
+- Sleep Powder
+- Earthquake
+
+Torterra @ Leftovers
+Level: 60
+Ability: Overgrow
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Earthquake
+- Stone Edge
+- Synthesis
+
+Roserade @ Black Sludge
+Level: 62
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+=== TRAINER_THALIA_5 ===
+Name: LUCIAN
+Class: Elite Four Hns
+Pic: Gentleman
+Gender: Male
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Mr. Mime @ Light Clay
+Level: 59
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Reflect
+- Light Screen
+- Psychic
+- Encore
+
+Girafarig @ Sitrus Berry
+Level: 59
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Thunderbolt
+- Nasty Plot
+- Shadow Ball
+
+Espeon @ Life Orb
+Level: 60
+Ability: Magic Bounce
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Dazzling Gleam
+- Calm Mind
+
+Alakazam @ Focus Sash
+Level: 60
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Energy Ball
+
+Gallade @ Lum Berry
+Level: 61
+Ability: Justified
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Cut
+- Close Combat
+- Leaf Blade
+- Swords Dance
+
+Bronzong @ Leftovers
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Psychic
+- Trick Room
+- Earthquake
+
+=== TRAINER_KATELYN_2 ===
+Name: BYRON
+Class: Leader Hns
+Pic: Expert M
+Gender: Male
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Forretress @ Leftovers
+Level: 68
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Gyro Ball
+- Volt Switch
+- Rapid Spin
+
+Skarmory @ Rocky Helmet
+Level: 68
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Iron Head
+- Roost
+- Whirlwind
+
+Magnezone @ Choice Specs
+Level: 69
+Ability: Magnet Pull
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+Steelix @ Sitrus Berry
+Level: 69
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Tail
+- Earthquake
+- Stealth Rock
+- Crunch
+
+Aggron @ Life Orb
+Level: 70
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Heavy Slam
+- Earthquake
+- Rock Polish
+
+Bastiodon @ Chesto Berry
+Level: 72
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Defense
+- Rest
+- Flash Cannon
+- Stone Edge
+
+=== TRAINER_KATELYN_3 ===
+Name: BERTHA
+Class: Elite Four Hns
+Pic: Expert F
+Gender: Female
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Sudowoodo @ Sitrus Berry
+Level: 68
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Head Smash
+- Sucker Punch
+- Earthquake
+
+Whiscash @ Leftovers
+Level: 68
+Ability: Oblivious
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Waterfall
+- Stone Edge
+- Dragon Dance
+
+Golem @ Focus Sash
+Level: 69
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Explosion
+- Stealth Rock
+
+Gliscor @ Toxic Orb
+Level: 69
+Ability: Poison Heal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Knock Off
+- Swords Dance
+- Protect
+
+Rhyperior @ Weakness Policy
+Level: 70
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Rock Wrecker
+- Megahorn
+- Ice Punch
+
+Hippowdon @ Leftovers
+Level: 72
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Slack Off
+- Stealth Rock
+- Yawn
+

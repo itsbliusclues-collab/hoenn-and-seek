@@ -16,8 +16,25 @@ Status: **S1 built (JOHTO's five visitors), the rest planned** (Dec 20 2026, Aid
 
 - **How a visit works:** before the JOHTO title they only talk (a first-meeting line, then a second line). After it they ask for a battle (YES/NO), once a week. The first win gives the gift; later wins a rematch line. Teams are 6 Pokémon on the story-trainer progress ladder.
 - **Changed from the plan:** FANTINA is in the dance teacher's house, not the DANCE THEATER (the theater's screen had no palette left), and she's out on evenings, not weekends. WAKE's trainer name is WAKE (trainer names hold 10 characters), his lines still say CRASHER WAKE.
-- **Not yet:** the local leaders' mention lines, journal rows and rematches through the Vs. Seeker (S2), the Kanto and Hoenn visitors, and the tier 1 arcs. Sprites are placeholders (BATTLE GIRL, BLACK BELT, BEAUTY, SKIER, COOLTRAINER for the overworld; HnS pics with their names).
+- **Not yet (at S1):** the local leaders' mention lines, journal rows and rematches through the Vs. Seeker (S2), the Kanto and Hoenn visitors, and the tier 1 arcs. All but the arcs came in S2–S4 below. Sprites are placeholders (BATTLE GIRL, BLACK BELT, BEAUTY, SKIER, COOLTRAINER for the overworld; HnS pics with their names).
 - **IDs (reserved for every Sinnoh part, so other threads stay clear):** a save block of its own in SaveBlock3, flags 0x2B00–0x2B7F (hide +0x00, met +0x20, beaten +0x40, daily 0x2B60, weekly 0x2B70; one slot per visitor, visitor numbers append only) and vars 0x7180–0x7187; save version 12 (older saves load with the block cleared). Trainers append to `LATE_TRAINERS` (978–982 now).
+
+**S2–S4, Dec 21 (Aidan: "Go ahead and do these for me"): mentions, journal, Vs. Seeker, KANTO's three and HOENN's two.** Same files; test `tools/hoenn/emu/playtest23/sinnoh_s2_run.py`.
+
+| Visitor | Where | Days, times | Pokémon beside them | Battles after | First win gives |
+|---|---|---|---|---|---|
+| ROARK | PEWTER MUSEUM 1F, by the fossils (4,5) | SAT/SUN, morning + day | RAMPARDOS | KANTO title | WEAKNESS POLICY |
+| GARDENIA | CELADON, west street (5,31) | MON/WED/FRI, morning + day | ROSERADE | KANTO title | BIG ROOT |
+| LUCIAN | SAFFRON, south street (54,33) | TUE/THU/SUN, evening + night | BRONZONG | KANTO title | WISE GLASSES |
+| BYRON | RUSTBORO, by the DEVON building (13,17) | MON/TUE/THU, morning + day | BASTIODON | WALLACE beaten | ASSAULT VEST |
+| BERTHA | LAVARIDGE, by the hot springs (8,9) | WED/FRI/SAT, day + evening | HIPPOWDON | WALLACE beaten | LEFTOVERS |
+
+- **Mention lines (S2):** one line from the local character, once, after a visitor is met: CHUCK (MAYLENE), MORTY (FANTINA), PRYCE (CANDICE), BUGSY (AARON), BROCK (ROARK; they met in the DP anime, so he talks about her as a friend), ERIKA (GARDENIA), SABRINA (LUCIAN), ROXANNE (BYRON, her friend's father), FLANNERY (BERTHA). WAKE has none (no local leader at LAKE OF RAGE; CLAIR's GYM is a town away). Each is a `call HoennSeek_EventScript_VisitorMention<Name>` after the leader's after-battle line; flags 0x2B10 + visitor.
+- **Journal (S2):** ten rows `VISITOR_<NAME>` (JOHTO 5, KANTO 3, HOENN 2), heard from a Pokémon Center hint line (`STORY_VISITOR_<NAME>`), found on meeting them, with a `when` so they show on TODAY.
+- **Vs. Seeker (S2):** a visitor already beaten this week battles once more a day if you hold the VS. SEEKER (daily flag 0x2B60 + visitor). Without it, the weekly rule stands.
+- **Changed from the plan:** GARDENIA stands on CELADON's west street, not by the GYM, and LUCIAN on SAFFRON's south street, not by SABRINA's GYM: both GYM screens had no sprite palette left. BYRON and BERTHA wait for WALLACE (HOENN's league), since HOENN has no earlier title.
+- **Trainers:** THALIA_3–5 (ROARK, GARDENIA, LUCIAN), KATELYN_2–3 (BYRON, BERTHA), appended to `LATE_TRAINERS` (983–987).
+- **Still to do:** the tier 1 arcs (CYNTHIA, VOLKNER + FLINT, BARRY, LUCAS + DAWN, LOOKER, ROWAN), tier 3 one-offs, VOLKNER's and FANTINA's weekend spots, real sprites.
 
 ## Ground rules
 

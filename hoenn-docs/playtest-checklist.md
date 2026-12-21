@@ -1715,3 +1715,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Each first win gives one gift (FOCUS SASH, CHOICE BAND, DUSK STONE, ICY ROCK, BRIGHT POWDER). Try it with a full ITEMS pocket: the gift should wait for next week's win.
 - [ ] A save from before this build loads with every visitor unmet.
 - [ ] Placeholder sprites (HnS's BATTLE GIRL, BLACK BELT, BEAUTY, SKIER, COOLTRAINER): fine until real art?
+
+## Sinnoh visitors, S2–S4 (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] Meet KANTO's three (ROARK at the PEWTER MUSEUM SAT/SUN, GARDENIA on CELADON's west street MON/WED/FRI, LUCIAN on SAFFRON's south street TUE/THU/SUN evenings) and HOENN's two (BYRON in RUSTBORO MON/TUE/THU, BERTHA in LAVARIDGE WED/FRI/SAT). Do they feel like themselves?
+- [ ] KANTO's battle only after the KANTO title, HOENN's only after WALLACE. Teams the right strength?
+- [ ] Each local leader's mention line comes once after you've met their visitor (CHUCK, MORTY, PRYCE, BUGSY, BROCK, ERIKA, SABRINA, ROXANNE, FLANNERY).
+- [ ] The ten journal rows: heard from the Pokémon Center hint lines, found on meeting, on TODAY on their days.
+- [ ] With the VS. SEEKER, a visitor beaten this week battles once more each day.
