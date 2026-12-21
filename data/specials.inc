@@ -985,3 +985,6 @@ gSpecials::
 	def_special HoennVisitorBattleEnded
 	def_special HoennVisitorSetBeaten
 	def_special HoennVisitorDuoReady
+	def_special HoennBarryRegionWon            @ Dec 21: BARRY (hoenn_barry.c)
+	def_special HoennBarrySetBeaten
+	def_special HoennBarryRegionsBeaten

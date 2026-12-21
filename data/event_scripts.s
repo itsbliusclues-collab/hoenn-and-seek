@@ -1198,6 +1198,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_errands.inc" @ Hoenn & Seek (Dec 19): errands, generated from data/hoenn/errands.json
 	.include "data/scripts/hoenn_green.inc" @ Hoenn & Seek (Dec 20): plan part 6, GREEN (part A)
 	.include "data/scripts/hoenn_visitors.inc" @ Hoenn & Seek (Dec 20): the Sinnoh visitors (part S1)
+	.include "data/scripts/hoenn_barry.inc" @ Hoenn & Seek (Dec 21): BARRY and PALMER (Sinnoh visitors)
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"

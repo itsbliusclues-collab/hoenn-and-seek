@@ -103,6 +103,8 @@ VISITOR_TEXT_DECLS(Bertha)
 VISITOR_TEXT_DECLS(Flint)
 VISITOR_TEXT_DECLS(Volkner)
 VISITOR_TEXT_DECLS(Cynthia)
+VISITOR_TEXT_DECLS(Barry)
+VISITOR_TEXT_DECLS(Palmer)
 
 // CYNTHIA's RUINS OF ALPH lab lines, and SKY PILLAR's before all three titles.
 extern const u8 HoennSeek_Text_VisitorCynthiaAlphFirst[];
@@ -248,6 +250,22 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .gate = HOENN_TITLE,
         .texts = VISITOR_TEXTS(Cynthia),
     },
+    // BARRY's finale in the BATTLE TOWER's lobby, once you've beaten him in
+    // all three regions (src/hoenn_barry.c opens it and sets his hide flag).
+    [HOENN_VISITOR_BARRY] = {
+        .trainerId = TRAINER_ISABEL_5, .rewardItem = ITEM_CHOICE_BAND,
+        .days = 0x7F, .times = TIMES(MORNING) | TIMES(DAY) | TIMES(EVENING) | TIMES(NIGHT),
+        .gate = FLAG_HOENN_BARRY_ALL_BEATEN,
+        .texts = VISITOR_TEXTS(Barry),
+    },
+    // PALMER, SINNOH's TOWER TYCOON, came to watch his son; he battles once
+    // BARRY has lost to you here.
+    [HOENN_VISITOR_PALMER] = {
+        .trainerId = TRAINER_LYDIA_5, .rewardItem = ITEM_LEFTOVERS,
+        .days = 0x7F, .times = TIMES(MORNING) | TIMES(DAY) | TIMES(EVENING) | TIMES(NIGHT),
+        .gate = FLAG_HOENN_BEAT_VISITOR_BARRY,
+        .texts = VISITOR_TEXTS(Palmer),
+    },
 };
 
 STATIC_ASSERT(HOENN_VISITOR_COUNT <= HOENN_VISITOR_MAX, HoennVisitorCount);
@@ -345,6 +363,7 @@ void HoennUpdateVisitors(void)
     SetHidden(FLAG_HOENN_VISITOR_LOBBY_BLACK_BELT_AWAY, fantinaOut);
 
     UpdateCynthia(time);
+    HoennUpdateBarry();
 }
 
 // specialvar VAR_RESULT, HoennVisitorDuoReady: TRUE when talking to VOLKNER
@@ -430,7 +449,7 @@ bool32 HoennIsVisitorTrainer(const struct Trainer *trainer)
     for (i = 0; i < HOENN_VISITOR_COUNT; i++)
         if (GetTrainerStructFromId(sVisitors[i].trainerId) == trainer)
             return TRUE;
-    return FALSE;
+    return HoennIsBarryTrainer(trainer);
 }
 
 static u32 ScriptVisitor(void)

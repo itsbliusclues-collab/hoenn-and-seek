@@ -51,7 +51,23 @@ Status: **S1 built (JOHTO's five visitors), the rest planned** (Dec 20 2026, Aid
 - **CYNTHIA:** weekdays she studies the UNOWN at the RUINS lab (talk only: legends, the ruins, a nudge toward SKY PILLAR). Weekends after WALLACE she's at SKY PILLAR's door; she battles only once you hold the JOHTO, KANTO and HOENN titles (Lv 86–90: SPIRITOMB, ROSERADE, TOGEKISS, LUCARIO, MILOTIC, GARCHOMP). In SINJOH's lab for the last plate she stands beside STEVEN and says one line (they meet in Masters; STEVEN still leads), only if you've met her.
 - **Changed from the plan:** CYNTHIA's SINJOH line is one line after STEVEN's, not a share of his scene. VOLKNER's weekend spot is the POWER PLANT, not his MAUVILLE spot (so he's never in two places).
 - **Trainers:** KATELYN_4–5 (FLINT, VOLKNER), LYDIA_2–3 (the duo), LYDIA_4 (CYNTHIA), 988–992. Journal 219–221.
-- **Still to do:** BARRY, LUCAS + DAWN with PROF. ROWAN, LOOKER and CHARON, tier 3 one-offs, real sprites.
+- **Still to do:** see after BARRY below.
+
+**BARRY + PALMER, Dec 21.** Code `src/hoenn_barry.c`, scripts `data/scripts/hoenn_barry.inc`, test `tools/hoenn/emu/playtest23/sinnoh_barry_run.py` (all checks pass).
+
+| Where | When | Win gives |
+|---|---|---|
+| ROUTE 38 (JOHTO) | 4 JOHTO BADGES, until beaten | QUICK CLAW |
+| ROUTE 7 (KANTO) | 4 KANTO BADGES, until beaten | 2 PP UP |
+| ROUTE 102 (HOENN) | 4 HOENN BADGES, until beaten | 2 STAR PIECES |
+| BATTLE TOWER lobby | all three beaten, weekly | CHOICE BAND |
+| PALMER, BATTLE TOWER lobby | BARRY beaten there, weekly | LEFTOVERS |
+
+- **BARRY:** runs into you, threatens a 10-million fine, counts down from ten, talks about his dad nonstop (games and anime). He walks up to you on sight; a loss leaves him there, a win sends him running to the next region. The three routes can be beaten in any order. Hint lines in OLIVINE, CELADON and OLDALE's POKéMON CENTERS.
+- **PALMER:** cheerful, proud dad, SINNOH's TOWER TYCOON (his Platinum three: RHYPERIOR, MILOTIC, DRAGONITE). He comes to watch once you've beaten BARRY in the lobby.
+- **Changed from the plan:** BARRY's finale is in the BATTLE TOWER lobby, not a FRONTIER room of his own. He waits for four BADGES in each region instead of following you.
+- **Trainers:** ISABEL_2–5 (BARRY), LYDIA_5 (PALMER), 995–999. Journal 222.
+- **Still to do:** LUCAS + DAWN with PROF. ROWAN, LOOKER and CHARON, tier 3 one-offs, real sprites.
 
 ## Ground rules
 

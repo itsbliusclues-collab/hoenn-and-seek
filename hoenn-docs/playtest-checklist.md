@@ -1748,3 +1748,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Weekends: VOLKNER in the POWER PLANT back room, FANTINA in VIRIDIAN's CONTEST LOBBY (once met).
 - [ ] CYNTHIA: weekdays at the RUINS OF ALPH lab (talk only), weekends after WALLACE at SKY PILLAR's door, battling only with all three titles. Her team at your level?
 - [ ] SINJOH's last-plate scene with STEVEN after meeting CYNTHIA: her one line reads well after his (the emulator test only checked she's there).
+
+## Sinnoh visitors, BARRY + PALMER (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] BARRY on ROUTE 38 after your fourth JOHTO BADGE, ROUTE 7 after the fourth KANTO one, ROUTE 102 after the fourth HOENN one: he walks up, battles, gives his gift and runs off. Does he run off cleanly from where you stood?
+- [ ] Losing to him leaves him on the route for another try.
+- [ ] After all three, BARRY in the BATTLE TOWER lobby (weekly), then PALMER beside him after the first win there. Teams feel right at your level? (PALMER has three Pokémon, as in Platinum.)
+- [ ] Does BARRY read like himself (the fine, the countdown, his dad)? Placeholder sprite until real art.
+- [ ] The journal's BARRY row lists the regions beaten and still waiting.

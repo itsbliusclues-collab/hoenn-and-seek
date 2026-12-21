@@ -4006,3 +4006,18 @@ HoennSeek_Text_JournalVisitorCynthiaFoundText::
 HoennSeek_Text_JournalVisitorCynthiaWhen::
 	.string "In the morning or by day.$"
 
+HoennSeek_Text_JournalVisitorBarryHint::
+	.string "A loud blond kid?$"
+
+HoennSeek_Text_JournalVisitorBarryTitle::
+	.string "SINNOH's BARRY$"
+
+HoennSeek_Text_JournalVisitorBarryRumor::
+	.string "A blond boy from SINNOH keeps\nrunning into trainers and yelling\lthat he'll fine them. He wants to\lbattle someone with four BADGES.$"
+
+HoennSeek_Text_JournalVisitorBarryFoundText::
+	.string "BARRY, PALMER's son, battled you\nin JOHTO, KANTO and HOENN. Now he\lwaits in the BATTLE TOWER's lobby\lfor a weekly match, and his dad\lPALMER, the TOWER TYCOON, battles\lyou there too.$"
+
+HoennSeek_Text_JournalVisitorBarryStep1::
+	.string "Beaten on\n{STR_VAR_2}.\lStill waiting for you:\l{STR_VAR_3},\lonce you hold four BADGES there.$"
+

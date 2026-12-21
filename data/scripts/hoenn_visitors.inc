@@ -150,6 +150,8 @@ HoennSeek_EventScript_VisitorChallenge::
 	case HOENN_VISITOR_FLINT, HoennSeek_EventScript_VisitorBattleFlint
 	case HOENN_VISITOR_VOLKNER, HoennSeek_EventScript_VisitorBattleVolkner
 	case HOENN_VISITOR_CYNTHIA, HoennSeek_EventScript_VisitorBattleCynthia
+	case HOENN_VISITOR_BARRY, HoennSeek_EventScript_VisitorBattleBarry
+	case HOENN_VISITOR_PALMER, HoennSeek_EventScript_VisitorBattlePalmer
 	release
 	end
 

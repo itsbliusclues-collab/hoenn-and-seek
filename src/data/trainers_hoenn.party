@@ -9867,3 +9867,239 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Impact
 - Swords Dance
 
+=== TRAINER_ISABEL_2 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+Items: Super Potion / Super Potion
+
+Staravia
+Level: 24
+- Wing Attack
+- Quick Attack
+- Double Team
+- Endeavor
+
+Buizel
+Level: 23
+- Aqua Jet
+- Swift
+- Pursuit
+- Water Gun
+
+Roselia
+Level: 23
+- Magical Leaf
+- Poison Sting
+- Stun Spore
+- Mega Drain
+
+Prinplup
+Level: 25
+- Bubble Beam
+- Peck
+- Metal Claw
+- Growl
+
+=== TRAINER_ISABEL_3 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion / Hyper Potion
+
+Staraptor
+Level: 56
+- Brave Bird
+- Close Combat
+- Quick Attack
+- Aerial Ace
+
+Heracross
+Level: 55
+- Megahorn
+- Close Combat
+- Night Slash
+- Stone Edge
+
+Floatzel
+Level: 55
+- Waterfall
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+Roserade
+Level: 55
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Empoleon
+Level: 58
+- Surf
+- Flash Cannon
+- Drill Peck
+- Ice Beam
+
+=== TRAINER_ISABEL_4 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Staraptor
+Level: 72
+- Brave Bird
+- Close Combat
+- Quick Attack
+- U-Turn
+
+Heracross
+Level: 71
+- Megahorn
+- Close Combat
+- Night Slash
+- Stone Edge
+
+Floatzel
+Level: 71
+- Waterfall
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+Roserade
+Level: 71
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Snorlax
+Level: 72
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Empoleon
+Level: 74
+- Surf
+- Flash Cannon
+- Drill Peck
+- Ice Beam
+
+=== TRAINER_ISABEL_5 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Staraptor @ Choice Band
+Level: 84
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- Quick Attack
+- U-Turn
+
+Heracross @ Flame Orb
+Level: 84
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Close Combat
+- Facade
+- Stone Edge
+
+Floatzel @ Life Orb
+Level: 84
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+Roserade @ Black Sludge
+Level: 84
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Sleep Powder
+
+Snorlax @ Leftovers
+Level: 85
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Empoleon @ Sitrus Berry
+Level: 86
+Ability: Torrent
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Grass Knot
+
+=== TRAINER_LYDIA_5 ===
+Name: PALMER
+Class: Tower Tycoon
+Pic: Gentleman
+Gender: Male
+Music: Hg Champion
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Rhyperior @ Choice Band
+Level: 86
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Wrecker
+- Earthquake
+- Megahorn
+- Avalanche
+
+Milotic @ Leftovers
+Level: 86
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Recover
+
+Dragonite @ Lum Berry
+Level: 87
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Outrage
+- Extreme Speed
+- Earthquake
+

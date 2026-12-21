@@ -170,6 +170,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - VISITOR_BYRON: no place in its rumor
 - VISITOR_BERTHA: no place in its rumor
 - VISITOR_FLINT: no place in its rumor
+- VISITOR_BARRY: no place in its rumor
 
 ## Trainers
 

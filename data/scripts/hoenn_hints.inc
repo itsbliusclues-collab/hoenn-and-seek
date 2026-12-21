@@ -2337,6 +2337,15 @@ HoennSeek_Text_Hint_LineStoryVisitorBertha::
 HoennSeek_Text_Hint_LineStoryVisitorFlint::
 	.string "A man with hair like a bonfire\npaces by the GAME CORNER on\lweekday evenings.\pFLINT of SINNOH's ELITE FOUR! He\nsays he's looking for a\lhot battle.$"
 
+HoennSeek_Text_Hint_LineStoryBarryJohto::
+	.string "A blond kid from SINNOH ran into\nme on ROUTE 38 and said he'd fine\lme ten million!\pBARRY, he said. He's looking for a\ntrainer with four BADGES.$"
+
+HoennSeek_Text_Hint_LineStoryBarryKanto::
+	.string "That loud SINNOH kid, BARRY, is\ncamped on ROUTE 7. He says his dad\lis the TOWER TYCOON.\pHe wants a rematch with someone\nwho has four KANTO BADGES.$"
+
+HoennSeek_Text_Hint_LineStoryBarryHoenn::
+	.string "A boy named BARRY keeps sprinting\nup and down ROUTE 102, counting\lto ten.\pHe's waiting for a trainer with\nfour HOENN BADGES. Something about\la fine.$"
+
 HoennSeek_Text_Hint_LineStoryVisitorCynthia::
 	.string "A blonde woman in black spends\nweekday mornings in the lab,\lsketching UNOWN.\pShe says she studies myths in\nSINNOH. I hear she's their\lCHAMPION, too!$"
 

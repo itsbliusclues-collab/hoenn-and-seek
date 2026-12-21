@@ -168,6 +168,11 @@ LATE_TRAINERS = [
     "TRAINER_LYDIA_2",              # VOLKNER, the tag battle
     "TRAINER_LYDIA_3",              # FLINT, the tag battle
     "TRAINER_LYDIA_4",              # CYNTHIA, at SKY PILLAR
+    "TRAINER_ISABEL_2",             # BARRY, ROUTE 38 (JOHTO)
+    "TRAINER_ISABEL_3",             # BARRY, ROUTE 7 (KANTO)
+    "TRAINER_ISABEL_4",             # BARRY, ROUTE 102 (HOENN)
+    "TRAINER_ISABEL_5",             # BARRY, BATTLE TOWER lobby
+    "TRAINER_LYDIA_5",              # PALMER, BATTLE TOWER lobby
 ]
 
 def rd(p):

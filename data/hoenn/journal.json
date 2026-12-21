@@ -1761,6 +1761,16 @@
      "found_text": "CYNTHIA, SINNOH's CHAMPION, studies the UNOWN at the RUINS OF ALPH lab on weekday mornings and days. Once you beat WALLACE she spends weekends at SKY PILLAR, and battles trainers with all three titles.",
      "found": [{"flag": "FLAG_HOENN_MET_VISITOR_CYNTHIA"}],
      "heard": {"lines": ["STORY_VISITOR_CYNTHIA"]},
-     "when": {"days": ["MON", "TUE", "WED", "THU", "FRI"], "times": ["morning", "day"], "repeat": true}}
+     "when": {"days": ["MON", "TUE", "WED", "THU", "FRI"], "times": ["morning", "day"], "repeat": true}},
+    {"key": "VISITOR_BARRY", "page": "johto", "hint": "A loud blond kid?", "title": "SINNOH's BARRY",
+     "rumor": "A blond boy from SINNOH keeps running into trainers and yelling that he'll fine them. He wants to battle someone with four BADGES.",
+     "found_text": "BARRY, PALMER's son, battled you in JOHTO, KANTO and HOENN. Now he waits in the BATTLE TOWER's lobby for a weekly match, and his dad PALMER, the TOWER TYCOON, battles you there too.",
+     "found": [{"flag": "FLAG_HOENN_BARRY_ALL_BEATEN"}],
+     "heard": {"lines": ["STORY_BARRY_JOHTO", "STORY_BARRY_KANTO", "STORY_BARRY_HOENN"]},
+     "progress": [{"list": [{"if": {"flag": "FLAG_HOENN_BEAT_BARRY_JOHTO"}, "name": "ROUTE 38"},
+                            {"if": {"flag": "FLAG_HOENN_BEAT_BARRY_KANTO"}, "name": "ROUTE 7"},
+                            {"if": {"flag": "FLAG_HOENN_BEAT_BARRY_HOENN"}, "name": "ROUTE 102"}],
+                   "list_min": 1,
+                   "text": "Beaten on {STR_VAR_2}. Still waiting for you: {STR_VAR_3}, once you hold four BADGES there."}]}
   ]
 }

@@ -211,6 +211,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "HoennSeek_EventScript_Ralts",
       "flag": "FLAG_HOENN_HIDE_RALTS"
+    },
+    {
+      "local_id": "LOCALID_HOENN_BARRY_HOENN",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
+      "x": 21,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "HoennSeek_EventScript_BarryHoenn",
+      "flag": "FLAG_HOENN_HIDE_BARRY_HOENN"
     }
   ],
   "warp_events": [],
