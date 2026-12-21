@@ -84,7 +84,7 @@ What's left on `hoenn` at `a1c755010` (the linker prints the first two at the en
 | | Used | Left |
 |---|---|---|
 | ROM | 26,180,980 B release, 26,310,100 B debug | 7,200 KB, 7,074 KB |
-| **EWRAM** | 256,288 B (97.77%) | **5,856 B** |
+| **EWRAM** | 256,292 B (97.77%) | **5,852 B** |
 | **SaveBlock3** | 1,580 of 1,624 B | **44 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 

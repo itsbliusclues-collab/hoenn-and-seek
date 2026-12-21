@@ -439,4 +439,4 @@ Add your row at the end.
 
 | Part | Release | Debug | EWRAM |
 |---|---|---|---|
-| `hoenn` at `a1c755010` (Dec 21: GREEN parts B and C and the errands pass, #375 to #377, merged) | 26,180,980 / 7,200 KB | 26,310,100 / 7,074 KB | 256,288 B (97.77%, release) |
+| `hoenn` at `a1c755010` (Dec 21: GREEN parts B and C and the errands pass, #375 to #377, merged) | 26,180,980 / 7,200 KB | 26,310,100 / 7,074 KB | 256,292 B (97.77%, release) |
