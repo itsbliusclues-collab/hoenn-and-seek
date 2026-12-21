@@ -41,7 +41,7 @@ Both gate attendants `call HoennSeek_EventScript_BugContestDay` (`specialvar Hoe
 
 ## Weather cycles (2.0 part 5, trimmed in 17r)
 
-46 routes since 17r (Bryan: only where the weather fits: coasts, seas, lakes, mountains, Route 33, Routes 10/120's storms, Emerald's 119/123). `data/hoenn/weather_cycles.json` → `tools/hoenn/gen_hoenn_weather.py` → `src/data/hoenn_weather_cycles.h`, included as `sWeatherCycleMaps` in `src/hoenn_time.c` (`{map, special weather, offset, emerald}`). Re-run the generator after editing the JSON.
+50 maps today (Bryan, 17r: only where the weather fits: coasts, seas, lakes, mountains, Route 33, Routes 10/120's storms, Emerald's 119/123). `data/hoenn/weather_cycles.json` → `tools/hoenn/gen_hoenn_weather.py` → `src/data/hoenn_weather_cycles.h`, included as `sWeatherCycleMaps` in `src/hoenn_time.c` (`{map, special weather, offset, emerald}`). Re-run the generator after editing the JSON.
 
 - Hooks: `SetSavedWeatherFromCurrMapHeader` (`src/field_weather_effect.c`) passes the header weather through `HoennCycleMapWeather()`, and `DoCoordEventWeather` (`src/coord_event_weather.c`) returns early when `HoennCycleIgnoresWeatherZones()`. Route 120's OnTransition (`Route120_EventScript_SetWeather`, picks weather by position) skips itself on the storm day.
   - **A map script that runs `setweather` on a cycle map needs the same check** (`specialvar VAR_RESULT, HoennIsSpecialWeatherHere`).

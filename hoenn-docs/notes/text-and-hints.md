@@ -31,7 +31,7 @@ Morning is 6–10 AM, day 10 AM–6 PM, evening 6–7 PM, night 7 PM–6 AM (`in
 
 ## Hint NPCs, rumors and forecasts (2.0 part 7)
 
-`data/hoenn/npc_hints.json` (its `_comment` documents the format) → `tools/hoenn/gen_hoenn_hints.py` → `src/data/hoenn_hints.h` (tables), `data/scripts/hoenn_hints.inc` (wrappers and texts, word-wrapped at 34 columns) and the map.json script swaps. Code: `src/hoenn_hints.c` (its header explains the design). 133 NPCs, 353 lines, 49 rumors, 45 reactions on Dec 20.
+`data/hoenn/npc_hints.json` (its `_comment` documents the format) → `tools/hoenn/gen_hoenn_hints.py` → `src/data/hoenn_hints.h` (tables), `data/scripts/hoenn_hints.inc` (wrappers and texts, word-wrapped at 34 columns) and the map.json script swaps. Code: `src/hoenn_hints.c` (its header explains the design). 163 NPCs (133 in the file, 30 in generated buildings), 353 lines, 49 rumors, 45 reactions on Dec 20.
 
 - **How a talk goes:** each hint NPC's object runs a wrapper that flips `VAR_HOENN_HINT_TOGGLE` (one var for all of them): one talk is the NPC's own script, the next an extra line. The var's upper bits count extra lines shown and pick among the lines whose conditions hold, in turn. `"always": true` skips the toggle (the Weather Institute's forecaster).
 - **`"first"`** names a script the wrapper calls before anything else, on every talk: it ends the talk itself (a gift, an errand) or returns.

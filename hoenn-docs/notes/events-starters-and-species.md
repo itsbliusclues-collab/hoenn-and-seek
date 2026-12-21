@@ -80,13 +80,13 @@ Scripts in `data/scripts/hoenn_hidden.inc`, code in `src/hoenn_hidden.c`, flags 
 
 - **Glass Flute** (`ITEM_GLASS_FLUTE`, key item after `ITEM_TIDAL_TICKET`): the glassblower (object script swap) trades 500 ash for it once the workshop state is 2 and you have the Soot Sack; otherwise Emerald's script runs. The Munchlax on Route 113 (14,14 since 21r, on open ash where the treetops don't hide it) wakes to it and joins (Lv 42, Leftovers); the gap behind it (14,16) is a trigger into `Route113_Grotto_hoenn` (composed map, `gMapGroup_SpecialArea2_Hns`).
 - **Spinda:** Route 113 (66,4), mornings, once a week (`FLAG_HOENN_WEEKLY_SPINDA`), a ring of `VAR_TEMP_4` triggers.
-  - **Slaking:** Petalburg Woods (26,7) blocks the way into a new clearing (rows 2–5); battle only at hour 12, once a day, gone once caught.
+- **Slaking:** Petalburg Woods (26,7) blocks the way into a new clearing (rows 2–5); battle only at hour 12, once a day, gone once caught.
 - The grotto's exit triggers are (6–9,13). Calls come from `HoennHiddenDueCall()`.
 
 ## Hidden events B (2.0 part 21)
 
 - **Tropius:** `Route119_Orchard_hoenn` (composed map), entered by walking into the tree trunk at Route 119 (26,21) (collision cleared), mornings, once a day until caught. The fruit tree (bg events) gives `specialvar HoennOrchardBerry` once a day, mornings only since 21r, after the first battle.
-  - **Feebas:** bg events on the pond at Route 119 (11–12, 67–68), evening/night, Old Rod (`checkitem`, no fishing engine), daily, a fixed Lv 19 (Bryan); Emerald's six random tiles are off: `CheckFeebas` (`src/wild_encounter.c`) returns FALSE in HnS (one-line hook).
-  - **Zangoose/Seviper:** Route 114's lake island, Sundays from 6 PM, weekly; `VAR_TEMP_4` triggers on every island tile.
+- **Feebas:** bg events on the pond at Route 119 (11–12, 67–68), evening/night, Old Rod (`checkitem`, no fishing engine), daily, a fixed Lv 19 (Bryan); Emerald's six random tiles are off: `CheckFeebas` (`src/wild_encounter.c`) returns FALSE in HnS (one-line hook).
+- **Zangoose/Seviper:** Route 114's lake island, Sundays from 6 PM, weekly; `VAR_TEMP_4` triggers on every island tile.
 - Labels say `Feud`, not `Rivals`: `hoenn_teams.inc` already uses `HoennSeek_Text_Rivals*` for Brendan & May.
 - **Testing:** the debug save has no rods: `e.give_item` with `ITEM_OLD_ROD` (709), pocket 5.

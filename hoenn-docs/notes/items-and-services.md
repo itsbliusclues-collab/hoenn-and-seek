@@ -101,7 +101,7 @@ Emerald's unused link-games building (`MossdeepCity_GameCorner_1F`) is the guru'
 
 ## SERA and SOLA: EVs (Nov 29)
 
-(`SaffronCity_House1_hns` (10,5), MR. PSYCHIC's house) and her twin **SOLA** (`MossdeepCity_GameCorner_1F` (10,4), the mind reader's parlor) run `HoennSeek_EventScript_MediumSera/Sola` (`data/scripts/hoenn_ev_editor.inc`, C in `src/hoenn_ev_editor.c`): MOVE moves HALF (rounded up) or ALL of one stat's EVs into another, only at 510 total, capped at 252 (the rest stays, "couldn't take in much more"); CLEAR zeroes one stat after a warning and two YES/NO. No numbers anywhere. Flags shared +0x01–0x03; ETHAN or LYRA's call `HOENN_CALL_MEDIUMS` (113) after `FLAG_BADGE09_GET`.
+**SERA** (`SaffronCity_House1_hns` (10,5), MR. PSYCHIC's house) and her twin **SOLA** (`MossdeepCity_GameCorner_1F` (10,4), the mind reader's parlor) run `HoennSeek_EventScript_MediumSera/Sola` (`data/scripts/hoenn_ev_editor.inc`, C in `src/hoenn_ev_editor.c`): MOVE moves HALF (rounded up) or ALL of one stat's EVs into another, only at 510 total, capped at 252 (the rest stays, "couldn't take in much more"); CLEAR zeroes one stat after a warning and two YES/NO. No numbers anywhere. Flags shared +0x01–0x03; ETHAN or LYRA's call `HOENN_CALL_MEDIUMS` (113) after `FLAG_BADGE09_GET`.
 
 - **Testing:** the test ROM's Script_7 now also takes nature (`VAR_0x8007`), ability (`VAR_0x8000`) and EVs (`VAR_TEMP_0..5`) (`tools/hoenn/emu/playtest_full/comp.py`); EVs are bytes 0–5 of substruct 2.
 

@@ -30,7 +30,7 @@ Read this before you open a building, change a room's furniture, or redraw a gym
 
 *Dec 15, Aidan's playtest*
 
-The tea house 2F has HnS's whole 3-row bookcase on the back wall **floor cushions (EcruteakTheater 959) are walkable** (dropped from `SOLID_PIECES`; they're seats, as HnS's chairs are), the tea guests and the grandma sit on cushions at the tables, the calligraphy pupils sit on cushions behind their desks facing the teacher, and the lantern maker and apprentice kneel at a tatami work mat with whole 2-row stone lanterns (759 over 760, 760 solid). Mockups in `tools/hoenn/p3_mockups/ecruteak.py`, NPCs in `buildings.json`.
+**Floor cushions (EcruteakTheater 959) are walkable** (dropped from `SOLID_PIECES`; they're seats, as HnS's chairs are). The tea house 2F has HnS's whole 3-row bookcase on the back wall, the tea guests and the grandma sit on cushions at the tables, the calligraphy pupils sit on cushions behind their desks facing the teacher, and the lantern maker and apprentice kneel at a tatami work mat with whole 2-row stone lanterns (759 over 760, 760 solid). Mockups in `tools/hoenn/p3_mockups/ecruteak.py`, NPCs in `buildings.json`.
 
 ## Door fronts (Dec 20)
 

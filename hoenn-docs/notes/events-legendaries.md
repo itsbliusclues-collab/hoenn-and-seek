@@ -34,7 +34,7 @@ Part 35a section of `hoenn_lane_b.inc`, code in `src/hoenn_lane_b.c`, flags lane
 
 ## Ho-Oh, Raikou/Entei, Celebi (2.0 part 35b)
 
-Code in `src/hoenn_johto_legends.c` (its header explains the design), scripts in `data/scripts/hoenn_johto_legends.inc` flags `HOENN_LANE_A_FLAGS_F` + 0x00–0x0D, daily `HOENN_LANE_A_DAILY` + 2–4, call `HOENN_CALL_RAINBOW` = 41.
+Code in `src/hoenn_johto_legends.c` (its header explains the design), scripts in `data/scripts/hoenn_johto_legends.inc`, flags `HOENN_LANE_A_FLAGS_F` + 0x00–0x0D, daily `HOENN_LANE_A_DAILY` + 2–4, call `HOENN_CALL_RAINBOW` = 41.
 
 - **HnS's legendaries come back after every Hall of Fame** (`VAR_COMPLETED_HO_OH` 4, roamers re-inited, the second Celebi), and HnS never sets `FLAG_CAUGHT_RAIKOU`/`ENTEI`: Hoenn & Seek's own `FLAG_HOENN_MET_*`/`CAUGHT_*` are set by `HoennJohtoBeastBattleEnded` (one line in `HoennRoamerBattleEnded`, `src/hoenn_roamer.c`). `InitRoamer` marks all three beasts as seen in the dex, so "seen" can't be read from the Pokédex.
 - **Ho-Oh:** the state-4 branch of `TinTower_RoofDay`'s OnTransition calls `HoennSeek_EventScript_HoOhDawnGate` (`specialvar HoennHoOhClue`: CLEAR BELL, the Ruins' Ho-Oh panel `FLAG_COMPLETED_HOOH_PUZZLE`, both beasts met + `VAR_SUICUNE_ENCOUNTERS` ≥ 8, `TIME_MORNING`); the night roof is its own map (`TinTower_RoofNight_hns`, with an ON_TRANSITION that hides the state-4 Ho-Oh). The CLEAR BELL only comes from the Theater on Ho-Oh's story path, so the Tin Tower 1F middle sage (`HoennSeek_EventScript_TinTowerSage`) gives it to anyone holding the Rainbow Wing (the Pewter grandpa's gift on Lugia's path).
