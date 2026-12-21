@@ -4060,3 +4060,48 @@ HoennSeek_Text_JournalVisitorLookerStep3::
 HoennSeek_Text_JournalVisitorLookerStep4::
 	.string "CHARON is beaten and under arrest.\nLOOKER is still in the MAGMA\lHIDEOUT; go and see him.$"
 
+HoennSeek_Text_JournalVisitorPaulHint::
+	.string "A cold trainer?$"
+
+HoennSeek_Text_JournalVisitorPaulTitle::
+	.string "PAUL$"
+
+HoennSeek_Text_JournalVisitorPaulRumor::
+	.string "A cold, blunt trainer from SINNOH\nwaits on the BATTLE FRONTIER dock.\lHe only cares about strong\lPOKéMON. His brother REGGIE breeds\lPOKéMON at ROUTE 34's DAY-CARE.$"
+
+HoennSeek_Text_JournalVisitorPaulFoundText::
+	.string "You beat PAUL on the BATTLE\nFRONTIER dock. He still won't say\lyou're strong, but he battles you\levery week. His brother REGGIE was\lglad to hear it.$"
+
+HoennSeek_Text_JournalVisitorPaulStep1::
+	.string "PAUL is on the BATTLE FRONTIER\ndock. Beat him, then tell his\lbrother REGGIE at ROUTE\l34's DAY-CARE.$"
+
+HoennSeek_Text_JournalVisitorZoeyHint::
+	.string "A coordinator?$"
+
+HoennSeek_Text_JournalVisitorZoeyTitle::
+	.string "ZOEY$"
+
+HoennSeek_Text_JournalVisitorZoeyRumor::
+	.string "DAWN's rival ZOEY, a TOP\nCOORDINATOR from SINNOH, is\lbackstage in LILYCOVE's CONTEST\lHALL. She'll battle a trainer who\lhas beaten WALLACE.$"
+
+HoennSeek_Text_JournalVisitorZoeyFoundText::
+	.string "You beat ZOEY backstage in\nLILYCOVE's CONTEST HALL. She says\la good loss teaches more than a\lwin, and battles you every week.$"
+
+HoennSeek_Text_JournalVisitorZoeyStep1::
+	.string "ZOEY is backstage in LILYCOVE's\nCONTEST HALL. She battles once\lyou've beaten WALLACE.$"
+
+HoennSeek_Text_JournalVisitorRileyHint::
+	.string "Aura reader?$"
+
+HoennSeek_Text_JournalVisitorRileyTitle::
+	.string "RILEY$"
+
+HoennSeek_Text_JournalVisitorRileyRumor::
+	.string "A trainer from SINNOH and his\nLUCARIO train outside MT. SILVER.\lHe can read a POKéMON's aura.$"
+
+HoennSeek_Text_JournalVisitorRileyFoundText::
+	.string "You beat RILEY outside MT. SILVER.\nHe gave you a RIOLU EGG, and he\lstill reads your lead POKéMON's\laura whenever you visit.$"
+
+HoennSeek_Text_JournalVisitorRileyStep1::
+	.string "RILEY trains with his LUCARIO\noutside MT. SILVER. He'll battle\lyou once a week.$"
+

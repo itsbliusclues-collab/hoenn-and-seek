@@ -1195,3 +1195,22 @@ HoennSeek_EventScript_SinjohCynthia::
 	closemessage
 HoennSeek_EventScript_SinjohCynthiaEnd:
 	return
+
+@ ---------------------------------------------------------------- the call
+@ HOENN_CALL_SINNOH: ETHAN or LYRA, once you're JOHTO CHAMPION (HoennSinnohDueCall).
+HoennSeek_EventScript_CallSinnoh::
+	setflag FLAG_HOENN_CALL_SINNOH
+	call HoennSeek_EventScript_NeighborSpeaker
+	pokenavcall HoennSeek_Text_CallSinnoh
+	goto HoennSeek_EventScript_CallEnd
+
+HoennSeek_Text_CallSinnoh:
+	.string "PROF. ELM just told me something.\n"
+	.string "He's got guests from SINNOH!\p"
+	.string "It's PROF. ROWAN, who studies how\n"
+	.string "POKéMON evolve. He's touring the\l"
+	.string "labs, and ELM's is his first stop.\p"
+	.string "He also says SINNOH's GYM LEADERS\n"
+	.string "are spending their days off here.\p"
+	.string "Now that you're the CHAMPION, I bet\n"
+	.string "they'd all like to battle you!$"

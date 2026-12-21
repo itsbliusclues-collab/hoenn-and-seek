@@ -1201,6 +1201,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_barry.inc" @ Hoenn & Seek (Dec 21): BARRY and PALMER (Sinnoh visitors)
 	.include "data/scripts/hoenn_rowan.inc" @ Hoenn & Seek (Dec 21): PROF. ROWAN, LUCAS and DAWN (Sinnoh visitors)
 	.include "data/scripts/hoenn_looker.inc"
+	.include "data/scripts/hoenn_sinnoh_extras.inc"
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"

@@ -59,17 +59,17 @@ HoennSeek_EventScript_Charon::
 	clearflag FLAG_HOENN_HIDE_LOOKER_HIDEOUT
 	clearflag FLAG_HOENN_HIDE_JENNY_HIDEOUT
 	addobject LOCALID_HOENN_LOOKER_HIDEOUT
-	addobject LOCALID_HOENN_JENNY_HIDEOUT
+	addobject LOCALID_HOENN_HIDEOUT_JENNY
 	fadescreen FADE_FROM_BLACK
 	msgbox HoennSeek_Text_LookerArrest, MSGBOX_DEFAULT
-	applymovement LOCALID_HOENN_JENNY_HIDEOUT, Common_Movement_FaceLeft
+	applymovement LOCALID_HOENN_HIDEOUT_JENNY, Common_Movement_FaceLeft
 	waitmovement 0
 	msgbox HoennSeek_Text_JennyHideout, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_CharonCaught, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_HOENN_CHARON
-	removeobject LOCALID_HOENN_JENNY_HIDEOUT
+	removeobject LOCALID_HOENN_HIDEOUT_JENNY
 	setflag FLAG_HOENN_HIDE_CHARON
 	fadescreen FADE_FROM_BLACK
 	goto HoennSeek_EventScript_LookerReward

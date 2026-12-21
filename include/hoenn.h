@@ -310,8 +310,9 @@ s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 void HoennUpdateErrands(void);
 void HoennUpdateGreen(void); // src/hoenn_green.c
-u16 HoennGreenDueCall(void);  // src/hoenn_green.c: BRENDAN's call once she's home (end of the call chain)
+u16 HoennGreenDueCall(void);  // src/hoenn_green.c: BRENDAN's call once she's home
 void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
+u16 HoennSinnohDueCall(void); // src/hoenn_visitors.c: ETHAN or LYRA about the SINNOH visitors (end of the call chain)
 bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
 void HoennUpdateBarry(void); // src/hoenn_barry.c (BARRY's region battles)
 bool32 HoennIsBarryTrainer(const struct Trainer *trainer);
@@ -319,6 +320,8 @@ void HoennUpdateRowan(void); // src/hoenn_rowan.c (PROF. ROWAN, LUCAS and DAWN)
 bool32 HoennIsRowanTrainer(const struct Trainer *trainer);
 void HoennUpdateLooker(void); // src/hoenn_looker.c (LOOKER and CHARON)
 bool32 HoennIsLookerTrainer(const struct Trainer *trainer);
+void HoennUpdateSinnohExtras(void); // src/hoenn_sinnoh_extras.c (PAUL + REGGIE, ZOEY, RILEY)
+bool32 HoennIsSinnohExtrasTrainer(const struct Trainer *trainer);
 u32 HoennFirstPartyEgg(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);

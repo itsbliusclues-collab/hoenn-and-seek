@@ -449,6 +449,12 @@ extern const u8 HoennSeek_Text_JournalVisitorVolknerRumor[];
 static const u8 sPlaces_VISITOR_VOLKNER[] = { MAPSEC_NEW_MAUVILLE };
 extern const u8 HoennSeek_Text_JournalVisitorCynthiaRumor[];
 static const u8 sPlaces_VISITOR_CYNTHIA[] = { MAPSEC_RUINS_OF_ALPH };
+extern const u8 HoennSeek_Text_JournalVisitorPaulRumor[];
+static const u8 sPlaces_VISITOR_PAUL[] = { MAPSEC_BATTLE_FRONTIER, MAPSEC_ROUTE_34 };
+extern const u8 HoennSeek_Text_JournalVisitorZoeyRumor[];
+static const u8 sPlaces_VISITOR_ZOEY[] = { MAPSEC_LILYCOVE_CITY };
+extern const u8 HoennSeek_Text_JournalVisitorRileyRumor[];
+static const u8 sPlaces_VISITOR_RILEY[] = { MAPSEC_MT_SILVER };
 static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalChikoritaMeadowRumor, sPlaces_CHIKORITA_MEADOW, 1, 0, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, NULL, 0, FALSE }, // CHIKORITA_MEADOW
     { HoennSeek_Text_JournalCyndaquilTowerRumor, sPlaces_CYNDAQUIL_TOWER, 2, 1, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, NULL, 0, FALSE }, // CYNDAQUIL_TOWER
@@ -584,6 +590,9 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalVisitorLucianRumor, sPlaces_VISITOR_LUCIAN, 1, 215, FLAG_HOENN_HEARD_VISITOR_LUCIAN, NULL, 0, FALSE }, // VISITOR_LUCIAN
     { HoennSeek_Text_JournalVisitorVolknerRumor, sPlaces_VISITOR_VOLKNER, 1, 219, FLAG_HOENN_HEARD_VISITOR_VOLKNER, NULL, 0, FALSE }, // VISITOR_VOLKNER
     { HoennSeek_Text_JournalVisitorCynthiaRumor, sPlaces_VISITOR_CYNTHIA, 1, 220, FLAG_HOENN_HEARD_VISITOR_CYNTHIA, NULL, 0, FALSE }, // VISITOR_CYNTHIA
+    { HoennSeek_Text_JournalVisitorPaulRumor, sPlaces_VISITOR_PAUL, 2, 224, FLAG_HOENN_HEARD_VISITOR_PAUL, NULL, 0, FALSE }, // VISITOR_PAUL
+    { HoennSeek_Text_JournalVisitorZoeyRumor, sPlaces_VISITOR_ZOEY, 1, 225, FLAG_HOENN_HEARD_VISITOR_ZOEY, NULL, 0, FALSE }, // VISITOR_ZOEY
+    { HoennSeek_Text_JournalVisitorRileyRumor, sPlaces_VISITOR_RILEY, 1, 226, FLAG_HOENN_HEARD_VISITOR_RILEY, NULL, 0, FALSE }, // VISITOR_RILEY
 };
 
 static const struct NewsLeader sNewsLeaders[] = {

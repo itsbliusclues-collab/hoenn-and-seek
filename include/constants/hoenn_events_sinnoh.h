@@ -11,7 +11,11 @@
 //                         0x2B50-0x2B5F  BARRY's region battles (below)
 //   vars  0x7180         VAR_HOENN_ROWAN (PROF. ROWAN's tour, below)
 //         0x7181         VAR_HOENN_LOOKER (LOOKER's hunt for CHARON, below)
-//         0x7182-0x7187  spare
+//         0x7182-0x7184  the one-offs' last battle weeks (PAUL, ZOEY, RILEY, below)
+//         0x7185-0x7187  spare
+// The one-offs (PAUL, REGGIE, ZOEY, RILEY) and the visitors' call take 2.0's
+// HOENN_FLAGS_SPARE + 0x60-0x6E:
+// this block is full.
 // 16 visitors fit (the mention, daily and weekly flags hold 16 each). Visitor numbers are saved
 // through these flags: never renumber one, only append (src/hoenn_visitors.c).
 
@@ -201,6 +205,43 @@
 #define FLAG_HOENN_HIDE_CHARON         (HOENN_SINNOH_FLAGS_START + 0x5B) // MAGMA HIDEOUT 4F
 #define FLAG_HOENN_HIDE_LOOKER_HIDEOUT (HOENN_SINNOH_FLAGS_START + 0x5C) // the arrest (scene and reward owed)
 #define FLAG_HOENN_HIDE_JENNY_HIDEOUT  (HOENN_SINNOH_FLAGS_START + 0x5D) // HOENN's JENNY at the arrest (scene only)
+
+// The one-offs (src/hoenn_sinnoh_extras.c): PAUL on the BATTLE FRONTIER's
+// dock and his brother REGGIE at the ROUTE 34 DAY-CARE, ZOEY in LILYCOVE's
+// CONTEST HALL, RILEY and his LUCARIO at MT. SILVER. Not visitor rows (the
+// table is full): their flags are 2.0's spare block, which nothing past +0x2E
+// used.
+#define HOENN_SINNOH_EXTRA_PAUL  0
+#define HOENN_SINNOH_EXTRA_ZOEY  1
+#define HOENN_SINNOH_EXTRA_RILEY 2
+#define HOENN_SINNOH_EXTRA_COUNT 3
+#define FLAG_HOENN_HIDE_PAUL      (HOENN_FLAGS_SPARE + 0x60) // FRONTIER dock (25,66)
+#define FLAG_HOENN_MET_PAUL       (HOENN_FLAGS_SPARE + 0x61)
+#define FLAG_HOENN_BEAT_PAUL      (HOENN_FLAGS_SPARE + 0x62)
+#define FLAG_HOENN_HIDE_REGGIE    (HOENN_FLAGS_SPARE + 0x63) // ROUTE 34 DAY-CARE (3,3)
+#define FLAG_HOENN_REGGIE_GIFT    (HOENN_FLAGS_SPARE + 0x64) // DESTINY KNOT given
+#define FLAG_HOENN_HIDE_ZOEY      (HOENN_FLAGS_SPARE + 0x65) // LILYCOVE CONTEST HALL (23,26), the twin hall SAILOR's tile
+#define FLAG_HOENN_MET_ZOEY       (HOENN_FLAGS_SPARE + 0x66)
+#define FLAG_HOENN_BEAT_ZOEY      (HOENN_FLAGS_SPARE + 0x67)
+#define FLAG_HOENN_HIDE_RILEY     (HOENN_FLAGS_SPARE + 0x68) // MT. SILVER outside (31,17), LUCARIO (32,17)
+#define FLAG_HOENN_MET_RILEY      (HOENN_FLAGS_SPARE + 0x69)
+#define FLAG_HOENN_BEAT_RILEY     (HOENN_FLAGS_SPARE + 0x6A)
+#define FLAG_HOENN_RILEY_GIFT     (HOENN_FLAGS_SPARE + 0x6B) // RIOLU egg given
+#define FLAG_HOENN_MET_REGGIE     (HOENN_FLAGS_SPARE + 0x6C)
+// The hall was at its screen budget: its SAILOR steps out while ZOEY is in
+// (HoennUpdateSinnohExtras sets one as it clears the other).
+#define FLAG_HOENN_ZOEY_HALL_AWAY (HOENN_FLAGS_SPARE + 0x6D)
+// ETHAN or LYRA's call about the SINNOH visitors rang (HOENN_CALL_SINNOH).
+#define FLAG_HOENN_CALL_SINNOH    (HOENN_FLAGS_SPARE + 0x6E)
+// The week of the last battle (VAR_HOENN_WEEK_SEEN | 0x8000; 0 = never), one a week.
+#define VAR_HOENN_PAUL_WEEK       (HOENN_SINNOH_VARS_START + 2)
+#define VAR_HOENN_ZOEY_WEEK       (HOENN_SINNOH_VARS_START + 3)
+#define VAR_HOENN_RILEY_WEEK      (HOENN_SINNOH_VARS_START + 4)
+// specialvar HoennSinnohExtraState (VAR_0x8004 = HOENN_SINNOH_EXTRA_*):
+#define HOENN_EXTRA_LOCKED    0 // talk only: not unlocked yet
+#define HOENN_EXTRA_FIRST     1 // first meeting (sets the met flag)
+#define HOENN_EXTRA_CHALLENGE 2 // a battle is offered
+#define HOENN_EXTRA_WAIT      3 // battled this week
 
 // callnative HoennSeek_VisitorText, .byte HOENN_VISITOR_TEXT_*:
 #define HOENN_VISITOR_TEXT_FIRST     0

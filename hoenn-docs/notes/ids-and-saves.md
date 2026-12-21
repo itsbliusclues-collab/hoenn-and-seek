@@ -2,7 +2,7 @@
 
 Read this before you add a flag, var, trainer, map number, key item or save field, or when a test pokes memory.
 
-Main files: `include/constants/hoenn_layout.h` (its header maps the whole range), `hoenn_custom.h`, `hoenn_events.h`, `hoenn_events_2_1.h`, `_2_2.h`, `_2_3.h` (each header lists its blocks and rules), `src/hoenn_flags.c` (storage, resets, build-time checks), `src/save.c` (migrations), `tools/hoenn/gen_hoenn_ids.py`.
+Main files: `include/constants/hoenn_layout.h` (its header maps the whole range), `hoenn_custom.h`, `hoenn_events.h`, `hoenn_events_2_1.h`, `_2_2.h`, `_2_3.h`, `_sinnoh.h` (each header lists its blocks and rules), `src/hoenn_flags.c` (storage, resets, build-time checks), `src/save.c` (migrations), `tools/hoenn/gen_hoenn_ids.py`.
 
 "Lane A" and "lane B" in block and file names are left over from two Claudes building at once (2.0 to 2.2). They only say which block an ID came from.
 
@@ -39,6 +39,7 @@ All of it is in SaveBlock3, reached through `GetFlagPointer`/`GetVarPointer` (`s
 | 0x2980–0x29FF | 2.3 spare: shared, then Kanto and Johto errands | 〃 |
 | 0x2A00–0x2A7F | journal heard flags, second block (generated) | 〃 |
 | 0x2A80–0x2ABF / 0x2AC0–0x2AFF | 2.3 daily / weekly (Kanto 24, Hoenn 40 each) | 〃 |
+| 0x2B00–0x2B5F, 0x2B60 / 0x2B70 | SINNOH visitors, then their daily / weekly (16 each) | `hoennSinnohFlags` (+0x62C) |
 
 | Vars | What | Array |
 |---|---|---|
@@ -47,9 +48,10 @@ All of it is in SaveBlock3, reached through `GetFlagPointer`/`GetVarPointer` (`s
 | 0x7080–0x70FF | 2.0 | `hoennEventVars` (+0x2B2) |
 | 0x7100–0x713F | 2.1 and 2.2 | `hoenn21Vars` (+0x412) |
 | 0x7140–0x717F | 2.3: Kanto 16, Hoenn 24, spare 24 | `hoenn23Vars` (+0x564) |
+| 0x7180–0x7187 | SINNOH visitors | `hoennSinnohVars` (+0x63C) |
 
 - **All ranges sit end to end**, so `IS_HOENN_FLAG`/`IS_HOENN_VAR` are single range checks (asserted). The offsets are asserted too, because `tools/hoenn/emu/pt.py` uses them.
-- **After the arrays:** the 20 extra key-item slots (+0x494) and 6 traded-Pokémon names (+1508). **SaveBlock3 is 1,580 of 1,624 bytes** (Dec 20), so there is almost no room for new save fields. SaveBlock1's own tail holds the newer trade names.
+- **After the arrays:** the 20 extra key-item slots (+0x494) and 6 traded-Pokémon names (+1508), and after those the SINNOH arrays. **SaveBlock3 is 1,612 of 1,624 bytes** (Dec 21), so there is no room for new save fields. SaveBlock1's own tail holds the newer trade names.
 - **Resets:** `NewGameInitData` calls `HoennClearAllFlagsAndVars()`; `ClearDailyFlags` calls `HoennClearDailyFlags()` (every daily block; the nightly list waits for noon); `HoennUpdatePerWeek()` calls `HoennClearWeeklyFlags()` when a new week starts.
 - **Hidden-item flags** must stay below 0x20E9 (a 13-bit offset from `FLAG_HIDDEN_ITEMS_START`), so 2.1 and later take theirs from the 2.0 lanes' hidden-item ranges, from the top down.
 
@@ -57,10 +59,10 @@ All of it is in SaveBlock3, reached through `GetFlagPointer`/`GetVarPointer` (`s
 
 Check the header before you rely on this; flags indexed by a weekday or a slot take a run of numbers under one name.
 
-- **Full:** the 2.0 custom flags except +0x37–0x3F (kept for 1.x fixes), 2.1 lane B's chain block and the 2.3 chain block, JENNY's KANTO block, the 2.3 Kanto vars, the 2.3 shared spare up to +0x1F, `HOENN_23_VARS_SPARE` +0x00–0x07 and `HOENN_23_HOENN_VARS_SPARE` +0x0B–0x0F (VS. SEEKER).
-- **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F up (65), 2.2 lane A and shared +0x0C up (52 each), 2.2 lane B (all 64), Hoenn stories +0xAD–0x11F (115).
+- **Full:** the 2.0 custom flags except +0x37–0x3F (kept for 1.x fixes), 2.1 lane B's chain block and the 2.3 chain block, JENNY's KANTO block, the SINNOH flags, the 2.3 Kanto vars, the 2.3 shared spare up to +0x1F, `HOENN_23_VARS_SPARE` +0x00–0x07 and `HOENN_23_HOENN_VARS_SPARE` +0x0B–0x0F (VS. SEEKER).
+- **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F (50; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A and shared +0x0C up (52 each), 2.2 lane B (all 64), Hoenn stories +0xAD–0x11F (115).
 - **Errands** have ranges of their own in `gen_hoenn_errands.py` (`FLAG_RANGES`); the generator hands out the numbers.
-- **Vars with room:** most of 2.0's blocks, Hoenn stories +0x11–0x17, the 2.3 spare +0x08–0x12.
+- **Vars with room:** most of 2.0's blocks, Hoenn stories +0x11–0x17, the 2.3 spare +0x08–0x12, SINNOH 0x7185–0x7187.
 - **Kanto and Hoenn stories share by agreement:** spare flags 0x2980–0x29BF are Kanto's and 0x29C0 up Hoenn's (now Johto errands), journal heard numbers up to 163 are Kanto's and 164 up Hoenn's, `LATE_TRAINERS` names A–L are Kanto's and M–Z Hoenn's (`hoenn-docs/2.3-stories/README.md`).
 
 ## Save versions
@@ -75,6 +77,7 @@ Check the header before you rely on this; flags indexed by a weekday or a slot t
 | 9 | 2.1-36d | new save layout and sector signature (0x48532025): **older saves read as empty** (Bryan's call) |
 | 10 | 2.3 stories | clears the 2.3 arrays (`Hoenn23ClearFlagsAndVars`) |
 | 11 | traded Pokémon | clears the traded Pokémon's nicknames |
+| 12 | SINNOH visitors | clears the SINNOH arrays |
 
 New games start at the current version. If upstream HnS ever ships its own version 6, renumber ours on the merge.
 
@@ -102,7 +105,7 @@ New games start at the current version. If upstream HnS ever ships its own versi
 
 ## Trainer IDs
 
-- Hoenn trainers get IDs from `HOENN_TRAINERS_START` (653) up: 327 of them on Dec 20, 653–979. `gen_hoenn_ids.py` writes them and `MAX_TRAINERS_COUNT_HNS` (984, rounded up to 8), which also moves `TRAINER_PARTNER()` IDs. The real limit is the defeated-flag block, 768.
+- Hoenn trainers get IDs from `HOENN_TRAINERS_START` (653) up: 355 of them on Dec 21, 653–1007. `gen_hoenn_ids.py` writes them and `MAX_TRAINERS_COUNT_HNS` (1008, rounded up to 8), which also moves `TRAINER_PARTNER()` IDs. The real limit is the defeated-flag block, 768.
 - **Add a trainer by appending to `LATE_TRAINERS`** in `gen_hoenn_ids.py`: an unused Emerald slot, renamed in `data/hoenn/trainer_parties.party`. The sorted part of the list must never gain a name, or every trainer after it moves and old saves show the wrong people as beaten. Then re-run `gen_hoenn_gyms.py` and `gen_hoenn_newgame.py` (`regen_all.sh` does it).
 - **Comments in a `.party` file are `/* */`.** A `#` line ends up inside the previous trainer's party, or stops the preprocessor.
 - **Special trainer IDs:** 2.1-36d's `BATTLE_TOWER_RECORD_COUNT` 2 moved `TRAINER_FRONTIER_BRAIN` from 330 to 327, which is HnS's HEIDI (Route 9), so her battle used a FRONTIER BRAIN's name and pic. `include/constants/trainers.h` now keeps the record-mixing slots 5 wide (`TRAINER_RECORD_MIXING_SLOTS`), so the special IDs have their old values (BRAIN 330, the slot HnS leaves free; `src/hoenn_flags.c` asserts it).

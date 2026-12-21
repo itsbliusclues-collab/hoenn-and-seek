@@ -19,6 +19,7 @@ Read this before you add a trainer, change a team or its levels, or touch gyms, 
 | Elites | the next leader's ace − 1 (`HOENN_LADDER_ELITE`) |
 | DAMIAN | your progress level (`HOENN_LADDER_PROGRESS`) |
 | JENNY's trainers and the 2.3 stories' (`HoennIsStoryTrainer`) | your progress level, never below their own |
+| The SINNOH visitors (`HoennIsVisitorTrainer`) | the same as the stories' |
 | SILVER at INDIGO and MT. MOON, GREEN | `HOENN_LADDER_TOP_90`, never below HnS's own |
 | The friends (BRIDGETTE, AIDAN, BROCK) | `HOENN_LADDER_TOP_90`; HARD mode is all Lv 100 |
 | Partners in tag battles | `HoennScalePartnerMonLevel` (`src/hoenn_stories.c`) |

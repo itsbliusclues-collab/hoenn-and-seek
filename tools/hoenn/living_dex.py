@@ -318,6 +318,12 @@ def main():
     for sp, d in info.items():
         if 387 <= d['dex'] <= 493 and (find(sp) in old_families or sp in have):
             in_scope.add(d['dex'])
+    # Bonus species: something gives them, but they stay out of the scope. Pangea's
+    # unlock asks for the whole scope, so a new gift must never raise that bar.
+    for sp in dist['bonus_species']:
+        if sp not in have:
+            errors.append('bonus species %s has no source any more' % sp)
+        in_scope.discard(info[sp]['dex'])
     missing, rows, out_of_scope = [], [], []
     for n in range(1, 494):
         if n not in in_scope:
@@ -368,6 +374,8 @@ def main():
                         bits.append(('%s: ' % s.replace('SPECIES_', '') if len(how) > 1 else '') + '; '.join(shown))
                     cell = ' / '.join(bits)
                 f.write('| %d | %s | %s |\n' % (n, name.replace('SPECIES_', ''), cell))
+            f.write('\n## Bonus species\n\nObtainable, but not part of the living dex: '
+                    + ', '.join(s.replace('SPECIES_', '') for s in dist['bonus_species']) + '.\n')
             f.write('\n## Out of scope\n\n' + ', '.join(s.replace('SPECIES_', '') for s in out_of_scope) + '\n')
     if args.scope_header:
         bits = [0] * ((493 + 8) // 8)

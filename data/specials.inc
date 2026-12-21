@@ -996,3 +996,6 @@ gSpecials::
 	def_special HoennRowanGiftDone
 	def_special HoennRowanLabsDone
 	def_special HoennCharonBattleWon           @ Dec 21: LOOKER and CHARON (hoenn_looker.c)
+	def_special HoennSinnohExtraState         @ Dec 21: PAUL + REGGIE, ZOEY, RILEY (hoenn_sinnoh_extras.c)
+	def_special HoennSinnohExtraBattleEnded
+	def_special HoennRileyAuraRead

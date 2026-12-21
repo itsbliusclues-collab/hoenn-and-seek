@@ -6902,3 +6902,169 @@ Ability: Adaptability
 - Thunderbolt
 - Ice Beam
 - Nasty Plot
+
+=== TRAINER_STEVE_2 ===
+Name: PAUL
+Class: Cooltrainer Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Silver
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Torterra @ Miracle Seed
+Level: 80
+Ability: Overgrow
+- Earthquake
+- Wood Hammer
+- Stone Edge
+- Crunch
+
+Ursaring @ Flame Orb
+Level: 80
+Ability: Guts
+- Facade
+- Close Combat
+- Crunch
+- Swords Dance
+
+Honchkrow @ Life Orb
+Level: 80
+Ability: Super Luck
+- Brave Bird
+- Night Slash
+- Heat Wave
+- Sucker Punch
+
+Weavile @ Focus Sash
+Level: 80
+Ability: Pressure
+- Ice Punch
+- Night Slash
+- Ice Shard
+- Brick Break
+
+Magmortar @ Charcoal
+Level: 81
+Ability: Flame Body
+- Fire Blast
+- Thunderbolt
+- Focus Blast
+- Hyper Beam
+
+Electivire @ Expert Belt
+Level: 82
+Ability: Motor Drive
+- Thunder Punch
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+=== TRAINER_STEVE_3 ===
+Name: RILEY
+Class: Cooltrainer Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Hg Sage
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Hariyama @ Leftovers
+Level: 80
+Ability: Thick Fat
+- Close Combat
+- Knock Off
+- Bullet Punch
+- Fake Out
+
+Steelix @ Sitrus Berry
+Level: 80
+Ability: Sturdy
+- Iron Tail
+- Earthquake
+- Stone Edge
+- Stealth Rock
+
+Medicham @ Choice Band
+Level: 80
+Ability: Pure Power
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Machamp @ Expert Belt
+Level: 81
+Ability: No Guard
+- Dynamic Punch
+- Stone Edge
+- Knock Off
+- Bullet Punch
+
+Lucario @ Life Orb
+Level: 82
+Ability: Inner Focus
+- Aura Sphere
+- Flash Cannon
+- Dragon Pulse
+- Extreme Speed
+
+=== TRAINER_CYNDY_4 ===
+Name: ZOEY
+Class: Beauty Hns
+Pic: Cooltrainer F
+Gender: Female
+Music: Hg Girl 2
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Glameow @ Silk Scarf
+Level: 78
+Ability: Limber
+- Fake Out
+- Shadow Claw
+- Iron Tail
+- Body Slam
+
+Lumineon @ Leftovers
+Level: 79
+Ability: Storm Drain
+- Surf
+- Ice Beam
+- Silver Wind
+- U-turn
+
+Mismagius @ Spell Tag
+Level: 79
+Ability: Levitate
+- Shadow Ball
+- Thunderbolt
+- Psychic
+- Calm Mind
+
+Gastrodon @ Sitrus Berry
+Level: 79
+Ability: Storm Drain
+- Earth Power
+- Scald
+- Ice Beam
+- Recover
+
+Leafeon @ Miracle Seed
+Level: 79
+Ability: Leaf Guard
+- Leaf Blade
+- X-Scissor
+- Quick Attack
+- Swords Dance
+
+Purugly @ Silk Scarf
+Level: 80
+Ability: Thick Fat
+- Fake Out
+- Body Slam
+- Shadow Claw
+- Sucker Punch

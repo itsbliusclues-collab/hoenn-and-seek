@@ -24,13 +24,13 @@ Read this before you add a phone call, change who can call, or touch trainer rem
 
 `GetDueEventCall` (`src/hoenn_phone.c`) asks each module in turn, and each one ends by asking the next:
 
-phone → `HoennSpeciesDueCall` → `HoennHiddenDueCall` → `HoennLaneADueCall` → `HoennLaneBDueCall` → `Hoenn21LaneADueCall` → `Hoenn21LaneBDueCall` → `Hoenn22LaneADueCall` → `Hoenn22LaneBDueCall` → `HoennStoriesDueCall` → `HoennVsSeekerDueCall` → `HoennGreenDueCall` → `HOENN_CALL_NONE`
+phone → `HoennSpeciesDueCall` → `HoennHiddenDueCall` → `HoennLaneADueCall` → `HoennLaneBDueCall` → `Hoenn21LaneADueCall` → `Hoenn21LaneBDueCall` → `Hoenn22LaneADueCall` → `Hoenn22LaneBDueCall` → `HoennStoriesDueCall` → `HoennVsSeekerDueCall` → `HoennGreenDueCall` → `HoennSinnohDueCall` → `HOENN_CALL_NONE`
 
 The scripts have the same chain: each module's `HoennSeek_EventScript_PhoneEvent…` is a `switch VAR_0x8004` that ends with a `goto` to the next one. The last is `…PhoneEventVsSeeker` (`hoenn_vs_seeker.inc`).
 
-- **To add a call:** take the next ID from your range in `hoenn_phone.h`, a done flag from your block, a check in your module's `…DueCall()`, a `case` in its script switch, and a journal `heard` if the call tells you about an event. A new module goes after `HoennGreenDueCall()`.
+- **To add a call:** take the next ID from your range in `hoenn_phone.h`, a done flag from your block, a check in your module's `…DueCall()`, a `case` in its script switch, and a journal `heard` if the call tells you about an event. A new module goes after `HoennSinnohDueCall()`.
 - **From 2.1 on, a call by Brendan or May must check `FLAG_HOENN_BM_PHONE` itself**: without that flag the chain skips straight to 2.1's calls.
-- **IDs:** 0–36 base, 37–69 and 70–99 the 2.0 lanes, 100–129 and 130–159 the 2.1 lanes, 160–179 and 180–199 the 2.2 lanes, 200–229 the 2.3 stories, 230–239 shared (230–232 used). 115 and 161 are retired: don't reuse them.
+- **IDs:** 0–36 base, 37–69 and 70–99 the 2.0 lanes, 100–129 and 130–159 the 2.1 lanes, 160–179 and 180–199 the 2.2 lanes, 200–229 the 2.3 stories, 230–239 shared (230–233 used). 115 and 161 are retired: don't reuse them.
 
 ## Phone rematches (1.0 part 16c)
 

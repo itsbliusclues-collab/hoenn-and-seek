@@ -86,5 +86,5 @@ u16 HoennGreenDueCall(void)
     if (!FlagGet(FLAG_HOENN_CALL_GREEN_HOME) && FlagGet(FLAG_HOENN_GREEN_HOME)
      && FlagGet(FLAG_HOENN_BM_PHONE))
         return HOENN_CALL_GREEN_HOME;
-    return HOENN_CALL_NONE;
+    return HoennSinnohDueCall(); // the SINNOH visitors' (src/hoenn_visitors.c)
 }

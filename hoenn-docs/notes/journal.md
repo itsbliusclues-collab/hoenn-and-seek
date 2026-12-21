@@ -6,7 +6,7 @@ The journal is a POKéGEAR page. Main files: `data/hoenn/journal.json` (the entr
 
 ## Adding an entry
 
-1. Add it to `data/hoenn/journal.json`, on its region's page (208 entries on Dec 20: 93 Hoenn, 73 Kanto, 42 Johto), in the place it should appear.
+1. Add it to `data/hoenn/journal.json`, on its region's page (227 entries on Dec 21: 98 Hoenn, 77 Kanto, 52 Johto), in the place it should appear.
 2. **Give it a way to be heard:** a hint line, a rumor, an event call or a radio segment (each feeds one entry only; the generator checks), a scene that runs `setflag FLAG_HOENN_HEARD_<KEY>`, or a `heard.if` condition.
 3. **`found`** is a list of hint conditions (`text-and-hints.md`).
 4. **`when`** if it depends on a weekday, time, tide or weather, so it shows on TODAY. The when-line does say the hours.
@@ -57,7 +57,7 @@ A `journal.json` entry may have `"progress"`, steps in story order (its `_commen
 
 ## Room for entries (Dec 19)
 
-- **The journal holds 384 entries**, one heard flag each, numbers never reused: 175 were free on Dec 20 (208 entries and one retired number). `gen_hoenn_journal.py` fills three flag blocks in order (0x25C0, 0x2A00, 0x2380) and stops at the 385th key.
+- **The journal holds 384 entries**, one heard flag each, numbers never reused: 156 are free on Dec 21 (227 entries and one retired number). `gen_hoenn_journal.py` fills three flag blocks in order (0x25C0, 0x2A00, 0x2380) and stops at the 385th key.
 - **Row ids on the POKéGEAR page are u16.** Special rows start at 0x8000 (`include/hoenn.h`): PANGEA's five conditions 0x8000, its biomes 0x8008, its night row 0x8014 and shiny row 0x8015, the VS. SEEKER's training rows 0x8016–0x8018. New special rows go after them; `src/hoenn_journal.c` asserts entry ids stay below.
 - Tested with 383 entries. More room later would need the last spare flags or a new SaveBlock3 block, which is nearly full.
 - **"You still need X" steps** are a `…_TOLD_NEED` flag set by whoever tells you.

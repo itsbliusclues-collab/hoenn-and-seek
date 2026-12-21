@@ -1768,3 +1768,11 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] CHARON in the MAGMA HIDEOUT 4F after the third sighting: is his team (ROTOM-W, BRONZONG, MAGNEZONE, PORYGON-Z) a fair fight at that point?
 - [ ] The arrest: LOOKER and JENNY walk in, the lines read in order, LOOKER's 2 PP MAX + ABILITY CAPSULE (try with a full BAG too), everyone gone afterwards.
 - [ ] Does LOOKER read like himself ("my friend", the disguises, the notebook)? Placeholder sprites (hiker, sailor, fisherman, scientist) until real art.
+
+## Sinnoh visitors, the one-offs: PAUL + REGGIE, ZOEY, RILEY (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] REGGIE at the ROUTE 34 DAY-CARE after the JOHTO title: do his lines move on once you've met PAUL, then beaten him (DESTINY KNOT; try with a full BAG)?
+- [ ] PAUL on the BATTLE FRONTIER's west dock after the KANTO title: one battle a week, cold and blunt like the anime. Is his ELECTIVIRE team a fair fight then?
+- [ ] ZOEY in LILYCOVE's CONTEST HALL once you've met DAWN: talk only until WALLACE, then a battle a week, ZOOM LENS on the first win. The hall's SAILOR steps out while she's there: does the hall still look busy enough?
+- [ ] RILEY + LUCARIO at MT. SILVER: does the aura line name the right stat for your lead? The RIOLU EGG with a full party (he waits), then with room. Does it hatch?
+- [ ] Placeholder sprites for all four until real art.
+- [ ] ETHAN or LYRA's call about the SINNOH visitors, once you're JOHTO CHAMPION: does it come at a good moment, not on top of their CHAMPION call?

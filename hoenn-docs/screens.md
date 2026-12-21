@@ -95,7 +95,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | CeladonCity_GameCorner_hns | 11 | 11 ⚠ | 272 | (8, 2), (8, 2) |
 | GoldenrodCity_GameCorner_hns | 11 | 11 ⚠ | 176 | (8, 2), (8, 2) |
 | GoldenrodCity_hns | 13 | 11 ⚠ | 748 ⚠ | (38, 37), (38, 37) |
-| LilycoveCity_ContestLobby_hoenn | 14 ⚠ | 11 ⚠ | 312 | (9, 1), (9, 1) |
+| LilycoveCity_ContestLobby_hoenn | 14 ⚠ | 11 ⚠ | 400 | (9, 1), (12, 2) |
 | Route117 | 15 ⚠ | 6 | 120 | (41, 7), (41, 7) |
 | TrainerHill_Courtyard_hns | 15 ⚠ | 8 | 580 | (21, 21), (25, 8) |
 | MelemeleIsle_hns | 10 | 8 | 736 ⚠ | (22, 11), (22, 11) |
@@ -123,19 +123,19 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | OlivineCity_hns | 13 | 9 | 624 | (16, 25), (16, 25) |
 | Route22_hns | 13 | 9 | 636 | (21, 10), (24, 10) |
 | Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
+| BlackthornCity_hns | 12 | 9 | 432 | (30, 45), (30, 45) |
 | CeladonCity_hns | 12 | 9 | 552 | (46, 21), (15, 22) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
 | Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
+| NewBarkTown_Lab_hns | 11 | 9 | 152 | (3, 2), (3, 2) |
 | Route25_hns | 11 | 9 | 440 | (90, 16), (90, 15) |
 | SaffronCity_hns | 11 | 9 | 548 | (24, 31), (24, 31) |
 | AzaleaTown_hns | 10 | 9 | 528 | (17, 17), (17, 17) |
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
-| SafariZoneGate_SafariZoneEntrance_hns | 10 | 9 | 160 | (8, 2), (8, 2) |
-| SaffronCity_FightingDojo_hns | 10 | 9 | 536 | (12, 5), (12, 5) |
-| BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | 144 | (7, 4), (7, 4) |
+| PalletTown_Lab_hns | 10 | 9 | 160 | (8, 10), (8, 10) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (10, 12), (10, 12) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |

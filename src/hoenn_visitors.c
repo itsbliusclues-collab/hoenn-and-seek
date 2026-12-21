@@ -56,6 +56,7 @@
 #include "constants/rtc.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_3.h"
+#include "constants/hoenn_phone.h"
 #include "constants/maps.h"
 
 #define DAY(d)   (1 << HOENN_##d)
@@ -376,6 +377,7 @@ void HoennUpdateVisitors(void)
     HoennUpdateBarry();
     HoennUpdateRowan();
     HoennUpdateLooker();
+    HoennUpdateSinnohExtras();
 }
 
 // specialvar VAR_RESULT, HoennVisitorDuoReady: TRUE when talking to VOLKNER
@@ -462,7 +464,8 @@ bool32 HoennIsVisitorTrainer(const struct Trainer *trainer)
         if (GetTrainerStructFromId(sVisitors[i].trainerId) == trainer)
             return TRUE;
     return HoennIsBarryTrainer(trainer) || HoennIsRowanTrainer(trainer)
-        || HoennIsLookerTrainer(trainer);
+        || HoennIsLookerTrainer(trainer)
+        || HoennIsSinnohExtrasTrainer(trainer);
 }
 
 static u32 ScriptVisitor(void)
@@ -582,4 +585,15 @@ u16 HoennVisitorBattleEnded(void)
 void HoennVisitorSetBeaten(void)
 {
     FlagSet(HOENN_VISITOR_BEAT_FLAGS + ScriptVisitor());
+}
+
+// ETHAN or LYRA's call once you're JOHTO CHAMPION, the title that starts JOHTO's
+// visitors battling and PROF. ROWAN's tour: PROF. ELM told them about both. The
+// last link of the event-call chain (after HoennGreenDueCall).
+u16 HoennSinnohDueCall(void)
+{
+    if (FlagGet(FLAG_SYS_GAME_CLEAR) && !FlagGet(FLAG_HOENN_CALL_SINNOH)
+     && (FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_ETHAN) || FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_LYRA)))
+        return HOENN_CALL_SINNOH;
+    return HOENN_CALL_NONE;
 }

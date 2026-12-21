@@ -2364,6 +2364,15 @@ HoennSeek_Text_Hint_LineStoryLookerKanto::
 HoennSeek_Text_Hint_LineStoryLookerHoenn::
 	.string "There's a new fisherman on the\nrafts. He fishes without bait.\pHe keeps asking which way the\nMAGMA HIDEOUT is. That's not a\lfishing spot!$"
 
+HoennSeek_Text_Hint_LineStoryPaul::
+	.string "A boy from SINNOH waits on the\nBATTLE FRONTIER dock every day.\pHe told me weak POKéMON are a\nwaste of time. What a grump!$"
+
+HoennSeek_Text_Hint_LineStoryZoey::
+	.string "DAWN's rival is here! ZOEY, a TOP\nCOORDINATOR from SINNOH.\pShe's backstage in the CONTEST\nHALL, cheering on everyone\lwho loses.$"
+
+HoennSeek_Text_Hint_LineStoryRiley::
+	.string "A man and his LUCARIO train in the\nsnow outside MT. SILVER.\pThey say he can read your\nPOKéMON's aura. Spooky, right?$"
+
 HoennSeek_Text_Hint_LineStoryVisitorCynthia::
 	.string "A blonde woman in black spends\nweekday mornings in the lab,\lsketching UNOWN.\pShe says she studies myths in\nSINNOH. I hear she's their\lCHAMPION, too!$"
 
