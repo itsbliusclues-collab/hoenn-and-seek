@@ -106,7 +106,9 @@ HoennSeek_EventScript_SilphSteven::
 	applymovement LOCALID_SILPHCO_STEVEN, Common_Movement_ExclamationMark
 	delay 55
 	waitmovement LOCALID_SILPHCO_STEVEN
-	msgbox HoennSeek_Text_SilphSteven, MSGBOX_DEFAULT
+	call_if_eq VAR_VERMILION_CITY_STEVEN, 0, HoennSeek_EventScript_SilphStevenIntro
+	call_if_ne VAR_VERMILION_CITY_STEVEN, 0, HoennSeek_EventScript_SilphStevenAgain
+	msgbox HoennSeek_Text_SilphStevenEgg, MSGBOX_DEFAULT
 	setvar VAR_0x8004, SPECIES_BELDUM
 	specialvar VAR_RESULT, HoennGiveShinyEgg
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, HoennSeek_EventScript_SilphStevenNoRoom
@@ -125,6 +127,14 @@ HoennSeek_EventScript_SilphSteven::
 	removeobject LOCALID_SILPHCO_STEVEN
 	release
 	end
+@ Dec 20 (Bryan): STEVEN usually met you in VERMILION first (its north exit
+@ triggers his scene), so he remembers you there; otherwise he introduces himself.
+HoennSeek_EventScript_SilphStevenIntro::
+	msgbox HoennSeek_Text_SilphSteven, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_SilphStevenAgain::
+	msgbox HoennSeek_Text_SilphStevenAgain, MSGBOX_DEFAULT
+	return
 HoennSeek_EventScript_SilphEggToPC::
 	msgbox HoennSeek_Text_SilphEggToPC, MSGBOX_DEFAULT
 	return
@@ -225,9 +235,19 @@ HoennSeek_Text_SilphSteven:
 	.string "When I see a trainer whose eyes\n"
 	.string "twinkle, I always remember.\p"
 	.string "I'm STEVEN. I'm from HOENN, far to\n"
-	.string "the south.\p"
-	.string "Here, take this EGG. The POKéMON\n"
-	.string "inside is a little special.\p"
+	.string "the south. I'm here on DEVON\l"
+	.string "business with SILPH.$"
+
+HoennSeek_Text_SilphStevenAgain:
+	.string "STEVEN: It's you, from VERMILION!\n"
+	.string "I remember your eyes.\p"
+	.string "I just finished a meeting here.\n"
+	.string "DEVON and SILPH are working\l"
+	.string "together now.$"
+
+HoennSeek_Text_SilphStevenEgg:
+	.string "STEVEN: Here, take this EGG. The\n"
+	.string "POKéMON inside is a little special.\p"
 	.string "It shines like a rare stone.\n"
 	.string "I think you'll like it.$"
 
@@ -244,5 +264,5 @@ HoennSeek_Text_SilphStevenNoRoom:
 
 HoennSeek_Text_SilphStevenAfter:
 	.string "STEVEN: Take good care of it.\p"
-	.string "If you ever visit HOENN, maybe\n"
-	.string "we'll meet again.$"
+	.string "If you ever sail to HOENN, stop by\n"
+	.string "my house in MOSSDEEP CITY.$"

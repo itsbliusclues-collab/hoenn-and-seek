@@ -1586,6 +1586,32 @@ Nothing gives the VS. SEEKER yet (part 2), so these need it put in the bag (debu
 - [ ] Their small talk after a rematch includes "Every SATURDAY morning I'm out here training…" (pairs say "we").
 - [ ] ETHAN or LYRA's how-to at GOLDENROD GYM mentions training days and the TODAY page; the journal's VS. SEEKER entry fits its box.
 
+
+## Vs. Seeker, part 5: area-news calls (Dec 19)
+- [ ] With the VS. SEEKER, a registered trainer's call (walk around their route, or call them from the POKéGEAR) is news about their own area: an opener naming their home, the news, a closer. Without the Seeker, calls are the old small talk and rematch requests.
+- [ ] An event you hadn't heard of near them (JOEY on ROUTE 30: DUNSPARCE in DARK CAVE) shows up in the journal as heard right after the call, and the same news never comes twice.
+- [ ] Today's swarm, a festival (GOLDENROD's market on a weekend, from ROUTE 34/35 trainers), special weather today or tomorrow (ROUTE 33's rain, from ANTHONY) and an OFFICER JENNY case in a nearby city come up at most once a day each.
+- [ ] A leader whose BADGE you have and whose weekend spot is near the caller comes up once (FALKNER at CHERRYGROVE from JOEY), and their journal row is heard afterwards.
+- [ ] Nothing names a place in a region you haven't reached yet (try a KANTO trainer's call before the JOHTO title, a HOENN one before SLATEPORT).
+- [ ] Every call fits its boxes: no line runs off the window and no box ends on a single word. Try a long player name.
+- [ ] Pairs (AMY & LIV, the twins, the couples) say "we".
+
+## Dec 20 playtest fixes
+- [ ] ROUTE 9's PICNICKER HEIDI: her name, class and picture are hers ("You are challenged by PICNICKER HEIDI").
+- [ ] Doors: VERMILION's bunkhouse, CELADON's four blocks, CERULEAN's three houses, VIRIDIAN's herbalist and SAFFRON's five green houses each have a door with nothing behind it; walk in and back out of each (SAFFRON's doll house door is now at (13,38), the dojo master's at (22,38)).
+- [ ] A few hidden items in KANTO and HOENN (ROUTE 21's three STAR PIECES, VIRIDIAN FOREST, ROUTE 110) give the new items.
+- [ ] STEVEN in VERMILION (north exit): the new lines and the LATI color question; at SILPH CO. he remembers you from VERMILION.
+- [ ] The FUCHSIA SAFARI gate: the WARDEN's welcome on your first visit, the guide's line, BAOBA's call when you reach FUCHSIA.
+
+
+## Leaders say where they are (Dec 20)
+- [ ] After beating a KANTO leader, talk to them again in their GYM: they name their one-time sighting (BROCK DIGLETT'S CAVE, MISTY the CAPE, SURGE ROUTE 10, ERIKA the fountain, JANINE the ROUTE 22 gate, SABRINA OLIVINE's port). After you meet them there, the GYM line names the FIGHTING DOJO and their weekend spot.
+- [ ] JOHTO leaders name their weekend spot before you reach KANTO, then their KANTO-era sighting once you've arrived.
+- [ ] BLAINE at the SEAFOAM GYM says he goes home to CINNABAR once BLUE loses.
+- [ ] HOENN leaders (before WALLACE) name their weekend spot after their after-battle line.
+## Journal room (Dec 19)
+- [ ] Old save: the journal opens with the same rows heard and found as before this build (no row turns heard by itself), on every tab.
+- [ ] With PANGEA unlocked: its tab and TODAY's two PANGEA rows (by night, today's shiny) look and tick as before.
 ## Errands, part 1: the engine (Dec 19; `region-content-plan.md`)
 Tested in the emulator: the herbalist's intro, backing out of the MINT menu (no MINT, week not used, her daily herb follows), ADAMANT given, nothing more that week, SERIOUS the next week. Still to try on real play:
 - [ ] VIRIDIAN herbalist (the house east of the GYM): talk to her on a real save; the intro, then the MINT menu. Pick a MINT; it should land in the ITEMS pocket and work on a Pokémon.

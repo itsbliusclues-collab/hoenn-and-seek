@@ -1,0 +1,116 @@
+# Sinnoh visitors: rough cameo plan
+
+Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved.
+
+## Ground rules
+
+- **Characterization comes from both sources.** Each entry lists the traits to keep from the games (DPPt/HGSS/BDSP) and the anime (Diamond & Pearl). Where they differ, the line says which wins.
+- **Visitors, not a new story.** Every cameo plugs into systems the game already has: the journal and rumor rows, NPC hints, the weekday/morning/evening schedule (evening starts at 6 PM), leaders' weekend spots (`leader_weekends.json`), OFFICER JENNY's cases, the friend trainers, and the Vs. Seeker for rematches.
+- **Never in two places.** A visitor uses days that no leader weekend spot, JENNY case or the Hoenn E4 open house (Sundays) already uses at that spot. A Sinnoh leader stays put on the days they're shown.
+- **Gated by progress.** Before a region's league they only talk (lore, hints, a small gift). After it they battle, with teams balanced to that region's level cap. Rematches go through the Vs. Seeker.
+- **Woven in (Dec 17 rule).** Each visitor is named by at least two other texts (a local NPC, a hint, a phone call, a journal rumor), read the town's text first, and old lines get variants instead of contradictions.
+- **Sprites are placeholders first.** The build has no Sinnoh trainer pics or overworlds yet. Each visitor gets a placeholder (Nov 28 rule), with mockups before any real art goes in.
+- **Species are fine.** Every signature Pokémon below is in the build's species data (Garchomp, Luxray, Infernape, Empoleon, Bastiodon, Rampardos, Floatzel, Mismagius, Drifblim, Froslass, Abomasnow, Drapion, Hippowdon, Bronzong, Spiritomb, Lucario and others). Gastrodon and Cherrim need their form names checked.
+
+## Who gets a cameo
+
+| Tier | Characters | Why |
+|---|---|---|
+| 1, a full little arc | CYNTHIA, VOLKNER + FLINT, BARRY, LUCAS + DAWN, LOOKER, PROF. ROWAN | Main characters, or ones that fit a system already in the game |
+| 2, one visit + battle | ROARK, GARDENIA, MAYLENE, CRASHER WAKE, FANTINA, BYRON, CANDICE, AARON, BERTHA, LUCIAN | The rest of the Gen 4 leaders and Elite Four |
+| 3, small one-offs | PAUL + REGGIE, ZOEY, PALMER, RILEY, CHARON | Anime favorites and side characters with a natural spot |
+| Left out | CYRUS, MARS/JUPITER/SATURN, the Platinum partners (CHERYL, MIRA, MARLEY, BUCK) | See the end |
+
+---
+
+## Tier 1
+
+### CYNTHIA (Champion)
+- **Keep:** calm, kind, curious; a mythology scholar first and a Champion second. Games: Garchomp and Spiritomb, her grandmother in Celestic Town, notes on Sinnoh's legends. Anime: the cool mentor who gives honest advice without lecturing, and a soft spot for sweets.
+- **Where and when:** a three-region research trip about how legends link the regions.
+  - JOHTO: RUINS OF ALPH lab, weekday afternoons. She compares the UNOWN here with the ones at Sinnoh's Solaceon Ruins.
+  - HOENN: outside SKY PILLAR, then in SOOTOPOLIS, after the Rayquaza story. She talks about Groudon/Kyogre the way she talks about Dialga/Palkia.
+  - SINJOH RUINS: in this game STEVEN replaced her there, so she doesn't take his scene. She says Steven sent her his translation, and she visits once after you finish Sinjoh.
+- **Battle:** none until the last league is done, then one battle at the SKY PILLAR entrance (Garchomp ace, the toughest visitor team). Vs. Seeker rematch once a week.
+- **Ties:** STEVEN (Champion to Champion), PROF. ROWAN, the Alph scientists, journal rumor "a blonde woman sketching the ruins".
+
+### VOLKNER and FLINT (Gym Leader + Elite Four)
+- **Keep:** VOLKNER is bored because nobody challenges him (games and anime both), so he fiddles with machines. FLINT is his loud, warm best friend with the flame hair who keeps dragging him out to find a good fight.
+- **Where and when:** HOENN, MAUVILLE. Volkner is "on vacation" studying WATTSON's city, because he redid Sunyshore's solar walkways himself. Flint stands outside the Game Corner trying to get him to leave the generator room. Weekday evenings.
+- **Battle:** after the Hoenn league. First beat FLINT (Infernape ace), then VOLKNER (Luxray ace). Once both are beaten, a double battle against both of them in NEW MAUVILLE (two trainers on the other side, not a partner for you, per Aidan's Dec 5 JENNY rule).
+- **Payoff:** Volkner admits it was the most fun he's had since... someone. Flint says "See? Told you!" Journal row closes.
+- **Ties:** WATTSON, the Mauville bike shop, a Kanto POWER PLANT worker who heard "some electric guy from Sinnoh" asked about the generators.
+
+### BARRY (rival)
+- **Keep:** hyper, always running, crashes into you, threatens to "fine you 10 million!" (games and anime). Proud of his dad PALMER, the Tower Tycoon. Empoleon ace (he picks the starter weak to the player's, but here he just uses Empoleon).
+- **Where and when:** he's racing to see every region in a hurry. He shows up in a different town each week, crashes into you, and is gone (a moving journal row like GREEN's "one step ahead" plan, but he's *behind* you and mad about it).
+- **Battle:** one per region after its 4th badge, then a final one at the BATTLE FRONTIER with PALMER watching.
+- **Ties:** PALMER (tier 3), LUCAS/DAWN, BRIDGETTE (see "Open questions").
+
+### LUCAS and DAWN (main characters)
+- **Keep:** in Platinum the one you don't play as is ROWAN's assistant filling in his Pokédex. Since the player here is ETHAN/LYRA, both come along as his assistants. LUCAS is the careful dex-filler with the red beret. DAWN keeps her anime side: Piplup always out, contests, and "No need to worry!" (in the anime it's always right before something goes wrong).
+- **Where and when:** with ROWAN at each professor's lab, then out on routes on set days asking to *see* a Pokémon. Show them a Pokémon they ask for and they give a reward (ties into the living dex).
+- **Battle:** LUCAS once per region, at the cap. DAWN at the LILYCOVE CONTEST HALL instead, in contest style, plus one battle after Hoenn's league.
+- **Ties:** ROWAN, ZOEY (Dawn's anime rival), BARRY.
+
+### LOOKER (International Police)
+- **Keep:** a serious agent who is bad at being secret: introduces himself by his codename, terrible disguises, takes himself very seriously (games). In the anime he works with OFFICER JENNY, which is perfect here.
+- **Where and when:** he joins JENNY's cases as an extra visitor, with no new case engine. One sighting per region in a JENNY city after her cases there are done, wearing a different bad disguise each time.
+- **Arc:** he's tracking CHARON, a Team Galactic scientist who escaped (Platinum post-game). The trail goes JOHTO → KANTO → HOENN, where Charon is digging through Team Magma's old Groudon notes in the MAGMA HIDEOUT. Last scene: you beat Charon, Looker arrests him, JENNY gets the credit and Looker doesn't mind.
+- **Ties:** all three JENNY sisters, ARCHER's torn letter about "stronger ROCKET elsewhere" (Looker says it's not his case, nicely), news on the Vs. Seeker calls.
+
+### PROF. ROWAN
+- **Keep:** stern, gruff, older than OAK, studies evolution, tests people before trusting them, cares a lot underneath (games). Same in the anime.
+- **Where and when:** "the professors' tour": OAK in PALLET, ELM in NEW BARK, BIRCH in LITTLEROOT, one region at a time. Talk only. Each visit gives a short line about evolution that fits that professor's field.
+- **Reward:** after all three visits he gives an EVERSTONE or an evolution item.
+- **Ties:** each lab's aide, LUCAS/DAWN, OAK's PC.
+
+---
+
+## Tier 2 (one visit + battle each)
+
+Each one: a spot that fits a local leader or place, talk-only before that region's league, one battle after, Vs. Seeker rematch.
+
+| Who | Keep (games + anime) | Where | Fits because | Ace |
+|---|---|---|---|---|
+| ROARK | Miner in a hard hat, fossil nerd, friendly; a rivalry with dad BYRON (games). | KANTO, PEWTER MUSEUM, with BROCK | Rock leader meets rock leader, the fossil machine | Rampardos |
+| BYRON | Loud, big laugh, proud of his steel and of out-digging his son | HOENN, GRANITE CAVE / RUSTBORO, with STEVEN | Both love stones and steel; DEVON restores fossils | Bastiodon |
+| GARDENIA | Cheerful grass lover, very scared of ghosts (games: the Old Chateau; anime too) | KANTO, CELADON, with ERIKA; a gag line if you mention LAVENDER | Grass leaders, perfume shop | Roserade |
+| MAYLENE | Barefoot fighter who doubts herself. Anime: lost her confidence after losing to PAUL | JOHTO, CIANWOOD, training with CHUCK | You help her get her nerve back; PAUL can be named | Lucario |
+| CRASHER WAKE | Masked wrestler, very loud, big-hearted (games and anime) | JOHTO, LAKE OF RAGE | He uses Gyarados and comes to see the red one | Floatzel |
+| FANTINA | Graceful, loves contests and dance, mixes French into her speech | JOHTO, ECRUTEAK DANCE THEATER, with the KIMONO GIRLS and MORTY | Dance + ghosts | Mismagius |
+| CANDICE | Peppy, "focus!" on everything (her catchphrase), inspired ZOEY in the anime | JOHTO, MAHOGANY / ICE PATH, with PRYCE | Ice leaders, icy cave | Froslass |
+| AARON | Bug-type E4, proud; anime version was cocky and learned humility | JOHTO, NATIONAL PARK on Bug Contest days, with BUGSY | He judges or enters the contest | Drapion |
+| BERTHA | Warm grandma, Hippowdon, likes to fuss over young trainers | HOENN, LAVARIDGE hot springs with the old ladies | Grandma + hot springs | Hippowdon |
+| LUCIAN | Calm bookworm, always reading, polite | KANTO, SAFFRON, near SABRINA's gym; reading in the PC | Psychic + Psychic | Bronzong |
+
+---
+
+## Tier 3 (small one-offs)
+
+- **PAUL + REGGIE (anime):** PAUL is cold and harsh to weak Pokémon, Electivire ace; his brother REGGIE is a kind breeder. REGGIE stays at the ROUTE 34 DAY CARE. PAUL is at the BATTLE FRONTIER, and a short scene with SILVER mirrors Silver's own old attitude. One battle post-game.
+- **ZOEY (anime):** Dawn's contest rival, cool and fair. At the LILYCOVE CONTEST HALL, talks about CANDICE and DAWN.
+- **PALMER (games):** Tower Tycoon, cheerful, proud dad. Watches BARRY's last battle at the BATTLE FRONTIER and then battles you once.
+- **RILEY (games, Platinum):** calm aura-reader with a Lucario. At CIANWOOD with MAYLENE, or MT. SILVER. Gives a RIOLU egg once (Platinum gives one too).
+- **CHARON (games):** only in LOOKER's arc (see above).
+
+## Left out on purpose
+
+- **CYRUS:** he's gone into another world at the end of his story; a cameo would undercut it, and there's no fit with the existing villains.
+- **MARS/JUPITER/SATURN:** too much overlap with ROCKET's executives. CHARON alone covers the Galactic leftovers.
+- **CHERYL, MIRA, MARLEY, BUCK:** fine characters, but they're about Platinum's Battleground and add little here. Easy to add later as tier 3.
+
+## Gates and costs (rough)
+
+- **Gates:** Johto visitors talk before the Johto league; Kanto ones before Kanto's; Hoenn ones before Hoenn's. CYNTHIA, PAUL and PALMER are post-game only.
+- **Count:** about 22 characters, about 26 battles (with rematches through the Vs. Seeker).
+- **IDs:** a new visitor flag block, about 22 journal rows (the journal has room since #361), and trainer IDs per region.
+- **Art:** about 22 front pics + overworlds, all placeholders first, mockups before real art.
+- **Build order (suggested):** a small shared "visitor" table (who, where, days, gate, lines) like `leader_weekends.json`, then Johto's visitors, Kanto's, Hoenn's, then the tier 1 arcs.
+
+## Open questions for Aidan
+
+1. Is the cast right? Anyone to add or cut?
+2. BRIDGETTE (BROCK's character) is a girl from SINNOH in LILYCOVE waiting for friends who are always late. Should BARRY or LUCAS/DAWN turn out to be those friends? Only with Brock's OK, since those are his lines.
+3. CYNTHIA: keep STEVEN's SINJOH scene as is (this plan's choice), or give her a line inside it?
+4. Should the Sinnoh leaders also get weekend spots like the other leaders, or stay one-visit cameos?

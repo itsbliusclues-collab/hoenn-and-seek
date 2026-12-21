@@ -27,6 +27,7 @@ GENERATORS=(
     gen_hoenn_lists          # data/hoenn/{maps,layouts}.json from exclude.json
     gen_hoenn_mapsecs        # Hoenn map sections
     gen_hoenn_wild           # Hoenn wild tables, item-ball upgrades
+    gen_hidden_items         # late-game hidden items in KANTO and HOENN (after gen_hoenn_wild)
     gen_hoenn_weather        # weather-cycle routes
     gen_hoenn_weather_wild   # special-weather wild tables (after wild + weather)
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
@@ -62,6 +63,7 @@ GENERATORS=(
     gen_hoenn_unown_tiles    # Ruins of Alph braille + glowing Unown blocks (2.0 part 27a)
     gen_hoenn_dan            # DAN's episodes: table and texts (2.1-31)
     gen_hoenn_seeker_talk    # phone trainers' VS. SEEKER lines and small talk (Vs. Seeker part 3)
+    gen_hoenn_seeker_news    # area-news calls: who is near what (Vs. Seeker part 5; after the journal)
     gen_hoenn_wallpapers     # box wallpapers: pictures and tables (2.1-33)
     gen_hoenn_radio          # radio segments (2.1-02)
     gen_hoenn_pangea         # Pangea vignettes + streamed maps' pools (2.2-07; after ow_sheets)

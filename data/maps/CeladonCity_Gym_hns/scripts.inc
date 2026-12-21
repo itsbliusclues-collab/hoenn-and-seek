@@ -27,6 +27,7 @@ CeladonCity_Gym_EventScript_Erika::
 
 CeladonCity_Gym_EventScript_Erika_Defeated::
 	msgbox CeladonCity_Gym_Text_ErikaAfterBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_ERIKA @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

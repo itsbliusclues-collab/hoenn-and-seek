@@ -381,7 +381,7 @@ static bool32 TrainsToday(const struct HoennSeekerTalk *e, u32 time)
         && GetRematchTrainerIdVSSeeker(e->trainerId) != 0;
 }
 
-u32 HoennVsSeekerJournalTodayRows(u8 *rows)
+u32 HoennVsSeekerJournalTodayRows(u16 *rows)
 {
     u32 t, i, n = 0;
 

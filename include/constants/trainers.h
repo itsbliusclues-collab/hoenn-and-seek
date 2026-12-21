@@ -7,7 +7,12 @@
 // Special Trainer Ids.
 //      0-299 are frontier trainers
 #define TRAINER_RECORD_MIXING_FRIEND        FRONTIER_TRAINERS_COUNT
-#define TRAINER_RECORD_MIXING_APPRENTICE    (TRAINER_RECORD_MIXING_FRIEND + BATTLE_TOWER_RECORD_COUNT)
+// Hoenn & Seek: 2.1-36d cut BATTLE_TOWER_RECORD_COUNT from 5 to 2, which moved every ID below
+// down 3 and put TRAINER_FRONTIER_BRAIN on HnS's HEIDI (327): her battle showed a FRONTIER
+// BRAIN's name and picture. The slots stay 5 wide so these IDs keep their old values (HnS
+// leaves 330 free for the FRONTIER BRAIN); src/hoenn_flags.c checks it.
+#define TRAINER_RECORD_MIXING_SLOTS         5
+#define TRAINER_RECORD_MIXING_APPRENTICE    (TRAINER_RECORD_MIXING_FRIEND + TRAINER_RECORD_MIXING_SLOTS)
 #define TRAINER_EREADER                     (TRAINER_RECORD_MIXING_APPRENTICE + APPRENTICE_COUNT)
 #define TRAINER_FRONTIER_BRAIN              (TRAINER_EREADER + 1)
 #define TRAINER_PLAYER                      (TRAINER_EREADER + 2)

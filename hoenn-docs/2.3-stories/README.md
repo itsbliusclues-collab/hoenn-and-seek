@@ -66,6 +66,6 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 ## How a story is built (groundwork)
 
 - **Flags and vars:** `include/constants/hoenn_events_2_3.h` (its header has the layout and rules). Kanto stories take `HOENN_23_KANTO_FLAGS + n`, Hoenn stories `HOENN_23_HOENN_FLAGS + n`, in build order; daily and weekly flags have their own Kanto and Hoenn slices.
-- **Journal:** each story is an entry in `data/hoenn/journal.json` with `progress` steps (2.3 P18). Keys numbered 128 and up get their heard flag from the second block automatically.
+- **Journal:** each story is an entry in `data/hoenn/journal.json` with `progress` steps (2.3 P18). Keys numbered 128 and up get their heard flag from the second block automatically, 256 and up from the third (0x2380, Dec 19); the journal holds 384 entries in all.
 - **"You still need X":** the person who tells you sets a `..._TOLD_NEED` flag, and a progress step on that flag shows the requirement. So the journal only names a requirement once you've heard it.
 - **TMs:** TM100–TM123 are in the TM list (`include/constants/tms_hms.h`) and the bag, but nothing gives them until their story is built. The randomizer's TM balls only draw TM01–TM99.

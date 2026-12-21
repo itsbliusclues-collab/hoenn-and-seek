@@ -630,7 +630,7 @@
       "x": 7,
       "y": 6,
       "elevation": 3,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_FULL_RESTORE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_SUPER_POTION"
     },
     {
@@ -638,7 +638,7 @@
       "x": 3,
       "y": 9,
       "elevation": 3,
-      "item": "ITEM_ULTRA_BALL",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_POKE_BALL"
     },
     {
@@ -646,7 +646,7 @@
       "x": 14,
       "y": 55,
       "elevation": 3,
-      "item": "ITEM_HYPER_POTION",
+      "item": "ITEM_FULL_RESTORE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_POTION"
     },
     {
@@ -654,7 +654,7 @@
       "x": 16,
       "y": 72,
       "elevation": 3,
-      "item": "ITEM_FULL_HEAL",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_ANTIDOTE"
     },
     {

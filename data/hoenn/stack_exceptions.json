@@ -77,8 +77,8 @@
     },
     {
       "map": "Route21_hns",
-      "events": ["LOCALID_HOENN_ISLET_VINE_3", "hidden ITEM_STARDUST"],
-      "reason": "The vines step back every morning (Route 21's OnTransition moves VINE_3 to (9,34)) and are gone once the TANGELA is caught, so HnS's STARDUST is there to find."
+      "events": ["LOCALID_HOENN_ISLET_VINE_3", "hidden ITEM_STAR_PIECE"],
+      "reason": "The vines step back every morning (Route 21's OnTransition moves VINE_3 to (9,34)) and are gone once the TANGELA is caught, so the hidden STAR PIECE is there to find."
     },
     {
       "map": "Route25_Garden_hoenn",

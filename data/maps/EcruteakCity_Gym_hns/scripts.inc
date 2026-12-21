@@ -58,6 +58,7 @@ EcruteakCity_Gym_EventScript_Morty::
 
 EcruteakCity_Gym_EventScript_Morty_Defeated::
 	msgbox MortyFightDoneText, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_MORTY @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

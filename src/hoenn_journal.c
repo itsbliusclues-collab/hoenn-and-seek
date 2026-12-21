@@ -257,8 +257,9 @@ static void CountPage(u32 page, u32 *found, u32 *total)
 // ---- What the POKéGEAR page reads (src/hoenn_journal_page.c, 2.1-06b) ------
 
 // The entries on `page` (a region, or TODAY), in table order, as indices
-// into sJournalEntries. Returns how many.
-u32 HoennJournalPageEntries(u32 page, u8 *entries)
+// into sJournalEntries. Returns how many. (u16 since Dec 19: more than 223
+// entries no longer run into the PANGEA tab's row ids.)
+u32 HoennJournalPageEntries(u32 page, u16 *entries)
 {
     u32 i, n = 0;
 
@@ -280,6 +281,12 @@ u32 HoennJournalEntryState(u32 entry)
     if (IsHeard(&sJournalEntries[entry]))
         return HOENN_JOURNAL_HEARD;
     return HOENN_JOURNAL_NOT_HEARD;
+}
+
+// Vs. Seeker part 5: the entry's region page.
+u32 HoennJournalEntryPage(u32 entry)
+{
+    return sJournalEntries[entry].page;
 }
 
 // The row's name: ??? until heard, then the rumor's short question, then
@@ -349,6 +356,10 @@ const u8 *HoennJournalPageName(u32 page)
 STATIC_ASSERT(HOENN_JOURNAL_FLAGS + HOENN_JOURNAL_FLAGS_COUNT <= HOENN_21_JOURNAL_FLAGS + HOENN_21_JOURNAL_FLAGS_COUNT, JournalFlagsFit);
 // Keys 128 and up take the 2.3 stories' second block (constants/hoenn_events_2_3.h).
 STATIC_ASSERT(HOENN_JOURNAL_FLAGS_2 + HOENN_JOURNAL_FLAGS_2_COUNT <= HOENN_23_JOURNAL_FLAGS + HOENN_23_JOURNAL_FLAGS_COUNT, JournalFlags2Fit);
+// Keys 256 and up take the 2.0 range's spare top (Dec 19, constants/hoenn_layout.h).
+STATIC_ASSERT(HOENN_JOURNAL_FLAGS_3 + HOENN_JOURNAL_FLAGS_3_COUNT <= HOENN_EVENT_JOURNAL_FLAGS + HOENN_EVENT_JOURNAL_FLAGS_COUNT, JournalFlags3Fit);
+// Entry ids and the PANGEA tab's row ids share the POKéGEAR list (src/hoenn_journal_page.c).
+STATIC_ASSERT(HOENN_JOURNAL_ENTRIES <= HOENN_JOURNAL_MAX_ENTRIES && HOENN_JOURNAL_MAX_ENTRIES <= HOENN_PANGEA_ROW_COND, JournalIdsBelowPangeaRows);
 STATIC_ASSERT(FLAG_HOENN_GOT_SEEKERS_JOURNAL >= HOENN_21_LANE_A_FLAGS && FLAG_HOENN_GOT_SEEKERS_JOURNAL < HOENN_21_LANE_A_FLAGS + HOENN_21_LANE_A_FLAGS_COUNT, JournalGotFlagInLaneA);
 
 #endif // IS_HNS

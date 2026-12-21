@@ -1856,6 +1856,10 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
             {
                 text = sHnsMatchCallTrainers[i].foundItemText;
             }
+            else if (HoennAreaNewsText(rematchIdx, str)) // Vs. Seeker part 5: news from their patch, written into str
+            {
+                return FALSE;
+            }
             else
             {
                 u8 idx = Random() % sHnsMatchCallTrainers[i].numGeneralTexts;

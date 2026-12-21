@@ -51,6 +51,7 @@ LavaridgeTown_Gym_1F_EventScript_Flannery::
 	call HoennSeek_EventScript_FlannerySpar @ 2.3 H50
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchFlannery @ Hoenn & Seek (13b)
 	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_FLANNERY @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 

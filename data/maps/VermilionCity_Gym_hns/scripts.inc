@@ -291,6 +291,7 @@ VermilionCity_Gym_EventScript_GiveTM::
 
 VermilionCity_Gym_EventScript_Surge_Defeated::
 	msgbox VermilionGym_Text_LtSurgePostBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_SURGE @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

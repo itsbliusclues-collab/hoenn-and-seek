@@ -57,8 +57,12 @@ struct HoennSwarm
 // SLATEPORT, the TIDAL STRAIT on ROUTE 105).
 bool32 HoennMapRegionReached(u8 mapGroup, u8 mapNum)
 {
-    u32 sec = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
+    return HoennMapSecRegionReached(Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId);
+}
 
+// The same, for a map section (Vs. Seeker part 5's news).
+bool32 HoennMapSecRegionReached(u32 sec)
+{
     if (IsHoennMapSec(sec))
         return FlagGet(FLAG_VISITED_SLATEPORT_CITY) || FlagGet(FLAG_HOENN_CROSSED_STRAIT);
     if (GetRegionForSectionId(sec) == REGION_KANTO)
@@ -113,6 +117,19 @@ static const struct HoennSwarm *Today(void)
 }
 
 // DoMassOutbreakEncounterTest's hook: is this land encounter the swarm's?
+// Vs. Seeker part 5: where today's swarm is and what it is (FALSE: none).
+bool32 HoennSwarmToday(u8 *mapGroup, u8 *mapNum, u16 *species)
+{
+    const struct HoennSwarm *s = Today();
+
+    if (s == NULL)
+        return FALSE;
+    *mapGroup = s->mapGroup;
+    *mapNum = s->mapNum;
+    *species = s->species;
+    return TRUE;
+}
+
 bool32 HoennSwarmHere(void)
 {
     const struct HoennSwarm *s = Today();

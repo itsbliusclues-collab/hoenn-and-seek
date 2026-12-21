@@ -212,7 +212,7 @@
       "x": 4,
       "y": 10,
       "elevation": 0,
-      "item": "ITEM_BIG_MUSHROOM",
+      "item": "ITEM_BALM_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE4_BIG_MUSHROOM"
     },
     {

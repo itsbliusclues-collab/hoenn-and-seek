@@ -195,7 +195,7 @@
       "x": 8,
       "y": 89,
       "elevation": 0,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE21_STARDUST_1"
     },
     {
@@ -203,7 +203,7 @@
       "x": 17,
       "y": 51,
       "elevation": 0,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE21_STARDUST_2"
     },
     {
@@ -211,7 +211,7 @@
       "x": 7,
       "y": 33,
       "elevation": 0,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE21_STARDUST_3"
     },
     {

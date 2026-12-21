@@ -29,7 +29,10 @@ Reads data/hoenn/leader_weekends.json (its comment explains the fields) and writ
   rematch once that flag is set; Hoenn) and `partner` ({trainer, at}: a second trainer
   object that moves with the leader, placed at the spot + `at`; Tate & Liza) and `chain`
   (2.1-21: a fan chain's script the spot calls first; it ends the talk itself, or returns
-  VAR_RESULT TRUE when it said its own line instead of the weekend line, FALSE for the usual).
+  VAR_RESULT TRUE when it said its own line instead of the weekend line, FALSE for the usual)
+  and `where` (Dec 20: HoennSeek_EventScript_LeaderWhere_<KEY>, what the leader adds in the GYM
+  after their after-battle line: the one-time cameo while it's out, else the DOJO and the weekend
+  spot; the gym scripts call it).
 The leaders' followers (gym and spot) come from gen_hoenn_followers.py, which copies
 the trainer's flag: run this first. Idempotent; regen_all.sh runs it in that order.
 """
@@ -148,6 +151,37 @@ def main():
                   "\tgoto_if_set FLAG_HOENN_WEEKEND_SPOT_%s, %s" % (k, l["guide"]),
                   "\tsetflag FLAG_HOENN_HEARD_LEADER_%s @ 2.3 P1: the journal heard it from a guide" % k,
                   "\tmsgbox HoennSeek_Text_WeekendGuide_%s, MSGBOX_NPC" % k, "\tend", ""]
+    # Dec 20 (Bryan): every leader says where to find them next. The gym scripts call
+    # HoennSeek_EventScript_LeaderWhere_<KEY> after the leader's own after-battle line.
+    for l in leaders:
+        k, w = l["key"], l.get("where")
+        if not w:
+            continue
+        name = "HoennSeek_EventScript_LeaderWhere_" + k
+        weekend = w["weekend"] if isinstance(w["weekend"], list) else [w["weekend"]]
+        s.append("%s::" % name)
+        if w.get("cameo"):  # the one-time cameo is out (its flag clear) and the DOJO not open yet
+            s += ["\tgoto_if_set %s, %s_NoCameo" % (l["cameo"], name),
+                  "\tgoto_if_unset %s, %s_NoCameo" % (l["dojo"], name),
+                  "\tmsgbox HoennSeek_Text_LeaderWhereCameo_%s, MSGBOX_DEFAULT" % k, "\treturn",
+                  "%s_NoCameo:" % name]
+        if w.get("dojo"):
+            s.append("\tgoto_if_unset %s, %s_Dojo" % (l["dojo"], name))
+        if w.get("before"):
+            s.append("\tgoto_if_unset %s, %s_Before" % (w["before"]["unless"], name))
+        s += ["\tmsgbox HoennSeek_Text_LeaderWhereWeekend_%s, MSGBOX_DEFAULT" % k, "\treturn"]
+        if w.get("dojo"):
+            s += ["%s_Dojo:" % name, "\tmsgbox HoennSeek_Text_LeaderWhereDojo_%s, MSGBOX_DEFAULT" % k, "\treturn"]
+        if w.get("before"):
+            s += ["%s_Before:" % name, "\tmsgbox HoennSeek_Text_LeaderWhereBefore_%s, MSGBOX_DEFAULT" % k, "\treturn"]
+        s.append("")
+        if w.get("cameo"):
+            s += ["HoennSeek_Text_LeaderWhereCameo_%s:" % k, '\t.string "%s$"' % wrap([w["cameo"]]), ""]
+        if w.get("dojo"):
+            s += ["HoennSeek_Text_LeaderWhereDojo_%s:" % k, '\t.string "%s$"' % wrap([w["dojo"]] + weekend), ""]
+        if w.get("before"):
+            s += ["HoennSeek_Text_LeaderWhereBefore_%s:" % k, '\t.string "%s$"' % wrap([w["before"]["line"]] + weekend), ""]
+        s += ["HoennSeek_Text_LeaderWhereWeekend_%s:" % k, '\t.string "%s$"' % wrap(weekend), ""]
     for l in leaders:
         k = l["key"]
         s += ["HoennSeek_Text_Weekend_%s:" % k, '\t.string "%s$"' % wrap(l["line"]), ""]

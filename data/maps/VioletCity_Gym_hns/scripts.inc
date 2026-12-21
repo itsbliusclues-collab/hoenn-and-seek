@@ -50,6 +50,7 @@ VioletCity_Gym_EventScript_Falkner::
 
 VioletCity_Gym_EventScript_Falkner_Defeated::
 	msgbox VioletGym_Text_Falkner_AfterFight, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_FALKNER @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end
