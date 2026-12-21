@@ -177,6 +177,7 @@ LATE_TRAINERS = [
     "TRAINER_CATHERINE_3",          # LUCAS, OAK's lab
     "TRAINER_CATHERINE_4",          # LUCAS, BIRCH's lab
     "TRAINER_CYNDY_2",              # DAWN, LILYCOVE CONTEST LOBBY
+    "TRAINER_CYNDY_3",              # CHARON, MAGMA HIDEOUT 4F (LOOKER's hunt)
 ]
 
 def rd(p):

@@ -1781,6 +1781,15 @@
                             {"if": {"flag": "FLAG_HOENN_ROWAN_DONE_KANTO"}, "name": "OAK's lab"},
                             {"if": {"flag": "FLAG_HOENN_ROWAN_DONE_HOENN"}, "name": "BIRCH's lab"}],
                    "list_min": 1,
-                   "text": "Done at {STR_VAR_2}. The tour goes on: {STR_VAR_3}."}]}
+                   "text": "Done at {STR_VAR_2}. The tour goes on: {STR_VAR_3}."}]},
+    {"key": "VISITOR_LOOKER", "page": "johto", "hint": "A man in disguise?", "title": "LOOKER",
+     "rumor": "An international police officer from SINNOH is chasing a runaway scientist. He's working with OFFICER JENNY, and he likes his disguises.",
+     "found_text": "LOOKER chased CHARON, TEAM GALACTIC's escaped scientist, from BLACKTHORN to VIRIDIAN to PACIFIDLOG. You caught up with CHARON in the MAGMA HIDEOUT, and LOOKER and JENNY arrested him.",
+     "found": [{"var": "VAR_HOENN_LOOKER", "min": 5}],
+     "heard": {"lines": ["STORY_LOOKER_JOHTO", "STORY_LOOKER_KANTO", "STORY_LOOKER_HOENN"]},
+     "progress": [{"if": [{"var": "VAR_HOENN_LOOKER", "min": 1}], "text": "LOOKER is after CHARON, a TEAM GALACTIC scientist. CHARON took the MAGNET TRAIN to KANTO. LOOKER will turn up wherever JENNY's sister finishes her work."},
+                  {"if": [{"var": "VAR_HOENN_LOOKER", "min": 2}], "text": "CHARON left KANTO by boat for HOENN. LOOKER will look for JENNY's youngest sister once her cases there are done."},
+                  {"if": [{"var": "VAR_HOENN_LOOKER", "min": 3}], "text": "CHARON is after MAGMA's old GROUDON notes in the MAGMA HIDEOUT on JAGGED PASS. Go ahead of LOOKER and stop him."},
+                  {"if": [{"var": "VAR_HOENN_LOOKER", "min": 4}], "text": "CHARON is beaten and under arrest. LOOKER is still in the MAGMA HIDEOUT; go and see him."}]}
   ]
 }

@@ -2355,6 +2355,15 @@ HoennSeek_Text_Hint_LineStoryRowanKanto::
 HoennSeek_Text_Hint_LineStoryRowanHoenn::
 	.string "A professor from SINNOH is in\nPROF. BIRCH's lab with two kids.\pThe girl keeps saying 'No need to\nworry!' I wasn't worried!$"
 
+HoennSeek_Text_Hint_LineStoryLookerJohto::
+	.string "There's an old hiker by the GYM\nwho keeps writing in a notebook.\pHe asked me if I'd seen a\nscientist with a white mustache.\lOdd hiker.$"
+
+HoennSeek_Text_Hint_LineStoryLookerKanto::
+	.string "A sailor's been standing next to\nOFFICER JENNY all day.\pHe's never been near a boat, I\nbet. He holds his net upside down!$"
+
+HoennSeek_Text_Hint_LineStoryLookerHoenn::
+	.string "There's a new fisherman on the\nrafts. He fishes without bait.\pHe keeps asking which way the\nMAGMA HIDEOUT is. That's not a\lfishing spot!$"
+
 HoennSeek_Text_Hint_LineStoryVisitorCynthia::
 	.string "A blonde woman in black spends\nweekday mornings in the lab,\lsketching UNOWN.\pShe says she studies myths in\nSINNOH. I hear she's their\lCHAMPION, too!$"
 

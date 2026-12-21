@@ -10,7 +10,8 @@
 //                         0x2B30-0x2B3F  the arcs' own flags (part S5 on, below)
 //                         0x2B50-0x2B5F  BARRY's region battles (below)
 //   vars  0x7180         VAR_HOENN_ROWAN (PROF. ROWAN's tour, below)
-//         0x7181-0x7187  spare
+//         0x7181         VAR_HOENN_LOOKER (LOOKER's hunt for CHARON, below)
+//         0x7182-0x7187  spare
 // 16 visitors fit (the mention, daily and weekly flags hold 16 each). Visitor numbers are saved
 // through these flags: never renumber one, only append (src/hoenn_visitors.c).
 
@@ -181,6 +182,25 @@
 #define FLAG_HOENN_ROWAN_DONE_KANTO   (FLAG_HOENN_ROWAN_DONE_FIRST + HOENN_ROWAN_KANTO)
 #define FLAG_HOENN_ROWAN_DONE_HOENN   (FLAG_HOENN_ROWAN_DONE_FIRST + HOENN_ROWAN_HOENN)
 #define FLAG_HOENN_ROWAN_GIFT_GIVEN   (HOENN_SINNOH_FLAGS_START + 0x3F) // ROWAN's last gift (DAWN goes to LILYCOVE)
+
+// LOOKER (src/hoenn_looker.c): the INTERNATIONAL POLICE's agent, in bad
+// disguises, after CHARON, TEAM GALACTIC's escaped scientist. He turns up in
+// each region's last OFFICER JENNY city once her cases there are solved
+// (BLACKTHORN, VIRIDIAN, PACIFIDLOG, in that order), then CHARON waits in the
+// MAGMA HIDEOUT, where LOOKER and HOENN's JENNY arrest him after your battle.
+#define VAR_HOENN_LOOKER              (HOENN_SINNOH_VARS_START + 1)
+#define HOENN_LOOKER_NONE         0
+#define HOENN_LOOKER_MET_JOHTO    1 // met in BLACKTHORN
+#define HOENN_LOOKER_MET_KANTO    2 // met in VIRIDIAN
+#define HOENN_LOOKER_MET_HOENN    3 // met in PACIFIDLOG: CHARON is in the MAGMA HIDEOUT
+#define HOENN_LOOKER_CHARON_BEAT  4 // CHARON beaten, LOOKER's reward still owed (BAG full)
+#define HOENN_LOOKER_DONE         5
+#define FLAG_HOENN_HIDE_LOOKER_JOHTO   (HOENN_SINNOH_FLAGS_START + 0x58) // BLACKTHORN (24,43)
+#define FLAG_HOENN_HIDE_LOOKER_KANTO   (HOENN_SINNOH_FLAGS_START + 0x59) // VIRIDIAN (44,17)
+#define FLAG_HOENN_HIDE_LOOKER_HOENN   (HOENN_SINNOH_FLAGS_START + 0x5A) // PACIFIDLOG (11,16)
+#define FLAG_HOENN_HIDE_CHARON         (HOENN_SINNOH_FLAGS_START + 0x5B) // MAGMA HIDEOUT 4F
+#define FLAG_HOENN_HIDE_LOOKER_HIDEOUT (HOENN_SINNOH_FLAGS_START + 0x5C) // the arrest (scene and reward owed)
+#define FLAG_HOENN_HIDE_JENNY_HIDEOUT  (HOENN_SINNOH_FLAGS_START + 0x5D) // HOENN's JENNY at the arrest (scene only)
 
 // callnative HoennSeek_VisitorText, .byte HOENN_VISITOR_TEXT_*:
 #define HOENN_VISITOR_TEXT_FIRST     0

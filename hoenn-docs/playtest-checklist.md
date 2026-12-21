@@ -1762,3 +1762,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] After BIRCH's lab, ROWAN's EVERSTONE + DAWN STONE (try with a full BAG too).
 - [ ] DAWN in LILYCOVE's CONTEST LOBBY afterwards: are the twin BLACK BELT and GAMEBOY kid gone while she's there (the lobby's sprite budget), and back when she isn't?
 - [ ] Do ROWAN (gruff, "Hm."), LUCAS (calm) and DAWN ("No need to worry!") read like themselves? Placeholder sprites until real art.
+
+## Sinnoh visitors, LOOKER + CHARON (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] LOOKER in disguise in BLACKTHORN (hiker), then VIRIDIAN (sailor), then PACIFIDLOG (fisherman), each only after that region's five JENNY cases. Does he walk off cleanly and stay gone?
+- [ ] CHARON in the MAGMA HIDEOUT 4F after the third sighting: is his team (ROTOM-W, BRONZONG, MAGNEZONE, PORYGON-Z) a fair fight at that point?
+- [ ] The arrest: LOOKER and JENNY walk in, the lines read in order, LOOKER's 2 PP MAX + ABILITY CAPSULE (try with a full BAG too), everyone gone afterwards.
+- [ ] Does LOOKER read like himself ("my friend", the disguises, the notebook)? Placeholder sprites (hiker, sailor, fisherman, scientist) until real art.

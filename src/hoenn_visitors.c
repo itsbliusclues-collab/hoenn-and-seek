@@ -375,6 +375,7 @@ void HoennUpdateVisitors(void)
     UpdateCynthia(time);
     HoennUpdateBarry();
     HoennUpdateRowan();
+    HoennUpdateLooker();
 }
 
 // specialvar VAR_RESULT, HoennVisitorDuoReady: TRUE when talking to VOLKNER
@@ -460,7 +461,8 @@ bool32 HoennIsVisitorTrainer(const struct Trainer *trainer)
     for (i = 0; i < HOENN_VISITOR_COUNT; i++)
         if (GetTrainerStructFromId(sVisitors[i].trainerId) == trainer)
             return TRUE;
-    return HoennIsBarryTrainer(trainer) || HoennIsRowanTrainer(trainer);
+    return HoennIsBarryTrainer(trainer) || HoennIsRowanTrainer(trainer)
+        || HoennIsLookerTrainer(trainer);
 }
 
 static u32 ScriptVisitor(void)

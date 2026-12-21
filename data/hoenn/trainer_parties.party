@@ -6862,3 +6862,43 @@ Ability: Torrent
 - Ice Beam
 - Drill Peck
 - Bubble Beam
+
+=== TRAINER_CYNDY_3 ===
+Name: CHARON
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Hg Suspicious 1
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Rotom-Wash @ Sitrus Berry
+Level: 77
+- Hydro Pump
+- Thunderbolt
+- Will-O-Wisp
+- Volt Switch
+
+Bronzong @ Leftovers
+Level: 77
+Ability: Levitate
+- Gyro Ball
+- Psychic
+- Trick Room
+- Stealth Rock
+
+Magnezone @ Choice Specs
+Level: 78
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
+Porygon-Z @ Life Orb
+Level: 79
+Ability: Adaptability
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Nasty Plot

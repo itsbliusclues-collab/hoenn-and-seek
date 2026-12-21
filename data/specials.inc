@@ -995,3 +995,4 @@ gSpecials::
 	def_special HoennLucasShowDone
 	def_special HoennRowanGiftDone
 	def_special HoennRowanLabsDone
+	def_special HoennCharonBattleWon           @ Dec 21: LOOKER and CHARON (hoenn_looker.c)

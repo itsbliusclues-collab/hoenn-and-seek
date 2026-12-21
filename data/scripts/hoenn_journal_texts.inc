@@ -4036,3 +4036,27 @@ HoennSeek_Text_JournalVisitorRowanFoundText::
 HoennSeek_Text_JournalVisitorRowanStep1::
 	.string "Done at\n{STR_VAR_2}.\lThe tour goes on:\l{STR_VAR_3}.$"
 
+HoennSeek_Text_JournalVisitorLookerHint::
+	.string "A man in disguise?$"
+
+HoennSeek_Text_JournalVisitorLookerTitle::
+	.string "LOOKER$"
+
+HoennSeek_Text_JournalVisitorLookerRumor::
+	.string "An international police officer\nfrom SINNOH is chasing a runaway\lscientist. He's working with\lOFFICER JENNY, and he likes\lhis disguises.$"
+
+HoennSeek_Text_JournalVisitorLookerFoundText::
+	.string "LOOKER chased CHARON, TEAM\nGALACTIC's escaped scientist, from\lBLACKTHORN to VIRIDIAN to\lPACIFIDLOG. You caught up with\lCHARON in the MAGMA HIDEOUT, and\lLOOKER and JENNY arrested him.$"
+
+HoennSeek_Text_JournalVisitorLookerStep1::
+	.string "LOOKER is after CHARON, a TEAM\nGALACTIC scientist. CHARON took\lthe MAGNET TRAIN to KANTO. LOOKER\lwill turn up wherever JENNY's\lsister finishes her work.$"
+
+HoennSeek_Text_JournalVisitorLookerStep2::
+	.string "CHARON left KANTO by boat for\nHOENN. LOOKER will look for\lJENNY's youngest sister once her\lcases there are done.$"
+
+HoennSeek_Text_JournalVisitorLookerStep3::
+	.string "CHARON is after MAGMA's old\nGROUDON notes in the MAGMA HIDEOUT\lon JAGGED PASS. Go ahead of LOOKER\land stop him.$"
+
+HoennSeek_Text_JournalVisitorLookerStep4::
+	.string "CHARON is beaten and under arrest.\nLOOKER is still in the MAGMA\lHIDEOUT; go and see him.$"
+
