@@ -149,6 +149,12 @@ LATE_TRAINERS = [
     "TRAINER_CORY_4",               # GOLDENROD's coached POKéFAN, PERCY (fixed low levels)
     # GREEN (region content plan part 6)
     "TRAINER_CORY_5",               # GREEN at ROUTE 25's cape (top-90 ladder, like SILVER)
+    # The Sinnoh visitors, part S1 (src/hoenn_visitors.c; story ladder)
+    "TRAINER_GABRIELLE_2",          # MAYLENE, in CIANWOOD
+    "TRAINER_GABRIELLE_3",          # CRASHER WAKE, at the LAKE OF RAGE
+    "TRAINER_GABRIELLE_4",          # FANTINA, at ECRUTEAK's DANCE THEATER
+    "TRAINER_GABRIELLE_5",          # CANDICE, in MAHOGANY
+    "TRAINER_THALIA_2",             # AARON, at the NATIONAL PARK
 ]
 
 def rd(p):

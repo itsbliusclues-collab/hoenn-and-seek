@@ -1708,3 +1708,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] CELADON's stranger: the DITTO reveal looks right in daylight and at night.
 - [ ] Her battle feels fair on the top-90 ladder (her team switches a lot and has LEFTOVERS).
 - [ ] On a weekend with MAY's KANTO tag party on the cape, GREEN isn't there; the next weekday night she is.
+
+## Sinnoh visitors, S1 (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] Meet each of JOHTO's five on their days (MAYLENE in CIANWOOD MON/WED/FRI mornings and days, CRASHER WAKE at LAKE OF RAGE TUE/SAT days and evenings, FANTINA in ECRUTEAK's dance teacher's house TUE/THU evenings and nights, CANDICE in MAHOGANY WED/SAT/SUN, AARON at the NATIONAL PARK TUE/THU/SAT mornings and days). Do they feel like themselves (games + anime)?
+- [ ] Before the JOHTO title they only talk; after it, one battle each a week. Are their teams the right strength at your level?
+- [ ] Each first win gives one gift (FOCUS SASH, CHOICE BAND, DUSK STONE, ICY ROCK, BRIGHT POWDER). Try it with a full ITEMS pocket: the gift should wait for next week's win.
+- [ ] A save from before this build loads with every visitor unmet.
+- [ ] Placeholder sprites (HnS's BATTLE GIRL, BLACK BELT, BEAUTY, SKIER, COOLTRAINER): fine until real art?

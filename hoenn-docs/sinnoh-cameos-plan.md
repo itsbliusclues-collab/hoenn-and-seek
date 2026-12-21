@@ -1,6 +1,23 @@
 # Sinnoh visitors: rough cameo plan
 
-Status: **rough plan, nothing built** (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved. Aidan answered the open questions the same day (see "Decisions" at the end): the cast stands, BRIDGETTE stays separate, characters share a scene only if they meet in the games, anime or Pokémon Masters, and only the fan favorites get weekend spots.
+Status: **S1 built (JOHTO's five visitors), the rest planned** (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved. Aidan answered the open questions the same day (see "Decisions" at the end): the cast stands, BRIDGETTE stays separate, characters share a scene only if they meet in the games, anime or Pokémon Masters, and only the fan favorites get weekend spots.
+
+## Built so far
+
+**S1, Dec 21 (Aidan: "Can you start making these?"): the visitor engine + JOHTO's five.** Code `src/hoenn_visitors.c`, scripts and texts `data/scripts/hoenn_visitors.inc`, IDs `include/constants/hoenn_events_sinnoh.h`, test `tools/hoenn/emu/playtest23/sinnoh_s1_run.py` (38 checks, all pass).
+
+| Visitor | Where | Days, times | Pokémon beside them | First win gives |
+|---|---|---|---|---|
+| MAYLENE | CIANWOOD beach by CHUCK's GYM (16,33) | MON/WED/FRI, morning + day | LUCARIO | FOCUS SASH |
+| CRASHER WAKE | LAKE OF RAGE's south shore (49,32) | TUE/SAT, day + evening | FLOATZEL | CHOICE BAND |
+| FANTINA | ECRUTEAK's dance teacher's house (9,6) | TUE/THU, evening + night | MISMAGIUS | DUSK STONE |
+| CANDICE | MAHOGANY, by the north houses (19,13) | WED/SAT/SUN, morning to evening | FROSLASS | ICY ROCK |
+| AARON | NATIONAL PARK, the Bug-Catching Contest days (28,26) | TUE/THU/SAT, morning + day | DRAPION | BRIGHT POWDER |
+
+- **How a visit works:** before the JOHTO title they only talk (a first-meeting line, then a second line). After it they ask for a battle (YES/NO), once a week. The first win gives the gift; later wins a rematch line. Teams are 6 Pokémon on the story-trainer progress ladder.
+- **Changed from the plan:** FANTINA is in the dance teacher's house, not the DANCE THEATER (the theater's screen had no palette left), and she's out on evenings, not weekends. WAKE's trainer name is WAKE (trainer names hold 10 characters), his lines still say CRASHER WAKE.
+- **Not yet:** the local leaders' mention lines, journal rows and rematches through the Vs. Seeker (S2), the Kanto and Hoenn visitors, and the tier 1 arcs. Sprites are placeholders (BATTLE GIRL, BLACK BELT, BEAUTY, SKIER, COOLTRAINER for the overworld; HnS pics with their names).
+- **IDs (reserved for every Sinnoh part, so other threads stay clear):** a save block of its own in SaveBlock3, flags 0x2B00–0x2B7F (hide +0x00, met +0x20, beaten +0x40, daily 0x2B60, weekly 0x2B70; one slot per visitor, visitor numbers append only) and vars 0x7180–0x7187; save version 12 (older saves load with the block cleared). Trainers append to `LATE_TRAINERS` (978–982 now).
 
 ## Ground rules
 

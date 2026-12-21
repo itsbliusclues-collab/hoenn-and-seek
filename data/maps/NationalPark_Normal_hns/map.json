@@ -668,6 +668,34 @@
       "flag": "FLAG_HOENN_HIDE_SCIZOR"
     },
     {
+      "local_id": "LOCALID_HOENN_VISITOR_AARON",
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M_HNS",
+      "x": 28,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_VisitorAaron",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_AARON"
+    },
+    {
+      "local_id": "LOCALID_HOENN_VISITOR_AARON_MON",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_DRAPION",
+      "x": 29,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_VisitorMon",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_AARON"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_BUGSY_HNS",
       "x": 35,
       "y": 20,

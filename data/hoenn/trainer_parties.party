@@ -5464,3 +5464,323 @@ Level: 68
 Ability: Imposter
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Transform
+
+=== TRAINER_GABRIELLE_2 ===
+Name: MAYLENE
+Class: Leader Hns
+Pic: Battle Girl
+Gender: Female
+Music: Rg Gym Leader
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Medicham @ Choice Band
+Level: 49
+Ability: Pure Power
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Hitmontop @ Leftovers
+Level: 49
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Sucker Punch
+- Rapid Spin
+- Detect
+
+Breloom @ Toxic Orb
+Level: 50
+Ability: Poison Heal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spore
+- Drain Punch
+- Seed Bomb
+- Mach Punch
+
+Machamp @ Sitrus Berry
+Level: 50
+Ability: No Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Stone Edge
+- Knock Off
+- Bullet Punch
+
+Hariyama @ Assault Vest
+Level: 51
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Heavy Slam
+- Fake Out
+- Bullet Punch
+
+Lucario @ Life Orb
+Level: 53
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Extreme Speed
+
+=== TRAINER_GABRIELLE_3 ===
+Name: WAKE
+Class: Leader Hns
+Pic: Black Belt
+Gender: Male
+Music: Rg Gym Leader
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Gyarados @ Leftovers
+Level: 49
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Fang
+- Dragon Dance
+- Earthquake
+
+Quagsire @ Rindo Berry
+Level: 49
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Scald
+- Recover
+- Yawn
+
+Gastrodon @ Sitrus Berry
+Level: 50
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Scald
+- Recover
+- Ice Beam
+
+Ludicolo @ Shell Bell
+Level: 50
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Rain Dance
+
+Sharpedo @ Focus Sash
+Level: 51
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Waterfall
+- Ice Fang
+- Protect
+
+Floatzel @ Life Orb
+Level: 53
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Punch
+- Crunch
+- Aqua Jet
+
+=== TRAINER_GABRIELLE_4 ===
+Name: FANTINA
+Class: Leader Hns
+Pic: Beauty
+Gender: Female
+Music: Rg Gym Leader
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Drifblim @ Sitrus Berry
+Level: 49
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Thunderbolt
+- Calm Mind
+
+Gengar @ Black Sludge
+Level: 50
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Hypnosis
+
+Dusknoir @ Leftovers
+Level: 50
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Sneak
+- Ice Punch
+- Earthquake
+- Will-O-Wisp
+
+Spiritomb @ Black Glasses
+Level: 50
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dark Pulse
+- Will-O-Wisp
+- Sucker Punch
+
+Rotom @ Choice Scarf
+Level: 51
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Volt Switch
+- Trick
+
+Mismagius @ Spell Tag
+Level: 53
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+=== TRAINER_GABRIELLE_5 ===
+Name: CANDICE
+Class: Leader Hns
+Pic: Skier F Hns
+Gender: Female
+Music: Rg Gym Leader
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Abomasnow @ Icy Rock
+Level: 49
+Ability: Snow Warning
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Wood Hammer
+- Ice Shard
+- Earthquake
+
+Medicham @ Leftovers
+Level: 49
+Ability: Pure Power
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Ice Punch
+- Zen Headbutt
+- Bullet Punch
+
+Weavile @ Life Orb
+Level: 50
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Shard
+- Night Slash
+- Icicle Crash
+- Low Kick
+
+Glaceon @ Never-Melt Ice
+Level: 50
+Ability: Snow Cloak
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Shadow Ball
+- Water Pulse
+- Calm Mind
+
+Mamoswine @ Choice Band
+Level: 51
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Froslass @ Focus Sash
+Level: 53
+Ability: Snow Cloak
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Shadow Ball
+- Thunderbolt
+- Destiny Bond
+
+=== TRAINER_THALIA_2 ===
+Name: AARON
+Class: Elite Four Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Hg Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Dustox @ Black Sludge
+Level: 49
+Ability: Shield Dust
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Sludge Bomb
+- Quiver Dance
+- Roost
+
+Yanmega @ Wide Lens
+Level: 50
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Air Slash
+- Giga Drain
+- Protect
+
+Vespiquen @ Leftovers
+Level: 50
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Attack Order
+- Defend Order
+- Heal Order
+- Air Slash
+
+Scizor @ Life Orb
+Level: 51
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bullet Punch
+- Bug Bite
+- Swords Dance
+- Aerial Ace
+
+Heracross @ Flame Orb
+Level: 51
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Facade
+
+Drapion @ Sitrus Berry
+Level: 53
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Poison
+- Crunch
+- Earthquake
+- Swords Dance

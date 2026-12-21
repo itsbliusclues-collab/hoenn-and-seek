@@ -114,6 +114,20 @@
 #define HOENN_23_WEEKLY_FLAGS_START 0x2AC0 // 64 weekly flags
 #define HOENN_23_WEEKLY_FLAGS_END   0x2AFF
 
+// Dec 20: the Sinnoh visitors (hoenn-docs/sinnoh-cameos-plan.md,
+// include/constants/hoenn_events_sinnoh.h). The 2.3 blocks were nearly full, so
+// the visitors have their own small block right after 2.3's, in a new tail of
+// SaveBlock3 (save version 12 clears it on older saves).
+#define HOENN_SINNOH_FLAGS_START        0x2B00
+#define HOENN_SINNOH_FLAGS_END          0x2B7F
+#define HOENN_SINNOH_FLAGS_BYTES        ((HOENN_SINNOH_FLAGS_END - HOENN_SINNOH_FLAGS_START + 1) / 8)
+#define HOENN_SINNOH_VARS_START         (HOENN_23_VARS_START + HOENN_23_VARS_COUNT) // 0x7180
+#define HOENN_SINNOH_VARS_COUNT         8
+#define HOENN_SINNOH_DAILY_FLAGS_START  0x2B60 // 16 daily flags
+#define HOENN_SINNOH_DAILY_FLAGS_END    0x2B6F
+#define HOENN_SINNOH_WEEKLY_FLAGS_START 0x2B70 // 16 weekly flags
+#define HOENN_SINNOH_WEEKLY_FLAGS_END   0x2B7F
+
 // Dec 16: the nicknames of the Pokémon you trade away (src/hoenn_trade_memory.c),
 // one per trade slot: the first 7 in SaveBlock1's spare roamer slots (exactly the
 // 84 bytes three unused roamers took), the other 6 at the end of SaveBlock3.
@@ -124,14 +138,16 @@
 #define IS_HOENN_EVENT_FLAG(id) ((id) >= HOENN_EVENT_FLAGS_START && (id) <= HOENN_EVENT_FLAGS_END)
 #define IS_HOENN_21_FLAG(id)   ((id) >= HOENN_21_FLAGS_START && (id) <= HOENN_21_FLAGS_END)
 #define IS_HOENN_23_FLAG(id)   ((id) >= HOENN_23_FLAGS_START && (id) <= HOENN_23_FLAGS_END)
-// The four generations sit end to end (src/hoenn_flags.c checks it), so one
+#define IS_HOENN_SINNOH_FLAG(id) ((id) >= HOENN_SINNOH_FLAGS_START && (id) <= HOENN_SINNOH_FLAGS_END)
+// The five blocks sit end to end (src/hoenn_flags.c checks it), so one
 // range check covers them: GetFlagPointer/GetVarPointer are inlined widely.
-#define IS_HOENN_FLAG(id)      ((id) >= HOENN_FLAGS_START && (id) <= HOENN_23_FLAGS_END)
+#define IS_HOENN_FLAG(id)      ((id) >= HOENN_FLAGS_START && (id) <= HOENN_SINNOH_FLAGS_END)
 #define IS_HOENN_1_0_VAR(id)   ((id) >= HOENN_VARS_START && (id) < HOENN_VARS_START + HOENN_VARS_COUNT)
 #define IS_HOENN_EVENT_VAR(id) ((id) >= HOENN_EVENT_VARS_START && (id) < HOENN_EVENT_VARS_START + HOENN_EVENT_VARS_COUNT)
 #define IS_HOENN_21_VAR(id)    ((id) >= HOENN_21_VARS_START && (id) < HOENN_21_VARS_START + HOENN_21_VARS_COUNT)
 #define IS_HOENN_23_VAR(id)    ((id) >= HOENN_23_VARS_START && (id) < HOENN_23_VARS_START + HOENN_23_VARS_COUNT)
-#define IS_HOENN_VAR(id)       ((id) >= HOENN_VARS_START && (id) < HOENN_23_VARS_START + HOENN_23_VARS_COUNT)
+#define IS_HOENN_SINNOH_VAR(id) ((id) >= HOENN_SINNOH_VARS_START && (id) < HOENN_SINNOH_VARS_START + HOENN_SINNOH_VARS_COUNT)
+#define IS_HOENN_VAR(id)       ((id) >= HOENN_VARS_START && (id) < HOENN_SINNOH_VARS_START + HOENN_SINNOH_VARS_COUNT)
 
 // The flag that records whether a trainer has been beaten.
 #if IS_HNS && defined(HOENN_TRAINERS_START)

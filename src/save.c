@@ -1062,6 +1062,15 @@ u8 LoadGameSave(u8 saveType)
 #endif
         gSaveBlock1Ptr->saveVersion = 11;
     }
+    if (gSaveBlock1Ptr->saveVersion < 12)
+    {
+#if IS_HNS
+        // Hoenn & Seek (Dec 20): the Sinnoh visitors' flags and vars, a new
+        // tail of SaveBlock3 (src/hoenn_flags.c).
+        HoennSinnohClearFlagsAndVars();
+#endif
+        gSaveBlock1Ptr->saveVersion = 12;
+    }
 
     // Add version migration steps here:
     // if (gSaveBlock1Ptr->saveVersion < 1)

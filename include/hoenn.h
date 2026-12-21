@@ -310,6 +310,8 @@ s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 void HoennUpdateErrands(void);
 void HoennUpdateGreen(void); // src/hoenn_green.c
+void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
+bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
 u32 HoennFirstPartyEgg(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);

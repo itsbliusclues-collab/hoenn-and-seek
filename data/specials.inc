@@ -981,3 +981,6 @@ gSpecials::
 	def_special HoennErrandGlitchName
 	def_special HoennErrandWarmEgg
 	def_special HoennGreenNoteCount           @ Dec 20: GREEN, part A (hoenn_green.c)
+	def_special HoennVisitorTalkState         @ Dec 20: the Sinnoh visitors (hoenn_visitors.c)
+	def_special HoennVisitorBattleEnded
+	def_special HoennVisitorSetBeaten
