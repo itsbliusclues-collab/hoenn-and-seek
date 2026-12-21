@@ -988,3 +988,10 @@ gSpecials::
 	def_special HoennBarryRegionWon            @ Dec 21: BARRY (hoenn_barry.c)
 	def_special HoennBarrySetBeaten
 	def_special HoennBarryRegionsBeaten
+	def_special HoennRowanLabState            @ Dec 21: PROF. ROWAN, LUCAS, DAWN (hoenn_rowan.c)
+	def_special HoennRowanTourState
+	def_special HoennLucasTestWon
+	def_special HoennLucasShowMe
+	def_special HoennLucasShowDone
+	def_special HoennRowanGiftDone
+	def_special HoennRowanLabsDone

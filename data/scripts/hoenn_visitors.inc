@@ -152,6 +152,7 @@ HoennSeek_EventScript_VisitorChallenge::
 	case HOENN_VISITOR_CYNTHIA, HoennSeek_EventScript_VisitorBattleCynthia
 	case HOENN_VISITOR_BARRY, HoennSeek_EventScript_VisitorBattleBarry
 	case HOENN_VISITOR_PALMER, HoennSeek_EventScript_VisitorBattlePalmer
+	case HOENN_VISITOR_DAWN, HoennSeek_EventScript_VisitorBattleDawn
 	release
 	end
 

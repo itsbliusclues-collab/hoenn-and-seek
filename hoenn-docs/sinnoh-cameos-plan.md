@@ -67,7 +67,8 @@ Status: **S1 built (JOHTO's five visitors), the rest planned** (Dec 20 2026, Aid
 - **PALMER:** cheerful, proud dad, SINNOH's TOWER TYCOON (his Platinum three: RHYPERIOR, MILOTIC, DRAGONITE). He comes to watch once you've beaten BARRY in the lobby.
 - **Changed from the plan:** BARRY's finale is in the BATTLE TOWER lobby, not a FRONTIER room of his own. He waits for four BADGES in each region instead of following you.
 - **Trainers:** ISABEL_2–5 (BARRY), LYDIA_5 (PALMER), 995–999. Journal 222.
-- **Still to do:** LUCAS + DAWN with PROF. ROWAN, LOOKER and CHARON, tier 3 one-offs, real sprites.
+- **LUCAS + DAWN + PROF. ROWAN (Dec 21):** ROWAN tours ELM's lab (JOHTO CHAMPION), OAK's (KANTO CHAMPION) and BIRCH's (after WALLACE) with LUCAS and DAWN. In each, LUCAS battles you for ROWAN's test, then asks to see an evolution of the lab's kind (friendship, trading, the newer Sinnoh ones) and gives an item for it. After the third, ROWAN gives an EVERSTONE and a DAWN STONE and DAWN stays in LILYCOVE's CONTEST LOBBY as a weekly visitor. Decided: LUCAS is the one who battles in the labs (DAWN cheers, "No need to worry!"), and DAWN's Hoenn battle is a regular visitor battle, not a contest (contests can't be scripted against a set trainer).
+- **Still to do:** LOOKER and CHARON, tier 3 one-offs, real sprites.
 
 ## Ground rules
 

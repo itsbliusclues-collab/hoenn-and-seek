@@ -4021,3 +4021,18 @@ HoennSeek_Text_JournalVisitorBarryFoundText::
 HoennSeek_Text_JournalVisitorBarryStep1::
 	.string "Beaten on\n{STR_VAR_2}.\lStill waiting for you:\l{STR_VAR_3},\lonce you hold four BADGES there.$"
 
+HoennSeek_Text_JournalVisitorRowanHint::
+	.string "A stern professor?$"
+
+HoennSeek_Text_JournalVisitorRowanTitle::
+	.string "PROF. ROWAN$"
+
+HoennSeek_Text_JournalVisitorRowanRumor::
+	.string "A stern professor from SINNOH is\ntouring the labs with his two\lassistants. He wants to see how\ltrainers here raise their POKéMON.$"
+
+HoennSeek_Text_JournalVisitorRowanFoundText::
+	.string "PROF. ROWAN toured ELM's, OAK's\nand BIRCH's labs. LUCAS tested you\lin each and saw your evolved\lPOKéMON, and DAWN went on to\lLILYCOVE's CONTEST LOBBY.$"
+
+HoennSeek_Text_JournalVisitorRowanStep1::
+	.string "Done at\n{STR_VAR_2}.\lThe tour goes on:\l{STR_VAR_3}.$"
+

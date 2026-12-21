@@ -1771,6 +1771,16 @@
                             {"if": {"flag": "FLAG_HOENN_BEAT_BARRY_KANTO"}, "name": "ROUTE 7"},
                             {"if": {"flag": "FLAG_HOENN_BEAT_BARRY_HOENN"}, "name": "ROUTE 102"}],
                    "list_min": 1,
-                   "text": "Beaten on {STR_VAR_2}. Still waiting for you: {STR_VAR_3}, once you hold four BADGES there."}]}
+                   "text": "Beaten on {STR_VAR_2}. Still waiting for you: {STR_VAR_3}, once you hold four BADGES there."}]},
+    {"key": "VISITOR_ROWAN", "page": "johto", "hint": "A stern professor?", "title": "PROF. ROWAN",
+     "rumor": "A stern professor from SINNOH is touring the labs with his two assistants. He wants to see how trainers here raise their POKéMON.",
+     "found_text": "PROF. ROWAN toured ELM's, OAK's and BIRCH's labs. LUCAS tested you in each and saw your evolved POKéMON, and DAWN went on to LILYCOVE's CONTEST LOBBY.",
+     "found": [{"flag": "FLAG_HOENN_ROWAN_GIFT_GIVEN"}],
+     "heard": {"lines": ["STORY_ROWAN_JOHTO", "STORY_ROWAN_KANTO", "STORY_ROWAN_HOENN"]},
+     "progress": [{"list": [{"if": {"flag": "FLAG_HOENN_ROWAN_DONE_JOHTO"}, "name": "ELM's lab"},
+                            {"if": {"flag": "FLAG_HOENN_ROWAN_DONE_KANTO"}, "name": "OAK's lab"},
+                            {"if": {"flag": "FLAG_HOENN_ROWAN_DONE_HOENN"}, "name": "BIRCH's lab"}],
+                   "list_min": 1,
+                   "text": "Done at {STR_VAR_2}. The tour goes on: {STR_VAR_3}."}]}
   ]
 }

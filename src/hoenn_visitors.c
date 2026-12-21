@@ -105,6 +105,7 @@ VISITOR_TEXT_DECLS(Volkner)
 VISITOR_TEXT_DECLS(Cynthia)
 VISITOR_TEXT_DECLS(Barry)
 VISITOR_TEXT_DECLS(Palmer)
+VISITOR_TEXT_DECLS(Dawn)
 
 // CYNTHIA's RUINS OF ALPH lab lines, and SKY PILLAR's before all three titles.
 extern const u8 HoennSeek_Text_VisitorCynthiaAlphFirst[];
@@ -266,6 +267,15 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .gate = FLAG_HOENN_BEAT_VISITOR_BARRY,
         .texts = VISITOR_TEXTS(Palmer),
     },
+    // DAWN stays in HOENN for the contests once PROF. ROWAN's tour is over
+    // (src/hoenn_rowan.c keeps her hidden until then): LILYCOVE's CONTEST
+    // LOBBY, every day from morning to evening.
+    [HOENN_VISITOR_DAWN] = {
+        .trainerId = TRAINER_CYNDY_2, .rewardItem = ITEM_MYSTIC_WATER,
+        .days = 0x7F, .times = TIMES(MORNING) | TIMES(DAY) | TIMES(EVENING),
+        .gate = HOENN_TITLE,
+        .texts = VISITOR_TEXTS(Dawn),
+    },
 };
 
 STATIC_ASSERT(HOENN_VISITOR_COUNT <= HOENN_VISITOR_MAX, HoennVisitorCount);
@@ -364,6 +374,7 @@ void HoennUpdateVisitors(void)
 
     UpdateCynthia(time);
     HoennUpdateBarry();
+    HoennUpdateRowan();
 }
 
 // specialvar VAR_RESULT, HoennVisitorDuoReady: TRUE when talking to VOLKNER
@@ -449,7 +460,7 @@ bool32 HoennIsVisitorTrainer(const struct Trainer *trainer)
     for (i = 0; i < HOENN_VISITOR_COUNT; i++)
         if (GetTrainerStructFromId(sVisitors[i].trainerId) == trainer)
             return TRUE;
-    return HoennIsBarryTrainer(trainer);
+    return HoennIsBarryTrainer(trainer) || HoennIsRowanTrainer(trainer);
 }
 
 static u32 ScriptVisitor(void)

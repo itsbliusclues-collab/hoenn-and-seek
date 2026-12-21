@@ -1755,3 +1755,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] After all three, BARRY in the BATTLE TOWER lobby (weekly), then PALMER beside him after the first win there. Teams feel right at your level? (PALMER has three Pokémon, as in Platinum.)
 - [ ] Does BARRY read like himself (the fine, the countdown, his dad)? Placeholder sprite until real art.
 - [ ] The journal's BARRY row lists the regions beaten and still waiting.
+
+## Sinnoh visitors, LUCAS + DAWN + PROF. ROWAN (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] ROWAN, LUCAS and DAWN in ELM's lab once you're JOHTO CHAMPION, OAK's once you're KANTO CHAMPION, BIRCH's after WALLACE. Never in two labs at once?
+- [ ] LUCAS's three battles: right strength at each point? He asks to see a friendship, trade and Sinnoh evolution; does showing one from your party work, and is the item worth it?
+- [ ] After BIRCH's lab, ROWAN's EVERSTONE + DAWN STONE (try with a full BAG too).
+- [ ] DAWN in LILYCOVE's CONTEST LOBBY afterwards: are the twin BLACK BELT and GAMEBOY kid gone while she's there (the lobby's sprite budget), and back when she isn't?
+- [ ] Do ROWAN (gruff, "Hm."), LUCAS (calm) and DAWN ("No need to worry!") read like themselves? Placeholder sprites until real art.

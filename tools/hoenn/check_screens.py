@@ -157,6 +157,9 @@ EXCLUSIVE = [
     # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
     # clears the other).
     ({"FLAG_HOENN_HIDE_VISITOR_FANTINA_WEEKEND"}, {"FLAG_HOENN_VISITOR_LOBBY_BLACK_BELT_AWAY"}),
+    # Sinnoh visitors (ROWAN's tour): LILYCOVE's lobby BLACK BELT and GAMEBOY KID
+    # twins step out while DAWN is there (HoennUpdateRowan sets the one from the other).
+    ({"FLAG_HOENN_HIDE_VISITOR_DAWN"}, {"FLAG_HOENN_VISITOR_LILYCOVE_LOBBY_AWAY"}),
     # Sinnoh visitors S5: MAUVILLE's WALLY, his uncle and SCOTT are hidden for
     # good by the post-Emerald new game (hoenn_new_game.inc) and nothing clears
     # their flags, so they never share the town with FLINT.

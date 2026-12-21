@@ -315,6 +315,8 @@ void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
 bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
 void HoennUpdateBarry(void); // src/hoenn_barry.c (BARRY's region battles)
 bool32 HoennIsBarryTrainer(const struct Trainer *trainer);
+void HoennUpdateRowan(void); // src/hoenn_rowan.c (PROF. ROWAN, LUCAS and DAWN)
+bool32 HoennIsRowanTrainer(const struct Trainer *trainer);
 u32 HoennFirstPartyEgg(void);
 u16 HoennSchoolsAllBeaten(void);
 u16 HoennStoryIsNight(void);

@@ -2346,6 +2346,15 @@ HoennSeek_Text_Hint_LineStoryBarryKanto::
 HoennSeek_Text_Hint_LineStoryBarryHoenn::
 	.string "A boy named BARRY keeps sprinting\nup and down ROUTE 102, counting\lto ten.\pHe's waiting for a trainer with\nfour HOENN BADGES. Something about\la fine.$"
 
+HoennSeek_Text_Hint_LineStoryRowanJohto::
+	.string "A stern old professor from SINNOH\nis visiting PROF. ELM's lab.\pHe brought two assistants, and he\nlooks at every trainer like he's\lgrading them!$"
+
+HoennSeek_Text_Hint_LineStoryRowanKanto::
+	.string "PROF. OAK has a guest from SINNOH,\nPROF. ROWAN.\pThey're old friends, but they\nargue about evolution all day.$"
+
+HoennSeek_Text_Hint_LineStoryRowanHoenn::
+	.string "A professor from SINNOH is in\nPROF. BIRCH's lab with two kids.\pThe girl keeps saying 'No need to\nworry!' I wasn't worried!$"
+
 HoennSeek_Text_Hint_LineStoryVisitorCynthia::
 	.string "A blonde woman in black spends\nweekday mornings in the lab,\lsketching UNOWN.\pShe says she studies myths in\nSINNOH. I hear she's their\lCHAMPION, too!$"
 

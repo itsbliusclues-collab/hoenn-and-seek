@@ -173,6 +173,10 @@ LATE_TRAINERS = [
     "TRAINER_ISABEL_4",             # BARRY, ROUTE 102 (HOENN)
     "TRAINER_ISABEL_5",             # BARRY, BATTLE TOWER lobby
     "TRAINER_LYDIA_5",              # PALMER, BATTLE TOWER lobby
+    "TRAINER_CATHERINE_2",          # LUCAS, ELM's lab (PROF. ROWAN's tour)
+    "TRAINER_CATHERINE_3",          # LUCAS, OAK's lab
+    "TRAINER_CATHERINE_4",          # LUCAS, BIRCH's lab
+    "TRAINER_CYNDY_2",              # DAWN, LILYCOVE CONTEST LOBBY
 ]
 
 def rd(p):

@@ -6686,3 +6686,179 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Outrage
 - Extreme Speed
 - Earthquake
+
+=== TRAINER_CATHERINE_2 ===
+Name: LUCAS
+Class: Rival Hns
+Pic: School Kid M
+Gender: Male
+Music: Hg Boy 2
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Staravia
+Level: 44
+- Wing Attack
+- Quick Attack
+- Double Team
+- Endeavor
+
+Kricketune
+Level: 44
+- X-Scissor
+- Fury Cutter
+- Leech Life
+- Sing
+
+Grotle
+Level: 46
+- Razor Leaf
+- Bite
+- Curse
+- Leech Seed
+
+=== TRAINER_CATHERINE_3 ===
+Name: LUCAS
+Class: Rival Hns
+Pic: School Kid M
+Gender: Male
+Music: Hg Boy 2
+Items: Full Restore / Hyper Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Staraptor
+Level: 62
+- Brave Bird
+- Close Combat
+- Quick Attack
+- Double Team
+
+Roserade
+Level: 61
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+Bronzong
+Level: 61
+- Gyro Ball
+- Extrasensory
+- Hypnosis
+- Payback
+
+Torterra
+Level: 64
+- Wood Hammer
+- Earthquake
+- Crunch
+- Leech Seed
+
+=== TRAINER_CATHERINE_4 ===
+Name: LUCAS
+Class: Rival Hns
+Pic: School Kid M
+Gender: Male
+Music: Hg Boy 2
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor @ Choice Scarf
+Level: 76
+Ability: Reckless
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Roserade @ Black Sludge
+Level: 76
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+Bronzong @ Leftovers
+Level: 76
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Hypnosis
+
+Gastrodon @ Sitrus Berry
+Level: 76
+- Muddy Water
+- Earth Power
+- Recover
+- Ice Beam
+
+Heracross @ Life Orb
+Level: 77
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Torterra @ Miracle Seed
+Level: 79
+- Wood Hammer
+- Earthquake
+- Crunch
+- Stone Edge
+
+=== TRAINER_CYNDY_2 ===
+Name: DAWN
+Class: Rival Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Pachirisu @ Sitrus Berry
+Level: 78
+- Super Fang
+- Discharge
+- Nuzzle
+- Protect
+
+Togekiss @ Leftovers
+Level: 79
+Ability: Serene Grace
+- Air Slash
+- Aura Sphere
+- Dazzling Gleam
+- Roost
+
+Mamoswine @ Never-Melt Ice
+Level: 79
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Quilava @ Charcoal
+Level: 78
+- Flamethrower
+- Swift
+- Eruption
+- Extrasensory
+
+Buneary @ Silk Scarf
+Level: 78
+- Return
+- Bounce
+- Ice Punch
+- Agility
+
+Piplup @ Eviolite
+Level: 80
+Ability: Torrent
+- Hydro Pump
+- Ice Beam
+- Drill Peck
+- Bubble Beam
