@@ -16,7 +16,7 @@ What this does:
 - Wraps each part to the field message box (216 px of FONT_NORMAL, measured like
   text_audit.py), at most
   three rows each: the first break is \\n, later ones \\l (scroll). A last row of one
-  word pulls a word down (CLAUDE.md: no one-word last lines).
+  word pulls a word down (notes/text-and-hints.md: no one-word last lines).
 - Packs a species' lines into one string, separated by EOS ('$' in charmap.txt), so
   each species costs one pointer: each line is two strings, its sound then its
   narration (empty for a sound-only line); the five lines first, then its weather

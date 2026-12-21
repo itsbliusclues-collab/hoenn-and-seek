@@ -53,7 +53,7 @@ Every errand, trade, cameo and GREEN's story must fit the game's existing text, 
 2. **Two references each.** Every errand is pointed at by **at least two** existing voices: a neighbour or townsperson, a POKéMON CENTER hint line, a journal row, or a phone line (BRENDAN, MAY, ETHAN or LYRA, OAK, ELM or BIRCH), always saying how they know. (With the Vs. Seeker plan, trainer calls become news about the caller's area, which is a natural place for these pointers. See `vs-seeker-feasibility.md`.)
 3. **Before and after.** The people who mention it say something different once you've done it ("Did you really help the old man with his ROD?").
 4. **Links between buildings.** Where it fits, one building's errand hands you to another's, so a town reads as people who know each other.
-5. **Same names everywhere**, and the dialogue pass rules in `CLAUDE.md` apply.
+5. **Same names everywhere**, and the style rules in `notes/text-and-hints.md` apply.
 6. **A build check.** The final pass runs `dialogue_audit.py` plus a new check: every errand id must be named by at least two other texts, or the build stops (like `check_stacking.py`).
 
 ### Purpose types
@@ -118,7 +118,7 @@ Every errand, trade, cameo and GREEN's story must fit the game's existing text, 
 
 ### Kanto build notes
 
-- **Check the room's current text first** (rule 1). Several of these rooms were rebuilt in P4 (herbalist, swim coach, perfumer, stock house, doll house, reporter house); the Silph annex and P4 room fixes are in `CLAUDE.md` and PR #275's notes. CERULEAN was reworked around ARCHER's ROCKET and the POWER PLANT (PR #280), so CERULEAN House 2's burglar must fit that story.
+- **Check the room's current text first** (rule 1). Several of these rooms were rebuilt in P4 (herbalist, swim coach, perfumer, stock house, doll house, reporter house); the Silph annex and P4 room fixes are in `notes/buildings-and-gyms.md` and PR #275's notes. CERULEAN was reworked around ARCHER's ROCKET and the POWER PLANT (PR #280), so CERULEAN House 2's burglar must fit that story.
 - **FUCHSIA**: the SAFARI ZONE was reworked to classic Kanto (PR #276, no stages, HM pockets). The GOLD TEETH spot must not stack with the pocket items (MOON STONE on the Beach, KING'S ROCK in the Cave) or the warden there.
 - **Two references each**: for every row, name the two voices (neighbour, PC hint line, journal row, phone/area-news call) in the part's PR, and add them in the same part.
 - **Every row needs** its flag(s), repeat rule, reward, and (if multi-step) a journal row in `errands.json`.
@@ -209,7 +209,7 @@ One data-driven errand engine carries most of this, so each building is a JSON e
 - **Collectors** read counts the game already keeps (Pokédex caught by region, decorations owned, ribbons, journal entries done).
 - **Daily/weekly** errands use the existing daily/weekly flag resets.
 - **Budget:** about 60 buildings × 1–2 flags = 80–120 event flags, plus about 25 daily/weekly flags and a few vars. The 2.3 range has room in Kanto (about 75 free) and Hoenn (about 180 free, minus what H1–H23 still need), plus 128 spare. Johto has no 2.3 block, so its errands take the spare block or a new range, which means a **save-version bump**. ROM cost is mostly text, about 40–60 KB. `check_screens.py` matters only where a new object is added indoors; most rooms already have the NPC.
-- Flag counts above are from Dec 17; **re-check free ranges in `CLAUDE.md` before claiming any**, since later parts (e.g. Vs. Seeker) may have used some.
+- Flag counts above are from Dec 17; **re-check free ranges in `notes/ids-and-saves.md` before claiming any**, since later parts (e.g. Vs. Seeker) may have used some.
 
 ## Hoenn (19 buildings + 1 optional)
 

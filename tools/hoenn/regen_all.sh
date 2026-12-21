@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Hoenn & Seek (lane setup, Nov 27): re-run every Hoenn generator, in the order
-# their inputs and outputs need.
+# Hoenn & Seek: re-run every Hoenn generator, in the order their inputs and
+# outputs need, then every check.
 #
-# Why: two builders now work in parallel (hoenn-docs/lanes/README.md). When a
-# merge of `hoenn` into your branch conflicts in a generated file (a map.json's
-# objects, hoenn_hints.inc, hoenn_flags.h, a composed layout, ...), don't
-# resolve it by hand: take hoenn's side of the generated file, keep both sides
-# of the hand-written inputs (the JSON files in data/hoenn/, the scripts), then
-# run this script and rebuild. Every generator is deterministic and idempotent,
-# so on a clean tree this script changes nothing (`--check` proves it).
+# Why: several people's sessions work in parallel. When a merge of `hoenn` into
+# your branch conflicts in a generated file (a map.json's objects,
+# hoenn_hints.inc, hoenn_flags.h, a composed layout, ...), don't resolve it by
+# hand: take hoenn's side of the generated file, keep both sides of the
+# hand-written inputs (the JSON files in data/hoenn/, the scripts), then run
+# this script and rebuild. Every generator is deterministic and idempotent, so
+# on a clean tree this script changes nothing (`--check` proves it).
 #
-# The order (each line's notes are in CLAUDE.md):
+# The order (what each one makes: hoenn-docs/notes/, which CLAUDE.md lists):
 #   lists → mapsecs → wild tables (+ item upgrades) → weather cycles → weather
 #   tables → strait → base entrances → base spots → Pangea mockups → composed maps → gym rugs → trainers →
 #   IDs → gyms, new-game state → battle backgrounds and art → overworld
@@ -174,6 +174,11 @@ for f in changed:
     if same:
         subprocess.check_call(["git", "checkout", "-q", "--", f])
 PY
+
+# Dec 21: CLAUDE.md, which every session loads in full, stays short, and every
+# topic file in hoenn-docs/notes/ is listed there. Stops the run.
+echo "== check_notes"
+python3 tools/hoenn/check_notes.py
 
 if (( check )); then
     if [[ -n "$(tree_changes)" ]]; then

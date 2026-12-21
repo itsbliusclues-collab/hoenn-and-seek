@@ -70,7 +70,7 @@ TIMES = ("morning", "day", "evening", "night")
 
 def wrap(text):
     """Word-wrap a text (a string, or a list of strings = one box each) for msgbox:
-    lines join with \\n then \\l, boxes with \\p. No one-word last line (CLAUDE.md)."""
+    lines join with \\n then \\l, boxes with \\p. No one-word last line (notes/text-and-hints.md)."""
     def vis(w):
         w = re.sub(r"\{PLAYER\}", "XXXXXXX", w)
         return len(re.sub(r"\{STR_VAR_\d\}", "XXXXXXXX", w))
