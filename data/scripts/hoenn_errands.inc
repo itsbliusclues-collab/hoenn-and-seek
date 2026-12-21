@@ -4733,7 +4733,7 @@ HoennSeek_Text_Errand_MUSIC_BOX_today::
 	.string "The music box is wound down. Maybe\ntomorrow night.$"
 
 HoennSeek_Text_Errand_MUSIC_BOX_thanks::
-	.string "The whole tune played through at\nlast, the POKé FLUTE's lullaby.\lThe lid sprang open: the CLEANSE\lTAG had been tucked inside.$"
+	.string "The whole tune played through at\nlast, the POKé FLUTE's lullaby.\lThe lid sprang open, and inside\llay a CLEANSE TAG.$"
 
 HoennSeek_Text_Errand_MUSIC_BOX_after::
 	.string "The music box plays its\ngentle lullaby.$"

@@ -38,6 +38,7 @@ ViridianCity_Gym_EventScript_Blue_Defeated::
 
 ViridianCity_Gym_EventScript_BlueGotoDojo::
 	msgbox ViridianCity_Gym_Text_BlueGotoDojo, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_BLUE @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	clearflag FLAG_HIDE_DOJO_BLUE
 	release
@@ -50,6 +51,7 @@ ViridianCity_Gym_Text_BlueGotoDojo:
 
 ViridianCity_Gym_EventScript_BlueAtDojo::
 	msgbox ViridianCity_Gym_Text_LeaderBlue_Epilogue, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_BLUE @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

@@ -73,6 +73,7 @@ CianwoodGym_EventScript_ChuckVictory::
 
 CianwoodGym_EventScript_ChuckGotoDojo::
 	msgbox CianwoodGym_Text_ChuckGotoDojo, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_CHUCK @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	clearflag FLAG_HIDE_DOJO_CHUCK
 	release
@@ -86,6 +87,7 @@ CianwoodGym_Text_ChuckGotoDojo:
 
 CianwoodGym_EventScript_ChuckAtDojo::
 	msgbox CianwoodGym_Text_ChuckAtDojo, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_CHUCK @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end
@@ -116,6 +118,7 @@ CianwoodGym_EventScript_Chuck_Battle3::
 
 CianwoodGym_EventScript_Chuck_Defeated::
 	msgbox CianwoodGym_Text_ChuckAfter, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_CHUCK @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

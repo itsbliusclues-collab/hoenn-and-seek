@@ -27,7 +27,10 @@
 //                       0x2040-0x22FF  event flags by phase (constants/hoenn_events.h)
 //                       0x2300-0x233F  daily flags, cleared with HnS's daily flags
 //                       0x2340-0x237F  weekly flags, cleared once a week (part 2)
-//                       0x2380-0x23FF  spare
+//                       0x2380-0x23FF  the journal's third heard-flag block
+//                                      (generated; journal keys 256 and up; Dec 19:
+//                                      this was spare and never written, so old
+//                                      saves read it as all clear)
 // Var  0x7080-0x70FF  Event vars (128), by phase (constants/hoenn_events.h).
 //
 // Storage: gSaveBlock3Ptr->hoennEventFlags / hoennEventVars. They sit after the
@@ -82,6 +85,8 @@
 #define HOENN_DAILY_FLAGS_END           0x233F
 #define HOENN_WEEKLY_FLAGS_START        0x2340 // 64 weekly flags
 #define HOENN_WEEKLY_FLAGS_END          0x237F
+#define HOENN_EVENT_JOURNAL_FLAGS       0x2380 // 128 journal heard flags (constants/hoenn_journal.h)
+#define HOENN_EVENT_JOURNAL_FLAGS_COUNT 0x80
 
 // 2.1
 #define HOENN_21_FLAGS_START        0x2400

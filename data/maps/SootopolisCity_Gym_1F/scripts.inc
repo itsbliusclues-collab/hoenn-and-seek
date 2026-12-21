@@ -93,6 +93,7 @@ SootopolisCity_Gym_1F_EventScript_Juan::
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchJuan @ Hoenn & Seek (13b)
 	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_JUAN @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 

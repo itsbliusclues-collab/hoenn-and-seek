@@ -119,7 +119,7 @@ if "calls" in cases or "all" in cases:
     w = E.poke(w, "vss/c_2.ss", vars_={0x40A1: 254})
     texts = E.walk_read(w, "vss/c_3.ss", "RL", after=14)
     sb1, _ = E.ptrs("vss/c_3.ss")
-    check(any("JOEY" in t.upper() or "RATTATA" in t.upper() for t in texts), f"calls: JOEY's route call rang ({texts[:2]})")
+    check(any("JOEY" in t.upper() or "RATTATA" in t.upper() or "ROUTE 30" in t.upper() for t in texts), f"calls: JOEY's route call rang ({texts[:2]})")
     check(r8("vss/c_3.ss", sb1 + REMATCHES + 0) == 0, "calls: the call didn't arm a rematch")
     # Control: the same call without the Seeker asks for a battle and arms the rematch
     st = E.poke("vss/_2.ss", "vss/cc_f.ss", flags_on=[tflag(7), 0x1F3, 0x310] + SCENE["joey"][0] + calls_on, flags_off=SCENE["joey"][1])

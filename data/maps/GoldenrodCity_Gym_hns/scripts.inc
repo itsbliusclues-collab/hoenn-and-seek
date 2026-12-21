@@ -85,6 +85,7 @@ GoldenrodCity_Gym_EventScript_WhitneyDefeated::
 	lock
 	faceplayer
 	msgbox GoldenrodCity_Gym_Text_WhitneyGoodCry, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_WHITNEY @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end

@@ -337,6 +337,7 @@ PetalburgCity_Gym_EventScript_NormanPostBattle::
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchNorman @ Hoenn & Seek (13b)
 	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough
 	msgbox PetalburgCity_Gym_Text_DadGoingToKeepTraining, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_NORMAN @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 
@@ -725,6 +726,7 @@ PetalburgCity_Gym_Movement_PlayerExitWithWallyEast:
 
 PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough::
 	msgbox PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_NORMAN @ Hoenn & Seek (Dec 20): where to find them next
 	release
 	end
 

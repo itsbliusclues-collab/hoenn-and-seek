@@ -242,7 +242,7 @@
       "x": 42,
       "y": 5,
       "elevation": 0,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE11_REVIVE"
     },
     {

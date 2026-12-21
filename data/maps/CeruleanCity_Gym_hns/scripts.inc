@@ -211,6 +211,7 @@ CeruleanCity_Gym_SetSuicuneScene::
 
 CeruleanCity_Gym_EventScript_Misty_Defeated::
 	msgbox CeruleanGym_Text_MistyFightDone, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_LeaderWhere_MISTY @ Hoenn & Seek (Dec 20): where to find them next
 	closemessage
 	release
 	end
