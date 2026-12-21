@@ -9,7 +9,7 @@
    Placeholders count as a typical long value: {PLAYER} 7 capitals, {STR_VAR_n}
    10 capitals, {RIVAL} 7 capitals.
 2. One-word last lines: a text box (between \\p breaks or the end) of two or more
-   lines whose last line is a single word (CLAUDE.md's "No one-word last lines").
+   lines whose last line is a single word ("Style" in hoenn-docs/notes/text-and-hints.md).
    Lines of only dots or punctuation don't count.
 
 Texts written for other windows (braille, multichoice labels, PokéGear names) are

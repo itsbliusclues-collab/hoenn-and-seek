@@ -10,7 +10,7 @@
 //   - Reputation: every rematch you win (CB2_EndRematchBattle) adds one to
 //     VAR_HOENN_VS_SEEKER_WINS and marks that trainer's rematch slot "beaten in a
 //     rematch" (a bit per regular slot in VAR_HOENN_VS_SEEKER_BEATEN_0..4; slots
-//     never move, CLAUDE.md part 16c). WALLY's special slot doesn't count.
+//     never move, 1.0 part 16c). WALLY's special slot doesn't count.
 //       10 wins: 75 steps to recharge (100 before)
 //       25 wins: 50 steps, and trainers answer 50% of the time (31% before)
 //       50 wins: trainers who want a rematch see you from 2 tiles further away

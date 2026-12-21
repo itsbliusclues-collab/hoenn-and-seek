@@ -4,7 +4,7 @@
     tools/hoenn/check_reach.py [--since REF] [--map NAME ...]
 
 For every object, sign (bg event) and trigger (coord event) that is new or moved since REF
-(default origin/hoenn-2.1) in a map.json, checks that the player can reach it from the
+(default origin/hoenn) in a map.json, checks that the player can reach it from the
 map's real ways in: its warps and the edges it has map connections on. An object or sign
 counts as reachable when a tile next to it is (or the tile two away across a counter); a
 trigger when its own tile is. Scenery is skipped (people's pets, trainer and house
@@ -138,7 +138,7 @@ def is_reached(kind, e, cells, seen):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--since", default="origin/hoenn-2.1")
+    ap.add_argument("--since", default="origin/hoenn")
     ap.add_argument("--map", nargs="*")
     args = ap.parse_args()
     os.chdir(ROOT)

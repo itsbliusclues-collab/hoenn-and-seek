@@ -111,7 +111,7 @@ check("BLUE is gone on the next visit", E.getflag(b2, C["FLAG_HOENN_HIDE_GREEN_B
 # 6. BRENDAN's call once she's home.
 others = [v for k, v in CF.items() if v != C["FLAG_HOENN_CALL_GREEN_HOME"] and not k.startswith("FLAG_HOENN_CALL_NEIGHBOR_")]
 others += list(range(CF["FLAG_HOENN_CALL_NEIGHBOR_FIRST"], CF["FLAG_HOENN_CALL_NEIGHBOR_LAST"] + 1))
-MATCH_CALL = 0x1F3  # FLAG_HAS_MATCH_CALL in this build (the header's number differs, CLAUDE.md)
+MATCH_CALL = 0x1F3  # FLAG_HAS_MATCH_CALL in this build (the header's number differs)
 c = E.poke(b, f"{OUT}/call.ss", flags_on=[MATCH_CALL, C["FLAG_HOENN_BM_PHONE"]] + others,
            flags_off=[C["FLAG_HOENN_CALL_GREEN_HOME"]])
 gap = E.s("sEventCallGap")

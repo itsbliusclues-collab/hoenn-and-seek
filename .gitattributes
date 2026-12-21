@@ -22,6 +22,9 @@ Makefile text eol=lf
 *.cfg text eol=lf
 *.ld text eol=lf
 
+# One row per part, always added at the end: a merge keeps both sides' rows.
+hoenn-docs/size-history.md merge=union
+
 *.png binary
 *.bin binary
 

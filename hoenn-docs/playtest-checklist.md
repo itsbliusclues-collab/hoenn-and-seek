@@ -1227,7 +1227,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] ROUTE 24: PROTON stands in the clearing west of NUGGET BRIDGE (9,13); reach him by walking down from ROUTE 25 through the tall grass and by SURF from the bridge.
 - [ ] VERMILION: with the part back and MISTY home before you report the SQUIRTLE case, JENNY's move line says you did it all without her.
 
-## Map fit: Johto and Kanto routes resized (Dec 11, Brock; CLAUDE.md "Map fit")
+## Map fit: Johto and Kanto routes resized (Dec 11, Brock; `notes/maps.md`)
 - [ ] Walk or surf the resized routes end to end and look for anything that looks copied or stretched: Cherrygrove, Routes 5, 6, 8, 10, 11, 12, 17, 18, 19, 20, 21, 29, 33, 36, 42, 44 and Vermilion's port (every edge was crossed in the emulator, the middles only seen in renders).
 - [ ] Route 29's catching demo with ETHAN or LYRA (the route is 8 tiles wider; the triggers and the grass didn't move).
 - [ ] TRAINER HILL: go through the ROUTE 40 gate both ways (the courtyard is reached through the gate now, not a map edge).
@@ -1247,7 +1247,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] Make a base at ROUTE 27's stairs spot (147,22) and walk out of it: you land at its door.
 - [ ] Your own starter's scene (meadow, BURNED TOWER or the LAKE OF RAGE cove) is ticked in the journal once you've seen it.
 
-## Fossils (Dec 11, Bryan; CLAUDE.md "Fossils")
+## Fossils (Dec 11, Bryan; `notes/events-hidden-places.md`)
 - [ ] MT. MOON: walk up the opened stairs on the north side to the dig; the three GEODUDE each battle you, and running leaves that one there.
 - [ ] Pick HELIX or DOME from the scientist; he has the other one for you the next day, and the dug-out fossil on the floor is gone after.
 - [ ] PEWTER MUSEUM's scientist worries about the dig before, gives the OLD AMBER after.
@@ -1316,7 +1316,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 - [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.
 
-## ROBIN's training (Dec 12, Bryan; CLAUDE.md "ROBIN's training")
+## ROBIN's training (Dec 12, Bryan; `notes/stories-kanto.md`)
 - [ ] After beating ROBIN in CERULEAN, ROBIN, DREW and ELLE are in the yard in front of ROUTE 22's LEAGUE gate; the walk from the fence gap to the gate is still open.
 - [ ] The tag battle: pick three, ROBIN brings three (PIDGEOTTO, RATICATE, NIDORINO or NIDORINA); DREW and ELLE are about ROBIN's level, so ROBIN's Pokémon stay in the fight.
 - [ ] Once a day: a second talk the same day says ROBIN's team is worn out.
