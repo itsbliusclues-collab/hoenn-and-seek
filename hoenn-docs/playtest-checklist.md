@@ -1721,3 +1721,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Once she's home: BLUE is in her house the first time you go in; the scene reads well (each speaker's own name card) and he walks out; he's gone after.
 - [ ] BRENDAN's call about GREEN rings once, some steps after walking her home.
 
+
+## Errands, the pass (Dec 20; `region-content-plan.md` part 7)
+- [ ] Hint NPCs in towns and POKéMON CENTERS now point at errands (`ERRAND2_*` lines in `npc_hints.json`): talking a few times, each line names a place and a person you can find from it.
+- [ ] Once an errand is done, the NPC who pointed at it says something new (its `_AFTER` line), never the old hint again.
+- [ ] Busy hint NPCs (CELADON's and CERULEAN's POKéMON CENTER, ECRUTEAK's youngster) take turns between all their lines without one crowding out the rest.
+- [ ] Spot-check five errands against `hoenn-docs/errand-refs.md`: each one is mentioned by the voices listed there.

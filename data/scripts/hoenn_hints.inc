@@ -2304,6 +2304,249 @@ HoennSeek_Text_Hint_LineStoryTradeCorphish::
 HoennSeek_Text_Hint_LineStoryTradeLuvdisc::
 	.string "A woman in town wants a WAILMER to\nswim the deep sea with. She'd\ltrade her LUVDISC, and its\lHEART SCALE.$"
 
+HoennSeek_Text_Hint_LineErrand2RedMomPikachu::
+	.string "My neighbor by the sea keeps her\nboy's old PIKACHU photo on the\lwall. She told me she'd love to\lmeet a real one again.$"
+
+HoennSeek_Text_Hint_LineErrand2RedMomPikachuAfter::
+	.string "My neighbor showed me the photo\nagain. Says a TRAINER brought a\lPIKACHU by and she cried\lhappy tears.$"
+
+HoennSeek_Text_Hint_LineErrand2MimeySweep::
+	.string "RED's mom's MR. MIME sweeps her\nyard every day. I see it from my\lwindow. It always looks like it\lwants company.$"
+
+HoennSeek_Text_Hint_LineErrand2MimeySweepAfter::
+	.string "I saw you sweeping with RED's\nmom's MR. MIME through the window.\lIt hasn't stopped dancing since.$"
+
+HoennSeek_Text_Hint_LineErrand2ViridianFisher::
+	.string "The fisherman across the street is\nmy uncle's friend. He says nobody\lbrings him forest bugs anymore.$"
+
+HoennSeek_Text_Hint_LineErrand2ViridianFisherAfter::
+	.string "The fisherman told me you brought\nhim bugs from the forest. He talks\labout them every time I visit.$"
+
+HoennSeek_Text_Hint_LineErrand2BikePikachu::
+	.string "The bike shop owner told me a\nPIKACHU once fried one of his\lbikes. He still keeps the wreck. I\lbet he'd like to meet another.$"
+
+HoennSeek_Text_Hint_LineErrand2BikePikachuAfter::
+	.string "The bike shop owner said a TRAINER\nfinally brought a PIKACHU by. He's\lnot even mad about the old\lbike now.$"
+
+HoennSeek_Text_Hint_LineErrand2BadgeFan8::
+	.string "My cousin collects stories about\nKANTO's BADGES. He lives in\lCERULEAN, past the bike shop. He'd\llove to hear about yours.$"
+
+HoennSeek_Text_Hint_LineErrand2BadgeFan8After::
+	.string "My cousin in CERULEAN wrote me\nabout your BADGES. He says your\lstories are the best in\lhis collection.$"
+
+HoennSeek_Text_Hint_LineErrand2SwimBallet::
+	.string "The swim coach here asked me if I\nknew anyone with a graceful sea\lPOKéMON. Her water ballet needs\la star.$"
+
+HoennSeek_Text_Hint_LineErrand2SwimBalletAfter::
+	.string "The swim coach's ballet was\nbeautiful this week! She said a\lTRAINER's sea POKéMON showed her\lstudents how.$"
+
+HoennSeek_Text_Hint_LineErrand2VermilionPikachu::
+	.string "An old gentleman in town tells\neveryone here about his PIKACHU\lfrom long ago. He'd love to see\lone walking with a TRAINER.$"
+
+HoennSeek_Text_Hint_LineErrand2VermilionPikachuAfter::
+	.string "The old gentleman was all smiles\nat the POKéMON CENTER. He says he\lfinally saw a PIKACHU walking with\lits TRAINER.$"
+
+HoennSeek_Text_Hint_LineErrand2MusicBox::
+	.string "The NAME RATER told me about a\nmusic box that plays a little more\leach night. He says nobody ever\lstays to hear the end.$"
+
+HoennSeek_Text_Hint_LineErrand2MusicBoxAfter::
+	.string "The NAME RATER says his music box\nfinally played its whole song.\lSomebody stayed with it\levery night.$"
+
+HoennSeek_Text_Hint_LineErrand2Eatathon::
+	.string "The chef in town told me he throws\nout too much food. He's looking\lfor a POKéMON with a big appetite,\llike SNORLAX.$"
+
+HoennSeek_Text_Hint_LineErrand2EatathonAfter::
+	.string "The chef says his kitchen was\ncleared out in a minute! He keeps\ltelling everyone about the\lhungry POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2PerfumerGloom::
+	.string "The perfumer buys flowers from my\nshop. She says her new scent needs\lsomething only a GLOOM could\lgive it.$"
+
+HoennSeek_Text_Hint_LineErrand2PerfumerGloomAfter::
+	.string "The perfumer's new scent is\nselling out! She told me a GLOOM\lhelped her finish it.$"
+
+HoennSeek_Text_Hint_LineErrand2Dolls25::
+	.string "A doll collector in SAFFRON comes\nhere to show off her dolls. She\lsays she's saving something rare\lfor a real collector.$"
+
+HoennSeek_Text_Hint_LineErrand2Dolls25After::
+	.string "The doll collector came by with a\nbig grin. She found someone with\lmore dolls than her!$"
+
+HoennSeek_Text_Hint_LineErrand2Reporter120::
+	.string "A reporter here pays for strange\nstories. She told me the more\lyou've seen, the more she pays.$"
+
+HoennSeek_Text_Hint_LineErrand2Reporter120After::
+	.string "The reporter says her best stories\nthis year came from one\lTRAINER's journal.$"
+
+HoennSeek_Text_Hint_LineErrand2FuchsiaSafari::
+	.string "My granddaughter in town loves\nhearing about the SAFARI ZONE.\lShow her something you caught in a\lSAFARI BALL.$"
+
+HoennSeek_Text_Hint_LineErrand2FuchsiaSafariAfter::
+	.string "My granddaughter can't stop\ntalking about the POKéMON you\lshowed her. She wants to be a\lWARDEN now.$"
+
+HoennSeek_Text_Hint_LineErrand2Route16Fly::
+	.string "A guy on ROUTE 16 came in here\nbragging about a celebrity's\lPIDGEOT. He's dying to see a\lPOKéMON that knows FLY.$"
+
+HoennSeek_Text_Hint_LineErrand2Route16FlyAfter::
+	.string "The guy from ROUTE 16 came by\nagain. He says he finally saw FLY\lup close and it was even cooler\lthan he thought.$"
+
+HoennSeek_Text_Hint_LineErrand2BugClubJoin::
+	.string "My little brother is in the BUG\nCLUB on ROUTE 6. He says new\lmembers need three kinds of\lBUG POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2BugClubJoinAfter::
+	.string "My brother says the BUG CLUB has a\nnew member, and their bugs\lare amazing.$"
+
+HoennSeek_Text_Hint_LineErrand2OldaleZigzagoon::
+	.string "The boy who fills that ZIGZAGOON's\nwater bowl comes in here bragging\labout its presents. He shares\lthem, too.$"
+
+HoennSeek_Text_Hint_LineErrand2OldaleZigzagoonAfter::
+	.string "That boy came in with a new\npresent from the ZIGZAGOON. He\lsays he shared one with a TRAINER.$"
+
+HoennSeek_Text_Hint_LineErrand2PetalburgTypes::
+	.string "A boy who lost to NORMAN buys a\ndifferent type of item here every\lday. He's studying a new type\leach day.$"
+
+HoennSeek_Text_Hint_LineErrand2PetalburgTypesAfter::
+	.string "The type boy came in today to tell\nme he finished his studies. He\lsays a TRAINER showed him\levery type.$"
+
+HoennSeek_Text_Hint_LineErrand2DewfordGuardians::
+	.string "A sailor from DEWFORD told me an\nold man there reads the dotted\lletters in GRANITE CAVE. His\lfamily carved them.$"
+
+HoennSeek_Text_Hint_LineErrand2DewfordGuardiansAfter::
+	.string "The DEWFORD sailor says the old\nbraille reader finally heard his\lgrandfather's story told back\lto him.$"
+
+HoennSeek_Text_Hint_LineErrand2LavaridgeEgg::
+	.string "Grandma down the street warms EGGS\nin the hot springs. If you carry\lone, ask her husband next to the\lHERB SHOP.$"
+
+HoennSeek_Text_Hint_LineErrand2LavaridgeEggAfter::
+	.string "Grandma says she warmed your EGG\nin the springs. She asks if it's\lhatched yet every time I see her.$"
+
+HoennSeek_Text_Hint_LineErrand2VerdanturfKirlia::
+	.string "A boy from VERDANTURF comes here\nto watch battles. He'd do anything\lto see a GARDEVOIR or a GALLADE.$"
+
+HoennSeek_Text_Hint_LineErrand2VerdanturfKirliaAfter::
+	.string "The VERDANTURF boy was here again.\nHe says he finally saw a\lGARDEVOIR, and he's training a\lRALTS now.$"
+
+HoennSeek_Text_Hint_LineErrand2FortreeDex400::
+	.string "The boy in the treehouse next to\nmine reads every POKéDEX he can.\lShow him yours when it's grown.$"
+
+HoennSeek_Text_Hint_LineErrand2FortreeDex400After::
+	.string "The POKéDEX boy next door says\nyours is the fullest he's ever\lseen. He won't stop talking\labout it.$"
+
+HoennSeek_Text_Hint_LineErrand2MossdeepBase12::
+	.string "My friend down the street judges\nSECRET BASES. He gives furniture\lto people with really fancy ones.$"
+
+HoennSeek_Text_Hint_LineErrand2MossdeepBase12After::
+	.string "My friend says your SECRET BASE is\nthe fanciest he's ever judged.\lHe's out of furniture to give!$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveScarves::
+	.string "A seamstress in LILYCOVE brings\nscarves here for contest winners.\lShe sews them to match a\lPOKéMON's RIBBON.$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveScarvesAfter::
+	.string "The seamstress came in with a new\nscarf. She says a TRAINER's RIBBON\lgave her the idea for it.$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveDeepSea::
+	.string "An old man in LILYCOVE donates sea\nfinds to the museum. He dreams of\lseeing a deep-sea POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveDeepSeaAfter::
+	.string "The old man brought a new sea find\nfor the museum. He says a TRAINER\lshowed him a real\ldeep-sea POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2PacifidlogSky::
+	.string "The little girl on the next raft\nwatches the sky for dragons all\lday. She's never seen one\lup close.$"
+
+HoennSeek_Text_Hint_LineErrand2PacifidlogSkyAfter::
+	.string "The little girl says a TRAINER\nshowed her a flying dragon up\lclose! She waves at the sky all\lday now.$"
+
+HoennSeek_Text_Hint_LineErrand2SootopolisDance::
+	.string "JUAN's fan practices her water\ndance by the GYM every week. She\ldances with visiting POKéMON too.\lI watch while I work.$"
+
+HoennSeek_Text_Hint_LineErrand2SootopolisDanceAfter::
+	.string "I saw JUAN's fan dancing with your\nPOKéMON by the GYM. Nearly fell\loff my ladder watching!$"
+
+HoennSeek_Text_Hint_LineErrand2Route119Wingull::
+	.string "The lady up the river on ROUTE 119\nraises WINGULL. She told me she'd\llove to meet a PELIPPER.$"
+
+HoennSeek_Text_Hint_LineErrand2Route119WingullAfter::
+	.string "The WINGULL lady from ROUTE 119\nwas here. She says a TRAINER\lhelped her flock, and she's never\lbeen happier.$"
+
+HoennSeek_Text_Hint_LineErrand2ElmLunch::
+	.string "PROF. ELM's wife packs him lunch\nevery day. I see him skip it when\lnobody carries it over to the lab.$"
+
+HoennSeek_Text_Hint_LineErrand2ElmLunchAfter::
+	.string "PROF. ELM's wife says someone's\nbeen taking him his lunch. He even\llooks healthier!$"
+
+HoennSeek_Text_Hint_LineErrand2PichuFan::
+	.string "The girl next to the lab came by\nasking if you had a PICHU. She's\lnever seen one up close.$"
+
+HoennSeek_Text_Hint_LineErrand2PichuFanAfter::
+	.string "The girl next door came by again.\nShe says you showed her a PICHU!\lShe hasn't stopped smiling.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveFishing::
+	.string "The old angler in town used to win\nthe fishing contest until a kid's\lTOTODILE beat him. He misses\lthe water.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveFishingAfter::
+	.string "The old angler's back at the pier!\nHe says a TRAINER's WATER POKéMON\lgot him fishing again.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveHotshot::
+	.string "The old man who shows people\naround town was a hotshot TRAINER\lonce. Grandpa says he still\lbattles CHAMPIONS.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveHotshotAfter::
+	.string "Grandpa says the old guide finally\nhad a real battle against a\lCHAMPION. He's been grinning\lall week.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodCoach::
+	.string "My neighbor PERCY keeps losing\nbattles. He's looking for a strong\lTRAINER to coach him for a\lfew days.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodCoachAfter::
+	.string "My neighbor PERCY won a battle\nyesterday! He says a TRAINER\lcoached him for three days.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodMiltank::
+	.string "A man in town shares MOOMOO MILK\nwith TRAINERS who beat WHITNEY. He\ltold me he likes a TRAINER who can\ltake a hit.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodMiltankAfter::
+	.string "The MOOMOO MILK man says you're\nhis favorite customer. He saves\lthe coldest bottle for you.$"
+
+HoennSeek_Text_Hint_LineErrand2BeastSuicune::
+	.string "The old man near the DANCE THEATER\nsays he saw the three beasts run\lfrom the BURNED TOWER. He'd love\lto see one again.$"
+
+HoennSeek_Text_Hint_LineErrand2BeastSuicuneAfter::
+	.string "The old man near the theater says\na TRAINER showed him all three\lbeasts. He told me the whole\lstory twice.$"
+
+HoennSeek_Text_Hint_LineErrand2TinBells::
+	.string "The old sage in the office by the\nTIN TOWER polishes the bells every\lweek. My dad says his back hurts\ltoo much now.$"
+
+HoennSeek_Text_Hint_LineErrand2TinBellsAfter::
+	.string "My dad says someone helps the old\nsage polish the TIN TOWER bells\lnow. They ring clearer than ever.$"
+
+HoennSeek_Text_Hint_LineErrand2Unown26::
+	.string "The calligraphy teacher here\ncopies UNOWN shapes. He told me\lhe's missing a lot of letters in\lhis book.$"
+
+HoennSeek_Text_Hint_LineErrand2Unown26After::
+	.string "The calligraphy teacher's book is\ncomplete! He says a TRAINER showed\lhim every UNOWN letter.$"
+
+HoennSeek_Text_Hint_LineErrand2BirdsAll::
+	.string "A girl with a flute is staying in\ntown. She asks every sailor about\lthe three legendary birds of\lher song.$"
+
+HoennSeek_Text_Hint_LineErrand2BirdsAllAfter::
+	.string "The flute girl played her song for\nus last night. She says a TRAINER\lshowed her all three birds.$"
+
+HoennSeek_Text_Hint_LineErrand2CaptainLapras::
+	.string "The old captain tells his LAPRAS\nstory to anyone who'll listen. His\lwife's never seen a\lLAPRAS herself.$"
+
+HoennSeek_Text_Hint_LineErrand2CaptainLaprasAfter::
+	.string "The captain's wife finally saw a\nLAPRAS! Now she tells the story\lbetter than he does.$"
+
+HoennSeek_Text_Hint_LineErrand2DragonHatched::
+	.string "Grandma from the clan says dragons\nyou hatch yourself are special.\lShe wants to meet one.$"
+
+HoennSeek_Text_Hint_LineErrand2DragonHatchedAfter::
+	.string "Grandma from the clan met a dragon\na TRAINER hatched. She says it\lreminded her of her first.$"
+
+HoennSeek_Text_Hint_LineErrand2BreederHatched::
+	.string "The breeder next to the DAY-CARE\non ROUTE 34 stops here on her way.\lShe loves seeing POKéMON hatched\lfrom EGGS.$"
+
+HoennSeek_Text_Hint_LineErrand2BreederHatchedAfter::
+	.string "The breeder from ROUTE 34 stopped\nby and showed us a TRAINER's\lhatched POKéMON. She was beaming.$"
+
+HoennSeek_Text_Hint_LineErrand3CherrygroveFishing::
+	.string "Grandpa used to win the fishing\ncontest here. Then a kid with a\lTOTODILE beat him and he\lstopped fishing.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 
