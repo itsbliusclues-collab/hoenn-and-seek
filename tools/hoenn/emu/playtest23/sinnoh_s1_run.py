@@ -66,8 +66,9 @@ def talk(st, face, name, presses=8, keys=None):
 def win(state, name):
     bm, ep = E.s("gBattleMons"), E.s("gEnemyParty")
     cmds = [f"loadstate {state}", "wait 700"] + [f"w16 {ep + 100 * i + 86:x} 0" for i in range(1, 6)]
+    cmds += [f"w16 {bm + 136 + 42:x} 1"]  # once: a foe knocked out and set back to 1 HP hangs the battle
     for _ in range(120):
-        cmds += [f"w16 {bm + 136 + 42:x} 1", f"w8 {bm + 37:x} 20", "press A 4", "wait 40"]
+        cmds += [f"w8 {bm + 37:x} 20", "press A 4", "wait 40"]
     cmds += [f"savestate {OUT}/{name}.ss", f"shot {OUT}/{name}.png"]
     E.run(cmds)
     return f"{OUT}/{name}.ss"
