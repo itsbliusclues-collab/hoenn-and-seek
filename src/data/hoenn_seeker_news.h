@@ -445,6 +445,10 @@ extern const u8 HoennSeek_Text_JournalVisitorRoarkRumor[];
 static const u8 sPlaces_VISITOR_ROARK[] = { MAPSEC_PEWTER_CITY };
 extern const u8 HoennSeek_Text_JournalVisitorLucianRumor[];
 static const u8 sPlaces_VISITOR_LUCIAN[] = { MAPSEC_SAFFRON_CITY };
+extern const u8 HoennSeek_Text_JournalVisitorVolknerRumor[];
+static const u8 sPlaces_VISITOR_VOLKNER[] = { MAPSEC_NEW_MAUVILLE };
+extern const u8 HoennSeek_Text_JournalVisitorCynthiaRumor[];
+static const u8 sPlaces_VISITOR_CYNTHIA[] = { MAPSEC_RUINS_OF_ALPH };
 static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalChikoritaMeadowRumor, sPlaces_CHIKORITA_MEADOW, 1, 0, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, NULL, 0, FALSE }, // CHIKORITA_MEADOW
     { HoennSeek_Text_JournalCyndaquilTowerRumor, sPlaces_CYNDAQUIL_TOWER, 2, 1, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, NULL, 0, FALSE }, // CYNDAQUIL_TOWER
@@ -578,6 +582,8 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalVisitorAaronRumor, sPlaces_VISITOR_AARON, 1, 212, FLAG_HOENN_HEARD_VISITOR_AARON, NULL, 0, FALSE }, // VISITOR_AARON
     { HoennSeek_Text_JournalVisitorRoarkRumor, sPlaces_VISITOR_ROARK, 1, 213, FLAG_HOENN_HEARD_VISITOR_ROARK, NULL, 0, FALSE }, // VISITOR_ROARK
     { HoennSeek_Text_JournalVisitorLucianRumor, sPlaces_VISITOR_LUCIAN, 1, 215, FLAG_HOENN_HEARD_VISITOR_LUCIAN, NULL, 0, FALSE }, // VISITOR_LUCIAN
+    { HoennSeek_Text_JournalVisitorVolknerRumor, sPlaces_VISITOR_VOLKNER, 1, 219, FLAG_HOENN_HEARD_VISITOR_VOLKNER, NULL, 0, FALSE }, // VISITOR_VOLKNER
+    { HoennSeek_Text_JournalVisitorCynthiaRumor, sPlaces_VISITOR_CYNTHIA, 1, 220, FLAG_HOENN_HEARD_VISITOR_CYNTHIA, NULL, 0, FALSE }, // VISITOR_CYNTHIA
 };
 
 static const struct NewsLeader sNewsLeaders[] = {

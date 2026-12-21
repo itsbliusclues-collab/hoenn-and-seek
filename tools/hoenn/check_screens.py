@@ -153,6 +153,15 @@ DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
 # Flag groups whose objects are never visible at the same time: (side A, side B).
 # Each must be a story fact, checked in the scripts that set the flags.
 EXCLUSIVE = [
+    # Sinnoh visitors S5: VIRIDIAN's CONTEST LOBBY BLACK BELT steps out while
+    # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
+    # clears the other).
+    ({"FLAG_HOENN_HIDE_VISITOR_FANTINA_WEEKEND"}, {"FLAG_HOENN_VISITOR_LOBBY_BLACK_BELT_AWAY"}),
+    # Sinnoh visitors S5: MAUVILLE's WALLY, his uncle and SCOTT are hidden for
+    # good by the post-Emerald new game (hoenn_new_game.inc) and nothing clears
+    # their flags, so they never share the town with FLINT.
+    ({"FLAG_HOENN_HIDE_VISITOR_FLINT"}, {"FLAG_HIDE_MAUVILLE_CITY_WALLY", "FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE",
+                                          "FLAG_HIDE_MAUVILLE_CITY_SCOTT"}),
     # Region plan part 6 (GREEN): she waits on ROUTE 25's cape only while K30's
     # weekend tag party there is hidden (HoennUpdateGreen runs after the K30 update).
     ({"FLAG_HOENN_HIDE_GREEN_CAPE"}, {"FLAG_HOENN_HIDE_TAG_CAPE"}),

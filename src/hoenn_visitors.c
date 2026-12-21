@@ -28,6 +28,17 @@
 // Scripts and every line are in data/scripts/hoenn_visitors.inc. The person runs
 // HoennSeek_EventScript_Visitor<Name> (sets VAR_0x8004, then the shared talk
 // script); the Pokémon runs HoennSeek_EventScript_VisitorMon.
+//
+// Part S5 starts the arcs. FLINT and VOLKNER, SUNYSHORE's old friends, came
+// to HOENN after WALLACE, on weekday evenings and nights. FLINT waits outside
+// MAUVILLE's GAME CORNER; VOLKNER, bored as ever, tinkers with NEW MAUVILLE's
+// generator (not while TEAM ELECTRIKE's pack is in it: story H39). Once you've
+// beaten both, FLINT drags VOLKNER into a tag battle with him in NEW MAUVILLE
+// ("the duo": two trainer slots of their own, a first-win gift of an
+// ELECTIRIZER and a MAGMARIZER). On weekends VOLKNER visits KANTO's POWER
+// PLANT and FANTINA VIRIDIAN's CONTEST LOBBY (Aidan: weekend spots only for
+// the fan favorites), once you've met them; each has a second object with a
+// hide flag of its own there.
 
 #include "global.h"
 #include "event_data.h"
@@ -45,6 +56,7 @@
 #include "constants/rtc.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_3.h"
+#include "constants/maps.h"
 
 #define DAY(d)   (1 << HOENN_##d)
 #define TIMES(t) (1 << TIME_##t)
@@ -88,6 +100,34 @@ VISITOR_TEXT_DECLS(Gardenia)
 VISITOR_TEXT_DECLS(Lucian)
 VISITOR_TEXT_DECLS(Byron)
 VISITOR_TEXT_DECLS(Bertha)
+VISITOR_TEXT_DECLS(Flint)
+VISITOR_TEXT_DECLS(Volkner)
+VISITOR_TEXT_DECLS(Cynthia)
+
+// CYNTHIA's RUINS OF ALPH lab lines, and SKY PILLAR's before all three titles.
+extern const u8 HoennSeek_Text_VisitorCynthiaAlphFirst[];
+extern const u8 HoennSeek_Text_VisitorCynthiaAlphAgain[];
+extern const u8 HoennSeek_Text_VisitorCynthiaAlphPillar[];
+extern const u8 HoennSeek_Text_VisitorCynthiaPillarWait[];
+
+// The duo's own lines, said by VOLKNER while FLINT stands beside him.
+extern const u8 HoennSeek_Text_VisitorDuoChallenge[];
+extern const u8 HoennSeek_Text_VisitorDuoRematch[];
+extern const u8 HoennSeek_Text_VisitorDuoDone[];
+extern const u8 HoennSeek_Text_VisitorDuoNo[];
+
+// VOLKNER's and FANTINA's weekend spots have their own small talk (their
+// weekday lines are about MAUVILLE's generator and ECRUTEAK's dancers).
+extern const u8 HoennSeek_Text_VisitorVolknerWeekendAgain[];
+extern const u8 HoennSeek_Text_VisitorVolknerWeekendDone[];
+extern const u8 HoennSeek_Text_VisitorVolknerWeekendNo[];
+extern const u8 HoennSeek_Text_VisitorFantinaWeekendAgain[];
+extern const u8 HoennSeek_Text_VisitorFantinaWeekendDone[];
+extern const u8 HoennSeek_Text_VisitorFantinaWeekendNo[];
+
+// The duo's trainer slots (data/hoenn/trainer_parties.party: 3 each).
+#define DUO_VOLKNER TRAINER_LYDIA_2
+#define DUO_FLINT   TRAINER_LYDIA_3
 
 #define JOHTO_TITLE FLAG_SYS_GAME_CLEAR
 #define KANTO_TITLE FLAG_IS_KANTO_CHAMPION
@@ -179,6 +219,35 @@ static const struct HoennVisitor sVisitors[HOENN_VISITOR_COUNT] =
         .gate = HOENN_TITLE,
         .texts = VISITOR_TEXTS(Bertha),
     },
+    // FLINT, SINNOH's fiery ELITE FOUR, came for MAUVILLE's GAME CORNER and to
+    // drag VOLKNER out of his slump, as in the games and the anime.
+    [HOENN_VISITOR_FLINT] = {
+        .trainerId = TRAINER_KATELYN_4, .rewardItem = ITEM_LIFE_ORB,
+        .days = DAY(MONDAY) | DAY(TUESDAY) | DAY(WEDNESDAY) | DAY(THURSDAY) | DAY(FRIDAY),
+        .times = TIMES(EVENING) | TIMES(NIGHT),
+        .gate = HOENN_TITLE,
+        .texts = VISITOR_TEXTS(Flint),
+    },
+    // VOLKNER, SUNYSHORE's bored GYM LEADER, tinkers with NEW MAUVILLE's
+    // generator. Weekends: KANTO's POWER PLANT (UpdateWeekendSpots).
+    [HOENN_VISITOR_VOLKNER] = {
+        .trainerId = TRAINER_KATELYN_5, .rewardItem = ITEM_CHOICE_SPECS,
+        .days = DAY(MONDAY) | DAY(TUESDAY) | DAY(WEDNESDAY) | DAY(THURSDAY) | DAY(FRIDAY),
+        .times = TIMES(EVENING) | TIMES(NIGHT),
+        .gate = HOENN_TITLE,
+        .texts = VISITOR_TEXTS(Volkner),
+    },
+    // CYNTHIA, SINNOH's CHAMPION and an archaeologist at heart: weekdays she
+    // studies the UNOWN at the RUINS OF ALPH lab (this row's days, talk only).
+    // Her SKY PILLAR weekends and her battle are in UpdateCynthia; the row's
+    // texts are SKY PILLAR's, the lab's come from CynthiaText.
+    [HOENN_VISITOR_CYNTHIA] = {
+        .trainerId = TRAINER_LYDIA_4, .rewardItem = ITEM_SHINY_STONE,
+        .days = DAY(MONDAY) | DAY(TUESDAY) | DAY(WEDNESDAY) | DAY(THURSDAY) | DAY(FRIDAY),
+        .times = TIMES(MORNING) | TIMES(DAY),
+        .gate = HOENN_TITLE,
+        .texts = VISITOR_TEXTS(Cynthia),
+    },
 };
 
 STATIC_ASSERT(HOENN_VISITOR_COUNT <= HOENN_VISITOR_MAX, HoennVisitorCount);
@@ -195,24 +264,155 @@ static bool32 VisitorOutNow(const struct HoennVisitor *v)
     return (v->days & (1 << weekday)) && (v->times & (1 << time));
 }
 
+static void SetHidden(u32 flag, bool32 hidden)
+{
+    if (hidden)
+        FlagSet(flag);
+    else
+        FlagClear(flag);
+}
+
+static bool32 IsWeekend(u32 time)
+{
+    u32 weekday = (time == TIME_NIGHT) ? HoennNightWeekday() : GetDayOfWeek();
+    return weekday == HOENN_SATURDAY || weekday == HOENN_SUNDAY;
+}
+
+// Both beaten once: FLINT stands beside VOLKNER in NEW MAUVILLE.
+static bool32 DuoFormed(void)
+{
+    return FlagGet(FLAG_HOENN_BEAT_VISITOR_FLINT) && FlagGet(FLAG_HOENN_BEAT_VISITOR_VOLKNER);
+}
+
+static bool32 OnMap(u32 group, u32 num);
+
+static bool32 OnSkyPillar(void)
+{
+    return OnMap(MAP_GROUP(MAP_SKY_PILLAR_OUTSIDE), MAP_NUM(MAP_SKY_PILLAR_OUTSIDE));
+}
+
+// CYNTHIA only battles holding all three titles: she's SINNOH's CHAMPION and
+// wants to meet the one who beat JOHTO's, KANTO's and HOENN's LEAGUES.
+static bool32 HasAllTitles(void)
+{
+    return FlagGet(JOHTO_TITLE) && FlagGet(KANTO_TITLE) && FlagGet(HOENN_TITLE);
+}
+
+// CYNTHIA's other two places. SKY PILLAR on weekend mornings and days, once
+// WALLACE is beaten (HOENN's legends are what she came for). SINJOH's lab only
+// for the last plate (VAR_SINJOH_STORYLINE 7), beside STEVEN, and only if
+// you've met her (a stranger in his scene would make no sense).
+static void UpdateCynthia(u32 time)
+{
+    bool32 sinjoh = VarGet(VAR_SINJOH_STORYLINE) == 7
+                 && FlagGet(FLAG_HOENN_MET_VISITOR_CYNTHIA);
+
+    SetHidden(FLAG_HOENN_HIDE_VISITOR_CYNTHIA_SINJOH, !sinjoh);
+    SetHidden(FLAG_HOENN_HIDE_VISITOR_CYNTHIA_PILLAR,
+              !(IsWeekend(time) && (time == TIME_MORNING || time == TIME_DAY)
+                && FlagGet(HOENN_TITLE) && !sinjoh));
+    if (sinjoh)
+        FlagSet(FLAG_HOENN_HIDE_VISITOR_CYNTHIA);
+}
+
 // On every map load (from HoennUpdateStories): who is out today.
 void HoennUpdateVisitors(void)
 {
-    u32 i;
+    u32 i, time = GetTimeOfDay();
+    bool32 volknerOut, fantinaOut;
 
     for (i = 0; i < HOENN_VISITOR_COUNT; i++)
+        SetHidden(HOENN_VISITOR_HIDE_FLAGS + i, !VisitorOutNow(&sVisitors[i]));
+
+    // VOLKNER keeps out of the generator room while the ELECTRIKE pack is in
+    // it (story H39: WATTSON asked you to drive it out).
+    volknerOut = !FlagGet(FLAG_HOENN_HIDE_VISITOR_VOLKNER)
+              && !(FlagGet(FLAG_HOENN_LIGHTS_TOLD) && !FlagGet(FLAG_HOENN_LIGHTS_BEAT));
+    SetHidden(FLAG_HOENN_HIDE_VISITOR_VOLKNER, !volknerOut);
+    // The duo: FLINT is with VOLKNER, not at the GAME CORNER.
+    SetHidden(FLAG_HOENN_HIDE_VISITOR_FLINT_DUO, !(volknerOut && DuoFormed()));
+    if (volknerOut && DuoFormed())
+        FlagSet(FLAG_HOENN_HIDE_VISITOR_FLINT);
+
+    // Weekend spots, once you've met them there on a weekday.
+    SetHidden(FLAG_HOENN_HIDE_VISITOR_VOLKNER_WEEKEND,
+              !(IsWeekend(time) && time != TIME_NIGHT && FlagGet(FLAG_HOENN_MET_VISITOR_VOLKNER)));
+    fantinaOut = IsWeekend(time) && (time == TIME_DAY || time == TIME_EVENING)
+              && FlagGet(FLAG_HOENN_MET_VISITOR_FANTINA);
+    SetHidden(FLAG_HOENN_HIDE_VISITOR_FANTINA_WEEKEND, !fantinaOut);
+    // The CONTEST LOBBY has no sprite palette to spare, so its BLACK BELT is
+    // out (training, he says nothing about it) while she's there.
+    SetHidden(FLAG_HOENN_VISITOR_LOBBY_BLACK_BELT_AWAY, fantinaOut);
+
+    UpdateCynthia(time);
+}
+
+// specialvar VAR_RESULT, HoennVisitorDuoReady: TRUE when talking to VOLKNER
+// in NEW MAUVILLE with FLINT beside him (the duo's lines and tag battle).
+
+static bool32 DuoHere(void)
+{
+    return DuoFormed() && OnMap(MAP_GROUP(MAP_NEW_MAUVILLE_INSIDE), MAP_NUM(MAP_NEW_MAUVILLE_INSIDE));
+}
+
+u16 HoennVisitorDuoReady(void)
+{
+    return DuoHere();
+}
+
+static bool32 OnMap(u32 group, u32 num)
+{
+    return gSaveBlock1Ptr->location.mapGroup == group && gSaveBlock1Ptr->location.mapNum == num;
+}
+
+// The weekend line of visitor i for text `which`, or NULL.
+static const u8 *WeekendText(u32 i, u32 which)
+{
+    if (i == HOENN_VISITOR_VOLKNER
+     && OnMap(MAP_GROUP(MAP_ROUTE10_POWER_PLANT_BACK_ROOM_HNS), MAP_NUM(MAP_ROUTE10_POWER_PLANT_BACK_ROOM_HNS)))
     {
-        if (VisitorOutNow(&sVisitors[i]))
-            FlagClear(HOENN_VISITOR_HIDE_FLAGS + i);
-        else
-            FlagSet(HOENN_VISITOR_HIDE_FLAGS + i);
+        switch (which)
+        {
+        case HOENN_VISITOR_TEXT_AGAIN: return HoennSeek_Text_VisitorVolknerWeekendAgain;
+        case HOENN_VISITOR_TEXT_DONE:  return HoennSeek_Text_VisitorVolknerWeekendDone;
+        case HOENN_VISITOR_TEXT_NO:    return HoennSeek_Text_VisitorVolknerWeekendNo;
+        }
     }
+    if (i == HOENN_VISITOR_FANTINA
+     && OnMap(MAP_GROUP(MAP_LILYCOVE_CITY_CONTEST_LOBBY_HNS), MAP_NUM(MAP_LILYCOVE_CITY_CONTEST_LOBBY_HNS)))
+    {
+        switch (which)
+        {
+        case HOENN_VISITOR_TEXT_AGAIN: return HoennSeek_Text_VisitorFantinaWeekendAgain;
+        case HOENN_VISITOR_TEXT_DONE:  return HoennSeek_Text_VisitorFantinaWeekendDone;
+        case HOENN_VISITOR_TEXT_NO:    return HoennSeek_Text_VisitorFantinaWeekendNo;
+        }
+    }
+    return NULL;
+}
+
+// CYNTHIA's lab lines (the row's texts are SKY PILLAR's), or NULL.
+static const u8 *CynthiaText(u32 which)
+{
+    if (OnSkyPillar())
+    {
+        if (which == HOENN_VISITOR_TEXT_AGAIN && !HasAllTitles())
+            return HoennSeek_Text_VisitorCynthiaPillarWait;
+        return NULL;
+    }
+    if (which == HOENN_VISITOR_TEXT_FIRST)
+        return HoennSeek_Text_VisitorCynthiaAlphFirst;
+    if (FlagGet(HOENN_TITLE))
+        return HoennSeek_Text_VisitorCynthiaAlphPillar;
+    return HoennSeek_Text_VisitorCynthiaAlphAgain;
 }
 
 static s32 VisitorOfTrainer(u32 trainerId)
 {
     u32 i;
 
+    if (trainerId == DUO_VOLKNER || trainerId == DUO_FLINT)
+        return HOENN_VISITOR_VOLKNER;
     for (i = 0; i < HOENN_VISITOR_COUNT; i++)
         if (sVisitors[i].trainerId == trainerId)
             return i;
@@ -225,6 +425,8 @@ bool32 HoennIsVisitorTrainer(const struct Trainer *trainer)
 {
     u32 i;
 
+    if (GetTrainerStructFromId(DUO_VOLKNER) == trainer || GetTrainerStructFromId(DUO_FLINT) == trainer)
+        return TRUE;
     for (i = 0; i < HOENN_VISITOR_COUNT; i++)
         if (GetTrainerStructFromId(sVisitors[i].trainerId) == trainer)
             return TRUE;
@@ -243,12 +445,36 @@ u16 HoennVisitorTalkState(void)
 {
     u32 i = ScriptVisitor();
 
+    if (i == HOENN_VISITOR_CYNTHIA)
+    {
+        // Talk only at the lab; SKY PILLAR has its own introduction.
+        if (!OnSkyPillar())
+        {
+            if (!FlagGet(HOENN_VISITOR_MET_FLAGS + i))
+            {
+                FlagSet(HOENN_VISITOR_MET_FLAGS + i);
+                return HOENN_VISITOR_TALK_FIRST;
+            }
+            return HOENN_VISITOR_TALK_AGAIN;
+        }
+        FlagSet(HOENN_VISITOR_MET_FLAGS + i);
+        if (!FlagGet(FLAG_HOENN_VISITOR_CYNTHIA_PILLAR_MET))
+        {
+            FlagSet(FLAG_HOENN_VISITOR_CYNTHIA_PILLAR_MET);
+            return HOENN_VISITOR_TALK_FIRST;
+        }
+        if (!HasAllTitles())
+            return HOENN_VISITOR_TALK_AGAIN;
+    }
     if (!FlagGet(HOENN_VISITOR_MET_FLAGS + i))
     {
         FlagSet(HOENN_VISITOR_MET_FLAGS + i);
         return HOENN_VISITOR_TALK_FIRST;
     }
     if (!FlagGet(sVisitors[i].gate))
+        return HOENN_VISITOR_TALK_AGAIN;
+    // VOLKNER only battles once you've beaten FLINT (the plan's order).
+    if (i == HOENN_VISITOR_VOLKNER && !FlagGet(FLAG_HOENN_BEAT_VISITOR_FLINT))
         return HOENN_VISITOR_TALK_AGAIN;
     if (!FlagGet(HOENN_VISITOR_WEEKLY_FLAGS + i))
         return HOENN_VISITOR_TALK_CHALLENGE;
@@ -269,6 +495,27 @@ void HoennSeek_VisitorText(struct ScriptContext *ctx)
 
     if (which >= HOENN_VISITOR_TEXT_COUNT)
         which = HOENN_VISITOR_TEXT_AGAIN;
+    if (ScriptVisitor() == HOENN_VISITOR_VOLKNER && DuoHere())
+    {
+        // The duo's first win has its own scene (VisitorDuoFirstWin).
+        switch (which)
+        {
+        case HOENN_VISITOR_TEXT_CHALLENGE: ctx->data[0] = (uintptr_t)HoennSeek_Text_VisitorDuoChallenge; return;
+        case HOENN_VISITOR_TEXT_REMATCH:   ctx->data[0] = (uintptr_t)HoennSeek_Text_VisitorDuoRematch;   return;
+        case HOENN_VISITOR_TEXT_DONE:      ctx->data[0] = (uintptr_t)HoennSeek_Text_VisitorDuoDone;      return;
+        case HOENN_VISITOR_TEXT_NO:        ctx->data[0] = (uintptr_t)HoennSeek_Text_VisitorDuoNo;        return;
+        }
+    }
+    if (ScriptVisitor() == HOENN_VISITOR_CYNTHIA && CynthiaText(which) != NULL)
+    {
+        ctx->data[0] = (uintptr_t)CynthiaText(which);
+        return;
+    }
+    if (WeekendText(ScriptVisitor(), which) != NULL)
+    {
+        ctx->data[0] = (uintptr_t)WeekendText(ScriptVisitor(), which);
+        return;
+    }
     ctx->data[0] = (uintptr_t)sVisitors[ScriptVisitor()].texts[which];
 }
 
@@ -283,6 +530,15 @@ u16 HoennVisitorBattleEnded(void)
     if (i < 0 || gBattleOutcome != B_OUTCOME_WON)
         return 0;
     gSpecialVar_0x8004 = i;
+    if (TRAINER_BATTLE_PARAM.opponentA == DUO_VOLKNER)
+    {
+        // The tag battle counts as both of their battles this week.
+        if (FlagGet(HOENN_VISITOR_WEEKLY_FLAGS + i))
+            FlagSet(HOENN_VISITOR_DAILY_FLAGS + i);
+        FlagSet(HOENN_VISITOR_WEEKLY_FLAGS + HOENN_VISITOR_FLINT);
+        FlagSet(HOENN_VISITOR_WEEKLY_FLAGS + i);
+        return FlagGet(FLAG_HOENN_VISITOR_DUO_WON) ? 1 : 2;
+    }
     gSpecialVar_0x8005 = sVisitors[i].rewardItem;
     if (FlagGet(HOENN_VISITOR_WEEKLY_FLAGS + i))
         FlagSet(HOENN_VISITOR_DAILY_FLAGS + i); // the VS. SEEKER's battle

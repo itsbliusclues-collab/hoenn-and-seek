@@ -1719,6 +1719,14 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Sinnoh visitors, S2–S4 (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
 - [ ] Meet KANTO's three (ROARK at the PEWTER MUSEUM SAT/SUN, GARDENIA on CELADON's west street MON/WED/FRI, LUCIAN on SAFFRON's south street TUE/THU/SUN evenings) and HOENN's two (BYRON in RUSTBORO MON/TUE/THU, BERTHA in LAVARIDGE WED/FRI/SAT). Do they feel like themselves?
 - [ ] KANTO's battle only after the KANTO title, HOENN's only after WALLACE. Teams the right strength?
-- [ ] Each local leader's mention line comes once after you've met their visitor (CHUCK, MORTY, PRYCE, BUGSY, BROCK, ERIKA, SABRINA, ROXANNE, FLANNERY).
+- [ ] Each local leader's mention line comes once, as a hint, before you've met their visitor (CHUCK, MORTY, PRYCE, BUGSY, BROCK, ERIKA, SABRINA, ROXANNE, FLANNERY).
 - [ ] The ten journal rows: heard from the Pokémon Center hint lines, found on meeting, on TODAY on their days.
 - [ ] With the VS. SEEKER, a visitor beaten this week battles once more each day.
+
+## Sinnoh visitors, S5–S6 (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
+- [ ] After WALLACE, weekday evenings: FLINT by MAUVILLE's GAME CORNER and VOLKNER in NEW MAUVILLE's generator room. Reach VOLKNER through NEW MAUVILLE's barrier puzzle (the reach check can't see past it) and check nobody blocks the way.
+- [ ] VOLKNER only battles after FLINT; once both are beaten, FLINT joins him for a tag battle (ELECTIRIZER + MAGMARIZER on the first win). Does it feel like them?
+- [ ] WATTSON's VOLKNER hint shows once before you meet VOLKNER, then never again.
+- [ ] Weekends: VOLKNER in the POWER PLANT back room, FANTINA in VIRIDIAN's CONTEST LOBBY (once met).
+- [ ] CYNTHIA: weekdays at the RUINS OF ALPH lab (talk only), weekends after WALLACE at SKY PILLAR's door, battling only with all three titles. Her team at your level?
+- [ ] SINJOH's last-plate scene with STEVEN after meeting CYNTHIA: her one line reads well after his (the emulator test only checked she's there).

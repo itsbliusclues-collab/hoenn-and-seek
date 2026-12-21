@@ -2719,7 +2719,7 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Shadow Ball
-- Hidden Power
+- Signal Beam
 - Volt Switch
 
 Gardevoir @ Leftovers
@@ -6109,3 +6109,269 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Stealth Rock
 - Yawn
 
+
+=== TRAINER_KATELYN_4 ===
+Name: FLINT
+Class: Elite Four Hns
+Pic: Firebreather Hns
+Gender: Male
+Music: Hg Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Rapidash @ Choice Band
+Level: 69
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Wild Charge
+- Megahorn
+- Drill Run
+
+Drifblim @ Sitrus Berry
+Level: 69
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Thunderbolt
+- Hypnosis
+
+Steelix @ Leftovers
+Level: 70
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Tail
+- Earthquake
+- Fire Fang
+- Stealth Rock
+
+Lopunny @ Sitrus Berry
+Level: 70
+Ability: Limber
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- High Jump Kick
+- Ice Punch
+- Fire Punch
+
+Flareon @ Toxic Orb
+Level: 71
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Facade
+- Superpower
+- Quick Attack
+
+Infernape @ Life Orb
+Level: 72
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Mach Punch
+- Thunder Punch
+
+=== TRAINER_KATELYN_5 ===
+Name: VOLKNER
+Class: Leader Hns
+Pic: Guitarist
+Gender: Male
+Music: Rg Gym Leader
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Raichu @ Focus Sash
+Level: 69
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Focus Blast
+- Grass Knot
+- Nasty Plot
+
+Ambipom @ Silk Scarf
+Level: 69
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Double Hit
+- U-turn
+- Low Kick
+
+Octillery @ Expert Belt
+Level: 70
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Fire Blast
+- Charge Beam
+
+Jolteon @ Magnet
+Level: 70
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Signal Beam
+- Thunder Wave
+
+Electivire @ Expert Belt
+Level: 71
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+Luxray @ Choice Specs
+Level: 72
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Superpower
+
+=== TRAINER_LYDIA_4 ===
+Name: CYNTHIA
+Class: Champion Hns
+Pic: Cooltrainer F
+Gender: Female
+Music: Hg Champion
+Items: Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Spiritomb @ Leftovers
+Level: 86
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dark Pulse
+- Psychic
+- Will-O-Wisp
+
+Roserade @ Life Orb
+Level: 86
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Togekiss @ Choice Scarf
+Level: 87
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Aura Sphere
+- Shadow Ball
+- Water Pulse
+
+Lucario @ Expert Belt
+Level: 87
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Dragon Pulse
+- Flash Cannon
+- Extreme Speed
+
+Milotic @ Leftovers
+Level: 88
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Recover
+
+Garchomp @ Yache Berry
+Level: 90
+Ability: Rough Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Rush
+- Earthquake
+- Giga Impact
+- Swords Dance
+
+=== TRAINER_LYDIA_2 ===
+Name: VOLKNER
+Class: Leader Hns
+Pic: Guitarist
+Gender: Male
+Music: Hg Elite Four
+Items: Full Restore / Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Jolteon @ Magnet
+Level: 70
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Thunder Wave
+- Protect
+
+Electivire @ Expert Belt
+Level: 70
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Protect
+
+Luxray @ Sitrus Berry
+Level: 71
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Protect
+
+=== TRAINER_LYDIA_3 ===
+Name: FLINT
+Class: Elite Four Hns
+Pic: Firebreather Hns
+Gender: Male
+Music: Hg Elite Four
+Items: Full Restore / Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Drifblim @ Sitrus Berry
+Level: 70
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Tailwind
+- Protect
+
+Magmortar @ Life Orb
+Level: 70
+Ability: Flame Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Thunderbolt
+- Focus Blast
+- Protect
+
+Infernape @ Life Orb
+Level: 71
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Mach Punch
+- Fake Out

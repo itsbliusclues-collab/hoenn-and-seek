@@ -327,6 +327,9 @@ extern const u8 HoennSeek_Text_Hint_LineStoryVisitorGardenia[];
 extern const u8 HoennSeek_Text_Hint_LineStoryVisitorLucian[];
 extern const u8 HoennSeek_Text_Hint_LineStoryVisitorByron[];
 extern const u8 HoennSeek_Text_Hint_LineStoryVisitorBertha[];
+extern const u8 HoennSeek_Text_Hint_LineStoryVisitorFlint[];
+extern const u8 HoennSeek_Text_Hint_LineStoryVisitorCynthia[];
+extern const u8 HoennSeek_Text_Hint_LineStoryVisitorVolkner[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowShiny[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowPikachu[];
 extern const u8 HoennSeek_Text_Hint_ReactFollowEevee[];
@@ -714,6 +717,9 @@ static const struct HoennHintLine sHintLines[] = {
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_MET_VISITOR_LUCIAN, 0}}, 1, HoennSeek_Text_Hint_LineStoryVisitorLucian, HINT_STORY, 0 }, // STORY_VISITOR_LUCIAN
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_MET_VISITOR_BYRON, 0}}, 1, HoennSeek_Text_Hint_LineStoryVisitorByron, HINT_STORY, 0 }, // STORY_VISITOR_BYRON
     { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_MET_VISITOR_BERTHA, 0}}, 1, HoennSeek_Text_Hint_LineStoryVisitorBertha, HINT_STORY, 0 }, // STORY_VISITOR_BERTHA
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_MET_VISITOR_FLINT, 0}}, 1, HoennSeek_Text_Hint_LineStoryVisitorFlint, HINT_STORY, 0 }, // STORY_VISITOR_FLINT
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_MET_VISITOR_CYNTHIA, 0}}, 1, HoennSeek_Text_Hint_LineStoryVisitorCynthia, HINT_STORY, 0 }, // STORY_VISITOR_CYNTHIA
+    { (const struct HoennHintCond[]){{HINT_IF_NOT_FLAG, FLAG_HOENN_MET_VISITOR_VOLKNER, 0}}, 1, HoennSeek_Text_Hint_LineStoryVisitorVolkner, HINT_STORY, 0 }, // STORY_VISITOR_VOLKNER
     { NULL, 0, NULL, HINT_FORECAST, 0 }, // FORECAST
 };
 
@@ -740,7 +746,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){48, 50, 61, 66, 114, 253}, 6, FALSE, FALSE }, // FortreeCity_PokemonCenter_1F
     { (const u16[]){50, 20, 63, 144, 194, 196, 256}, 7, FALSE, FALSE }, // LilycoveCity_PokemonCenter_1F
     { (const u16[]){47, 14, 8, 64, 141, 255}, 6, FALSE, FALSE }, // MossdeepCity_PokemonCenter_1F
-    { (const u16[]){277}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
+    { (const u16[]){280}, 1, TRUE, FALSE }, // Route119_WeatherInstitute_1F
     { (const u16[]){15, 16, 17}, 3, FALSE, FALSE }, // CianwoodCity_hns
     { (const u16[]){15, 16, 17, 196}, 4, FALSE, FALSE }, // OlivineCity_hns
     { (const u16[]){18, 85, 233, 234}, 4, FALSE, FALSE }, // DewfordTown
@@ -773,9 +779,9 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){139, 140, 142, 254}, 4, FALSE, FALSE }, // MossdeepCity
     { (const u16[]){145, 149, 148, 146}, 4, FALSE, FALSE }, // ShoalCave_LowTideEntranceRoom
     { (const u16[]){168, 147, 204, 260}, 4, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
-    { (const u16[]){170, 171, 169, 6}, 4, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
+    { (const u16[]){278, 170, 171, 169, 6}, 5, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
     { (const u16[]){154}, 1, FALSE, FALSE }, // BlackthornCity_Mart_hns
-    { (const u16[]){277, 155}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
+    { (const u16[]){280, 155}, 2, FALSE, FALSE }, // Route10_PowerPlantEntrance_hns
     { (const u16[]){156, 94}, 2, FALSE, FALSE }, // Route113_GlassWorkshop
     { (const u16[]){157, 219, 220}, 3, FALSE, FALSE }, // LavenderTown_hns
     { (const u16[]){158}, 1, FALSE, FALSE }, // VioletCity_hns
@@ -819,7 +825,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){232}, 1, FALSE, TRUE }, // PetalburgCity
     { (const u16[]){265, 275}, 2, FALSE, TRUE }, // RustboroCity
     { (const u16[]){0}, 0, FALSE, TRUE }, // SlateportCity
-    { (const u16[]){0}, 0, FALSE, TRUE }, // MauvilleCity
+    { (const u16[]){277, 279}, 2, FALSE, TRUE }, // MauvilleCity
     { (const u16[]){257, 258}, 2, FALSE, TRUE }, // LilycoveCity
     { (const u16[]){0}, 0, FALSE, TRUE }, // MossdeepCity
     { (const u16[]){0}, 0, FALSE, TRUE }, // FortreeCity

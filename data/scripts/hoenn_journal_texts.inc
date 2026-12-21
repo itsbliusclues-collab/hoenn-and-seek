@@ -3961,3 +3961,48 @@ HoennSeek_Text_JournalVisitorBerthaFoundText::
 HoennSeek_Text_JournalVisitorBerthaWhen::
 	.string "By day or in the evening.$"
 
+HoennSeek_Text_JournalVisitorFlintHint::
+	.string "Bonfire hair?$"
+
+HoennSeek_Text_JournalVisitorFlintTitle::
+	.string "SINNOH's FLINT$"
+
+HoennSeek_Text_JournalVisitorFlintRumor::
+	.string "A man with hair like a bonfire\npaces by the GAME CORNER on\lweekday evenings. FLINT of\lSINNOH's ELITE FOUR! He says he's\llooking for a hot battle.$"
+
+HoennSeek_Text_JournalVisitorFlintFoundText::
+	.string "FLINT of SINNOH's ELITE FOUR waits\nby MAUVILLE's GAME CORNER on\lweekday evenings. He dragged his\lfriend VOLKNER here.$"
+
+HoennSeek_Text_JournalVisitorFlintWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorVolknerHint::
+	.string "A generator fixer?$"
+
+HoennSeek_Text_JournalVisitorVolknerTitle::
+	.string "SINNOH's VOLKNER$"
+
+HoennSeek_Text_JournalVisitorVolknerRumor::
+	.string "Somebody from SINNOH is tinkering\nwith NEW MAUVILLE's generator in\lthe evenings. VOLKNER, a GYM\lLEADER. They say he only battles\lonce FLINT says you're worth it.$"
+
+HoennSeek_Text_JournalVisitorVolknerFoundText::
+	.string "VOLKNER, SUNYSHORE's GYM LEADER,\nrewires NEW MAUVILLE on weekday\levenings. On weekends he visits\lKANTO's POWER PLANT.$"
+
+HoennSeek_Text_JournalVisitorVolknerWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorCynthiaHint::
+	.string "A blonde scholar?$"
+
+HoennSeek_Text_JournalVisitorCynthiaTitle::
+	.string "SINNOH's CYNTHIA$"
+
+HoennSeek_Text_JournalVisitorCynthiaRumor::
+	.string "A blonde woman in black spends\nweekday mornings in the RUINS OF\lALPH lab, sketching UNOWN. They\lsay she's SINNOH's CHAMPION.$"
+
+HoennSeek_Text_JournalVisitorCynthiaFoundText::
+	.string "CYNTHIA, SINNOH's CHAMPION,\nstudies the UNOWN at the RUINS OF\lALPH lab on weekday mornings and\ldays. Once you beat WALLACE she\lspends weekends at SKY PILLAR, and\lbattles trainers with all\lthree titles.$"
+
+HoennSeek_Text_JournalVisitorCynthiaWhen::
+	.string "In the morning or by day.$"
+

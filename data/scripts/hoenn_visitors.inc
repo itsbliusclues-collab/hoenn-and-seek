@@ -63,6 +63,27 @@ HoennSeek_EventScript_VisitorBertha::
 	setvar VAR_0x8004, HOENN_VISITOR_BERTHA
 	goto HoennSeek_EventScript_VisitorTalk
 
+@ Part S5. VOLKNER's and FANTINA's weekend objects run their own entries too.
+HoennSeek_EventScript_VisitorFlint::
+	setvar VAR_0x8004, HOENN_VISITOR_FLINT
+	goto HoennSeek_EventScript_VisitorTalk
+
+HoennSeek_EventScript_VisitorVolkner::
+	setvar VAR_0x8004, HOENN_VISITOR_VOLKNER
+	goto HoennSeek_EventScript_VisitorTalk
+
+@ CYNTHIA: weekdays (mornings and days) in the RUINS OF ALPH lab, weekends
+@ at SKY PILLAR once you've beaten WALLACE; her battle is SKY PILLAR's and
+@ wants all three titles (src/hoenn_visitors.c, UpdateCynthia/CynthiaText).
+HoennSeek_EventScript_VisitorCynthia::
+	setvar VAR_0x8004, HOENN_VISITOR_CYNTHIA
+	goto HoennSeek_EventScript_VisitorTalk
+
+@ FLINT beside VOLKNER in NEW MAUVILLE: the duo talk is VOLKNER's.
+HoennSeek_EventScript_VisitorFlintDuo::
+	setvar VAR_0x8004, HOENN_VISITOR_VOLKNER
+	goto HoennSeek_EventScript_VisitorTalk
+
 @ Their partner Pokémon: the same as a trainer follower's talk, under its own
 @ label (gen_hoenn_followers.py removes every object running that one).
 HoennSeek_EventScript_VisitorMon::
@@ -126,6 +147,9 @@ HoennSeek_EventScript_VisitorChallenge::
 	case HOENN_VISITOR_LUCIAN, HoennSeek_EventScript_VisitorBattleLucian
 	case HOENN_VISITOR_BYRON, HoennSeek_EventScript_VisitorBattleByron
 	case HOENN_VISITOR_BERTHA, HoennSeek_EventScript_VisitorBattleBertha
+	case HOENN_VISITOR_FLINT, HoennSeek_EventScript_VisitorBattleFlint
+	case HOENN_VISITOR_VOLKNER, HoennSeek_EventScript_VisitorBattleVolkner
+	case HOENN_VISITOR_CYNTHIA, HoennSeek_EventScript_VisitorBattleCynthia
 	release
 	end
 
@@ -184,6 +208,58 @@ HoennSeek_EventScript_VisitorBattleBertha::
 	cleartrainerflag TRAINER_KATELYN_3
 	trainerbattle_no_intro TRAINER_KATELYN_3, HoennSeek_Text_VisitorBerthaDefeat
 	goto HoennSeek_EventScript_VisitorAfterBattle
+
+HoennSeek_EventScript_VisitorBattleFlint::
+	cleartrainerflag TRAINER_KATELYN_4
+	trainerbattle_no_intro TRAINER_KATELYN_4, HoennSeek_Text_VisitorFlintDefeat
+	goto HoennSeek_EventScript_VisitorAfterBattle
+
+@ Once both are beaten, VOLKNER's battle in NEW MAUVILLE is the tag battle
+@ with FLINT (two trainers on their side; you need two Pokémon who can fight).
+HoennSeek_EventScript_VisitorBattleVolkner::
+	specialvar VAR_RESULT, HoennVisitorDuoReady
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_VisitorBattleDuo
+	cleartrainerflag TRAINER_KATELYN_5
+	trainerbattle_no_intro TRAINER_KATELYN_5, HoennSeek_Text_VisitorVolknerDefeat
+	goto HoennSeek_EventScript_VisitorAfterBattle
+
+HoennSeek_EventScript_VisitorBattleCynthia::
+	cleartrainerflag TRAINER_LYDIA_4
+	trainerbattle_no_intro TRAINER_LYDIA_4, HoennSeek_Text_VisitorCynthiaDefeat
+	goto HoennSeek_EventScript_VisitorAfterBattle
+
+HoennSeek_EventScript_VisitorBattleDuo::
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, HoennSeek_EventScript_VisitorDuoNeedTwo
+	cleartrainerflag TRAINER_LYDIA_2
+	cleartrainerflag TRAINER_LYDIA_3
+	trainerbattle_two_trainers TRAINER_LYDIA_2, HoennSeek_Text_VisitorDuoVolknerDefeat, TRAINER_LYDIA_3, HoennSeek_Text_VisitorDuoFlintDefeat
+	specialvar VAR_RESULT, HoennVisitorBattleEnded
+	goto_if_eq VAR_RESULT, 2, HoennSeek_EventScript_VisitorDuoFirstWin
+	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_VisitorEnd
+	visitormsg HOENN_VISITOR_TEXT_REMATCH
+	release
+	end
+
+HoennSeek_EventScript_VisitorDuoNeedTwo::
+	msgbox HoennSeek_Text_VisitorDuoNeedTwo, MSGBOX_DEFAULT
+	release
+	end
+
+@ The payoff (the plan): VOLKNER admits it was fun; FLINT says he told him so.
+@ Both gifts at once, or neither: with no room they wait for the next win.
+HoennSeek_EventScript_VisitorDuoFirstWin::
+	msgbox HoennSeek_Text_VisitorDuoWon, MSGBOX_DEFAULT
+	checkitemspace ITEM_ELECTIRIZER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_VisitorBagFull
+	checkitemspace ITEM_MAGMARIZER
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_VisitorBagFull
+	giveitem ITEM_ELECTIRIZER
+	giveitem ITEM_MAGMARIZER
+	setflag FLAG_HOENN_VISITOR_DUO_WON
+	msgbox HoennSeek_Text_VisitorDuoWon2, MSGBOX_DEFAULT
+	release
+	end
 
 HoennSeek_EventScript_VisitorAfterBattle::
 	specialvar VAR_RESULT, HoennVisitorBattleEnded
@@ -737,6 +813,194 @@ HoennSeek_Text_VisitorBerthaNo::
 	.string "BERTHA: That's fine, child. I'll\n"
 	.string "be soaking right here.$"
 
+@ ---------------------------------------------------------------- FLINT
+@ SINNOH's ELITE FOUR, FIRE type, VOLKNER's best friend from SUNYSHORE. Games:
+@ the flame-shaped hair, all fire and passion, and in PLATINUM the friend who
+@ worries VOLKNER has lost his spark. Anime: easygoing, gives VOLKNER a push
+@ and calls his losing interest what it is. Here: he dragged VOLKNER to HOENN
+@ and waits outside MAUVILLE's GAME CORNER, weekday evenings.
+HoennSeek_Text_VisitorFlintFirst::
+	.string "FLINT: Hey! You look like a\n"
+	.string "trainer with some fire in you!\p"
+	.string "Name's FLINT. ELITE FOUR of the\n"
+	.string "SINNOH POKéMON LEAGUE!\p"
+	.string "I dragged my buddy VOLKNER all\n"
+	.string "the way out here to HOENN.\p"
+	.string "He's bored. Nobody beats him back\n"
+	.string "home, so he just fixes machines.\p"
+	.string "And now he's hiding in NEW\n"
+	.string "MAUVILLE with the generators!\p"
+	.string "Some vacation, huh?$"
+
+HoennSeek_Text_VisitorFlintAgain::
+	.string "FLINT: A battle's about passion!\n"
+	.string "Win or lose, you burn bright!\p"
+	.string "VOLKNER used to know that. I just\n"
+	.string "need someone to light him up again.\p"
+	.string "Beat HOENN's LEAGUE, and you might\n"
+	.string "be that someone!$"
+
+HoennSeek_Text_VisitorFlintChallenge::
+	.string "FLINT: You're HOENN's CHAMPION?\n"
+	.string "Now that's what I like to hear!\p"
+	.string "Let's see how hot your team burns!\n"
+	.string "Battle me?$"
+
+HoennSeek_Text_VisitorFlintDefeat:
+	.string "Whoa! You burned hotter than\n"
+	.string "INFERNAPE! That was awesome!$"
+
+HoennSeek_Text_VisitorFlintWon::
+	.string "FLINT: Ha! Now I'm all fired up!\p"
+	.string "Take this! Turns up the heat on\n"
+	.string "any move.\p"
+	.string "And go show VOLKNER that battle\n"
+	.string "of yours. He needs it!$"
+
+HoennSeek_Text_VisitorFlintRematch::
+	.string "FLINT: Beaten again! My fire's\n"
+	.string "still burning, though. Next week!$"
+
+HoennSeek_Text_VisitorFlintDone::
+	.string "FLINT: INFERNAPE needs to cool\n"
+	.string "down a bit. Next week, okay?$"
+
+HoennSeek_Text_VisitorFlintNo::
+	.string "FLINT: Aw, come on! Okay, okay.\n"
+	.string "I'll be here when you're ready!$"
+
+@ ---------------------------------------------------------------- VOLKNER
+@ SUNYSHORE's LEADER, ELECTRIC type. Games and anime: the strongest GYM
+@ LEADER in SINNOH, bored because nobody can beat him, so he remodels his
+@ GYM and rebuilt SUNYSHORE's solar walkways (in the anime he blacked the
+@ city out doing it). Quiet and dry, but a real battle wakes him up.
+@ Here: on "vacation" in NEW MAUVILLE, studying WATTSON's old generator.
+HoennSeek_Text_VisitorVolknerFirst::
+	.string "VOLKNER: …Huh? Oh. A visitor.\p"
+	.string "I'm VOLKNER. GYM LEADER of\n"
+	.string "SUNYSHORE CITY, in SINNOH.\p"
+	.string "This generator is old, but\n"
+	.string "whoever built it knew their stuff.\p"
+	.string "I rewired SUNYSHORE's whole solar\n"
+	.string "walkway myself. Nobody else would.\p"
+	.string "…FLINT says I'm wasting my\n"
+	.string "vacation. Maybe he's right.$"
+
+HoennSeek_Text_VisitorVolknerAgain::
+	.string "VOLKNER: Back home, nobody gets\n"
+	.string "past my GYM anymore.\p"
+	.string "So I keep remodeling it. It's\n"
+	.string "more of a challenge than battling.\p"
+	.string "FLINT keeps saying I should battle\n"
+	.string "you. Beat him first, then maybe.$"
+
+HoennSeek_Text_VisitorVolknerChallenge::
+	.string "VOLKNER: You beat FLINT. That's\n"
+	.string "not easy.\p"
+	.string "All right. Show me if you can make\n"
+	.string "this vacation worth it. Battle?$"
+
+HoennSeek_Text_VisitorVolknerDefeat:
+	.string "…Ha. My heart's actually pounding.\n"
+	.string "When did that last happen?$"
+
+HoennSeek_Text_VisitorVolknerWon::
+	.string "VOLKNER: That was… fun. Really fun.\n"
+	.string "I'd almost forgotten.\p"
+	.string "Here. These are for someone who\n"
+	.string "hits hard and fast. Like you.$"
+
+HoennSeek_Text_VisitorVolknerRematch::
+	.string "VOLKNER: You did it again. Good.\n"
+	.string "Come back next week. I mean it.$"
+
+HoennSeek_Text_VisitorVolknerDone::
+	.string "VOLKNER: LUXRAY's resting. I'll be\n"
+	.string "here with the generator. Next week.$"
+
+HoennSeek_Text_VisitorVolknerNo::
+	.string "VOLKNER: Fine by me. This wiring\n"
+	.string "isn't going to fix itself.$"
+
+@ His weekend spot: KANTO's POWER PLANT, which had its own MACHINE PART
+@ trouble.
+HoennSeek_Text_VisitorVolknerWeekendAgain::
+	.string "VOLKNER: KANTO's POWER PLANT. Some\n"
+	.string "thief stole a part from here once.\p"
+	.string "The manager let me look around\n"
+	.string "on weekends. Big machines. Nice.$"
+
+HoennSeek_Text_VisitorVolknerWeekendDone::
+	.string "VOLKNER: I'm counting the turbines.\n"
+	.string "Battle me next week, in HOENN or here.$"
+
+HoennSeek_Text_VisitorVolknerWeekendNo::
+	.string "VOLKNER: Okay. Don't tell FLINT I\n"
+	.string "spent my weekend in a POWER PLANT.$"
+
+@ ---------------------------------------------------------------- the duo
+@ Once you've beaten both, FLINT drags VOLKNER into a tag battle in NEW
+@ MAUVILLE: two trainers on their side, none on yours (Aidan, Dec 5 rule).
+HoennSeek_Text_VisitorDuoChallenge::
+	.string "FLINT: There they are! VOLKNER,\n"
+	.string "this is the trainer I told you of!\p"
+	.string "VOLKNER: …Yeah. I've already lost\n"
+	.string "to them.\p"
+	.string "FLINT: So let's battle them\n"
+	.string "together! SUNYSHORE's best two!\p"
+	.string "VOLKNER: …Fine. You in?$"
+
+HoennSeek_Text_VisitorDuoVolknerDefeat:
+	.string "VOLKNER: …Okay. That one counts.$"
+
+HoennSeek_Text_VisitorDuoFlintDefeat:
+	.string "FLINT: Now THAT was a fire!$"
+
+HoennSeek_Text_VisitorDuoWon::
+	.string "VOLKNER: …That was the most fun\n"
+	.string "I've had since I don't know when.\p"
+	.string "FLINT: See? Told you! Didn't I\n"
+	.string "tell you?\p"
+	.string "VOLKNER: Yeah, yeah. You told me.\p"
+	.string "VOLKNER: Here. ELECTIVIRE and\n"
+	.string "MAGMORTAR grow with these.$"
+
+HoennSeek_Text_VisitorDuoWon2::
+	.string "FLINT: One spark, one flame! We'll\n"
+	.string "beat you next time, CHAMPION!$"
+
+HoennSeek_Text_VisitorDuoRematch::
+	.string "FLINT: Ha! Beaten together! VOLKNER,\n"
+	.string "you were smiling. I saw it!\p"
+	.string "VOLKNER: …Next week. Both of us.$"
+
+HoennSeek_Text_VisitorDuoDone::
+	.string "VOLKNER: FLINT wants to try the\n"
+	.string "GAME CORNER. Battle us next week.$"
+
+HoennSeek_Text_VisitorDuoNo::
+	.string "FLINT: Aw! VOLKNER was finally\n"
+	.string "getting into it!$"
+
+HoennSeek_Text_VisitorDuoNeedTwo:
+	.string "FLINT: It's a tag battle! You need\n"
+	.string "two POKéMON who can fight!$"
+
+@ FANTINA's weekend spot: VIRIDIAN's CONTEST LOBBY (HnS's contests).
+HoennSeek_Text_VisitorFantinaWeekendAgain::
+	.string "FANTINA: On the weekend, I come to\n"
+	.string "see KANTO's CONTESTS!\p"
+	.string "In SINNOH, I am CONTEST star too.\n"
+	.string "Here, I only watch… for now!$"
+
+HoennSeek_Text_VisitorFantinaWeekendDone::
+	.string "FANTINA: Now I watch the CONTEST.\n"
+	.string "Next week, we battle again, oui?$"
+
+HoennSeek_Text_VisitorFantinaWeekendNo::
+	.string "FANTINA: Non? Then come, we watch\n"
+	.string "the CONTEST together!$"
+
 @ ---------------------------------------------------------------- mentions
 @ Each local leader mentions the visitor once, after their own after-battle
 @ line in their GYM (a call next to their LeaderWhere call). Only once you've
@@ -760,6 +1024,7 @@ HoennSeek_EventScript_VisitorMention\name\():
 	visitormention Lucian, FLAG_HOENN_MENTIONED_VISITOR_LUCIAN, FLAG_HOENN_MET_VISITOR_LUCIAN
 	visitormention Byron, FLAG_HOENN_MENTIONED_VISITOR_BYRON, FLAG_HOENN_MET_VISITOR_BYRON
 	visitormention Bertha, FLAG_HOENN_MENTIONED_VISITOR_BERTHA, FLAG_HOENN_MET_VISITOR_BERTHA
+	visitormention Volkner, FLAG_HOENN_MENTIONED_VISITOR_VOLKNER, FLAG_HOENN_MET_VISITOR_VOLKNER
 
 HoennSeek_EventScript_VisitorMentionEnd::
 	return
@@ -823,3 +1088,107 @@ HoennSeek_Text_VisitorMentionBertha:
 	.string "BERTHA, of their ELITE FOUR! She\n"
 	.string "calls me a firecracker. Ha!\p"
 	.string "She's in town some days.$"
+
+HoennSeek_Text_VisitorMentionVolkner:
+	.string "WATTSON: Wahahahah! There's a young\n"
+	.string "man from SINNOH in NEW MAUVILLE.\p"
+	.string "VOLKNER, he's called! Rewires my\n"
+	.string "old generator like a natural!\p"
+	.string "His friend with the fiery hair\n"
+	.string "waits by the GAME CORNER.$"
+
+@ ---------------------------------------------------------------------------
+@ CYNTHIA, SINNOH's CHAMPION. Games: an archaeologist first, who studies the
+@ legends of time and space and takes her GARCHOMP everywhere; calm, warm,
+@ a little dreamy, frightening in battle. Anime: the same, plus a famous
+@ sweet tooth. Here: studying the UNOWN and HOENN's legends of the sky.
+@ She knows STEVEN (they battle together in Pokémon Masters), so she joins
+@ his SINJOH scene; elsewhere she only mentions him.
+
+HoennSeek_Text_VisitorCynthiaAlphFirst::
+	.string "CYNTHIA: Oh, hello. Sorry, I was\n"
+	.string "lost in these UNOWN rubbings.\p"
+	.string "I'm CYNTHIA. I'm from SINNOH, where\n"
+	.string "I study old myths.\p"
+	.string "Our ruins have UNOWN too, you know.\n"
+	.string "I wonder who carved them first…$"
+
+HoennSeek_Text_VisitorCynthiaAlphAgain::
+	.string "CYNTHIA: People say the UNOWN are\n"
+	.string "letters. I think they're memories.\p"
+	.string "If you ever reach HOENN, look up at\n"
+	.string "SKY PILLAR. I'd love to see it.$"
+
+HoennSeek_Text_VisitorCynthiaAlphPillar::
+	.string "CYNTHIA: You beat HOENN's CHAMPION?\n"
+	.string "Then you've seen SKY PILLAR.\p"
+	.string "I go there on the weekends now. Come\n"
+	.string "and find me, and we'll battle.$"
+
+HoennSeek_Text_VisitorCynthiaPillarWait::
+	.string "CYNTHIA: The sky's legend lives here.\n"
+	.string "Isn't it something?\p"
+	.string "I'll battle you once you hold the\n"
+	.string "titles of JOHTO, KANTO and HOENN.\p"
+	.string "I want to see what a trainer like\n"
+	.string "that can do. Don't keep me waiting.$"
+
+HoennSeek_Text_VisitorCynthiaFirst::
+	.string "CYNTHIA: {PLAYER}! You found me.\p"
+	.string "STEVEN told me about this place. He\n"
+	.string "said the view would be worth it.\p"
+	.string "He was right. GARCHOMP loves the\n"
+	.string "wind up here.$"
+
+HoennSeek_Text_VisitorCynthiaAgain::
+	.string "CYNTHIA: Some say RAYQUAZA sleeps\n"
+	.string "above the clouds here.\p"
+	.string "Every legend I chase leads to the\n"
+	.string "same question: why did they stay?$"
+
+HoennSeek_Text_VisitorCynthiaChallenge::
+	.string "CYNTHIA: Three regions' titles…\n"
+	.string "You've come a long way.\p"
+	.string "As SINNOH's CHAMPION, I'd like to\n"
+	.string "see it for myself. Shall we?$"
+
+HoennSeek_Text_VisitorCynthiaDefeat:
+	.string "Just as I thought. You and your\n"
+	.string "POKéMON are a wonderful team.$"
+
+HoennSeek_Text_VisitorCynthiaWon::
+	.string "CYNTHIA: I haven't lost like that in\n"
+	.string "a long time. Thank you.\p"
+	.string "Here. My TOGEKISS evolved with one\n"
+	.string "of these. Maybe yours will too.$"
+
+HoennSeek_Text_VisitorCynthiaRematch::
+	.string "CYNTHIA: Again! Your team keeps\n"
+	.string "growing. Same time next week?$"
+
+HoennSeek_Text_VisitorCynthiaDone::
+	.string "CYNTHIA: That's enough battling for\n"
+	.string "this week. I'm reading the murals.$"
+
+HoennSeek_Text_VisitorCynthiaNo::
+	.string "CYNTHIA: That's all right. The sky\n"
+	.string "isn't going anywhere.$"
+
+HoennSeek_Text_SinjohCynthia:
+	.string "CYNTHIA: STEVEN, did you feel that?\n"
+	.string "The PLATES answered each other.\p"
+	.string "In SINNOH they say the ORIGINAL ONE\n"
+	.string "shaped the world with them.\p"
+	.string "{PLAYER}, whatever comes next,\n"
+	.string "STEVEN and I are with you.$"
+
+@ One call after the quake in STEVEN's final PLATE scene
+@ (SinjohRuins_House1_hns). CYNTHIA stands at (3,7) only while
+@ VAR_SINJOH_STORYLINE is 7 and you've met her at the RUINS OF ALPH.
+HoennSeek_EventScript_SinjohCynthia::
+	goto_if_set FLAG_HOENN_HIDE_VISITOR_CYNTHIA_SINJOH, HoennSeek_EventScript_SinjohCynthiaEnd
+	turnobject LOCALID_HOENN_SINJOH_CYNTHIA, DIR_EAST
+	msgbox HoennSeek_Text_SinjohCynthia, MSGBOX_DEFAULT
+	closemessage
+HoennSeek_EventScript_SinjohCynthiaEnd:
+	return

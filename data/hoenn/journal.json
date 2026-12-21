@@ -1743,6 +1743,24 @@
      "found_text": "BERTHA of SINNOH's ELITE FOUR soaks in LAVARIDGE's hot springs.",
      "found": [{"flag": "FLAG_HOENN_MET_VISITOR_BERTHA"}],
      "heard": {"lines": ["STORY_VISITOR_BERTHA"]},
-     "when": {"days": ["WED", "FRI", "SAT"], "times": ["day", "evening"], "repeat": true}}
+     "when": {"days": ["WED", "FRI", "SAT"], "times": ["day", "evening"], "repeat": true}},
+    {"key": "VISITOR_FLINT", "page": "hoenn", "hint": "Bonfire hair?", "title": "SINNOH's FLINT",
+     "rumor": "A man with hair like a bonfire paces by the GAME CORNER on weekday evenings. FLINT of SINNOH's ELITE FOUR! He says he's looking for a hot battle.",
+     "found_text": "FLINT of SINNOH's ELITE FOUR waits by MAUVILLE's GAME CORNER on weekday evenings. He dragged his friend VOLKNER here.",
+     "found": [{"flag": "FLAG_HOENN_MET_VISITOR_FLINT"}],
+     "heard": {"lines": ["STORY_VISITOR_FLINT"]},
+     "when": {"days": ["MON", "TUE", "WED", "THU", "FRI"], "times": ["evening", "night"], "repeat": true}},
+    {"key": "VISITOR_VOLKNER", "page": "hoenn", "hint": "A generator fixer?", "title": "SINNOH's VOLKNER",
+     "rumor": "Somebody from SINNOH is tinkering with NEW MAUVILLE's generator in the evenings. VOLKNER, a GYM LEADER. They say he only battles once FLINT says you're worth it.",
+     "found_text": "VOLKNER, SUNYSHORE's GYM LEADER, rewires NEW MAUVILLE on weekday evenings. On weekends he visits KANTO's POWER PLANT.",
+     "found": [{"flag": "FLAG_HOENN_MET_VISITOR_VOLKNER"}],
+     "heard": {"lines": ["STORY_VISITOR_VOLKNER"]},
+     "when": {"days": ["MON", "TUE", "WED", "THU", "FRI"], "times": ["evening", "night"], "repeat": true}},
+    {"key": "VISITOR_CYNTHIA", "page": "johto", "hint": "A blonde scholar?", "title": "SINNOH's CYNTHIA",
+     "rumor": "A blonde woman in black spends weekday mornings in the RUINS OF ALPH lab, sketching UNOWN. They say she's SINNOH's CHAMPION.",
+     "found_text": "CYNTHIA, SINNOH's CHAMPION, studies the UNOWN at the RUINS OF ALPH lab on weekday mornings and days. Once you beat WALLACE she spends weekends at SKY PILLAR, and battles trainers with all three titles.",
+     "found": [{"flag": "FLAG_HOENN_MET_VISITOR_CYNTHIA"}],
+     "heard": {"lines": ["STORY_VISITOR_CYNTHIA"]},
+     "when": {"days": ["MON", "TUE", "WED", "THU", "FRI"], "times": ["morning", "day"], "repeat": true}}
   ]
 }

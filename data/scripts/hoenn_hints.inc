@@ -2314,6 +2314,15 @@ HoennSeek_Text_Hint_LineStoryVisitorByron::
 HoennSeek_Text_Hint_LineStoryVisitorBertha::
 	.string "A kind old lady from SINNOH soaks\nin our hot springs. She calls\leveryone dear.\pBERTHA of SINNOH's ELITE FOUR!\nWEDNESDAY, FRIDAY and SATURDAY.$"
 
+HoennSeek_Text_Hint_LineStoryVisitorFlint::
+	.string "A man with hair like a bonfire\npaces by the GAME CORNER on\lweekday evenings.\pFLINT of SINNOH's ELITE FOUR! He\nsays he's looking for a\lhot battle.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorCynthia::
+	.string "A blonde woman in black spends\nweekday mornings in the lab,\lsketching UNOWN.\pShe says she studies myths in\nSINNOH. I hear she's their\lCHAMPION, too!$"
+
+HoennSeek_Text_Hint_LineStoryVisitorVolkner::
+	.string "Somebody from SINNOH is tinkering\nwith NEW MAUVILLE's generator in\lthe evenings.\pVOLKNER, a GYM LEADER. They say he\nonly battles once FLINT says\lyou're worth it.$"
+
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"
 

@@ -19,7 +19,7 @@
 #define HOENN_JOURNAL_PAGE_HOENN  2
 #define HOENN_JOURNAL_PAGE_COUNT  3
 #define HOENN_JOURNAL_PAGE_TODAY  3 // 2.1-06: the TODAY page (the first tab; its id comes after the regions)
-#define HOENN_JOURNAL_ENTRIES     218 // all entries (the POKéGEAR page's ids are u16 since Dec 19)
+#define HOENN_JOURNAL_ENTRIES     221 // all entries (the POKéGEAR page's ids are u16 since Dec 19)
 #define HOENN_JOURNAL_MAX_ENTRIES 0x180 // one heard flag each: the three blocks' size
 
 #define FLAG_HOENN_HEARD_CHIKORITA_MEADOW        (HOENN_JOURNAL_FLAGS + 0x00)
@@ -240,5 +240,8 @@
 #define FLAG_HOENN_HEARD_VISITOR_LUCIAN          (HOENN_JOURNAL_FLAGS_2 + 0x58)
 #define FLAG_HOENN_HEARD_VISITOR_BYRON           (HOENN_JOURNAL_FLAGS_2 + 0x59)
 #define FLAG_HOENN_HEARD_VISITOR_BERTHA          (HOENN_JOURNAL_FLAGS_2 + 0x5A)
+#define FLAG_HOENN_HEARD_VISITOR_FLINT           (HOENN_JOURNAL_FLAGS_2 + 0x5B)
+#define FLAG_HOENN_HEARD_VISITOR_VOLKNER         (HOENN_JOURNAL_FLAGS_2 + 0x5C)
+#define FLAG_HOENN_HEARD_VISITOR_CYNTHIA         (HOENN_JOURNAL_FLAGS_2 + 0x5D)
 
 #endif // GUARD_CONSTANTS_HOENN_JOURNAL_H

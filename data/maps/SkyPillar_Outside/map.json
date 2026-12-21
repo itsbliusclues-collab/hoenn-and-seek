@@ -28,6 +28,33 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SkyPillar_Outside_EventScript_Wallace",
       "flag": "FLAG_HIDE_SKY_PILLAR_WALLACE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_PILLAR_CYNTHIA",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "x": 18,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_VisitorCynthia",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_CYNTHIA_PILLAR"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_GARCHOMP",
+      "x": 19,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_VisitorMon",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_CYNTHIA_PILLAR"
     }
   ],
   "warp_events": [

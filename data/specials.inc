@@ -984,3 +984,4 @@ gSpecials::
 	def_special HoennVisitorTalkState         @ Dec 20: the Sinnoh visitors (hoenn_visitors.c)
 	def_special HoennVisitorBattleEnded
 	def_special HoennVisitorSetBeaten
+	def_special HoennVisitorDuoReady

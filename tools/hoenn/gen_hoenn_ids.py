@@ -160,6 +160,11 @@ LATE_TRAINERS = [
     "TRAINER_THALIA_5",             # LUCIAN, in SAFFRON
     "TRAINER_KATELYN_2",            # BYRON, in RUSTBORO
     "TRAINER_KATELYN_3",            # BERTHA, in LAVARIDGE
+    "TRAINER_KATELYN_4",            # FLINT, in MAUVILLE
+    "TRAINER_KATELYN_5",            # VOLKNER, in NEW MAUVILLE
+    "TRAINER_LYDIA_2",              # VOLKNER, the tag battle
+    "TRAINER_LYDIA_3",              # FLINT, the tag battle
+    "TRAINER_LYDIA_4",              # CYNTHIA, at SKY PILLAR
 ]
 
 def rd(p):

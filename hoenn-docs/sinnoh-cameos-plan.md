@@ -29,12 +29,29 @@ Status: **S1 built (JOHTO's five visitors), the rest planned** (Dec 20 2026, Aid
 | BYRON | RUSTBORO, by the DEVON building (13,17) | MON/TUE/THU, morning + day | BASTIODON | WALLACE beaten | ASSAULT VEST |
 | BERTHA | LAVARIDGE, by the hot springs (8,9) | WED/FRI/SAT, day + evening | HIPPOWDON | WALLACE beaten | LEFTOVERS |
 
-- **Mention lines (S2):** one line from the local character, once, after a visitor is met: CHUCK (MAYLENE), MORTY (FANTINA), PRYCE (CANDICE), BUGSY (AARON), BROCK (ROARK; they met in the DP anime, so he talks about her as a friend), ERIKA (GARDENIA), SABRINA (LUCIAN), ROXANNE (BYRON, her friend's father), FLANNERY (BERTHA). WAKE has none (no local leader at LAKE OF RAGE; CLAIR's GYM is a town away). Each is a `call HoennSeek_EventScript_VisitorMention<Name>` after the leader's after-battle line; flags 0x2B10 + visitor.
+- **Mention lines (S2):** one line from the local character, once, as a hint before you've met the visitor: CHUCK (MAYLENE), MORTY (FANTINA), PRYCE (CANDICE), BUGSY (AARON), BROCK (ROARK; they met in the DP anime, so he talks about her as a friend), ERIKA (GARDENIA), SABRINA (LUCIAN), ROXANNE (BYRON, her friend's father), FLANNERY (BERTHA). WAKE has none (no local leader at LAKE OF RAGE; CLAIR's GYM is a town away). Each is a `call HoennSeek_EventScript_VisitorMention<Name>` after the leader's after-battle line; flags 0x2B10 + visitor.
 - **Journal (S2):** ten rows `VISITOR_<NAME>` (JOHTO 5, KANTO 3, HOENN 2), heard from a Pokémon Center hint line (`STORY_VISITOR_<NAME>`), found on meeting them, with a `when` so they show on TODAY.
 - **Vs. Seeker (S2):** a visitor already beaten this week battles once more a day if you hold the VS. SEEKER (daily flag 0x2B60 + visitor). Without it, the weekly rule stands.
 - **Changed from the plan:** GARDENIA stands on CELADON's west street, not by the GYM, and LUCIAN on SAFFRON's south street, not by SABRINA's GYM: both GYM screens had no sprite palette left. BYRON and BERTHA wait for WALLACE (HOENN's league), since HOENN has no earlier title.
 - **Trainers:** THALIA_3–5 (ROARK, GARDENIA, LUCIAN), KATELYN_2–3 (BYRON, BERTHA), appended to `LATE_TRAINERS` (983–987).
-- **Still to do:** the tier 1 arcs (CYNTHIA, VOLKNER + FLINT, BARRY, LUCAS + DAWN, LOOKER, ROWAN), tier 3 one-offs, VOLKNER's and FANTINA's weekend spots, real sprites.
+- **Still to do (at S4):** the tier 1 arcs, tier 3 one-offs, the two weekend spots, real sprites. VOLKNER + FLINT, CYNTHIA and the weekend spots came in S5–S6 below.
+
+**S5–S6, Dec 21 (Aidan: "Go ahead! You are doing great!"): VOLKNER + FLINT, the weekend spots, CYNTHIA.** Same files; tests `tools/hoenn/emu/playtest23/sinnoh_s5_run.py` (27 checks) and `sinnoh_s6_run.py` (18), all pass.
+
+| Visitor | Where | Days, times | Pokémon | Battles after | First win gives |
+|---|---|---|---|---|---|
+| FLINT | MAUVILLE, by the GAME CORNER (7,15) | MON–FRI, evening + night | INFERNAPE | WALLACE beaten | LIFE ORB |
+| VOLKNER | NEW MAUVILLE's generator room (32,6) | MON–FRI, evening + night | LUXRAY | WALLACE beaten and FLINT beaten | CHOICE SPECS |
+| VOLKNER + FLINT | NEW MAUVILLE, side by side | same | both | both beaten once | ELECTIRIZER + MAGMARIZER (tag battle) |
+| CYNTHIA | RUINS OF ALPH lab (9,6) | MON–FRI, morning + day | none (talk only) | never there | |
+| CYNTHIA | SKY PILLAR's door (18,7) | SAT/SUN, morning + day, after WALLACE | GARCHOMP | all three titles | SHINY STONE |
+
+- **VOLKNER + FLINT:** FLINT came to drag his bored friend out of his slump (games and anime); VOLKNER rewires WATTSON's old generator. WATTSON mentions VOLKNER as a hint before you meet him. Once you've beaten both, FLINT stands beside VOLKNER and they ask for a tag battle (you need two Pokémon); it counts as both of their battles that week.
+- **Weekend spots** (once met): VOLKNER at KANTO's POWER PLANT back room, FANTINA at VIRIDIAN's CONTEST LOBBY (its BLACK BELT steps out: the room had no palette for both). Each has weekend lines of their own. Weekend talk only; their battles stay on their weekdays.
+- **CYNTHIA:** weekdays she studies the UNOWN at the RUINS lab (talk only: legends, the ruins, a nudge toward SKY PILLAR). Weekends after WALLACE she's at SKY PILLAR's door; she battles only once you hold the JOHTO, KANTO and HOENN titles (Lv 86–90: SPIRITOMB, ROSERADE, TOGEKISS, LUCARIO, MILOTIC, GARCHOMP). In SINJOH's lab for the last plate she stands beside STEVEN and says one line (they meet in Masters; STEVEN still leads), only if you've met her.
+- **Changed from the plan:** CYNTHIA's SINJOH line is one line after STEVEN's, not a share of his scene. VOLKNER's weekend spot is the POWER PLANT, not his MAUVILLE spot (so he's never in two places).
+- **Trainers:** KATELYN_4–5 (FLINT, VOLKNER), LYDIA_2–3 (the duo), LYDIA_4 (CYNTHIA), 988–992. Journal 219–221.
+- **Still to do:** BARRY, LUCAS + DAWN with PROF. ROWAN, LOOKER and CHARON, tier 3 one-offs, real sprites.
 
 ## Ground rules
 

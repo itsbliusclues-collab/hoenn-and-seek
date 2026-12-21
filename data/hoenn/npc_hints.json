@@ -393,6 +393,9 @@
     "STORY_VISITOR_LUCIAN": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_VISITOR_LUCIAN"}], "text": ["A man reads on SAFFRON's south street in the evenings. TUESDAY, THURSDAY and SUNDAY.", "LUCIAN of SINNOH's ELITE FOUR. Don't interrupt his book!"]},
     "STORY_VISITOR_BYRON": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_VISITOR_BYRON"}], "text": ["A loud man from SINNOH came to see DEVON's steel. He laughs like a foghorn.", "BYRON, a GYM LEADER! In town MONDAY, TUESDAY and THURSDAY by day."]},
     "STORY_VISITOR_BERTHA": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_VISITOR_BERTHA"}], "text": ["A kind old lady from SINNOH soaks in our hot springs. She calls everyone dear.", "BERTHA of SINNOH's ELITE FOUR! WEDNESDAY, FRIDAY and SATURDAY."]},
+    "STORY_VISITOR_FLINT": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_VISITOR_FLINT"}], "text": ["A man with hair like a bonfire paces by the GAME CORNER on weekday evenings.", "FLINT of SINNOH's ELITE FOUR! He says he's looking for a hot battle."]},
+    "STORY_VISITOR_CYNTHIA": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_VISITOR_CYNTHIA"}], "text": ["A blonde woman in black spends weekday mornings in the lab, sketching UNOWN.", "She says she studies myths in SINNOH. I hear she's their CHAMPION, too!"]},
+    "STORY_VISITOR_VOLKNER": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_MET_VISITOR_VOLKNER"}], "text": ["Somebody from SINNOH is tinkering with NEW MAUVILLE's generator in the evenings.", "VOLKNER, a GYM LEADER. They say he only battles once FLINT says you're worth it."]},
     "FORECAST":       {"kind": "forecast"}
   },
 
@@ -750,7 +753,7 @@
     {"map": "MossdeepCity",                      "script": "MossdeepCity_EventScript_Sailor",                      "lines": ["STORY_NIGHT_DIVE", "STORY_TRENCH_DARK", "STORY_TRENCH_GUARDIANS", "STORY_ERRAND_LETTERS"]},
     {"map": "ShoalCave_LowTideEntranceRoom",     "script": "ShoalCave_LowTideEntranceRoom_EventScript_ShellBellExpert", "first": "HoennSeek_EventScript_ShoalBell", "lines": ["STORY_ICE_HOLE", "STORY_ICE_FEATHER", "STORY_ICE_FROSLASS", "STORY_ICE_GLALIE"]},
     {"map": "PacifidlogTown_PokemonCenter_1F",   "script": "PacifidlogTown_PokemonCenter_1F_EventScript_OldMan",  "lines": ["RUMOR_ICE_FROSLASS", "RUMOR_ICE_CHAMBER", "RUMOR_SKY_PILLAR_MURAL", "STORY_ERRAND_SKY"]},
-    {"map": "RuinsOfAlph_Lab_hns",               "script": "RuinsOfAlph_Lab_EventScript_Scientist1", "key": "AlphLabScientist", "lines": ["STORY_CIPHER_NIGHT", "STORY_CIPHER_RINGS", "STORY_CIPHER_WALL", "STORY_ALPH_FOSSILS"]},
+    {"map": "RuinsOfAlph_Lab_hns",               "script": "RuinsOfAlph_Lab_EventScript_Scientist1", "key": "AlphLabScientist", "lines": ["STORY_VISITOR_CYNTHIA", "STORY_CIPHER_NIGHT", "STORY_CIPHER_RINGS", "STORY_CIPHER_WALL", "STORY_ALPH_FOSSILS"]},
     {"map": "BlackthornCity_Mart_hns",           "script": "BlackthornMart_EventScript_CoolTrainerM", "key": "BlackthornMartTrainer", "lines": ["RUMOR_HONEY_TRAIL"]},
     {"map": "Route10_PowerPlantEntrance_hns",    "script": "Route10_PowerPlantEntrance_EventScript_Engineer3", "key": "PowerPlantEngineer", "lines": ["FORECAST", "STORY_ZAPDOS_STORM"]},
     {"map": "Route113_GlassWorkshop",            "script": "Route113_GlassWorkshop_EventScript_NinjaBoy", "key": "GlassWorkshopBoy", "lines": ["RUMOR_MOLTRES_FLYOVER", "STORY_GLASS_ORDERS"]},
@@ -796,7 +799,7 @@
     {"map": "PetalburgCity", "script": "PetalburgCity_EventScript_Gentleman", "key": "React_PetalburgGentleman", "lines": ["STORY_ERRAND_TYPE_KID"], "react": true},
     {"map": "RustboroCity", "script": "RustboroCity_EventScript_Woman", "key": "React_RustboroWoman", "lines": ["STORY_TRADE_CORPHISH", "STORY_VISITOR_BYRON"], "react": true},
     {"map": "SlateportCity", "script": "SlateportCity_EventScript_Woman2", "key": "React_SlateportWoman2", "lines": [], "react": true},
-    {"map": "MauvilleCity", "script": "MauvilleCity_EventScript_Boy", "key": "React_MauvilleBoy", "lines": [], "react": true},
+    {"map": "MauvilleCity", "script": "MauvilleCity_EventScript_Boy", "key": "React_MauvilleBoy", "lines": ["STORY_VISITOR_FLINT", "STORY_VISITOR_VOLKNER"], "react": true},
     {"map": "LilycoveCity", "script": "LilycoveCity_EventScript_Man2", "key": "React_LilycoveMan2", "lines": ["STORY_ERRAND_SCARVES", "STORY_ERRAND_DEEP_SEA"], "react": true},
     {"map": "MossdeepCity", "script": "MossdeepCity_EventScript_Girl", "key": "React_MossdeepGirl", "lines": [], "react": true},
     {"map": "FortreeCity", "script": "FortreeCity_EventScript_Girl", "key": "React_FortreeGirl", "lines": [], "react": true},
