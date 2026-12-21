@@ -111,6 +111,8 @@
 #define HOENN_STORY_TRAINER_TAG_DOJO_2    TRAINER_DYLAN_3
 #define HOENN_STORY_TRAINER_BURGLAR       TRAINER_CORY_2     // Errands, Kanto B: CERULEAN's night burglar
 #define HOENN_STORY_TRAINER_HOTSHOT       TRAINER_CORY_3     // Errands, Johto A: CHERRYGROVE's old hotshot
+#define HOENN_STORY_TRAINER_GREEN_ROCKET_1 TRAINER_EDWIN_2   // GREEN part B: the cape ambush
+#define HOENN_STORY_TRAINER_GREEN_ROCKET_2 TRAINER_EDWIN_3
 // (Errands, Johto A's PERCY, TRAINER_CORY_4, keeps his own low levels: you're coaching him.)
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
 // K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
@@ -154,6 +156,8 @@ static const u16 sStoryTrainers[] = {
     HOENN_STORY_TRAINER_TAG_DOJO_2,
     HOENN_STORY_TRAINER_BURGLAR,         // Errands, Kanto B
     HOENN_STORY_TRAINER_HOTSHOT,         // Errands, Johto A
+    HOENN_STORY_TRAINER_GREEN_ROCKET_1,  // GREEN part B
+    HOENN_STORY_TRAINER_GREEN_ROCKET_2,
 };
 
 bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
@@ -208,7 +212,7 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species)
 // the gap his party file gives below its strongest (his EEVEE, Lv 50). ROBIN's
 // grow with training instead (above).
 // K30's BRENDAN and MAY: their ace (Lv 52 in the file) at your progress ace,
-// no gap: they're as strong as you.
+// no gap: they're as strong as you. GREEN (plan part 6) scales the same way.
 #define PARTNER_EEVEE_ACE_IN_FILE 50
 #define PARTNER_BM_ACE_IN_FILE    52
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
@@ -217,7 +221,7 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
 
     if (partnerId == PARTNER_ROBIN_BOY || partnerId == PARTNER_ROBIN_GIRL)
         return level + RobinLevelBonus();
-    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO)
+    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO || partnerId == PARTNER_GREEN)
         scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - (PARTNER_BM_ACE_IN_FILE - (s32)level);
     else if (partnerId == PARTNER_EEVEE_BROTHER)
         scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 2 - (PARTNER_EEVEE_ACE_IN_FILE - (s32)level);

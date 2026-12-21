@@ -137,7 +137,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | SaffronCity_FightingDojo_hns | 10 | 9 | 536 | (12, 5), (12, 5) |
 | BattleFrontier_BattleTowerMultiPartnerRoom_hns | 9 | 9 | 144 | (7, 4), (7, 4) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
-| PalletTown_hns | 9 | 9 | 624 | (9, 12), (9, 12) |
+| PalletTown_hns | 9 | 9 | 624 | (10, 12), (10, 12) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
 | NewSinjoh_HotSprings_hns | 9 | 9 | 592 | (25, 18), (38, 14) |
 | SafariZone_Low_Left_hns | 5 | 5 | 592 | (24, 23), (24, 23) |

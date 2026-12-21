@@ -111,6 +111,12 @@ python3 tools/hoenn/gen_hoenn_pangea_groups.py
 echo "== check_pangea_coverage"
 python3 tools/hoenn/check_pangea_coverage.py
 
+# Dec 20 (region content part 7): every errand is named by at least two other
+# texts (hint lines, journal rows, calls, other givers). Rewrites
+# hoenn-docs/errand-refs.md and stops the run if one isn't.
+echo "== check_errand_refs"
+python3 tools/hoenn/check_errand_refs.py
+
 # Part 38: every Hoenn & Seek text fits the message box (216 px) and no box ends
 # on a one-word line. Stops the run if anything is found.
 echo "== text_audit"

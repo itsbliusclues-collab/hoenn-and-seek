@@ -149,6 +149,9 @@ LATE_TRAINERS = [
     "TRAINER_CORY_4",               # GOLDENROD's coached POKéFAN, PERCY (fixed low levels)
     # GREEN (region content plan part 6)
     "TRAINER_CORY_5",               # GREEN at ROUTE 25's cape (top-90 ladder, like SILVER)
+    # GREEN part B: the two ROCKET grunts who ambush her on the cape
+    "TRAINER_EDWIN_2",
+    "TRAINER_EDWIN_3",
 ]
 
 def rd(p):

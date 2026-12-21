@@ -1633,7 +1633,10 @@
     "thanks": "She says it's almost ready to hatch! Keep walking with it a little longer.",
     "today": "My wife's resting after the last EGG. Bring another tomorrow!",
     "cancel": "Hm? The EGG's gone? Well, bring one by any time."
-   }
+   },
+   "refs": [
+    "line:STORY_ERRAND_HOT_EGG"
+   ]
   },
   {
    "region": "hoenn",
@@ -2321,7 +2324,10 @@
      "Here, for your trouble. An EVERSTONE keeps a POKéMON from evolving. I study them, you know!"
     ],
     "thanks": "You handed over the lunch box. ELM finds a BERRY in it. My wife always packs too many, he says, and hands it to you."
-   }
+   },
+   "refs": [
+    "line:STORY_ERRAND_ELM_LUNCH"
+   ]
   },
   {
    "region": "johto",
@@ -2400,7 +2406,10 @@
     "cancel": "Hah! Maybe tomorrow.",
     "thanks": "What a battle! Here, take these EXP. CANDIES. Gets the young ones up to speed.",
     "today": "My team's resting. Come back tomorrow and we'll go again!"
-   }
+   },
+   "refs": [
+    "line:STORY_ERRAND_HOTSHOT"
+   ]
   },
   {
    "region": "johto",
@@ -2466,7 +2475,10 @@
     "ready": "Here's today's MOOMOO MILK. It's what MILTANK drink, er, make. You know what I mean.",
     "thanks": "A bottle of MOOMOO MILK, still cold.",
     "today": "One bottle a day! I need my strength for my seventh try."
-   }
+   },
+   "refs": [
+    "line:STORY_ERRAND_MILTANK"
+   ]
   },
   {
    "region": "johto",
@@ -2613,7 +2625,10 @@
     "thanks": "Listen to them ring! Here, from the tower's garden.",
     "today": "The bells still shine from this week. Come again next week.",
     "cancel": "Another time, then. The bells will wait."
-   }
+   },
+   "refs": [
+    "line:STORY_ERRAND_TIN_BELLS"
+   ]
   },
   {
    "region": "johto",

@@ -1064,10 +1064,18 @@ HoennSeek_EventScript_Hint_H68_EverGrandePCWoman::
 	callstd MSGBOX_NPC
 	end
 
+@ PalletTown_House2_hns
+HoennSeek_EventScript_Hint_GREEN_Daisy::
+	callnative HoennSeek_NpcHint
+	.2byte 132
+	goto_if_eq VAR_RESULT, FALSE, PalletTown_House2_EventScript_Daisy
+	callstd MSGBOX_NPC
+	end
+
 @ Route34_FishingShack_hoenn
 HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 132
+	.2byte 133
 	goto_if_eq VAR_RESULT, FALSE, Route34_FishingShack_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1075,7 +1083,7 @@ HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 @ OlivineCity_HarborOffice_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 133
+	.2byte 134
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_HarborOffice_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1083,7 +1091,7 @@ HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 @ OlivineCity_SailorsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 134
+	.2byte 135
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_SailorsHouse_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1091,7 +1099,7 @@ HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc2::
 @ OlivineCity_CaptainsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 135
+	.2byte 136
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_CaptainsHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1099,7 +1107,7 @@ HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 @ OlivineCity_TackleShop_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 136
+	.2byte 137
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_TackleShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1107,7 +1115,7 @@ HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 @ OlivineCity_Shipwright_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 137
+	.2byte 138
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_Shipwright_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1115,7 +1123,7 @@ HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 @ OlivineCity_KeepersHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 138
+	.2byte 139
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_KeepersHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1123,7 +1131,7 @@ HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 @ EcruteakCity_DanceTeacher_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 139
+	.2byte 140
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_DanceTeacher_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1132,7 +1140,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_BREEDER
 	callnative HoennSeek_NpcHint
-	.2byte 140
+	.2byte 141
 	goto_if_eq VAR_RESULT, FALSE, Route34_BreedersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1140,7 +1148,7 @@ HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 @ Route38_MoomooStoreroom_hoenn
 HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 141
+	.2byte 142
 	goto_if_eq VAR_RESULT, FALSE, Route38_MoomooStoreroom_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1148,7 +1156,7 @@ HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 @ BellchimeTrail_Lodge_hoenn
 HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 142
+	.2byte 143
 	goto_if_eq VAR_RESULT, FALSE, BellchimeTrail_Lodge_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1157,7 +1165,7 @@ HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_BUG_CLUB
 	callnative HoennSeek_NpcHint
-	.2byte 143
+	.2byte 144
 	goto_if_eq VAR_RESULT, FALSE, Route6_BugClub_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1165,7 +1173,7 @@ HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 @ Route6_EngineersHouse_hoenn
 HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 144
+	.2byte 145
 	goto_if_eq VAR_RESULT, FALSE, Route6_EngineersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1173,7 +1181,7 @@ HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 @ CeladonCity_FloristsHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 145
+	.2byte 146
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_FloristsHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1181,7 +1189,7 @@ HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 @ MelemeleIsle_IslandHome_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 146
+	.2byte 147
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_IslandHome_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1189,7 +1197,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 @ MelemeleIsle_SurfShop_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 147
+	.2byte 148
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_SurfShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1197,7 +1205,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 @ Route45_BeekeeperHouse_hoenn
 HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 148
+	.2byte 149
 	goto_if_eq VAR_RESULT, FALSE, Route45_BeekeeperHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1205,7 +1213,7 @@ HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 @ EcruteakCity_TeaHouse_1F_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 149
+	.2byte 150
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_TeaHouse_1F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1214,7 +1222,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
 	call HoennSeek_EventScript_Giver_CALLIGRAPHER
 	callnative HoennSeek_NpcHint
-	.2byte 150
+	.2byte 151
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3
 	callstd MSGBOX_NPC
 	end
@@ -1222,7 +1230,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
 @ EcruteakCity_LanternMaker_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 151
+	.2byte 152
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_LanternMaker_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1231,7 +1239,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_WOODSMAN
 	callnative HoennSeek_NpcHint
-	.2byte 152
+	.2byte 153
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_WoodsmansHut_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1239,7 +1247,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
 @ CeruleanCity_FieldStation_hoenn
 HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 153
+	.2byte 154
 	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_FieldStation_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1247,7 +1255,7 @@ HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
 @ VermilionCity_Bunkhouse_hoenn
 HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 154
+	.2byte 155
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Bunkhouse_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1255,7 +1263,7 @@ HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
 @ ViridianCity_Herbalist_hoenn
 HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 155
+	.2byte 156
 	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Herbalist_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1263,7 +1271,7 @@ HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
 @ CeladonCity_Perfumer_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 156
+	.2byte 157
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Perfumer_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1271,7 +1279,7 @@ HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
 @ CeladonCity_StockHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 157
+	.2byte 158
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StockHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1279,7 +1287,7 @@ HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
 @ CeladonCity_StaffDorm_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 158
+	.2byte 159
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StaffDorm_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1287,7 +1295,7 @@ HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
 @ SaffronCity_SilphAnnex_1F_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 159
+	.2byte 160
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_SilphAnnex_1F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1295,7 +1303,7 @@ HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
 @ SaffronCity_PsychicSchool_2F_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 160
+	.2byte 161
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1303,7 +1311,7 @@ HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
 @ SaffronCity_ReporterHouse_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_ReporterHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 161
+	.2byte 162
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_ReporterHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1752,6 +1760,18 @@ HoennSeek_Text_Hint_LineStoryGreenNotes::
 
 HoennSeek_Text_Hint_LineStoryGreenGramps::
 	.string "A note on the cape, signed G?\nYears ago a little girl came by\land bought my sea story for a\lPOKé DOLL.\pShe signed my guest book with a G.\nSaid she'd be the best TRAINER in\lKANTO before anyone noticed.$"
+
+HoennSeek_Text_Hint_LineStoryGreenGrampsMet::
+	.string "So that G girl was GREEN, all\ngrown up! She bought stories from\lBILL too, back then.\pBILL says she still owes him for a\nmap of the SEAFOAM caves.$"
+
+HoennSeek_Text_Hint_LineStorySilverGreen::
+	.string "SILVER: That girl with the DITTO\ntried to sell me a rock once. Said\lit was a MOON STONE.\pTch. I knew it wasn't. I bought\nit anyway.$"
+
+HoennSeek_Text_Hint_LineStoryGreenDaisyMet::
+	.string "You met GREEN? I used to babysit\nher, you know.\pShe sends me postcards from all\nover KANTO. Never with a\lreturn address.$"
+
+HoennSeek_Text_Hint_LineStoryGreenDaisyHome::
+	.string "GREEN came by for tea! She's back\nin her mother's house, just\lacross town.\pShe and my little brother bickered\nthe whole time. Just like\lold times.$"
 
 HoennSeek_Text_Hint_LineStoryCeruleanCharmander::
 	.string "The NURSE keeps looking out at\nthe rain.\pShe saw a CHARMANDER by NUGGET\nBRIDGE one evening, at dusk.\pIt was waiting in the rain. Its\nflame was so small…$"
@@ -2283,6 +2303,249 @@ HoennSeek_Text_Hint_LineStoryTradeCorphish::
 
 HoennSeek_Text_Hint_LineStoryTradeLuvdisc::
 	.string "A woman in town wants a WAILMER to\nswim the deep sea with. She'd\ltrade her LUVDISC, and its\lHEART SCALE.$"
+
+HoennSeek_Text_Hint_LineErrand2RedMomPikachu::
+	.string "My neighbor by the sea keeps her\nboy's old PIKACHU photo on the\lwall. She told me she'd love to\lmeet a real one again.$"
+
+HoennSeek_Text_Hint_LineErrand2RedMomPikachuAfter::
+	.string "My neighbor showed me the photo\nagain. Says a TRAINER brought a\lPIKACHU by and she cried\lhappy tears.$"
+
+HoennSeek_Text_Hint_LineErrand2MimeySweep::
+	.string "RED's mom's MR. MIME sweeps her\nyard every day. I see it from my\lwindow. It always looks like it\lwants company.$"
+
+HoennSeek_Text_Hint_LineErrand2MimeySweepAfter::
+	.string "I saw you sweeping with RED's\nmom's MR. MIME through the window.\lIt hasn't stopped dancing since.$"
+
+HoennSeek_Text_Hint_LineErrand2ViridianFisher::
+	.string "The fisherman across the street is\nmy uncle's friend. He says nobody\lbrings him forest bugs anymore.$"
+
+HoennSeek_Text_Hint_LineErrand2ViridianFisherAfter::
+	.string "The fisherman told me you brought\nhim bugs from the forest. He talks\labout them every time I visit.$"
+
+HoennSeek_Text_Hint_LineErrand2BikePikachu::
+	.string "The bike shop owner told me a\nPIKACHU once fried one of his\lbikes. He still keeps the wreck. I\lbet he'd like to meet another.$"
+
+HoennSeek_Text_Hint_LineErrand2BikePikachuAfter::
+	.string "The bike shop owner said a TRAINER\nfinally brought a PIKACHU by. He's\lnot even mad about the old\lbike now.$"
+
+HoennSeek_Text_Hint_LineErrand2BadgeFan8::
+	.string "My cousin collects stories about\nKANTO's BADGES. He lives in\lCERULEAN, past the bike shop. He'd\llove to hear about yours.$"
+
+HoennSeek_Text_Hint_LineErrand2BadgeFan8After::
+	.string "My cousin in CERULEAN wrote me\nabout your BADGES. He says your\lstories are the best in\lhis collection.$"
+
+HoennSeek_Text_Hint_LineErrand2SwimBallet::
+	.string "The swim coach here asked me if I\nknew anyone with a graceful sea\lPOKéMON. Her water ballet needs\la star.$"
+
+HoennSeek_Text_Hint_LineErrand2SwimBalletAfter::
+	.string "The swim coach's ballet was\nbeautiful this week! She said a\lTRAINER's sea POKéMON showed her\lstudents how.$"
+
+HoennSeek_Text_Hint_LineErrand2VermilionPikachu::
+	.string "An old gentleman in town tells\neveryone here about his PIKACHU\lfrom long ago. He'd love to see\lone walking with a TRAINER.$"
+
+HoennSeek_Text_Hint_LineErrand2VermilionPikachuAfter::
+	.string "The old gentleman was all smiles\nat the POKéMON CENTER. He says he\lfinally saw a PIKACHU walking with\lits TRAINER.$"
+
+HoennSeek_Text_Hint_LineErrand2MusicBox::
+	.string "The NAME RATER told me about a\nmusic box that plays a little more\leach night. He says nobody ever\lstays to hear the end.$"
+
+HoennSeek_Text_Hint_LineErrand2MusicBoxAfter::
+	.string "The NAME RATER says his music box\nfinally played its whole song.\lSomebody stayed with it\levery night.$"
+
+HoennSeek_Text_Hint_LineErrand2Eatathon::
+	.string "The chef in town told me he throws\nout too much food. He's looking\lfor a POKéMON with a big appetite,\llike SNORLAX.$"
+
+HoennSeek_Text_Hint_LineErrand2EatathonAfter::
+	.string "The chef says his kitchen was\ncleared out in a minute! He keeps\ltelling everyone about the\lhungry POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2PerfumerGloom::
+	.string "The perfumer buys flowers from my\nshop. She says her new scent needs\lsomething only a GLOOM could\lgive it.$"
+
+HoennSeek_Text_Hint_LineErrand2PerfumerGloomAfter::
+	.string "The perfumer's new scent is\nselling out! She told me a GLOOM\lhelped her finish it.$"
+
+HoennSeek_Text_Hint_LineErrand2Dolls25::
+	.string "A doll collector in SAFFRON comes\nhere to show off her dolls. She\lsays she's saving something rare\lfor a real collector.$"
+
+HoennSeek_Text_Hint_LineErrand2Dolls25After::
+	.string "The doll collector came by with a\nbig grin. She found someone with\lmore dolls than her!$"
+
+HoennSeek_Text_Hint_LineErrand2Reporter120::
+	.string "A reporter here pays for strange\nstories. She told me the more\lyou've seen, the more she pays.$"
+
+HoennSeek_Text_Hint_LineErrand2Reporter120After::
+	.string "The reporter says her best stories\nthis year came from one\lTRAINER's journal.$"
+
+HoennSeek_Text_Hint_LineErrand2FuchsiaSafari::
+	.string "My granddaughter in town loves\nhearing about the SAFARI ZONE.\lShow her something you caught in a\lSAFARI BALL.$"
+
+HoennSeek_Text_Hint_LineErrand2FuchsiaSafariAfter::
+	.string "My granddaughter can't stop\ntalking about the POKéMON you\lshowed her. She wants to be a\lWARDEN now.$"
+
+HoennSeek_Text_Hint_LineErrand2Route16Fly::
+	.string "A guy on ROUTE 16 came in here\nbragging about a celebrity's\lPIDGEOT. He's dying to see a\lPOKéMON that knows FLY.$"
+
+HoennSeek_Text_Hint_LineErrand2Route16FlyAfter::
+	.string "The guy from ROUTE 16 came by\nagain. He says he finally saw FLY\lup close and it was even cooler\lthan he thought.$"
+
+HoennSeek_Text_Hint_LineErrand2BugClubJoin::
+	.string "My little brother is in the BUG\nCLUB on ROUTE 6. He says new\lmembers need three kinds of\lBUG POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2BugClubJoinAfter::
+	.string "My brother says the BUG CLUB has a\nnew member, and their bugs\lare amazing.$"
+
+HoennSeek_Text_Hint_LineErrand2OldaleZigzagoon::
+	.string "The boy who fills that ZIGZAGOON's\nwater bowl comes in here bragging\labout its presents. He shares\lthem, too.$"
+
+HoennSeek_Text_Hint_LineErrand2OldaleZigzagoonAfter::
+	.string "That boy came in with a new\npresent from the ZIGZAGOON. He\lsays he shared one with a TRAINER.$"
+
+HoennSeek_Text_Hint_LineErrand2PetalburgTypes::
+	.string "A boy who lost to NORMAN buys a\ndifferent type of item here every\lday. He's studying a new type\leach day.$"
+
+HoennSeek_Text_Hint_LineErrand2PetalburgTypesAfter::
+	.string "The type boy came in today to tell\nme he finished his studies. He\lsays a TRAINER showed him\levery type.$"
+
+HoennSeek_Text_Hint_LineErrand2DewfordGuardians::
+	.string "A sailor from DEWFORD told me an\nold man there reads the dotted\lletters in GRANITE CAVE. His\lfamily carved them.$"
+
+HoennSeek_Text_Hint_LineErrand2DewfordGuardiansAfter::
+	.string "The DEWFORD sailor says the old\nbraille reader finally heard his\lgrandfather's story told back\lto him.$"
+
+HoennSeek_Text_Hint_LineErrand2LavaridgeEgg::
+	.string "Grandma down the street warms EGGS\nin the hot springs. If you carry\lone, ask her husband next to the\lHERB SHOP.$"
+
+HoennSeek_Text_Hint_LineErrand2LavaridgeEggAfter::
+	.string "Grandma says she warmed your EGG\nin the springs. She asks if it's\lhatched yet every time I see her.$"
+
+HoennSeek_Text_Hint_LineErrand2VerdanturfKirlia::
+	.string "A boy from VERDANTURF comes here\nto watch battles. He'd do anything\lto see a GARDEVOIR or a GALLADE.$"
+
+HoennSeek_Text_Hint_LineErrand2VerdanturfKirliaAfter::
+	.string "The VERDANTURF boy was here again.\nHe says he finally saw a\lGARDEVOIR, and he's training a\lRALTS now.$"
+
+HoennSeek_Text_Hint_LineErrand2FortreeDex400::
+	.string "The boy in the treehouse next to\nmine reads every POKéDEX he can.\lShow him yours when it's grown.$"
+
+HoennSeek_Text_Hint_LineErrand2FortreeDex400After::
+	.string "The POKéDEX boy next door says\nyours is the fullest he's ever\lseen. He won't stop talking\labout it.$"
+
+HoennSeek_Text_Hint_LineErrand2MossdeepBase12::
+	.string "My friend down the street judges\nSECRET BASES. He gives furniture\lto people with really fancy ones.$"
+
+HoennSeek_Text_Hint_LineErrand2MossdeepBase12After::
+	.string "My friend says your SECRET BASE is\nthe fanciest he's ever judged.\lHe's out of furniture to give!$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveScarves::
+	.string "A seamstress in LILYCOVE brings\nscarves here for contest winners.\lShe sews them to match a\lPOKéMON's RIBBON.$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveScarvesAfter::
+	.string "The seamstress came in with a new\nscarf. She says a TRAINER's RIBBON\lgave her the idea for it.$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveDeepSea::
+	.string "An old man in LILYCOVE donates sea\nfinds to the museum. He dreams of\lseeing a deep-sea POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2LilycoveDeepSeaAfter::
+	.string "The old man brought a new sea find\nfor the museum. He says a TRAINER\lshowed him a real\ldeep-sea POKéMON.$"
+
+HoennSeek_Text_Hint_LineErrand2PacifidlogSky::
+	.string "The little girl on the next raft\nwatches the sky for dragons all\lday. She's never seen one\lup close.$"
+
+HoennSeek_Text_Hint_LineErrand2PacifidlogSkyAfter::
+	.string "The little girl says a TRAINER\nshowed her a flying dragon up\lclose! She waves at the sky all\lday now.$"
+
+HoennSeek_Text_Hint_LineErrand2SootopolisDance::
+	.string "JUAN's fan practices her water\ndance by the GYM every week. She\ldances with visiting POKéMON too.\lI watch while I work.$"
+
+HoennSeek_Text_Hint_LineErrand2SootopolisDanceAfter::
+	.string "I saw JUAN's fan dancing with your\nPOKéMON by the GYM. Nearly fell\loff my ladder watching!$"
+
+HoennSeek_Text_Hint_LineErrand2Route119Wingull::
+	.string "The lady up the river on ROUTE 119\nraises WINGULL. She told me she'd\llove to meet a PELIPPER.$"
+
+HoennSeek_Text_Hint_LineErrand2Route119WingullAfter::
+	.string "The WINGULL lady from ROUTE 119\nwas here. She says a TRAINER\lhelped her flock, and she's never\lbeen happier.$"
+
+HoennSeek_Text_Hint_LineErrand2ElmLunch::
+	.string "PROF. ELM's wife packs him lunch\nevery day. I see him skip it when\lnobody carries it over to the lab.$"
+
+HoennSeek_Text_Hint_LineErrand2ElmLunchAfter::
+	.string "PROF. ELM's wife says someone's\nbeen taking him his lunch. He even\llooks healthier!$"
+
+HoennSeek_Text_Hint_LineErrand2PichuFan::
+	.string "The girl next to the lab came by\nasking if you had a PICHU. She's\lnever seen one up close.$"
+
+HoennSeek_Text_Hint_LineErrand2PichuFanAfter::
+	.string "The girl next door came by again.\nShe says you showed her a PICHU!\lShe hasn't stopped smiling.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveFishing::
+	.string "The old angler in town used to win\nthe fishing contest until a kid's\lTOTODILE beat him. He misses\lthe water.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveFishingAfter::
+	.string "The old angler's back at the pier!\nHe says a TRAINER's WATER POKéMON\lgot him fishing again.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveHotshot::
+	.string "The old man who shows people\naround town was a hotshot TRAINER\lonce. Grandpa says he still\lbattles CHAMPIONS.$"
+
+HoennSeek_Text_Hint_LineErrand2CherrygroveHotshotAfter::
+	.string "Grandpa says the old guide finally\nhad a real battle against a\lCHAMPION. He's been grinning\lall week.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodCoach::
+	.string "My neighbor PERCY keeps losing\nbattles. He's looking for a strong\lTRAINER to coach him for a\lfew days.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodCoachAfter::
+	.string "My neighbor PERCY won a battle\nyesterday! He says a TRAINER\lcoached him for three days.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodMiltank::
+	.string "A man in town shares MOOMOO MILK\nwith TRAINERS who beat WHITNEY. He\ltold me he likes a TRAINER who can\ltake a hit.$"
+
+HoennSeek_Text_Hint_LineErrand2GoldenrodMiltankAfter::
+	.string "The MOOMOO MILK man says you're\nhis favorite customer. He saves\lthe coldest bottle for you.$"
+
+HoennSeek_Text_Hint_LineErrand2BeastSuicune::
+	.string "The old man near the DANCE THEATER\nsays he saw the three beasts run\lfrom the BURNED TOWER. He'd love\lto see one again.$"
+
+HoennSeek_Text_Hint_LineErrand2BeastSuicuneAfter::
+	.string "The old man near the theater says\na TRAINER showed him all three\lbeasts. He told me the whole\lstory twice.$"
+
+HoennSeek_Text_Hint_LineErrand2TinBells::
+	.string "The old sage in the office by the\nTIN TOWER polishes the bells every\lweek. My dad says his back hurts\ltoo much now.$"
+
+HoennSeek_Text_Hint_LineErrand2TinBellsAfter::
+	.string "My dad says someone helps the old\nsage polish the TIN TOWER bells\lnow. They ring clearer than ever.$"
+
+HoennSeek_Text_Hint_LineErrand2Unown26::
+	.string "The calligraphy teacher here\ncopies UNOWN shapes. He told me\lhe's missing a lot of letters in\lhis book.$"
+
+HoennSeek_Text_Hint_LineErrand2Unown26After::
+	.string "The calligraphy teacher's book is\ncomplete! He says a TRAINER showed\lhim every UNOWN letter.$"
+
+HoennSeek_Text_Hint_LineErrand2BirdsAll::
+	.string "A girl with a flute is staying in\ntown. She asks every sailor about\lthe three legendary birds of\lher song.$"
+
+HoennSeek_Text_Hint_LineErrand2BirdsAllAfter::
+	.string "The flute girl played her song for\nus last night. She says a TRAINER\lshowed her all three birds.$"
+
+HoennSeek_Text_Hint_LineErrand2CaptainLapras::
+	.string "The old captain tells his LAPRAS\nstory to anyone who'll listen. His\lwife's never seen a\lLAPRAS herself.$"
+
+HoennSeek_Text_Hint_LineErrand2CaptainLaprasAfter::
+	.string "The captain's wife finally saw a\nLAPRAS! Now she tells the story\lbetter than he does.$"
+
+HoennSeek_Text_Hint_LineErrand2DragonHatched::
+	.string "Grandma from the clan says dragons\nyou hatch yourself are special.\lShe wants to meet one.$"
+
+HoennSeek_Text_Hint_LineErrand2DragonHatchedAfter::
+	.string "Grandma from the clan met a dragon\na TRAINER hatched. She says it\lreminded her of her first.$"
+
+HoennSeek_Text_Hint_LineErrand2BreederHatched::
+	.string "The breeder next to the DAY-CARE\non ROUTE 34 stops here on her way.\lShe loves seeing POKéMON hatched\lfrom EGGS.$"
+
+HoennSeek_Text_Hint_LineErrand2BreederHatchedAfter::
+	.string "The breeder from ROUTE 34 stopped\nby and showed us a TRAINER's\lhatched POKéMON. She was beaming.$"
+
+HoennSeek_Text_Hint_LineErrand3CherrygroveFishing::
+	.string "Grandpa used to win the fishing\ncontest here. Then a kid with a\lTOTODILE beat him and he\lstopped fishing.$"
 
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"

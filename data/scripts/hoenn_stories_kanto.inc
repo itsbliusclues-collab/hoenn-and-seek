@@ -1502,6 +1502,7 @@ HoennSeek_EventScript_JennySafeAfter:
 	release
 	end
 HoennSeek_EventScript_JennySafeLabDone:
+	call HoennSeek_EventScript_JennyGreenFile
 	msgbox HoennSeek_Text_JennySafeLabDone, MSGBOX_DEFAULT
 	release
 	end

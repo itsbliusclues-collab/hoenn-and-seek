@@ -1708,3 +1708,22 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] CELADON's stranger: the DITTO reveal looks right in daylight and at night.
 - [ ] Her battle feels fair on the top-90 ladder (her team switches a lot and has LEFTOVERS).
 - [ ] On a weekend with MAY's KANTO tag party on the cape, GREEN isn't there; the next weekday night she is.
+
+## GREEN, part B (Dec 20; `region-content-plan.md` part 6)
+- [ ] After meeting GREEN on the cape, the two ROCKET leftovers walk in; the tag battle with GREEN plays well (her team, her moves, the half-party menu).
+- [ ] Saying NO, or losing, sends the ROCKETS off and she asks again next time.
+- [ ] Walking her home: PALLET's new house looks right next to the others; the homecoming scene with her mother.
+- [ ] PALLET's sign at the crossroads, ERIKA's weekend spot by the three flowers.
+- [ ] GREEN's weekly rumor and weekly rematch (RUN forfeits), the DITTO for CLEFAIRY trade, the CLEFAIRY in the house afterwards.
+
+## GREEN, part C (Dec 20; `region-content-plan.md` part 6)
+- [ ] After meeting GREEN: PROF. OAK's GREEN line (once), ETHAN or LYRA's old note in OAK's lab, OFFICER JENNY's DITTO file in VIRIDIAN, DAISY's lines, BILL's GRANDPA and SILVER at INDIGO.
+- [ ] Once she's home: BLUE is in her house the first time you go in; the scene reads well (each speaker's own name card) and he walks out; he's gone after.
+- [ ] BRENDAN's call about GREEN rings once, some steps after walking her home.
+
+
+## Errands, the pass (Dec 20; `region-content-plan.md` part 7)
+- [ ] Hint NPCs in towns and POKéMON CENTERS now point at errands (`ERRAND2_*` lines in `npc_hints.json`): talking a few times, each line names a place and a person you can find from it.
+- [ ] Once an errand is done, the NPC who pointed at it says something new (its `_AFTER` line), never the old hint again.
+- [ ] Busy hint NPCs (CELADON's and CERULEAN's POKéMON CENTER, ECRUTEAK's youngster) take turns between all their lines without one crowding out the rest.
+- [ ] Spot-check five errands against `hoenn-docs/errand-refs.md`: each one is mentioned by the voices listed there.
