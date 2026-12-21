@@ -8885,6 +8885,82 @@ Ability: Imposter
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Transform
 
+=== TRAINER_EDWIN_2 ===
+Name: GRUNT
+Class: Team Rocket Hns
+Pic: Rocket Grunt M Hns
+Gender: Male
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion
+Mugshot: Dark Red
+
+Weezing @ Black Sludge
+Level: 60
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Fire Blast
+- Will-O-Wisp
+- Pain Split
+
+Houndoom @ Charcoal
+Level: 60
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Nasty Plot
+- Sludge Bomb
+
+Crobat @ Sharp Beak
+Level: 61
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Poison
+- Brave Bird
+- U-turn
+- Taunt
+
+=== TRAINER_EDWIN_3 ===
+Name: GRUNT
+Class: Team Rocket Hns
+Pic: Rocket Grunt F Hns
+Gender: Female
+Music: Rocket
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion
+Mugshot: Dark Red
+
+Arbok @ Poison Barb
+Level: 60
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Crunch
+- Earthquake
+- Glare
+
+Persian @ Silk Scarf
+Level: 60
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Bite
+- Fury Swipes
+- U-turn
+
+Muk @ Black Sludge
+Level: 61
+Ability: Poison Touch
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gunk Shot
+- Shadow Sneak
+- Ice Punch
+- Curse
+
 === TRAINER_GABRIELLE_2 ===
 Name: MAYLENE
 Class: Leader Hns

@@ -310,6 +310,7 @@ s32 HoennRobinSparAce(const struct Trainer *trainer);
 void HoennUpdateStories(void);
 void HoennUpdateErrands(void);
 void HoennUpdateGreen(void); // src/hoenn_green.c
+u16 HoennGreenDueCall(void);  // src/hoenn_green.c: BRENDAN's call once she's home (end of the call chain)
 void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
 bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
 u32 HoennFirstPartyEgg(void);

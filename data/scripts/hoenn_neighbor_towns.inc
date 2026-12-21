@@ -159,6 +159,7 @@ HoennSeek_EventScript_OaksLabNeighbor::
 	lock
 	faceplayer
 	call HoennSeek_EventScript_NeighborSpeaker
+	call HoennSeek_EventScript_NeighborGreen
 	msgbox HoennSeek_Text_LabAide, MSGBOX_DEFAULT
 	release
 	end

@@ -880,6 +880,24 @@
 #define FLAG_HOENN_HIDE_GREEN_STRANGER  (HOENN_23_FLAGS_SPARE + 0x11) // CELADON's stranger (set on every load unless due)
 #define FLAG_HOENN_HIDE_GREEN_CAPE      (HOENN_23_FLAGS_SPARE + 0x12) // GREEN on ROUTE 25 (set on every load unless due)
 #define FLAG_HOENN_HIDE_GREEN_DITTO     (HOENN_23_FLAGS_SPARE + 0x13) // the DITTO the stranger turns into (only during the scene)
+// Part B: ROCKET's ambush on the cape (a tag battle with GREEN), walking her home
+// to PALLET, her weekly rematch and rumor at home, her DITTO trade.
+#define FLAG_HOENN_GREEN_ROCKETS_WON    (HOENN_23_FLAGS_SPARE + 0x14) // you and GREEN beat the two grunts on the cape
+#define FLAG_HOENN_HIDE_GREEN_ROCKETS   (HOENN_23_FLAGS_SPARE + 0x15) // the two grunts (only during the ambush)
+#define FLAG_HOENN_GREEN_HOME           (HOENN_23_FLAGS_SPARE + 0x16) // you walked her home: she lives in PALLET House 3
+#define FLAG_HOENN_HIDE_GREEN_HOME      (HOENN_23_FLAGS_SPARE + 0x17) // GREEN in PALLET House 3 (set on every load unless home)
+#define FLAG_HOENN_GREEN_TRADED         (HOENN_23_FLAGS_SPARE + 0x18) // her DITTO trade is done (traded-mon slot 19)
+#define FLAG_HOENN_GREEN_MOM_TOLD       (HOENN_23_FLAGS_SPARE + 0x19) // her mother told you about the daughter who left
+#define FLAG_HOENN_GREEN_HOMECOMING     (HOENN_23_FLAGS_SPARE + 0x1A) // the reunion with her mother has played
+// Part C: her ties to the people around her (BLUE's visit, OAK, ETHAN or LYRA,
+// BRENDAN's call). The other ties are hint lines and one-line hooks.
+#define FLAG_HOENN_GREEN_BLUE_SCENE     (HOENN_23_FLAGS_SPARE + 0x1B) // BLUE's visit to her house has played
+#define FLAG_HOENN_HIDE_GREEN_BLUE      (HOENN_23_FLAGS_SPARE + 0x1C) // BLUE in PALLET House 3 (only during his visit)
+#define FLAG_HOENN_GREEN_NEIGHBOR_NOTE  (HOENN_23_FLAGS_SPARE + 0x1D) // ETHAN or LYRA asked about the note in OAK's files
+#define FLAG_HOENN_GREEN_OAK_TOLD       (HOENN_23_FLAGS_SPARE + 0x1E) // OAK told you she used to read his notes
+#define FLAG_HOENN_CALL_GREEN_HOME      (HOENN_23_FLAGS_SPARE + 0x1F) // BRENDAN's call once she's home (HOENN_CALL_GREEN_HOME)
+#define FLAG_HOENN_WEEKLY_GREEN_BATTLE  (HOENN_23_KANTO_WEEKLY + 0x16) // beat GREEN at home this week
+#define FLAG_HOENN_WEEKLY_GREEN_RUMOR   (HOENN_23_KANTO_WEEKLY + 0x17) // she told you this week's rumor
 #define VAR_HOENN_VS_SEEKER_WINS        (HOENN_23_VARS_SPARE + 0x07)  // rematches won (the last shared/Kanto spare var)
 // "Beaten in a rematch at least once", a bit per regular rematch slot (REMATCH_*,
 // 0-75; slots never move). Five vars from the END of the Hoenn stories' spare
@@ -921,10 +939,11 @@
 #define HOENN_TRADE_SLOT_CORPHISH  16 // RUSTBORO House 3, the old man: LOTAD
 #define HOENN_TRADE_SLOT_LUVDISC   17 // SOOTOPOLIS House 4: WAILMER
 #define HOENN_TRADE_SLOT_HOOTHOOT  18 // VIOLET House 2, the food-name LASS: SPEAROW
-#define HOENN_TRADE_SLOTS          19
+#define HOENN_TRADE_SLOT_DITTO     19 // PALLET House 3, GREEN: CLEFAIRY
+#define HOENN_TRADE_SLOTS          20
 #define HOENN_TRADE_NAMED_SLOTS    13 // slots 0-12 (the first block of names)
-#define HOENN_TRADE_EXTRA_FIRST    15 // slots 15-18 (the second block)
-#define HOENN_TRADE_EXTRA_SLOTS    4
+#define HOENN_TRADE_EXTRA_FIRST    15 // slots 15-19 (the second block)
+#define HOENN_TRADE_EXTRA_SLOTS    5
 
 // Their done flags: the top of the Kanto stories block (the errand generator
 // stops at +0xFB). Each trade can be made once.

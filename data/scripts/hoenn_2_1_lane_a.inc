@@ -165,6 +165,7 @@ HoennSeek_EventScript_ElmJournalDoll:
 
 HoennSeek_EventScript_OakJournal::
 	call HoennSeek_EventScript_OakJournalDoll
+	call HoennSeek_EventScript_OakGreen
 	goto PalletTown_Lab_EventScript_Oak
 HoennSeek_EventScript_OakJournalDoll:
 	goto_if_set FLAG_HOENN_JOURNAL_DOLL_KANTO, HoennSeek_EventScript_JournalDollReturn

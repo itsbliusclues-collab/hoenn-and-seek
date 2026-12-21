@@ -241,7 +241,7 @@
       "key": "ERIKA", "slot": 11, "part": "2.1-19",
       "gym": "CeladonCity_Gym_hns", "trainer": "OBJ_EVENT_GFX_ERIKA_HNS", "story_flag": "0",
       "beaten": "FLAG_DEFEATED_CELADON_GYM", "guide": null, "dojo": "FLAG_HIDE_DOJO_ERIKA", "cameo": "FLAG_HIDE_FOUNTAIN_ERIKA",
-      "spot": {"map": "PalletTown_hns", "x": 4, "y": 14, "facing": "LEFT", "elevation": 3},
+      "spot": {"map": "PalletTown_hns", "x": 4, "y": 17, "facing": "DOWN", "elevation": 3},
       "line": [
         "Oh, hello… I'm sorry, I was nearly asleep.",
         "On weekends I visit PALLET TOWN. The flowers here grow so freely, with no one to tend them.",
