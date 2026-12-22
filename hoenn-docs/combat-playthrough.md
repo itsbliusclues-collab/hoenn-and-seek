@@ -7,7 +7,7 @@ Aidan asked for every gym, Elite Four and difficult tag battle to be fought at t
 - **2,045 battles**, all in the emulator with the game's own AI on both sides, switching included. None got stuck.
 - **Three teams**, one per Johto starter, at the NORMAL level cap for that point. Each has only what a player could have by then: evolutions, level-up moves, TMs already in reach, one plain held item, average IVs.
 - **Our side never uses the BAG**, and the opponents do use their FULL RESTOREs. A person with potions does a bit better than these numbers.
-- **Each fight starts at full health.** JENNY's whole gauntlet is the exception. The Elite Fours weren't fought as one run.
+- **Each fight starts at full health.** The Elite Fours weren't fought as one run.
 - "Knowing their team" plays like a second try; "first try" doesn't know what's coming.
 
 ## What stands out
@@ -117,6 +117,8 @@ MAY's new lead alone (7 of 30) and the healing with weaker grunts alone (1 of 14
 With a partner, their Pokémon count in the last column, and our three were a different pick of the six in every trial.
 
 ### The friends
+
+An empty cell wasn't fought.
 
 | Fight | Our level | Theirs | Won, knowing their team | Won, first try | Left standing after a win |
 |---|---|---|---|---|---|
