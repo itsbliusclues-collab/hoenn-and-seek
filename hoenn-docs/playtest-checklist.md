@@ -1750,7 +1750,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] SINJOH's last-plate scene with STEVEN after meeting CYNTHIA: her one line reads well after his (the emulator test only checked she's there).
 
 ## Sinnoh visitors, BARRY + PALMER (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
-- [ ] BARRY on ROUTE 38 after your fourth JOHTO BADGE, ROUTE 7 after the fourth KANTO one, ROUTE 102 after the fourth HOENN one: he walks up, battles, gives his gift and runs off. Does he run off cleanly from where you stood?
+- [ ] BARRY on ROUTE 38 after your fourth JOHTO BADGE, ROUTE 7 after the fourth KANTO one, ROUTE 102 after the fourth HOENN one, each only once you've beaten him in the region before: he walks up, battles, gives his gift and runs off. Does he run off cleanly from where you stood?
 - [ ] Losing to him leaves him on the route for another try.
 - [ ] After all three, BARRY in the BATTLE TOWER lobby (weekly), then PALMER beside him after the first win there. Teams feel right at your level? (PALMER has three Pokémon, as in Platinum.)
 - [ ] Does BARRY read like himself (the fine, the countdown, his dad)? Placeholder sprite until real art.

@@ -22,7 +22,7 @@ Each stands with a partner Pokémon where there's room. "Battles from" is the ti
 | BYRON, BERTHA | RUSTBORO, LAVARIDGE | 〃 | WALLACE beaten |
 | FLINT, VOLKNER | MAUVILLE by the GAME CORNER, NEW MAUVILLE's generator room | weekday evenings and nights | WALLACE beaten |
 | CYNTHIA | RUINS OF ALPH lab on weekdays (talk), SKY PILLAR's door on weekends | mornings and days | all three titles |
-| BARRY | ROUTE 38, ROUTE 7, ROUTE 102; then the BATTLE TOWER lobby with PALMER | always | each region's fourth BADGE |
+| BARRY | ROUTE 38, ROUTE 7, ROUTE 102; then the BATTLE TOWER lobby with PALMER | always | each region's fourth BADGE, one region at a time |
 | ROWAN, LUCAS, DAWN | ELM's, OAK's, then BIRCH's lab; DAWN stays in LILYCOVE's CONTEST LOBBY | always | each region's title |
 | LOOKER, CHARON | BLACKTHORN, VIRIDIAN, PACIFIDLOG; MAGMA HIDEOUT 4F | always | each region's five JENNY cases |
 | REGGIE | ROUTE 34 DAY-CARE | always | talk only, from the JOHTO title |
@@ -62,7 +62,7 @@ In `src/hoenn_visitors.c`.
 
 ## BARRY and PALMER
 
-`src/hoenn_barry.c`, `data/scripts/hoenn_barry.inc`. BARRY walks up to you (sight 4, a script that isn't a `trainerbattle`). Lose and he stays; win and he runs off. With all three regions done (`FLAG_HOENN_BARRY_ALL_BEATEN`, set on the next map load) he's visitor 13 in the BATTLE TOWER lobby, and his first loss there brings PALMER, visitor 14 (class TOWER TYCOON). Test: `sinnoh_barry_run.py`.
+`src/hoenn_barry.c`, `data/scripts/hoenn_barry.inc`. BARRY walks up to you (sight 4, a script that isn't a `trainerbattle`). Lose and he stays; win and he runs off. He goes JOHTO, KANTO, HOENN: each waits for the one before, because his lines do ("You again?!"). With all three regions done (`FLAG_HOENN_BARRY_ALL_BEATEN`, set on the next map load) he's visitor 13 in the BATTLE TOWER lobby, and his first loss there brings PALMER, visitor 14 (class TOWER TYCOON). Test: `sinnoh_barry_run.py`.
 
 ## PROF. ROWAN, LUCAS and DAWN
 
@@ -82,6 +82,6 @@ In `src/hoenn_visitors.c`.
 `src/hoenn_sinnoh_extras.c`, `data/scripts/hoenn_sinnoh_extras.inc`. A battle a week; `VAR_HOENN_PAUL/ZOEY/RILEY_WEEK` hold the week of the last win (`VAR_HOENN_WEEK_SEEN | 0x8000`, so 0 means never).
 
 - **REGGIE** gives a DESTINY KNOT once you've beaten PAUL, his younger brother. PAUL gives nothing.
-- **ZOEY** stands on the tile of the hall's SAILOR, who is away while she's in. First win: a ZOOM LENS.
+- **ZOEY** stands on the tile of the hall's SAILOR, who is away while she's in. First win: a ZOOM LENS (with no room, the win doesn't count as the first).
 - **RILEY** names the stat of your lead's best IV (`HoennRileyAuraRead`). First win: a RIOLU EGG, which waits until the party has room. RIOLU and LUCARIO are `bonus_species` in `distribution.json`, so PANGEA's unlock doesn't ask for them.
-- **Test:** `sinnoh_extras_run.py`.
+- **Test:** `sinnoh_extras_run.py`. The Dec 22 review's fixes (BARRY's order, ZOEY with a full BAG, ROWAN after his gift): `sinnoh_review_run.py`.

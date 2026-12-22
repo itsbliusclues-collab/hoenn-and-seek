@@ -1075,7 +1075,7 @@ HoennSeek_Text_VisitorMentionLucian:
 	.string "SABRINA: I foresaw a visitor. A\n"
 	.string "reader, from SINNOH's LEAGUE.\p"
 	.string "LUCIAN. He reads on the south\n"
-	.string "street in the evenings. You will\n"
+	.string "street in the evenings. You will\l"
 	.string "meet him.$"
 
 HoennSeek_Text_VisitorMentionByron:

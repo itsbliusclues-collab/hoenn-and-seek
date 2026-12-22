@@ -4019,7 +4019,7 @@ HoennSeek_Text_JournalVisitorBarryFoundText::
 	.string "BARRY, PALMER's son, battled you\nin JOHTO, KANTO and HOENN. Now he\lwaits in the BATTLE TOWER's lobby\lfor a weekly match, and his dad\lPALMER, the TOWER TYCOON, battles\lyou there too.$"
 
 HoennSeek_Text_JournalVisitorBarryStep1::
-	.string "Beaten on\n{STR_VAR_2}.\lStill waiting for you:\l{STR_VAR_3},\lonce you hold four BADGES there.$"
+	.string "Beaten on\n{STR_VAR_2}.\lStill to come, in this order:\l{STR_VAR_3},\lonce you hold four BADGES there.$"
 
 HoennSeek_Text_JournalVisitorRowanHint::
 	.string "A stern professor?$"

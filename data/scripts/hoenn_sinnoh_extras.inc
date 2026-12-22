@@ -113,7 +113,15 @@ HoennSeek_EventScript_Zoey::
 HoennSeek_EventScript_ZoeyGift:
 	msgbox HoennSeek_Text_ZoeyWon, MSGBOX_DEFAULT
 	giveitem ITEM_ZOOM_LENS
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_ZoeyBagFull
 	msgbox HoennSeek_Text_ZoeyLens, MSGBOX_DEFAULT
+	release
+	end
+@ No room: this win doesn't count as the first, so next week's gives the lens
+@ (as for the visitors, HoennSeek_EventScript_VisitorFirstWin).
+HoennSeek_EventScript_ZoeyBagFull:
+	clearflag FLAG_HOENN_BEAT_ZOEY
+	msgbox HoennSeek_Text_VisitorBagFull, MSGBOX_DEFAULT
 	release
 	end
 HoennSeek_EventScript_ZoeyFirst:
