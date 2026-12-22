@@ -447,3 +447,4 @@ Add your row at the end.
 | SINNOH visitors, LUCAS (Dec 21, Aidan): PROF. ROWAN's tour, LUCAS, DAWN: +7,664 B release, +7,520 B debug | 26,246,628 / 7,136 KB | 26,357,732 / 7,027 KB | 256,312 B (97.78%, release, unchanged) |
 | SINNOH visitors, LOOKER (Dec 21, Aidan): LOOKER and CHARON: +5,168 B release, +5,088 B debug | 26,251,796 / 7,131 KB | 26,362,820 / 7,023 KB | 256,312 B (97.78%, release, unchanged) |
 | SINNOH visitors, the one-offs (Dec 21, Aidan): PAUL and REGGIE, ZOEY, RILEY, the visitors' call: +8,544 B release, +8,480 B debug | 26,260,340 / 7,123 KB | 26,371,300 / 7,014 KB | 256,312 B (97.78%, release, unchanged) |
+| SINNOH visitors, review fixes (Dec 22): BARRY's order, ZOEY's gift with a full BAG, ROWAN after his gift, a cut-off line: +240 B release, +48 B debug | 26,260,580 / 7,123 KB | 26,371,348 / 7,014 KB | 256,312 B (97.78%, release, unchanged) |
