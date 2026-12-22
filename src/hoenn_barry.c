@@ -36,6 +36,7 @@
 #include "battle.h"
 #include "battle_setup.h"
 #include "data.h"
+#include "string_util.h"
 #include "constants/battle.h"
 #include "constants/flags.h"
 #include "constants/items.h"
@@ -130,6 +131,22 @@ bool32 HoennIsBarryTrainer(const struct Trainer *trainer)
         if (GetTrainerStructFromId(sRegions[i].trainerId) == trainer)
             return TRUE;
     return FALSE;
+}
+
+// special HoennBarryBufferBadges (VAR_0x8004 = region): how many of its BADGES
+// you hold, in words, in STR_VAR_1. He asks for four, but you can walk past him
+// with any number ("the kid with seven JOHTO BADGES").
+static const u8 *const sBadgeWords[] =
+{
+    COMPOUND_STRING("four"), COMPOUND_STRING("five"), COMPOUND_STRING("six"),
+    COMPOUND_STRING("seven"), COMPOUND_STRING("eight"),
+};
+
+void HoennBarryBufferBadges(void)
+{
+    u32 badges = RegionBadges(VarGet(VAR_0x8004));
+
+    StringCopy(gStringVar1, sBadgeWords[min(max(badges, 4), 8) - 4]);
 }
 
 // specialvar VAR_RESULT, HoennBarryRegionWon (VAR_0x8004 = region, after the

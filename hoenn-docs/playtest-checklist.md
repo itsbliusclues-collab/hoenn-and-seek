@@ -1776,3 +1776,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] RILEY + LUCARIO at MT. SILVER: does the aura line name the right stat for your lead? The RIOLU EGG with a full party (he waits), then with room. Does it hatch?
 - [ ] Placeholder sprites for all four until real art.
 - [ ] ETHAN or LYRA's call about the SINNOH visitors, once you're JOHTO CHAMPION: does it come at a good moment, not on top of their CHAMPION call?
+
+## Playthrough fixes (Dec 22)
+- [ ] A two-person phone call (BRENDAN and MAY): does each line show the right name? Only talks in person were checked in the emulator.
+- [ ] MOM's tip about your starter's family: does it come at a good moment (3 BADGES, 4 for TOTODILE)?
+- [ ] On a save that's a few days old, pick a day and then a time at a POKéMON CENTER clock: the start menu still shows that day.

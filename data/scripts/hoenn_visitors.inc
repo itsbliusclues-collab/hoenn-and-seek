@@ -366,6 +366,18 @@ HoennSeek_Text_VisitorWakeFirst::
 	.string "FLOATZEL and I had to see it with\n"
 	.string "our own eyes!$"
 
+@ Before you've met the red GYARADOS there (RedGyaradosMet, src/hoenn_visitors.c).
+HoennSeek_Text_VisitorWakeFirstEarly::
+	.string "WAKE: WAHAHAHA! Who goes there?\n"
+	.string "A fellow fan of the water?\p"
+	.string "The masked master of the waves!\n"
+	.string "The pride of PASTORIA!\p"
+	.string "It's CRASHER WAKE!\p"
+	.string "I heard the GYARADOS here are\n"
+	.string "raging like never before!\p"
+	.string "FLOATZEL and I had to see it with\n"
+	.string "our own eyes!$"
+
 HoennSeek_Text_VisitorWakeAgain::
 	.string "WAKE: This lake has spirit!\n"
 	.string "Like a crowd before a big match!\p"

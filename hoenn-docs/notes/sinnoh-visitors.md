@@ -36,6 +36,7 @@ Each stands with a partner Pokémon where there's room. "Battles from" is the ti
 
 - **They have a save block of their own**, flags 0x2B00–0x2B7F and vars 0x7180–0x7187 (save version 12). **The flags are full**, so the newest ones are at `HOENN_FLAGS_SPARE` + 0x60–0x6E. Vars are free from 0x7185.
 - **Visitor numbers are saved through the flags: only append.** All 16 are taken, so a new character needs code of their own, like LOOKER's and PAUL's.
+- **Visitors appear before their gate** (the gate is only for the battle), so a first line can't assume the story there is done. WAKE has a second one, `HoennSeek_Text_VisitorWakeFirstEarly`, until you've met the red GYARADOS (`RedGyaradosMet`).
 - **Trainers** are unused Emerald slots at the end of `LATE_TRAINERS`, all on the progress ladder: each file's `HoennIs…Trainer` is asked by `HoennIsVisitorTrainer`. A trainer's name holds 10 characters (CRASHER WAKE is WAKE; trainerproc's error is "excess elements in array initializer").
 
 ## The visitor engine
@@ -62,7 +63,7 @@ In `src/hoenn_visitors.c`.
 
 ## BARRY and PALMER
 
-`src/hoenn_barry.c`, `data/scripts/hoenn_barry.inc`. BARRY walks up to you (sight 4, a script that isn't a `trainerbattle`). Lose and he stays; win and he runs off. He goes JOHTO, KANTO, HOENN: each waits for the one before, because his lines do ("You again?!"). With all three regions done (`FLAG_HOENN_BARRY_ALL_BEATEN`, set on the next map load) he's visitor 13 in the BATTLE TOWER lobby, and his first loss there brings PALMER, visitor 14 (class TOWER TYCOON). Test: `sinnoh_barry_run.py`.
+`src/hoenn_barry.c`, `data/scripts/hoenn_barry.inc`. He says how many of the region's BADGES you hold (`HoennBarryBufferBadges`, "four" to "eight" in STR_VAR_1). BARRY walks up to you (sight 4, a script that isn't a `trainerbattle`). Lose and he stays; win and he runs off. He goes JOHTO, KANTO, HOENN: each waits for the one before, because his lines do ("You again?!"). With all three regions done (`FLAG_HOENN_BARRY_ALL_BEATEN`, set on the next map load) he's visitor 13 in the BATTLE TOWER lobby, and his first loss there brings PALMER, visitor 14 (class TOWER TYCOON). Test: `sinnoh_barry_run.py`.
 
 ## PROF. ROWAN, LUCAS and DAWN
 

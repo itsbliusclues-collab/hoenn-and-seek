@@ -159,6 +159,24 @@ void HoennSetWeekday(u32 weekday)
     VarSet(VAR_HOENN_WEEK_SEEN, WeekOfLocalDay(days) + 1);
 }
 
+// A wall clock just set the time (Task_SetClock_Confirmed, src/wallclock.c).
+// Emerald puts the day count back to 0 there, which is right in the opening,
+// the only time Emerald's clock can be set. HnS lets you set it in every
+// Pokémon Center, and the weekday hangs on the day count: three days into a
+// save, choosing SATURDAY and then a time left you on WEDNESDAY. So once the
+// clock runs, only the time changes and the day count stays.
+void HoennSetClockTime(u32 hours, u32 minutes)
+{
+    s32 days = 0;
+
+    if (FlagGet(FLAG_SYS_CLOCK_SET))
+    {
+        RtcCalcLocalTime();
+        days = max(gLocalTime.days, 0); // below 0 if the cartridge's clock was set back
+    }
+    RtcCalcLocalTimeOffset(days, hours, minutes, 0);
+}
+
 // Part 3: the title screen's reset-clock screen (src/reset_rtc_screen.c) just
 // set a new time. HnS records the new day count there without running the
 // daily reset (VarSet(VAR_DAYS, ...)), so a reset clock never hands out a free

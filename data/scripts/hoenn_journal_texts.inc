@@ -3833,10 +3833,10 @@ HoennSeek_Text_JournalVisitorWakeTitle::
 	.string "CRASHER WAKE$"
 
 HoennSeek_Text_JournalVisitorWakeRumor::
-	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about the red\lGYARADOS. CRASHER WAKE, a SINNOH\lGYM LEADER! TUESDAYS and\lSATURDAYS, I think.$"
+	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about its\lGYARADOS. CRASHER WAKE, a SINNOH\lGYM LEADER! TUESDAYS and\lSATURDAYS, I think.$"
 
 HoennSeek_Text_JournalVisitorWakeFoundText::
-	.string "CRASHER WAKE of PASTORIA came to\nsee the lake that made a\lGYARADOS red.$"
+	.string "CRASHER WAKE of PASTORIA came to\nsee the LAKE OF RAGE and\lits GYARADOS.$"
 
 HoennSeek_Text_JournalVisitorWakeWhen::
 	.string "By day or in the evening.$"

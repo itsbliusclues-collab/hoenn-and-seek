@@ -1723,13 +1723,13 @@ HoennSeek_Text_Hint_LineStoryVsSeekerFame::
 	.string "Every trainer around here talks\nabout someone who beats them, then\lcomes back and beats them again.\pThat's you, isn't it, {PLAYER}?\nThey all keep their eyes open for\lyour signal now.$"
 
 HoennSeek_Text_Hint_LineStoryMomChikorita::
-	.string "PROF. ELM dropped by today.\pHe says CHIKORITA families\nsunbathe in a meadow off ROUTE 46.\pHe thought you'd like to see them,\nsince yours started it all!$"
+	.string "MOM: PROF. ELM dropped by today.\pHe says CHIKORITA families\nsunbathe in a meadow off ROUTE 46.\pHe thought you'd like to see them,\nsince yours started it all!$"
 
 HoennSeek_Text_Hint_LineStoryMomCyndaquil::
-	.string "PROF. ELM dropped by today.\pHe says TYPHLOSION nest in the\nBURNED TOWER at night.\pHe thought you'd like to see them,\nsince yours started it all!$"
+	.string "MOM: PROF. ELM dropped by today.\pHe says TYPHLOSION nest in the\nBURNED TOWER at night.\pHe thought you'd like to see them,\nsince yours started it all!$"
 
 HoennSeek_Text_Hint_LineStoryMomTotodile::
-	.string "PROF. ELM dropped by today.\pHe says a FERALIGATR raises its\nTOTODILE in the LAKE OF RAGE.\pHe thought you'd like to see them,\nsince yours started it all!$"
+	.string "MOM: PROF. ELM dropped by today.\pHe says a FERALIGATR raises its\nTOTODILE in the LAKE OF RAGE.\pHe thought you'd like to see them,\nsince yours started it all!$"
 
 HoennSeek_Text_Hint_LineStoryAideRunawayTotodile::
 	.string "Our lab's TOTODILE is still\nloose somewhere.\pA fisherman at the LAKE OF RAGE\nkeeps losing his bait. That's\lour guess!\pIt knows our lab's smell. If it\nsees you, it'll come to you!$"
@@ -2308,7 +2308,7 @@ HoennSeek_Text_Hint_LineStoryVisitorMaylene::
 	.string "A girl from SINNOH trains barefoot\nwith CHUCK's students by the\lCIANWOOD shore.\pThey say she's a GYM LEADER,\nMAYLENE. MONDAY, WEDNESDAY and\lFRIDAY by day.$"
 
 HoennSeek_Text_Hint_LineStoryVisitorWake::
-	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about the\lred GYARADOS.\pCRASHER WAKE, a SINNOH GYM LEADER!\nTUESDAYS and SATURDAYS, I think.$"
+	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about\lits GYARADOS.\pCRASHER WAKE, a SINNOH GYM LEADER!\nTUESDAYS and SATURDAYS, I think.$"
 
 HoennSeek_Text_Hint_LineStoryVisitorFantina::
 	.string "A lady from SINNOH sings along at\nthe dance teacher's house on\lTUESDAY and THURSDAY evenings.\pHer name is FANTINA. She leads a\nGYM there, with ghosts!$"
