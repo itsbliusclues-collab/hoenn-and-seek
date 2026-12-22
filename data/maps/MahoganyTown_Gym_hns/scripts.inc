@@ -119,6 +119,7 @@ MahoganyTown_Gym_EventScript_Pryce_Battle3::
 MahoganyTown_Gym_EventScript_Pryce_Defeated::
 	msgbox MahoganyTown_Gym_Text_CherishPokemon, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_PRYCE @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionCandice @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	closemessage
 	release
 	end

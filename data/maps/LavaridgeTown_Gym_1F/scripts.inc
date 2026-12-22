@@ -52,6 +52,7 @@ LavaridgeTown_Gym_1F_EventScript_Flannery::
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchFlannery @ Hoenn & Seek (13b)
 	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostBattle, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_FLANNERY @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionBertha @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	release
 	end
 

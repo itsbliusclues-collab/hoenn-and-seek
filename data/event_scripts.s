@@ -1197,6 +1197,11 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_seeker_talk_texts.inc" @ Hoenn & Seek 2.3: the phone trainers' VS. SEEKER lines (generated)
 	.include "data/scripts/hoenn_errands.inc" @ Hoenn & Seek (Dec 19): errands, generated from data/hoenn/errands.json
 	.include "data/scripts/hoenn_green.inc" @ Hoenn & Seek (Dec 20): plan part 6, GREEN (part A)
+	.include "data/scripts/hoenn_visitors.inc" @ Hoenn & Seek (Dec 20): the Sinnoh visitors (part S1)
+	.include "data/scripts/hoenn_barry.inc" @ Hoenn & Seek (Dec 21): BARRY and PALMER (Sinnoh visitors)
+	.include "data/scripts/hoenn_rowan.inc" @ Hoenn & Seek (Dec 21): PROF. ROWAN, LUCAS and DAWN (Sinnoh visitors)
+	.include "data/scripts/hoenn_looker.inc"
+	.include "data/scripts/hoenn_sinnoh_extras.inc"
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"

@@ -83,6 +83,7 @@ MauvilleCity_Gym_EventScript_Wattson::
 	goto_if_unset FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_Gym_EventScript_CompletedNewMauville
 	call HoennSeek_EventScript_WattsonLights @ Hoenn & Seek 2.3 H39
 	call HoennSeek_EventScript_WattsonBet @ Hoenn & Seek 2.3 K28
+	call HoennSeek_EventScript_VisitorMentionVolkner @ Hoenn & Seek Sinnoh visitors S5
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchWattson @ Hoenn & Seek (13b)
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_WATTSON @ Hoenn & Seek (Dec 20): where to find them next

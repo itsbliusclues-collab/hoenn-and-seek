@@ -97,6 +97,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EcruteakCity_DanceTeacher_hoenn_EventScript_Npc5",
       "flag": "FLAG_HOENN_CHAIN_MORTY_DANCE"
+    },
+    {
+      "local_id": "LOCALID_HOENN_VISITOR_FANTINA",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY_HNS",
+      "x": 9,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcruteakCity_DanceTeacher_hoenn_EventScript_Npc6",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_FANTINA"
+    },
+    {
+      "local_id": "LOCALID_HOENN_VISITOR_FANTINA_MON",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MISMAGIUS",
+      "x": 10,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_HousePet",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_FANTINA"
     }
   ],
   "warp_events": [

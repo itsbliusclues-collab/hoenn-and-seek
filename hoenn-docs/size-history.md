@@ -440,3 +440,10 @@ Add your row at the end.
 | Part | Release | Debug | EWRAM |
 |---|---|---|---|
 | `hoenn` at `a1c755010` (Dec 21: GREEN parts B and C and the errands pass, #375 to #377, merged) | 26,180,980 / 7,200 KB | 26,310,100 / 7,074 KB | 256,292 B (97.77%, release) |
+| SINNOH visitors, S1 (Dec 21, Aidan): the visitor engine, JOHTO's five, save version 12; most of the release growth is LTO inlining around the save code: +26,064 B release, +8,480 B debug | 26,189,508 / 7,192 KB | 26,301,428 / 7,082 KB | 256,320 B (97.78%, release, +40 B) |
+| SINNOH visitors, S2–S4 (Dec 21, Aidan): mention lines, journal rows, VS. SEEKER battles, KANTO's three, HOENN's two: +13,776 B release, +13,792 B debug | 26,203,284 / 7,178 KB | 26,315,220 / 7,069 KB | 256,320 B (97.78%, release, unchanged) |
+| SINNOH visitors, S5–S6 (Dec 21, Aidan): VOLKNER + FLINT, two weekend spots, CYNTHIA: +10,752 B release, +10,752 B debug | 26,214,036 / 7,168 KB | 26,325,972 / 7,059 KB | 256,304 B (97.77%, release, −16 B) |
+| SINNOH visitors, BARRY (Dec 21, Aidan): BARRY and PALMER; measured after merging `hoenn` with GREEN part B: +24,928 B release, +24,240 B debug | 26,238,964 / 7,144 KB | 26,350,212 / 7,035 KB | 256,312 B (97.78%, release, +8 B) |
+| SINNOH visitors, LUCAS (Dec 21, Aidan): PROF. ROWAN's tour, LUCAS, DAWN: +7,664 B release, +7,520 B debug | 26,246,628 / 7,136 KB | 26,357,732 / 7,027 KB | 256,312 B (97.78%, release, unchanged) |
+| SINNOH visitors, LOOKER (Dec 21, Aidan): LOOKER and CHARON: +5,168 B release, +5,088 B debug | 26,251,796 / 7,131 KB | 26,362,820 / 7,023 KB | 256,312 B (97.78%, release, unchanged) |
+| SINNOH visitors, the one-offs (Dec 21, Aidan): PAUL and REGGIE, ZOEY, RILEY, the visitors' call: +8,544 B release, +8,480 B debug | 26,260,340 / 7,123 KB | 26,371,300 / 7,014 KB | 256,312 B (97.78%, release, unchanged) |

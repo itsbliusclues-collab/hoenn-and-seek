@@ -256,6 +256,7 @@ SinjohRuins_Lab_FinalPlateScene::
 	waitstate
 	msgbox SinjohRuins_Lab_Text_FinalPlateScene2, MSGBOX_DEFAULT
 	closemessage
+	call HoennSeek_EventScript_SinjohCynthia  @ Hoenn & Seek: CYNTHIA's line
 	applymovement LOCALID_PLAYER, SinjohRuins_Lab_Movement_PlayerLeaveLab
 	applymovement LOCALID_SINJOHRUINS_LAB_STEVEN, SinjohRuins_Lab_Movement_StevenLeaveLab
 	waitmovement 0

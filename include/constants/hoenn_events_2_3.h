@@ -955,4 +955,7 @@
 // Errands (Dec 19, region content plan): generated flag names and ids.
 #include "constants/hoenn_errands.h"
 
+// The Sinnoh visitors (Dec 20): their own save block.
+#include "constants/hoenn_events_sinnoh.h"
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

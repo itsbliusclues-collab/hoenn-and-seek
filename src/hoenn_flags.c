@@ -187,6 +187,14 @@ STATIC_ASSERT(HOENN_23_KANTO_VARS == HOENN_23_VARS_START, Hoenn23FirstVarBlock);
 BLOCK_ORDER(HOENN_23_KANTO_VARS,       HOENN_23_HOENN_VARS);
 BLOCK_ORDER(HOENN_23_HOENN_VARS,       HOENN_23_VARS_SPARE);
 STATIC_ASSERT(HOENN_23_VARS_SPARE < HOENN_23_VARS_START + HOENN_23_VARS_COUNT, Hoenn23VarsInsideRange);
+// Dec 20: the Sinnoh visitors' block follows 2.3's end to end.
+STATIC_ASSERT(offsetof(struct SaveBlock3, hoennSinnohFlags) == 0x62C, HoennHarnessSinnohFlagsOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock3, hoennSinnohVars) == 0x63C, HoennHarnessSinnohVarsOffset);
+STATIC_ASSERT(HOENN_SINNOH_FLAGS_START == HOENN_23_FLAGS_END + 1, HoennSinnohFlagsFollow2_3);
+STATIC_ASSERT(HOENN_SINNOH_FLAGS_END < SPECIAL_FLAGS_START, HoennSinnohFlagsBelowSpecialFlags);
+STATIC_ASSERT(HOENN_SINNOH_VARS_START + HOENN_SINNOH_VARS_COUNT <= SPECIAL_VARS_START, HoennSinnohVarsBelowSpecialVars);
+STATIC_ASSERT(HOENN_SINNOH_WEEKLY_FLAGS_END == HOENN_SINNOH_FLAGS_END, HoennSinnohWeeklyEndsRange);
+STATIC_ASSERT(sizeof(struct SaveBlock3) <= 1624, HoennSaveBlock3Fits);
 STATIC_ASSERT(I_VS_SEEKER_CHARGING == FLAG_HOENN_VS_SEEKER_CHARGING, VsSeekerChargingFlagMatches);
 #undef LANE_FITS
 #undef BLOCK_ORDER
@@ -196,6 +204,8 @@ STATIC_ASSERT(I_VS_SEEKER_CHARGING == FLAG_HOENN_VS_SEEKER_CHARGING, VsSeekerCha
 // The byte holding a Hoenn flag. Only call it when IS_HOENN_FLAG(id).
 u8 *HoennGetFlagPointer(u16 id)
 {
+    if (IS_HOENN_SINNOH_FLAG(id))
+        return &gSaveBlock3Ptr->hoennSinnohFlags[(id - HOENN_SINNOH_FLAGS_START) / 8];
     if (IS_HOENN_23_FLAG(id))
         return &gSaveBlock3Ptr->hoenn23Flags[(id - HOENN_23_FLAGS_START) / 8];
     if (IS_HOENN_21_FLAG(id))
@@ -208,6 +218,8 @@ u8 *HoennGetFlagPointer(u16 id)
 // A Hoenn var. Only call it when IS_HOENN_VAR(id).
 u16 *HoennGetVarPointer(u16 id)
 {
+    if (IS_HOENN_SINNOH_VAR(id))
+        return &gSaveBlock3Ptr->hoennSinnohVars[id - HOENN_SINNOH_VARS_START];
     if (IS_HOENN_23_VAR(id))
         return &gSaveBlock3Ptr->hoenn23Vars[id - HOENN_23_VARS_START];
     if (IS_HOENN_21_VAR(id))
@@ -230,6 +242,14 @@ void HoennClearAllFlagsAndVars(void)
     Hoenn21ClearFlagsAndVars();
     Hoenn23ClearFlagsAndVars();
     HoennTradeMemoryClear(); // Dec 16: the traded-away Pokémon's nicknames (src/hoenn_trade_memory.c)
+    HoennSinnohClearFlagsAndVars();
+}
+
+// Dec 20: just the Sinnoh visitors' arrays. Also used by the save version 12 upgrade.
+void HoennSinnohClearFlagsAndVars(void)
+{
+    memset(gSaveBlock3Ptr->hoennSinnohFlags, 0, sizeof(gSaveBlock3Ptr->hoennSinnohFlags));
+    memset(gSaveBlock3Ptr->hoennSinnohVars, 0, sizeof(gSaveBlock3Ptr->hoennSinnohVars));
 }
 
 // Just the 2.0 arrays. Also used by the save version 6 upgrade: a 1.0 save
@@ -327,6 +347,11 @@ void HoennClearDailyFlags(void)
         if (!IsNightlyFlag(i))
             FlagClear(i);
     }
+    for (i = HOENN_SINNOH_DAILY_FLAGS_START; i <= HOENN_SINNOH_DAILY_FLAGS_END; i++)
+    {
+        if (!IsNightlyFlag(i))
+            FlagClear(i);
+    }
     HoennSwarmRoll(); // 2.1-07: a new day's swarm (src/hoenn_swarm.c)
     HoennRespawnNewDay(); // 2.3 P16: knocked-out unique Pokémon come back (src/hoenn_respawn.c)
 }
@@ -349,6 +374,8 @@ void HoennClearWeeklyFlags(void)
     for (i = HOENN_21_WEEKLY_FLAGS_START; i <= HOENN_21_WEEKLY_FLAGS_END; i++)
         FlagClear(i);
     for (i = HOENN_23_WEEKLY_FLAGS_START; i <= HOENN_23_WEEKLY_FLAGS_END; i++)
+        FlagClear(i);
+    for (i = HOENN_SINNOH_WEEKLY_FLAGS_START; i <= HOENN_SINNOH_WEEKLY_FLAGS_END; i++)
         FlagClear(i);
 }
 

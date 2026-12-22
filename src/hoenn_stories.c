@@ -167,6 +167,8 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
     for (i = 0; i < ARRAY_COUNT(sStoryTrainers); i++)
         if (GetTrainerStructFromId(sStoryTrainers[i]) == trainer)
             return TRUE;
+    if (HoennIsVisitorTrainer(trainer)) // the Sinnoh visitors (src/hoenn_visitors.c)
+        return TRUE;
     return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)
 }
 
@@ -541,6 +543,7 @@ void HoennUpdateStories(void)
     HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
     HoennUpdateErrands();      // errands' own people (src/hoenn_errands.c)
     HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
+    HoennUpdateVisitors();     // the Sinnoh visitors (src/hoenn_visitors.c)
 
     // K17: the youngest brother and his EEVEE wait on ROUTE 7 while the two
     // middle brothers are there (state 1); they're all home after the battle.

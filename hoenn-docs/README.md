@@ -23,7 +23,7 @@ Each says at the top what's built and what's left.
 | `2.3-plan.md` | 2.3's parts, P1 to P17 |
 | `2.3-stories/` | 2.3's story lines, K1 to K34 (Kanto, all built) and H1 to H76 (Hoenn, H24 to H68 built), with Brock's decisions. Its `README.md` has the status table |
 | `2.3-dec9-plan.md` | Bryan's Dec 9 and 11 notes: ABSOL, starters, MEW, LUGIA and HO-OH, CELEBI |
-| `sinnoh-cameos-plan.md` | Aidan's Sinnoh visitors (being built in PR #374) |
+| `sinnoh-cameos-plan.md` | Aidan's Sinnoh visitors: all built (`notes/sinnoh-visitors.md`), real sprites left |
 
 ## Finished designs, still useful as reference
 

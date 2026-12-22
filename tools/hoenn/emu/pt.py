@@ -59,6 +59,7 @@ class Emu:
     # 2.1 flags (0x2400-0x26FF) and vars (0x7100-0x713F), after 2.0's (2.1-02).
     HOENN_21_FLAGS_SB3, HOENN_21_VARS_SB3 = 0x3B2, 0x412
     HOENN_23_FLAGS_SB3, HOENN_23_VARS_SB3 = 0x4E4, 0x564  # 2.3 stories: flags 0x2700-0x2AFF, vars 0x7140-0x717F
+    HOENN_SINNOH_FLAGS_SB3, HOENN_SINNOH_VARS_SB3 = 0x62C, 0x63C  # Dec 20: Sinnoh visitors, flags 0x2B00-0x2B7F, vars 0x7180-0x7187
     HOENN_KEY_ITEMS_SB3 = 0x494  # 2.1-04: 20 extra key-item slots (4 B each: item id, quantity ^ key)
 
     def __init__(self, rom, elf, cwd=None):
@@ -116,6 +117,8 @@ class Emu:
             o = flag - 0x1800; return sb3 + self.HOENN_FLAGS_SB3 + o // 8, 1 << (o % 8)
         if 0x2000 <= flag < 0x2400:
             o = flag - 0x2000; return sb3 + self.HOENN_EVENT_FLAGS_SB3 + o // 8, 1 << (o % 8)
+        if 0x2B00 <= flag < 0x2B80:
+            o = flag - 0x2B00; return sb3 + self.HOENN_SINNOH_FLAGS_SB3 + o // 8, 1 << (o % 8)
         if 0x2700 <= flag < 0x2B00:
             o = flag - 0x2700; return sb3 + self.HOENN_23_FLAGS_SB3 + o // 8, 1 << (o % 8)
         if 0x2400 <= flag < 0x2700:
@@ -123,6 +126,7 @@ class Emu:
         return sb1 + self.FLAGS_SB1 + flag // 8, 1 << (flag % 8)
 
     def _var_addr(self, var, sb1, sb3):
+        if 0x7180 <= var < 0x7188: return sb3 + self.HOENN_SINNOH_VARS_SB3 + (var - 0x7180) * 2
         if 0x7140 <= var < 0x7180: return sb3 + self.HOENN_23_VARS_SB3 + (var - 0x7140) * 2
         if 0x7100 <= var < 0x7140: return sb3 + self.HOENN_21_VARS_SB3 + (var - 0x7100) * 2
         if 0x7080 <= var < 0x7100: return sb3 + self.HOENN_EVENT_VARS_SB3 + (var - 0x7080) * 2

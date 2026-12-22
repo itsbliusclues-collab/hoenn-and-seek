@@ -981,3 +981,21 @@ gSpecials::
 	def_special HoennErrandGlitchName
 	def_special HoennErrandWarmEgg
 	def_special HoennGreenNoteCount           @ Dec 20: GREEN, part A (hoenn_green.c)
+	def_special HoennVisitorTalkState         @ Dec 20: the Sinnoh visitors (hoenn_visitors.c)
+	def_special HoennVisitorBattleEnded
+	def_special HoennVisitorSetBeaten
+	def_special HoennVisitorDuoReady
+	def_special HoennBarryRegionWon            @ Dec 21: BARRY (hoenn_barry.c)
+	def_special HoennBarrySetBeaten
+	def_special HoennBarryRegionsBeaten
+	def_special HoennRowanLabState            @ Dec 21: PROF. ROWAN, LUCAS, DAWN (hoenn_rowan.c)
+	def_special HoennRowanTourState
+	def_special HoennLucasTestWon
+	def_special HoennLucasShowMe
+	def_special HoennLucasShowDone
+	def_special HoennRowanGiftDone
+	def_special HoennRowanLabsDone
+	def_special HoennCharonBattleWon           @ Dec 21: LOOKER and CHARON (hoenn_looker.c)
+	def_special HoennSinnohExtraState         @ Dec 21: PAUL + REGGIE, ZOEY, RILEY (hoenn_sinnoh_extras.c)
+	def_special HoennSinnohExtraBattleEnded
+	def_special HoennRileyAuraRead

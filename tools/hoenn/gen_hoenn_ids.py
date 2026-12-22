@@ -152,6 +152,35 @@ LATE_TRAINERS = [
     # GREEN part B: the two ROCKET grunts who ambush her on the cape
     "TRAINER_EDWIN_2",
     "TRAINER_EDWIN_3",
+    # The Sinnoh visitors, part S1 (src/hoenn_visitors.c; story ladder)
+    "TRAINER_GABRIELLE_2",          # MAYLENE, in CIANWOOD
+    "TRAINER_GABRIELLE_3",          # CRASHER WAKE, at the LAKE OF RAGE
+    "TRAINER_GABRIELLE_4",          # FANTINA, at ECRUTEAK's DANCE THEATER
+    "TRAINER_GABRIELLE_5",          # CANDICE, in MAHOGANY
+    "TRAINER_THALIA_2",             # AARON, at the NATIONAL PARK
+    "TRAINER_THALIA_3",             # ROARK, at the PEWTER MUSEUM
+    "TRAINER_THALIA_4",             # GARDENIA, in CELADON
+    "TRAINER_THALIA_5",             # LUCIAN, in SAFFRON
+    "TRAINER_KATELYN_2",            # BYRON, in RUSTBORO
+    "TRAINER_KATELYN_3",            # BERTHA, in LAVARIDGE
+    "TRAINER_KATELYN_4",            # FLINT, in MAUVILLE
+    "TRAINER_KATELYN_5",            # VOLKNER, in NEW MAUVILLE
+    "TRAINER_LYDIA_2",              # VOLKNER, the tag battle
+    "TRAINER_LYDIA_3",              # FLINT, the tag battle
+    "TRAINER_LYDIA_4",              # CYNTHIA, at SKY PILLAR
+    "TRAINER_ISABEL_2",             # BARRY, ROUTE 38 (JOHTO)
+    "TRAINER_ISABEL_3",             # BARRY, ROUTE 7 (KANTO)
+    "TRAINER_ISABEL_4",             # BARRY, ROUTE 102 (HOENN)
+    "TRAINER_ISABEL_5",             # BARRY, BATTLE TOWER lobby
+    "TRAINER_LYDIA_5",              # PALMER, BATTLE TOWER lobby
+    "TRAINER_CATHERINE_2",          # LUCAS, ELM's lab (PROF. ROWAN's tour)
+    "TRAINER_CATHERINE_3",          # LUCAS, OAK's lab
+    "TRAINER_CATHERINE_4",          # LUCAS, BIRCH's lab
+    "TRAINER_CYNDY_2",              # DAWN, LILYCOVE CONTEST LOBBY
+    "TRAINER_CYNDY_3",              # CHARON, MAGMA HIDEOUT 4F (LOOKER's hunt)
+    "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
+    "TRAINER_STEVE_3",              # RILEY, MT. SILVER
+    "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
 ]
 
 def rd(p):

@@ -24,7 +24,7 @@
 
 #define SPECIAL_SECTOR_SENTINEL 0xB39D
 
-#define SAVE_VERSION       11 // Hoenn & Seek: 11 = traded-away Pokémon's nicknames (Dec 16, src/hoenn_trade_memory.c); 2.3: 10 = story flags/vars in SaveBlock3 (src/save.c); 2.1: 9 = 18 PC boxes, one save stream (2.1-36d; older saves don't load), 8 = 20 more key-item slots (2.1-04), 7 = 2.1 flags/vars in SaveBlock3 (src/save.c); 6 was 2.0's
+#define SAVE_VERSION       12 // Hoenn & Seek: 12 = Sinnoh visitors' flags/vars (Dec 20, src/hoenn_flags.c); 11 = traded-away Pokémon's nicknames (Dec 16, src/hoenn_trade_memory.c); 2.3: 10 = story flags/vars in SaveBlock3 (src/save.c); 2.1: 9 = 18 PC boxes, one save stream (2.1-36d; older saves don't load), 8 = 20 more key-item slots (2.1-04), 7 = 2.1 flags/vars in SaveBlock3 (src/save.c); 6 was 2.0's
 #define SAVE_VERSION_MAGIC 0xE8F828BC
 
 #define SECTOR_ID_SAVEBLOCK2          0

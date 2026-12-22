@@ -551,6 +551,7 @@ AzaleaTown_Gym_EventScript_Bugsy::
 AzaleaTown_Gym_EventScript_Bugsy_Defeated::
 	msgbox AzaleaTown_Gym_Text_BugsyAdvice, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_BUGSY @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionAaron @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	closemessage
 	release
 	end

@@ -9,6 +9,7 @@ RustboroCity_Gym_EventScript_Roxanne::
 	goto_if_set FLAG_HOENN_STAMP_WALLACE, HoennSeek_EventScript_RematchRoxanne @ Hoenn & Seek (13b)
 	msgbox RustboroCity_Gym_Text_RoxannePostBattle, MSGBOX_DEFAULT
 	call HoennSeek_EventScript_LeaderWhere_ROXANNE @ Hoenn & Seek (Dec 20): where to find them next
+	call HoennSeek_EventScript_VisitorMentionByron @ Hoenn & Seek (Sinnoh S2): a SINNOH visitor nearby
 	release
 	end
 

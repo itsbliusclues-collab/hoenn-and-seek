@@ -119,6 +119,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SinjohRuins_Lab_EventScript_Steven",
       "flag": "FLAG_HIDE_SINJOHRUINS_LAB_STEVEN"
+    },
+    {
+      "local_id": "LOCALID_HOENN_SINJOH_CYNTHIA",
+      "graphics_id": "OBJ_EVENT_GFX_BEAUTY_HNS",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_VisitorCynthia",
+      "flag": "FLAG_HOENN_HIDE_VISITOR_CYNTHIA_SINJOH"
     }
   ],
   "warp_events": [

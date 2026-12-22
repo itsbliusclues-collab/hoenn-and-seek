@@ -6136,7 +6136,7 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Shadow Ball
-- Hidden Power
+- Signal Beam
 - Volt Switch
 
 Gardevoir @ Leftovers
@@ -8960,4 +8960,1528 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Sneak
 - Ice Punch
 - Curse
+
+=== TRAINER_GABRIELLE_2 ===
+Name: MAYLENE
+Class: Leader Hns
+Pic: Battle Girl
+Gender: Female
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Medicham @ Choice Band
+Level: 49
+Ability: Pure Power
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Hitmontop @ Leftovers
+Level: 49
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Sucker Punch
+- Rapid Spin
+- Detect
+
+Breloom @ Toxic Orb
+Level: 50
+Ability: Poison Heal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spore
+- Drain Punch
+- Seed Bomb
+- Mach Punch
+
+Machamp @ Sitrus Berry
+Level: 50
+Ability: No Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dynamic Punch
+- Stone Edge
+- Knock Off
+- Bullet Punch
+
+Hariyama @ Assault Vest
+Level: 51
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Heavy Slam
+- Fake Out
+- Bullet Punch
+
+Lucario @ Life Orb
+Level: 53
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Extreme Speed
+
+=== TRAINER_GABRIELLE_3 ===
+Name: WAKE
+Class: Leader Hns
+Pic: Black Belt
+Gender: Male
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Gyarados @ Leftovers
+Level: 49
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Fang
+- Dragon Dance
+- Earthquake
+
+Quagsire @ Rindo Berry
+Level: 49
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Scald
+- Recover
+- Yawn
+
+Gastrodon @ Sitrus Berry
+Level: 50
+Ability: Storm Drain
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Scald
+- Recover
+- Ice Beam
+
+Ludicolo @ Shell Bell
+Level: 50
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Giga Drain
+- Ice Beam
+- Rain Dance
+
+Sharpedo @ Focus Sash
+Level: 51
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Waterfall
+- Ice Fang
+- Protect
+
+Floatzel @ Life Orb
+Level: 53
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Ice Punch
+- Crunch
+- Aqua Jet
+
+=== TRAINER_GABRIELLE_4 ===
+Name: FANTINA
+Class: Leader Hns
+Pic: Beauty
+Gender: Female
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Drifblim @ Sitrus Berry
+Level: 49
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Thunderbolt
+- Calm Mind
+
+Gengar @ Black Sludge
+Level: 50
+Ability: Cursed Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Hypnosis
+
+Dusknoir @ Leftovers
+Level: 50
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Sneak
+- Ice Punch
+- Earthquake
+- Will-O-Wisp
+
+Spiritomb @ Black Glasses
+Level: 50
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dark Pulse
+- Will-O-Wisp
+- Sucker Punch
+
+Rotom @ Choice Scarf
+Level: 51
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Volt Switch
+- Trick
+
+Mismagius @ Spell Tag
+Level: 53
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
+
+=== TRAINER_GABRIELLE_5 ===
+Name: CANDICE
+Class: Leader Hns
+Pic: Skier F Hns
+Gender: Female
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Abomasnow @ Icy Rock
+Level: 49
+Ability: Snow Warning
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Wood Hammer
+- Ice Shard
+- Earthquake
+
+Medicham @ Leftovers
+Level: 49
+Ability: Pure Power
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Jump Kick
+- Ice Punch
+- Zen Headbutt
+- Bullet Punch
+
+Weavile @ Life Orb
+Level: 50
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Shard
+- Night Slash
+- Icicle Crash
+- Low Kick
+
+Glaceon @ Never-Melt Ice
+Level: 50
+Ability: Snow Cloak
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Shadow Ball
+- Water Pulse
+- Calm Mind
+
+Mamoswine @ Choice Band
+Level: 51
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Froslass @ Focus Sash
+Level: 53
+Ability: Snow Cloak
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Blizzard
+- Shadow Ball
+- Thunderbolt
+- Destiny Bond
+
+=== TRAINER_THALIA_2 ===
+Name: AARON
+Class: Elite Four Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Dustox @ Black Sludge
+Level: 49
+Ability: Shield Dust
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Sludge Bomb
+- Quiver Dance
+- Roost
+
+Yanmega @ Wide Lens
+Level: 50
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bug Buzz
+- Air Slash
+- Giga Drain
+- Protect
+
+Vespiquen @ Leftovers
+Level: 50
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Attack Order
+- Defend Order
+- Heal Order
+- Air Slash
+
+Scizor @ Life Orb
+Level: 51
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bullet Punch
+- Bug Bite
+- Swords Dance
+- Aerial Ace
+
+Heracross @ Flame Orb
+Level: 51
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Facade
+
+Drapion @ Sitrus Berry
+Level: 53
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Poison
+- Crunch
+- Earthquake
+- Swords Dance
+
+=== TRAINER_THALIA_3 ===
+Name: ROARK
+Class: Leader Hns
+Pic: Hiker
+Gender: Male
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Aerodactyl @ Focus Sash
+Level: 58
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Edge
+- Earthquake
+- Stealth Rock
+- Taunt
+
+Golem @ Leftovers
+Level: 58
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Rock Slide
+- Explosion
+- Sucker Punch
+
+Omastar @ White Herb
+Level: 59
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shell Smash
+- Surf
+- Ancient Power
+- Ice Beam
+
+Kabutops @ Life Orb
+Level: 59
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Stone Edge
+- Swords Dance
+- Aqua Jet
+
+Probopass @ Sitrus Berry
+Level: 60
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Earth Power
+- Thunder Wave
+- Flash Cannon
+
+Rampardos @ Choice Scarf
+Level: 62
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Earthquake
+- Fire Punch
+- Crunch
+
+=== TRAINER_THALIA_4 ===
+Name: GARDENIA
+Class: Leader Hns
+Pic: Picnicker
+Gender: Female
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Cherrim @ Sitrus Berry
+Level: 58
+Ability: Flower Gift
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sunny Day
+- Solar Beam
+- Weather Ball
+- Healing Wish
+
+Shiftry @ Life Orb
+Level: 58
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Sucker Punch
+- Fake Out
+- Swords Dance
+
+Leafeon @ Leftovers
+Level: 59
+Ability: Leaf Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- X-Scissor
+- Swords Dance
+- Synthesis
+
+Tangrowth @ Rocky Helmet
+Level: 59
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Knock Off
+- Sleep Powder
+- Earthquake
+
+Torterra @ Leftovers
+Level: 60
+Ability: Overgrow
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Earthquake
+- Stone Edge
+- Synthesis
+
+Roserade @ Black Sludge
+Level: 62
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+=== TRAINER_THALIA_5 ===
+Name: LUCIAN
+Class: Elite Four Hns
+Pic: Gentleman
+Gender: Male
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Mr. Mime @ Light Clay
+Level: 59
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Reflect
+- Light Screen
+- Psychic
+- Encore
+
+Girafarig @ Sitrus Berry
+Level: 59
+Ability: Sap Sipper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Thunderbolt
+- Nasty Plot
+- Shadow Ball
+
+Espeon @ Life Orb
+Level: 60
+Ability: Magic Bounce
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Dazzling Gleam
+- Calm Mind
+
+Alakazam @ Focus Sash
+Level: 60
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Energy Ball
+
+Gallade @ Lum Berry
+Level: 61
+Ability: Justified
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Cut
+- Close Combat
+- Leaf Blade
+- Swords Dance
+
+Bronzong @ Leftovers
+Level: 63
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Psychic
+- Trick Room
+- Earthquake
+
+=== TRAINER_KATELYN_2 ===
+Name: BYRON
+Class: Leader Hns
+Pic: Expert M
+Gender: Male
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Forretress @ Leftovers
+Level: 68
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Gyro Ball
+- Volt Switch
+- Rapid Spin
+
+Skarmory @ Rocky Helmet
+Level: 68
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Iron Head
+- Roost
+- Whirlwind
+
+Magnezone @ Choice Specs
+Level: 69
+Ability: Magnet Pull
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+Steelix @ Sitrus Berry
+Level: 69
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Tail
+- Earthquake
+- Stealth Rock
+- Crunch
+
+Aggron @ Life Orb
+Level: 70
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Head Smash
+- Heavy Slam
+- Earthquake
+- Rock Polish
+
+Bastiodon @ Chesto Berry
+Level: 72
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Defense
+- Rest
+- Flash Cannon
+- Stone Edge
+
+=== TRAINER_KATELYN_3 ===
+Name: BERTHA
+Class: Elite Four Hns
+Pic: Expert F
+Gender: Female
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Sudowoodo @ Sitrus Berry
+Level: 68
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Head Smash
+- Sucker Punch
+- Earthquake
+
+Whiscash @ Leftovers
+Level: 68
+Ability: Oblivious
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Waterfall
+- Stone Edge
+- Dragon Dance
+
+Golem @ Focus Sash
+Level: 69
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Stone Edge
+- Explosion
+- Stealth Rock
+
+Gliscor @ Toxic Orb
+Level: 69
+Ability: Poison Heal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Knock Off
+- Swords Dance
+- Protect
+
+Rhyperior @ Weakness Policy
+Level: 70
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Rock Wrecker
+- Megahorn
+- Ice Punch
+
+Hippowdon @ Leftovers
+Level: 72
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Slack Off
+- Stealth Rock
+- Yawn
+
+=== TRAINER_KATELYN_4 ===
+Name: FLINT
+Class: Elite Four Hns
+Pic: Firebreather Hns
+Gender: Male
+Music: Hg Elite Four
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Rapidash @ Choice Band
+Level: 69
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Wild Charge
+- Megahorn
+- Drill Run
+
+Drifblim @ Sitrus Berry
+Level: 69
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Thunderbolt
+- Hypnosis
+
+Steelix @ Leftovers
+Level: 70
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Tail
+- Earthquake
+- Fire Fang
+- Stealth Rock
+
+Lopunny @ Sitrus Berry
+Level: 70
+Ability: Limber
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Return
+- High Jump Kick
+- Ice Punch
+- Fire Punch
+
+Flareon @ Toxic Orb
+Level: 71
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Facade
+- Superpower
+- Quick Attack
+
+Infernape @ Life Orb
+Level: 72
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Mach Punch
+- Thunder Punch
+
+=== TRAINER_KATELYN_5 ===
+Name: VOLKNER
+Class: Leader Hns
+Pic: Guitarist
+Gender: Male
+Music: Rg Gym Leader
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Raichu @ Focus Sash
+Level: 69
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Focus Blast
+- Grass Knot
+- Nasty Plot
+
+Ambipom @ Silk Scarf
+Level: 69
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Double Hit
+- U-turn
+- Low Kick
+
+Octillery @ Expert Belt
+Level: 70
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Fire Blast
+- Charge Beam
+
+Jolteon @ Magnet
+Level: 70
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Signal Beam
+- Thunder Wave
+
+Electivire @ Expert Belt
+Level: 71
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+Luxray @ Choice Specs
+Level: 72
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Superpower
+
+=== TRAINER_LYDIA_2 ===
+Name: VOLKNER
+Class: Leader Hns
+Pic: Guitarist
+Gender: Male
+Music: Hg Elite Four
+Double Battle: Yes
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Jolteon @ Magnet
+Level: 70
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Shadow Ball
+- Thunder Wave
+- Protect
+
+Electivire @ Expert Belt
+Level: 70
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Ice Punch
+- Cross Chop
+- Protect
+
+Luxray @ Sitrus Berry
+Level: 71
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Protect
+
+=== TRAINER_LYDIA_3 ===
+Name: FLINT
+Class: Elite Four Hns
+Pic: Firebreather Hns
+Gender: Male
+Music: Hg Elite Four
+Double Battle: Yes
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Drifblim @ Sitrus Berry
+Level: 70
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Will-O-Wisp
+- Tailwind
+- Protect
+
+Magmortar @ Life Orb
+Level: 70
+Ability: Flame Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heat Wave
+- Thunderbolt
+- Focus Blast
+- Protect
+
+Infernape @ Life Orb
+Level: 71
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Mach Punch
+- Fake Out
+
+=== TRAINER_LYDIA_4 ===
+Name: CYNTHIA
+Class: Champion Hns
+Pic: Cooltrainer F
+Gender: Female
+Music: Hg Champion
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Spiritomb @ Leftovers
+Level: 86
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dark Pulse
+- Psychic
+- Will-O-Wisp
+
+Roserade @ Life Orb
+Level: 86
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Togekiss @ Choice Scarf
+Level: 87
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Aura Sphere
+- Shadow Ball
+- Water Pulse
+
+Lucario @ Expert Belt
+Level: 87
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Dragon Pulse
+- Flash Cannon
+- Extreme Speed
+
+Milotic @ Leftovers
+Level: 88
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Recover
+
+Garchomp @ Yache Berry
+Level: 90
+Ability: Rough Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Rush
+- Earthquake
+- Giga Impact
+- Swords Dance
+
+=== TRAINER_ISABEL_2 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+Items: Super Potion / Super Potion
+
+Staravia
+Level: 24
+- Wing Attack
+- Quick Attack
+- Double Team
+- Endeavor
+
+Buizel
+Level: 23
+- Aqua Jet
+- Swift
+- Pursuit
+- Water Gun
+
+Roselia
+Level: 23
+- Magical Leaf
+- Poison Sting
+- Stun Spore
+- Mega Drain
+
+Prinplup
+Level: 25
+- Bubble Beam
+- Peck
+- Metal Claw
+- Growl
+
+=== TRAINER_ISABEL_3 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion / Hyper Potion
+
+Staraptor
+Level: 56
+- Brave Bird
+- Close Combat
+- Quick Attack
+- Aerial Ace
+
+Heracross
+Level: 55
+- Megahorn
+- Close Combat
+- Night Slash
+- Stone Edge
+
+Floatzel
+Level: 55
+- Waterfall
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+Roserade
+Level: 55
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Empoleon
+Level: 58
+- Surf
+- Flash Cannon
+- Drill Peck
+- Ice Beam
+
+=== TRAINER_ISABEL_4 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Staraptor
+Level: 72
+- Brave Bird
+- Close Combat
+- Quick Attack
+- U-Turn
+
+Heracross
+Level: 71
+- Megahorn
+- Close Combat
+- Night Slash
+- Stone Edge
+
+Floatzel
+Level: 71
+- Waterfall
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+Roserade
+Level: 71
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Snorlax
+Level: 72
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Empoleon
+Level: 74
+- Surf
+- Flash Cannon
+- Drill Peck
+- Ice Beam
+
+=== TRAINER_ISABEL_5 ===
+Name: BARRY
+Class: Rival Hns
+Pic: Youngster
+Gender: Male
+Music: Hg Boy 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Staraptor @ Choice Band
+Level: 84
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- Quick Attack
+- U-Turn
+
+Heracross @ Flame Orb
+Level: 84
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Close Combat
+- Facade
+- Stone Edge
+
+Floatzel @ Life Orb
+Level: 84
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Aqua Jet
+- Crunch
+- Ice Fang
+
+Roserade @ Black Sludge
+Level: 84
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Sleep Powder
+
+Snorlax @ Leftovers
+Level: 85
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Empoleon @ Sitrus Berry
+Level: 86
+Ability: Torrent
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Grass Knot
+
+=== TRAINER_LYDIA_5 ===
+Name: PALMER
+Class: Tower Tycoon
+Pic: Gentleman
+Gender: Male
+Music: Hg Champion
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Rhyperior @ Choice Band
+Level: 86
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Wrecker
+- Earthquake
+- Megahorn
+- Avalanche
+
+Milotic @ Leftovers
+Level: 86
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Recover
+
+Dragonite @ Lum Berry
+Level: 87
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Outrage
+- Extreme Speed
+- Earthquake
+
+=== TRAINER_CATHERINE_2 ===
+Name: LUCAS
+Class: Rival Hns
+Pic: School Kid M
+Gender: Male
+Music: Hg Boy 2
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Staravia
+Level: 44
+- Wing Attack
+- Quick Attack
+- Double Team
+- Endeavor
+
+Kricketune
+Level: 44
+- X-Scissor
+- Fury Cutter
+- Leech Life
+- Sing
+
+Grotle
+Level: 46
+- Razor Leaf
+- Bite
+- Curse
+- Leech Seed
+
+=== TRAINER_CATHERINE_3 ===
+Name: LUCAS
+Class: Rival Hns
+Pic: School Kid M
+Gender: Male
+Music: Hg Boy 2
+Items: Full Restore / Hyper Potion
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Staraptor
+Level: 62
+- Brave Bird
+- Close Combat
+- Quick Attack
+- Double Team
+
+Roserade
+Level: 61
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+Bronzong
+Level: 61
+- Gyro Ball
+- Extrasensory
+- Hypnosis
+- Payback
+
+Torterra
+Level: 64
+- Wood Hammer
+- Earthquake
+- Crunch
+- Leech Seed
+
+=== TRAINER_CATHERINE_4 ===
+Name: LUCAS
+Class: Rival Hns
+Pic: School Kid M
+Gender: Male
+Music: Hg Boy 2
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor @ Choice Scarf
+Level: 76
+Ability: Reckless
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Roserade @ Black Sludge
+Level: 76
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Toxic Spikes
+
+Bronzong @ Leftovers
+Level: 76
+- Gyro Ball
+- Earthquake
+- Stealth Rock
+- Hypnosis
+
+Gastrodon @ Sitrus Berry
+Level: 76
+- Muddy Water
+- Earth Power
+- Recover
+- Ice Beam
+
+Heracross @ Life Orb
+Level: 77
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Torterra @ Miracle Seed
+Level: 79
+- Wood Hammer
+- Earthquake
+- Crunch
+- Stone Edge
+
+=== TRAINER_CYNDY_2 ===
+Name: DAWN
+Class: Rival Hns
+Pic: Lass
+Gender: Female
+Music: Hg Girl 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Pachirisu @ Sitrus Berry
+Level: 78
+- Super Fang
+- Discharge
+- Nuzzle
+- Protect
+
+Togekiss @ Leftovers
+Level: 79
+Ability: Serene Grace
+- Air Slash
+- Aura Sphere
+- Dazzling Gleam
+- Roost
+
+Mamoswine @ Never-Melt Ice
+Level: 79
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Quilava @ Charcoal
+Level: 78
+- Flamethrower
+- Swift
+- Eruption
+- Extrasensory
+
+Buneary @ Silk Scarf
+Level: 78
+- Return
+- Bounce
+- Ice Punch
+- Agility
+
+Piplup @ Eviolite
+Level: 80
+Ability: Torrent
+- Hydro Pump
+- Ice Beam
+- Drill Peck
+- Bubble Beam
+
+=== TRAINER_CYNDY_3 ===
+Name: CHARON
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Hg Suspicious 1
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Rotom-Wash @ Sitrus Berry
+Level: 77
+- Hydro Pump
+- Thunderbolt
+- Will-O-Wisp
+- Volt Switch
+
+Bronzong @ Leftovers
+Level: 77
+Ability: Levitate
+- Gyro Ball
+- Psychic
+- Trick Room
+- Stealth Rock
+
+Magnezone @ Choice Specs
+Level: 78
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Thunder Wave
+
+Porygon-Z @ Life Orb
+Level: 79
+Ability: Adaptability
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Nasty Plot
+
+=== TRAINER_STEVE_2 ===
+Name: PAUL
+Class: Cooltrainer Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Silver
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Torterra @ Miracle Seed
+Level: 80
+Ability: Overgrow
+- Earthquake
+- Wood Hammer
+- Stone Edge
+- Crunch
+
+Ursaring @ Flame Orb
+Level: 80
+Ability: Guts
+- Facade
+- Close Combat
+- Crunch
+- Swords Dance
+
+Honchkrow @ Life Orb
+Level: 80
+Ability: Super Luck
+- Brave Bird
+- Night Slash
+- Heat Wave
+- Sucker Punch
+
+Weavile @ Focus Sash
+Level: 80
+Ability: Pressure
+- Ice Punch
+- Night Slash
+- Ice Shard
+- Brick Break
+
+Magmortar @ Charcoal
+Level: 81
+Ability: Flame Body
+- Fire Blast
+- Thunderbolt
+- Focus Blast
+- Hyper Beam
+
+Electivire @ Expert Belt
+Level: 82
+Ability: Motor Drive
+- Thunder Punch
+- Ice Punch
+- Cross Chop
+- Earthquake
+
+=== TRAINER_STEVE_3 ===
+Name: RILEY
+Class: Cooltrainer Hns
+Pic: Cooltrainer M
+Gender: Male
+Music: Hg Sage
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Hariyama @ Leftovers
+Level: 80
+Ability: Thick Fat
+- Close Combat
+- Knock Off
+- Bullet Punch
+- Fake Out
+
+Steelix @ Sitrus Berry
+Level: 80
+Ability: Sturdy
+- Iron Tail
+- Earthquake
+- Stone Edge
+- Stealth Rock
+
+Medicham @ Choice Band
+Level: 80
+Ability: Pure Power
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Bullet Punch
+
+Machamp @ Expert Belt
+Level: 81
+Ability: No Guard
+- Dynamic Punch
+- Stone Edge
+- Knock Off
+- Bullet Punch
+
+Lucario @ Life Orb
+Level: 82
+Ability: Inner Focus
+- Aura Sphere
+- Flash Cannon
+- Dragon Pulse
+- Extreme Speed
+
+=== TRAINER_CYNDY_4 ===
+Name: ZOEY
+Class: Beauty Hns
+Pic: Cooltrainer F
+Gender: Female
+Music: Hg Girl 2
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore
+
+Glameow @ Silk Scarf
+Level: 78
+Ability: Limber
+- Fake Out
+- Shadow Claw
+- Iron Tail
+- Body Slam
+
+Lumineon @ Leftovers
+Level: 79
+Ability: Storm Drain
+- Surf
+- Ice Beam
+- Silver Wind
+- U-turn
+
+Mismagius @ Spell Tag
+Level: 79
+Ability: Levitate
+- Shadow Ball
+- Thunderbolt
+- Psychic
+- Calm Mind
+
+Gastrodon @ Sitrus Berry
+Level: 79
+Ability: Storm Drain
+- Earth Power
+- Scald
+- Ice Beam
+- Recover
+
+Leafeon @ Miracle Seed
+Level: 79
+Ability: Leaf Guard
+- Leaf Blade
+- X-Scissor
+- Quick Attack
+- Swords Dance
+
+Purugly @ Silk Scarf
+Level: 80
+Ability: Thick Fat
+- Fake Out
+- Body Slam
+- Shadow Claw
+- Sucker Punch
 

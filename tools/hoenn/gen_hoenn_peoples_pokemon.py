@@ -260,7 +260,7 @@ class Room:
 
 
 def screen_counts(m):
-    res = [CS.count_map(m, s) for s in CS.scenarios()]
+    res = [CS.count_map(m, s) for s in CS.scenarios(m)]
     return max(r[0] for r in res), max(r[1] for r in res), max(r[2] for r in res)
 
 

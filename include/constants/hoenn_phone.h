@@ -131,5 +131,6 @@
 #define HOENN_CALL_SEEKER_NAME  (HOENN_CALL_23_SHARED_FIRST + 0) // ETHAN or LYRA: trainers keep asking about you (10 rematch wins)
 #define HOENN_CALL_SEEKER_HOENN (HOENN_CALL_23_SHARED_FIRST + 1) // BRENDAN: HOENN's trainers know the signal too
 #define HOENN_CALL_GREEN_HOME   (HOENN_CALL_23_SHARED_FIRST + 2) // BRENDAN: "G" was GREEN, and she's home (src/hoenn_green.c)
+#define HOENN_CALL_SINNOH       (HOENN_CALL_23_SHARED_FIRST + 3) // ETHAN or LYRA, JOHTO CHAMPION: SINNOH's leaders are visiting, PROF. ROWAN is at ELM's (src/hoenn_visitors.c)
 
 #endif // GUARD_CONSTANTS_HOENN_PHONE_H

@@ -153,6 +153,21 @@ DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
 # Flag groups whose objects are never visible at the same time: (side A, side B).
 # Each must be a story fact, checked in the scripts that set the flags.
 EXCLUSIVE = [
+    # Sinnoh visitors S5: VIRIDIAN's CONTEST LOBBY BLACK BELT steps out while
+    # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
+    # clears the other).
+    ({"FLAG_HOENN_HIDE_VISITOR_FANTINA_WEEKEND"}, {"FLAG_HOENN_VISITOR_LOBBY_BLACK_BELT_AWAY"}),
+    # Sinnoh visitors (ROWAN's tour): LILYCOVE's lobby BLACK BELT and GAMEBOY KID
+    # twins step out while DAWN is there (HoennUpdateRowan sets the one from the other).
+    ({"FLAG_HOENN_HIDE_VISITOR_DAWN"}, {"FLAG_HOENN_VISITOR_LILYCOVE_LOBBY_AWAY"}),
+    # Sinnoh one-offs: the LILYCOVE CONTEST HALL's SAILOR steps out while ZOEY
+    # stands on his tile (HoennUpdateSinnohExtras sets one as it clears the other).
+    ({"FLAG_HOENN_HIDE_ZOEY"}, {"FLAG_HOENN_ZOEY_HALL_AWAY"}),
+    # Sinnoh visitors S5: MAUVILLE's WALLY, his uncle and SCOTT are hidden for
+    # good by the post-Emerald new game (hoenn_new_game.inc) and nothing clears
+    # their flags, so they never share the town with FLINT.
+    ({"FLAG_HOENN_HIDE_VISITOR_FLINT"}, {"FLAG_HIDE_MAUVILLE_CITY_WALLY", "FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE",
+                                          "FLAG_HIDE_MAUVILLE_CITY_SCOTT"}),
     # Region plan part 6 (GREEN): she waits on ROUTE 25's cape only while K30's
     # weekend tag party there is hidden (HoennUpdateGreen runs after the K30 update).
     ({"FLAG_HOENN_HIDE_GREEN_CAPE"}, {"FLAG_HOENN_HIDE_TAG_CAPE"}),
@@ -284,11 +299,17 @@ def coverage(h, w, obj):
     return c
 
 
-def scenarios():
-    """Every combination of day/night and one side of each EXCLUSIVE group hidden."""
+def scenarios(m=None):
+    """Every combination of day/night and one side of each EXCLUSIVE group hidden.
+
+    With a map (its map.json as a dict), only the groups with objects of both sides
+    on it: hiding a side that isn't there changes nothing, and every group doubles
+    the combinations, so trying them all on every map took hours."""
     out = [{DAY_FLAG}, {NIGHT_FLAG}]
+    here = None if m is None else {o.get("flag") for o in m.get("object_events", [])}
     for a, b in EXCLUSIVE:
-        out = [h | side for h in out for side in (a, b)]
+        if here is None or (a & here and b & here):
+            out = [h | side for h in out for side in (a, b)]
     return out
 
 
@@ -382,7 +403,7 @@ def check(only=None):
             continue
         if m["layout"] not in LAYOUTS or not m.get("object_events"):
             continue
-        res = [count_map(m, s) for s in scenarios()]
+        res = [count_map(m, s) for s in scenarios(m)]
         o = max(r[0] for r in res)
         p = max(r[1] for r in res)
         t = max(r[2] for r in res)

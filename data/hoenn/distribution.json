@@ -4,6 +4,7 @@
     "extra_sources: sources the parser can't see. Each names a file and a text it must contain, so a stale entry fails.",
     "  waits_for: the source comes from another open PR; until it merges the species is reported as pending, not as an error.",
     "one_of_a_kind: species (and their family) that may only come from the listed sources (prefixes of the tool's source names).",
+    "bonus_species: species something gives that stay OUT of the living dex, so PANGEA's unlock (every species in it caught) doesn't ask for them. List the whole family.",
     "unreachable_script_files: script files HnS includes but can never run (none so far)."
   ],
   "extra_sources": [
@@ -25,5 +26,6 @@
     "SPECIES_PHANPY": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); DONPHAN stays wild on Route 45"},
     "SPECIES_STANTLER": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); WYRDEER stays wild on Route 49"}
   },
+  "bonus_species": ["SPECIES_RIOLU", "SPECIES_LUCARIO"],
   "unreachable_script_files": []
 }

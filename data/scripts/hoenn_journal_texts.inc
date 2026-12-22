@@ -3811,3 +3811,297 @@ HoennSeek_Text_JournalGreenGStep3::
 HoennSeek_Text_JournalGreenGStep4::
 	.string "The woman was a DITTO! Its note\nsays G will be at the CERULEAN\lCAPE tonight.$"
 
+HoennSeek_Text_JournalVisitorMayleneHint::
+	.string "A fighter at dawn?$"
+
+HoennSeek_Text_JournalVisitorMayleneTitle::
+	.string "SINNOH's MAYLENE$"
+
+HoennSeek_Text_JournalVisitorMayleneRumor::
+	.string "A girl from SINNOH trains barefoot\nwith CHUCK's students by the\lCIANWOOD shore. They say she's a\lGYM LEADER, MAYLENE. MONDAY,\lWEDNESDAY and FRIDAY by day.$"
+
+HoennSeek_Text_JournalVisitorMayleneFoundText::
+	.string "MAYLENE, VEILSTONE's GYM LEADER,\ntrains by CIANWOOD's shore with\lher LUCARIO.$"
+
+HoennSeek_Text_JournalVisitorMayleneWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorWakeHint::
+	.string "A masked wrestler?$"
+
+HoennSeek_Text_JournalVisitorWakeTitle::
+	.string "CRASHER WAKE$"
+
+HoennSeek_Text_JournalVisitorWakeRumor::
+	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about the red\lGYARADOS. CRASHER WAKE, a SINNOH\lGYM LEADER! TUESDAYS and\lSATURDAYS, I think.$"
+
+HoennSeek_Text_JournalVisitorWakeFoundText::
+	.string "CRASHER WAKE of PASTORIA came to\nsee the lake that made a\lGYARADOS red.$"
+
+HoennSeek_Text_JournalVisitorWakeWhen::
+	.string "By day or in the evening.$"
+
+HoennSeek_Text_JournalVisitorFantinaHint::
+	.string "A singing dancer?$"
+
+HoennSeek_Text_JournalVisitorFantinaTitle::
+	.string "SINNOH's FANTINA$"
+
+HoennSeek_Text_JournalVisitorFantinaRumor::
+	.string "A lady from SINNOH sings along at\nthe dance teacher's house on\lTUESDAY and THURSDAY evenings. Her\lname is FANTINA. She leads a GYM\lthere, with ghosts!$"
+
+HoennSeek_Text_JournalVisitorFantinaFoundText::
+	.string "FANTINA, HEARTHOME's GYM LEADER,\ncomes to watch the dance\lteacher's students.$"
+
+HoennSeek_Text_JournalVisitorFantinaWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorCandiceHint::
+	.string "Who loves snow?$"
+
+HoennSeek_Text_JournalVisitorCandiceTitle::
+	.string "SINNOH's CANDICE$"
+
+HoennSeek_Text_JournalVisitorCandiceRumor::
+	.string "A cheerful girl from SINNOH stops\nin MAHOGANY on her way to the ICE\lPATH. CANDICE, a GYM LEADER.\lWEDNESDAYS and weekends, any time\lbut night.$"
+
+HoennSeek_Text_JournalVisitorCandiceFoundText::
+	.string "CANDICE, SNOWPOINT's GYM LEADER,\nstops in MAHOGANY on her way to\lthe ICE PATH.$"
+
+HoennSeek_Text_JournalVisitorCandiceWhen::
+	.string "In the morning, by day or in\nthe evening.$"
+
+HoennSeek_Text_JournalVisitorAaronHint::
+	.string "A bug lover?$"
+
+HoennSeek_Text_JournalVisitorAaronTitle::
+	.string "SINNOH's AARON$"
+
+HoennSeek_Text_JournalVisitorAaronRumor::
+	.string "A SINNOH ELITE FOUR member, AARON,\ncomes for the Bug-Catching\lContest. He watches the NATIONAL\lPARK on contest days.$"
+
+HoennSeek_Text_JournalVisitorAaronFoundText::
+	.string "AARON of SINNOH's ELITE FOUR\nwatches the Bug-Catching Contest\lin the NATIONAL PARK.$"
+
+HoennSeek_Text_JournalVisitorAaronWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorRoarkHint::
+	.string "A miner, here?$"
+
+HoennSeek_Text_JournalVisitorRoarkTitle::
+	.string "SINNOH's ROARK$"
+
+HoennSeek_Text_JournalVisitorRoarkRumor::
+	.string "A man in a miner's helmet looks at\nthe fossils in the PEWTER MUSEUM\lon weekends. ROARK, a SINNOH GYM\lLEADER. He and BROCK talk rocks\lfor hours.$"
+
+HoennSeek_Text_JournalVisitorRoarkFoundText::
+	.string "ROARK, OREBURGH's GYM LEADER,\nstudies the PEWTER MUSEUM's\lfossils on weekends.$"
+
+HoennSeek_Text_JournalVisitorRoarkWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorGardeniaHint::
+	.string "Who's by the GYM?$"
+
+HoennSeek_Text_JournalVisitorGardeniaTitle::
+	.string "SINNOH's GARDENIA$"
+
+HoennSeek_Text_JournalVisitorGardeniaRumor::
+	.string "A girl from SINNOH waits outside\nERIKA's GYM, hoping to see her\lgarden. GARDENIA, a GRASS GYM\lLEADER. MONDAY, WEDNESDAY and\lFRIDAY by day.$"
+
+HoennSeek_Text_JournalVisitorGardeniaFoundText::
+	.string "GARDENIA, ETERNA's GYM LEADER,\nwaits outside CELADON GYM to see\lERIKA's garden.$"
+
+HoennSeek_Text_JournalVisitorGardeniaWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorLucianHint::
+	.string "A quiet reader?$"
+
+HoennSeek_Text_JournalVisitorLucianTitle::
+	.string "SINNOH's LUCIAN$"
+
+HoennSeek_Text_JournalVisitorLucianRumor::
+	.string "A man reads on SAFFRON's south\nstreet in the evenings. TUESDAY,\lTHURSDAY and SUNDAY. LUCIAN of\lSINNOH's ELITE FOUR. Don't\linterrupt his book!$"
+
+HoennSeek_Text_JournalVisitorLucianFoundText::
+	.string "LUCIAN of SINNOH's ELITE FOUR\nreads on SAFFRON's south street in\lthe quiet hours.$"
+
+HoennSeek_Text_JournalVisitorLucianWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorByronHint::
+	.string "A steel man?$"
+
+HoennSeek_Text_JournalVisitorByronTitle::
+	.string "SINNOH's BYRON$"
+
+HoennSeek_Text_JournalVisitorByronRumor::
+	.string "A loud man from SINNOH came to see\nDEVON's steel. He laughs like a\lfoghorn. BYRON, a GYM LEADER! In\ltown MONDAY, TUESDAY and THURSDAY\lby day.$"
+
+HoennSeek_Text_JournalVisitorByronFoundText::
+	.string "BYRON, CANALAVE's GYM LEADER and\nROARK's father, came to RUSTBORO\lfor DEVON's steel.$"
+
+HoennSeek_Text_JournalVisitorByronWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorBerthaHint::
+	.string "A kind old lady?$"
+
+HoennSeek_Text_JournalVisitorBerthaTitle::
+	.string "SINNOH's BERTHA$"
+
+HoennSeek_Text_JournalVisitorBerthaRumor::
+	.string "A kind old lady from SINNOH soaks\nin our hot springs. She calls\leveryone dear. BERTHA of SINNOH's\lELITE FOUR! WEDNESDAY, FRIDAY\land SATURDAY.$"
+
+HoennSeek_Text_JournalVisitorBerthaFoundText::
+	.string "BERTHA of SINNOH's ELITE FOUR\nsoaks in LAVARIDGE's hot springs.$"
+
+HoennSeek_Text_JournalVisitorBerthaWhen::
+	.string "By day or in the evening.$"
+
+HoennSeek_Text_JournalVisitorFlintHint::
+	.string "Bonfire hair?$"
+
+HoennSeek_Text_JournalVisitorFlintTitle::
+	.string "SINNOH's FLINT$"
+
+HoennSeek_Text_JournalVisitorFlintRumor::
+	.string "A man with hair like a bonfire\npaces by the GAME CORNER on\lweekday evenings. FLINT of\lSINNOH's ELITE FOUR! He says he's\llooking for a hot battle.$"
+
+HoennSeek_Text_JournalVisitorFlintFoundText::
+	.string "FLINT of SINNOH's ELITE FOUR waits\nby MAUVILLE's GAME CORNER on\lweekday evenings. He dragged his\lfriend VOLKNER here.$"
+
+HoennSeek_Text_JournalVisitorFlintWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorVolknerHint::
+	.string "A generator fixer?$"
+
+HoennSeek_Text_JournalVisitorVolknerTitle::
+	.string "SINNOH's VOLKNER$"
+
+HoennSeek_Text_JournalVisitorVolknerRumor::
+	.string "Somebody from SINNOH is tinkering\nwith NEW MAUVILLE's generator in\lthe evenings. VOLKNER, a GYM\lLEADER. They say he only battles\lonce FLINT says you're worth it.$"
+
+HoennSeek_Text_JournalVisitorVolknerFoundText::
+	.string "VOLKNER, SUNYSHORE's GYM LEADER,\nrewires NEW MAUVILLE on weekday\levenings. On weekends he visits\lKANTO's POWER PLANT.$"
+
+HoennSeek_Text_JournalVisitorVolknerWhen::
+	.string "From 6 PM until dawn.$"
+
+HoennSeek_Text_JournalVisitorCynthiaHint::
+	.string "A blonde scholar?$"
+
+HoennSeek_Text_JournalVisitorCynthiaTitle::
+	.string "SINNOH's CYNTHIA$"
+
+HoennSeek_Text_JournalVisitorCynthiaRumor::
+	.string "A blonde woman in black spends\nweekday mornings in the RUINS OF\lALPH lab, sketching UNOWN. They\lsay she's SINNOH's CHAMPION.$"
+
+HoennSeek_Text_JournalVisitorCynthiaFoundText::
+	.string "CYNTHIA, SINNOH's CHAMPION,\nstudies the UNOWN at the RUINS OF\lALPH lab on weekday mornings and\ldays. Once you beat WALLACE she\lspends weekends at SKY PILLAR, and\lbattles trainers with all\lthree titles.$"
+
+HoennSeek_Text_JournalVisitorCynthiaWhen::
+	.string "In the morning or by day.$"
+
+HoennSeek_Text_JournalVisitorBarryHint::
+	.string "A loud blond kid?$"
+
+HoennSeek_Text_JournalVisitorBarryTitle::
+	.string "SINNOH's BARRY$"
+
+HoennSeek_Text_JournalVisitorBarryRumor::
+	.string "A blond boy from SINNOH keeps\nrunning into trainers and yelling\lthat he'll fine them. He wants to\lbattle someone with four BADGES.$"
+
+HoennSeek_Text_JournalVisitorBarryFoundText::
+	.string "BARRY, PALMER's son, battled you\nin JOHTO, KANTO and HOENN. Now he\lwaits in the BATTLE TOWER's lobby\lfor a weekly match, and his dad\lPALMER, the TOWER TYCOON, battles\lyou there too.$"
+
+HoennSeek_Text_JournalVisitorBarryStep1::
+	.string "Beaten on\n{STR_VAR_2}.\lStill waiting for you:\l{STR_VAR_3},\lonce you hold four BADGES there.$"
+
+HoennSeek_Text_JournalVisitorRowanHint::
+	.string "A stern professor?$"
+
+HoennSeek_Text_JournalVisitorRowanTitle::
+	.string "PROF. ROWAN$"
+
+HoennSeek_Text_JournalVisitorRowanRumor::
+	.string "A stern professor from SINNOH is\ntouring the labs with his two\lassistants. He wants to see how\ltrainers here raise their POKéMON.$"
+
+HoennSeek_Text_JournalVisitorRowanFoundText::
+	.string "PROF. ROWAN toured ELM's, OAK's\nand BIRCH's labs. LUCAS tested you\lin each and saw your evolved\lPOKéMON, and DAWN went on to\lLILYCOVE's CONTEST LOBBY.$"
+
+HoennSeek_Text_JournalVisitorRowanStep1::
+	.string "Done at\n{STR_VAR_2}.\lThe tour goes on:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalVisitorLookerHint::
+	.string "A man in disguise?$"
+
+HoennSeek_Text_JournalVisitorLookerTitle::
+	.string "LOOKER$"
+
+HoennSeek_Text_JournalVisitorLookerRumor::
+	.string "An international police officer\nfrom SINNOH is chasing a runaway\lscientist. He's working with\lOFFICER JENNY, and he likes\lhis disguises.$"
+
+HoennSeek_Text_JournalVisitorLookerFoundText::
+	.string "LOOKER chased CHARON, TEAM\nGALACTIC's escaped scientist, from\lBLACKTHORN to VIRIDIAN to\lPACIFIDLOG. You caught up with\lCHARON in the MAGMA HIDEOUT, and\lLOOKER and JENNY arrested him.$"
+
+HoennSeek_Text_JournalVisitorLookerStep1::
+	.string "LOOKER is after CHARON, a TEAM\nGALACTIC scientist. CHARON took\lthe MAGNET TRAIN to KANTO. LOOKER\lwill turn up wherever JENNY's\lsister finishes her work.$"
+
+HoennSeek_Text_JournalVisitorLookerStep2::
+	.string "CHARON left KANTO by boat for\nHOENN. LOOKER will look for\lJENNY's youngest sister once her\lcases there are done.$"
+
+HoennSeek_Text_JournalVisitorLookerStep3::
+	.string "CHARON is after MAGMA's old\nGROUDON notes in the MAGMA HIDEOUT\lon JAGGED PASS. Go ahead of LOOKER\land stop him.$"
+
+HoennSeek_Text_JournalVisitorLookerStep4::
+	.string "CHARON is beaten and under arrest.\nLOOKER is still in the MAGMA\lHIDEOUT; go and see him.$"
+
+HoennSeek_Text_JournalVisitorPaulHint::
+	.string "A cold trainer?$"
+
+HoennSeek_Text_JournalVisitorPaulTitle::
+	.string "PAUL$"
+
+HoennSeek_Text_JournalVisitorPaulRumor::
+	.string "A cold, blunt trainer from SINNOH\nwaits on the BATTLE FRONTIER dock.\lHe only cares about strong\lPOKéMON. His brother REGGIE breeds\lPOKéMON at ROUTE 34's DAY-CARE.$"
+
+HoennSeek_Text_JournalVisitorPaulFoundText::
+	.string "You beat PAUL on the BATTLE\nFRONTIER dock. He still won't say\lyou're strong, but he battles you\levery week. His brother REGGIE was\lglad to hear it.$"
+
+HoennSeek_Text_JournalVisitorPaulStep1::
+	.string "PAUL is on the BATTLE FRONTIER\ndock. Beat him, then tell his\lbrother REGGIE at ROUTE\l34's DAY-CARE.$"
+
+HoennSeek_Text_JournalVisitorZoeyHint::
+	.string "A coordinator?$"
+
+HoennSeek_Text_JournalVisitorZoeyTitle::
+	.string "ZOEY$"
+
+HoennSeek_Text_JournalVisitorZoeyRumor::
+	.string "DAWN's rival ZOEY, a TOP\nCOORDINATOR from SINNOH, is\lbackstage in LILYCOVE's CONTEST\lHALL. She'll battle a trainer who\lhas beaten WALLACE.$"
+
+HoennSeek_Text_JournalVisitorZoeyFoundText::
+	.string "You beat ZOEY backstage in\nLILYCOVE's CONTEST HALL. She says\la good loss teaches more than a\lwin, and battles you every week.$"
+
+HoennSeek_Text_JournalVisitorZoeyStep1::
+	.string "ZOEY is backstage in LILYCOVE's\nCONTEST HALL. She battles once\lyou've beaten WALLACE.$"
+
+HoennSeek_Text_JournalVisitorRileyHint::
+	.string "Aura reader?$"
+
+HoennSeek_Text_JournalVisitorRileyTitle::
+	.string "RILEY$"
+
+HoennSeek_Text_JournalVisitorRileyRumor::
+	.string "A trainer from SINNOH and his\nLUCARIO train outside MT. SILVER.\lHe can read a POKéMON's aura.$"
+
+HoennSeek_Text_JournalVisitorRileyFoundText::
+	.string "You beat RILEY outside MT. SILVER.\nHe gave you a RIOLU EGG, and he\lstill reads your lead POKéMON's\laura whenever you visit.$"
+
+HoennSeek_Text_JournalVisitorRileyStep1::
+	.string "RILEY trains with his LUCARIO\noutside MT. SILVER. He'll battle\lyou once a week.$"
+

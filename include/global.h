@@ -381,6 +381,10 @@ struct SaveBlock3
     // in SaveBlock1's spare roamer slots; src/hoenn_trade_memory.c). Last, so
     // nothing above moves: save version 11 clears them on older saves.
     u8 hoennTradeNames[HOENN_TRADE_NAMES_SB3][POKEMON_NAME_LENGTH];
+    // Dec 20: the Sinnoh visitors' flags and vars (constants/hoenn_layout.h).
+    // Last, so nothing above moves: save version 12 clears them on older saves.
+    u8 hoennSinnohFlags[HOENN_SINNOH_FLAGS_BYTES];
+    u16 hoennSinnohVars[HOENN_SINNOH_VARS_COUNT];
 #endif
 }; /* max size 1624 bytes */
 

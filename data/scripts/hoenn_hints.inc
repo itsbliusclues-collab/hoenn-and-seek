@@ -2304,6 +2304,81 @@ HoennSeek_Text_Hint_LineStoryTradeCorphish::
 HoennSeek_Text_Hint_LineStoryTradeLuvdisc::
 	.string "A woman in town wants a WAILMER to\nswim the deep sea with. She'd\ltrade her LUVDISC, and its\lHEART SCALE.$"
 
+HoennSeek_Text_Hint_LineStoryVisitorMaylene::
+	.string "A girl from SINNOH trains barefoot\nwith CHUCK's students by the\lCIANWOOD shore.\pThey say she's a GYM LEADER,\nMAYLENE. MONDAY, WEDNESDAY and\lFRIDAY by day.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorWake::
+	.string "A huge masked man was shouting at\nthe LAKE OF RAGE about the\lred GYARADOS.\pCRASHER WAKE, a SINNOH GYM LEADER!\nTUESDAYS and SATURDAYS, I think.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorFantina::
+	.string "A lady from SINNOH sings along at\nthe dance teacher's house on\lTUESDAY and THURSDAY evenings.\pHer name is FANTINA. She leads a\nGYM there, with ghosts!$"
+
+HoennSeek_Text_Hint_LineStoryVisitorCandice::
+	.string "A cheerful girl from SINNOH stops\nin MAHOGANY on her way to the\lICE PATH.\pCANDICE, a GYM LEADER. WEDNESDAYS\nand weekends, any time but night.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorAaron::
+	.string "A SINNOH ELITE FOUR member, AARON,\ncomes for the\lBug-Catching Contest.\pHe watches the NATIONAL PARK on\ncontest days.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorRoark::
+	.string "A man in a miner's helmet looks at\nthe fossils in the PEWTER MUSEUM\lon weekends.\pROARK, a SINNOH GYM LEADER. He and\nBROCK talk rocks for hours.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorGardenia::
+	.string "A girl from SINNOH waits outside\nERIKA's GYM, hoping to see\lher garden.\pGARDENIA, a GRASS GYM LEADER.\nMONDAY, WEDNESDAY and FRIDAY\lby day.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorLucian::
+	.string "A man reads on SAFFRON's south\nstreet in the evenings. TUESDAY,\lTHURSDAY and SUNDAY.\pLUCIAN of SINNOH's ELITE FOUR.\nDon't interrupt his book!$"
+
+HoennSeek_Text_Hint_LineStoryVisitorByron::
+	.string "A loud man from SINNOH came to see\nDEVON's steel. He laughs like\la foghorn.\pBYRON, a GYM LEADER! In town\nMONDAY, TUESDAY and THURSDAY\lby day.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorBertha::
+	.string "A kind old lady from SINNOH soaks\nin our hot springs. She calls\leveryone dear.\pBERTHA of SINNOH's ELITE FOUR!\nWEDNESDAY, FRIDAY and SATURDAY.$"
+
+HoennSeek_Text_Hint_LineStoryVisitorFlint::
+	.string "A man with hair like a bonfire\npaces by the GAME CORNER on\lweekday evenings.\pFLINT of SINNOH's ELITE FOUR! He\nsays he's looking for a\lhot battle.$"
+
+HoennSeek_Text_Hint_LineStoryBarryJohto::
+	.string "A blond kid from SINNOH ran into\nme on ROUTE 38 and said he'd fine\lme ten million!\pBARRY, he said. He's looking for a\ntrainer with four BADGES.$"
+
+HoennSeek_Text_Hint_LineStoryBarryKanto::
+	.string "That loud SINNOH kid, BARRY, is\ncamped on ROUTE 7. He says his dad\lis the TOWER TYCOON.\pHe wants a rematch with someone\nwho has four KANTO BADGES.$"
+
+HoennSeek_Text_Hint_LineStoryBarryHoenn::
+	.string "A boy named BARRY keeps sprinting\nup and down ROUTE 102, counting\lto ten.\pHe's waiting for a trainer with\nfour HOENN BADGES. Something about\la fine.$"
+
+HoennSeek_Text_Hint_LineStoryRowanJohto::
+	.string "A stern old professor from SINNOH\nis visiting PROF. ELM's lab.\pHe brought two assistants, and he\nlooks at every trainer like he's\lgrading them!$"
+
+HoennSeek_Text_Hint_LineStoryRowanKanto::
+	.string "PROF. OAK has a guest from SINNOH,\nPROF. ROWAN.\pThey're old friends, but they\nargue about evolution all day.$"
+
+HoennSeek_Text_Hint_LineStoryRowanHoenn::
+	.string "A professor from SINNOH is in\nPROF. BIRCH's lab with two kids.\pThe girl keeps saying 'No need to\nworry!' I wasn't worried!$"
+
+HoennSeek_Text_Hint_LineStoryLookerJohto::
+	.string "There's an old hiker by the GYM\nwho keeps writing in a notebook.\pHe asked me if I'd seen a\nscientist with a white mustache.\lOdd hiker.$"
+
+HoennSeek_Text_Hint_LineStoryLookerKanto::
+	.string "A sailor's been standing next to\nOFFICER JENNY all day.\pHe's never been near a boat, I\nbet. He holds his net upside down!$"
+
+HoennSeek_Text_Hint_LineStoryLookerHoenn::
+	.string "There's a new fisherman on the\nrafts. He fishes without bait.\pHe keeps asking which way the\nMAGMA HIDEOUT is. That's not a\lfishing spot!$"
+
+HoennSeek_Text_Hint_LineStoryPaul::
+	.string "A boy from SINNOH waits on the\nBATTLE FRONTIER dock every day.\pHe told me weak POKéMON are a\nwaste of time. What a grump!$"
+
+HoennSeek_Text_Hint_LineStoryZoey::
+	.string "DAWN's rival is here! ZOEY, a TOP\nCOORDINATOR from SINNOH.\pShe's backstage in the CONTEST\nHALL, cheering on everyone\lwho loses.$"
+
+HoennSeek_Text_Hint_LineStoryRiley::
+	.string "A man and his LUCARIO train in the\nsnow outside MT. SILVER.\pThey say he can read your\nPOKéMON's aura. Spooky, right?$"
+
+HoennSeek_Text_Hint_LineStoryVisitorCynthia::
+	.string "A blonde woman in black spends\nweekday mornings in the lab,\lsketching UNOWN.\pShe says she studies myths in\nSINNOH. I hear she's their\lCHAMPION, too!$"
+
+HoennSeek_Text_Hint_LineStoryVisitorVolkner::
+	.string "Somebody from SINNOH is tinkering\nwith NEW MAUVILLE's generator in\lthe evenings.\pVOLKNER, a GYM LEADER. They say he\nonly battles once FLINT says\lyou're worth it.$"
+
 HoennSeek_Text_Hint_LineErrand2RedMomPikachu::
 	.string "My neighbor by the sea keeps her\nboy's old PIKACHU photo on the\lwall. She told me she'd love to\lmeet a real one again.$"
 

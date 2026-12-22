@@ -486,6 +486,8 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_HYPE_BEAST] =           { _("HYPE BEAST"), 25 },
     [TRAINER_CLASS_SKYDIVER] =             { _("SKYDIVER"), 25 },
     [TRAINER_CLASS_ATHLETE] =              { _("ATHLETE"), 25 },
+    // Hoenn & Seek (Dec 21): PALMER, BARRY's dad (src/hoenn_barry.c)
+    [TRAINER_CLASS_TOWER_TYCOON] =         { _("TOWER TYCOON"), 30 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

@@ -10,6 +10,7 @@ There are three sisters, one per region, with five cases each. The design, case 
 
 Every case is a row in `data/hoenn/jenny_cases.json` (its `_comment` documents every key) → `tools/hoenn/gen_hoenn_jenny.py` (in `regen_all.sh` before `gen_hoenn_ow_mons.py`) → `src/data/hoenn_jenny.h`, `data/scripts/hoenn_jenny_cases.inc` (texts and lead scripts) and her and the leads' objects in map.json (`LOCALID_HOENN_JENNY_<CASE>`, `…_LEAD_<CASE>`). Code: `src/hoenn_jenny.c` (its header explains it); her talk script, finale and call: `data/scripts/hoenn_jenny.inc`.
 
+- **The generator deletes every map object whose local ID starts with `LOCALID_HOENN_JENNY` and isn't one of her cases.** A JENNY in another scene needs another name (`LOCALID_HOENN_HIDEOUT_JENNY`, LOOKER's arrest).
 - **The tracker:** one var per region, `VAR_HOENN_JENNY_<REGION>` = cases solved × 4 + step (0 new, 1 briefed, 2 lead done). `VAR_HOENN_JENNY_CALLS` = calls rung, 4 bits a region. **Never reorder a region's cases**: the tracker counts them.
 - **Where she is:** `HoennUpdateJenny()` (from `HoennUpdateLeaderWeekends`) sets every hide and lead flag on each map load. A case's `gate`, `waits` and `appears` are hint-engine conditions; `appears` keeps her out of its city until it holds (SENTRET: `VAR_NEWBARKTOWN_LABSTATE` ≥ 5).
 - **Leads:** `talk`, `trainer` (lost = stays), `wild` (ran = stays) or `event` (an existing flag; if it was done before she asked, she says the `already` text, then takes the report). A lead's own `appears` gates its object too (PETREL only at night).

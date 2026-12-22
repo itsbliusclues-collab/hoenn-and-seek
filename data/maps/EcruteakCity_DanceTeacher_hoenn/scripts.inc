@@ -19,6 +19,9 @@ EcruteakCity_DanceTeacher_hoenn_EventScript_Npc2::
 EcruteakCity_DanceTeacher_hoenn_EventScript_Npc5::
 	goto HoennSeek_EventScript_ChainMortyDance
 
+EcruteakCity_DanceTeacher_hoenn_EventScript_Npc6::
+	goto HoennSeek_EventScript_VisitorFantina
+
 EcruteakCity_DanceTeacher_hoenn_Text_Npc0:
 	.string "I taught the KIMONO GIRLS of the\nDANCE THEATER, every one of them.\pA dance is like a battle. Every\nstep must flow into the next!$"
 

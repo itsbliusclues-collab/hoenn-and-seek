@@ -28,6 +28,7 @@ And by topic:
 | Battle backgrounds | `battle-backgrounds.md` |
 | Where leaders go on weekends, gym guides, the seven weekend chains | `leaders-weekends.md` |
 | SILVER, ETHAN and LYRA, BRIDGETTE, AIDAN, BROCK, ANAMARIA, DAN, RYAN | `characters.md` |
+| The SINNOH visitors: leaders and ELITE FOUR on their days off, CYNTHIA, BARRY, PROF. ROWAN, LOOKER and the rest | `sinnoh-visitors.md` |
 | OFFICER JENNY's cases, CERULEAN's ROCKET chapter | `officer-jenny.md` |
 | Opened buildings, room interiors, door fronts, leaders' rooms | `buildings-and-gyms.md` |
 | Hoenn after Emerald: what's shown or hidden, AQUA and MAGMA, arrival, ferry, cruise, Tidal Strait, contests | `hoenn-world.md` |
@@ -62,7 +63,7 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 
 - **`hoenn` is the only branch to build on.** 1.0, 2.0, 2.1, 2.2 (PANGEA) and everything finished of 2.3 are in it. The `hoenn-2.1` and `hoenn-2.2` branches, the builder lanes and the reviewer are history; "lane A" and "lane B" in file, flag and var names are left over from them and mean nothing else.
 - **The last build that went out is v2.2.1**, a playtest build (Dec 6). `HOENN_PLAYTEST_UNLOCK_SETTINGS` (`include/config/hoenn_playtest.h`) is still on, and must be off before a stable release.
-- **Planned or partly built** (in `hoenn-docs/`, each says at the top what's left): `2.3-plan.md`, `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (waits for Bryan's go-ahead), `sinnoh-cameos-plan.md`. The open PRs show what's being built right now.
+- **Planned or partly built** (in `hoenn-docs/`, each says at the top what's left): `2.3-plan.md`, `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (waits for Bryan's go-ahead), `sinnoh-cameos-plan.md` (built; real sprites left). The open PRs show what's being built right now.
 
 ## Starting a session
 
@@ -76,16 +77,16 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 
 - **Debug:** `make hns -j$(nproc)` → `pokehns.gba` (has the warp menu; tests use it). **Release:** `make hns RELEASE=1 -j$(nproc)` → `pokehns-release.gba`. A cold build takes 5 to 10 minutes, so run it in the background.
 - **Never plain `make` or `make release`:** they build the Emerald target, which is broken upstream.
-- **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 15 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
+- **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 2 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
 - **Patches:** `tools/hoenn/build_patch.sh [--debug] baserom/emerald.gba` → `dist/`.
 
-What's left on `hoenn` at `a1c755010` (the linker prints the first two at the end of a build):
+What's left after the SINNOH visitors, Dec 21 (the linker prints the first two at the end of a build):
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,180,980 B release, 26,310,100 B debug | 7,200 KB, 7,074 KB |
-| **EWRAM** | 256,292 B (97.77%) | **5,852 B** |
-| **SaveBlock3** | 1,580 of 1,624 B | **44 B** |
+| ROM | 26,260,340 B release, 26,371,300 B debug | 7,123 KB, 7,014 KB |
+| **EWRAM** | 256,312 B (97.78%) | **5,832 B** |
+| **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 
 ROM is no longer a worry. New EWRAM arrays and save fields are.
@@ -143,7 +144,7 @@ ROM is no longer a worry. New EWRAM arrays and save fields are.
 **Objects, triggers and maps**
 
 - Coord triggers don't fire when you land from Surf or slide on ice, and they match the tile's elevation.
-- An object in water can't be talked to from land. `OBJ_EVENT_GFX_SIGN` never shows up in HnS.
+- An object in water can't be talked to from land. `OBJ_EVENT_GFX_SIGN` never shows up in HnS, and neither do FireRed's people (`OBJ_EVENT_GFX_COOLTRAINER_M`): use the `_HNS` ones.
 - Never use a numeric local ID: generators move objects down the list. `LOCALID_*` names are global.
 - A map holds 64 object templates. A screen holds 13 objects, 9 sprite palettes and 640 sprite tiles; past that, someone doesn't appear.
 - A new map needs `"game_version": "hns"` in its map.json, and goes at the end of `gMapGroup_SpecialArea2_Hns`.
