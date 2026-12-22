@@ -688,21 +688,22 @@ HoennSeek_EventScript_FamilyBoyReact2:
 	msgbox HoennSeek_Text_FamilyBoyReact2, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_FamilyAdopt
 
-@ VAR_0x8004 = the pick (1-3). The FRIEND BALL comes first, so a full BAG
+@ VAR_0x8004 = the pick (1-3). Room for the FRIEND BALL is checked first, so a full BAG
 @ leaves the family waiting rather than losing the gift.
 HoennSeek_EventScript_FamilyAdopt:
 	goto_if_eq VAR_HOENN_STORY_FAMILIES, 3, HoennSeek_EventScript_FamilyAdoptLast
-	giveitem ITEM_FRIEND_BALL
+	checkitemspace ITEM_FRIEND_BALL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	goto HoennSeek_EventScript_FamilyGoHome
 
 HoennSeek_EventScript_FamilyAdoptLast:
 	checkitemspace ITEM_POWER_BAND
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
-	giveitem ITEM_FRIEND_BALL
+	checkitemspace ITEM_FRIEND_BALL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 HoennSeek_EventScript_FamilyGoHome:
 	msgbox HoennSeek_Text_FamilyThanks, MSGBOX_DEFAULT
+	giveitem ITEM_FRIEND_BALL
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
 	special HoennFamilyAdopt
@@ -2062,10 +2063,10 @@ HoennSeek_EventScript_DiglettForemanMap:
 	checkitemspace ITEM_ROCKY_HELMET
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	msgbox HoennSeek_Text_DiglettForemanMap, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_DiglettForemanGifts, MSGBOX_DEFAULT
 	giveitem ITEM_ROCKY_HELMET
 	giveitem ITEM_SOFT_SAND
 	setflag FLAG_HOENN_DIGLETT_DONE
-	msgbox HoennSeek_Text_DiglettForemanGifts, MSGBOX_DEFAULT
 	release
 	end
 HoennSeek_EventScript_DiglettForemanAfter:

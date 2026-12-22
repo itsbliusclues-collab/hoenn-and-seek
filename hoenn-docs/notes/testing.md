@@ -58,8 +58,14 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 - **A build can go wrong silently:** a parallel build once linked an almost empty object file (`region_map.o`, 592 B). If something you didn't touch breaks, delete the odd `.o` and build again with `-j4`.
 - **Test the new code on a ROM without it too** when you fix a bug: the test should fail there.
 
+## The watcher: catches what a screenshot misses (Dec 22)
+
+- `python3 tools/hoenn/emu/watch_syms.py ~/emu/pt.elf DIR`, then run any test with `HNS_WATCH=DIR`. The harness looks at every frame (`watch.h`) and writes `DIR/log.txt` with a picture for each hit: `TEXT` (every page drawn, with its card), and people or Pokémon that `VANISH`, `POPIN`, stand in a `WALL`, `OVERLAP` on one tile or talk with their back turned (`NOFACE`).
+- Hits to ignore: `local=254` (the follower going into its BALL), a `VANISH` under a fade or after a catch, a teleport, `running=0` while the map scrolls. The two men on one tile in both contest lobbies are HnS's own: one covers the other, so it looks like one man.
+- `waitmovement 0` waits only for the last person given a movement. If someone else has further to walk, wait for them by name, or the next text opens while they're still off screen (GREEN's two grunts).
+
 ## Logs of the big test runs
 
-- `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `2.2-prepass.md`, `polish-playthrough.md`.
+- `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `2.2-prepass.md`, `polish-playthrough.md`, `event-review.md` (Dec 22: every event, 1,070 branches).
 - **`script_status`** (`sGlobalScriptContextStatus` 2 and `sLockFieldControls` 0) is the harness's test that a talk really ended. `spots_next_to` also offers water tiles, and talking to a land object from the water does nothing; an arrival scene (Silver in Mt. Moon) can move you a tile.
 - `playtest23/dec20_fixes_run.py [heidi|doors|steven|safari|hidden|all]` (14 doors in and out, HEIDI's battle text, STEVEN at VERMILION and SILPH, the SAFARI welcome, a hidden STAR PIECE).

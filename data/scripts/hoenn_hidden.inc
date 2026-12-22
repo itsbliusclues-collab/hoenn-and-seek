@@ -2194,8 +2194,8 @@ HoennSeek_Text_Route113SandAnswers:
 	.string "GLASS WORKSHOP's chimney…$"
 
 HoennSeek_Text_Route113VibravaGone:
-	.string "The VIBRAVA flew off over the\n"
-	.string "roof of the GLASS WORKSHOP.$"
+	.string "The VIBRAVA flew off past the\n"
+	.string "GLASS WORKSHOP.$"
 
 HoennSeek_Text_GlassSandTooFine:
 	.string "What's that humming? Sand?\n"

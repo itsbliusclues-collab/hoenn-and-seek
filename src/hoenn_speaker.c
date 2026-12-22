@@ -495,6 +495,7 @@ static const u8 sObtained[] = _("Obtained");
 static const u8 sReceived[] = _("Received");
 static const u8 sRegistered[] = _("Registered");
 static const u8 sToThePC[] = _("to the PC.");
+static const u8 sNicknameAsk[] = _("Do you want to give a nickname");
 
 // Does this page (up to its \p) say so?
 static bool32 PageContains(const u8 *str, const u8 *what)
@@ -540,8 +541,9 @@ static bool32 IsSpeech(const u8 *str, const u8 *name)
         return FALSE;
     if (StartsWith(str, sObtained) || StartsWith(str, sReceived) || StartsWith(str, sRegistered))
         return FALSE;
-    // "The DOLL was transferred to the PC."
-    if (PageContains(str, sToThePC))
+    // "The DOLL was transferred to the PC.", "Do you want to give a nickname to this
+    // TOTODILE?": the game asks that one, not whoever gave it to you.
+    if (PageContains(str, sToThePC) || PageContains(str, sNicknameAsk))
         return FALSE;
 
     // "KURT is hard at work.", "KESSLER's desk drawer is open." name a

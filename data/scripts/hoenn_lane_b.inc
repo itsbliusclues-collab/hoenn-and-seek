@@ -197,7 +197,7 @@ HoennSeek_EventScript_HoneyUrsaringNight:
 	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_HoneyFollowMother
 	waitmovement LOCALID_HOENN_HONEY_URSARING
 	waitmovement OBJ_EVENT_ID_PLAYER
-	applymovement LOCALID_HOENN_HONEY_URSARING, HoennSeek_Movement_HoneyClimb
+	applymovement LOCALID_HOENN_HONEY_URSARING, HoennSeek_Movement_HoneyClimbAway
 	waitmovement 0
 	removeobject LOCALID_HOENN_HONEY_URSARING
 	setflag FLAG_HOENN_HIDE_HONEY_URSARING
@@ -365,8 +365,14 @@ HoennSeek_Movement_HoneyCub1Flee:
 	walk_fast_right
 	step_end
 
-@ Into the cliff, a hop to dig the claws in, then up the rock until it's off screen.
+@ By day this happens off screen (you're at the pine), so it's short.
 HoennSeek_Movement_HoneyClimb:
+	walk_right
+	jump_in_place_right
+	step_end
+
+@ At night you're right behind her: up the rock until she's off screen.
+HoennSeek_Movement_HoneyClimbAway:
 	walk_right
 	jump_in_place_right
 	walk_right

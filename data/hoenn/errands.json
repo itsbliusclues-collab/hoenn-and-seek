@@ -11,7 +11,10 @@
   "script in hoenn_errand_services.inc, VAR_RESULT TRUE done / FALSE backed out), reward",
   "[[ITEM, qty]], reward_first (instead of reward the first time, repeating errands), pool",
   "[ITEM...] (one at random, pool_qty each), decoration (DECOR_ name without DECOR_), leave true (the",
-  "giver's object fades out after its thanks: give the object the errand's DONE flag), sign true (a bg",
+  "giver's object fades out after its thanks: give the object the errand's DONE flag), give_first true (the gift comes",
+  "before the thanks: for a ready text that already offers it, or a thanks that talks about it",
+  "afterwards. Without it the thanks comes first, so nobody says 'here, take this' about a thing",
+  "that's already in your BAG), sign true (a bg",
   "event, not a person: lockall, no faceplayer, can't leave), service_each_step true (the service runs",
   "on every step's talk, before the step text), show (conditions: makes FLAG_HOENN_ERRAND_<KEY>_HIDE,",
   "set on every map load unless gate and show hold and the errand isn't done: the giver's object flag).",
@@ -46,6 +49,7 @@
   },
   {
    "key": "RED_MOM_PIKACHU",
+   "give_first": true,
    "giver": "RED_MOM",
    "region": "kanto",
    "repeat": "once",
@@ -146,6 +150,7 @@
   },
   {
    "key": "VIRIDIAN_FISHER",
+   "give_first": true,
    "giver": "VIRIDIAN_FISHER",
    "region": "kanto",
    "repeat": "weekly",
@@ -366,6 +371,7 @@
   },
   {
    "key": "BADGE_FAN_2",
+   "give_first": true,
    "giver": "BADGE_FAN",
    "region": "kanto",
    "repeat": "once",
@@ -388,6 +394,7 @@
   },
   {
    "key": "BADGE_FAN_4",
+   "give_first": true,
    "giver": "BADGE_FAN",
    "region": "kanto",
    "repeat": "once",
@@ -410,6 +417,7 @@
   },
   {
    "key": "BADGE_FAN_6",
+   "give_first": true,
    "giver": "BADGE_FAN",
    "region": "kanto",
    "repeat": "once",
@@ -432,6 +440,7 @@
   },
   {
    "key": "BADGE_FAN_8",
+   "give_first": true,
    "giver": "BADGE_FAN",
    "region": "kanto",
    "repeat": "once",
@@ -1158,6 +1167,7 @@
   {
    "region": "hoenn",
    "key": "OLDALE_ZIGZAGOON",
+   "give_first": true,
    "giver": "OLDALE_KID",
    "repeat": "daily",
    "_note": "OLDALE House 2: after JENNY's first HOENN case the PICKUP ZIGZAGOON visits this boy's water bowl and leaves presents; he shares one a day.",
@@ -1967,6 +1977,7 @@
   {
    "region": "hoenn",
    "key": "LILYCOVE_SCARVES",
+   "give_first": true,
    "giver": "LILYCOVE_SEAMSTRESS",
    "repeat": "weekly",
    "_note": "LILYCOVE House 3: she sews contest scarves; show her a POKéMON with a contest RIBBON once a week for one.",
@@ -2251,6 +2262,7 @@
   {
    "region": "hoenn",
    "key": "ROUTE119_WINGULL",
+   "give_first": true,
    "giver": "ROUTE119_WINGULL_WOMAN",
    "repeat": "weekly",
    "_note": "ROUTE 119 House: after the PELIPPER, she shares one of her WINGULL's finds each week.",
@@ -2456,6 +2468,7 @@
   {
    "region": "johto",
    "key": "GOLDENROD_MILTANK",
+   "give_first": true,
    "giver": "GOLDENROD_MILK_MAN",
    "repeat": "daily",
    "_note": "GOLDENROD House 2: the man who lost to WHITNEY's MILTANK hears you beat her; a MOOMOO MILK a day.",
@@ -2636,6 +2649,7 @@
   {
    "region": "johto",
    "key": "TEA_PACK",
+   "give_first": true,
    "giver": "TEA_GRANNY",
    "repeat": "once",
    "_note": "ECRUTEAK tea house 2F: the old woman gives you her TEA for the thirsty officer at SAFFRON's north gate (TEA_GUARD).",
