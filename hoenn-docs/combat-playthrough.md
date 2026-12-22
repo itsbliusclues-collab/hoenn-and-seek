@@ -4,23 +4,34 @@ Aidan asked for every gym, Elite Four and difficult tag battle to be fought at t
 
 ## How it was played
 
-- **1,459 battles**, all in the emulator with the game's own AI on both sides, switching included. None got stuck.
+- **2,045 battles**, all in the emulator with the game's own AI on both sides, switching included. None got stuck.
 - **Three teams**, one per Johto starter, at the NORMAL level cap for that point. Each has only what a player could have by then: evolutions, level-up moves, TMs already in reach, one plain held item, average IVs.
 - **Our side never uses the BAG**, and the opponents do use their FULL RESTOREs. A person with potions does a bit better than these numbers.
-- **Each fight starts at full health.** The Elite Fours weren't fought as one run.
+- **Each fight starts at full health.** JENNY's whole gauntlet is the exception. The Elite Fours weren't fought as one run.
 - "Knowing their team" plays like a second try; "first try" doesn't know what's coming.
 
 ## What stands out
 
-1. **JENNY's VIRIDIAN gauntlet can't be won without items.** 24 Pokémon in four battles with no healing: 0 of 18 runs got past the second battle. With a full heal between battles (tried in a test copy), 1 of 18 won it all. Even fresh, a Lv 70 team loses to the single grunt with six half the time (8 of 15).
-2. **REID and TESSA (with MAY): 4 of 34.** MAY leads with BLAZIKEN into GYARADOS and STARMIE, and it usually falls on the first turn. With BLASTOISE first (test copy, nothing else changed): 7 of 24.
-3. **The EEVEE brothers (with TOMMY): 10 of 36.** TOMMY brings one unevolved EEVEE against four full-strength Pokémon.
+1. **JENNY's VIRIDIAN gauntlet couldn't be won without items** (0 of 18, never past the second battle). Eased, below.
+2. **REID and TESSA (with MAY): 4 of 34.** MAY led with BLAZIKEN into GYARADOS and STARMIE, and it usually fell on the first turn. Eased, below.
+3. **The EEVEE brothers (with TOMMY): 10 of 36.** TOMMY brought one unevolved EEVEE against four full-strength Pokémon. Eased, below.
 4. **BRENDAN and MAY: 12 of 36** right after WALLACE (Lv 84), 9 of 18 at Lv 90. Hard, but it's the last fight of the story, and the player can level past them.
-5. **LANCE: 11 of 21, his rematch 5 of 21.** The hardest single opponent in the game, more so than RED (16 of 30).
+5. **LANCE: 11 of 21, his rematch 5 of 21.** The hardest single opponent after the friends, more so than RED (16 of 30).
+6. **The friends** play full competitive teams at your own level. On arrival in Hoenn: BRIDGETTE 3 of 33, AIDAN 5 of 34, BROCK 11 of 34. After WALLACE: BRIDGETTE 4 of 30, AIDAN 5 of 30, BROCK 11 of 30. After RED: BRIDGETTE 0 of 18, AIDAN 0 of 16, BROCK 9 of 26. HARD, everyone at Lv 100: BRIDGETTE 1 of 25, AIDAN 4 of 25, BROCK 17 of 27. BROCK is the easiest of the three, BRIDGETTE and AIDAN are the hardest single trainers in the game for an everyday team. They're optional, and a player can bring items or a planned team.
 
-Everything else is won at least two times in three (PROTON and PETREL, 17 of 30, are part of the gauntlet), and every gym at least four in five. The Nov 29 run (`full-playtest.md`) lost to BLAINE, BRUNO, LANCE, RED, and BRENDAN and MAY; BLAINE and BRUNO are fine now.
+Everything else is won at least two times in three, and every gym at least four in five. The Nov 29 run (`full-playtest.md`) lost to BLAINE, BRUNO, LANCE, RED, and BRENDAN and MAY; BLAINE and BRUNO are fine now.
 
-Nothing in 1 to 5 is changed yet: difficulty is Aidan's call.
+Aidan picked 1 to 3 to be eased (Dec 22); 4 and 5 stay as they are, and 6 is as built.
+
+## Eased (Dec 22)
+
+| Fight | Before | After | What changed |
+|---|---|---|---|
+| JENNY's gauntlet | 0 of 18 | 16 of 30 | JENNY heals your party after each of the first three fights; the grunts lose their EVs, and the one with six also its held items; PROTON, PETREL and ARCHER have fewer EVs, weaker items and one FULL RESTORE each; ARCHER has five Pokémon (no TAUROS) |
+| REID and TESSA (with MAY) | 4 of 34 | 19 of 36 | MAY leads with BLASTOISE; TESSA leads with CLEFABLE; fewer EVs, no LIFE ORBs |
+| EEVEE brothers (with TOMMY) | 10 of 36 | 28 of 36 | TOMMY has a CUBONE behind EEVEE |
+
+MAY's new lead alone (7 of 30) and the healing with weaker grunts alone (1 of 14) weren't enough, so the opponents were trimmed too.
 
 ## Fixed
 
@@ -89,18 +100,38 @@ Nothing in 1 to 5 is changed yet: difficulty is Aidan's call.
 |---|---|---|---|---|---|
 | ARIANA + GRUNT at 4 badges (with LANCE) | 31 | 25–31 | 15/15 |  | 5.7 of 6 |
 | ARIANA + GRUNT (with LANCE) | 38 | 25–31 | 15/15 |  | 6.0 of 6 |
-| EEVEE brothers (with TOMMY) | 64 | 62–64 | 7/30 | 3/6 | 1.5 of 4 |
+| EEVEE brothers (with TOMMY) | 64 | 62–64 | 23/30 | 5/6 | 2.5 of 5 |
 | DREW + ELLE (with ROBIN) | 64 | 36–38 | 15/15 |  | 5.5 of 6 |
-| REID + TESSA (with MAY) | 70 | 69–70 | 3/28 | 1/6 | 1.2 of 6 |
+| REID + TESSA (with MAY) | 70 | 69–70 | 16/30 | 3/6 | 2.2 of 6 |
 | KOJI + MIKA (with BRENDAN) | 70 | 69–70 | 18/27 | 5/6 | 2.5 of 6 |
 | ROCKET ambush (with GREEN) | 70 | 69–70 | 20/24 | 4/6 | 3.6 of 6 |
 | JENNY's gauntlet: grunt pair | 70 | 69–70 | 22/24 | 6/6 | 2.8 of 6 |
-| JENNY's gauntlet: PROTON + PETREL | 70 | 69–70 | 13/24 | 4/6 | 1.9 of 6 |
+| JENNY's gauntlet: the single GRUNT | 70 | 70–70 | 12/12 |  | 4.5 of 6 |
+| JENNY's gauntlet: PROTON + PETREL | 70 | 69–70 | 17/30 | 5/6 | 2.3 of 6 |
+| JENNY's gauntlet: ARCHER | 70 | 69–71 | 16/30 |  | 2.7 of 6 |
+| JENNY's whole gauntlet (23 POKéMON, healed between fights) | 70 | 65–71 | 16/30 |  | 2.2 of 6 |
 | VOLKNER + FLINT | 85 | 84–85 | 19/24 | 6/6 | 2.5 of 6 |
 | MAXIE + ARCHIE | 85 | 85–86 | 24/24 | 6/6 | 3.6 of 6 |
 | BRENDAN + MAY | 84 | 82–84 | 10/30 | 2/6 | 1.5 of 6 |
 
 With a partner, their Pokémon count in the last column, and our three were a different pick of the six in every trial.
+
+### The friends
+
+| Fight | Our level | Theirs | Won, knowing their team | Won, first try | Left standing after a win |
+|---|---|---|---|---|---|
+| BRIDGETTE (on arrival) | 70 | 68–70 | 3/30 | 0/3 | 2.0 of 6 |
+| AIDAN (on arrival) | 70 | 68–70 | 4/30 | 1/4 | 1.8 of 6 |
+| BROCK (on arrival) | 70 | 68–70 | 11/30 | 0/4 | 1.6 of 6 |
+| BRIDGETTE (after WALLACE) | 85 | 83–85 | 4/30 |  | 1.8 of 6 |
+| AIDAN (after WALLACE) | 85 | 83–85 | 5/30 |  | 1.2 of 6 |
+| BROCK (after WALLACE) | 85 | 83–85 | 11/30 |  | 2.6 of 6 |
+| BRIDGETTE (after RED) | 90 | 88–90 | 0/18 |  |  |
+| AIDAN (after RED) | 90 | 88–90 | 0/16 |  |  |
+| BROCK (after RED) | 90 | 88–90 | 9/26 |  | 2.0 of 6 |
+| BRIDGETTE (HARD) | 100 | 100–100 | 1/25 |  | 2.0 of 6 |
+| AIDAN (HARD) | 100 | 100–100 | 4/25 |  | 1.2 of 6 |
+| BROCK (HARD) | 100 | 100–100 | 17/27 |  | 1.7 of 6 |
 
 ### SINNOH visitors
 
@@ -122,6 +153,7 @@ With a partner, their Pokémon count in the last column, and our three were a di
 
 ## Not covered
 
-- Gym leaders' rematches after WALLACE and the friends' battles.
+- Gym leaders' rematches after WALLACE.
+- The grunt pair (`t7`) wasn't fought alone again after it lost its EVs, only as part of the whole gauntlet.
 - CHUCK, JASMINE and PRYCE in another order: their teams change with it, and only CHUCK, JASMINE, PRYCE was fought.
 - The tag battles were started from their scripts on ROUTE 29, so their own maps and backgrounds aren't in the pictures.

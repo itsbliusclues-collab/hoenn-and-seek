@@ -4,7 +4,7 @@ R={}
 for f in glob.glob("cb/res_*.jsonl"):
     for l in open(f):
         r=json.loads(l); R[(r["id"],r["skill"],r["team"],r["k"])]=r
-ids=sorted({k[0] for k in R},key=lambda i:(["j","je","k","ke","h","he","t","v","red"].index(re.match(r"[a-z]+",i)[0]),int(re.sub(r"\D","",i) or 0),i))
+ids=sorted({k[0] for k in R},key=lambda i:(["j","je","k","ke","h","he","t","v","red","f"].index(re.match(r"[a-z]+",i)[0]),int(re.sub(r"\D","",i) or 0),i))
 for i in ids:
     o=[]
     for sk in (2,1):

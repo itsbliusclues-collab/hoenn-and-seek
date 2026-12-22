@@ -199,3 +199,14 @@
 +    }
 +    gPlayerPartyCount = count;
 +}
+--- a/src/hoenn_friends.c
++++ b/src/hoenn_friends.c
+@@ -302,7 +302,7 @@
+     uq4_12_t mod, bestMod = UQ_4_12(0.5);
+     u32 i, best = PARTY_SIZE;
+ 
+-    if (IsDoubleBattle() || sSwitchTricks >= MAX_SWITCH_TRICKS || !IsBattlerAlive(foe))
++    if (IsOnPlayerSide(battler) || IsDoubleBattle() || sSwitchTricks >= MAX_SWITCH_TRICKS || !IsBattlerAlive(foe)) // the friend's trick, not ours
+         return FALSE;
+     move = GetIncomingMove(battler, foe, gAiLogicData);
+     if (move == MOVE_NONE || GetMovePower(move) == 0)

@@ -14,8 +14,9 @@ HoennSeek_EventScript_JennyVermilion::
 	goto HoennSeek_EventScript_Jenny
 
 @ ---------------------------------------------------------------- VIRIDIAN
-@ The gauntlet (Aidan, Dec 4): four fights back to back outside the GYM, no
-@ healing between them. Two grunts (a double, 3 each), one grunt (a single, 6),
+@ The gauntlet (Aidan, Dec 4): four fights back to back outside the GYM. JENNY
+@ patches your team up after each one (Aidan, Dec 22: without that, no fair team
+@ got past the second; hoenn-docs/combat-playthrough.md). Two grunts (a double, 3 each), one grunt (a single, 6),
 @ PROTON and PETREL (a double, 3 each), then ARCHER (a single, 6) while JENNY and
 @ her ARCANINE hold ARIANA and her ARBOK off beside you (Aidan, Dec 4: no partner
 @ battle with JENNY). Each group comes out of the GYM's door. A loss whites out as
@@ -81,6 +82,7 @@ HoennSeek_EventScript_Gauntlet:
 	removeobject LOCALID_HOENN_GAUNTLET_GRUNT_M
 	removeobject LOCALID_HOENN_GAUNTLET_GRUNT_F
 	fadescreenswapbuffers FADE_FROM_BLACK
+	call HoennSeek_EventScript_GauntletHeal
 	msgbox HoennSeek_Text_GauntletJennyAfter1, MSGBOX_DEFAULT
 	closemessage
 	@ 2. one grunt, six POKéMON (the pair's GRUNT object again: same sprite)
@@ -97,6 +99,7 @@ HoennSeek_EventScript_Gauntlet:
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_GAUNTLET_GRUNT_M
 	fadescreenswapbuffers FADE_FROM_BLACK
+	call HoennSeek_EventScript_GauntletHeal
 	msgbox HoennSeek_Text_GauntletJennyAfter2, MSGBOX_DEFAULT
 	closemessage
 	@ 3. PROTON and PETREL
@@ -117,6 +120,7 @@ HoennSeek_EventScript_Gauntlet:
 	removeobject LOCALID_HOENN_GAUNTLET_PROTON
 	removeobject LOCALID_HOENN_GAUNTLET_PETREL
 	fadescreenswapbuffers FADE_FROM_BLACK
+	call HoennSeek_EventScript_GauntletHeal
 	msgbox HoennSeek_Text_GauntletJennyAfter3, MSGBOX_DEFAULT
 	closemessage
 	@ 4. ARCHER for you; ARIANA and her ARBOK for JENNY and her ARCANINE
@@ -174,6 +178,15 @@ HoennSeek_EventScript_Gauntlet:
 	msgbox HoennSeek_Text_GauntletJennyTakesIn, MSGBOX_DEFAULT
 	setvar VAR_0x8004, HOENN_JENNY_KANTO
 	goto HoennSeek_EventScript_JennyReport
+
+@ JENNY heals your party between two fights, like a CENTER does.
+HoennSeek_EventScript_GauntletHeal:
+	msgbox HoennSeek_Text_GauntletHeal, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	return
 
 @ You stand at (44,17), on JENNY's left, both of you facing the GYM. You talked
 @ to her from (44,17), (46,17) or (45,16) (row 18 is a ledge).
@@ -263,8 +276,11 @@ HoennSeek_Text_GauntletGruntALose:
 HoennSeek_Text_GauntletGruntBLose:
 	.string "We were supposed to hold\nthe street!$"
 
+HoennSeek_Text_GauntletHeal:
+	.string "JENNY: Quick, let me patch up\nyour POKéMON.$"
+
 HoennSeek_Text_GauntletJennyAfter1:
-	.string "Two down. Don't heal, don't stop.\nThere's another at the door.$"
+	.string "Two down. Don't get comfortable.\nThere's another at the door.$"
 
 HoennSeek_Text_GauntletGruntIntro:
 	.string "GRUNT: You think I'm scared of one\nkid? I've got six POKéMON and\lnowhere else to be!$"

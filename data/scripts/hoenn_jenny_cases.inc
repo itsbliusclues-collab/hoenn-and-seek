@@ -588,10 +588,10 @@ HoennSeek_Text_Jenny_GAUNTLET_Wait::
 	.string "ROCKET's old boss ran this GYM.\nEveryone they've got left is\ldrifting back here.\pI'm counting who comes and goes.\nOnce they're all here, I'll need\lyou. Check back with me later.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Brief::
-	.string "The GYM's leader was ROCKET's boss\nonce. Everyone ROCKET has left in\lKANTO is gathering at his\ldoor tonight.\pGrunts, PROTON, PETREL, and ARIANA\nand ARCHER at the front. They\lthink he's coming back.\pI'm going in, and I want you\nbeside me. Once we start, there's\lno stopping to heal.$"
+	.string "The GYM's leader was ROCKET's boss\nonce. Everyone ROCKET has left in\lKANTO is gathering at his\ldoor tonight.\pGrunts, PROTON, PETREL, and ARIANA\nand ARCHER at the front. They\lthink he's coming back.\pI'm going in, and I want you\nbeside me. Once we start, they'll\lcome one after another. I'll patch\lyour team up in between.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Remind::
-	.string "They're still at the GYM's door.\nOnce we start there's no stopping\lto heal.$"
+	.string "They're still at the GYM's door.\nI'll patch your team up\lbetween fights.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Report::
 	.string "Their boss had a son. Red hair, a\ntemper. Left home young.\pMy sister in JOHTO asked you a\nboy's name at PROF. ELM's lab.\l{RIVAL}, wasn't it?\p…Same boy. Funny how things come\naround. He's not his father. I\lhope he knows that.\pThis is for you. I won't need it.\nI'm a police officer, not\la TRAINER.$"

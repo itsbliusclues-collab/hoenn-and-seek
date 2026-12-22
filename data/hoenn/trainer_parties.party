@@ -2972,7 +2972,6 @@ Mugshot: Dark Red
 Raticate @ Silk Scarf
 Level: 64
 Nature: Jolly
-EVs: 252 Atk / 4 SpD / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hyper Fang
 - Sucker Punch
@@ -2982,7 +2981,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Golbat @ Eviolite
 Level: 64
 Nature: Impish
-EVs: 252 HP / 252 Def / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Cross Poison
 - Wing Attack
@@ -2992,7 +2990,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Arbok @ Poison Barb
 Level: 65
 Nature: Adamant
-EVs: 252 Atk / 4 SpD / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Gunk Shot
 - Crunch
@@ -3013,7 +3010,6 @@ Mugshot: Dark Red
 Weezing @ Black Sludge
 Level: 64
 Nature: Bold
-EVs: 252 HP / 252 Def / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Will-O-Wisp
@@ -3023,7 +3019,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Marowak @ Thick Club
 Level: 64
 Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bonemerang
 - Rock Slide
@@ -3033,7 +3028,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Hypno @ Leftovers
 Level: 65
 Nature: Calm
-EVs: 252 HP / 252 Def / 4 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Hypnosis
@@ -3046,70 +3040,64 @@ Class: Team Rocket Hns
 Pic: Rocket Grunt M Hns
 Gender: Male
 Music: Rocket
-Items: Full Restore
+Items: Hyper Potion
 Double Battle: No
 AI: Smart Trainer
 Mugshot: Dark Red
 
-Raticate @ Silk Scarf
+Raticate
 Level: 66
 Nature: Jolly
-EVs: 252 Atk / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Hyper Fang
 - Sucker Punch
 - Crunch
 - Thunder Wave
 
-Arbok @ Black Sludge
+Arbok
 Level: 66
 Nature: Adamant
-EVs: 252 Atk / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Gunk Shot
 - Crunch
 - Earthquake
-- Coil
+- Glare
 
-Weezing @ Rocky Helmet
+Weezing
 Level: 66
 Nature: Bold
-EVs: 252 HP / 252 Def / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Sludge Bomb
 - Will-O-Wisp
 - Fire Blast
 - Pain Split
 
-Marowak @ Thick Club
+Marowak
 Level: 66
 Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Bonemerang
 - Rock Slide
 - Fire Punch
 - Knock Off
 
-Crobat @ Sharp Beak
+Golbat
 Level: 66
 Nature: Jolly
-EVs: 252 Atk / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Air Slash
 - Cross Poison
 - U-turn
 - Taunt
 
-Houndoom @ Charcoal
+Houndoom
 Level: 66
 Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Flamethrower
 - Dark Pulse
 - Sludge Bomb
-- Nasty Plot
+- Smog
 
 === TRAINER_AMY_AND_LIV_3 ===
 Name: PROTON
@@ -3117,7 +3105,7 @@ Class: Rocket Admin Hns
 Pic: Proton Hns
 Gender: Male
 Music: Rocket
-Items: Full Restore / Full Restore
+Items: Full Restore
 Double Battle: No
 AI: Smart Trainer / Prediction
 Mugshot: Dark Red
@@ -3125,17 +3113,17 @@ Mugshot: Dark Red
 Crobat @ Sharp Beak
 Level: 67
 Nature: Jolly
-EVs: 252 Atk / 4 SpD / 252 Spe
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Brave Bird
 - Cross Poison
 - U-turn
 - Tailwind
 
-Nidoking @ Life Orb
+Nidoking @ Soft Sand
 Level: 67
 Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earth Power
 - Sludge Wave
@@ -3145,7 +3133,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Rhyperior @ Sitrus Berry
 Level: 68
 Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Earthquake
@@ -3158,7 +3146,7 @@ Class: Rocket Admin Hns
 Pic: Petrel Hns
 Gender: Male
 Music: Rocket
-Items: Full Restore / Full Restore
+Items: Full Restore
 Double Battle: No
 AI: Smart Trainer / Prediction
 Mugshot: Dark Red
@@ -3166,7 +3154,7 @@ Mugshot: Dark Red
 Weezing @ Black Sludge
 Level: 67
 Nature: Bold
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Will-O-Wisp
@@ -3176,7 +3164,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Forretress @ Leftovers
 Level: 67
 Nature: Relaxed
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Gyro Ball
 - Volt Switch
@@ -3186,7 +3174,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Tyranitar @ Chople Berry
 Level: 68
 Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 SpD
+EVs: 128 HP / 252 Atk
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Crunch
@@ -3199,7 +3187,7 @@ Class: Rocket Admin Hns
 Pic: Archer Hns
 Gender: Male
 Music: Rocket
-Items: Full Restore / Full Restore
+Items: Full Restore
 Double Battle: No
 AI: Smart Trainer / Prediction
 Mugshot: Dark Red
@@ -3207,7 +3195,7 @@ Mugshot: Dark Red
 Weezing @ Black Sludge
 Level: 69
 Nature: Bold
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Will-O-Wisp
@@ -3217,47 +3205,37 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Slowbro @ Leftovers
 Level: 69
 Nature: Bold
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 128 Def
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Scald
 - Psychic
 - Slack Off
 - Thunder Wave
 
-Tauros @ Choice Band
-Level: 70
-Nature: Jolly
-EVs: 252 Atk / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double-Edge
-- Earthquake
-- Close Combat
-- Zen Headbutt
-
 Gyarados @ Wacan Berry
 Level: 70
 Nature: Adamant
-EVs: 252 Atk / 4 SpD / 252 Spe
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Waterfall
 - Crunch
 - Earthquake
 - Dragon Dance
 
-Porygon Z @ Choice Specs
+Porygon Z @ Expert Belt
 Level: 70
 Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Tri Attack
 - Shadow Ball
 - Thunderbolt
 - Ice Beam
 
-Houndoom @ Life Orb
+Houndoom @ Charcoal
 Level: 71
 Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Fire Blast
 - Dark Pulse
@@ -4856,18 +4834,18 @@ Gyarados @ Leftovers
 Level: 50
 Ability: Intimidate
 Nature: Adamant
-EVs: 252 Atk / 4 SpD / 252 Spe
+EVs: 252 Atk / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Waterfall
 - Ice Fang
 - Earthquake
 - Dragon Dance
 
-Nidoking @ Life Orb
+Nidoking @ Soft Sand
 Level: 49
 Ability: Sheer Force
 Nature: Modest
-EVs: 252 SpA / 4 SpD / 252 Spe
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Earth Power
 - Sludge Wave
@@ -4877,7 +4855,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolteon
 Level: 49
 Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
+EVs: 252 SpA / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Shadow Ball
@@ -4894,33 +4872,33 @@ Items: Full Restore
 Double Battle: No
 AI: Smart Trainer
 
-Starmie @ Life Orb
-Level: 50
-Ability: Analytic
-Nature: Timid
-EVs: 252 SpA / 4 SpD / 252 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Psychic
-- Thunderbolt
-- Ice Beam
-
 Clefable @ Leftovers
 Level: 49
 Ability: Magic Guard
 Nature: Calm
-EVs: 252 HP / 4 Def / 252 SpD
+EVs: 252 HP / 128 SpD
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Moonblast
 - Flamethrower
 - Follow Me
 - Moonlight
 
+Starmie @ Sitrus Berry
+Level: 50
+Ability: Analytic
+Nature: Timid
+EVs: 252 SpA / 128 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Psychic
+- Thunderbolt
+- Ice Beam
+
 Lapras
 Level: 49
 Ability: Water Absorb
 Nature: Modest
-EVs: 252 HP / 252 SpA / 4 SpD
+EVs: 128 HP / 252 SpA
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
 - Freeze-Dry

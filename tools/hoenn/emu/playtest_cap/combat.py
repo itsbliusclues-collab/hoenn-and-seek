@@ -52,7 +52,9 @@ tag("t5","KOJI + MIKA (with BRENDAN)",70,17,H8[:12],"HoennSeek_EventScript_TagBr
 tag("t6","ROCKET ambush (with GREEN)",70,17,H8[:12],"HoennSeek_EventScript_GreenTagBattle",3)
 tag("t7","JENNY's gauntlet: grunt pair",70,16,KALL,"+gauntlet1",6)
 tag("t8","JENNY's gauntlet: PROTON + PETREL",70,16,KALL,"+gauntlet3",6)
-add("t12","JENNY's whole gauntlet, no healing (24 POKéMON)","ViridianCity_hns",44,17,70,16,on=KALL,script="HoennSeek_EventScript_Gauntlet",chain=4)
+add("t12","JENNY's whole gauntlet (23 POKéMON, healed between fights)","ViridianCity_hns",44,17,70,16,on=KALL,vars_={"VAR_HOENN_JENNY_KANTO":17},script="HoennSeek_EventScript_Gauntlet",chain=4)
+tag("t13","JENNY's gauntlet: the single GRUNT",70,16,KALL,"+gauntlet2",6)
+tag("t14","JENNY's gauntlet: ARCHER",70,16,KALL,"+gauntlet4",6)
 tag("t9","VOLKNER + FLINT",85,26,W,"HoennSeek_EventScript_VisitorBattleDuo",6)
 JC=["FLAG_IS_CHAMPION","FLAG_SYS_GAME_CLEAR"]
 for q,(who,lv,b,on) in enumerate([(w,60,8,JC) for w in ("Maylene","Wake","Fantina","Candice","Aaron")]+[(w,70,16,KALL+["FLAG_IS_KANTO_CHAMPION"]) for w in ("Roark","Gardenia","Lucian")]+[(w,85,26,W) for w in ("Byron","Bertha","Flint","Volkner")]+[("Cynthia",90,26,W)]):
@@ -60,18 +62,25 @@ for q,(who,lv,b,on) in enumerate([(w,60,8,JC) for w in ("Maylene","Wake","Fantin
 tag("t10","MAXIE + ARCHIE",85,26,W,"HoennSeek_EventScript_SummitBattle",6)
 tag("t11","BRENDAN + MAY",84,26,W,"HoennSeek_EventScript_RivalsBattle",6)
 add("red","RED","MtSilver_SummitDay_hns",10,7,90,26,on=W+["FLAG_HOENN_BEAT_BM"],off=["FLAG_HIDE_MTSILVER_RED"])
+# the friends: on arrival in Hoenn, after WALLACE, after RED, and HARD (all Lv 100)
+RED=W+["FLAG_HOENN_BEAT_BM","TRAINER_FLAGS_START+TRAINER_RED_HNS","TRAINER_FLAGS_START+TRAINER_RED_POSTOBC_HNS"]
+for q,(when,lv,b,on,hard) in enumerate([("on arrival",70,17,HON,0),("after WALLACE",85,26,W,0),("after RED",90,26,RED,0),("HARD",100,26,RED,1)]):
+    for w,who in enumerate(("BRIDGETTE","AIDAN","BROCK")):
+        tag(f"f{q*3+w+1}",f"{who} ({when})",lv,b,on,f"+friend{w}{hard}",6)
 FD={f["id"]:f for f in F}
 TN=["CYNDAQUIL","TOTODILE","CHIKORITA"]
 def sp(n): return "SPECIES_"+re.sub(r"\W","_",n.upper())
 def script_bytes(f):
     if f["script"].startswith("+gauntlet"):
-        a,b=("TRAINER_GRUNT_UNUSED","TRAINER_CINDY_2") if f["script"][-1]=="1" else ("TRAINER_AMY_AND_LIV_3","TRAINER_BRENDAN_PLACEHOLDER")
-        return b"\x05"+struct.pack("<I",find_two(*ev(a,b)))
+        who={"1":("TRAINER_GRUNT_UNUSED","TRAINER_CINDY_2"),"2":("TRAINER_GINA_AND_MIA_2",),"3":("TRAINER_AMY_AND_LIV_3","TRAINER_BRENDAN_PLACEHOLDER"),"4":("TRAINER_LEAF",)}[f["script"][-1]]
+        return b"\x05"+struct.pack("<I",find_battle(*ev(*who)))
+    if f["script"].startswith("+friend"): # VAR_0x8004 = the friend, VAR_0x8005 = HARD, then past the question
+        return struct.pack("<BHHBHH",0x16,0x8004,int(f["script"][-2]),0x16,0x8005,int(f["script"][-1]))+b"\x05"+struct.pack("<I",s("HoennSeek_EventScript_FriendBattle"))
     # a tag battle's label comes after the choose-three screen: save the party and pick the first three as that screen does
     pre=b"\x23"+struct.pack("<I",s("SavePlayerParty")|1) if f["n"]==3 else b""
     return pre+b"\x05"+struct.pack("<I",s(f["script"]))
-def find_two(a,b):
-    # the trainerbattle command in the ROM with these two opponents: op 5C, flags, localA, A(2) ... B at +18
+def find_battle(a,b=0):
+    # the trainerbattle command in the ROM with these opponents (b=0: a single): op 5C, flags, localA, A(2) ... B at +18
     rom=open("tt.gba","rb").read(); i=-1
     while 1:
         i=rom.find(b"\x5c",i+1)
@@ -97,7 +106,7 @@ def prep(id,t):
     m=s("gTestMons"); c=[f"loadstate {d}_p.ss"]
     c+=[f"w8 {m+i:x} {b}" for i,b in enumerate(blob)]
     if f["script"]:
-        sb=script_bytes(f).ljust(12,b"\0"); c+=[f"w8 {s('gTestScript')+i:x} {b}" for i,b in enumerate(sb)]
+        sb=script_bytes(f).ljust(16,b"\0"); c+=[f"w8 {s('gTestScript')+i:x} {b}" for i,b in enumerate(sb)]
     c+=dbg(7)
     g,n=map_of(f["map"]); c+=_w(g,n,f["x"],f["y"],None,420)
     if f["script"]: c+=[ "press B 4","wait 20"]

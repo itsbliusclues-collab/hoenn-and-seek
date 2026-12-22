@@ -5,7 +5,7 @@ Every gym, Elite Four, champion and tag battle at the level cap, fought by the g
 ```
 tools/hoenn/emu/playtest_cap/setup.sh          # about 10 minutes; makes ~/emu/cap
 cd ~/emu/cap; P=<repo>/tools/hoenn/emu/playtest_cap
-python3 $P/combat.py list                      # the ids: j1-j8, je1-je5, k…, ke…, h…, he…, t…, v…, red
+python3 $P/combat.py list                      # the ids: j1-j8, je1-je5, k…, ke…, h…, he…, t…, v…, red, f1-f12 (the friends)
 python3 $P/combat.py prep j3 t4                # put the three teams in front of WHITNEY, and REID and TESSA
 $P/run.sh 0 5 2 j3 t4                          # trials 0 to 4 at skill 2
 python3 $P/summary.py
