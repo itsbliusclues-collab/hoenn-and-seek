@@ -1,6 +1,6 @@
 # Event review (Dec 22, 2026)
 
-Aidan asked for every event to be played, pictured and checked: does the dialogue sound natural (and not cringe), and do the animations look right? This is the log. Every event's pictures and lines are in a gallery page (link in the PR).
+Aidan asked for every event to be played, pictured and checked: does the dialogue sound natural (and not cringe), and do the animations look right? This is the log. Every event's pictures and lines: the [gallery](https://claude.ai/artifact/83Ra9uZoBZJsZNe5ouiW5L) (Aidan's account).
 
 How it was checked: every script of ours was read, then played in the emulator, branch by branch (1,070 branches of 541 events, plus the scenes a map starts by itself and PANGEA's vignettes), with a watcher in the harness that reports anyone who vanishes, pops in, stands on someone else or speaks under the wrong name card (`notes/testing.md`). The Sinnoh visitors, the newest, were in it like everything else.
 
@@ -30,6 +30,7 @@ How it was checked: every script of ours was read, then played in the emulator, 
 - **RYAN's lines**: nothing changed. Bryan's and Brock's lines for the friends, too.
 - **Both contest lobbies** have two old men on one tile. It's HnS's own map, and one hides the other, so you only ever see one man.
 - **HO-OH's rainbow** misses the bird if you stand at one spot in ECRUTEAK the test reached by warp. All 20 real entrances show it.
+- **Item plurals are in small letters** ("Obtained 3 Rare Candies!") while single items are in capitals. That is the item table HnS ships with.
 - **ROUTE 34's DITTO and EEVEE** start on one tile, then chase each other: HnS's.
 - "OLD MAN:", "CARETAKER:" and "GRUNT:" stay in the text: they're roles, not names. SILVER's card reads `???` until the police scene names him.
 

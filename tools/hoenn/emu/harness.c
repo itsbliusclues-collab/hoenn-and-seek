@@ -73,6 +73,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(cmd,"r8")) { uint32_t ad=strtoul(a,0,16); printf("%08x: %02x\n",ad,c->rawRead8(c,ad,-1)); }
         else if (!strcmp(cmd,"w8")) c->rawWrite8(c,strtoul(a,0,16),-1,strtoul(b,0,0));
         else if (!strcmp(cmd,"w16")) c->rawWrite16(c,strtoul(a,0,16),-1,strtoul(b,0,0));
+        else if (!strcmp(cmd,"w16nz")) { uint32_t ad=strtoul(a,0,16); if (c->rawRead16(c,ad,-1)) c->rawWrite16(c,ad,-1,strtoul(b,0,0)); } // only if it isn't 0
         else if (!strcmp(cmd,"w32")) c->rawWrite32(c,strtoul(a,0,16),-1,strtoul(b,0,0));
         else if (!strcmp(cmd,"savestate")) { struct VFile* vf=VFileOpen(a,O_CREAT|O_TRUNC|O_RDWR); mCoreSaveStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); }
         else if (!strcmp(cmd,"loadstate")) { struct VFile* vf=VFileOpen(a,O_RDONLY); mCoreLoadStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); watch_reset(); }

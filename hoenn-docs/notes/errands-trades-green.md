@@ -15,6 +15,7 @@ One data-driven engine for the small jobs the talk-only buildings give (108: 40 
 **Rules:**
 
 - Rewards give STAR PIECES, never BOTTLE CAPS (Brock).
+- The `thanks` text comes before the "Obtained…" box, because it usually offers ("Here, take this!"). Set `give_first` on an errand whose text reacts to a gift already in your hands.
 - Conditions (`gate`, `needs`) are the hint engine's: the table is in `text-and-hints.md`.
 - `specialvar VAR_RESULT, HoennErrandState` (`VAR_0x8004` = `ERRAND_<KEY>`) answers SILENT, DONE, TODAY, ASK, WAIT or READY. With no wait text, waiting is silent.
 - `service`: a hand-written script in `data/scripts/hoenn_errand_services.inc` (`VAR_RESULT` TRUE = done, FALSE = backed out, and the day or week isn't used). `service_each_step` runs it on every step, not only the last.
