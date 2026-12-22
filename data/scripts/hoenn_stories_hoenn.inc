@@ -155,7 +155,7 @@ HoennSeek_Text_BirchPagesAll:
 
 HoennSeek_Text_BirchPagesAfter:
 	.string "BIRCH: A MACHO BRACE makes a\n"
-	.string "Pokémon grow stronger from every\l"
+	.string "POKéMON grow stronger from every\l"
 	.string "battle, but slows it down.\p"
 	.string "Now if you'll excuse me, I'm going\n"
 	.string "to staple these together.$"
@@ -340,15 +340,15 @@ HoennSeek_Movement_WingullRaceBack:
 HoennSeek_Text_TwinsIntro:
 	.string "MIA: Our WINGULL race every\n"
 	.string "morning, to the rock and back.\p"
-	.string "PIA: And mine always wins.\n"
+	.string "PIA: And mine always wins.\p"
 	.string "MIA: It does NOT.\p"
 	.string "PIA: You! You can be the judge.\n"
 	.string "Watch closely. Ready…\l"
 	.string "set… GO!$"
 
 HoennSeek_Text_TwinsAgain:
-	.string "MIA: The judge is back!\n"
-	.string "PIA: Watch properly this time.\l"
+	.string "MIA: The judge is back!\p"
+	.string "PIA: Watch properly this time.\n"
 	.string "Ready… set… GO!$"
 
 HoennSeek_Text_TwinsWhoWon:
@@ -364,35 +364,36 @@ HoennSeek_Text_TwinsTie:
 	.string "A dead heat$"
 
 HoennSeek_Text_TwinsSaidMia:
-	.string "MIA: See? I told you!\n"
-	.string "PIA: The judge was looking at the\l"
+	.string "MIA: See? I told you!\p"
+	.string "PIA: The judge was looking at the\n"
 	.string "wrong bird. That doesn't count.$"
 
 HoennSeek_Text_TwinsSaidPia:
-	.string "PIA: Ha! Thank you, judge.\n"
-	.string "MIA: The judge needs glasses.\l"
-	.string "That doesn't count.$"
+	.string "PIA: Ha! Thank you, judge.\p"
+	.string "MIA: The judge needs glasses. That\n"
+	.string "doesn't count.$"
 
 HoennSeek_Text_TwinsSaidTie:
 	.string "MIA and PIA: A tie?!\p"
-	.string "MIA: There's no such thing as a tie.\n"
+	.string "MIA: There's no such thing as\n"
+	.string "a tie.\p"
 	.string "PIA: For once, she's right.$"
 
 HoennSeek_Text_TwinsComeBack:
 	.string "MIA: Come back tomorrow morning\n"
-	.string "and judge again!\l"
+	.string "and judge again!\p"
 	.string "PIA: A better judge, hopefully.$"
 
 HoennSeek_Text_TwinsChallenge:
-	.string "MIA: We've decided something.\n"
+	.string "MIA: We've decided something.\p"
 	.string "PIA: No more judges.\p"
-	.string "MIA: Judges never agree with us.\n"
+	.string "MIA: Judges never agree with us.\p"
 	.string "PIA: So we're racing YOU.\p"
 	.string "MIA and PIA: Both of us, both of\n"
 	.string "our birds. Ready… set…$"
 
 HoennSeek_Text_TwinsNeedTwo:
-	.string "PIA: Wait, you need two Pokémon\n"
+	.string "PIA: Wait, you need two POKéMON\n"
 	.string "that can battle. Two against two!$"
 
 HoennSeek_Text_TwinsDefeat:
@@ -400,18 +401,18 @@ HoennSeek_Text_TwinsDefeat:
 	.string "PIA: …together, at least.$"
 
 HoennSeek_Text_TwinsAfterBattle:
-	.string "MIA: You win. Fair and square.\n"
+	.string "MIA: You win. Fair and square.\p"
 	.string "PIA: Even I can't argue with that.\p"
-	.string "MIA: Here, this is from our beach.\n"
-	.string "PIA: It's the best sand. MY idea.\l"
+	.string "MIA: Here, this is from our beach.\p"
+	.string "PIA: It's the best sand. MY idea.\p"
 	.string "MIA: MY idea.$"
 
 HoennSeek_Text_TwinsBye:
-	.string "MIA: We're going home to train.\n"
+	.string "MIA: We're going home to train.\p"
 	.string "PIA: As a team. For once.$"
 
 HoennSeek_Text_TwinsTomorrow:
-	.string "MIA: Our birds are tired out.\n"
+	.string "MIA: Our birds are tired out.\p"
 	.string "PIA: Come back tomorrow morning!$"
 
 @ ---------------------------------------------------------------- H26
@@ -546,11 +547,14 @@ HoennSeek_EventScript_ResearcherStay:
 HoennSeek_EventScript_ResearcherExit::
 	goto_if_unset FLAG_HOENN_RESEARCHER_FOLLOWING, HoennSeek_EventScript_ResearcherExitNone
 	lockall
+	@ He's been behind you all along, out of sight. The dark covers his arrival.
+	fadescreenswapbuffers FADE_TO_BLACK
 	getplayerxy VAR_0x8004, VAR_0x8005
 	addvar VAR_0x8005, 2
 	setobjectxyperm LOCALID_HOENN_RESEARCHER_EXIT, VAR_0x8004, VAR_0x8005
 	clearflag FLAG_HOENN_HIDE_RESEARCHER_EXIT
 	addobject LOCALID_HOENN_RESEARCHER_EXIT
+	fadescreenswapbuffers FADE_FROM_BLACK
 	applymovement LOCALID_HOENN_RESEARCHER_EXIT, HoennSeek_Movement_ResearcherCatchUp
 	waitmovement 0
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceDown
@@ -612,7 +616,7 @@ HoennSeek_Text_ResearcherOut:
 	.string "direction. Better than mine,\l"
 	.string "anyway. Please, take this.\p"
 	.string "It's a prototype from DEVON's\n"
-	.string "lab. It helps a Pokémon move\l"
+	.string "lab. It helps a POKéMON move\l"
 	.string "first, sometimes.$"
 
 HoennSeek_Text_ResearcherBye:
@@ -639,6 +643,18 @@ HoennSeek_EventScript_ShroomishRing::
 	applymovement LOCALID_HOENN_SHROOMISH_E, HoennSeek_Movement_ShroomishBounceRight
 	applymovement LOCALID_HOENN_SHROOMISH_W, HoennSeek_Movement_ShroomishBounceLeft
 	waitmovement 0
+	setvar VAR_0x8004, LOCALID_HOENN_SHROOMISH_N
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	call HoennSeek_EventScript_LeaveStart
+	setvar VAR_0x8004, LOCALID_HOENN_SHROOMISH_E
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	call HoennSeek_EventScript_LeaveStart
+	setvar VAR_0x8004, LOCALID_HOENN_SHROOMISH_W
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	call HoennSeek_EventScript_LeaveStart
+	waitmovement LOCALID_HOENN_SHROOMISH_N
+	waitmovement LOCALID_HOENN_SHROOMISH_E
+	waitmovement LOCALID_HOENN_SHROOMISH_W
 	removeobject LOCALID_HOENN_SHROOMISH_N
 	removeobject LOCALID_HOENN_SHROOMISH_E
 	removeobject LOCALID_HOENN_SHROOMISH_W
@@ -756,7 +772,10 @@ HoennSeek_EventScript_NormanBlesses:
 	msgbox HoennSeek_Text_NormanBlesses, MSGBOX_DEFAULT
 	setflag FLAG_HOENN_BREEDER_BLESSED
 	clearflag FLAG_HOENN_BREEDER_NORMAN_NEED
-	removeobject LOCALID_HOENN_GYM_RANDALL
+	closemessage
+	setvar VAR_0x8004, LOCALID_HOENN_GYM_RANDALL
+	setvar VAR_0x8005, HOENN_LEAVE_WALK
+	call HoennSeek_EventScript_LeaveOffScreen
 	setflag FLAG_HOENN_HIDE_RANDALL_GYM
 	clearflag FLAG_HOENN_HIDE_RANDALL_SHOP
 	release
@@ -788,45 +807,45 @@ HoennSeek_Text_RandallConfides:
 	.string "Can I tell you something? Keep it\n"
 	.string "down, NORMAN might hear…\p"
 	.string "I don't want to battle anymore.\n"
-	.string "I want to breed Pokémon.\p"
+	.string "I want to breed POKéMON.\p"
 	.string "Raising them from EGGS, finding\n"
 	.string "out what each one is good at…\l"
 	.string "That's what I love.\p"
 	.string "But NORMAN took me in. How do I\n"
 	.string "tell him I'm quitting?\p"
 	.string "He'd listen to you. Show him a\n"
-	.string "Pokémon that trusts you all the\l"
+	.string "POKéMON that trusts you all the\l"
 	.string "way, and tell him about me.\p"
-	.string "Then he'll know raising Pokémon\n"
+	.string "Then he'll know raising POKéMON\n"
 	.string "well is a TRAINER's work too.$"
 
 HoennSeek_Text_RandallWaiting:
 	.string "Have you talked to NORMAN yet?\p"
-	.string "Lead with a Pokémon that loves\n"
+	.string "Lead with a POKéMON that loves\n"
 	.string "you completely. Please!$"
 
 HoennSeek_Text_RandallNeed:
 	.string "NORMAN wasn't convinced…\p"
-	.string "It has to be a Pokémon that\n"
+	.string "It has to be a POKéMON that\n"
 	.string "trusts you all the way. Lead with\l"
 	.string "one like that and try again!$"
 
 HoennSeek_Text_NormanBreederAsk:
 	.string "NORMAN: RANDALL wants to breed\n"
-	.string "Pokémon? And he sent you to\l"
+	.string "POKéMON? And he sent you to\l"
 	.string "tell me?\p"
 	.string "Hm. Then show me your partner.$"
 
 HoennSeek_Text_NormanNotYet:
-	.string "That Pokémon still holds back a\n"
+	.string "That POKéMON still holds back a\n"
 	.string "little with you.\p"
-	.string "If raising Pokémon is the work\n"
+	.string "If raising POKéMON is the work\n"
 	.string "he wants, show me what that work\l"
 	.string "looks like. Come back when your\l"
 	.string "partner trusts you completely.$"
 
 HoennSeek_Text_NormanBlesses:
-	.string "NORMAN: …That Pokémon would follow\n"
+	.string "NORMAN: …That POKéMON would follow\n"
 	.string "you anywhere. I can see it.\p"
 	.string "Tell RANDALL to come see me\n"
 	.string "himself. He's free to go.\p"
@@ -837,7 +856,7 @@ HoennSeek_Text_RandallShop:
 	.string "RANDALL: {PLAYER}! NORMAN shook my\n"
 	.string "hand and wished me luck!\p"
 	.string "I'm a breeder now. These help a\n"
-	.string "Pokémon grow the way you want.$"
+	.string "POKéMON grow the way you want.$"
 
 HoennSeek_Text_RandallShopBye:
 	.string "Raise them well!$"
@@ -1003,12 +1022,12 @@ HoennSeek_Text_ClassRoxanne:
 	.string "he thinks that's all a battle is.\p"
 	.string "He uses ROCK and GROUND types.\n"
 	.string "Would you battle him with a\l"
-	.string "Pokémon his chart says will lose?\p"
+	.string "POKéMON his chart says will lose?\p"
 	.string "Win anyway, and he'll learn what\n"
 	.string "no chart can teach.$"
 
 HoennSeek_Text_ClassRoxanneLead:
-	.string "Your lead Pokémon isn't weak to\n"
+	.string "Your lead POKéMON isn't weak to\n"
 	.string "ROCK or GROUND moves, though.\p"
 	.string "Put one that is at the front of\n"
 	.string "your party, then talk to him.$"
@@ -1032,7 +1051,7 @@ HoennSeek_Text_ClassStudentScoff:
 
 HoennSeek_Text_ClassStudentChallenge:
 	.string "ROXANNE wants me to battle you?\n"
-	.string "With that Pokémon?\p"
+	.string "With that POKéMON?\p"
 	.string "The chart says I win! This won't\n"
 	.string "take long!$"
 
@@ -1053,7 +1072,7 @@ HoennSeek_Text_ClassRoxanneThanks:
 	.string "ROXANNE: The chart is only where a\n"
 	.string "battle starts. Level, moves,\l"
 	.string "speed, and how well a TRAINER and\l"
-	.string "Pokémon know each other: those\l"
+	.string "POKéMON know each other: those\l"
 	.string "are written nowhere.\p"
 	.string "Thank you, {PLAYER}. Here, take\n"
 	.string "this. It suits a TRAINER who\l"
@@ -1345,7 +1364,7 @@ HoennSeek_Text_TourKidDone:
 
 HoennSeek_Text_TouristDark:
 	.string "Who's there? I can't see a thing!\p"
-	.string "If you've got a Pokémon that can\n"
+	.string "If you've got a POKéMON that can\n"
 	.string "light this place up, please!$"
 
 HoennSeek_Text_TouristFound:
@@ -1430,7 +1449,7 @@ HoennSeek_Text_SurfStudent:
 	.string "Huff… huff… The current just took\n"
 	.string "me! I can't swim another stroke.\p"
 	.string "BRAWLY sent you? Can I hold on to\n"
-	.string "your Pokémon?$"
+	.string "your POKéMON?$"
 
 HoennSeek_Text_SurfStudentTowed:
 	.string "You towed the student back to\n"
@@ -3605,9 +3624,9 @@ HoennSeek_EventScript_MeteorSolrock::
 	setvar VAR_HOENN_STORY_METEOR, HOENN_METEOR_TAKEN
 	msgbox HoennSeek_Text_MeteorSolrockTaken, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SolrockFloatsOff
-	waitmovement 0
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_FLOAT
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
 HoennSeek_EventScript_MeteorSolrockLeave:
@@ -3619,12 +3638,6 @@ HoennSeek_EventScript_MeteorSolrockHome:
 	msgbox HoennSeek_Text_MeteorSolrockHome, MSGBOX_DEFAULT
 	release
 	end
-
-HoennSeek_Movement_SolrockFloatsOff:
-	walk_up
-	walk_up
-	set_invisible
-	step_end
 
 HoennSeek_Text_CozmoMeteorStart:
 	.string "COZMO: {PLAYER}! Something terrible\n"
@@ -4038,10 +4051,10 @@ HoennSeek_Text_GrandpaBattle1:
 	.string "The GYM's floor shook with every\n"
 	.string "blast of fire.$"
 HoennSeek_Text_GrandpaBattle2:
-	.string "TORKOAL wrapped itself in smoke and\n"
+	.string "{NARRATION}TORKOAL wrapped itself in smoke and\n"
 	.string "waited, calm, for its chance.$"
 HoennSeek_Text_GrandpaBattle3:
-	.string "CAMERUPT finally sank to its knees.\p"
+	.string "{NARRATION}CAMERUPT finally sank to its knees.\p"
 	.string "FLANNERY: Grandpa… I won?\p"
 	.string "BLAISE: You did. You kept your fire\n"
 	.string "under control. That's a leader.$"
@@ -4178,9 +4191,9 @@ HoennSeek_EventScript_PassSpoinkPearl:
 	giveitem ITEM_SHELL_BELL
 	setflag FLAG_HOENN_SPOINK_DONE
 	closemessage
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SpoinkBouncesOff
-	waitmovement 0
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_WALK
+	call HoennSeek_EventScript_LeaveOffScreen
 	msgbox HoennSeek_Text_PassSpoinkGone, MSGBOX_DEFAULT
 	release
 	end
@@ -4189,12 +4202,6 @@ HoennSeek_Movement_SpoinkBounces:
 	jump_in_place_down
 	jump_in_place_down
 	jump_in_place_down
-	step_end
-
-HoennSeek_Movement_SpoinkBouncesOff:
-	jump_in_place_down
-	jump_in_place_down
-	set_invisible
 	step_end
 
 HoennSeek_EventScript_SpringGrumpig::
@@ -4216,9 +4223,9 @@ HoennSeek_EventScript_SpringGrumpig::
 	msgbox HoennSeek_Text_GrumpigGivesPearl, MSGBOX_DEFAULT
 	setflag FLAG_HOENN_SPOINK_PEARL
 	closemessage
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SpoinkBouncesOff
-	waitmovement 0
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_WALK
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
 HoennSeek_EventScript_GrumpigSoaks:
@@ -4482,7 +4489,9 @@ HoennSeek_EventScript_SableyeFight:
 HoennSeek_EventScript_SableyeDrops:
 	msgbox HoennSeek_Text_SableyeDrops, MSGBOX_DEFAULT
 	closemessage
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
 HoennSeek_EventScript_SableyeKeeps:
@@ -4600,17 +4609,11 @@ HoennSeek_EventScript_CliffSwabluStays:
 HoennSeek_EventScript_CliffSwabluFlies:
 	setflag FLAG_HOENN_SWABLU_FOUND
 	closemessage
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_SwabluFlies
-	waitmovement 0
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
-
-HoennSeek_Movement_SwabluFlies:
-	jump_in_place_down
-	jump_in_place_down
-	set_invisible
-	step_end
 
 @ FORTREE's rope bridges (two sign tiles): a wing a day once WINONA's SWABLU
 @ is settled. ITEM_HEALTH_FEATHER .. ITEM_SWIFT_FEATHER are six IDs in a row.

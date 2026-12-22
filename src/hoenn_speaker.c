@@ -23,6 +23,10 @@
 // ("KURT is hard at work."), with a "NAME: " label (the text names its own
 // speaker), with "(", or with "Obtained", "Received" or "Registered".
 //
+// Narration that reads like speech ("The KOFFING fled into the dark…") opens with
+// {NARRATION} (charmap.txt: a pause of no length, so it draws nothing), on every
+// page that needs it (Dec 22 event review).
+//
 // Text that labels its own speaker ("MAY: Hi!") gets that label as its card
 // instead, and the label comes off the text (HoennLabelSpeaker), except on
 // signs, TVs and PCs ("EAST: CENTER AREA" stays a sign).
@@ -488,15 +492,31 @@ static bool32 IsUpperOrPunct(u8 c)
 static const u8 sObtained[] = _("Obtained");
 static const u8 sReceived[] = _("Received");
 static const u8 sRegistered[] = _("Registered");
+static const u8 sToThePC[] = _("to the PC.");
+
+// Does this page (up to its \p) say so?
+static bool32 PageContains(const u8 *str, const u8 *what)
+{
+    for (; *str != EOS && *str != CHAR_PROMPT_CLEAR; str++)
+    {
+        if (StartsWith(str, what))
+            return TRUE;
+    }
+    return FALSE;
+}
 
 // TRUE if the text reads as the speaker talking, not as narration.
 static bool32 IsSpeech(const u8 *str, const u8 *name)
 {
     u32 i;
 
-    // Skip text speed, colour and sound codes at the start.
+    // Skip text speed, colour and sound codes at the start. {NARRATION} is one.
     while (*str == EXT_CTRL_CODE_BEGIN)
+    {
+        if (str[1] == EXT_CTRL_CODE_PAUSE && str[2] == 0)
+            return FALSE;
         str += 1 + GetExtCtrlCodeLength(str[1]);
+    }
 
     // "{PLAYER} received…", "{STR_VAR_1} grew…"
     if (str[0] == PLACEHOLDER_BEGIN)
@@ -508,6 +528,9 @@ static bool32 IsSpeech(const u8 *str, const u8 *name)
     if (str[0] == CHAR_LEFT_PAREN)
         return FALSE;
     if (StartsWith(str, sObtained) || StartsWith(str, sReceived) || StartsWith(str, sRegistered))
+        return FALSE;
+    // "The DOLL was transferred to the PC."
+    if (PageContains(str, sToThePC))
         return FALSE;
 
     // "KURT is hard at work.", "KESSLER's desk drawer is open." name a
@@ -679,7 +702,7 @@ void HoennSpeakerNewPage(struct TextPrinter *printer)
     }
     // A page of narration ("{PLAYER} put away…", "KESSLER's desk drawer is
     // open.") drops a card this file set.
-    if (gSpeakerName != NULL && !IsSpeech(page, gSpeakerName))
+    if (gSpeakerName != NULL && !IsSpeech(printer->printerTemplate.currentChar, gSpeakerName))
     {
         TrySpawnAndShowNamebox(NULL, NAME_BOX_BASE_TILE_NUM);
         sAutoName = NULL;

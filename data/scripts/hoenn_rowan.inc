@@ -299,8 +299,8 @@ HoennSeek_Text_DawnJohto:
 HoennSeek_Text_DawnKanto:
 	.string "DAWN: KANTO's so different from\n"
 	.string "SINNOH! PIPLUP keeps wandering off.\p"
-	.string "Don't tell the PROFESSOR, okay?\n"
-	.string "No need to worry!$"
+	.string "Don't tell the PROFESSOR, okay? I\n"
+	.string "always find it. Eventually.$"
 
 HoennSeek_Text_DawnHoenn:
 	.string "DAWN: HOENN has CONTESTS just like\n"

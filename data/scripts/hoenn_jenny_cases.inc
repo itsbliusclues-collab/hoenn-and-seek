@@ -273,7 +273,7 @@ HoennSeek_EventScript_JennyMention_SNORING_0::
 @ ---------------- texts
 
 HoennSeek_Text_Jenny_JOHTO_Done::
-	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you ever meet my big sister in\nKANTO, say hi for me.$"
+	.string "JOHTO's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you ever meet my big sister in\nKANTO, say hi for me.$"
 
 HoennSeek_Text_Jenny_SENTRET_Brief::
 	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black… I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"

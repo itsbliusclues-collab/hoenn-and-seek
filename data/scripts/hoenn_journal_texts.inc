@@ -3065,13 +3065,13 @@ HoennSeek_Text_JournalBreederRandallRumor::
 	.string "RANDALL, one of NORMAN's GYM\nTRAINERS, reads about EGGS between\lbattles. They say he wants to\lquit, but he's scared to\ltell NORMAN.$"
 
 HoennSeek_Text_JournalBreederRandallFoundText::
-	.string "NORMAN let RANDALL go. He breeds\nPokémon now, and sells the POWER\litems in PETALBURG.$"
+	.string "NORMAN let RANDALL go. He breeds\nPOKéMON now, and sells the POWER\litems in PETALBURG.$"
 
 HoennSeek_Text_JournalBreederRandallStep1::
-	.string "RANDALL wants to quit NORMAN's GYM\nand breed Pokémon. I should show\lNORMAN a Pokémon that trusts\lme completely.$"
+	.string "RANDALL wants to quit NORMAN's GYM\nand breed POKéMON. I should show\lNORMAN a POKéMON that trusts\lme completely.$"
 
 HoennSeek_Text_JournalBreederRandallStep2::
-	.string "NORMAN wasn't convinced. The\nPokémon I lead with has to trust\lme completely.$"
+	.string "NORMAN wasn't convinced. The\nPOKéMON I lead with has to trust\lme completely.$"
 
 HoennSeek_Text_JournalDevonCourierHint::
 	.string "A lost package?$"
@@ -3101,13 +3101,13 @@ HoennSeek_Text_JournalRoxanneClassRumor::
 	.string "On TUESDAY mornings ROXANNE\nteaches at RUSTBORO's TRAINER'S\lSCHOOL. One student thinks the\ltype chart is all there is.$"
 
 HoennSeek_Text_JournalRoxanneClassFoundText::
-	.string "I beat ROXANNE's show-off student\nwith a Pokémon his type chart said\lwould lose. ROXANNE gave me an\lEXPERT BELT.$"
+	.string "I beat ROXANNE's show-off student\nwith a POKéMON his type chart said\lwould lose. ROXANNE gave me an\lEXPERT BELT.$"
 
 HoennSeek_Text_JournalRoxanneClassWhen::
 	.string "TUESDAY mornings, once\nROXANNE's beaten.$"
 
 HoennSeek_Text_JournalRoxanneClassStep1::
-	.string "ROXANNE's student uses ROCK and\nGROUND types. I need to beat him\lleading with a Pokémon weak\lto them.$"
+	.string "ROXANNE's student uses ROCK and\nGROUND types. I need to beat him\lleading with a POKéMON weak\lto them.$"
 
 HoennSeek_Text_JournalWandaRingHint::
 	.string "A lost ring?$"

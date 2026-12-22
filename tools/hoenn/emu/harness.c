@@ -9,6 +9,8 @@
 //   r32 ADDR                print 32-bit word
 //   w8 ADDR VAL / w16 / w32 write memory
 //   savestate FILE / loadstate FILE
+// With HNS_WATCH=DIR (and DIR/syms.txt from watch_syms.py) every frame is also watched for
+// staging mistakes; see watch.h.
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
 #include <mgba/core/serialize.h>
@@ -31,7 +33,14 @@ static int keymask(const char* s) {
     }
     return m;
 }
-static void frames(struct mCore* c, int n, int keys) { c->setKeys(c, keys); for (int i=0;i<n;i++) c->runFrame(c); c->setKeys(c, 0); }
+static void shot(struct mCore* c, color_t* buf, const char* f);
+#include "watch.h"
+static void frames(struct mCore* c, int n, int keys) {
+    if (n > 0) watch_press(c, keys);
+    c->setKeys(c, keys);
+    for (int i=0;i<n;i++) { c->runFrame(c); watch_frame(c); }
+    c->setKeys(c, 0);
+}
 static void shot(struct mCore* c, color_t* buf, const char* f) {
     unsigned w,h; c->desiredVideoDimensions(c,&w,&h);
     FILE* fp=fopen(f,"wb"); png_structp p=png_create_write_struct(PNG_LIBPNG_VER_STRING,0,0,0); png_infop i=png_create_info_struct(p);
@@ -46,6 +55,7 @@ int main(int argc, char** argv) {
     struct mCore* c = mCoreFind(argv[1]); if(!c){fprintf(stderr,"no core\n");return 1;}
     c->init(c); mCoreInitConfig(c,NULL);
     color_t* buf = malloc(256*256*sizeof(color_t)); c->setVideoBuffer(c,buf,256);
+    watch_init(buf);
     mCoreLoadFile(c, argv[1]);
     char line[512]; int started=0;
     while (fgets(line,sizeof line,stdin)) {
@@ -65,7 +75,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(cmd,"w16")) c->rawWrite16(c,strtoul(a,0,16),-1,strtoul(b,0,0));
         else if (!strcmp(cmd,"w32")) c->rawWrite32(c,strtoul(a,0,16),-1,strtoul(b,0,0));
         else if (!strcmp(cmd,"savestate")) { struct VFile* vf=VFileOpen(a,O_CREAT|O_TRUNC|O_RDWR); mCoreSaveStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); }
-        else if (!strcmp(cmd,"loadstate")) { struct VFile* vf=VFileOpen(a,O_RDONLY); mCoreLoadStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); }
+        else if (!strcmp(cmd,"loadstate")) { struct VFile* vf=VFileOpen(a,O_RDONLY); mCoreLoadStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); watch_reset(); }
         fflush(stdout);
     }
     c->deinit(c); return 0;

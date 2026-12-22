@@ -1828,7 +1828,7 @@ HoennSeek_Text_Hint_LineStoryShroomishRing::
 	.string "When it rains on ROUTE 104,\nSHROOMISH stand in a ring in the\least clearing.\pMy grandma says if you step in the\nmiddle while they face you, they\lleave a present!$"
 
 HoennSeek_Text_Hint_LineStoryBreeder::
-	.string "RANDALL from NORMAN's GYM shops\nhere. He always buys books\labout EGGS.\pI think he'd rather raise Pokémon\nthan battle. Don't tell NORMAN I\lsaid that!$"
+	.string "RANDALL from NORMAN's GYM shops\nhere. He always buys books\labout EGGS.\pI think he'd rather raise POKéMON\nthan battle. Don't tell NORMAN I\lsaid that!$"
 
 HoennSeek_Text_Hint_LineStoryCourier::
 	.string "DEVON was sending us a package,\nbut the courier never showed up.\pI saw a man in a DEVON coat out on\nthe route. He looked like he'd\llost something.$"

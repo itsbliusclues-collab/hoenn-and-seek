@@ -559,9 +559,9 @@ HoennSeek_Text_CallMoonHollow:
 	.string "ROUTE 45. He and Dad swap notes\l"
 	.string "about COMBEE.\p"
 	.string "His letter says his granddaughter\n"
-	.string "saw a trainer climb a cliff after\l"
-	.string "an URSARING one night.\p"
-	.string "That was you, right?\p"
+	.string "saw you climb a cliff after an\l"
+	.string "URSARING one night. An URSARING!\l"
+	.string "Are you okay?\p"
 	.string "There's an old HOENN story about a\n"
 	.string "POKéMON that wakes to grant wishes\l"
 	.string "under the stars.\p"
@@ -1518,8 +1518,9 @@ HoennSeek_Text_CallTunnels:
 	.string "He swears he saw a trainer walk\n"
 	.string "out of a hole in the wall with an\l"
 	.string "ONIX that sparkled like crystal!\p"
-	.string "That was you, right? Dad wants to\n"
-	.string "see it. Bring it to HOENN sometime!$"
+	.string "I only know one trainer who'd do\n"
+	.string "that. Dad wants to see it. Bring\l"
+	.string "it to HOENN sometime!$"
 
 @ ==========================================================================
 @ Part 30a: the lost Kangaskhan baby (Fuchsia Safari Zone)

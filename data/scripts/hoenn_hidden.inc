@@ -227,7 +227,9 @@ HoennSeek_EventScript_SlakingWakes:
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_SlakingCaught
 	msgbox HoennSeek_Text_SlakingWandersOff, MSGBOX_DEFAULT
 	closemessage
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_WALK
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
 
@@ -412,7 +414,9 @@ HoennSeek_EventScript_Tropius::
 	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HoennSeek_EventScript_TropiusCaught
 	msgbox HoennSeek_Text_TropiusFliesOff, MSGBOX_DEFAULT
 	closemessage
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
 
@@ -577,8 +581,11 @@ HoennSeek_EventScript_Feud::
 	setwildbattle SPECIES_ZANGOOSE, 1
 	msgbox HoennSeek_Text_FeudAfter, MSGBOX_DEFAULT
 	closemessage
+	@ The islet is all water around: they slip off in the dark.
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_HOENN_ZANGOOSE
 	removeobject LOCALID_HOENN_SEVIPER
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setflag FLAG_HOENN_HIDE_FEUD
 	releaseall
 	end
@@ -814,8 +821,7 @@ HoennSeek_Text_CallAbsol:
 	.string "that storm, and she told Dad what\l"
 	.string "she saw from up there.\p"
 	.string "A white ABSOL on the ridge over\n"
-	.string "ROUTE 120, staring at someone…\p"
-	.string "That was you, wasn't it?\p"
+	.string "ROUTE 120, staring right at you!\p"
 	.string "They say ABSOL show up when\n"
 	.string "disaster's near. Or a big storm!\p"
 	.string "It runs from everybody. You'll\n"
@@ -1097,9 +1103,10 @@ HoennSeek_Text_CallChimecho:
 	.string "night to tend our family's grave.\p"
 	.string "She heard wind chimes on the\n"
 	.string "summit, with no wind at all!\p"
-	.string "The old lady up there told her\n"
-	.string "someone followed the sound into\l"
-	.string "the graves… That was you, right?\p"
+	.string "The old lady up there told her a\n"
+	.string "JOHTO trainer had followed the\l"
+	.string "sound in among the graves. You're\l"
+	.string "braver than I am!\p"
 	.string "Mom says it was a CHIMECHO\n"
 	.string "singing to the spirits there.$"
 
@@ -1856,9 +1863,9 @@ HoennSeek_EventScript_UnderpassVibrava::
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennSeek_EventScript_VibravaStays
 	msgbox HoennSeek_Text_VibravaDrops, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_HOENN_UNDERPASS_VIBRAVA, HoennSeek_Movement_VibravaFliesOff
-	waitmovement 0
-	removeobject LOCALID_HOENN_UNDERPASS_VIBRAVA
+	setvar VAR_0x8004, LOCALID_HOENN_UNDERPASS_VIBRAVA
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveOffScreen
 	setflag FLAG_HOENN_HIDE_UNDERPASS_VIBRAVA
 	giveitem ITEM_SINGING_SAND
 	setflag FLAG_HOENN_GOT_SINGING_SAND
@@ -1873,14 +1880,6 @@ HoennSeek_EventScript_VibravaStays:
 HoennSeek_Movement_VibravaNotices:
 	jump_in_place_down
 	jump_in_place_down
-	step_end
-
-@ Up and away through a crack in the ceiling.
-HoennSeek_Movement_VibravaFliesOff:
-	face_up
-	jump_in_place_up
-	walk_faster_up
-	set_invisible
 	step_end
 
 @ ---- Call -------------------------------------------------------------------
@@ -2009,9 +2008,9 @@ HoennSeek_EventScript_Route113Vibrava::
 	waitmovement 0
 	msgbox HoennSeek_Text_Route113SandAnswers, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_HOENN_ROUTE113_VIBRAVA, HoennSeek_Movement_VibravaOverRoof
-	waitmovement 0
-	removeobject LOCALID_HOENN_ROUTE113_VIBRAVA
+	setvar VAR_0x8004, LOCALID_HOENN_ROUTE113_VIBRAVA
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveOffScreen
 	setflag FLAG_HOENN_HIDE_ROUTE113_VIBRAVA
 	setflag FLAG_HOENN_ROUTE113_VIBRAVA_SEEN
 	msgbox HoennSeek_Text_Route113VibravaGone, MSGBOX_DEFAULT
@@ -2037,16 +2036,6 @@ HoennSeek_Movement_VibravaCircles:
 	face_left
 	delay_4
 	jump_in_place_down
-	step_end
-
-@ Up over the workshop roof to the north, and out of sight.
-HoennSeek_Movement_VibravaOverRoof:
-	face_up
-	jump_in_place_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	set_invisible
 	step_end
 
 @ ---- The glassblower --------------------------------------------------------

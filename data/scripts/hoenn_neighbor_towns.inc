@@ -53,55 +53,11 @@ HoennSeek_EventScript_NeighborTown:
 	callnative HoennSeek_NeighborTownText
 	callstd MSGBOX_DEFAULT
 	closemessage
-	specialvar VAR_RESULT, HoennNeighborLeaveDir
-	call_if_eq VAR_RESULT, DIR_NORTH, HoennSeek_EventScript_NeighborLeaveNorth
-	call_if_eq VAR_RESULT, DIR_SOUTH, HoennSeek_EventScript_NeighborLeaveSouth
-	call_if_eq VAR_RESULT, DIR_WEST, HoennSeek_EventScript_NeighborLeaveWest
-	call_if_eq VAR_RESULT, DIR_EAST, HoennSeek_EventScript_NeighborLeaveEast
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
-HoennSeek_EventScript_NeighborLeaveNorth:
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_NeighborLeaveNorth
-	waitmovement 0
-	return
-HoennSeek_EventScript_NeighborLeaveSouth:
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_NeighborLeaveSouth
-	waitmovement 0
-	return
-HoennSeek_EventScript_NeighborLeaveWest:
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_NeighborLeaveWest
-	waitmovement 0
-	return
-HoennSeek_EventScript_NeighborLeaveEast:
-	applymovement VAR_LAST_TALKED, HoennSeek_Movement_NeighborLeaveEast
-	waitmovement 0
-	return
-HoennSeek_Movement_NeighborLeaveNorth:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	step_end
-HoennSeek_Movement_NeighborLeaveSouth:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
-HoennSeek_Movement_NeighborLeaveWest:
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	step_end
-HoennSeek_Movement_NeighborLeaveEast:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	step_end
-
 @ ---- PROF. OAK's lab: they decide to stay (after all eight Kanto badges) ----
 HoennSeek_EventScript_OaksLabOnTransition::
 	setvar VAR_0x8004, HOENN_NEIGHBOR_TOWN_OAKS_LAB

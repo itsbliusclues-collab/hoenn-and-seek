@@ -375,9 +375,8 @@ HoennSeek_Text_CallSneasel:
 	.string "The thief of the ICE PATH! Some\n"
 	.string "SNEASEL was swiping items right\l"
 	.string "off the ice for years.\p"
-	.string "And a trainer from out of town\n"
-	.string "finally cornered it. That was\l"
-	.string "you, wasn't it? Ha! Nice one!$"
+	.string "And CLAIR wrote down who finally\n"
+	.string "cornered it: you! Ha! Nice one!$"
 @ ============================================================================
 @ Part 28: Unown Cipher C, the sanctum (src/hoenn_lane_a.c has the design)
 @ The tablet's mark is the boulder in the middle of the RUINS OF ALPH (Outside,
@@ -947,10 +946,17 @@ HoennSeek_EventScript_AmpharosAshoreCry:
 	msgbox HoennSeek_Text_AmpharosAshore, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
+	setvar VAR_0x8004, OBJ_EVENT_ID_FOLLOWER
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	specialvar VAR_RESULT, HoennLeaveOffScreen
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_AmpharosRunning
+	@ A shore too small to run off screen from: a few steps, then the warp.
 	call_if_eq VAR_0x800B, DIR_NORTH, HoennSeek_EventScript_AmpharosRunsNorth
 	call_if_eq VAR_0x800B, DIR_SOUTH, HoennSeek_EventScript_AmpharosRunsSouth
 	call_if_eq VAR_0x800B, DIR_WEST, HoennSeek_EventScript_AmpharosRunsWest
 	call_if_eq VAR_0x800B, DIR_EAST, HoennSeek_EventScript_AmpharosRunsEast
+HoennSeek_EventScript_AmpharosRunning:
+	waitmovement OBJ_EVENT_ID_FOLLOWER
 	msgbox HoennSeek_Text_AmpharosRanHome, MSGBOX_DEFAULT
 	closemessage
 	special HoennAmpharosToLighthouse @ warpsilent can't take x 158 (s8)
@@ -1263,12 +1269,11 @@ HoennSeek_Text_CallAmpharos:
 	.string "She says AMPHY kept staring at a\n"
 	.string "second light out at sea every\l"
 	.string "night. A stranded AMPHAROS!\p"
-	.string "A trainer from out of town won\n"
-	.string "it over with BERRIES, then gave\l"
-	.string "it a ride back to shore. It ran\l"
-	.string "all the way up the lighthouse!\p"
-	.string "That was you, right? AMPHY must\n"
-	.string "be so happy!$"
+	.string "And you won it over with BERRIES,\n"
+	.string "then gave it a ride back to shore!\l"
+	.string "It ran all the way up the\l"
+	.string "lighthouse, she says.\p"
+	.string "AMPHY must be so happy!$"
 
 @ ============================================================================
 @ Part 34b: Lugia (Route41_Lagoon_hoenn's stone, Route 41, Whirl Islands)
@@ -2033,12 +2038,11 @@ HoennSeek_Text_CallWishes:
 	.string "An old man from MOSSDEEP's SPACE\n"
 	.string "CENTER phoned PROF. BIRCH. He's an\l"
 	.string "old stargazing friend of his.\p"
-	.string "He said a trainer's been making\n"
-	.string "wishes on shooting stars, in all\l"
-	.string "three places from his old story!\p"
-	.string "That's you, isn't it? In the story,\n"
-	.string "the wish comes true at the white\l"
-	.string "rock on MT. MOON…\p"
+	.string "He said you've been making wishes\n"
+	.string "on shooting stars, in all three\l"
+	.string "places from his old story!\p"
+	.string "In the story, the wish comes true\n"
+	.string "at the white rock on MT. MOON…\p"
 	.string "on the night the CLEFAIRY dance.\n"
 	.string "Good luck!$"
 
