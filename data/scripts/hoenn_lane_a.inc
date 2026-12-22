@@ -1231,10 +1231,10 @@ HoennSeek_Text_JasmineMeetsAmpharos:
 	.string "You can stay here with us now.$"
 
 HoennSeek_Text_AmphyMeetsAmpharosSound:
-	.string "Palulu!$"
+	.string "{NARRATION}Palulu!$"
 
 HoennSeek_Text_AmphyMeetsAmpharos:
-	.string "The two AMPHAROS blinked their\n"
+	.string "{NARRATION}The two AMPHAROS blinked their\n"
 	.string "tails at each other.$"
 
 HoennSeek_Text_LighthouseRescuedAmpharosSound:

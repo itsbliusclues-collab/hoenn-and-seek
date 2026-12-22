@@ -5378,10 +5378,10 @@ HoennSeek_Text_Errand_ELM_LUNCH_ready::
 	.string "Is that my lunch? I completely\nforgot to eat again! Thank\lyou, {PLAYER}!$"
 
 HoennSeek_Text_Errand_ELM_LUNCH_thanks_first::
-	.string "You handed over the lunch box. ELM\neats while he reads his notes.\pHere, for your trouble. An\nEVERSTONE keeps a POKéMON from\levolving. I study them, you know!$"
+	.string "{NARRATION}You handed over the lunch box. ELM\neats while he reads his notes.\pHere, for your trouble. An\nEVERSTONE keeps a POKéMON from\levolving. I study them, you know!$"
 
 HoennSeek_Text_Errand_ELM_LUNCH_thanks::
-	.string "You handed over the lunch box. ELM\nfinds a BERRY in it. My wife\lalways packs too many, he says,\land hands it to you.$"
+	.string "{NARRATION}You handed over the lunch box. ELM\nfound a BERRY in it.\pMy wife always packs too many.\nHere, take it!$"
 
 HoennSeek_Text_Errand_PICHU_FAN_intro::
 	.string "If PIKACHU is an evolved POKéMON,\nits baby must be so tiny! PROF.\lELM says it's called PICHU. I want\lto see one!$"

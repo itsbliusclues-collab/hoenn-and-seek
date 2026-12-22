@@ -365,9 +365,18 @@ HoennSeek_Movement_HoneyCub1Flee:
 	walk_fast_right
 	step_end
 
+@ Into the cliff, a hop to dig the claws in, then up the rock until it's off screen.
 HoennSeek_Movement_HoneyClimb:
 	walk_right
 	jump_in_place_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
 	step_end
 
 HoennSeek_Movement_HoneyMotherWalk:

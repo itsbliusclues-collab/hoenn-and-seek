@@ -2320,10 +2320,13 @@
    "texts": {
     "ready": "Is that my lunch? I completely forgot to eat again! Thank you, {PLAYER}!",
     "thanks_first": [
-     "You handed over the lunch box. ELM eats while he reads his notes.",
+     "{NARRATION}You handed over the lunch box. ELM eats while he reads his notes.",
      "Here, for your trouble. An EVERSTONE keeps a POKéMON from evolving. I study them, you know!"
     ],
-    "thanks": "You handed over the lunch box. ELM finds a BERRY in it. My wife always packs too many, he says, and hands it to you."
+    "thanks": [
+     "{NARRATION}You handed over the lunch box. ELM found a BERRY in it.",
+     "My wife always packs too many. Here, take it!"
+    ]
    },
    "refs": [
     "line:STORY_ERRAND_ELM_LUNCH"

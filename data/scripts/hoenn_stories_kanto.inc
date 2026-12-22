@@ -1722,40 +1722,40 @@ HoennSeek_Text_SilverLetterMeet:
 	.string "I don't care.$"
 
 HoennSeek_Text_SilverLetterRead:
-	.string "You opened the letter and read it\n"
+	.string "{NARRATION}You opened the letter and read it\n"
 	.string "out loud.$"
 
 HoennSeek_Text_GiovanniLetter1:
-	.string "“To my son,$"
+	.string "{NARRATION}“To my son,$"
 
 HoennSeek_Text_GiovanniLetter2:
-	.string "A child beat me today. The third\n"
+	.string "{NARRATION}A child beat me today. The third\n"
 	.string "time. I think he'll be the last.$"
 
 HoennSeek_Text_GiovanniLetter3:
-	.string "I told you that strength was the\n"
+	.string "{NARRATION}I told you that strength was the\n"
 	.string "only thing that mattered. I built\l"
 	.string "everything I have on that, and I\l"
 	.string "made you watch me do it.$"
 
 HoennSeek_Text_GiovanniLetter4:
-	.string "It isn't true. Today I watched that\n"
+	.string "{NARRATION}It isn't true. Today I watched that\n"
 	.string "child's POKéMON get up again and\l"
 	.string "again for him, and I couldn't name\l"
 	.string "one of mine that would do the same\l"
 	.string "for me.$"
 
 HoennSeek_Text_GiovanniLetter5:
-	.string "I'm leaving. I won't ask you to\n"
+	.string "{NARRATION}I'm leaving. I won't ask you to\n"
 	.string "forgive me. I won't ask you to\l"
 	.string "follow me.$"
 
 HoennSeek_Text_GiovanniLetter6:
-	.string "Don't become what I was.\n"
+	.string "{NARRATION}Don't become what I was.\n"
 	.string "Become something I couldn't.$"
 
 HoennSeek_Text_GiovanniLetter7:
-	.string "Your father”$"
+	.string "{NARRATION}Your father”$"
 
 HoennSeek_Text_SilverLetterSilence:
 	.string "SILVER: …\p"
@@ -1772,7 +1772,7 @@ HoennSeek_Text_SilverLetterGive:
 
 HoennSeek_Text_SilverLetterTear:
 	.string "SILVER: Tear it up.\p"
-	.string "You tore the letter in half,\n"
+	.string "{NARRATION}You tore the letter in half,\n"
 	.string "then in half again.\p"
 	.string "SILVER: …Battle me. Now.$"
 
@@ -3880,7 +3880,7 @@ HoennSeek_Text_NinjaFound:
 HoennSeek_Text_NinjaFoundAll:
 	.string "{NARRATION}The student vanished in a puff of\n"
 	.string "smoke! That's all five.\p"
-	.string "Better go tell JANINE on ROUTE 15.$"
+	.string "{NARRATION}Better go tell JANINE on ROUTE 15.$"
 
 @ K21 The CYCLING ROAD gang: on weekends a biker gang hangs around both
 @ CYCLING ROAD gates. Their starter at ROUTE 16's gate times you from the gate's
@@ -5447,7 +5447,7 @@ HoennSeek_Text_GardenErikaAsk:
 
 HoennSeek_Text_GardenErikaCount:
 	.string "ERIKA: Names on the petition: {STR_VAR_1}\n"
-	.string "of ten. Seeds: {STR_VAR_2} of three.\p"
+	.string "of 10. Seeds: {STR_VAR_2} of 3.\p"
 	.string "Ask the people of CELADON and\n"
 	.string "SAFFRON. They're kinder than the\l"
 	.string "GAME CORNER makes them look.$"
@@ -5495,8 +5495,8 @@ HoennSeek_Text_GardenSeedGranny:
 	.string "Take some of mine, dear.$"
 
 HoennSeek_Text_GardenSeedGot:
-	.string "You got seeds for ERIKA's garden!\n"
-	.string "That's {STR_VAR_2} of three.$"
+	.string "{NARRATION}You got seeds for ERIKA's garden!\n"
+	.string "That's {STR_VAR_2} of 3.$"
 
 @ K7 The stolen scroll: after K6, JANINE (her weekend chain) says her father
 @ kept a study above FUCHSIA's house by the pond. A latch under the lamp
@@ -5926,7 +5926,7 @@ HoennSeek_Text_KoffingPiece:
 	.string "KOGA's scroll! That's {STR_VAR_1} of 4.$"
 
 HoennSeek_Text_KoffingLastPiece:
-	.string "You picked up the last piece of\n"
+	.string "{NARRATION}You picked up the last piece of\n"
 	.string "KOGA's scroll! That's 4 of 4.$"
 
 HoennSeek_Text_KoffingToMountain:
