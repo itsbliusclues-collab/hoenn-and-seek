@@ -449,3 +449,4 @@ Add your row at the end.
 | SINNOH visitors, the one-offs (Dec 21, Aidan): PAUL and REGGIE, ZOEY, RILEY, the visitors' call: +8,544 B release, +8,480 B debug | 26,260,340 / 7,123 KB | 26,371,300 / 7,014 KB | 256,312 B (97.78%, release, unchanged) |
 | SINNOH visitors, review fixes (Dec 22): BARRY's order, ZOEY's gift with a full BAG, ROWAN after his gift, a cut-off line: +240 B release, +48 B debug | 26,260,580 / 7,123 KB | 26,371,348 / 7,014 KB | 256,312 B (97.78%, release, unchanged) |
 | Playthrough fixes (Dec 22): name cards for two speakers, wall clocks keep the weekday, BARRY's BADGE count, MOM's and WAKE's early lines: +576 B release, +640 B debug | 26,261,156 / 7,122 KB | 26,371,988 / 7,014 KB | 256,328 B (97.78%, release, +16 B) |
+| Combat playthrough (Dec 22): LT. SURGE's name in battle: no change | 26,261,156 / 7,122 KB | 26,371,988 / 7,014 KB | 256,328 B (97.78%, release, unchanged) |

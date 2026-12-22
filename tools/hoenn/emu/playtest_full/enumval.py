@@ -1,15 +1,17 @@
-import subprocess, re, os
+import subprocess, re, os, tempfile
 ROOT = "/home/user/hoenn-and-seek"
 _cache = {}
+TMP = os.path.join(tempfile.gettempdir(), f"enumval_{os.getpid()}.c")  # one per process, so tests can run side by side
 def ev(*names):
     need = sorted({n for n in names if n not in _cache})
     if need:
         san = {re.sub(r"\W", "_", n): n for n in need}
         src = '#include "global.h"\n' + \
               "".join(f"const int v_{re.sub(r"\W","_",n)} = {n};\n" for n in need)
-        open("/tmp/claude-0/en/x.c", "w").write(src)
+        open(TMP, "w").write(src)
         out = subprocess.run(["arm-none-eabi-gcc", "-S", "-o", "-", "-iquote", "include", "-DMODERN=1", "-DTESTING=0", "-DPOKEMON_HNS",
-                              "-std=gnu17", "-mthumb", "-mabi=apcs-gnu", "/tmp/claude-0/en/x.c"], cwd=ROOT, capture_output=True, text=True)
+                              "-std=gnu17", "-mthumb", "-mabi=apcs-gnu", TMP], cwd=ROOT, capture_output=True, text=True)
+        os.remove(TMP)
         if out.returncode: raise RuntimeError(out.stderr[-2000:])
         cur = None
         for l in out.stdout.splitlines():
