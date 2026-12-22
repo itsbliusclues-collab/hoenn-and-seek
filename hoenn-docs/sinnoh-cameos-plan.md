@@ -63,7 +63,7 @@ Status: **everyone is built (Dec 21, PR #374); real sprites are left.** How it w
 | BATTLE TOWER lobby | all three beaten, weekly | CHOICE BAND |
 | PALMER, BATTLE TOWER lobby | BARRY beaten there, weekly | LEFTOVERS |
 
-- **BARRY:** runs into you, threatens a 10-million fine, counts down from ten, talks about his dad nonstop (games and anime). He walks up to you on sight; a loss leaves him there, a win sends him running to the next region. The three routes can be beaten in any order. Hint lines in OLIVINE, CELADON and OLDALE's POKéMON CENTERS.
+- **BARRY:** runs into you, threatens a 10-million fine, counts down from ten, talks about his dad nonstop (games and anime). He walks up to you on sight; a loss leaves him there, a win sends him running to the next region. He goes from JOHTO to KANTO to HOENN, one at a time (Dec 22: his lines and the hint lines only fit that order). Hint lines in OLIVINE, CELADON and OLDALE's POKéMON CENTERS.
 - **PALMER:** cheerful, proud dad, SINNOH's TOWER TYCOON (his Platinum three: RHYPERIOR, MILOTIC, DRAGONITE). He comes to watch once you've beaten BARRY in the lobby.
 - **Changed from the plan:** BARRY's finale is in the BATTLE TOWER lobby, not a FRONTIER room of his own. He waits for four BADGES in each region instead of following you.
 - **Trainers:** ISABEL_2–5 (BARRY), LYDIA_5 (PALMER), 995–999. Journal 222.

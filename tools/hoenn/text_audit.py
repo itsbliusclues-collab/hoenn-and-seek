@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hoenn & Seek 2.0 (part 38): check Hoenn & Seek's message texts for two things.
+"""Hoenn & Seek 2.0 (part 38): check Hoenn & Seek's message texts for three things.
 
 1. Width: every line of every .string text in the files given (default: every
    data/scripts/hoenn_*.inc and data/maps/*_hoenn/scripts.inc) is measured with
@@ -11,6 +11,9 @@
 2. One-word last lines: a text box (between \\p breaks or the end) of two or more
    lines whose last line is a single word ("Style" in hoenn-docs/notes/text-and-hints.md).
    Lines of only dots or punctuation don't count.
+
+3. A third line reached with \\n: the box shows two lines, so a box's third line
+   and later need \\l (scroll), or the text runs off the bottom.
 
 Texts written for other windows (braille, multichoice labels, PokéGear names) are
 skipped by label: anything whose label contains Braille, _Name, Label or Choice.
@@ -103,6 +106,9 @@ def main():
             text = text.replace("$", "")
             for box in text.split("\\p"):
                 lines = re.split(r"\\n|\\l", box)
+                if box.count("\\n") > 1:
+                    bad += 1
+                    print("%s: %s: third line needs \\l: %s" % (os.path.relpath(f, ROOT), label, box))
                 for ln in lines:
                     w = line_px(ln, widths, codes, label)
                     if w > limit:

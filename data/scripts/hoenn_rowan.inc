@@ -29,6 +29,7 @@ HoennSeek_EventScript_RowanTalk:
 HoennSeek_EventScript_RowanMet:
 	specialvar VAR_RESULT, HoennRowanTourState
 	goto_if_eq VAR_RESULT, 1, HoennSeek_EventScript_RowanGift
+	goto_if_eq VAR_RESULT, 2, HoennSeek_EventScript_RowanLeaving
 	copyvar VAR_0x8004, VAR_0x8009
 	specialvar VAR_RESULT, HoennRowanLabState
 	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_RowanTest
@@ -60,6 +61,8 @@ HoennSeek_EventScript_RowanGift:
 	giveitem ITEM_EVERSTONE
 	giveitem ITEM_DAWN_STONE
 	special HoennRowanGiftDone
+@ Also his line until you walk out: the trio is still here after the gift.
+HoennSeek_EventScript_RowanLeaving:
 	msgbox HoennSeek_Text_RowanFarewell, MSGBOX_DEFAULT
 	release
 	end

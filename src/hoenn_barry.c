@@ -6,10 +6,12 @@
 // million, and talks about his dad PALMER, SINNOH's TOWER TYCOON, nonstop.
 //
 // He waits once per region, on a route the player crosses early there, until you
-// beat him there:
+// beat him there. One region at a time, in this order, because his lines, his
+// team and the hint lines about him all follow from the last battle ("You
+// again?!", "My PRINPLUP evolved!", "See ya in KANTO!"):
 //   JOHTO  ROUTE 38 (39,19)   once you hold 4 JOHTO BADGES
-//   KANTO  ROUTE 7 (11,12)    once you hold 4 KANTO BADGES
-//   HOENN  ROUTE 102 (21,8)   once you hold 4 HOENN BADGES
+//   KANTO  ROUTE 7 (11,12)    once you hold 4 KANTO BADGES and beat him in JOHTO
+//   HOENN  ROUTE 102 (21,8)   once you hold 4 HOENN BADGES and beat him in KANTO
 // He walks up to you when he sees you (the walk-up pattern of ETHAN/LYRA's town
 // scenes: sight 4, a script that isn't a trainerbattle). Lose and you white out
 // as usual; he stays. Win and he gives you something and runs off to the next
@@ -108,7 +110,8 @@ void HoennUpdateBarry(void)
     u32 i;
 
     for (i = 0; i < BARRY_REGIONS; i++)
-        SetHidden(sRegions[i].hideFlag, FlagGet(sRegions[i].beatFlag) || RegionBadges(i) < 4);
+        SetHidden(sRegions[i].hideFlag, FlagGet(sRegions[i].beatFlag) || RegionBadges(i) < 4
+                                        || (i > 0 && !FlagGet(sRegions[i - 1].beatFlag)));
     SetHidden(FLAG_HOENN_BARRY_ALL_BEATEN, AllRegionsBeaten()); // set = open (a visitor gate)
     // The BATTLE TOWER lobby, every day: BARRY once all three are beaten,
     // PALMER once BARRY has lost to you there.
