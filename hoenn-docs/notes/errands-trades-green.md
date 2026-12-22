@@ -72,7 +72,7 @@ After she says who she is, the cape talk (`HoennSeek_EventScript_GreenCapeMet`) 
 
 BRENDAN calls once she's home (`HOENN_CALL_GREEN_HOME`, 232, `HoennGreenDueCall()`; needs `FLAG_HOENN_BM_PHONE`). One `call` each: PROF. OAK's journal script (`HoennSeek_EventScript_OakGreen`, once she's met), ETHAN or LYRA in OAK's lab (`…NeighborGreen`, her old note), JENNY's done talk in VIRIDIAN (`…JennyGreenFile`, the DITTO file until she's home). Hint lines `STORY_GREEN_GRAMPS_MET` (BILL's GRANDPA), `STORY_SILVER_GREEN` (INDIGO's SILVER) and DAISY's two (`GREEN_Daisy`, `PalletTown_House2_hns`).
 
-- **BLUE's visit:** BLUE (`LOCALID_HOENN_GREEN_BLUE`, House 3 (4,5)) is shown once she's home until the scene has played (`HoennUpdateGreen`); the house's ON_FRAME (`VAR_TEMP_1` 2) plays it, one message box per speaker (a "\pGREEN:" page inside BLUE's box kept BLUE's name card).
+- **BLUE's visit:** BLUE (`LOCALID_HOENN_GREEN_BLUE`, House 3 (4,5)) is shown once she's home until the scene has played (`HoennUpdateGreen`); the house's ON_FRAME (`VAR_TEMP_1` 2) plays it, one message box per speaker.
 - **Test:** `playtest23/green_c_run.py` (the call walk starts at NEW BARK (12,12): ROUTE 1 (10,20) boxes you in).
 
 ## Traded Pokémon at home (Dec 16)

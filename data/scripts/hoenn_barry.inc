@@ -30,6 +30,7 @@ HoennSeek_EventScript_BarryRegion:
 	applymovement VAR_LAST_TALKED, HoennSeek_Movement_BarryBump
 	waitmovement 0
 	copyvar VAR_0x8009, VAR_0x8004
+	special HoennBarryBufferBadges @ STR_VAR_1: "four" to "eight"
 	switch VAR_0x8004
 	case HOENN_BARRY_JOHTO, HoennSeek_EventScript_BarryJohtoBattle
 	case HOENN_BARRY_KANTO, HoennSeek_EventScript_BarryKantoBattle
@@ -110,7 +111,7 @@ HoennSeek_Movement_BarryBump:
 HoennSeek_Text_BarryJohtoIntro:
 	.string "BARRY: Whoa! Watch where you're\n"
 	.string "going! I'm gonna fine you for that!\p"
-	.string "…Huh? You're the kid with four\n"
+	.string "…Huh? You're the kid with {STR_VAR_1}\n"
 	.string "JOHTO BADGES? I heard about you!\p"
 	.string "I'm BARRY, from TWINLEAF TOWN in\n"
 	.string "SINNOH! I'm on a training trip!\p"
@@ -126,8 +127,8 @@ HoennSeek_Text_BarryJohtoDefeat:
 HoennSeek_Text_BarryKantoIntro:
 	.string "BARRY: Ow! You again?! You've gotta\n"
 	.string "stop standing where I run!\p"
-	.string "Four KANTO BADGES, huh? Me too!\n"
-	.string "Well, almost. Doesn't matter!\p"
+	.string "You've got {STR_VAR_1} KANTO BADGES?\n"
+	.string "Me too! Well, almost. Whatever!\p"
 	.string "My PRINPLUP evolved! You're gonna\n"
 	.string "see EMPOLEON's power right now!$"
 

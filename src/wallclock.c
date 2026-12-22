@@ -5,6 +5,7 @@
 #include "event_data.h"
 #include "gpu_regs.h"
 #include "graphics.h"
+#include "hoenn_time.h"
 #include "main.h"
 #include "menu.h"
 #include "palette.h"
@@ -852,7 +853,11 @@ static void Task_SetClock_HandleConfirmInput(u8 taskId)
 
 static void Task_SetClock_Confirmed(u8 taskId)
 {
+#if IS_HNS
+    HoennSetClockTime(gTasks[taskId].tHours, gTasks[taskId].tMinutes); // keeps the day count (src/hoenn_time.c)
+#else
     RtcInitLocalTimeOffset(gTasks[taskId].tHours, gTasks[taskId].tMinutes);
+#endif
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_SetClock_Exit;
 }

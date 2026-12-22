@@ -109,6 +109,7 @@ VISITOR_TEXT_DECLS(Palmer)
 VISITOR_TEXT_DECLS(Dawn)
 
 // CYNTHIA's RUINS OF ALPH lab lines, and SKY PILLAR's before all three titles.
+extern const u8 HoennSeek_Text_VisitorWakeFirstEarly[];
 extern const u8 HoennSeek_Text_VisitorCynthiaAlphFirst[];
 extern const u8 HoennSeek_Text_VisitorCynthiaAlphAgain[];
 extern const u8 HoennSeek_Text_VisitorCynthiaAlphPillar[];
@@ -440,6 +441,13 @@ static const u8 *CynthiaText(u32 which)
     return HoennSeek_Text_VisitorCynthiaAlphAgain;
 }
 
+// WAKE can be at the LAKE OF RAGE before the red GYARADOS is, and mustn't give
+// it away. Its battle there moves VAR_MAHOGANY_TOWN_STATE to 2 (LakeOfRage_hns).
+static bool32 RedGyaradosMet(void)
+{
+    return VarGet(VAR_MAHOGANY_TOWN_STATE) >= 2;
+}
+
 static s32 VisitorOfTrainer(u32 trainerId)
 {
     u32 i;
@@ -544,6 +552,11 @@ void HoennSeek_VisitorText(struct ScriptContext *ctx)
     if (ScriptVisitor() == HOENN_VISITOR_CYNTHIA && CynthiaText(which) != NULL)
     {
         ctx->data[0] = (uintptr_t)CynthiaText(which);
+        return;
+    }
+    if (ScriptVisitor() == HOENN_VISITOR_WAKE && which == HOENN_VISITOR_TEXT_FIRST && !RedGyaradosMet())
+    {
+        ctx->data[0] = (uintptr_t)HoennSeek_Text_VisitorWakeFirstEarly;
         return;
     }
     if (WeekendText(ScriptVisitor(), which) != NULL)

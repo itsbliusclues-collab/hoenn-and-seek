@@ -68,7 +68,10 @@ static EWRAM_DATA bool8 sPendingIsObject = FALSE;
 static EWRAM_DATA bool8 sFromSign = FALSE;   // the script came from a sign, TV, PC…
 static EWRAM_DATA const u8 *sLabelSpeaker = NULL; // the last "NAME: " label's card, while it holds
 #define LABEL_MAX 16
-static EWRAM_DATA u8 sLabelName[LABEL_MAX + 1] = {0};
+// Two, because the card on screen points into one of them (gSpeakerName): a new
+// label goes into the other, or it would overwrite the name it's compared with
+// and "TATE: …\pLIZA: …" would keep TATE's card.
+static EWRAM_DATA u8 sLabelNames[2][LABEL_MAX + 1] = {0};
 
 struct NamedSprite
 {
@@ -308,6 +311,8 @@ static const u8 *const sRoleLabels[] =
     COMPOUND_STRING("PROJECT"), COMPOUND_STRING("PASS"), COMPOUND_STRING("RIGHT"),
     COMPOUND_STRING("RADIO"), COMPOUND_STRING("LEADERS"), COMPOUND_STRING("ROOFTOP"),
     COMPOUND_STRING("BATTLE TENT"),
+    // H58's list of addresses (HoennSeek_Text_PostLetters)
+    COMPOUND_STRING("FORTREE"), COMPOUND_STRING("LILYCOVE"),
 };
 
 // The card for a name, whichever way it was spelled.
@@ -575,15 +580,18 @@ static bool32 LabelsAllowed(void)
     return !sFromSign && !gMsgIsSignPost && ScriptContext_IsEnabled();
 }
 
-// Reads a "NAME: " label of length len at str into sLabelName. Returns its
-// card (the alias's, the rival's), or NULL for a role label.
+// Reads a "NAME: " label of length len at str into the sLabelNames buffer that
+// isn't on screen. Returns its card (the alias's, the rival's), or NULL for a
+// role label.
 static const u8 *LabelCard(const u8 *str, u32 len)
 {
-    memcpy(sLabelName, str, len);
-    sLabelName[len] = EOS;
-    if (IsRoleLabel(sLabelName))
+    u8 *name = sLabelNames[gSpeakerName == sLabelNames[0] || sLabelSpeaker == sLabelNames[0]];
+
+    memcpy(name, str, len);
+    name[len] = EOS;
+    if (IsRoleLabel(name))
         return NULL;
-    return CardFor(sLabelName);
+    return CardFor(name);
 }
 
 void HoennLabelSpeaker(u8 *text)
