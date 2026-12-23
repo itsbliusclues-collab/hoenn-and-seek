@@ -59,6 +59,7 @@ Routes, second batch (flags Kanto + 0x4A–0x4D, weekly + 1, var + 4).
 
 - **K24:** a CLEFAIRY at (13,22) in `MtMoon_Outside_hns`'s sand (shown with the dancers, `FLAG_HOENN_HIDE_CLEFAIRY_DANCE`) and the pile bg at (14,23).
 - **K12:** `VAR_HOENN_STORY_GORDON` (`HOENN_GORDON_*`); GORDON + TAUROS at (19,23)/(20,23) on `Route23_hns` (by the side cave), INDIGO's COOLTRAINER hooked (`IndigoPlateau_EventScript_CooltrainerPlain`), ROUTE 2's house gets GORDON, his TAUROS, NELL and her TAUROS. Trainers `TRAINER_BROOKE_3/4`, `CALVIN_2/3` (progress ladder) and `CALVIN_4` (NELL, fixed levels).
+- **GORDON's and NELL's sprites (Dec 22, Aidan):** the GENTLEMAN and the LASS recolored, battle picture and overworld: `OBJ_EVENT_GFX_GORDON/NELL`, `Pic: Gordon` / `Pic: Nell`, own palettes, and a name card each (`hoenn_speaker.c`). Colors are the tables at the top of `tools/hoenn/draw_gordon_nell.py`: change them there and rerun it. Other GENTLEMEN and LASSES keep HnS's colors. Shots: `emu/gordon_nell/shots.py`.
 - **The pet generator gives a room one pet only:** adding Pokémon objects to ROUTE 2's house made it drop the son-in-law's SWINUB, so the SWINUB is a fixed object (`StoryMon`).
 - **Test:** `kanto_stories_line4_run.py [ship|gordon]` (GORDON's steps start from poked states: the auto-battler can stall on a team of six).
 

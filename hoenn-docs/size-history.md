@@ -455,3 +455,4 @@ Add your row at the end.
 | BROCK's team and AI (Dec 22, Aidan), on top of the event review and the eased fights: +16 B release, +16 B debug | 26,261,892 / 7,121 KB | 26,372,724 / 7,013 KB | 256,380 B (97.80%, release, unchanged) |
 | ROBIN's sprites (Dec 22, Aidan): RichardPT and Remer's front pic, back pic and overworld, a credits page: +13,328 B release, +13,376 B debug | 26,275,220 / 7,108 KB | 26,386,100 / 7,000 KB | 256,380 B (97.80%, release, unchanged) |
 | DAMIAN's blue hair (Dec 22, Aidan): COOLTRAINER M's battle pic and overworld in palettes of his own: +160 B release, +160 B debug | 26,261,316 / 7,122 KB | 26,372,148 / 7,014 KB | 256,328 B (97.78%, release, unchanged) |
+| GORDON and NELL recolored (Dec 22, Aidan): the GENTLEMAN and the LASS in their own colors, battle pictures, overworlds, name cards: +6,144 B release, +6,144 B debug | 26,267,300 / 7,116 KB | 26,378,132 / 7,008 KB | 256,328 B (97.78%, release, unchanged) |

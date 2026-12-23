@@ -606,6 +606,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SquadLeader, OBJ_EVENT_PAL_TAG_SQUAD_LEADER}, // Hoenn & Seek 2.3
     {gObjectEventPal_Robin, OBJ_EVENT_PAL_TAG_ROBIN}, // Hoenn & Seek 2.3 K11
     {gObjectEventPal_Damian, OBJ_EVENT_PAL_TAG_DAMIAN}, // Hoenn & Seek 2.3
+    {gObjectEventPal_Gordon, OBJ_EVENT_PAL_TAG_GORDON}, // Hoenn & Seek 2.3 K12
+    {gObjectEventPal_Nell, OBJ_EVENT_PAL_TAG_NELL},
 #endif // IS_HNS
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},

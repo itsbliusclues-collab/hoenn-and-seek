@@ -649,6 +649,11 @@ const u16 gTrainerBackPicPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robi
 // Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer, is COOLTRAINER M's own pic in a palette
 // that only turns the hair blue (colours 9-11)
 const u16 gTrainerPalette_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_front_pic.gbapal");
+// Hoenn & Seek 2.3 K12: the GENTLEMAN and the LASS recolored (tools/hoenn/draw_gordon_nell.py)
+const u32 gTrainerFrontPic_Gordon[] = INCBIN_U32("graphics/hoenn/people/gordon_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Gordon[] = INCBIN_U16("graphics/hoenn/people/gordon_front_pic.gbapal");
+const u32 gTrainerFrontPic_Nell[] = INCBIN_U32("graphics/hoenn/people/nell_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Nell[] = INCBIN_U16("graphics/hoenn/people/nell_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -909,6 +914,8 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_OFFICER_JENNY, gTrainerFrontPic_OfficerJenny, gTrainerPalette_OfficerJenny),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ROBIN, gTrainerFrontPic_Robin, gTrainerPalette_Robin),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_DAMIAN, gTrainerFrontPic_CoolTrainerM, gTrainerPalette_Damian),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_GORDON, gTrainerFrontPic_Gordon, gTrainerPalette_Gordon),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NELL, gTrainerFrontPic_Nell, gTrainerPalette_Nell),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

@@ -219,6 +219,7 @@ def gordon():
     t = talk_to(E, f"{OUT}/g6c.ss", "Route2_House_hns", "GordonHome", f"{OUT}/g7.ss", presses=5, shots=f"{OUT}/gordon_home")
     show("GORDON at home", t)
     check("home", any("road to the LEAGUE" in x for x in t))
+    check("home", any("You found the place" in x for x in t))  # his "GORDON:" label is a name card
     t = talk_to(E, ready(f"{OUT}/g7.ss", f"{OUT}/g7r.ss"), "Route2_House_hns", "GordonGranddaughter", f"{OUT}/g8a.ss", presses=5, shots=f"{OUT}/nell")
     show("NELL", t)
     bt, still = win(f"{OUT}/g8a.ss", f"{OUT}/g8b.ss")

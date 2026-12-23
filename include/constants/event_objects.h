@@ -600,7 +600,10 @@
 #define OBJ_EVENT_GFX_ROBIN                     556
 // Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer: HnS's COOLTRAINER M in a palette with blue hair
 #define OBJ_EVENT_GFX_DAMIAN                    557
-#define NUM_OBJ_EVENT_GFX                        558
+// Hoenn & Seek 2.3 K12: GORDON and NELL, the GENTLEMAN and the LASS recolored (tools/hoenn/draw_gordon_nell.py)
+#define OBJ_EVENT_GFX_GORDON                    558
+#define OBJ_EVENT_GFX_NELL                      559
+#define NUM_OBJ_EVENT_GFX                        560
 
 
 // These are dynamic object gfx ids.
@@ -809,6 +812,8 @@
 #define OBJ_EVENT_PAL_TAG_SQUAD_LEADER            0x11A4 // Hoenn & Seek 2.3: SQUIRTLE's normal overworld palette
 #define OBJ_EVENT_PAL_TAG_ROBIN                   0x11A5 // Hoenn & Seek 2.3 K11
 #define OBJ_EVENT_PAL_TAG_DAMIAN                  0x11A6 // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_GORDON                  0x11A7 // Hoenn & Seek 2.3 K12
+#define OBJ_EVENT_PAL_TAG_NELL                    0x11A8
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

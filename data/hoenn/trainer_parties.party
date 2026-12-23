@@ -3454,7 +3454,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BROOKE_3 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Sage
 Items: Full Restore
@@ -3505,7 +3505,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BROOKE_4 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Sage
 Items: Full Restore
@@ -3566,7 +3566,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CALVIN_2 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Sage
 Items: Full Restore
@@ -3637,7 +3637,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CALVIN_3 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -3708,7 +3708,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CALVIN_4 ===
 Name: NELL
 Class: Lass Hns
-Pic: Lass
+Pic: Nell
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
