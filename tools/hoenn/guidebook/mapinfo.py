@@ -83,6 +83,27 @@ def shut(beh, way):
     return "IMPASSABLE" in beh and way in beh
 
 
+STAIRS_UP, STAIRS_DOWN = {"LEFT": "EAST", "RIGHT": "WEST"}, {"LEFT": "WEST", "RIGHT": "EAST"}
+
+
+def on_stairs(here, beh, way):
+    """Stairs that climb to the side: a step east or west also takes you a row up (-1) or down (1).
+    Returns that, or None where the game stops you. The rules are GetSidewaysStairsCollision's
+    and the checks just above its call (src/event_object_movement.c)."""
+    side = {b: next((s for s in STAIRS_UP if f"STAIRS_{s}_SIDE" in b), None) for b in (here, beh)}
+    if beh.endswith("SIDE_TOP") and (way == STAIRS_UP[side[beh]] or way == "SOUTH" and not here.endswith("SIDE_TOP")):
+        return None
+    if beh.endswith("SIDE_BOTTOM") and (way in (STAIRS_DOWN[side[beh]], "SOUTH") or way == "NORTH" and not here.endswith("SIDE_BOTTOM")):
+        return None
+    if here.endswith("SIDE_TOP") and way == "NORTH":
+        return None
+    if way in ("NORTH", "SOUTH"):
+        return 0
+    if side[beh] and not beh.endswith("SIDE_TOP"):
+        return -1 if way == STAIRS_UP[side[beh]] else 1 if here == beh else 0
+    return 1 if side[here] and way == STAIRS_DOWN[side[here]] and beh != here else 0
+
+
 def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders=None):
     """Dijkstra over (x, y, elevation). starts/goals: sets of tiles. Returns (best, prev, goal state).
     One step onto ice slides on until something stops it. boulders: where they are now, if they moved."""
@@ -126,6 +147,14 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders
             if n not in grid:
                 continue
             blocked, beh, el = grid[n]
+            if "SIDEWAYS" in here + beh:
+                slope = on_stairs(here, beh, way)
+                if slope is None:
+                    continue
+                n = (n[0], n[1] + slope)
+                if n not in grid or slope and grid[n][0]:
+                    continue
+                beh, el = grid[n][1], z if slope else el
             if shut(here, way) or shut(beh, FACING_BACK[way]):
                 continue
             if beh == "MB_JUMP_" + way:

@@ -2019,7 +2019,7 @@ HoennSeek_Text_CallStampede:
 @   the bag brings its titan's weather instead (HoennOrbWeather: a downpour on
 @   Route 19, a drought on Route 20), and the titan waits in its cave: Kyogre in
 @   the Route 19 cave, Groudon in Seafoam's secret cave (behind Blaine's gym).
-@ - Rayquaza: with both caught, the mural on Sky Pillar's top wall (21,14)
+@ - Rayquaza: with both caught, the mural on Sky Pillar's top wall (14,14), left of the door
 @   gives the JADE ORB. Rayquaza then waits in the Embedded Tower (Route 47) at
 @   noon, unless it's Route 47's rain day.
 @ - Latias/Latios: three ENIGMA shards on HnS's Southern Island (by the
