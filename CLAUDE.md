@@ -42,6 +42,7 @@ And by topic:
 | PANGEA: unlock, streaming, behaviours, reactions, CELEBI, the finale | `pangea-systems.md` |
 | PANGEA's twelve maps, their joins and vignettes | `pangea-maps.md` |
 | Challenge settings, SPEED UP, playtest switches, releases | `settings-and-releases.md` |
+| The visual guidebook (route, maps, Oak's Challenge) and its generator | `guidebook.md` |
 
 Section headings carry the part they came from ("2.0 part 24a", "2.3 P11a", "K5"), which is also how code comments and commits name things: `grep -rn "part 24a" hoenn-docs/notes`. Plans, logs and generated lists are catalogued in `hoenn-docs/README.md`.
 
