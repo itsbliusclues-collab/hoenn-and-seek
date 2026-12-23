@@ -15,7 +15,7 @@ OUT = "duke"
 os.makedirs(OUT, exist_ok=True)
 E = Emu("pt.gba", "pt.elf", cwd=os.getcwd())
 C = resolve("FLAG_HOENN_CYCLE_DONE", "VAR_HOENN_CYCLE_BEST")
-GFX_DUKE = 556
+GFX_DUKE = 563  # OBJ_EVENT_GFX_DUKE (include/constants/event_objects.h)
 FINISH, START = "Gate_FuchsiaCity_Route18_hns", "Gate_CeladonCity_Route16_hns"
 FAIL = []
 

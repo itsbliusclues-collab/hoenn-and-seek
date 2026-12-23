@@ -461,3 +461,4 @@ Add your row at the end.
 | LESTER's own sprites (Dec 22, Aidan): battle pic and overworld, a younger GENTLEMAN in green: +2,976 B release, +2,976 B debug | 26,264,132 / 7,119 KB | 26,374,964 / 7,011 KB | 256,328 B (97.78%, release, unchanged) |
 | FARREN's own sprites (Dec 22, Aidan): a recoloured SCIENTIST battle picture and overworld for the CASTFORM scientist: +3,344 B release, +3,328 B debug | 26,264,500 / 7,119 KB | 26,375,316 / 7,011 KB | 256,328 B (97.78%, release, unchanged) |
 | DUKE's look (Dec 22, Aidan): a battle pic and overworld of his own for the CYCLING ROAD gang's leader: +6,432 B release, +6,432 B debug | 26,267,588 / 7,116 KB | 26,378,420 / 7,008 KB | 256,328 B (97.78%, release, unchanged) |
+| All nine new looks together (Dec 23, Aidan; #384–#391 merged as one, object graphics 556–564): +39,632 B release, +39,696 B debug over the event review and BROCK | 26,301,524 / 7,083 KB | 26,412,420 / 6,975 KB | 256,380 B (97.80%, release, unchanged) |
