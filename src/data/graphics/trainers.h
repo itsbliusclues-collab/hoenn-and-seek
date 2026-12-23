@@ -641,6 +641,9 @@ const u16 gTrainerPalette_AthleteBrock[] = INCBIN_U16("graphics/hoenn/friends/br
 // Hoenn & Seek 2.3 P11: OFFICER JENNY, by ginzhio (tools/hoenn/install_jenny_sprites.py)
 const u32 gTrainerFrontPic_OfficerJenny[] = INCBIN_U32("graphics/hoenn/jenny/jenny_front_pic.4bpp.smol");
 const u16 gTrainerPalette_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenny_front_pic.gbapal");
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer, is COOLTRAINER M's own pic in a palette
+// that only turns the hair blue (colours 9-11)
+const u16 gTrainerPalette_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -899,6 +902,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SKYDIVER_AIDAN, gTrainerFrontPic_SkydiverAidan, gTrainerPalette_SkydiverAidan),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ATHLETE_BROCK, gTrainerFrontPic_AthleteBrock, gTrainerPalette_AthleteBrock),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_OFFICER_JENNY, gTrainerFrontPic_OfficerJenny, gTrainerPalette_OfficerJenny),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_DAMIAN, gTrainerFrontPic_CoolTrainerM, gTrainerPalette_Damian),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

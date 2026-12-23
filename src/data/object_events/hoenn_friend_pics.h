@@ -17,3 +17,7 @@ const u16 gObjectEventPal_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenn
 // down, up, up, side, side) stacked in one column, SQUIRTLE's normal palette.
 const u32 gObjectEventPic_SquadLeader[] = INCBIN_U32("graphics/hoenn/squad/leader_overworld.4bpp");
 const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leader_overworld.gbapal");
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer, is HnS's COOLTRAINER M
+// (gObjectEventPic_CooltrainerM_hns) in this palette: blue hair (colours 8-10; the
+// darkest is also the navy trim of the clothes), everything else unchanged.
+const u16 gObjectEventPal_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_overworld.gbapal");
