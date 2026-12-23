@@ -138,10 +138,10 @@ AZ, GR, KR = C["VAR_AZALEA_TOWN_STATE"], C["VAR_GOLDENROD_CITY_STATE"], C["VAR_K
 
 # JOHTO 1 -> AZALEA: the WELL not cleared yet (the old lines), then already cleared.
 scenario(base, "SENTRET", "j1_plain", {}, "CherrygroveCity_hns", "Route33_hns",
-         "Something's going on at the SLOWPOKE WELL", "The WELL is full of TEAM ROCKET")
+         "Something's going on at the SLOWPOKE WELL", "The rest are in the SLOWPOKE WELL")
 scenario(base, "SENTRET", "j1_well", {"vars": {AZ: 3}}, "CherrygroveCity_hns", "AzaleaTown_hns",
          "a TRAINER already chased them out", "who cleared ROCKET out of the WELL", near=(40, 18),
-         wait_words="before I even got here")
+         wait_words="KURT can't stop talking about it")
 # JOHTO 3 -> GOLDENROD: the RADIO TOWER untouched, held (6-9) and freed (10+).
 scenario(base, "MEDICINE", "j3_plain", {}, "OlivineCity_hns", "Route35_hns",
          "to watch the RADIO TOWER", "Something's about to happen")
@@ -156,12 +156,12 @@ scenario(base, "MEDICINE", "j3_freed", {"vars": {GR: 10}}, "OlivineCity_hns", "G
 # KANTO 1 -> CERULEAN: the thief not met, beaten on ROUTE 24, and the part returned.
 k = E.poke(base, f"{OUT}/k_pre.ss", flags_on=[C["FLAG_HOENN_SQUIRTLE_DONE"]])
 scenario(k, "SQUAD", "k1_plain", {}, "VermilionCity_hns", "Route5_hns",
-         "people in black on the cape", "Someone stole a part from the POWER PLANT")
+         "Next, the POWER PLANT. Its MANAGER is beside himself", "I'm at the POWER PLANT on ROUTE 10")
 scenario(k, "SQUAD", "k1_beaten", {"vars": {KR: 5}}, "VermilionCity_hns", "CeruleanCity_hns",
-         "You already beat him on ROUTE 24", "You beat the part thief already", near=(20, 23),
-         wait_words="You beat the ROCKET who stole the part")
+         "a man in black was seen at MISTY's GYM", "You beat the part thief? If he hid it in MISTY's GYM", near=(20, 23),
+         wait_words="He hid the part in the water in MISTY's GYM")
 scenario(k, "SQUAD", "k1_returned", {"vars": {KR: 7}, "on": [C["FLAG_RETURNED_MACHINE_PART"]]},
-         "VermilionCity_hns", "Route9_hns", "a TRAINER beat him and brought it back", "the thief had a friend")
+         "VermilionCity_hns", "Route9_hns", "a TRAINER beat him and brought it back", "The POWER PLANT's humming again")
 # HOENN 1 -> DEWFORD (no ROCKET): the call waits for DEWFORD's waters too.
 scenario(base, "ZIGZAGOON", "h1", {}, "OldaleTown", "DewfordTown",
          "They're sending me to DEWFORD", "I'm in DEWFORD now", near=(8, 14))
