@@ -238,6 +238,15 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_SKYDIVER_AIDAN,
     TRAINER_PIC_FRONT_ATHLETE_BROCK,
     TRAINER_PIC_FRONT_OFFICER_JENNY, // Hoenn & Seek 2.3 P11
+    TRAINER_PIC_FRONT_ROBIN, // Hoenn & Seek 2.3 K11
+    TRAINER_PIC_FRONT_DAMIAN, // Hoenn & Seek 2.3: COOLTRAINER M with blue hair
+    TRAINER_PIC_FRONT_GORDON, // Hoenn & Seek 2.3 K12
+    TRAINER_PIC_FRONT_NELL,
+    TRAINER_PIC_FRONT_KESSLER, // Hoenn & Seek: ROCKET's chief scientist (K5)
+    TRAINER_PIC_FRONT_LESTER, // Hoenn & Seek 2.3, H61
+    TRAINER_PIC_FRONT_FARREN, // Hoenn & Seek 2.3: the CASTFORM scientist
+    TRAINER_PIC_FRONT_DUKE, // Hoenn & Seek 2.3: the CYCLING ROAD gang's leader
+    TRAINER_PIC_FRONT_BLAISE, // Hoenn & Seek 2.3 H50: FLANNERY's grandfather
     // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
     TRAINER_PIC_FRONT_HIROSHI, // K20
     TRAINER_PIC_FRONT_GUS, // errands
@@ -266,6 +275,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_BACK_KRIS_HNS,
     TRAINER_PIC_BACK_LANCE_HNS,
     TRAINER_PIC_BACK_SILVER_HNS,
+    TRAINER_PIC_BACK_ROBIN, // Hoenn & Seek 2.3 K11
     TRAINER_PIC_COUNT,
     TRAINER_PIC_BACK_COUNT = (TRAINER_PIC_COUNT - TRAINER_PIC_FRONT_COUNT),
 };

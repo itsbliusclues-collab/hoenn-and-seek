@@ -249,7 +249,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_ROBIN_PEWTER",
-      "graphics_id": "OBJ_EVENT_GFX_VAR_D",
+      "graphics_id": "OBJ_EVENT_GFX_ROBIN",
       "x": 14,
       "y": 19,
       "elevation": 3,

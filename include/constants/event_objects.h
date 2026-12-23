@@ -596,20 +596,37 @@
 #define OBJ_EVENT_GFX_OFFICER_JENNY             554
 // Hoenn & Seek 2.3: the Squirtle Squad's leader, SQUIRTLE in sunglasses (tools/hoenn/draw_squad_leader.py)
 #define OBJ_EVENT_GFX_SQUAD_LEADER              555
+// Hoenn & Seek 2.3 K11: ROBIN, by RichardPT and Remer (tools/hoenn/install_robin_sprites.py)
+#define OBJ_EVENT_GFX_ROBIN                     556
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer: HnS's COOLTRAINER M in a palette with blue hair
+#define OBJ_EVENT_GFX_DAMIAN                    557
+// Hoenn & Seek 2.3 K12: GORDON and NELL, the GENTLEMAN and the LASS recolored (tools/hoenn/draw_gordon_nell.py)
+#define OBJ_EVENT_GFX_GORDON                    558
+#define OBJ_EVENT_GFX_NELL                      559
+// Hoenn & Seek: KESSLER, ROCKET's chief scientist (OgJazz; tools/hoenn/install_kessler_sprites.py)
+#define OBJ_EVENT_GFX_KESSLER                   560
+// Hoenn & Seek 2.3, H61: LESTER, the LOTTERY forger (tools/hoenn/draw_lester.py)
+#define OBJ_EVENT_GFX_LESTER                    561
+// Hoenn & Seek 2.3: FARREN, the WEATHER INSTITUTE's CASTFORM scientist (tools/hoenn/draw_farren_sprites.py)
+#define OBJ_EVENT_GFX_FARREN                    562
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader (tools/hoenn/draw_duke.py)
+#define OBJ_EVENT_GFX_DUKE                      563
+// Hoenn & Seek 2.3 H50: BLAISE, FLANNERY's grandfather (tools/hoenn/draw_blaise_sprites.py)
+#define OBJ_EVENT_GFX_BLAISE                    564
 // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante (tools/hoenn/import_trainer_pack.py)
-#define OBJ_EVENT_GFX_HIROSHI                   556
-#define OBJ_EVENT_GFX_GUS                       557
-#define OBJ_EVENT_GFX_VANCE                     558
-#define OBJ_EVENT_GFX_HAMISH                    559
-#define OBJ_EVENT_GFX_DREW                      560
-#define OBJ_EVENT_GFX_ELLE                      561
-#define OBJ_EVENT_GFX_REID                      562
-#define OBJ_EVENT_GFX_TESSA                     563
-#define OBJ_EVENT_GFX_KOJI                      564
-#define OBJ_EVENT_GFX_MIKA                      565
-#define OBJ_EVENT_GFX_MIA_PIA                   566
-#define OBJ_EVENT_GFX_MUSEUM_PAINTER            567
-#define NUM_OBJ_EVENT_GFX                        568
+#define OBJ_EVENT_GFX_HIROSHI                   565
+#define OBJ_EVENT_GFX_GUS                       566
+#define OBJ_EVENT_GFX_VANCE                     567
+#define OBJ_EVENT_GFX_HAMISH                    568
+#define OBJ_EVENT_GFX_DREW                      569
+#define OBJ_EVENT_GFX_ELLE                      570
+#define OBJ_EVENT_GFX_REID                      571
+#define OBJ_EVENT_GFX_TESSA                     572
+#define OBJ_EVENT_GFX_KOJI                      573
+#define OBJ_EVENT_GFX_MIKA                      574
+#define OBJ_EVENT_GFX_MIA_PIA                   575
+#define OBJ_EVENT_GFX_MUSEUM_PAINTER            576
+#define NUM_OBJ_EVENT_GFX                        577
 
 
 // These are dynamic object gfx ids.
@@ -816,16 +833,25 @@
 #define OBJ_EVENT_PAL_TAG_DAN                     0x11A2
 #define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A3 // Hoenn & Seek 2.3 P11 (0x11A0 on hoenn)
 #define OBJ_EVENT_PAL_TAG_SQUAD_LEADER            0x11A4 // Hoenn & Seek 2.3: SQUIRTLE's normal overworld palette
+#define OBJ_EVENT_PAL_TAG_ROBIN                   0x11A5 // Hoenn & Seek 2.3 K11
+#define OBJ_EVENT_PAL_TAG_DAMIAN                  0x11A6 // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_GORDON                  0x11A7 // Hoenn & Seek 2.3 K12
+#define OBJ_EVENT_PAL_TAG_NELL                    0x11A8
+#define OBJ_EVENT_PAL_TAG_KESSLER                 0x11A9 // Hoenn & Seek: KESSLER
+#define OBJ_EVENT_PAL_TAG_LESTER                  0x11AA // Hoenn & Seek 2.3, H61
+#define OBJ_EVENT_PAL_TAG_FARREN                  0x11AB // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_DUKE                    0x11AC // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_BLAISE                  0x11AD // Hoenn & Seek 2.3 H50
 // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
-#define OBJ_EVENT_PAL_TAG_HIROSHI                 0x11A5
-#define OBJ_EVENT_PAL_TAG_GUS                     0x11A6
-#define OBJ_EVENT_PAL_TAG_VANCE                   0x11A7
-#define OBJ_EVENT_PAL_TAG_HAMISH                  0x11A8
-#define OBJ_EVENT_PAL_TAG_DREW                    0x11A9
-#define OBJ_EVENT_PAL_TAG_REID                    0x11AA
-#define OBJ_EVENT_PAL_TAG_KOJI                    0x11AB
-#define OBJ_EVENT_PAL_TAG_MIA_PIA                 0x11AC
-#define OBJ_EVENT_PAL_TAG_MUSEUM_PAINTER          0x11AD
+#define OBJ_EVENT_PAL_TAG_HIROSHI                 0x11AE
+#define OBJ_EVENT_PAL_TAG_GUS                     0x11AF
+#define OBJ_EVENT_PAL_TAG_VANCE                   0x11B0
+#define OBJ_EVENT_PAL_TAG_HAMISH                  0x11B1
+#define OBJ_EVENT_PAL_TAG_DREW                    0x11B2
+#define OBJ_EVENT_PAL_TAG_REID                    0x11B3
+#define OBJ_EVENT_PAL_TAG_KOJI                    0x11B4
+#define OBJ_EVENT_PAL_TAG_MIA_PIA                 0x11B5
+#define OBJ_EVENT_PAL_TAG_MUSEUM_PAINTER          0x11B6
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

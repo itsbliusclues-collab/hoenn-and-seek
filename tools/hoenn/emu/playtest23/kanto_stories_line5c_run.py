@@ -63,6 +63,29 @@ def fight_until_end(state_in, state_out, hp=None, shots=None, stop=("defeated", 
     texts += E.talk(state_out, state_out, keys=["B"] * 30, wait=110, shots=shots and f"{shots}_end")
     return texts, E.where(state_out)[3]
 
+
+def kessler_frames(state_in, presses):
+    """Read the scene with B and return the distinct frames KESSLER's sprite shows, in
+    order: the frame its animation is on, found through gSprites (the sprite whose
+    animations are sAnimTable_Kessler), until he's gone."""
+    size, frames = 0x44, []
+    base, table = E.s("gSprites"), E.s("sAnimTable_Kessler")
+    cmds = [f"loadstate {state_in}"]
+    for i in range(presses):
+        cmds += ["press B 4", "wait 110"] + [f"r32 {base + n * size + o:x}" for n in range(64) for o in (0x08, 0x28)]
+    vals = [int(l.split(": ")[1], 16) for l in E.run(cmds)]
+    for i in range(presses):
+        for n in range(64):
+            anims, word = vals[(i * 64 + n) * 2:(i * 64 + n) * 2 + 2]
+            if anims == table:
+                anim, cmd = (word >> 16) & 0xFF, word >> 24  # animNum, animCmdIndex
+                script = E.read_words(state_in, table + 4 * anim, 1)[0]
+                frame = E.read_words(state_in, script + 4 * cmd, 1)[0] & 0xFFFF
+                if not frames or frames[-1] != frame:
+                    frames.append(frame)
+    return frames
+
+
 s = E.start_clock(E.menu("pt/base.ss", f"{OUT}/_0.ss"), f"{OUT}/_1.ss")
 s = E.set_battle_style(E.set_hour(s, f"{OUT}/_2.ss", 12), f"{OUT}/_2b.ss")  # SET: no "switch?" prompts
 s = E.poke(s, f"{OUT}/_3.ss", flags_on=[C["FLAG_BADGE16_GET"], C["FLAG_HIDE_CINNABAR_BLUE"]],
@@ -161,8 +184,11 @@ lt, bd = E.s("gLastThrownBall"), E.s("gBallToDisplay")
 
 
 def throw(state_in, state_out, ball, shots):
-    """Back out to the action menu, make `ball` the last used ball, throw it with R."""
+    """Back out to the action menu, make `ball` the last used ball, throw it with R.
+    LAPRAS gets its HP back first: if MEWTWO's turn knocks it out, the B presses
+    answer "Use next POKéMON?" with No, and that runs from the battle."""
     cmds = [f"loadstate {state_in}"] + ["press B 2", "wait 40"] * 6 + ["wait 900"]
+    cmds += [f"w16 {E.s('gBattleMons') + 42:x} 400", f"w32 {E.s('gBattleMons') + 80:x} 0"]
     cmds += [f"w16 {lt:x} {ball}", f"w16 {bd:x} {ball}", "wait 10", "press R 6", "wait 20"]
     E.run(cmds + [f"savestate {state_out}.pre"])
     return E.talk(f"{state_out}.pre", state_out, keys=["B"] * 16, wait=30, shots=shots)
@@ -191,6 +217,9 @@ cmds = [f"loadstate {OUT}/m6.ss.pre"]
 for i in range(70):
     cmds += ["press B 2", "wait 4", f"shot {OUT}/flash_{i:02d}.png"]
 E.run(cmds)
+frames = kessler_frames(f"{OUT}/m6.ss.pre", 30)
+print("     his sprite's frames:", frames)
+check("KESSLER faces right (frame 9) to MEWTWO, then down (frame 0) for JENNY", 9 in frames and frames[-1] == 0)
 check("JENNY arrives: BLAINE told her", any("BLAINE told me" in x for x in t))
 check("JENNY arrests KESSLER: PROJECT: M", any("coming with me" in x for x in t))
 check("JENNY: last file closed", any("closed now" in x for x in t))

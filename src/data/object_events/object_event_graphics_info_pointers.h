@@ -560,6 +560,15 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ryan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Dan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OfficerJenny;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SquadLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Robin; // Hoenn & Seek 2.3 K11
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Damian;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gordon;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nell;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kessler;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lester;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Farren;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Duke;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blaise;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiroshi;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gus;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Vance;
@@ -1105,6 +1114,15 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DAN] =                   &gObjectEventGraphicsInfo_Dan,
     [OBJ_EVENT_GFX_OFFICER_JENNY] =         &gObjectEventGraphicsInfo_OfficerJenny, // Hoenn & Seek 2.3 P11
     [OBJ_EVENT_GFX_SQUAD_LEADER] =          &gObjectEventGraphicsInfo_SquadLeader, // Hoenn & Seek 2.3
+    [OBJ_EVENT_GFX_ROBIN] =                 &gObjectEventGraphicsInfo_Robin, // Hoenn & Seek 2.3 K11
+    [OBJ_EVENT_GFX_DAMIAN] =                &gObjectEventGraphicsInfo_Damian, // Hoenn & Seek 2.3
+    [OBJ_EVENT_GFX_GORDON] =                &gObjectEventGraphicsInfo_Gordon, // Hoenn & Seek 2.3 K12
+    [OBJ_EVENT_GFX_NELL] =                  &gObjectEventGraphicsInfo_Nell,
+    [OBJ_EVENT_GFX_KESSLER] =               &gObjectEventGraphicsInfo_Kessler, // Hoenn & Seek
+    [OBJ_EVENT_GFX_LESTER] =                &gObjectEventGraphicsInfo_Lester,
+    [OBJ_EVENT_GFX_FARREN] =                &gObjectEventGraphicsInfo_Farren,
+    [OBJ_EVENT_GFX_DUKE] =                  &gObjectEventGraphicsInfo_Duke, // Hoenn & Seek 2.3
+    [OBJ_EVENT_GFX_BLAISE] =                 &gObjectEventGraphicsInfo_Blaise,
     // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
     [OBJ_EVENT_GFX_HIROSHI] =               &gObjectEventGraphicsInfo_Hiroshi,
     [OBJ_EVENT_GFX_GUS] =                   &gObjectEventGraphicsInfo_Gus,

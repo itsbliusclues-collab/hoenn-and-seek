@@ -641,6 +641,35 @@ const u16 gTrainerPalette_AthleteBrock[] = INCBIN_U16("graphics/hoenn/friends/br
 // Hoenn & Seek 2.3 P11: OFFICER JENNY, by ginzhio (tools/hoenn/install_jenny_sprites.py)
 const u32 gTrainerFrontPic_OfficerJenny[] = INCBIN_U32("graphics/hoenn/jenny/jenny_front_pic.4bpp.smol");
 const u16 gTrainerPalette_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenny_front_pic.gbapal");
+// Hoenn & Seek 2.3 K11: ROBIN, by RichardPT and Remer (tools/hoenn/install_robin_sprites.py)
+const u32 gTrainerFrontPic_Robin[] = INCBIN_U32("graphics/hoenn/robin/robin_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_front_pic.gbapal");
+const u8 gTrainerBackPic_Robin[] = INCBIN_U8("graphics/hoenn/robin/robin_back_pic.4bpp");
+const u16 gTrainerBackPicPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_back_pic.gbapal");
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer, is COOLTRAINER M's own pic in a palette
+// that only turns the hair blue (colours 9-11)
+const u16 gTrainerPalette_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_front_pic.gbapal");
+// Hoenn & Seek 2.3 K12: the GENTLEMAN and the LASS recolored (tools/hoenn/draw_gordon_nell.py)
+const u32 gTrainerFrontPic_Gordon[] = INCBIN_U32("graphics/hoenn/people/gordon_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Gordon[] = INCBIN_U16("graphics/hoenn/people/gordon_front_pic.gbapal");
+const u32 gTrainerFrontPic_Nell[] = INCBIN_U32("graphics/hoenn/people/nell_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Nell[] = INCBIN_U16("graphics/hoenn/people/nell_front_pic.gbapal");
+// Hoenn & Seek: KESSLER, by OgJazz (tools/hoenn/install_kessler_sprites.py)
+const u32 gTrainerFrontPic_Kessler[] = INCBIN_U32("graphics/hoenn/kessler/kessler_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler_front_pic.gbapal");
+// Hoenn & Seek 2.3, H61: LESTER, the GENTLEMAN thirty years younger (tools/hoenn/draw_lester.py)
+const u32 gTrainerFrontPic_Lester[] = INCBIN_U32("graphics/hoenn/people/lester_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Lester[] = INCBIN_U16("graphics/hoenn/people/lester_front_pic.gbapal");
+// Hoenn & Seek 2.3: FARREN, the WEATHER INSTITUTE's CASTFORM scientist
+// (tools/hoenn/draw_farren_sprites.py)
+const u32 gTrainerFrontPic_Farren[] = INCBIN_U32("graphics/hoenn/people/farren_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Farren[] = INCBIN_U16("graphics/hoenn/people/farren_front_pic.gbapal");
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader: an edit of the BIKER's pic (tools/hoenn/draw_duke.py)
+const u32 gTrainerFrontPic_Duke[] = INCBIN_U32("graphics/hoenn/duke/duke_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Duke[] = INCBIN_U16("graphics/hoenn/duke/duke_front_pic.gbapal");
+// Hoenn & Seek 2.3 H50: BLAISE, EXPERT M in red robes (tools/hoenn/draw_blaise_sprites.py)
+const u32 gTrainerFrontPic_Blaise[] = INCBIN_U32("graphics/hoenn/blaise/front_pic.4bpp.smol");
+const u16 gTrainerPalette_Blaise[] = INCBIN_U16("graphics/hoenn/blaise/front_pic.gbapal");
 // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
 const u32 gTrainerFrontPic_Hiroshi[] = INCBIN_U32("graphics/hoenn/people/hiroshi_front_pic.4bpp.smol");
 const u16 gTrainerPalette_Hiroshi[] = INCBIN_U16("graphics/hoenn/people/hiroshi_front_pic.gbapal");
@@ -922,6 +951,15 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SKYDIVER_AIDAN, gTrainerFrontPic_SkydiverAidan, gTrainerPalette_SkydiverAidan),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ATHLETE_BROCK, gTrainerFrontPic_AthleteBrock, gTrainerPalette_AthleteBrock),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_OFFICER_JENNY, gTrainerFrontPic_OfficerJenny, gTrainerPalette_OfficerJenny),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_ROBIN, gTrainerFrontPic_Robin, gTrainerPalette_Robin),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_DAMIAN, gTrainerFrontPic_CoolTrainerM, gTrainerPalette_Damian),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_GORDON, gTrainerFrontPic_Gordon, gTrainerPalette_Gordon),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NELL, gTrainerFrontPic_Nell, gTrainerPalette_Nell),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_KESSLER, gTrainerFrontPic_Kessler, gTrainerPalette_Kessler),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_LESTER, gTrainerFrontPic_Lester, gTrainerPalette_Lester),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_FARREN, gTrainerFrontPic_Farren, gTrainerPalette_Farren),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_DUKE, gTrainerFrontPic_Duke, gTrainerPalette_Duke),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_BLAISE, gTrainerFrontPic_Blaise, gTrainerPalette_Blaise),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_HIROSHI, gTrainerFrontPic_Hiroshi, gTrainerPalette_Hiroshi),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_GUS, gTrainerFrontPic_Gus, gTrainerPalette_Gus),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_VANCE, gTrainerFrontPic_Vance, gTrainerPalette_Vance),
@@ -1029,5 +1067,7 @@ const struct TrainerBacksprite gTrainerBacksprites[] =
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_KRIS_HNS, 4, gTrainerBackPic_KrisHns, gTrainerBackPicPalette_KrisHns, sBackAnims_Hoenn),
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_LANCE_HNS, 4, gTrainerBackPic_LanceHns, gTrainerBackPicPalette_LanceHns, sBackAnims_Hoenn),
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_SILVER_HNS, 4, gTrainerBackPic_SilverHns, gTrainerBackPicPalette_SilverHns, sBackAnims_Hoenn),
+    // Hoenn & Seek 2.3 K11: five frames in RED and LEAF's order, so their throw
+    TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_ROBIN, 5, gTrainerBackPic_Robin, gTrainerBackPicPalette_Robin, sBackAnims_Kanto),
 
 };

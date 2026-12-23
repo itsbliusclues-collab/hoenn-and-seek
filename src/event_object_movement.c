@@ -604,6 +604,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Dan, OBJ_EVENT_PAL_TAG_DAN},
     {gObjectEventPal_OfficerJenny, OBJ_EVENT_PAL_TAG_OFFICER_JENNY}, // Hoenn & Seek 2.3 P11
     {gObjectEventPal_SquadLeader, OBJ_EVENT_PAL_TAG_SQUAD_LEADER}, // Hoenn & Seek 2.3
+    {gObjectEventPal_Robin, OBJ_EVENT_PAL_TAG_ROBIN}, // Hoenn & Seek 2.3 K11
+    {gObjectEventPal_Damian, OBJ_EVENT_PAL_TAG_DAMIAN}, // Hoenn & Seek 2.3
+    {gObjectEventPal_Gordon, OBJ_EVENT_PAL_TAG_GORDON}, // Hoenn & Seek 2.3 K12
+    {gObjectEventPal_Nell, OBJ_EVENT_PAL_TAG_NELL},
+    {gObjectEventPal_Kessler, OBJ_EVENT_PAL_TAG_KESSLER}, // Hoenn & Seek
+    {gObjectEventPal_Lester, OBJ_EVENT_PAL_TAG_LESTER},
+    {gObjectEventPal_Farren, OBJ_EVENT_PAL_TAG_FARREN},
+    {gObjectEventPal_Duke, OBJ_EVENT_PAL_TAG_DUKE}, // Hoenn & Seek 2.3
+    {gObjectEventPal_Blaise, OBJ_EVENT_PAL_TAG_BLAISE}, // Hoenn & Seek 2.3 H50
     // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
     {gObjectEventPal_Hiroshi, OBJ_EVENT_PAL_TAG_HIROSHI},
     {gObjectEventPal_Gus, OBJ_EVENT_PAL_TAG_GUS},
