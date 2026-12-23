@@ -26,3 +26,16 @@ static const struct SpriteFrameImage sPicTable_Dan[] = {
     overworld_frame(gObjectEventPic_Dan, 2, 4, 8),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Dan = {TAG_NONE, OBJ_EVENT_PAL_TAG_DAN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Dan, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Farren[] = {
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Farren, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Farren = {TAG_NONE, OBJ_EVENT_PAL_TAG_FARREN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Farren, gDummySpriteAffineAnimTable};

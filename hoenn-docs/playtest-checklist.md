@@ -1489,6 +1489,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The three gauges (crates on ROUTES 119, 120 and 121): easy to find from the field worker's line? Does the INSTITUTE's forecaster make the weather days easy enough to catch?
 - [ ] The rewards: a rock per reading, then PEAT BLOCK + LIGHT CLAY, a PEAT BLOCK each week. Fair for three trips on weather days?
 - [ ] The CASTFORM test: SCIENTIST FARREN's three Pokémon are Lv 30, a gentle show. Too easy, or right for a demonstration?
+- [ ] FARREN's own look (brown hair, sky-blue tie, a rain cloud over his flask): does it read well in battle and on the map?
 - [ ] The PELIPPER post: the woman's directions to the five houses clear enough? Is the "before 6 PM" limit tight enough to matter (FORTREE to LILYCOVE by Fly)?
 - [ ] The five letters' gossip lines: do they read right next to what they point at?
 
