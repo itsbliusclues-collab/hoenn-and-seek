@@ -3956,8 +3956,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_LOLA_3 ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -3973,8 +3973,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_LOLA_4 ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -3998,8 +3998,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_ROSE_4 ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -4031,8 +4031,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RICKY_2 ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -4048,8 +4048,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RICKY_3 ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -4073,8 +4073,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RICKY_4 ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No

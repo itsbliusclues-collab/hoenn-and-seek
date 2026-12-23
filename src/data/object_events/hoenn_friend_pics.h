@@ -17,3 +17,7 @@ const u16 gObjectEventPal_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenn
 // down, up, up, side, side) stacked in one column, SQUIRTLE's normal palette.
 const u32 gObjectEventPic_SquadLeader[] = INCBIN_U32("graphics/hoenn/squad/leader_overworld.4bpp");
 const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leader_overworld.gbapal");
+// Hoenn & Seek 2.3 K11: ROBIN, by RichardPT and Remer; 9 frames of 16x32 written by
+// tools/hoenn/install_robin_sprites.py.
+const u32 gObjectEventPic_Robin[] = INCBIN_U32("graphics/hoenn/robin/robin_overworld.4bpp");
+const u16 gObjectEventPal_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_overworld.gbapal");

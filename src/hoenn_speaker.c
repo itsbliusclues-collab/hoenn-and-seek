@@ -151,6 +151,7 @@ static const u8 sName_Bridgette[] = _("BRIDGETTE");
 static const u8 sName_Aidan[] = _("AIDAN");
 static const u8 sName_Ryan[] = _("RYAN");
 static const u8 sName_Dan[] = _("DAN");
+static const u8 sName_Robin[] = _("ROBIN");
 
 // Sprites that only ever stand for one person. A sprite a script also uses
 // for someone else stays out of this list (or that scene sets its own card).
@@ -241,6 +242,7 @@ static const struct NamedSprite sNamedSprites[] =
     { OBJ_EVENT_GFX_ATHLETE_BROCK, sName_Brock },
     { OBJ_EVENT_GFX_RYAN, sName_Ryan },
     { OBJ_EVENT_GFX_DAN, sName_Dan },
+    { OBJ_EVENT_GFX_ROBIN, sName_Robin },
 };
 
 // ---------------------------------------------------------------- one card per person

@@ -641,6 +641,11 @@ const u16 gTrainerPalette_AthleteBrock[] = INCBIN_U16("graphics/hoenn/friends/br
 // Hoenn & Seek 2.3 P11: OFFICER JENNY, by ginzhio (tools/hoenn/install_jenny_sprites.py)
 const u32 gTrainerFrontPic_OfficerJenny[] = INCBIN_U32("graphics/hoenn/jenny/jenny_front_pic.4bpp.smol");
 const u16 gTrainerPalette_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenny_front_pic.gbapal");
+// Hoenn & Seek 2.3 K11: ROBIN, by RichardPT and Remer (tools/hoenn/install_robin_sprites.py)
+const u32 gTrainerFrontPic_Robin[] = INCBIN_U32("graphics/hoenn/robin/robin_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_front_pic.gbapal");
+const u8 gTrainerBackPic_Robin[] = INCBIN_U8("graphics/hoenn/robin/robin_back_pic.4bpp");
+const u16 gTrainerBackPicPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_back_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -899,6 +904,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SKYDIVER_AIDAN, gTrainerFrontPic_SkydiverAidan, gTrainerPalette_SkydiverAidan),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ATHLETE_BROCK, gTrainerFrontPic_AthleteBrock, gTrainerPalette_AthleteBrock),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_OFFICER_JENNY, gTrainerFrontPic_OfficerJenny, gTrainerPalette_OfficerJenny),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_ROBIN, gTrainerFrontPic_Robin, gTrainerPalette_Robin),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =
@@ -995,5 +1001,7 @@ const struct TrainerBacksprite gTrainerBacksprites[] =
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_KRIS_HNS, 4, gTrainerBackPic_KrisHns, gTrainerBackPicPalette_KrisHns, sBackAnims_Hoenn),
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_LANCE_HNS, 4, gTrainerBackPic_LanceHns, gTrainerBackPicPalette_LanceHns, sBackAnims_Hoenn),
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_SILVER_HNS, 4, gTrainerBackPic_SilverHns, gTrainerBackPicPalette_SilverHns, sBackAnims_Hoenn),
+    // Hoenn & Seek 2.3 K11: five frames in RED and LEAF's order, so their throw
+    TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_ROBIN, 5, gTrainerBackPic_Robin, gTrainerBackPicPalette_Robin, sBackAnims_Kanto),
 
 };

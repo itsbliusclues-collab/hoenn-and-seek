@@ -53,6 +53,20 @@ static const struct SpriteFrameImage sPicTable_OfficerJenny[] = {
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OfficerJenny = {TAG_NONE, OBJ_EVENT_PAL_TAG_OFFICER_JENNY, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_OfficerJenny, gDummySpriteAffineAnimTable};
 
+// Hoenn & Seek 2.3 K11: ROBIN (pic in hoenn_friend_pics.h), own palette.
+static const struct SpriteFrameImage sPicTable_Robin[] = {
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Robin, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Robin = {TAG_NONE, OBJ_EVENT_PAL_TAG_ROBIN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Robin, gDummySpriteAffineAnimTable};
+
 // Hoenn & Seek 2.3: the Squirtle Squad's leader. Laid out like a follower Pokemon
 // (32x32, sAnimTable_Following), but with a palette of its own instead of the
 // dynamic follower palette, so it never depends on which species is out.

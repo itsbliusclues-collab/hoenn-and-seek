@@ -2662,8 +2662,8 @@ HoennSeek_Text_NuggetRecruiterDone:
 	.string "See you next SATURDAY!$"
 
 @ ---------------------------------------------------------------- K11
-@ K11 A kid from PALLET: ROBIN (the other gender from the player; the objects
-@ use VAR_OBJ_GFX_ID_D, set by HoennUpdateStories) wants to be a trainer but
+@ K11 A kid from PALLET: ROBIN (one look whoever you play as; "they" in every
+@ text) wants to be a trainer but
 @ PROF. OAK has no POKéMON left. You watch them catch a PIDGEY on ROUTE 1,
 @ then they're a step ahead of you: VIRIDIAN (a battle, 1 POKéMON), PEWTER's
 @ GYM door (2), CERULEAN (3, a BADGE: POWER ANKLET and their number). Then they
@@ -2675,6 +2675,7 @@ HoennSeek_EventScript_RobinPallet::
 	lock
 	faceplayer
 	goto_if_eq VAR_HOENN_STORY_ROBIN, HOENN_ROBIN_DONE, HoennSeek_EventScript_RobinEvening
+	callnative HoennSeek_NoAutoSpeaker @ no name card yet: they tell you their name here
 	msgbox HoennSeek_Text_RobinMeet, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_RobinMeetNo
 	msgbox HoennSeek_Text_RobinMeetYes, MSGBOX_DEFAULT

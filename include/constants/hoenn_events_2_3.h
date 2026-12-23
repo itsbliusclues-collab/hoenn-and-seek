@@ -178,7 +178,7 @@
 #define FLAG_HOENN_WEEKLY_NUGGET_PRIZE  (HOENN_23_KANTO_WEEKLY + 0x03) // this week's NUGGET is given
 
 // K11: a kid from PALLET (ROBIN; PALLET, ROUTE 1, VIRIDIAN, PEWTER, CERULEAN)
-// ROBIN is the other gender from the player: VAR_OBJ_GFX_ID_D, set by HoennUpdateStories.
+// ROBIN looks the same whoever you play as (OBJ_EVENT_GFX_ROBIN).
 #define FLAG_HOENN_HIDE_ROBIN_PALLET    (HOENN_23_KANTO_FLAGS + 0x51) // ROBIN by OAK's lab (until you say you'll watch)
 #define FLAG_HOENN_HIDE_ROBIN_ROUTE1    (HOENN_23_KANTO_FLAGS + 0x52) // ROBIN and the wild PIDGEY in ROUTE 1's grass
 #define FLAG_HOENN_HIDE_ROBIN_VIRIDIAN  (HOENN_23_KANTO_FLAGS + 0x53) // ROBIN at VIRIDIAN's south road

@@ -131,7 +131,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_ROBIN",
-      "graphics_id": "OBJ_EVENT_GFX_VAR_D",
+      "graphics_id": "OBJ_EVENT_GFX_ROBIN",
       "x": 13,
       "y": 14,
       "elevation": 3,
