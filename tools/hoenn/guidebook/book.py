@@ -206,7 +206,7 @@ SERVICE = [("PokemonCenter", "PC"), ("PokeCenter", "PC"), ("Mart", "Mart"), ("De
 
 def exit_label(here, other):
     """What to write on the way to another map, or None for an ordinary house."""
-    if other == here.split("+")[0] or "_Gym" in here and "_Gym" in other or other.startswith("TerraCave"):
+    if other == here.split("+")[0] or "_Gym" in here and "_Gym" in other or other.startswith("TerraCave") or "HiddenFloor" in other:
         return None
     j = art.map_json(other)
     name = G.location(other)

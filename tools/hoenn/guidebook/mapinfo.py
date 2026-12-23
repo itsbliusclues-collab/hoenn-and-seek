@@ -4,7 +4,7 @@ what stands on it, how to walk across it, and which items need an HM first.
 A place on a map is written "x,y" or as the name of a neighboring map ("Route33"), which means
 the edge or the warps that lead there. route() joins places into the line drawn on the map.
 """
-import functools, heapq, os, re
+import ast, functools, hashlib, heapq, os, re, tempfile
 
 import art
 import gates
@@ -233,7 +233,21 @@ def trail(prev, end, name):
     return out
 
 
-def push(name, start, goals, caps, only=None, most=60000):
+def push(name, start, goals, caps, only=None):
+    """search_push, remembered between builds: the big boulder rooms take half a minute each."""
+    asked = repr((sorted(art.tiles(name)[0].items()), [(o["x"], o["y"], o["graphics_id"]) for o in art.objects(name)], sorted(start), sorted(goals or ()), sorted(caps), only))
+    file = os.path.join(tempfile.gettempdir(), "hoenn-guidebook-pushes", hashlib.sha1(asked.encode()).hexdigest())
+    if os.path.exists(file):
+        found = ast.literal_eval(open(file).read())
+        return found and (found[0], frozenset(found[1]))
+    found = search_push(name, start, goals, caps, only)
+    os.makedirs(os.path.dirname(file), exist_ok=True)
+    with open(file, "w") as f:
+        f.write(repr(found and (found[0], sorted(found[1]))))
+    return found
+
+
+def search_push(name, start, goals, caps, only=None, most=60000):
     """The fewest boulder pushes that open the way: ([(from, way, to)], where they end up), or None.
     A push moves the boulder one tile and leaves the player where they stand. only=(from, to): get
     that one boulder to that tile instead (into a hole, say)."""
