@@ -991,4 +991,19 @@
 #define FLAG_HOENN_GOT_OLD_AMBER         (HOENN_FLAGS_SPARE + 0x2E) // the PEWTER MUSEUM's scientist gave you the OLD AMBER
 #define FLAG_HOENN_DAILY_DIG             (HOENN_DAILY_FLAGS_START + 0x3D) // set the day of the first pick: the other one is out tomorrow
 #define HOENN_RESPAWN_FLAGS_COUNT        0x20
+
+// 2.3 (Dec 23): your starter meets its family (src/hoenn_starter_family.c) and
+// MEWTWO senses MEW (src/hoenn_mew_sense.c). HOENN_FLAGS_SPARE + 0x33-0x35,
+// from the block hoenn-docs/last-content-plan.md reserves for them.
+#define FLAG_HOENN_STARTER_FAMILY_MET    (HOENN_FLAGS_SPARE + 0x33) // your partner and its family have met
+#define FLAG_HOENN_STARTER_FAMILY_GIFT   (HOENN_FLAGS_SPARE + 0x34) // you have the parent's gift
+#define FLAG_HOENN_MEWTWO_SENSED_MEW     (HOENN_FLAGS_SPARE + 0x35) // MEWTWO has stopped at a blur once
+
+#define HOENN_KIN_NONE   0 // the Pokémon behind you isn't of your starter's line
+#define HOENN_KIN_YOUNG  1 // ...it's still the first stage
+#define HOENN_KIN_GROWN  2 // ...it has evolved
+
+#define HOENN_MEWTWO_AWAY    0
+#define HOENN_MEWTWO_FOLLOWS 1 // it's walking behind you
+#define HOENN_MEWTWO_IN_BALL 2 // it leads the party, with the FOLLOWER option off
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_H

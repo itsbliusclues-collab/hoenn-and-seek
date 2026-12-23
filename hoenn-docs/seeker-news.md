@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-137 entries can be news; 76 trainers have a nearby list.
+136 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -42,7 +42,6 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - SEAFOAM_TITANS: SEAFOAM_ISLANDS
 - ENIGMA_LATI: SOUTHERN_ISLAND, PEWTER_CITY (no phone trainer near it)
 - MANSION_JOURNAL: CINNABAR_ISLAND
-- MEW_BLUR: ROUTE_101, ROUTE_22, ROUTE_1
 - CELEBI_MEMORY: ROUTE_22
 - JIRACHI_WISHES: MT_MOON (no phone trainer near it)
 - BROCK_WEEKENDS: PEWTER_CITY (no phone trainer near it)
@@ -151,6 +150,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - POWER_PLANT: no hint line feeds it
 - ARTICUNO_ROOST: no hint line feeds it
 - MOLTRES_ROOST: no hint line feeds it
+- MEW_BLUR: no place in its rumor
 - EEVEE_BROTHERS: no hint line feeds it
 - MAROWAK_STONE: no hint line feeds it
 - UNOPENED_SAFE: no hint line feeds it

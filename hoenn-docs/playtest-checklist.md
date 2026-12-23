@@ -1821,3 +1821,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## Starter families, and MEW with MEWTWO (Dec 23)
+- [ ] Visit your starter's family with your starter walking behind you: does the parent walking up to it look natural at normal speed? The big ones overlap you a little when they stand below you.
+- [ ] Evolve your starter all the way and come back: does the "all grown up" version feel earned?
+- [ ] Walk MEWTWO through ROUTE 1, ROUTE 22 and ROUTE 101 at dawn: is it clear that MEWTWO found MEW, not you?

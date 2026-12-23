@@ -20,6 +20,7 @@
   "FLAG_CAUGHT_ALL_PONI": "kept 0x46b",
   "FLAG_CAUGHT_ALL_ULAULA": "kept 0x46a",
   "FLAG_CAUGHT_LUGIA": "kept 0x23d",
+  "FLAG_CAUGHT_MEW": "kept 0x241",
   "FLAG_CHOSE_CLAW_FOSSIL": "remapped: was 0 (no-op)",
   "FLAG_CHOSE_ROOT_FOSSIL": "remapped: was 0 (no-op)",
   "FLAG_CONTEST_SKETCH_CREATED": "remapped: was 0 (no-op)",

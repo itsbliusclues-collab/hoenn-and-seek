@@ -1561,7 +1561,7 @@ HoennSeek_Text_Hint_RumorMansion_JournalAfter::
 	.string "They say someone went down into\nCERULEAN CAVE and met what that\lMANSION made. The whole island\lbreathes easier.$"
 
 HoennSeek_Text_Hint_RumorMew_BlurBefore::
-	.string "My cousin swears something pink\nzips through the grass at first\llight. On ROUTE 1, ROUTE 22, even\lHOENN's ROUTE 101!\pBy the time you look again it's\ngone. Only a scrap of old paper,\lblowing in the wind…$"
+	.string "My cousin was out on ROUTE 1 at\nfirst light, and there was a\ltrainer with this tall,\lpale POKéMON.\pIt just stood there, staring into\nthe grass. Then something pink\lshot out of it!\pI've looked every morning since. I\nnever see a thing on my own.$"
 
 HoennSeek_Text_Hint_RumorMew_BlurAfter::
 	.string "Someone's been picking up the\nscraps that pink blur drops. I bet\lthey'd make a map!$"
@@ -1730,6 +1730,12 @@ HoennSeek_Text_Hint_LineStoryMomCyndaquil::
 
 HoennSeek_Text_Hint_LineStoryMomTotodile::
 	.string "MOM: PROF. ELM dropped by today.\pHe says a FERALIGATR raises its\nTOTODILE in the LAKE OF RAGE.\pHe thought you'd like to see them,\nsince yours started it all!$"
+
+HoennSeek_Text_Hint_LineStoryMomOwnKind::
+	.string "MOM: Some POKéMON know their own\nkind right away.\pIf you ever find a family like\n{STR_VAR_1}'s, let them meet!$"
+
+HoennSeek_Text_Hint_LineStoryAideOwnKind::
+	.string "Some POKéMON know their own kind\nright away.\pIf you ever find a family like\nyour partner's, let the two meet!$"
 
 HoennSeek_Text_Hint_LineStoryAideRunawayTotodile::
 	.string "Our lab's TOTODILE is still\nloose somewhere.\pA fisherman at the LAKE OF RAGE\nkeeps losing his bait. That's\lour guess!\pIt knows our lab's smell. If it\nsees you, it'll come to you!$"

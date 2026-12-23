@@ -1005,4 +1005,11 @@ gSpecials::
 	def_special HoennRileyAuraRead
 	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)
 	def_special HasEnoughMonsForTrainerDouble @ Dec 23: PARTY LIMIT 1 and double battles (script_pokemon_util.c)
+	def_special HoennFollowerKin              @ Dec 23: your starter meets its family (hoenn_starter_family.c)
+	def_special HoennStarterFamilyDue
+	def_special HoennFollowerStepsUp
+	def_special HoennFamilyWalkUp
+	def_special HoennFamilyWalkHome
+	def_special HoennMewtwoWatches            @ Dec 23: MEWTWO senses MEW (hoenn_mew_sense.c)
+	def_special HoennMewtwoStepsAfter
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)

@@ -1175,6 +1175,8 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_trade_memory.inc" @ Hoenn & Seek (Dec 16): traded-away Pokémon at their new homes
 	.include "data/scripts/hoenn_trades_23.inc" @ Hoenn & Seek (Dec 20): plan part 5, four in-game trades
 	.include "data/scripts/hoenn_pangea_lane_a.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane A
+	.include "data/scripts/hoenn_starter_family.inc" @ Hoenn & Seek 2.3 (Dec 23): your starter meets its family
+	.include "data/scripts/hoenn_mew_sense.inc" @ Hoenn & Seek 2.3 (Dec 23): MEWTWO senses MEW
 	.include "data/scripts/hoenn_catch_limits.inc" @ Hoenn & Seek (Dec 23): SAMSON OAK on runs that limit catching
 	.include "data/scripts/hoenn_pangea_claude.inc" @ Hoenn & Seek 2.2-30: CLAUDE, the finale and the credits (lane A)
 	.include "data/scripts/hoenn_pangea_lane_b.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane B

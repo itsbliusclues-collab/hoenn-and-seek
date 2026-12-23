@@ -814,6 +814,8 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         return TRUE;
     if (HoennLaneAOnStep()) // Hoenn & Seek: the Ampharos ride ashore (2.0 part 32)
         return TRUE;
+    if (HoennMewSenseOnStep()) // Hoenn & Seek: MEWTWO senses MEW (2.3)
+        return TRUE;
 #endif
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))

@@ -2642,6 +2642,7 @@ HoennSeek_EventScript_FujiAlive:
 	return
 HoennSeek_EventScript_FujiThanks:
 	msgbox HoennSeek_Text_FujiThanks, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_FujiMewHint @ 2.3: where MEWTWO might find MEW
 	goto HoennSeek_EventScript_LaneBRelease
 
 @ ---- The cameo over Cinnabar's crater ---------------------------------------------
@@ -2741,8 +2742,6 @@ HoennSeek_EventScript_MewBlurRoute101OnTransition::
 HoennSeek_EventScript_MewBlurOnTransition:
 	setvar VAR_TEMP_6, 0
 	specialvar VAR_RESULT, HoennMewBlurState
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBReturn
-	setvar VAR_TEMP_6, 1
 	return
 
 @ The ring triggers: it notices you, dashes off and is gone; a piece of the
@@ -2778,6 +2777,7 @@ HoennSeek_EventScript_MewBlurRoute101::
 	goto HoennSeek_EventScript_MewBlurPiece
 
 HoennSeek_EventScript_MewBlurNotice:
+	setflag FLAG_SAFE_FOLLOWER_MOVEMENT @ 2.3: MEWTWO stays out to watch it go
 	playse SE_PIN
 	delay 30
 	playmoncry SPECIES_MEW, CRY_MODE_NORMAL
@@ -2791,6 +2791,7 @@ HoennSeek_EventScript_MewBlurPiece:
 	goto_if_eq VAR_RESULT, HOENN_MEW_SIGHTINGS, HoennSeek_EventScript_SeaMapWhole
 	buffernumberstring STR_VAR_1, VAR_RESULT
 	msgbox HoennSeek_Text_SeaMapPieces, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MewtwoAfterPiece @ 2.3
 	goto HoennSeek_EventScript_LaneBRelease
 HoennSeek_EventScript_SeaMapWhole:
 	msgbox HoennSeek_Text_SeaMapFits, MSGBOX_DEFAULT
@@ -2799,6 +2800,7 @@ HoennSeek_EventScript_SeaMapWhole:
 	giveitem ITEM_OLD_SEA_MAP
 HoennSeek_EventScript_SeaMapIsland:
 	msgbox HoennSeek_Text_SeaMapIsland, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_MewtwoAfterPiece @ 2.3
 	goto HoennSeek_EventScript_LaneBRelease
 
 @ Vermilion's item ball near the port held HnS's OLD SEA MAP; the map now
@@ -2817,7 +2819,11 @@ HoennSeek_EventScript_CallMewtwo::
 HoennSeek_EventScript_CallMew::
 	setflag FLAG_HOENN_CALL_MEW
 	setspeaker HoennSeek_Text_NameMay
+	goto_if_set FLAG_HOENN_MEWTWO_SENSED_MEW, HoennSeek_EventScript_CallMewWithMewtwo
 	pokenavcall HoennSeek_Text_CallMew
+	goto HoennSeek_EventScript_CallEnd
+HoennSeek_EventScript_CallMewWithMewtwo: @ 2.3: her aide saw your MEWTWO too
+	pokenavcall HoennSeek_Text_CallMewWithMewtwo
 	goto HoennSeek_EventScript_CallEnd
 
 @ ---- Part 35a movements -----------------------------------------------------------
