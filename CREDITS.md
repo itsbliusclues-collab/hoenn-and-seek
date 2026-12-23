@@ -126,10 +126,11 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [kidkatt](https://www.deviantart.com/kidkatt)
 
 ### Hoenn & Seek Sprite Credits:
-Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprites.py` converts them).
+Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprites.py` converts them), except KESSLER's: those are credited, and OgJazz's terms are still to be checked.
 - OFFICER JENNY's trainer sprite: [ginzhio](https://www.deviantart.com/ginzhio)
 - OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
 - Armored MEWTWO's battle sprites: [othienka](https://www.deviantart.com/othienka) (fitted to 64x64 and 15 colours for Hoenn & Seek); its overworld sprite is othienka's too (cleaned of JPEG noise for Hoenn & Seek)
+- KESSLER's trainer and overworld sprites: [OgJazz](https://www.deviantart.com/ogjazz), drawn as Team Rocket's Dr. Zager (the trainer sprite fitted to 15 colours; `tools/hoenn/install_kessler_sprites.py` converts them)
 - ATHLETE BROCK's, HYPE BEAST BRIDGETTE's and SKYDIVER AIDAN's trainer sprites: Pixels by Ejay (@ejayfernandez), commissioned for Hoenn & Seek (`tools/hoenn/import_friend_pics.py` converts them; the overworld sprites are drawn from them by `tools/hoenn/draw_friend_overworlds.py`)
 
 ### Hoenn & Seek Battle Background Credits:

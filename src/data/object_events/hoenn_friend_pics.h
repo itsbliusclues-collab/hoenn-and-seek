@@ -17,3 +17,7 @@ const u16 gObjectEventPal_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenn
 // down, up, up, side, side) stacked in one column, SQUIRTLE's normal palette.
 const u32 gObjectEventPic_SquadLeader[] = INCBIN_U32("graphics/hoenn/squad/leader_overworld.4bpp");
 const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leader_overworld.gbapal");
+// Hoenn & Seek: KESSLER, by OgJazz; 12 frames of 16x32 (the usual nine, then three facing
+// right) written by tools/hoenn/install_kessler_sprites.py.
+const u32 gObjectEventPic_Kessler[] = INCBIN_U32("graphics/hoenn/kessler/kessler_overworld.4bpp");
+const u16 gObjectEventPal_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler_overworld.gbapal");
