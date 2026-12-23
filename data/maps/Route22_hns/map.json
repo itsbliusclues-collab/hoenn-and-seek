@@ -214,7 +214,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_SPAR_DREW",
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "graphics_id": "OBJ_EVENT_GFX_DREW",
       "x": 16,
       "y": 14,
       "elevation": 3,
@@ -228,7 +228,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_SPAR_ELLE",
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER",
+      "graphics_id": "OBJ_EVENT_GFX_ELLE",
       "x": 16,
       "y": 15,
       "elevation": 3,

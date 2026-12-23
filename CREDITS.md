@@ -133,6 +133,7 @@ Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprit
 - KESSLER's trainer and overworld sprites: [OgJazz](https://www.deviantart.com/ogjazz), whose DeviantArt page allows use in fan games with credit (checked by Aidan, Dec 22); drawn as Team Rocket's Dr. Zager (the trainer sprite fitted to 15 colours; `tools/hoenn/install_kessler_sprites.py` converts them)
 - ATHLETE BROCK's, HYPE BEAST BRIDGETTE's and SKYDIVER AIDAN's trainer sprites: Pixels by Ejay (@ejayfernandez), commissioned for Hoenn & Seek (`tools/hoenn/import_friend_pics.py` converts them; the overworld sprites are drawn from them by `tools/hoenn/draw_friend_overworlds.py`)
 - ROBIN's trainer, back and overworld sprites: RichardPT and Remer, "Pokemon Sun Boy Protagonist in Gen. 3 Style." on DeviantArt, free to use with credit (`tools/hoenn/install_robin_sprites.py` converts them)
+- Trainer and overworld sprites of HIROSHI, GUS, VANCE, HAMISH, DREW, ELLE, REID, TESSA, KOJI, MIKA, MIA & PIA and LILYCOVE MUSEUM's painter: Mashirosakura's "Gen 4-5 Trainers Gen3 OW" pack, free to use with credit; DREW's and ELLE's overworld sprites in it are by Young-Dante on deviantART (`tools/hoenn/import_trainer_pack.py` fits them to the game)
 
 ### Hoenn & Seek Battle Background Credits:
 Free to use with credit. `tools/hoenn/gen_hoenn_battle_art.py` converts them; the files as received are in `graphics/hoenn/battle_bg_src/`.
