@@ -1,0 +1,80 @@
+/* Hoenn & Seek: CYNTHIA's team once you've beaten RED (Dec 23, Brock). It's her first team
+   (TRAINER_LYDIA_4 in data/hoenn/trainer_parties.party) with RED's kind of EVs (252 / 128) and
+   natures: without them she lost 28 of 30 test battles at Lv 90. Change both when you change
+   her Pokemon. HoennCynthiaOverride (src/hoenn_visitors.c) picks the team. */
+
+=== HOENN_CYNTHIA_AFTER_RED ===
+Name: CYNTHIA
+Class: Champion Hns
+Pic: Sinnoh Cynthia
+Gender: Female
+Music: Hg Champion
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore / Full Restore / Full Restore
+
+Spiritomb @ Leftovers
+Level: 86
+Nature: Modest
+EVs: 128 HP / 252 SpA
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Dark Pulse
+- Psychic
+- Will-O-Wisp
+
+Roserade @ Life Orb
+Level: 86
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Extrasensory
+
+Togekiss @ Choice Scarf
+Level: 87
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Aura Sphere
+- Shadow Ball
+- Water Pulse
+
+Lucario @ Expert Belt
+Level: 87
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Dragon Pulse
+- Flash Cannon
+- Extreme Speed
+
+Milotic @ Leftovers
+Level: 88
+Nature: Calm
+EVs: 252 HP / 128 SpD
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Recover
+
+Garchomp @ Yache Berry
+Level: 90
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
+Ability: Rough Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Rush
+- Earthquake
+- Giga Impact
+- Swords Dance

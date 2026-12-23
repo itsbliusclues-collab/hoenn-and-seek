@@ -124,6 +124,7 @@ Alola_Melemele_SamsonOakVilla_Dialogue_31:
 	compare VAR_RESULT, 1
 	goto_if_eq Alola_Melemele_SamsonOakVilla_Dialogue_44
 Alola_Melemele_SamsonOakVilla_Dialogue_43:
+	call HoennSeek_EventScript_SamsonOakCatchLimit @ Hoenn & Seek: a run that limits catching skips the survey
 	msgbox Alola_Melemele_SamsonOakVilla_Dialogue_Text_23, MSGBOX_AUTOCLOSE
 	release
 	end
@@ -133,6 +134,7 @@ Alola_Melemele_SamsonOakVilla_Dialogue_32:
 	compare VAR_RESULT, 1
 	goto_if_eq Alola_Melemele_SamsonOakVilla_Dialogue_47
 Alola_Melemele_SamsonOakVilla_Dialogue_46:
+	call HoennSeek_EventScript_SamsonOakCatchLimit @ Hoenn & Seek: a run that limits catching skips the survey
 	msgbox Alola_Melemele_SamsonOakVilla_Dialogue_Text_27, MSGBOX_AUTOCLOSE
 	release
 	end
@@ -142,6 +144,7 @@ Alola_Melemele_SamsonOakVilla_Dialogue_33:
 	compare VAR_RESULT, 1
 	goto_if_eq Alola_Melemele_SamsonOakVilla_Dialogue_50
 Alola_Melemele_SamsonOakVilla_Dialogue_49:
+	call HoennSeek_EventScript_SamsonOakCatchLimit @ Hoenn & Seek: a run that limits catching skips the survey
 	msgbox Alola_Melemele_SamsonOakVilla_Dialogue_Text_30, MSGBOX_AUTOCLOSE
 	release
 	end
@@ -154,6 +157,7 @@ Alola_Melemele_SamsonOakVilla_Dialogue_34:
 	end
 
 Alola_Melemele_SamsonOakVilla_Dialogue_52:
+	call HoennSeek_EventScript_SamsonOakCatchLimit @ Hoenn & Seek: a run that limits catching skips the survey
 	msgbox Alola_Melemele_SamsonOakVilla_Dialogue_Text_33, MSGBOX_AUTOCLOSE
 	release
 	end

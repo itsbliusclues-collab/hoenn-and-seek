@@ -19,6 +19,9 @@
 //   reads sHoennDexScope, the 416 in-scope national dex numbers that
 //   tools/hoenn/living_dex.py writes (src/data/hoenn_pangea_dex_scope.h), so
 //   the unlock asks for exactly what the living dex check proves is catchable.
+//   A challenge run that limits catching doesn't need the dex at all
+//   (src/hoenn_catch_limits.c), and once you've been to PANGEA the dex and the
+//   journal never close it again (a challenge can be switched off later).
 //   The debug menu's "H&S Pangea unlock" sets FLAG_HOENN_PANGEA_DEBUG_UNLOCK,
 //   which makes every condition count as met.
 // - The journal's PANGEA tab (src/hoenn_journal_page.c draws it): shown once
@@ -95,11 +98,13 @@ static bool32 CondMet(u32 cond)
     case HOENN_PANGEA_COND_CHAMPION: // Johto's league (HnS's game clear), Kanto's, and Wallace
         return FlagGet(FLAG_SYS_GAME_CLEAR) && FlagGet(FLAG_IS_KANTO_CHAMPION) && FlagGet(FLAG_HOENN_STAMP_WALLACE);
     case HOENN_PANGEA_COND_DEX:
-        return CountScopeCaught() == HOENN_DEX_SCOPE_COUNT;
+        return HoennCatchLimitedRun() || FlagGet(FLAG_HOENN_PANGEA_ENTERED)
+            || CountScopeCaught() == HOENN_DEX_SCOPE_COUNT;
     case HOENN_PANGEA_COND_JOURNAL:
-        return HoennJournalPageComplete(HOENN_JOURNAL_PAGE_JOHTO)
-            && HoennJournalPageComplete(HOENN_JOURNAL_PAGE_KANTO)
-            && HoennJournalPageComplete(HOENN_JOURNAL_PAGE_HOENN);
+        return FlagGet(FLAG_HOENN_PANGEA_ENTERED)
+            || (HoennJournalPageComplete(HOENN_JOURNAL_PAGE_JOHTO)
+             && HoennJournalPageComplete(HOENN_JOURNAL_PAGE_KANTO)
+             && HoennJournalPageComplete(HOENN_JOURNAL_PAGE_HOENN));
     case HOENN_PANGEA_COND_RED:
         return HasTrainerBeenFought(TRAINER_RED_POSTOBC_HNS);
     case HOENN_PANGEA_COND_FRIENDS:
@@ -153,6 +158,7 @@ static const u8 sText_CondName_Red[] = _("RED, one last time");
 static const u8 sText_CondName_Friends[] = _("Three friends, HARD");
 static const u8 sText_Cond_Champion[] = _("Champion of JOHTO, KANTO and HOENN:\nevery league won, WALLACE too.");
 static const u8 sText_Cond_Dex[] = _("Every POKéMON that can be caught,\ncaught: {STR_VAR_1} of {STR_VAR_2} so far.");
+static const u8 sText_Cond_DexLimited[] = _("Your challenge limits what you can\ncatch, so this one is waived.\nCaught: {STR_VAR_1} of {STR_VAR_2} so far.");
 static const u8 sText_Cond_Journal[] = _("Every JOHTO, KANTO and HOENN entry\nin this journal found.");
 static const u8 sText_Cond_Red[] = _("RED at the peak of MT. SILVER,\nafter the SINJOH RUINS.");
 static const u8 sText_Cond_Friends[] = _("BRIDGETTE, AIDAN and BROCK beaten\non HARD: {STR_VAR_1} of 3 so far.");
@@ -265,6 +271,8 @@ const u8 *HoennPangeaJournalRowText(u32 row)
     {
         ConvertIntToDecimalStringN(gStringVar1, CountScopeCaught(), STR_CONV_MODE_LEFT_ALIGN, 3);
         ConvertIntToDecimalStringN(gStringVar2, HOENN_DEX_SCOPE_COUNT, STR_CONV_MODE_LEFT_ALIGN, 3);
+        if (HoennCatchLimitedRun())
+            return sText_Cond_DexLimited;
     }
     else if (row == HOENN_PANGEA_COND_FRIENDS)
     {

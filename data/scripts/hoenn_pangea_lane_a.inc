@@ -43,17 +43,42 @@ HoennSeek_EventScript_PangeaSlotEnd:
 @ takes you), your CELEBI comes out, circles you and takes you to THE EDGE
 @ (2.2-06's storyboard). With the five met but no CELEBI with you, the shrine
 @ says it's waiting for one. Otherwise it returns and the shrine's own script runs.
+@ A challenge run that limits catching may never have a CELEBI (src/hoenn_catch_limits.c):
+@ without one in the party, the shrine's own comes out and takes you, once the
+@ GS BALL scene (VAR_AZALEA_TOWN_STATE 9) is over. VAR_0x8009 = 1 says it's that one.
 HoennSeek_EventScript_PangeaShrineCheck::
 	specialvar VAR_RESULT, HoennPangeaUnlockState
 	goto_if_ne VAR_RESULT, HOENN_PANGEA_COND_COUNT, HoennSeek_EventScript_PangeaShrineReturn
+	setvar VAR_0x8009, 0
 	checkspecies SPECIES_CELEBI
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaShrine
+	specialvar VAR_RESULT, HoennCatchLimited
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaShrineOwnCelebi
 	lockall
 	msgbox HoennSeek_Text_PangeaShrineNoCelebi, MSGBOX_DEFAULT
 	releaseall
 	end
 
+HoennSeek_EventScript_PangeaShrineOwnCelebi:
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, HoennSeek_EventScript_PangeaShrineReturn
+	setvar VAR_0x8009, 1
+	goto HoennSeek_EventScript_PangeaShrine
+
 HoennSeek_EventScript_PangeaShrineReturn:
+	return
+
+@ ILEX FOREST's OnTransition. The CELEBI of the GS BALL scene comes back each day until
+@ it's caught (hoenn_respawn.c), on the tile in front of the shrine. A ONE TYPE run
+@ that can't catch it would have it in the way for good, so once PANGEA is open it
+@ makes room for the shrine's own.
+HoennSeek_EventScript_IlexSecondCelebiArm::
+	goto_if_set FLAG_HIDE_ILEX_FOREST_SECOND_CELEBI, HoennSeek_EventScript_PangeaShrineReturn
+	setvar VAR_0x8004, SPECIES_CELEBI
+	specialvar VAR_RESULT, HoennSpeciesOutOfReach
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_PangeaShrineReturn
+	specialvar VAR_RESULT, HoennPangeaUnlockState
+	goto_if_ne VAR_RESULT, HOENN_PANGEA_COND_COUNT, HoennSeek_EventScript_PangeaShrineReturn
+	setflag FLAG_HIDE_ILEX_FOREST_SECOND_CELEBI
 	return
 
 HoennSeek_EventScript_PangeaShrine:
@@ -67,13 +92,21 @@ HoennSeek_EventScript_PangeaShrine:
 
 HoennSeek_EventScript_PangeaShrineAgain:
 	call HoennSeek_EventScript_PangeaCelebiOut
-	msgbox HoennSeek_Text_PangeaGoAgain, MSGBOX_YESNO
+	call_if_eq VAR_0x8009, 0, HoennSeek_EventScript_PangeaAskGoAgain
+	call_if_eq VAR_0x8009, 1, HoennSeek_EventScript_PangeaAskGoAgainShrine
 	goto_if_eq VAR_RESULT, YES, HoennSeek_EventScript_PangeaGo
 	closemessage
 	playse SE_M_PETAL_DANCE
 	call HoennSeek_EventScript_PangeaCelebiAway
 	releaseall
 	end
+
+HoennSeek_EventScript_PangeaAskGoAgain:
+	msgbox HoennSeek_Text_PangeaGoAgain, MSGBOX_YESNO
+	return
+HoennSeek_EventScript_PangeaAskGoAgainShrine:
+	msgbox HoennSeek_Text_PangeaGoAgainShrine, MSGBOX_YESNO
+	return
 
 HoennSeek_EventScript_PangeaCelebiAway:
 	removeobject LOCALID_ILEX_FOREST_CELEBI
@@ -103,14 +136,29 @@ HoennSeek_EventScript_PangeaCelebiPlace:
 	setobjectxyperm LOCALID_ILEX_FOREST_CELEBI, 32, 37
 	setobjectmovementtype LOCALID_ILEX_FOREST_CELEBI, MOVEMENT_TYPE_FACE_DOWN
 	clearflag FLAG_HIDE_CELEBI
-	playse SE_BALL_OPEN
+	call_if_eq VAR_0x8009, 0, HoennSeek_EventScript_PangeaSoundBall
+	call_if_eq VAR_0x8009, 1, HoennSeek_EventScript_PangeaSoundShrine
 	addobject LOCALID_ILEX_FOREST_CELEBI
 	setobjectxy LOCALID_ILEX_FOREST_CELEBI, 32, 37
 	applymovement LOCALID_ILEX_FOREST_CELEBI, HoennSeek_Movement_PangeaCelebiHop
 	waitmovement 0
 	playmoncry SPECIES_CELEBI, CRY_MODE_NORMAL
-	msgbox HoennSeek_Text_PangeaCelebiComesOut, MSGBOX_DEFAULT
+	call_if_eq VAR_0x8009, 0, HoennSeek_EventScript_PangeaSayBall
+	call_if_eq VAR_0x8009, 1, HoennSeek_EventScript_PangeaSayShrine
 	waitmoncry
+	return
+
+HoennSeek_EventScript_PangeaSoundBall:
+	playse SE_BALL_OPEN
+	return
+HoennSeek_EventScript_PangeaSoundShrine:
+	playse SE_M_PETAL_DANCE
+	return
+HoennSeek_EventScript_PangeaSayBall:
+	msgbox HoennSeek_Text_PangeaCelebiComesOut, MSGBOX_DEFAULT
+	return
+HoennSeek_EventScript_PangeaSayShrine:
+	msgbox HoennSeek_Text_PangeaCelebiFromShrine, MSGBOX_DEFAULT
 	return
 
 HoennSeek_EventScript_PangeaGo:
@@ -249,14 +297,26 @@ HoennSeek_EventScript_PangeaKurt::
 	goto AzaleaTown_KurtsHouse_EventScript_Kurt
 
 HoennSeek_EventScript_PangeaKurtOpen:
+	specialvar VAR_RESULT, HoennCatchLimited
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaKurtOpenLimited
 	msgbox HoennSeek_Text_PangeaKurtOpen, MSGBOX_DEFAULT
+	goto AzaleaTown_KurtsHouse_EventScript_Kurt
+
+HoennSeek_EventScript_PangeaKurtOpenLimited:
+	msgbox HoennSeek_Text_PangeaKurtOpenLimited, MSGBOX_DEFAULT
 	goto AzaleaTown_KurtsHouse_EventScript_Kurt
 
 @ ELM's call (HOENN_CALL_PANGEA_ELM): KURT phoned him about the shrine.
 HoennSeek_EventScript_CallPangeaElm:
 	setflag FLAG_HOENN_CALL_PANGEA_ELM
 	setspeaker HoennSeek_Text_NameElm
+	specialvar VAR_RESULT, HoennCatchLimited
+	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_CallPangeaElmLimited
 	pokenavcall HoennSeek_Text_CallPangeaElm
+	goto HoennSeek_EventScript_CallEnd
+
+HoennSeek_EventScript_CallPangeaElmLimited:
+	pokenavcall HoennSeek_Text_CallPangeaElmLimited
 	goto HoennSeek_EventScript_CallEnd
 
 @ Debug menu → Utilities → "H&S Pangea unlock" (src/debug.c).
@@ -279,6 +339,10 @@ HoennSeek_Text_PangeaCelebiComesOut:
 	.string "{PLAYER}'s CELEBI came out of\n"
 	.string "its POKé BALL by itself!$"
 
+HoennSeek_Text_PangeaCelebiFromShrine:
+	.string "A CELEBI came out of the shrine's\n"
+	.string "glow, all by itself!$"
+
 HoennSeek_Text_PangeaFollowerCelebiSound:
 	.string "Biii!$"
 
@@ -298,6 +362,10 @@ HoennSeek_Text_PangeaCelebiLooks:
 HoennSeek_Text_PangeaGoAgain:
 	.string "Your CELEBI wants to take you back\n"
 	.string "to PANGEA. Will you go?$"
+
+HoennSeek_Text_PangeaGoAgainShrine:
+	.string "The shrine's CELEBI wants to take\n"
+	.string "you back to PANGEA. Will you go?$"
 
 HoennSeek_Text_PangeaArriveFirst:
 	.string "The forest is gone. A wide meadow\n"
@@ -349,6 +417,14 @@ HoennSeek_Text_PangeaKurtOpen:
 	.string "That's CELEBI's doing, no doubt.\n"
 	.string "Take your own CELEBI along. Go!$"
 
+HoennSeek_Text_PangeaKurtOpenLimited:
+	.string "KURT: {PLAYER}! The shrine in ILEX\n"
+	.string "FOREST is glowing! I saw it myself.\p"
+	.string "That's CELEBI's doing, no doubt.\n"
+	.string "If you have one, take it along.\p"
+	.string "If not, go anyway. I'd swear there\n"
+	.string "was one in that light, waiting.$"
+
 HoennSeek_Text_CallPangeaElm:
 	.string "Hello, {PLAYER}? It's PROF. ELM!\p"
 	.string "KURT just called me from AZALEA.\n"
@@ -361,6 +437,20 @@ HoennSeek_Text_CallPangeaElm:
 	.string "Go and see the shrine, {PLAYER}!\p"
 	.string "Oh, and take the CELEBI you caught.\n"
 	.string "I bet it knows what's going on.$"
+
+HoennSeek_Text_CallPangeaElmLimited:
+	.string "Hello, {PLAYER}? It's PROF. ELM!\p"
+	.string "KURT just called me from AZALEA.\n"
+	.string "He says the shrine in ILEX FOREST\l"
+	.string "started glowing this morning!\p"
+	.string "He thinks CELEBI is calling for\n"
+	.string "someone. And look at you: every\l"
+	.string "league, RED, and all of it on a\l"
+	.string "challenge few would dare to try!\p"
+	.string "If anyone's being called, it's you.\n"
+	.string "Go and see the shrine, {PLAYER}!\p"
+	.string "KURT says he saw a CELEBI in the\n"
+	.string "light. So go, even without one.$"
 
 HoennDebug_Text_PangeaUnlock:
 	.string "Every PANGEA unlock condition now\n"
