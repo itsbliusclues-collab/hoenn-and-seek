@@ -135,7 +135,7 @@ Aidan sent the "Gen 4-5 Trainers Gen3 OW" pack and left the choice of who gets w
 | KENJI, SHIN (K17's middle brothers) | CAMPERs in JOLTEON's yellow and FLAREON's orange |
 | HOLLIS (CHERRYGROVE's guide gent) | gold jacket, white hair on the map too |
 | PERCY (GOLDENROD's coached POKéFAN) | plum PIKACHU shirt and jeans, on the map and in battle |
-| KOJI, AYA, HANZO, SHIZUKA, RYUJI (JANINE's students, K6) | each gi has the color of their disguise: statue, pond, box, tree, boulder. Battle pictures only |
+| KOJI, AYA, HANZO, SHIZUKA, RYUJI (JANINE's students, K6) | each gi has the color of their disguise: statue, pond, box, tree, boulder. Battle pictures only. AYA (ponytail) and SHIZUKA (bob, blossom) are girls: heads drawn over the NINJA BOY's (`HEADS` in the script), class NINJA GIRL. Eyes follow the game's own girls (Aidan): two rows tall, white outside, dark inside, no lash bar; brows touch the eyes and dip toward the nose, or they look surprised; mouth like KAREN's |
 | ANAMARIA | chestnut hair pinned up with a pencil, teal dress, white apron with a gold label. Walking sprite only, with a name card |
 
 - **SHIN shares KENJI's walking palette**: with it, CELADON MANSION 2F shows exactly the nine palettes a screen has.

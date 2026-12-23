@@ -737,6 +737,8 @@ enum TrainerClassID
     TRAINER_CLASS_ATHLETE,
     // Hoenn & Seek (Dec 21): PALMER, SINNOH's TOWER TYCOON (the Sinnoh visitors' BARRY arc)
     TRAINER_CLASS_TOWER_TYCOON,
+    // Hoenn & Seek (Dec 23): AYA and SHIZUKA, two of JANINE's hidden students (K6)
+    TRAINER_CLASS_NINJA_GIRL,
 
     TRAINER_CLASS_COUNT,
 };
