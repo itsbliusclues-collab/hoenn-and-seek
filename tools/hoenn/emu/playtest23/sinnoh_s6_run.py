@@ -4,7 +4,8 @@ The RUINS OF ALPH lab on weekday mornings and days (talk only: first, again, and
 after WALLACE the line about SKY PILLAR); not there on weekends. SKY PILLAR on
 weekend mornings/days after WALLACE: her wait line until you hold all three
 titles, then the battle and the SHINY STONE. SINJOH's lab object only with
-VAR_SINJOH_STORYLINE 7 once she's met. Screenshots + log in ~/emu/sinnoh_s6/."""
+VAR_SINJOH_STORYLINE 7 once she's met. After RED (Dec 23) the same six come with
+EVs and natures, at the same levels. Screenshots + log in ~/emu/sinnoh_s6/."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
@@ -21,7 +22,8 @@ SINJOH = "SinjohRuins_House1_hns"
 NAMES = ["FLAG_SYS_GAME_CLEAR", "FLAG_HAS_MATCH_CALL", "FLAG_IS_KANTO_CHAMPION", "FLAG_HOENN_STAMP_WALLACE",
          "FLAG_HOENN_HIDE_VISITOR_CYNTHIA", "FLAG_HOENN_MET_VISITOR_CYNTHIA", "FLAG_HOENN_BEAT_VISITOR_CYNTHIA",
          "FLAG_HOENN_HIDE_VISITOR_CYNTHIA_PILLAR", "FLAG_HOENN_HIDE_VISITOR_CYNTHIA_SINJOH",
-         "FLAG_HOENN_VISITOR_CYNTHIA_PILLAR_MET", "VAR_SINJOH_STORYLINE"]
+         "FLAG_HOENN_VISITOR_CYNTHIA_PILLAR_MET", "VAR_SINJOH_STORYLINE",
+         "TRAINER_FLAGS_START+TRAINER_RED_HNS"]
 C = resolve(*NAMES)
 ITEMS = item_ids("ITEM_SHINY_STONE")
 FAIL = []
@@ -139,6 +141,30 @@ r, t = battle_then_settle(st, face, "pillar_battle")
 check("SKY PILLAR: CYNTHIA beaten", E.getflag(r, C["FLAG_HOENN_BEAT_VISITOR_CYNTHIA"]))
 check("SKY PILLAR: SHINY STONE", E.has_item(r, ITEMS["ITEM_SHINY_STONE"]))
 E.run([f"loadstate {r}", f"shot {OUT}/pillar_after.png"])
+
+# After RED: the same team and levels, but stronger (EVs and natures)
+def foe_team(state, face, name):
+    """Start her battle: (level, max HP, Attack, Defense, Speed, Sp. Atk, Sp. Def) of each of her six."""
+    out = f"{OUT}/{name}.ss"
+    E.talk(state, out, face=face, presses=6, wait=100)
+    E.run([f"loadstate {out}", "wait 900", f"savestate {out}", f"shot {OUT}/{name}.png"])
+    ep = E.s("gEnemyParty")
+    team = []
+    for i in range(6):
+        w = E.read_words(out, ep + 100 * i + 84, 4)
+        half = [x for v in w for x in (v & 0xFFFF, v >> 16)]
+        team.append((half[0] & 0xFF, *half[2:8]))
+    return team
+
+
+before = foe_team(st, face, "team_before_red")
+red = E.poke(st, f"{OUT}/red.ss", flags_on=[C["TRAINER_FLAGS_START+TRAINER_RED_HNS"]])
+after = foe_team(red, face, "team_after_red")
+print("     before RED", before, "\n     after RED ", after)
+check("before RED: Lv 86-90", [m[0] for m in before] == [86, 86, 87, 87, 88, 90])
+check("after RED: the same levels", [m[0] for m in after] == [m[0] for m in before])
+check("after RED: all six are stronger", all(sum(a[1:]) > sum(b[1:]) + 50 for a, b in zip(after, before)))
+check("after RED: GARCHOMP hits harder", after[5][2] > before[5][2] + 60)
 
 # SINJOH: her object only at storyline 7 once met
 g, n = map_of(SINJOH)

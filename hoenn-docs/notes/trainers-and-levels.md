@@ -24,7 +24,7 @@ Read this before you add a trainer, change a team or its levels, or touch gyms, 
 | The friends (BRIDGETTE, AIDAN, BROCK) | `HOENN_LADDER_TOP_90`; HARD mode is all Lv 100 |
 | Partners in tag battles | `HoennScalePartnerMonLevel` (`src/hoenn_stories.c`) |
 
-**A new story trainer** goes in `sStoryTrainers` (`src/hoenn_stories.c`), a Hoenn one in `src/hoenn_stories_hoenn.c`. **To swap a trainer's whole team by progress**, use `HoennTrainerOverride` (`src/hoenn_silver.c`, hooked into `GetTrainerStructFromId`).
+**A new story trainer** goes in `sStoryTrainers` (`src/hoenn_stories.c`), a Hoenn one in `src/hoenn_stories_hoenn.c`. **To swap a trainer's whole team by progress**, use `HoennTrainerOverride` (`src/hoenn_silver.c`, hooked into `GetTrainerStructFromId`); SILVER and CYNTHIA do.
 
 ## Trainer curation (1.0 part 14)
 

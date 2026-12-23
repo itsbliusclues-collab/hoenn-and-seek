@@ -91,6 +91,8 @@ const struct Trainer *HoennTrainerOverride(u16 trainerId, const struct Trainer *
 {
     u32 i, tier;
 
+    if (trainerId == TRAINER_LYDIA_4) // CYNTHIA's stronger team after RED (src/hoenn_visitors.c)
+        return HoennCynthiaOverride(trainer);
     for (i = 0; i < HOENN_SILVER_TEAMS; i++)
     {
         if (trainerId != sSilverIndigo[i])

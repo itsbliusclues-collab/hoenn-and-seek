@@ -1804,3 +1804,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] GREEN on the cape: say NO to her tag battle. The two grunts leave by the stairs and come back up them next time.
 - [ ] Friends' lines after your events no longer end on "That was you, right?". Do the calls from BRENDAN, MAY, ETHAN and LYRA still sound like them?
 - [ ] SILVER reading GIOVANNI's letter: no name card on the letter itself, `???` or his name on his own lines.
+
+## CYNTHIA after RED (Dec 23)
+- [ ] Beat RED on MT. SILVER, then battle CYNTHIA at SKY PILLAR on a weekend: a real fight at Lv 90, harder than RED but not as hard as the friends?

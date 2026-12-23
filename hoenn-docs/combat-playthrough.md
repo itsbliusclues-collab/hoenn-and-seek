@@ -162,6 +162,18 @@ An empty cell wasn't fought.
 | VOLKNER | 85 | 82–85 | 13/15 | 6/6 | 3.3 of 6 |
 | CYNTHIA | 90 | 86–90 | 15/15 | 5/6 | 2.5 of 6 |
 
+## CYNTHIA (Dec 23)
+
+Brock asked if she's hard enough. 30 battles each, knowing her team:
+
+| Her team | Our level 85 | Our level 90 |
+|---|---|---|
+| As built: no EVs or natures | 19 of 30 | 28 of 30 |
+| **EVs 252 / 128 and natures, like RED's** | 6 of 30 | **12 of 30** |
+| EVs 252 / 252 and natures | 3 of 30 | 10 of 30 |
+
+She can be met right after WALLACE (about Lv 85), where the first team is fair, but her levels never rise, so it was too easy by Lv 90. Now she keeps the first team until you've beaten RED, then uses the second row's. RED himself is at 16 of 30.
+
 ## Not covered
 
 - Gym leaders' rematches after WALLACE.
