@@ -8,8 +8,8 @@ hair and beard that are more gray than white.
 Why not only a new palette: in both pictures the hair shares its whites and grays
 with something that must not change with it (the battle picture's jacket, eyes and
 POKé BALL; the overworld's shine on his bald head). So pixels move to other
-palette indices by body part first, and then the palette changes. No pixel is
-added or taken away: his outline is EXPERT M's.
+palette indices by body part first, and then the palette changes. The battle picture's
+outline is EXPERT M's; the overworld sprite also gets hair drawn on (HAIR_*).
 
 Usage: draw_blaise_sprites.py [--mock out.png]   (--mock: before/after picture only)
 """
@@ -88,8 +88,67 @@ def draw_front():
     return redraw(FRONT, index_of, FRONT_COLORS)
 
 
+# EXPERT M is bald on the map but not in battle, so BLAISE's hair is drawn here
+# (Dec 22, Aidan): swept back from the forehead and down to the collar, like the
+# battle picture. One picture per direction, laid over the head: "." keeps what's
+# there, "_" is see-through, anything else is a palette index in hex
+# (a outline, c mid gray, b light gray, e shine, 1-4 skin).
+HAIR_TOP = 11    # the row the first line lands on in a standing frame
+HAIR_DOWN = """
+.....aaaaaa.....
+...aabbbbbbaa...
+..acbbeebbbbca..
+..acbb1111bbca..
+..acb211112bca..
+..acc211112cca..
+..ac2......2ca..
+..ac2......2ca..
+.4cc........cc4.
+.4ac........ca4.
+..aa........aa..
+"""
+HAIR_UP = """
+.....aaaaaa.....
+...aabbbbbbaa...
+..acbbeebbbbca..
+..acbbbbbbbbca..
+..acbbbbbbbbca..
+..acbbbbbbbbca..
+..acbbcbbcbbca..
+..accbcbbcbcca..
+._accbccccbcca_.
+.__accbccbcca__.
+....aaccccaa....
+......aaaa......
+"""
+HAIR_LEFT = """
+....aaaaaa......
+..aabbbbbbaa....
+.acbbeebbbbca...
+.ab11bbbbbbbca..
+.421111bbbbbca..
+.42111112bbbca..
+.......2cbbbca..
+.........bbcba..
+.........bcbca..
+.........ccbca..
+.........accba..
+..........aaa...
+"""
+# which picture each of the nine frames wears; the walking frames sit 1 pixel lower
+FRAME_HAIR = [HAIR_DOWN, HAIR_UP, HAIR_LEFT] + [HAIR_DOWN] * 2 + [HAIR_UP] * 2 + [HAIR_LEFT] * 2
+
+
 def draw_walk():
-    return redraw(WALK, lambda x, y, i: walk_part(y).get(i, i), WALK_COLORS)
+    sheet = redraw(WALK, lambda x, y, i: walk_part(y).get(i, i), WALK_COLORS)
+    for frame, hair in enumerate(FRAME_HAIR):
+        top = HAIR_TOP + (1 if frame >= 3 else 0)
+        for y, line in enumerate(hair.split()):
+            assert len(line) == 16, (frame, y)
+            for x, c in enumerate(line):
+                if c != ".":
+                    sheet.putpixel((frame * 16 + x, top + y), 0 if c == "_" else int(c, 16))
+    return sheet
 
 
 def stacked(sheet):
