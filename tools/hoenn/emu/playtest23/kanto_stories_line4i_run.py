@@ -81,7 +81,8 @@ t = talk_to(E, cur, "Route15_hns", "Weekend_JANINE", f"{OUT}/j2.ss", presses=8, 
 show("JANINE, all five", t)
 check("TM107", E.has_item(f"{OUT}/j2.ss", ITEM_TM107) and E.getflag(f"{OUT}/j2.ss", C["FLAG_HOENN_NINJA_DONE"]))
 t = talk_to(E, f"{OUT}/j2.ss", "Route15_hns", "Weekend_JANINE", f"{OUT}/j3.ss", presses=3)
-check("then her usual line", any("disguise needs work" in x for x in t))
+# Since K7 she points to her father's study next (KOGA's study, line 5e).
+check("then her father's study", any("study" in x for x in t))
 # A new week: everyone back in hiding.
 wk = E.poke(f"{OUT}/j3.ss", f"{OUT}/w0.ss", flags_off=[C["FLAG_HOENN_WEEKLY_NINJA_RESET"], C["FLAG_HOENN_WEEKLY_NINJA_PRIZE"]])
 check("back next week", not hidden(wk, 1) and not hidden(wk, 4))
