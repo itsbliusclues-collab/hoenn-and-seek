@@ -132,7 +132,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | NewBarkTown_Lab_hns | 11 | 9 | 128 | (3, 2), (3, 2) |
 | SaffronCity_hns | 11 | 9 | 540 | (24, 31), (24, 31) |
 | AzaleaTown_hns | 10 | 9 | 528 | (17, 17), (17, 17) |
-| CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
+| CeladonCity_Apartments_2F_hns | 10 | 9 | 624 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | PalletTown_Lab_hns | 10 | 9 | 136 | (8, 10), (8, 10) |
 | RustboroCity | 10 | 9 | 608 | (10, 20), (10, 20) |

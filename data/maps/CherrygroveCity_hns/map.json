@@ -27,7 +27,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_GUIDE_GENT",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_HOLLIS",
       "x": 57,
       "y": 8,
       "elevation": 0,

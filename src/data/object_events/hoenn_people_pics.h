@@ -88,3 +88,13 @@ const u32 gObjectEventPic_SinnohZoey[] = INCBIN_U32("graphics/hoenn/sinnoh/zoey_
 const u16 gObjectEventPal_SinnohZoey[] = INCBIN_U16("graphics/hoenn/sinnoh/zoey_overworld.gbapal");
 const u32 gObjectEventPic_SinnohReggie[] = INCBIN_U32("graphics/hoenn/sinnoh/reggie_overworld.4bpp");
 const u16 gObjectEventPal_SinnohReggie[] = INCBIN_U16("graphics/hoenn/sinnoh/reggie_overworld.gbapal");
+// KENJI, SHIN, HOLLIS, PERCY and ANAMARIA (tools/hoenn/draw_last_recolors.py); SHIN's palette is KENJI's
+const u32 gObjectEventPic_Kenji[] = INCBIN_U32("graphics/hoenn/people/kenji_overworld.4bpp");
+const u16 gObjectEventPal_Kenji[] = INCBIN_U16("graphics/hoenn/people/kenji_overworld.gbapal");
+const u32 gObjectEventPic_Shin[] = INCBIN_U32("graphics/hoenn/people/shin_overworld.4bpp");
+const u32 gObjectEventPic_Hollis[] = INCBIN_U32("graphics/hoenn/people/hollis_overworld.4bpp");
+const u16 gObjectEventPal_Hollis[] = INCBIN_U16("graphics/hoenn/people/hollis_overworld.gbapal");
+const u32 gObjectEventPic_Percy[] = INCBIN_U32("graphics/hoenn/people/percy_overworld.4bpp");
+const u16 gObjectEventPal_Percy[] = INCBIN_U16("graphics/hoenn/people/percy_overworld.gbapal");
+const u32 gObjectEventPic_Anamaria[] = INCBIN_U32("graphics/hoenn/people/anamaria_overworld.4bpp");
+const u16 gObjectEventPal_Anamaria[] = INCBIN_U16("graphics/hoenn/people/anamaria_overworld.gbapal");

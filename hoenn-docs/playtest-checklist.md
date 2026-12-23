@@ -1794,6 +1794,11 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Do the new looks suit HIROSHI, GUS, VANCE (now RUIN MANIAC VANCE), HAMISH, DREW and ELLE, REID and TESSA, KOJI and MIKA, MIA and PIA, and LILYCOVE MUSEUM's painter?
 - [ ] HAMISH in navy, DREW and ELLE in rust orange and KOJI in a black gi: easy to tell from the regular trainers around them, by day and at night?
 
+## The last recolors (Dec 23)
+- [ ] ANAMARIA (CHERRYGROVE House 3): do the pinned-up hair with a pencil, teal dress and labeled apron suit her?
+- [ ] KENJI and SHIN (ROUTE 7, CELADON MANSION 2F), HOLLIS (the guide gent, from the start of the game) and PERCY (GOLDENROD House 3): do they match their battle pictures?
+- [ ] JANINE's five students: does each gi give away the right disguise?
+
 ## Event review (Dec 22; `event-review.md`)
 - [ ] ROUTE 45 at night: URSARING climbs the cliff until it's off screen, then you follow. By day it's a short hop. Does the wait feel right at normal speed?
 - [ ] GREEN on the cape: say NO to her tag battle. The two grunts leave by the stairs and come back up them next time.

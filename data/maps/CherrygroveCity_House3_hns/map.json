@@ -16,7 +16,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_HOENN_ANAMARIA",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_ANAMARIA",
       "x": 2,
       "y": 4,
       "elevation": 0,

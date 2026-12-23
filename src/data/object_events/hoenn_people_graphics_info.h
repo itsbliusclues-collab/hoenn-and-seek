@@ -537,3 +537,70 @@ static const struct SpriteFrameImage sPicTable_SinnohReggie[] = {
     overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 8),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohReggie = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_REGGIE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohReggie, gDummySpriteAffineAnimTable};
+
+// KENJI, SHIN, HOLLIS, PERCY and ANAMARIA (tools/hoenn/draw_last_recolors.py). SHIN shares KENJI's
+// palette: their home, CELADON MANSION 2F, has no room for a tenth.
+static const struct SpriteFrameImage sPicTable_Kenji[] = {
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Kenji, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kenji = {TAG_NONE, OBJ_EVENT_PAL_TAG_KENJI, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Kenji, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Shin[] = {
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Shin, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Shin = {TAG_NONE, OBJ_EVENT_PAL_TAG_KENJI, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Shin, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Hollis[] = {
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Hollis, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hollis = {TAG_NONE, OBJ_EVENT_PAL_TAG_HOLLIS, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Hollis, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Percy[] = {
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Percy, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Percy = {TAG_NONE, OBJ_EVENT_PAL_TAG_PERCY, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Percy, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Anamaria[] = {
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Anamaria, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Anamaria = {TAG_NONE, OBJ_EVENT_PAL_TAG_ANAMARIA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Anamaria, gDummySpriteAffineAnimTable};

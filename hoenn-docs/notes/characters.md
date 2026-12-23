@@ -101,7 +101,7 @@ Class `TRAINER_CLASS_HYPE_BEAST`, pic/object `*_HYPE_BEAST_BRIDGETTE`, at Lilyco
   2. `tools/hoenn/draw_friend_overworlds.py hoenn-docs/2.1-mockups/friends [--mock]` draws the overworld sheets in the pic's colours, as repaints of HnS's COOLTRAINER M (BROCK), LASS (BRIDGETTE) and ENGINEER (AIDAN). `--mock` writes a before/after sheet.
   3. `tools/hoenn/install_friend_sprites.py` copies both into `graphics/hoenn/friends/` (overworld frames restacked 16×320). Rebuild.
 - **IDs:** trainer pics `TRAINER_PIC_FRONT_HYPE_BEAST_BRIDGETTE/SKYDIVER_AIDAN/ATHLETE_BROCK` (`Pic: Hype Beast Bridgette` etc. in `trainer_parties.party`); objects `OBJ_EVENT_GFX_*` 548–550, palette tags 0x119D–0x119F, defined in `src/data/object_events/hoenn_friend_pics.h` and `hoenn_friend_graphics_info.h`. Each friend takes a palette slot of its own on screen.
-- **The game's own object graphics so far:** 548–550 the friends, 551 CLAUDE, 552 RYAN, 553 DAN, 554 OFFICER JENNY, 555 the Squirtle Squad's leader, 556 ROBIN, 557 DAMIAN, 558 GORDON, 559 NELL, 560 KESSLER, 561 LESTER, 562 FARREN, 563 DUKE, 564 BLAISE, 565–576 the trainer pack's people (`NUM_OBJ_EVENT_GFX` 577, palette tags 0x119D–0x11B6). A new one goes after them and moves `OBJ_EVENT_GFX_VAR_*`, which only matters to saves with copied object templates. Trainer pics have a limit too: `TRAINER_PIC_COUNT` is 249, and `enum TrainerPicID` is one byte, so about 6 more fit.
+- **The game's own object graphics so far:** 548–550 the friends, 551 CLAUDE, 552 RYAN, 553 DAN, 554 OFFICER JENNY, 555 the Squirtle Squad's leader, 556 ROBIN, 557 DAMIAN, 558 GORDON, 559 NELL, 560 KESSLER, 561 LESTER, 562 FARREN, 563 DUKE, 564 BLAISE, 565–576 the trainer pack's people, 577–600 the SINNOH visitors, 601–605 the last recolors (`NUM_OBJ_EVENT_GFX` 606, palette tags 0x119D–0x11D2). A new one goes after them and moves `OBJ_EVENT_GFX_VAR_*`, which only matters to saves with copied object templates. Trainer pic IDs are two bytes wide since the SINNOH visitors, so they have room.
 - `tools/hoenn/draw_friend_mockups.py` drew the first placeholder repaints (2.1-01).
 
 ## Sprites from the trainer pack (Dec 23, Aidan)
@@ -125,6 +125,23 @@ Aidan sent the "Gen 4-5 Trainers Gen3 OW" pack and left the choice of who gets w
 - **Partners share a walking palette** (`SHARED` in the tool: ELLE has DREW's, TESSA REID's, MIKA KOJI's), or ROUTE 22 and the FIGHTING DOJO go over the nine palettes a screen has. `check_screens.py` and `ow_sheets.py` read `hoenn_people_graphics_info.h` for this, so write its structs out in full, not with a macro.
 - **No automatic name card** for them (`sNamedSprites`): "The thief dropped a sack…" would get GUS's.
 - **Left alone:** MAUVILLE's visiting bard calls himself "an old bard", so the young Rocker doesn't fit.
+
+## The last recolors (Dec 23, Aidan)
+
+`tools/hoenn/draw_last_recolors.py` draws all of them from the game's own sprites; its tables hold the colors, so change those and run it again.
+
+| Character | Look |
+|---|---|
+| KENJI, SHIN (K17's middle brothers) | CAMPERs in JOLTEON's yellow and FLAREON's orange |
+| HOLLIS (CHERRYGROVE's guide gent) | gold jacket, white hair on the map too |
+| PERCY (GOLDENROD's coached POKéFAN) | plum PIKACHU shirt and jeans, on the map and in battle |
+| KOJI, AYA, HANZO, SHIZUKA, RYUJI (JANINE's students, K6) | each gi has the color of their disguise: statue, pond, box, tree, boulder. Battle pictures only |
+| ANAMARIA | chestnut hair pinned up with a pencil, teal dress, white apron with a gold label. Walking sprite only, with a name card |
+
+- **SHIN shares KENJI's walking palette**: with it, CELADON MANSION 2F shows exactly the nine palettes a screen has.
+- **HOLLIS is the guide gent**, so he has this look from your first visit to CHERRYGROVE, in town and in House 2. His name comes out later, so no automatic name card for him.
+- **`Pic: Ninja Koji`**, not `Koji`: that one is the FIGHTING DOJO's KOJI (K30).
+- **Test:** `tools/hoenn/emu/playtest23/last_recolors_run.py`.
 
 ## ANAMARIA, the organizer (2.1-32)
 
