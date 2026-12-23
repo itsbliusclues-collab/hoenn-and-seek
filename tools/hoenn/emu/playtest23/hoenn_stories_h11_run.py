@@ -168,6 +168,11 @@ def forgery():
     E.run([f"loadstate {g}", "press UP 3", "wait 10", "press A 4", "wait 90", "press A 4", "wait 150",
            f"shot {OUT}/forger_in.png", "press A 4", "wait 60", "press A 4", "wait 60", "press A 4", "wait 60",
            f"savestate {OUT}/f3a.ss"])
+    # LESTER's own sprites: walking up to the counter, then his pic as the battle opens.
+    E.run([f"loadstate {g}", "press UP 3", "wait 10", "press A 4", "wait 90", "press A 4"]
+          + [c for i in range(12) for c in ("wait 8", f"shot {OUT}/lester_walk{i:02d}.png")])
+    E.run([f"loadstate {OUT}/f3a.ss"]
+          + [c for i in range(30) for c in (("press A 4",) if i < 8 else ()) + ("wait 40", f"shot {OUT}/lester_intro{i:02d}.png")])
     st = battle(f"{OUT}/f3a.ss", "f4")
     for i in range(6):
         E.run([f"loadstate {st}", "press A 4", "wait 90", f"savestate {OUT}/f5_{i}.ss"])
