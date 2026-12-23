@@ -1807,3 +1807,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 
 ## Hoenn's night lights (Dec 23; `notes/time-and-weather.md`)
 - [ ] Stand in RUSTBORO or MAUVILLE from evening into night: do the windows and lamps come up as smoothly as GOLDENROD's?
+
+## CYNTHIA after RED (Dec 23)
+- [ ] Beat RED on MT. SILVER, then battle CYNTHIA at SKY PILLAR on a weekend: a real fight at Lv 90, harder than RED but not as hard as the friends?

@@ -49,11 +49,18 @@
 #include "battle_setup.h"
 #include "data.h"
 #include "item.h"
+#include "battle_transition.h"
+#include "trainer_pools.h"
+#include "constants/abilities.h"
 #include "constants/battle.h"
+#include "constants/battle_ai.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/moves.h"
 #include "constants/opponents.h"
+#include "constants/pokeball.h"
 #include "constants/rtc.h"
+#include "constants/trainers.h"
 #include "constants/hoenn_events.h"
 #include "constants/hoenn_events_2_3.h"
 #include "constants/hoenn_phone.h"
@@ -326,6 +333,23 @@ static bool32 OnSkyPillar(void)
 static bool32 HasAllTitles(void)
 {
     return FlagGet(JOHTO_TITLE) && FlagGet(KANTO_TITLE) && FlagGet(HOENN_TITLE);
+}
+
+// CYNTHIA's second team: the same six Pokémon with EVs and natures, once you've
+// beaten RED on MT. SILVER. The first team is fair right after WALLACE (Lv 85)
+// but too easy at Lv 90 (hoenn-docs/combat-playthrough.md).
+enum { HOENN_CYNTHIA_AFTER_RED, HOENN_CYNTHIA_TEAM_COUNT };
+static const struct Trainer sCynthiaTeams[DIFFICULTY_COUNT][HOENN_CYNTHIA_TEAM_COUNT] =
+{
+#include "data/hoenn_cynthia.h"
+};
+
+// From HoennTrainerOverride (src/hoenn_silver.c): the team TRAINER_LYDIA_4 fights with.
+const struct Trainer *HoennCynthiaOverride(const struct Trainer *trainer)
+{
+    if (HasTrainerBeenFought(TRAINER_RED_HNS))
+        return &sCynthiaTeams[DIFFICULTY_NORMAL][HOENN_CYNTHIA_AFTER_RED];
+    return trainer;
 }
 
 // CYNTHIA's other two places. SKY PILLAR on weekend mornings and days, once

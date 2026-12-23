@@ -313,6 +313,7 @@ u16 HoennGreenDueCall(void);  // src/hoenn_green.c: BRENDAN's call once she's ho
 void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
 u16 HoennSinnohDueCall(void); // src/hoenn_visitors.c: ETHAN or LYRA about the SINNOH visitors (end of the call chain)
 bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
+const struct Trainer *HoennCynthiaOverride(const struct Trainer *trainer);
 void HoennUpdateBarry(void); // src/hoenn_barry.c (BARRY's region battles)
 bool32 HoennIsBarryTrainer(const struct Trainer *trainer);
 void HoennUpdateRowan(void); // src/hoenn_rowan.c (PROF. ROWAN, LUCAS and DAWN)

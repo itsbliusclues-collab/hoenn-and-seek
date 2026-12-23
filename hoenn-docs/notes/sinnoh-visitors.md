@@ -62,6 +62,7 @@ In `src/hoenn_visitors.c`.
 - **The duo:** VOLKNER only battles once FLINT is beaten. Once both are, FLINT stands beside him (31,6) and the challenge is a tag battle with two trainer slots of its own (`TRAINER_LYDIA_2/3`, 3 Pokémon each). It counts as both visitors' battle that week; the first win gives an ELECTIRIZER and a MAGMARIZER.
 - **VOLKNER keeps out of the generator room while H39's ELECTRIKE pack is in it.** It's behind NEW MAUVILLE's barrier puzzle, so `check_reach.py` lists its three objects.
 - **Weekend spots**, once you've met them: VOLKNER in the POWER PLANT's back room, FANTINA in VIRIDIAN's CONTEST LOBBY. Each is a second object with its own hide flag (`UpdateWeekendSpots`).
+- **CYNTHIA has two teams** (Dec 23, Brock). Once RED is beaten (`TRAINER_RED_HNS`), `HoennCynthiaOverride` swaps in `src/data/hoenn_cynthia.party`: the same six at the same levels, with EVs (252 / 128) and natures. Her trainer ID stays the same, so nothing in the save changes. **Change both parties together.** Why: see "CYNTHIA" in `combat-playthrough.md`.
 - **CYNTHIA joins STEVEN's SINJOH scene** for the last plate with one line, if you've met her. HnS gave her part there to STEVEN, and he still leads it.
 - **Tests:** `sinnoh_s5_run.py`, `sinnoh_s6_run.py`. A foe that faints from its own recoil while the test keeps writing its HP hangs the battle: write it once.
 
