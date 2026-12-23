@@ -438,7 +438,7 @@ HoennSeek_Text_ArchieChallenge:
 	.string "champ? The sea's always ready.$"
 
 HoennSeek_Text_ArchieRematchAfter:
-	.string "ARCHIE: Fwahahaha! Johto grows\n"
+	.string "ARCHIE: Fwahahaha! JOHTO grows\n"
 	.string "them tough!$"
 
 @ ---------------------------------------------------------------- text: Magma
@@ -595,11 +595,11 @@ HoennSeek_Text_SummitAfter:
 	.string "We'll be here.$"
 
 HoennSeek_Text_SummitRematch:
-	.string "MAXIE: Back for another test?\n"
+	.string "MAXIE: Back for another test?\p"
 	.string "ARCHIE: We're always ready!$"
 
 HoennSeek_Text_SummitRematchAfter:
-	.string "ARCHIE: Same result! Fwahahaha!\n"
+	.string "ARCHIE: Same result! Fwahahaha!\p"
 	.string "MAXIE: …Remarkable.$"
 
 @ ---------------------------------------------------------------- text: Brendan & May
@@ -621,7 +621,7 @@ HoennSeek_Text_RivalsReady:
 	.string "Battle BRENDAN and MAY together?$"
 
 HoennSeek_Text_RivalsGo:
-	.string "BRENDAN: Here we go!\n"
+	.string "BRENDAN: Here we go!\p"
 	.string "MAY: Don't hold back!$"
 
 HoennSeek_Text_BrendanDefeat:
@@ -675,5 +675,5 @@ HoennSeek_Text_MayHome:
 	.string "BRENDAN over!$"
 
 HoennSeek_Text_RivalsRematchAfter:
-	.string "MAY: We'll beat you one day!\n"
+	.string "MAY: We'll beat you one day!\p"
 	.string "BRENDAN: …Maybe.$"

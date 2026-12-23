@@ -301,7 +301,7 @@ HoennSeek_Text_TateAndLizaGate:
 	.string "TATE: We foresee you carrying a\n"
 	.string "METEORITE from FALLARBOR…\p"
 	.string "LIZA: …to our SPACE CENTER.\p"
-	.string "TATE: Once it's there…\n"
+	.string "TATE: Once it's there…\p"
 	.string "LIZA: …we'll battle!$"
 
 HoennSeek_Text_CozmoAsk:

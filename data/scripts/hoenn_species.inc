@@ -389,9 +389,16 @@ HoennSeek_EventScript_ParkDuel::
 	applymovement LOCALID_HOENN_PARK_SCYTHER_2, HoennSeek_Movement_JumpUpInPlace
 	waitmovement 0
 	waitmoncry
-	applymovement LOCALID_HOENN_PARK_SCYTHER_1, HoennSeek_Movement_ScytherFleeLeft
-	applymovement LOCALID_HOENN_PARK_SCYTHER_2, HoennSeek_Movement_ScytherFleeRight
-	waitmovement 0
+	@ Trees all around the clearing, so they fly. Their hide flags are the map's
+	@ FLAG_TEMP_1A and _1B, or they'd be back as soon as the camera pans home.
+	setvar VAR_0x8004, LOCALID_HOENN_PARK_SCYTHER_1
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveStart
+	setvar VAR_0x8004, LOCALID_HOENN_PARK_SCYTHER_2
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveStart
+	waitmovement LOCALID_HOENN_PARK_SCYTHER_1
+	waitmovement LOCALID_HOENN_PARK_SCYTHER_2
 	removeobject LOCALID_HOENN_PARK_SCYTHER_1
 	removeobject LOCALID_HOENN_PARK_SCYTHER_2
 	msgbox HoennSeek_Text_ParkScizor, MSGBOX_DEFAULT
@@ -407,9 +414,10 @@ HoennSeek_EventScript_ParkDuel::
 	giveitem ITEM_QUICK_CLAW
 	call_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ParkGotClaw
 HoennSeek_EventScript_ParkScizorLeaves:
-	applymovement LOCALID_HOENN_PARK_SCIZOR, HoennSeek_Movement_ScizorLeaves
-	waitmovement 0
-	removeobject LOCALID_HOENN_PARK_SCIZOR
+	closemessage
+	setvar VAR_0x8004, LOCALID_HOENN_PARK_SCIZOR
+	setvar VAR_0x8005, HOENN_LEAVE_FLY
+	call HoennSeek_EventScript_LeaveOffScreen
 	call HoennSeek_EventScript_StarterPanBack
 	releaseall
 	end
@@ -584,24 +592,6 @@ HoennSeek_Movement_ScizorStrike:
 	walk_in_place_faster_down
 	step_end
 
-HoennSeek_Movement_ScytherFleeLeft:
-	walk_fast_left
-	walk_fast_left
-	walk_fast_left
-	step_end
-
-HoennSeek_Movement_ScytherFleeRight:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	step_end
-
-HoennSeek_Movement_ScizorLeaves:
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
 @ ==========================================================================
 @ Texts
 @ ==========================================================================
@@ -690,7 +680,7 @@ HoennSeek_Text_RaltsTalk:
 
 HoennSeek_Text_KiyoSpar:
 	.string "KIYO: Hwaaah!\p"
-	.string "The KARATE KING is sparring with a\n"
+	.string "{NARRATION}The KARATE KING is sparring with a\n"
 	.string "wild MACHAMP!$"
 
 HoennSeek_Text_KiyoClash:
@@ -778,8 +768,8 @@ HoennSeek_Text_CallScizor:
 	.string "about the NATIONAL PARK.\p"
 	.string "He said a TRAINER saw the SCIZOR\n"
 	.string "that breaks up the SCYTHER duels!\p"
-	.string "That was you, wasn't it? It was,\n"
-	.string "I just know it!$"
+	.string "Nobody else gets that close to it,\n"
+	.string "so it had to be you!$"
 
 @ ==========================================================================
 @ Part 19: the Gengar shadow chase (Lavender Town, nights). Every stage only
@@ -1351,8 +1341,8 @@ HoennSeek_Text_CallGengar:
 	.string "A TRAINER's shadow laughed all\n"
 	.string "night, then a GENGAR jumped out\l"
 	.string "of it at the RADIO TOWER!\p"
-	.string "That was you, right? Watch your\n"
-	.string "BAG. GENGAR love pranks!$"
+	.string "It was your shadow, he said! Watch\n"
+	.string "your BAG. GENGAR love pranks!$"
 
 HoennSeek_Text_CallProphecy:
 	.string "Hi, {PLAYER}! It's MAY.\p"

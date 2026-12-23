@@ -273,7 +273,7 @@ HoennSeek_EventScript_JennyMention_SNORING_0::
 @ ---------------- texts
 
 HoennSeek_Text_Jenny_JOHTO_Done::
-	.string "Johto's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you ever meet my big sister in\nKANTO, say hi for me.$"
+	.string "JOHTO's quieter thanks to you,\n{PLAYER}. ROCKET's leftovers are\lbehind bars, and the ICE PATH's\lthief is fed.\pIf you ever meet my big sister in\nKANTO, say hi for me.$"
 
 HoennSeek_Text_Jenny_SENTRET_Brief::
 	.string "{PLAYER}! Thanks again for that\nname at PROF. ELM's lab. {RIVAL}'s\lgone to ground, but I'll find him.\pMeanwhile, a little girl's SENTRET\nbolted this morning. Some men in\lblack came through town, and\lit panicked.\pMen in black… I'll keep an eye\nout. Could you check ROUTE 30's\lberry trees? A hungry SENTRET goes\lwhere the food is.$"
@@ -588,10 +588,10 @@ HoennSeek_Text_Jenny_GAUNTLET_Wait::
 	.string "ROCKET's old boss ran this GYM.\nEveryone they've got left is\ldrifting back here.\pI'm counting who comes and goes.\nOnce they're all here, I'll need\lyou. Check back with me later.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Brief::
-	.string "The GYM's leader was ROCKET's boss\nonce. Everyone ROCKET has left in\lKANTO is gathering at his\ldoor tonight.\pGrunts, PROTON, PETREL, and ARIANA\nand ARCHER at the front. They\lthink he's coming back.\pI'm going in, and I want you\nbeside me. Once we start, there's\lno stopping to heal.$"
+	.string "The GYM's leader was ROCKET's boss\nonce. Everyone ROCKET has left in\lKANTO is gathering at his\ldoor tonight.\pGrunts, PROTON, PETREL, and ARIANA\nand ARCHER at the front. They\lthink he's coming back.\pI'm going in, and I want you\nbeside me. Once we start, they'll\lcome one after another. I'll patch\lyour team up in between.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Remind::
-	.string "They're still at the GYM's door.\nOnce we start there's no stopping\lto heal.$"
+	.string "They're still at the GYM's door.\nI'll patch your team up\lbetween fights.$"
 
 HoennSeek_Text_Jenny_GAUNTLET_Report::
 	.string "Their boss had a son. Red hair, a\ntemper. Left home young.\pMy sister in JOHTO asked you a\nboy's name at PROF. ELM's lab.\l{RIVAL}, wasn't it?\p…Same boy. Funny how things come\naround. He's not his father. I\lhope he knows that.\pThis is for you. I won't need it.\nI'm a police officer, not\la TRAINER.$"

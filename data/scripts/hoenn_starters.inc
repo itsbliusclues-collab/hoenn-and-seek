@@ -668,7 +668,7 @@ HoennSeek_Text_MeadowSunkernTalk::
 HoennSeek_Text_ChikoritaJoins::
 	.string "The CHIKORITA sniffs at\n"
 	.string "your bag…\p"
-	.string "It must smell PROF. ELM's lab\n"
+	.string "{NARRATION}It must smell PROF. ELM's lab\n"
 	.string "on your things! It hops right\l"
 	.string "up to you, ready to come along.$"
 
@@ -724,7 +724,7 @@ HoennSeek_Text_BurnedTowerCyndaquilTalk::
 HoennSeek_Text_CyndaquilJoins::
 	.string "The CYNDAQUIL sniffs at\n"
 	.string "your bag…\p"
-	.string "It must smell PROF. ELM's lab\n"
+	.string "{NARRATION}It must smell PROF. ELM's lab\n"
 	.string "on your things! Its flames puff\l"
 	.string "up as it trots over to you.$"
 
@@ -771,7 +771,7 @@ HoennSeek_Text_AndreCast::
 	.string "the cove…$"
 
 HoennSeek_Text_AndreHooked::
-	.string "Something bit! A TOTODILE has\n"
+	.string "{NARRATION}Something bit! A TOTODILE has\n"
 	.string "clamped onto the line!$"
 
 HoennSeek_Text_AndreLetGo::
@@ -794,9 +794,9 @@ HoennSeek_Text_LakeTotodileTalk::
 	.string "at the ripples.$"
 
 HoennSeek_Text_TotodileJoins::
-	.string "The TOTODILE lets go of the\n"
+	.string "{NARRATION}The TOTODILE lets go of the\n"
 	.string "line and sniffs at your bag…\p"
-	.string "It must smell PROF. ELM's lab\n"
+	.string "{NARRATION}It must smell PROF. ELM's lab\n"
 	.string "on your things! It waddles up\l"
 	.string "to you, ready to come along.$"
 

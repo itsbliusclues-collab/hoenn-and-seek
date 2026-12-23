@@ -526,6 +526,9 @@ extern const u8 HoennSeek_EventScript_PeoplesPet[];
 
 static EWRAM_DATA u8 sJennyLeaveMoves[JENNY_LEAVE_MAX_STEPS + 1] = {0};
 static EWRAM_DATA u8 sJennyPetMoves[JENNY_LEAVE_MAX_STEPS + 1] = {0};
+// HoennLeaveOffScreen's own, so three can leave side by side (the SHROOMISH ring).
+static EWRAM_DATA u8 sLeaveMoves[3][JENNY_LEAVE_MAX_STEPS + 1] = {0};
+static EWRAM_DATA u8 sLeaveSlot = 0;
 
 static bool32 JennyOpenLand(s32 x, s32 y, u32 ignoreObj)
 {
@@ -548,8 +551,8 @@ static bool32 JennyOpenLand(s32 x, s32 y, u32 ignoreObj)
 
 static bool32 JennyOffScreen(s32 x, s32 y)
 {
-    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    s32 dx = x - player->currentCoords.x, dy = y - player->currentCoords.y;
+    // The middle of the screen: your tile, or the camera's while a scene has panned away.
+    s32 dx = x - (gSaveBlock1Ptr->pos.x + MAP_OFFSET), dy = y - (gSaveBlock1Ptr->pos.y + MAP_OFFSET);
 
     return dx >= JENNY_OFF_SCREEN_X || dx <= -JENNY_OFF_SCREEN_X
         || dy <= -JENNY_OFF_SCREEN_UP || dy >= JENNY_OFF_SCREEN_DOWN;
@@ -570,8 +573,8 @@ static void JennyStartMoves(struct ObjectEvent *obj, const u8 *moves)
 // Off screen on one side of it (DIR_NONE: any side).
 static bool32 JennyOffScreenSide(s32 x, s32 y, u32 side)
 {
-    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    s32 dx = x - player->currentCoords.x, dy = y - player->currentCoords.y;
+    // The middle of the screen: your tile, or the camera's while a scene has panned away.
+    s32 dx = x - (gSaveBlock1Ptr->pos.x + MAP_OFFSET), dy = y - (gSaveBlock1Ptr->pos.y + MAP_OFFSET);
 
     switch (side)
     {
@@ -689,21 +692,74 @@ static u32 JennySearchWayOff(s32 x0, s32 y0, const u8 *order, u32 orderCount, bo
     return steps;
 }
 
-static bool16 JennyLeave(bool32 lead);
+static bool16 JennyLeave(bool32 lead, bool32 fast, u8 *moves);
 
 bool16 HoennJennyLeave(void)
 {
-    return JennyLeave(FALSE);
+    return JennyLeave(FALSE, FALSE, sJennyLeaveMoves);
 }
 
 // specialvar VAR_RESULT, HoennJennyLeadLeave: the same walk off for the lead you just
 // dealt with (the lead's "leave" way first). A lead has no pet.
 bool16 HoennJennyLeadLeave(void)
 {
-    return JennyLeave(TRUE);
+    return JennyLeave(TRUE, FALSE, sJennyLeaveMoves);
 }
 
-static bool16 JennyLeave(bool32 lead)
+// Up and off the top of the screen, over treetops and roofs (sideways if you're
+// standing right above it). Nothing on the ground is in its way.
+static bool16 FlyOffScreen(u32 localId, bool32 fast, u8 *moves)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *obj;
+    u32 dir = DIR_NORTH, k, count = 0;
+    u32 id = GetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (id >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+    obj = &gObjectEvents[id];
+    if (obj->currentCoords.x == player->currentCoords.x && obj->currentCoords.y > player->currentCoords.y)
+        dir = DIR_WEST;
+    // In front of the map's top layer from here on, so it's never behind a tree.
+    obj->fixedPriority = TRUE;
+    gSprites[obj->spriteId].oam.priority = 1;
+    moves[count++] = GetJumpInPlaceMovementAction(dir);
+    for (k = 0; k < JENNY_OFF_SCREEN_X * 2 - 4; k++)
+    {
+        // As far as it takes from where it is (JENNY_LEAVE_MAX_STEPS holds a flight
+        // from the far edge of the screen).
+        if (JennyOffScreen(obj->currentCoords.x - (dir == DIR_WEST ? k : 0), obj->currentCoords.y - (dir == DIR_NORTH ? k : 0)))
+            break;
+        moves[count++] = fast ? GetWalkFastMovementAction(dir) : GetWalkNormalMovementAction(dir);
+    }
+    moves[count] = MOVEMENT_ACTION_STEP_END;
+    JennyStartMoves(obj, moves);
+    return TRUE;
+}
+
+// specialvar VAR_RESULT, HoennLeaveOffScreen: anyone else's way out (Dec 22 event
+// review: about twenty people and Pokémon "left" by blinking out in front of you).
+// VAR_0x8004 = who (local ID), VAR_0x8005 = how (HOENN_LEAVE_*). FALSE: walled in, so
+// fade them out. Scripts go through HoennSeek_EventScript_LeaveOffScreen, which waits
+// and removes the object too.
+bool16 HoennLeaveOffScreen(void)
+{
+    u32 who = gSpecialVar_0x8004, how = gSpecialVar_0x8005, lastTalked = gSpecialVar_LastTalked;
+    u8 *moves = sLeaveMoves[sLeaveSlot];
+    bool32 left;
+
+    sLeaveSlot = (sLeaveSlot + 1) % ARRAY_COUNT(sLeaveMoves);
+
+    if (how == HOENN_LEAVE_FLY || how == HOENN_LEAVE_FLOAT)
+        return FlyOffScreen(who, how == HOENN_LEAVE_FLY, moves);
+    gSpecialVar_LastTalked = who;
+    left = JennyLeave(TRUE, how == HOENN_LEAVE_RUN, moves);
+    gSpecialVar_LastTalked = lastTalked;
+    gSpecialVar_0x8004 = who;
+    return left;
+}
+
+static bool16 JennyLeave(bool32 lead, bool32 fast, u8 *moves)
 {
     static const s8 sDeltas[][2] = {
         [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0},
@@ -820,7 +876,14 @@ static bool16 JennyLeave(bool32 lead)
         if (steps == 0)
             return FALSE;
     }
-    JennyStartMoves(jenny, sJennyLeaveMoves);
+    for (k = 0; k <= steps; k++)
+    {
+        moves[k] = sJennyLeaveMoves[k];
+        for (dir = DIR_SOUTH; fast && dir <= DIR_EAST; dir++)
+            if (sJennyLeaveMoves[k] == GetWalkNormalMovementAction(dir))
+                moves[k] = GetWalkFastMovementAction(dir);
+    }
+    JennyStartMoves(jenny, moves);
 
     // The pet takes the way to her tile, then her steps, so it ends a step or two behind her.
     if (pet != NULL)

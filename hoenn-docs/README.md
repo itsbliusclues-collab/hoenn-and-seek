@@ -36,8 +36,10 @@ Each says at the top what's built and what's left.
 | `pc-boxes.md` | How 18 PC boxes fit in the save |
 | `dialogue-pass.md` | The Dec 7 pass over every text, line by line, with its style rules |
 | `polish-playthrough.md` | The Dec 14 pass: who walks off, what waits for what, name cards |
+| `event-review.md` | The Dec 22 review of every event: dialogue, name cards, who vanished on screen |
 | `buildings.md`, `2.3-doorless-buildings.md`, `2.3-p3-interiors.md` | Which buildings open, which rooms they got, the approved mockups |
 | `2.1-ryan.md` | RYAN's lines in hanzi, pinyin and English |
+| `combat-playthrough.md` | Every gym, Elite Four and tag battle fought at the level cap (Dec 22): win rates, and which fights are too hard |
 
 ## Generated (don't edit; `tools/hoenn/regen_all.sh` rewrites them)
 

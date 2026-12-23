@@ -358,8 +358,8 @@
     {
       "local_id": "LOCALID_HOENN_GREEN_ROCKET_1",
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M_HNS",
-      "x": 85,
-      "y": 24,
+      "x": 81,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -372,8 +372,8 @@
     {
       "local_id": "LOCALID_HOENN_GREEN_ROCKET_2",
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_F_HNS",
-      "x": 86,
-      "y": 24,
+      "x": 82,
+      "y": 27,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,

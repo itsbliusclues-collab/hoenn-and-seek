@@ -1783,3 +1783,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 
 ## Trainer pack sprites (Dec 23)
 - [ ] Do the new looks suit HIROSHI, GUS, VANCE (now RUIN MANIAC VANCE), HAMISH, DREW and ELLE, REID and TESSA, KOJI and MIKA, MIA and PIA, and LILYCOVE MUSEUM's painter?
+## Event review (Dec 22; `event-review.md`)
+- [ ] ROUTE 45 at night: URSARING climbs the cliff until it's off screen, then you follow. By day it's a short hop. Does the wait feel right at normal speed?
+- [ ] GREEN on the cape: say NO to her tag battle. The two grunts leave by the stairs and come back up them next time.
+- [ ] Friends' lines after your events no longer end on "That was you, right?". Do the calls from BRENDAN, MAY, ETHAN and LYRA still sound like them?
+- [ ] SILVER reading GIOVANNI's letter: no name card on the letter itself, `???` or his name on his own lines.

@@ -370,8 +370,8 @@ HoennSeek_Text_CallSquirtle::
 	.string "The whole port was talking about\n"
 	.string "a SQUIRTLE gang that got sick,\l"
 	.string "got better, and planted a garden!\p"
-	.string "And a TRAINER who left with one\n"
-	.string "of them. That was you, wasn't it?$"
+	.string "And one of them went off with you!\n"
+	.string "Does it still wear its sunglasses?$"
 
 HoennSeek_Text_CallKantoStarter::
 	.string "Hi, {PLAYER}! It's MAY.\p"

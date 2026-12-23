@@ -214,6 +214,17 @@ EVs: 252 HP / 252 Atk / 0 Def / 0 SpA / 6 SpD / 0 Spe
 - Helping Hand
 - Protect
 
+Cubone @ Thick Club
+Ability: Lightning Rod
+Adamant Nature
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 0 Def / 0 SpA / 6 SpD / 0 Spe
+- Bonemerang
+- Rock Slide
+- Brick Break
+- Protect
+
 
 === PARTNER_ROBIN_BOY ===
 Name: ROBIN
@@ -333,16 +344,16 @@ Music: Female
 Back Pic: May
 AI: Smart Trainer
 
-Blaziken @ Life Orb
-Ability: Speed Boost
-Level: 52
-Nature: Adamant
-EVs: 252 Atk / 128 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flare Blitz
-- Close Combat
-- Knock Off
-- Protect
+Blastoise @ Lum Berry
+Ability: Torrent
+Level: 50
+Nature: Modest
+EVs: 252 SpA / 128 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shell Smash
+- Hydro Pump
+- Ice Beam
+- Dark Pulse
 
 Glaceon @ Choice Specs
 Ability: Ice Body
@@ -355,16 +366,16 @@ IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Shadow Ball
 - Hyper Voice
 
-Blastoise @ Lum Berry
-Ability: Torrent
-Level: 50
-Nature: Modest
-EVs: 252 SpA / 128 Spe
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shell Smash
-- Hydro Pump
-- Ice Beam
-- Dark Pulse
+Blaziken @ Life Orb
+Ability: Speed Boost
+Level: 52
+Nature: Adamant
+EVs: 252 Atk / 128 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
 
 === PARTNER_GREEN ===
 Name: GREEN
