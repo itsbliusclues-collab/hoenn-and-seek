@@ -39,4 +39,5 @@ These were fixed in the tests: `errands_johto_c_run`, `hoenn_stories_h8_run` (th
 - `HOENN_PLAYTEST_UNLOCK_SETTINGS` is still on. It has to be off before a stable release.
 - The git tag `1.0` is the first Hoenn build's, so the release needs another name.
 - Nobody has played one team from FALKNER to the credits.
-- **Ideas:** windows and lamps that glow at night in Hoenn, as in Johto and Kanto (Emerald's tilesets have no light palettes). PARTY LIMIT 1 says itself that it has visual bugs in double battles: fix or hide it.
+- Windows and lamps now glow at night in Hoenn, as in Johto and Kanto (Dec 23, `notes/time-and-weather.md`).
+- **Ideas:** PARTY LIMIT 1 says itself that it has visual bugs in double battles: fix or hide it.
