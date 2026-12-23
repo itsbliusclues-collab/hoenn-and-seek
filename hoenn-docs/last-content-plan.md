@@ -17,7 +17,7 @@ Aidan (Dec 23) wants as much built at once as possible, so every part that waits
 | **Starters and MEW** | `2.3-dec9-plan.md`, sections 2 and 3 | Aidan and Brock's yes on `2.3-scene-drafts.md` | text drafted |
 | **LUGIA and HO-OH** | section 4 | same | text drafted |
 | **CELEBI's** forest of the past | section 5 | same, and a map mockup | text drafted |
-| **H69:** the KYOGRE/GROUDON story, then **H76:** the MANAPHY temple | `2.3-stories/hoenn-teams.md` | a yes on the scene text (`2.3-scene-drafts.md`) and the map mockups | not started |
+| **H69:** the KYOGRE/GROUDON story, then **H76:** the MANAPHY temple | `2.3-stories/hoenn-teams.md` | a yes on the scene text (`2.3-scene-drafts.md`) and the map mockups | H69's text drafted |
 | **People with routines,** JENNY's night patrol | `2.3-plan.md`, P11 | the parts above: it moves people their scenes use | not started |
 
 **Stays shelved (Bryan):** the ROUTE 19 SNORLAX hint, HnS's own events in the journal, and limiting how much of the POKéDEX you can catch.
