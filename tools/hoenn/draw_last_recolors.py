@@ -8,7 +8,8 @@
   KOJI, AYA, HANZO, SHIZUKA, RYUJI
                 JANINE's hidden students (K6): each gi has the color of the disguise
                 (statue, fisherman, cardboard box, tree, boulder). Battle pictures
-                only: on the map they are the disguise, and vanish after the battle
+                only: on the map they are the disguise, and vanish after the battle.
+                AYA and SHIZUKA are girls, with their own hair and faces
   ANAMARIA      the organizer: a new walking sprite, pieced together and partly
                 drawn (see draw_anamaria). She never battles
 
@@ -222,6 +223,54 @@ NINJAS = {
 }
 
 
+# AYA and SHIZUKA are girls (Dec 23, Aidan), so their hair and faces are drawn over the
+# NINJA BOY's: (row, column of the first letter, palette numbers), "." keeps what's there.
+# 5 and e are the hair, 8 the eyes (the gi's dark color), c d the scarf's colors.
+AYA_HEAD = [            # a high ponytail, tied with a piece of her scarf's cloth
+    (12, 43, "ffff"),
+    (13, 40, "ff5555ff"),
+    (14, 38, "ff55555555ff"),
+    (15, 37, "f555555e55555f"),
+    (16, 36, "f5555eeffe55555f"),
+    (17, 35, "fcd55ef..fee5555f"),
+    (18, 35, "dcdeef.....fe555f"),
+    (19, 34, "eedcff......fe55ef"),
+    (20, 47, "fe5ef"),
+    (21, 48, "fe5f"),
+    (22, 25, "f555555e5555eef"), (22, 49, "fef"),
+    (23, 25, "f55e5551555e5eef"), (23, 50, "f"),
+    (24, 25, "f5e151115515eef"),
+    (25, 25, "f5e111111515eef"),
+    (26, 25, "f51111111115eff"),
+    (27, 26, "51111111125ef"),
+    (28, 26, "51ff111ff15ef"),
+    (29, 26, "f1981119815ef"),
+    (30, 27, "f881118825ef"),
+    (31, 28, "211111125ef"),
+    (32, 28, "31144125e"),
+]
+SHIZUKA_HEAD = [        # a chin-length bob with a blossom in it
+    (18, 29, "ffffffff"),
+    (19, 27, "ff55555555ff"),
+    (20, 26, "f555555555555f"),
+    (21, 25, "f5553333555c5eef"),
+    (22, 24, "f5533555335cbcef"),
+    (23, 24, "f55e55555e555ceef"),
+    (24, 24, "f5ee5ee5ee55ee5ef"),
+    (25, 24, "f5e1511e111155eef"),
+    (26, 24, "f5e1111111115e5ef"),
+    (27, 24, "f5e1111111115e5ef"),
+    (28, 24, "f5e1ff111ff155eef"),
+    (29, 24, "f5e19811198155eef"),
+    (30, 24, "f5e18811188155eef"),
+    (31, 24, "f5e21111111255eef"),
+    (32, 24, "fee.3114411255eef"),
+    (33, 24, ".ff.........e5eef"),
+    (34, 36, "ffff"),
+]
+HEADS = {"ninja_aya": AYA_HEAD, "ninja_shizuka": SHIZUKA_HEAD}
+
+
 def ninja(name):
     # The NINJA BOY's hair and scarf share their reds. The second gray and white are
     # hardly used, so they're folded into the light gray and free two numbers for hair.
@@ -239,7 +288,12 @@ def ninja(name):
             return {7: 4}                                # one eye
         return fold
     gi, scarf, hair = NINJAS[name]
-    return paint(move(front("ninja_boy"), part), {
+    im = move(front("ninja_boy"), part)
+    for y, left, row in HEADS.get(name, []):
+        for x, c in enumerate(row, left):
+            if c != ".":
+                im.putpixel((x, y), int(c, 16))
+    return paint(im, {
         6: gi[0], 7: gi[1], 8: gi[2], 12: scarf[0], 13: scarf[1], 10: scarf[2],
         5: hair[0], 14: hair[1], 9: (230, 230, 238)})
 

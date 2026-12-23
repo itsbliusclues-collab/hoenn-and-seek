@@ -7661,9 +7661,9 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_ABIGAIL_3 ===
 Name: AYA
-Class: Ninja Boy
+Class: Ninja Girl
 Pic: Ninja Aya
-Gender: Male
+Gender: Female
 Music: Suspicious
 Double Battle: No
 AI: Smart Trainer
@@ -7741,9 +7741,9 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_ABIGAIL_5 ===
 Name: SHIZUKA
-Class: Ninja Boy
+Class: Ninja Girl
 Pic: Ninja Shizuka
-Gender: Male
+Gender: Female
 Music: Suspicious
 Double Battle: No
 AI: Smart Trainer
