@@ -1,6 +1,7 @@
 @ HS2 (Dec 23, final playthrough): people Heart & Soul placed with no script, so that
 @ pressing A on them did nothing. Each says one small thing. Their map.json objects
 @ point here; nothing else about them changed.
+@ ROUTE 38's twins behind the fence stay silent: nobody can walk up to them.
 
 CeladonCity_House2_EventScript_Gentleman::
 	msgbox CeladonCity_House2_Text_Gentleman, MSGBOX_NPC
@@ -40,24 +41,6 @@ OlivineCity_Text_MachopWoman:
 	.string "ships. They're out every day.\p"
 	.string "I come to watch them work, and to\n"
 	.string "breathe in the sea air.$"
-
-Route38_EventScript_FenceTwinWest::
-	msgbox Route38_Text_FenceTwinWest, MSGBOX_NPC
-	end
-
-Route38_Text_FenceTwinWest:
-	.string "We're racing! First one to walk a\n"
-	.string "hundred steps wins!\p"
-	.string "… … … …\n"
-	.string "Oh, no. I lost count.$"
-
-Route38_EventScript_FenceTwinEast::
-	msgbox Route38_Text_FenceTwinEast, MSGBOX_NPC
-	end
-
-Route38_Text_FenceTwinEast:
-	.string "My twin always loses count.\n"
-	.string "So I always win!$"
 
 BattleFrontier_Lounge9_EventScript_Fisherman::
 	msgbox BattleFrontier_Lounge9_Text_Fisherman, MSGBOX_NPC

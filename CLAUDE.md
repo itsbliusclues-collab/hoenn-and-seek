@@ -87,7 +87,7 @@ What's left after THE END?, Dec 23 (the linker prints the first two at the end o
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,458,756 B release, 26,569,460 B debug | 6,930 KB, 6,822 KB |
+| ROM | 26,458,596 B release, 26,569,300 B debug | 6,930 KB, 6,822 KB |
 | **EWRAM** | 256,388 B (97.80%) | **5,756 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
