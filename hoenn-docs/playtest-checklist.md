@@ -867,7 +867,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Mr. POKéMON's house:** the Growlithe is there before and after he hands over the egg.
 - [ ] **Route 29 demo:** from the path, LYRA/ETHAN lead you into the tall grass at the bottom left before the catch; from the grass strip above, it starts where you are.
 - [ ] **Violet Gym:** Noctowl stands on the green rug, not under it.
-- [ ] **TRAINER EVs setting:** OFF says only gym leaders and other key trainers have EVs. On SCALE/HARD/EXTREM, a leader's or elite's Pokémon keeps its own EVs where they're higher than the setting's.
+- [ ] **TRAINER STATS setting:** NORMAL and HARD on the DIFFICULTY page, and no TRAINER IVs or TRAINER EVs. On HARD, does a gym feel clearly harder but still fair? (`challenge_settings_run.py` checks the numbers.)
 
 ## 2.1.2 — Playtest build: settings unlocked
 - [ ] **Changing settings mid-game:** at any PC, CHALLENGES lets every setting go both ways (randomizer on, Nuzlocke on, level cap on, PARTY LIMIT, POKéCENTER off...). After SAVE, does the game behave as set (randomized wild Pokémon on the next route, no healing at Centers)?
@@ -1811,4 +1811,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Start-of-game settings (Dec 23)
 - [ ] NUZLOCKE in HOENN: catch one Pokémon on ROUTE 101 and one on ROUTE 102. Each route allows one, and JOHTO's and KANTO's routes aren't used up by it.
 - [ ] POKéMON CENTER: NO: the cruise's bed on the way to HOENN says no to healing, and the ship still arrives.
-- [ ] The new descriptions of NUZLOCKE, EXP. MULTIPLIER, NATURE MINTS, PLAYER EVs and TRAINER IVs fit their box.
+- [ ] The new descriptions of NUZLOCKE, EXP. MULTIPLIER, NATURE MINTS, PLAYER EVs and TRAINER STATS fit their box.
+- [ ] PARTY LIMIT 1: TATE & LIZA battle your one Pokémon (won in the emulator). Losing to them, and the tag battles with a partner, haven't been played with one Pokémon.
+- [ ] EVO LIMIT: LUCAS adds that one that could have evolved is okay.

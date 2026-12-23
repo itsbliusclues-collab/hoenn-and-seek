@@ -159,6 +159,28 @@ u16 HoennLucasTestWon(void)
     return TRUE;
 }
 
+// Does it evolve straight into one of the lab's Pokémon?
+static bool32 WouldEvolveInto(u32 species, const u16 *wanted)
+{
+    const struct Evolution *evos = GetSpeciesEvolutions(species);
+    u32 i, j;
+
+    if (evos == NULL)
+        return FALSE;
+    for (i = 0; evos[i].method != EVOLUTIONS_END; i++)
+        for (j = 0; wanted[j] != SPECIES_NONE; j++)
+            if (evos[i].targetSpecies == wanted[j])
+                return TRUE;
+    return FALSE;
+}
+
+// specialvar VAR_RESULT, HoennLucasEvoLimited: the EVO LIMIT setting is on, so the player's
+// Pokémon may not be able to evolve. LUCAS then also takes one that would have.
+u16 HoennLucasEvoLimited(void)
+{
+    return gSaveBlock3Ptr->challengeSettings.tx_Challenges_EvoLimit != 0;
+}
+
 // specialvar VAR_RESULT, HoennLucasShowMe (VAR_0x8004 = lab): TRUE if a party
 // Pokémon (not an egg) is one he wants to see; its species name goes in
 // STR_VAR_1 and his item in VAR_0x8005. The script gives the item, then
@@ -183,6 +205,12 @@ u16 HoennLucasShowMe(void)
                 gSpecialVar_0x8005 = sLabs[lab].rewardItem;
                 return TRUE;
             }
+        }
+        if (HoennLucasEvoLimited() && WouldEvolveInto(species, sLabs[lab].species))
+        {
+            StringCopy(gStringVar1, GetSpeciesName(species));
+            gSpecialVar_0x8005 = sLabs[lab].rewardItem;
+            return TRUE;
         }
     }
     return FALSE;

@@ -237,24 +237,70 @@ void HoennSetupScaledWildBattle(void)
 }
 #endif
 
-// 2.1.1: Heart & Soul's TRAINER EVs setting (SCALE / HARD / EXTREM) used to overwrite
-// every trainer Pokémon's EVs: X in HP, Speed, the higher attack and the higher
-// defence. Trainers with a build of their own (gen_trainer_builds.py: 252 in the
-// attacking stat, 128 in Speed or HP...) lost it, so SCALE could make a leader weaker
-// than with the setting OFF. Now each stat gets the higher of the two: a Pokémon with no
-// build gets exactly what it got before, and a built one is never weaker for the setting.
-void HoennApplyTrainerEvSetting(struct Pokemon *mon, u8 ev)
-{
-    u32 attack = GetMonData(mon, MON_DATA_ATK) > GetMonData(mon, MON_DATA_SPATK) ? MON_DATA_ATK_EV : MON_DATA_SPATK_EV;
-    u32 defence = GetMonData(mon, MON_DATA_DEF) > GetMonData(mon, MON_DATA_SPDEF) ? MON_DATA_DEF_EV : MON_DATA_SPDEF_EV;
-    const u32 stats[] = {MON_DATA_HP_EV, MON_DATA_SPEED_EV, attack, defence};
-    u32 i;
+// TRAINER STATS: HARD (src/challenge_menu.c; Dec 23). Heart & Soul had TRAINER IVs and TRAINER
+// EVs, each with four levels. Our important trainers have since got builds of their own
+// (gen_trainer_builds.py: 252 in the attacking stat, 128 in Speed or HP...), so the levels
+// overlapped, and the top one gave more EVs than a Pokémon can have. HARD now gives every
+// trainer Pokémon perfect IVs and a full, legal 510 EVs:
+//   1. the stats it already has EVs in, highest first, so a build keeps its shape,
+//   2. its higher attack,
+//   3. Speed if it's fast enough to use it, or HP if not, then the other of the two,
+//   4. its defences.
+// Nothing is ever lowered.
+#define HARD_FAST_BASE_SPEED 70
 
-    for (i = 0; i < ARRAY_COUNT(stats); i++)
+static u32 RaiseEv(struct Pokemon *mon, u32 stat, u32 left)
+{
+    u32 cur = GetMonData(mon, MON_DATA_HP_EV + stat);
+    u32 add = min(left, cur < MAX_PER_STAT_EVS ? MAX_PER_STAT_EVS - cur : 0);
+    u8 ev = cur + add;
+
+    SetMonData(mon, MON_DATA_HP_EV + stat, &ev);
+    return left - add;
+}
+
+void HoennApplyHardTrainerStats(struct Pokemon *mon)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES), total = 0, left, i, j;
+    u8 perfect = MAX_PER_STAT_IVS;
+    u8 built[NUM_STATS];
+    bool32 physical, fast = GetSpeciesBaseSpeed(species) >= HARD_FAST_BASE_SPEED;
+
+    // Sets with a 0 on purpose (Attack for CONFUSE RAY, Speed for TRICK ROOM) have a perfect
+    // HP IV already, and keep it.
+    if (GetMonData(mon, MON_DATA_HP_IV) != MAX_PER_STAT_IVS)
     {
-        u8 cur = GetMonData(mon, stats[i]);
-        if (cur < ev)
-            SetMonData(mon, stats[i], &ev);
+        for (i = 0; i < NUM_STATS; i++)
+            SetMonData(mon, MON_DATA_HP_IV + i, &perfect);
+        CalculateMonStats(mon);
     }
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        built[i] = GetMonData(mon, MON_DATA_HP_EV + i);
+        total += built[i];
+    }
+    left = total < MAX_TOTAL_EVS ? MAX_TOTAL_EVS - total : 0;
+    physical = GetMonData(mon, MON_DATA_ATK) > GetMonData(mon, MON_DATA_SPATK);
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u32 best = 0;
+
+        for (j = 1; j < NUM_STATS; j++)
+        {
+            if (built[j] > built[best])
+                best = j;
+        }
+        if (built[best] == 0)
+            break;
+        left = RaiseEv(mon, best, left);
+        built[best] = 0;
+    }
+    left = RaiseEv(mon, physical ? STAT_ATK : STAT_SPATK, left);
+    left = RaiseEv(mon, fast ? STAT_SPEED : STAT_HP, left);
+    left = RaiseEv(mon, fast ? STAT_HP : STAT_SPEED, left);
+    left = RaiseEv(mon, STAT_DEF, left);
+    RaiseEv(mon, STAT_SPDEF, left);
     CalculateMonStats(mon);
 }

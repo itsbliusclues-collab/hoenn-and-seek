@@ -256,7 +256,7 @@ HoennSeek_EventScript_TwinsJudged2:
 @ The third morning: no race between them. They race you.
 HoennSeek_EventScript_TwinsChallenge:
 	msgbox HoennSeek_Text_TwinsChallenge, MSGBOX_DEFAULT
-	special HasEnoughMonsForDoubleBattle
+	special HasEnoughMonsForTrainerDouble
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, HoennSeek_EventScript_TwinsNeedTwo
 	checkitemspace ITEM_SOFT_SAND
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull

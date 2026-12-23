@@ -232,7 +232,7 @@ HoennSeek_EventScript_VisitorBattleCynthia::
 	goto HoennSeek_EventScript_VisitorAfterBattle
 
 HoennSeek_EventScript_VisitorBattleDuo::
-	special HasEnoughMonsForDoubleBattle
+	special HasEnoughMonsForTrainerDouble
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, HoennSeek_EventScript_VisitorDuoNeedTwo
 	cleartrainerflag TRAINER_LYDIA_2
 	cleartrainerflag TRAINER_LYDIA_3

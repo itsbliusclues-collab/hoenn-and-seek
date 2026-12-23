@@ -115,9 +115,8 @@ enum {
     ITEM_DIFFICULTY_ITEM_PLAYER,
     ITEM_DIFFICULTY_ITEM_TRAINER,
     ITEM_DIFFICULTY_MAX_PARTY_IVS,
-    ITEM_DIFFICULTY_SCALING_IVS,
     ITEM_DIFFICULTY_NO_EVS,
-    ITEM_DIFFICULTY_SCALING_EVS,
+    ITEM_DIFFICULTY_TRAINER_STATS,
     ITEM_DIFFICULTY_LESS_ESCAPES,
     ITEM_DIFFICULTY_ESCAPE_ROPE_DIG,
     ITEM_DIFFICULTY_NEXT,
@@ -215,9 +214,8 @@ static const u8 sMidGameLockPolicy[TAB_COUNT * MAX_ITEMS_PER_TAB] = {
     [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_ITEM_PLAYER]    = LOCK_ONEWAY_DOWN,
     [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_ITEM_TRAINER]   = LOCK_FREE,
     [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_MAX_PARTY_IVS]  = LOCK_FREE,
-    [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_SCALING_IVS]    = LOCK_ONEWAY_DOWN,
     [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_NO_EVS]         = LOCK_ONEWAY_DOWN,
-    [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_SCALING_EVS]    = LOCK_ONEWAY_DOWN,
+    [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_TRAINER_STATS]  = LOCK_ONEWAY_DOWN,
     [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_LESS_ESCAPES]   = LOCK_ONEWAY_DOWN,
     [TAB_DIFFICULTY * MAX_ITEMS_PER_TAB + ITEM_DIFFICULTY_ESCAPE_ROPE_DIG]= LOCK_ONEWAY_DOWN,
     // TAB_CHALLENGES
@@ -584,17 +582,9 @@ static const u8 *const sChoices_ExpMult[] = {
     COMPOUND_STRING("x0.0"),
 };
 
-static const u8 *const sChoices_TrainerIVs[] = {
-    COMPOUND_STRING("OFF"),
-    COMPOUND_STRING("SCALE"),
+static const u8 *const sChoices_TrainerStats[] = {
+    COMPOUND_STRING("NORMAL"),
     COMPOUND_STRING("HARD"),
-};
-
-static const u8 *const sChoices_TrainerEVs[] = {
-    COMPOUND_STRING("OFF"),
-    COMPOUND_STRING("SCALE"),
-    COMPOUND_STRING("HARD"),
-    COMPOUND_STRING("EXTREM"),
 };
 
 static const u8 *const sChoices_PlayerIVs[] = {
@@ -704,7 +694,7 @@ static const struct ChallengeMenuItem sTabItems_Features[] = {
 
 static const u8 *const sDesc_RandomOffOn[] = {
     COMPOUND_STRING("Game will not be randomized."),
-    COMPOUND_STRING("Play the game randomized.\nSettings below!"),
+    COMPOUND_STRING("Play the game randomized. Settings\nbelow! Story events may not match."),
 };
 static const u8 *const sDesc_RandomStarter[] = {
     COMPOUND_STRING("Standard starter {PKMN}."),
@@ -975,7 +965,7 @@ static const u8 *const sDesc_PartyLimit[] = {
 };
 static const u8 *const sDesc_LevelCap[] = {
     COMPOUND_STRING("No level cap. Overleveling possible."),
-    COMPOUND_STRING("Maximum level is based on the next\ngym's highest {PKMN} level."),
+    COMPOUND_STRING("RECOMMENDED! Maximum level is the\nnext gym's highest {PKMN} level."),
     COMPOUND_STRING("Maximum level is based on the next\ngym's lowest {PKMN} level."),
 };
 static const u8 *const sDesc_ExpMult[] = {
@@ -996,16 +986,9 @@ static const u8 *const sDesc_NoEVs[] = {
     COMPOUND_STRING("The player's {PKMN} gain effort\nvalues as expected."),
     COMPOUND_STRING("The player's {PKMN} do NOT gain any\neffort values until you beat RED!"),
 };
-static const u8 *const sDesc_ScalingIVs[] = {
-    COMPOUND_STRING("The {PKMN} of enemy Trainer have\nthe expected IVs."),
-    COMPOUND_STRING("The IVs of Trainer {PKMN} go from low\nto perfect with your gym badges."),
-    COMPOUND_STRING("All Trainer {PKMN} have perfect IVs!"),
-};
-static const u8 *const sDesc_ScalingEVs[] = {
-    COMPOUND_STRING("Only gym leaders and other key\nTrainers have EVs."),
-    COMPOUND_STRING("The EVs of Trainer {PKMN} increase\nwith gym badges!"),
-    COMPOUND_STRING("All Trainer {PKMN} have high EVs!"),
-    COMPOUND_STRING("All Trainer {PKMN} have 252 EVs!\nVery Hard!"),
+static const u8 *const sDesc_TrainerStats[] = {
+    COMPOUND_STRING("The game's own balance: only important\nTrainers' {PKMN} have EVs."),
+    COMPOUND_STRING("All Trainer {PKMN} have perfect IVs\nand full EVs. Very hard!"),
 };
 static const u8 *const sDesc_MaxPartyIVs[] = {
     COMPOUND_STRING("Your {PKMN} have the expected IVs\n(between 0 and 31)."),
@@ -1061,23 +1044,17 @@ static const struct ChallengeMenuItem sTabItems_Difficulty[] = {
         .numChoices   = 3,
         .choiceNames  = sChoices_PlayerIVs,
     },
-    [ITEM_DIFFICULTY_SCALING_IVS] = {
-        .name         = COMPOUND_STRING("TRAINER IVs"),
-        .descriptions = sDesc_ScalingIVs,
-        .numChoices   = 3,
-        .choiceNames  = sChoices_TrainerIVs,
-    },
     [ITEM_DIFFICULTY_NO_EVS] = {
         .name         = COMPOUND_STRING("PLAYER EVs"),
         .descriptions = sDesc_NoEVs,
         .numChoices   = 2,
         .choiceNames  = sChoices_YesNo,
     },
-    [ITEM_DIFFICULTY_SCALING_EVS] = {
-        .name         = COMPOUND_STRING("TRAINER EVs"),
-        .descriptions = sDesc_ScalingEVs,
-        .numChoices   = 4,
-        .choiceNames  = sChoices_TrainerEVs,
+    [ITEM_DIFFICULTY_TRAINER_STATS] = {
+        .name         = COMPOUND_STRING("TRAINER STATS"),
+        .descriptions = sDesc_TrainerStats,
+        .numChoices   = 2,
+        .choiceNames  = sChoices_TrainerStats,
     },
     [ITEM_DIFFICULTY_LESS_ESCAPES] = {
         .name         = COMPOUND_STRING("LESS ESCAPES"),
@@ -1138,11 +1115,11 @@ static const u8 *const sDesc_BstEqualizer[] = {
 };
 static const u8 *const sDesc_Mirror[] = {
     COMPOUND_STRING("The player uses their own party."),
-    COMPOUND_STRING("In Trainer battles, the player gets\na copy of the enemy's party!"),
+    COMPOUND_STRING("You battle with a copy of the enemy's\nparty! Story events may not match."),
 };
 static const u8 *const sDesc_MirrorThief[] = {
     COMPOUND_STRING("The player gets their own party\nback after battles."),
-    COMPOUND_STRING("The player keeps the enemies party\nafter battle!"),
+    COMPOUND_STRING("You keep the enemy's party after\nbattle! Story events may not match."),
 };
 
 static const struct ChallengeMenuItem sTabItems_Challenges[] = {
@@ -2077,8 +2054,8 @@ static void Task_ConfirmSaveYes(u8 taskId)
     cs->tx_Challenges_NoItemPlayer    = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_ITEM_PLAYER);
     cs->tx_Challenges_NoItemTrainer   = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_ITEM_TRAINER);
     cs->tx_Challenges_NoEVs           = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_NO_EVS);
-    cs->tx_Challenges_TrainerScalingIVs = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_SCALING_IVS);
-    cs->tx_Challenges_TrainerScalingEVs = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_SCALING_EVS);
+    cs->tx_Challenges_TrainerScalingIVs = 0; // Hoenn & Seek: part of TRAINER STATS (AreTrainerStatsHard)
+    cs->tx_Challenges_TrainerScalingEVs = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_TRAINER_STATS);
     cs->tx_Challenges_MaxPartyIVs     = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_MAX_PARTY_IVS);
     cs->tx_Challenges_LessEscapes     = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_LESS_ESCAPES);
     cs->tx_Difficulty_EscapeRopeDig   = *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_ESCAPE_ROPE_DIG);
@@ -2283,8 +2260,7 @@ void CB2_InitChallengeMenu(void)
             *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_ITEM_PLAYER)    = cs->tx_Challenges_NoItemPlayer;
             *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_ITEM_TRAINER)   = cs->tx_Challenges_NoItemTrainer;
             *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_NO_EVS)         = cs->tx_Challenges_NoEVs;
-            *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_SCALING_IVS)    = cs->tx_Challenges_TrainerScalingIVs;
-            *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_SCALING_EVS)    = cs->tx_Challenges_TrainerScalingEVs;
+            *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_TRAINER_STATS)  = AreTrainerStatsHard();
             *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_MAX_PARTY_IVS)  = cs->tx_Challenges_MaxPartyIVs;
             *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_LESS_ESCAPES)   = cs->tx_Challenges_LessEscapes;
             *GetSelectionPtr(TAB_DIFFICULTY, ITEM_DIFFICULTY_ESCAPE_ROPE_DIG)= cs->tx_Difficulty_EscapeRopeDig;
@@ -2381,64 +2357,12 @@ u32 GetBaseStatEqualizerValue(void)
     return sEqualizerValues[setting];
 }
 
-static u8 GetChallengesBadgeCount(void)
+// TRAINER STATS: NORMAL (0) or HARD. It used to be two settings, TRAINER IVs and TRAINER
+// EVs (OFF, SCALE, HARD, EXTREM). Any of the last three in an old save's EVs field counts
+// as HARD; the IVs field isn't read any more and stays only so the save's layout doesn't move.
+bool8 AreTrainerStatsHard(void)
 {
-    u16 i;
-    u8 badgeCount = 0;
-    for (i = FLAG_BADGE01_GET; i < FLAG_BADGE01_GET + NUM_BADGES; i++)
-    {
-        if (FlagGet(i))
-            badgeCount++;
-    }
-    if (badgeCount > 8)
-        badgeCount = 8;
-    return badgeCount;
-}
-
-static const u8 sTrainerIVTable[] =
-{
-    [0] = 7,
-    [1] = 10,
-    [2] = 13,
-    [3] = 16,
-    [4] = 19,
-    [5] = 22,
-    [6] = 25,
-    [7] = 28,
-    [8] = 31,
-};
-
-static const u8 sTrainerEVTable[] =
-{
-    [0] = 12,
-    [1] = 24,
-    [2] = 36,
-    [3] = 48,
-    [4] = 60,
-    [5] = 72,
-    [6] = 80,
-    [7] = 100,
-    [8] = 128,
-};
-
-u8 GetCurrentTrainerIVs(void)
-{
-    switch (gSaveBlock3Ptr->challengeSettings.tx_Challenges_TrainerScalingIVs)
-    {
-    case 1:     return sTrainerIVTable[GetChallengesBadgeCount()];
-    default:    return MAX_PER_STAT_IVS;
-    }
-}
-
-u8 GetCurrentTrainerEVs(void)
-{
-    switch (gSaveBlock3Ptr->challengeSettings.tx_Challenges_TrainerScalingEVs)
-    {
-    case 1:     return sTrainerEVTable[GetChallengesBadgeCount()];
-    case 2:     return 128;
-    case 3:     return 252;
-    default:    return 0;
-    }
+    return gSaveBlock3Ptr->challengeSettings.tx_Challenges_TrainerScalingEVs != 0;
 }
 
 bool8 IsPokecenterChallengeActivated(void)

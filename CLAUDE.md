@@ -87,7 +87,7 @@ What's left after the start-of-game settings fixes, Dec 23 (the linker prints th
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,452,916 B release, 26,570,052 B debug | 6,935 KB, 6,822 KB |
+| ROM | 26,453,636 B release, 26,570,196 B debug | 6,934 KB, 6,822 KB |
 | **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |

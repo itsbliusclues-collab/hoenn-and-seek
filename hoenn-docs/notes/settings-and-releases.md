@@ -20,6 +20,20 @@ Read this before you touch HnS's challenge settings, SPEED UP or anything timed 
 - A NUZLOCKE and PLAYER EVs: NO end when RED is beaten.
 - **Test:** `nuzlocke_areas_run.py`.
 
+## TRAINER STATS: NORMAL or HARD (Dec 23, Brock)
+
+- **One setting, two choices.** HnS had TRAINER IVs and TRAINER EVs with four levels each. Our important trainers have builds of their own (`trainers-and-levels.md`), so the levels overlapped, and EXTREM gave more EVs than a Pokémon can have.
+- **NORMAL** is the balance the game was built and tested at. **HARD** gives every trainer Pokémon 31 IVs and 510 EVs, at most 252 a stat: first the stats its build uses, then its higher attack, then Speed (base 70 or more) or HP. Nothing is lowered. A set with a 0 IV on purpose (its HP IV is 31 already) keeps it. `HoennApplyHardTrainerStats` in `src/hoenn_scaling.c`; `AreTrainerStatsHard()` asks.
+- **Saves:** it's stored in the old EVs field, where any of SCALE, HARD and EXTREM counts as HARD. The IVs field isn't read any more, but stays so nothing after it moves.
+
+## Settings that clashed with our content (Dec 23)
+
+- **PARTY LIMIT 1 and double battles:** a script that needs two Pokémon for a Trainer battle asks `special HasEnoughMonsForTrainerDouble`, which lets one through when the limit is 1. Before, TATE & LIZA refused, and HOENN's story stopped there. The link battles keep `HasEnoughMonsForDoubleBattle`. A pair of Trainers still doesn't walk up to a player with one Pokémon, as in Emerald: talk to them.
+- **EVO LIMIT and LUCAS:** with either limit on he says so, and takes a Pokémon that would have evolved into one he wants (`WouldEvolveInto`, `src/hoenn_rowan.c`).
+- **RANDOMIZER, MIRROR MODE and MIRROR THIEF** say that story events may not match. That's a warning, not a to-do: the scenes name their Pokémon.
+- **LEVEL CAP: NORMAL** says it's recommended, because the gyms are balanced around it. The default is still OFF.
+- **Test:** `challenge_settings_run.py` (parts `stats`, `twins`, `rivals`, `duo`, `lucas`).
+
 ## POKéMON CENTER: NO (Dec 23)
 
 - **It closes every place that heals you whenever you ask:** nurses, home, beds, the healing machine in ELM's lab, ROUTE 26's and ROUTE 111's rest houses, NATIONAL PARK's teacher, ALOLA's benches. The cruise's bed still passes the time, but heals nobody. A new one starts with `specialvar VAR_RESULT, IsPokecenterChallengeActivated` and `goto_if_eq VAR_RESULT, TRUE, SSAquaRooms_EventScript_Bed_PokecenterChallenge`.

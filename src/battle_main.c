@@ -2154,41 +2154,13 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             }
         }
 
-        if (gSaveBlock3Ptr->challengeSettings.tx_Challenges_TrainerScalingIVs)
-        {
-            u8 iv = GetCurrentTrainerIVs();
-            for (i = 0; i < monsCount; i++)
-            {
-                for (u32 j = 0; j < NUM_STATS; j++)
-                    SetMonData(&party[i], MON_DATA_HP_IV + j, &iv);
-                CalculateMonStats(&party[i]);
-            }
-        }
-
-        if (gSaveBlock3Ptr->challengeSettings.tx_Challenges_TrainerScalingEVs)
-        {
-            u8 ev = GetCurrentTrainerEVs();
-            for (i = 0; i < monsCount; i++)
-            {
 #if IS_HNS
-                // Hoenn & Seek 2.1.1: the setting raises EVs but never lowers a trainer's own
-                // build (leaders, Elite Fours, elites, Red...: tools/hoenn/gen_trainer_builds.py).
-                HoennApplyTrainerEvSetting(&party[i], ev);
-                continue;
-#endif
-                SetMonData(&party[i], MON_DATA_HP_EV, &ev);
-                SetMonData(&party[i], MON_DATA_SPEED_EV, &ev);
-                if (GetMonData(&party[i], MON_DATA_ATK) > GetMonData(&party[i], MON_DATA_SPATK))
-                    SetMonData(&party[i], MON_DATA_ATK_EV, &ev);
-                else
-                    SetMonData(&party[i], MON_DATA_SPATK_EV, &ev);
-                if (GetMonData(&party[i], MON_DATA_DEF) > GetMonData(&party[i], MON_DATA_SPDEF))
-                    SetMonData(&party[i], MON_DATA_DEF_EV, &ev);
-                else
-                    SetMonData(&party[i], MON_DATA_SPDEF_EV, &ev);
-                CalculateMonStats(&party[i]);
-            }
+        if (AreTrainerStatsHard()) // Hoenn & Seek: src/hoenn_scaling.c
+        {
+            for (i = 0; i < monsCount; i++)
+                HoennApplyHardTrainerStats(&party[i]);
         }
+#endif
     }
 
     return trainer->partySize;

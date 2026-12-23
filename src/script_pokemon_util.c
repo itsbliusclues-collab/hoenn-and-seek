@@ -121,6 +121,18 @@ void HasEnoughMonsForDoubleBattle(void)
     }
 }
 
+// Hoenn & Seek: the same question for a Trainer's double battle. With PARTY LIMIT 1 a second
+// Pokémon can never be had, and TATE & LIZA's badge would be out of reach, so one that can
+// battle is enough: it takes on both alone. Link battles (cable_club.inc) keep asking the one above.
+void HasEnoughMonsForTrainerDouble(void)
+{
+    HasEnoughMonsForDoubleBattle();
+#if IS_HNS
+    if (GetMaxPartySize() == 1 && gSpecialVar_Result == PLAYER_HAS_ONE_MON)
+        gSpecialVar_Result = PLAYER_HAS_TWO_USABLE_MONS;
+#endif
+}
+
 static bool32 CheckPartyMonHasHeldItem(enum Item item)
 {
     int i;
