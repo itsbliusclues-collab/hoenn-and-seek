@@ -29,3 +29,7 @@ const u16 gObjectEventPal_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_ov
 // right) written by tools/hoenn/install_kessler_sprites.py.
 const u32 gObjectEventPic_Kessler[] = INCBIN_U32("graphics/hoenn/kessler/kessler_overworld.4bpp");
 const u16 gObjectEventPal_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler_overworld.gbapal");
+// Hoenn & Seek 2.3, H61: LESTER, the GENTLEMAN thirty years younger in his own colours
+// (tools/hoenn/draw_lester.py); 9 frames of 16x32.
+const u32 gObjectEventPic_Lester[] = INCBIN_U32("graphics/hoenn/people/lester_overworld.4bpp");
+const u16 gObjectEventPal_Lester[] = INCBIN_U16("graphics/hoenn/people/lester_overworld.gbapal");

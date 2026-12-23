@@ -174,3 +174,9 @@ static const struct SpriteFrameImage sPicTable_Kessler[] = {
     overworld_frame(gObjectEventPic_Kessler, 2, 4, 11),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kessler = {TAG_NONE, OBJ_EVENT_PAL_TAG_KESSLER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Kessler, sPicTable_Kessler, gDummySpriteAffineAnimTable};
+
+// Hoenn & Seek 2.3, H61: LESTER (pic in hoenn_friend_pics.h), own palette.
+static const struct SpriteFrameImage sPicTable_Lester[] = {
+    overworld_ascending_frames(gObjectEventPic_Lester, 2, 4),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lester = {TAG_NONE, OBJ_EVENT_PAL_TAG_LESTER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Lester, gDummySpriteAffineAnimTable};

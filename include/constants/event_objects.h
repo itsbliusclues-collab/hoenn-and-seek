@@ -605,7 +605,9 @@
 #define OBJ_EVENT_GFX_NELL                      559
 // Hoenn & Seek: KESSLER, ROCKET's chief scientist (OgJazz; tools/hoenn/install_kessler_sprites.py)
 #define OBJ_EVENT_GFX_KESSLER                   560
-#define NUM_OBJ_EVENT_GFX                        561
+// Hoenn & Seek 2.3, H61: LESTER, the LOTTERY forger (tools/hoenn/draw_lester.py)
+#define OBJ_EVENT_GFX_LESTER                    561
+#define NUM_OBJ_EVENT_GFX                        562
 
 
 // These are dynamic object gfx ids.
@@ -817,6 +819,7 @@
 #define OBJ_EVENT_PAL_TAG_GORDON                  0x11A7 // Hoenn & Seek 2.3 K12
 #define OBJ_EVENT_PAL_TAG_NELL                    0x11A8
 #define OBJ_EVENT_PAL_TAG_KESSLER                 0x11A9 // Hoenn & Seek: KESSLER
+#define OBJ_EVENT_PAL_TAG_LESTER                  0x11AA // Hoenn & Seek 2.3, H61
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

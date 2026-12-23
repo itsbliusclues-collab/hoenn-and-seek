@@ -1500,6 +1500,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The portrait: does the contest painting of your lead look right in each style? Is a week on the wall too long before the poster?
 - [ ] The LOTTERY watch: three times of day in one day (morning, afternoon, evening, night). Is the count line clear about trying another time?
 - [ ] LESTER's team (SMEARGLE with Spore + Focus Sash, a Protean KECLEON, MR. MIME's screens): fair at its scaled level?
+- [ ] LESTER's younger look (green suit, brown hair): does it read well on a phone screen, walking in and in battle?
 - [ ] MT. PYRE's visitor: is the trip to LAVENDER's SOUL HOUSE and back worth a CLEANSE TAG and a SPELL TAG?
 
 ## 2.3 stories, Hoenn line 12 (Dec 14; `2.3-stories/hoenn.md` H63–H66)

@@ -565,6 +565,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Damian;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gordon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nell;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kessler;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lester;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1103,6 +1104,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GORDON] =                &gObjectEventGraphicsInfo_Gordon, // Hoenn & Seek 2.3 K12
     [OBJ_EVENT_GFX_NELL] =                  &gObjectEventGraphicsInfo_Nell,
     [OBJ_EVENT_GFX_KESSLER] =               &gObjectEventGraphicsInfo_Kessler, // Hoenn & Seek
+    [OBJ_EVENT_GFX_LESTER] =                &gObjectEventGraphicsInfo_Lester,
     // HnS protagonists
     [OBJ_EVENT_GFX_GOLD_NORMAL_HNS] =       &gObjectEventGraphicsInfo_GoldNormal_hns,
     [OBJ_EVENT_GFX_GOLD_MACH_BIKE_HNS] =    &gObjectEventGraphicsInfo_GoldMachBike_hns,
