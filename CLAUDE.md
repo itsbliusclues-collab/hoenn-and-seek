@@ -84,7 +84,7 @@ What's left after the SINNOH visitors' battle pictures, Dec 23 (the linker print
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,330,756 B release, 26,441,700 B debug | 7,054 KB, 6,946 KB |
+| ROM | 26,368,436 B release, 26,479,348 B debug | 7,017 KB, 6,909 KB |
 | **EWRAM** | 256,380 B (97.80%) | **5,764 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |

@@ -670,6 +670,29 @@ const u16 gTrainerPalette_Duke[] = INCBIN_U16("graphics/hoenn/duke/duke_front_pi
 // Hoenn & Seek 2.3 H50: BLAISE, EXPERT M in red robes (tools/hoenn/draw_blaise_sprites.py)
 const u32 gTrainerFrontPic_Blaise[] = INCBIN_U32("graphics/hoenn/blaise/front_pic.4bpp.smol");
 const u16 gTrainerPalette_Blaise[] = INCBIN_U16("graphics/hoenn/blaise/front_pic.gbapal");
+// Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
+const u32 gTrainerFrontPic_Hiroshi[] = INCBIN_U32("graphics/hoenn/people/hiroshi_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Hiroshi[] = INCBIN_U16("graphics/hoenn/people/hiroshi_front_pic.gbapal");
+const u32 gTrainerFrontPic_Gus[] = INCBIN_U32("graphics/hoenn/people/gus_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Gus[] = INCBIN_U16("graphics/hoenn/people/gus_front_pic.gbapal");
+const u32 gTrainerFrontPic_Vance[] = INCBIN_U32("graphics/hoenn/people/vance_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Vance[] = INCBIN_U16("graphics/hoenn/people/vance_front_pic.gbapal");
+const u32 gTrainerFrontPic_Hamish[] = INCBIN_U32("graphics/hoenn/people/hamish_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Hamish[] = INCBIN_U16("graphics/hoenn/people/hamish_front_pic.gbapal");
+const u32 gTrainerFrontPic_Drew[] = INCBIN_U32("graphics/hoenn/people/drew_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Drew[] = INCBIN_U16("graphics/hoenn/people/drew_front_pic.gbapal");
+const u32 gTrainerFrontPic_Elle[] = INCBIN_U32("graphics/hoenn/people/elle_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Elle[] = INCBIN_U16("graphics/hoenn/people/elle_front_pic.gbapal");
+const u32 gTrainerFrontPic_Reid[] = INCBIN_U32("graphics/hoenn/people/reid_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Reid[] = INCBIN_U16("graphics/hoenn/people/reid_front_pic.gbapal");
+const u32 gTrainerFrontPic_Tessa[] = INCBIN_U32("graphics/hoenn/people/tessa_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Tessa[] = INCBIN_U16("graphics/hoenn/people/tessa_front_pic.gbapal");
+const u32 gTrainerFrontPic_Koji[] = INCBIN_U32("graphics/hoenn/people/koji_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Koji[] = INCBIN_U16("graphics/hoenn/people/koji_front_pic.gbapal");
+const u32 gTrainerFrontPic_Mika[] = INCBIN_U32("graphics/hoenn/people/mika_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Mika[] = INCBIN_U16("graphics/hoenn/people/mika_front_pic.gbapal");
+const u32 gTrainerFrontPic_MiaPia[] = INCBIN_U32("graphics/hoenn/people/mia_pia_front_pic.4bpp.smol");
+const u16 gTrainerPalette_MiaPia[] = INCBIN_U16("graphics/hoenn/people/mia_pia_front_pic.gbapal");
 // Hoenn & Seek: the SINNOH visitors, Gen 4's own pictures fitted to 64x64; PAUL by EPaulM (tools/hoenn/install_sinnoh_pics.py)
 const u32 gTrainerFrontPic_SinnohRoark[] = INCBIN_U32("graphics/hoenn/sinnoh/roark_front_pic.4bpp.smol");
 const u16 gTrainerPalette_SinnohRoark[] = INCBIN_U16("graphics/hoenn/sinnoh/roark_front_pic.gbapal");
@@ -980,6 +1003,17 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_FARREN, gTrainerFrontPic_Farren, gTrainerPalette_Farren),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_DUKE, gTrainerFrontPic_Duke, gTrainerPalette_Duke),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_BLAISE, gTrainerFrontPic_Blaise, gTrainerPalette_Blaise),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_HIROSHI, gTrainerFrontPic_Hiroshi, gTrainerPalette_Hiroshi),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_GUS, gTrainerFrontPic_Gus, gTrainerPalette_Gus),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_VANCE, gTrainerFrontPic_Vance, gTrainerPalette_Vance),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_HAMISH, gTrainerFrontPic_Hamish, gTrainerPalette_Hamish),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_DREW, gTrainerFrontPic_Drew, gTrainerPalette_Drew),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_ELLE, gTrainerFrontPic_Elle, gTrainerPalette_Elle),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_REID, gTrainerFrontPic_Reid, gTrainerPalette_Reid),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_TESSA, gTrainerFrontPic_Tessa, gTrainerPalette_Tessa),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_KOJI, gTrainerFrontPic_Koji, gTrainerPalette_Koji),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_MIKA, gTrainerFrontPic_Mika, gTrainerPalette_Mika),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_MIA_PIA, gTrainerFrontPic_MiaPia, gTrainerPalette_MiaPia),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_ROARK, gTrainerFrontPic_SinnohRoark, gTrainerPalette_SinnohRoark),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_GARDENIA, gTrainerFrontPic_SinnohGardenia, gTrainerPalette_SinnohGardenia),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_MAYLENE, gTrainerFrontPic_SinnohMaylene, gTrainerPalette_SinnohMaylene),

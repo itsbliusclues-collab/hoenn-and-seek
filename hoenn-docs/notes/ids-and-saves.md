@@ -116,7 +116,7 @@ New games start at the current version. If upstream HnS ever ships its own versi
 
 `enum TrainerPicID` (`include/constants/trainers.h`): the front pictures come first, then the back pictures (the player's and the tag partners'), so a new front picture moves every back one. Nothing saves these IDs.
 
-**There are more than 255 since Dec 22** (259 with the SINNOH visitors), and the packed enum is two bytes now. Keep an ID in `enum TrainerPicID` or a `u16`, never a `u8`: cut to one byte it becomes another trainer's picture, and the back ones go first. The upstream functions that used `u8` were widened (`GetTrainerBackPicFromId`, `CreateTrainerSprite`, the battle-start portraits in `battle_transition.c`, the FRONTIER's, TRAINER HILL's and TRAINER TOWER's `...FrontSpriteId`). After adding pictures, run `sinnoh_pics_run.py` and `partner_pics_run.py` (every tag partner's back picture).
+**There are more than 255 since Dec 22** (270 with the SINNOH visitors), and the packed enum is two bytes now. Keep an ID in `enum TrainerPicID` or a `u16`, never a `u8`: cut to one byte it becomes another trainer's picture, and the back ones go first. The upstream functions that used `u8` were widened (`GetTrainerBackPicFromId`, `CreateTrainerSprite`, the battle-start portraits in `battle_transition.c`, the FRONTIER's, TRAINER HILL's and TRAINER TOWER's `...FrontSpriteId`). After adding pictures, run `sinnoh_pics_run.py` and `partner_pics_run.py` (every tag partner's back picture).
 
 ## Key-item pocket (2.1-04)
 

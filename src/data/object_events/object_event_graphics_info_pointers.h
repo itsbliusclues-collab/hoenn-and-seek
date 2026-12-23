@@ -569,6 +569,18 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lester;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Farren;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Duke;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blaise;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiroshi;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gus;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Vance;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hamish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drew;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Elle;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Reid;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tessa;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Koji;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mika;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MiaPia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MuseumPainter;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1111,6 +1123,19 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_FARREN] =                &gObjectEventGraphicsInfo_Farren,
     [OBJ_EVENT_GFX_DUKE] =                  &gObjectEventGraphicsInfo_Duke, // Hoenn & Seek 2.3
     [OBJ_EVENT_GFX_BLAISE] =                 &gObjectEventGraphicsInfo_Blaise,
+    // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
+    [OBJ_EVENT_GFX_HIROSHI] =               &gObjectEventGraphicsInfo_Hiroshi,
+    [OBJ_EVENT_GFX_GUS] =                   &gObjectEventGraphicsInfo_Gus,
+    [OBJ_EVENT_GFX_VANCE] =                 &gObjectEventGraphicsInfo_Vance,
+    [OBJ_EVENT_GFX_HAMISH] =                &gObjectEventGraphicsInfo_Hamish,
+    [OBJ_EVENT_GFX_DREW] =                  &gObjectEventGraphicsInfo_Drew,
+    [OBJ_EVENT_GFX_ELLE] =                  &gObjectEventGraphicsInfo_Elle,
+    [OBJ_EVENT_GFX_REID] =                  &gObjectEventGraphicsInfo_Reid,
+    [OBJ_EVENT_GFX_TESSA] =                 &gObjectEventGraphicsInfo_Tessa,
+    [OBJ_EVENT_GFX_KOJI] =                  &gObjectEventGraphicsInfo_Koji,
+    [OBJ_EVENT_GFX_MIKA] =                  &gObjectEventGraphicsInfo_Mika,
+    [OBJ_EVENT_GFX_MIA_PIA] =               &gObjectEventGraphicsInfo_MiaPia,
+    [OBJ_EVENT_GFX_MUSEUM_PAINTER] =        &gObjectEventGraphicsInfo_MuseumPainter,
     // HnS protagonists
     [OBJ_EVENT_GFX_GOLD_NORMAL_HNS] =       &gObjectEventGraphicsInfo_GoldNormal_hns,
     [OBJ_EVENT_GFX_GOLD_MACH_BIKE_HNS] =    &gObjectEventGraphicsInfo_GoldMachBike_hns,

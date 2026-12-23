@@ -175,7 +175,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_DRATINI_POACHER",
-      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "graphics_id": "OBJ_EVENT_GFX_VANCE",
       "x": 35,
       "y": 40,
       "elevation": 3,
