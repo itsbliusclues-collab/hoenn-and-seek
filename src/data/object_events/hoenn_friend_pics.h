@@ -25,3 +25,7 @@ const u16 gObjectEventPal_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_overw
 // (gObjectEventPic_CooltrainerM_hns) in this palette: blue hair (colours 8-10; the
 // darkest is also the navy trim of the clothes), everything else unchanged.
 const u16 gObjectEventPal_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_overworld.gbapal");
+// Hoenn & Seek: KESSLER, by OgJazz; 12 frames of 16x32 (the usual nine, then three facing
+// right) written by tools/hoenn/install_kessler_sprites.py.
+const u32 gObjectEventPic_Kessler[] = INCBIN_U32("graphics/hoenn/kessler/kessler_overworld.4bpp");
+const u16 gObjectEventPal_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler_overworld.gbapal");

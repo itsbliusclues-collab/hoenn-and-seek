@@ -95,3 +95,82 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SquadLeader = {
 // Hoenn & Seek 2.3: DAMIAN, HnS's COOLTRAINER M frames in a palette of his own
 // (hoenn_friend_pics.h).
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Damian = {TAG_NONE, OBJ_EVENT_PAL_TAG_DAMIAN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_CooltrainerM_hns, gDummySpriteAffineAnimTable};
+
+// Hoenn & Seek: KESSLER, ROCKET's chief scientist (pic in hoenn_friend_pics.h), own palette.
+// He wears a monocle on one eye, so facing right isn't facing left mirrored, as it
+// is in sAnimTable_Standard: frames 9-11 are drawn facing right. A table like this has
+// to be in sStepAnimTables (object_event_anims.h) too, or he can't turn in a script.
+static const union AnimCmd sAnim_KesslerFaceEast[] =
+{
+    ANIMCMD_FRAME(9, 16),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_KesslerGoEast[] =
+{
+    ANIMCMD_FRAME(10, 8),
+    ANIMCMD_FRAME(9, 8),
+    ANIMCMD_FRAME(11, 8),
+    ANIMCMD_FRAME(9, 8),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_KesslerGoFastEast[] =
+{
+    ANIMCMD_FRAME(10, 4),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(11, 4),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_KesslerGoFasterEast[] =
+{
+    ANIMCMD_FRAME(10, 2),
+    ANIMCMD_FRAME(9, 2),
+    ANIMCMD_FRAME(11, 2),
+    ANIMCMD_FRAME(9, 2),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd sAnim_KesslerGoFastestEast[] =
+{
+    ANIMCMD_FRAME(10, 1),
+    ANIMCMD_FRAME(9, 1),
+    ANIMCMD_FRAME(11, 1),
+    ANIMCMD_FRAME(9, 1),
+    ANIMCMD_JUMP(0),
+};
+static const union AnimCmd *const sAnimTable_Kessler[ANIM_STD_COUNT] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_FaceNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_FaceWest,
+    [ANIM_STD_FACE_EAST] = sAnim_KesslerFaceEast,
+    [ANIM_STD_GO_SOUTH] = sAnim_GoSouth,
+    [ANIM_STD_GO_NORTH] = sAnim_GoNorth,
+    [ANIM_STD_GO_WEST] = sAnim_GoWest,
+    [ANIM_STD_GO_EAST] = sAnim_KesslerGoEast,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_GoFastSouth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_GoFastNorth,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_GoFastWest,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_KesslerGoFastEast,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_GoFasterSouth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_GoFasterNorth,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_GoFasterWest,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_KesslerGoFasterEast,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_GoFastestSouth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_GoFastestNorth,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_GoFastestWest,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_KesslerGoFastestEast,
+};
+static const struct SpriteFrameImage sPicTable_Kessler[] = {
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 8),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 9),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 10),
+    overworld_frame(gObjectEventPic_Kessler, 2, 4, 11),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kessler = {TAG_NONE, OBJ_EVENT_PAL_TAG_KESSLER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Kessler, sPicTable_Kessler, gDummySpriteAffineAnimTable};

@@ -654,6 +654,9 @@ const u32 gTrainerFrontPic_Gordon[] = INCBIN_U32("graphics/hoenn/people/gordon_f
 const u16 gTrainerPalette_Gordon[] = INCBIN_U16("graphics/hoenn/people/gordon_front_pic.gbapal");
 const u32 gTrainerFrontPic_Nell[] = INCBIN_U32("graphics/hoenn/people/nell_front_pic.4bpp.smol");
 const u16 gTrainerPalette_Nell[] = INCBIN_U16("graphics/hoenn/people/nell_front_pic.gbapal");
+// Hoenn & Seek: KESSLER, by OgJazz (tools/hoenn/install_kessler_sprites.py)
+const u32 gTrainerFrontPic_Kessler[] = INCBIN_U32("graphics/hoenn/kessler/kessler_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -916,6 +919,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_DAMIAN, gTrainerFrontPic_CoolTrainerM, gTrainerPalette_Damian),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_GORDON, gTrainerFrontPic_Gordon, gTrainerPalette_Gordon),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_NELL, gTrainerFrontPic_Nell, gTrainerPalette_Nell),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_KESSLER, gTrainerFrontPic_Kessler, gTrainerPalette_Kessler),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

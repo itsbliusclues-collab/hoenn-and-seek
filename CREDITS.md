@@ -130,6 +130,7 @@ Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprit
 - OFFICER JENNY's trainer sprite: [ginzhio](https://www.deviantart.com/ginzhio)
 - OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
 - Armored MEWTWO's battle sprites: [othienka](https://www.deviantart.com/othienka) (fitted to 64x64 and 15 colours for Hoenn & Seek); its overworld sprite is othienka's too (cleaned of JPEG noise for Hoenn & Seek)
+- KESSLER's trainer and overworld sprites: [OgJazz](https://www.deviantart.com/ogjazz), whose DeviantArt page allows use in fan games with credit (checked by Aidan, Dec 22); drawn as Team Rocket's Dr. Zager (the trainer sprite fitted to 15 colours; `tools/hoenn/install_kessler_sprites.py` converts them)
 - ATHLETE BROCK's, HYPE BEAST BRIDGETTE's and SKYDIVER AIDAN's trainer sprites: Pixels by Ejay (@ejayfernandez), commissioned for Hoenn & Seek (`tools/hoenn/import_friend_pics.py` converts them; the overworld sprites are drawn from them by `tools/hoenn/draw_friend_overworlds.py`)
 - ROBIN's trainer, back and overworld sprites: RichardPT and Remer, "Pokemon Sun Boy Protagonist in Gen. 3 Style." on DeviantArt, free to use with credit (`tools/hoenn/install_robin_sprites.py` converts them)
 
