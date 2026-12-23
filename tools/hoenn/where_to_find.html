@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoenn &amp; Seek Pokémon finder</title>
-<meta name="claude:search" content="A searchable where-to-find guide for every Pokémon in the Hoenn &amp; Seek ROM hack, sorted by National Dex number. Search by name, number or place, filter by region and method, and star the Pokémon you want to build a want list. Looks like a red Pokédex header over a list of cards, each with a table of places, methods, times, levels and encounter chances.">
+<title>Pokémon HS2 finder</title>
+<meta name="claude:search" content="A searchable where-to-find guide for every Pokémon in the Pokémon HS2 ROM hack (Heart &amp; Soul + Hoenn &amp; Seek), sorted by National Dex number. Search by name, number or place, filter by region and method, and star the Pokémon you want to build a want list. Looks like a red Pokédex header over a list of cards, each with a table of places, methods, times, levels and encounter chances.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ textarea{width:100%;min-height:80px;font:16px Inter,sans-serif;border-radius:10p
 <header>
 <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="8"/><path d="M4 50h92" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="13" fill="#fff"/></svg>
 <h1>Where to find every Pokémon</h1>
-<p>Hoenn &amp; Seek, the normal game with the randomizer off. Star the ones you want, then switch on “Starred only” to see just your list.</p>
+<p>Pokémon HS2, the normal game with the randomizer off. Star the ones you want, then switch on “Starred only” to see just your list.</p>
 </header>
 <div class="qwrap"><input id="q" type="search" placeholder="Name, dex number or place (e.g. Ralts, 280, Route 113)" autocomplete="off" aria-label="Search"></div>
 <div class="bar">
@@ -138,7 +138,7 @@ function rowHtml(r){
 }
 function summary(m){
   const c={};for(const r of m.rows){const g=groupOf(r[2]);c[g]=(c[g]||0)+1}
-  if(m.out)return '<span class="tag no">Not in Hoenn &amp; Seek</span> Sinnoh-only line, no way to get it';
+  if(m.out)return '<span class="tag no">Not in HS2</span> Sinnoh-only line, no way to get it';
   const bits=[];
   if(c.event)bits.push(c.event+(c.event>1?' gifts/events':' gift/event'));
   const wild=(c.wild||0)+(c.water||0)+(c.rock||0);

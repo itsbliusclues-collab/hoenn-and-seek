@@ -19,6 +19,12 @@ Read this before you touch HnS's challenge settings, SPEED UP or anything timed 
 - **New code that times something in real frames (a timer the player races) should turn SPEED UP off the same way.**
 - **Test:** `tools/hoenn/emu/playtest23/speed_up_run.py` (pokes SaveBlock2 +0x14 bits 12–14, re-reading `gSaveBlock2Ptr` after a warp since the block moves; counts frames shown twice as `gMain.vblankCounter1` minus play-time frames).
 
+## The name and the title screen (Dec 23, Brock)
+
+- **HS2** ("HS squared") is the game's name: patches are `hs2-*.ups`, the ROM header says `POKEMON HS2`, the first credits page and the guides use it, and the next release notes should. The ROM files are still `pokehns*.gba`, because the tests and scripts look for them. Older release notes keep the name they went out with.
+- **The title screen** keeps HnS's HEART & SOUL and adds + HOENN & SEEK below. `tools/hoenn/draw_title_banner.py` draws both lines into HnS's two banner sprites (its docstring explains how); `VERSION_BANNER_Y_GOAL` in `src/title_screen.c` goes with it. The blinking "v2.0.6" is HnS's version, not ours.
+- **Test:** `tools/hoenn/emu/playtest23/title_screen_run.py ROM OUT`.
+
 ## Releases
 
 - **Where things stand:** the last build that went out is the playtest build v2.2.1 (Dec 6, `hoenn` at `dd939810`, notes in `hoenn-docs/2.2.1-release-notes.md`). The only GitHub release is 1.0 (tag `1.0`, commit `c0c62f19`); 2.1 and 2.2 were prepared but never tagged.
