@@ -28,8 +28,8 @@ def dex_number():
 
 
 @functools.lru_cache(None)
-def species_info():
-    """SPECIES token -> (types, abilities), after the game's own settings are applied."""
+def species_source():
+    """The species table after the preprocessor, so the game's own settings are applied."""
     with tempfile.TemporaryDirectory() as d:
         c = os.path.join(d, "s.c")
         with open(c, "w") as f:
@@ -37,8 +37,25 @@ def species_info():
                                                             "battle_main.h", "pokemon.h", "data/pokemon/species_info.h")))
         run = subprocess.run(["arm-none-eabi-cpp", "-iquote", "include", "-iquote", "src", "-Wno-trigraphs", "-DMODERN=1", "-DTESTING=0", "-DPOKEMON_HNS", "-std=gnu17", c],
                              cwd=P(), capture_output=True, text=True)
+    return re.findall(r"^    \[(\d+)\] =\s*(.*?)(?=^    \[\d+\] =|\Z)", run.stdout, re.M | re.S)
+
+
+@functools.lru_cache(None)
+def species_bodies():
+    """SPECIES token -> its first block in the table."""
     out = {}
-    for n, body in re.findall(r"natDexNum = (NATIONAL_DEX_\w+)", run.stdout) and re.findall(r"^    \[(\d+)\] =\s*(.*?)(?=^    \[\d+\] =|\Z)", run.stdout, re.M | re.S):
+    for _, body in species_source():
+        nat = re.search(r"natDexNum = NATIONAL_DEX_(\w+)", body)
+        if nat:
+            out.setdefault("SPECIES_" + nat.group(1), body)
+    return out
+
+
+@functools.lru_cache(None)
+def species_info():
+    """SPECIES token -> (types, abilities)."""
+    out = {}
+    for n, body in species_source():
         ty, ab, nat = (re.search(p, body) for p in (r"\.types = \{ (.*?)\s*\}", r"\.abilities = \{ (.*?)\}", r"natDexNum = NATIONAL_DEX_(\w+)"))
         if ty and nat:
             # a changed type is written "8 >= 6 ? TYPE_NEW : TYPE_OLD"
@@ -137,7 +154,7 @@ def wild_index():
 
 
 def location(map_name):
-    return W.humanize(map_name.split("+")[0])
+    return W.humanize(map_name.split("+")[0]).replace("Dragons Den", "Dragon’s Den")
 
 
 def wild(place, method, weather=None):

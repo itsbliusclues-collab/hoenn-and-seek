@@ -49,9 +49,10 @@ def page(pic, chapters, worlds):
             else:
                 import gamedata as G
                 face = pic.person(c.get("face") or G.party(boss["head"].split("|")[0].split(",")[0].strip())["pic"], "", 1.1)
-            rows += (f'<li><a href="#c{c["n"]:02d}"><b>{c["n"]}</b>{face}<span><strong>{esc(c["title"])}</strong><small>{esc(c["places"])}</small></span>' + (f'<em>Lv {c["cap"]}</em>' if c.get("cap") else "<em></em>") + "</a></li>")
+            rows += (f'<li><a href="#c{c["n"]:02d}"><b>{c["n"]}</b>{face}<span><strong>{esc(c["title"].replace(chr(39), "’"))}</strong><small>{esc(c["places"])}</small></span>' + (f'<em>Lv {c["cap"]}</em>' if c.get("cap") else "<em></em>") + "</a></li>")
         toc += f'<section class="part {region.lower()}"><h3>{esc(region)}</h3><ol>{rows}</ol></section>'
-    toc += '<section class="part"><h3>Reference</h3><ol><li><a href="#pokedex"><b>★</b>' + pic.mon("SPECIES_MEW", "", 1.1) + "<span><strong>The full Pokédex</strong><small>Every Pokémon, and where to find it first</small></span><em></em></a></li></ol></section>"
+    toc += '<section class="part"><h3>Reference</h3><ol><li><a href="#pokedex"><b>★</b>' + pic.mon("SPECIES_MEW", "", 1.1) + "<span><strong>The full Pokédex</strong><small>Every Pokémon, and where to find it first</small></span><em></em></a></li>"
+    toc += '<li><a href="#items"><b>★</b>' + pic.item("ITEM_MASTER_BALL", 1.6) + "<span><strong>The item dex</strong><small>Every item, what it does and where to get it</small></span><em></em></a></li></ol></section>"
     return (f'<div id="home"><header class="cover"><div class="title"><h1>Hoenn &amp; Seek</h1><p>The complete trainer’s guide</p></div><div class="art">{cover}</div>'
             '<p class="blurb">The best route through Johto, Kanto and Hoenn, with every map, item, Gym and catch along the way</p></header>'
             f'<section class="atlas"><h2>The best route</h2>{atlas}</section>'

@@ -623,7 +623,7 @@ void HoennUpdateStories(void)
     // K25: a JYNX is stranded in SEAFOAM on the SEAFOAM waters' fog day (the
     // weather cycle of ROUTES 19 and 20; the game has no months, so this stands
     // in for HGSS's "December"). While she follows you, a VERMILION sailor
-    // waits in FUCHSIA's ROUTE 19 gate to take her north.
+    // waits at FUCHSIA's south end to take her north.
     FlagSetTo(FLAG_HOENN_HIDE_JYNX_SEAFOAM, !HoennIsSpecialWeatherDay(MAP_GROUP(MAP_ROUTE20_HNS), MAP_NUM(MAP_ROUTE20_HNS))
                                             || FlagGet(FLAG_HOENN_JYNX_FOLLOWING) || FlagGet(FLAG_HOENN_JYNX_DONE));
     FlagSetTo(FLAG_HOENN_HIDE_JYNX_SAILOR, !FlagGet(FLAG_HOENN_JYNX_FOLLOWING));
