@@ -21,7 +21,7 @@ u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority);
 u8 AddNewGameOakObject(s16 x, s16 y, u8 subpriority);
 #endif
 void FieldEffectStop(struct Sprite *sprite, u8 id);
-u8 CreateTrainerSprite(u8 trainerSpriteID, s16 x, s16 y, u8 subpriority, u8 *buffer);
+u8 CreateTrainerSprite(u16 trainerSpriteID, s16 x, s16 y, u8 subpriority, u8 *buffer);
 void FldEff_TeleportWarpOut(void);
 void FieldEffectActiveListRemove(u8 id);
 void MultiplyInvertedPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b);

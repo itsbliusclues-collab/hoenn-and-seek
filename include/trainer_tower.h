@@ -50,7 +50,7 @@ struct TrainerTowerState
 void PrintTrainerTowerRecords(void);
 void InitTrainerTowerBattleStruct(void);
 void FreeTrainerTowerBattleStruct(void);
-u8 GetTrainerTowerTrainerFrontSpriteId(void);
+u16 GetTrainerTowerTrainerFrontSpriteId(void);
 void ResetTrainerTowerResults(void);
 void GetTrainerTowerOpponentWinText(u8 *dest, u8 opponentIdx);
 void GetTrainerTowerOpponentLoseText(u8 *dest, u8 opponentIdx);

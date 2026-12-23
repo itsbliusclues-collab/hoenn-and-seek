@@ -2,7 +2,9 @@
 
 Read this before you touch a SINNOH character: the GYM LEADERS and ELITE FOUR on their days off, CYNTHIA, BARRY and PALMER, PROF. ROWAN with LUCAS and DAWN, LOOKER and CHARON, PAUL and REGGIE, ZOEY, RILEY.
 
-The plan, who's who, where each trait comes from and Aidan's decisions are in `hoenn-docs/sinnoh-cameos-plan.md`. Everyone uses a placeholder sprite until there is real art.
+The plan, who's who, where each trait comes from and Aidan's decisions are in `hoenn-docs/sinnoh-cameos-plan.md`. 
+
+**Sprites (Dec 22, Aidan):** 21 of them have their own battle picture, `Sinnoh <Name>` in the `.party` file. They're Diamond, Pearl and Platinum's own, brought from 80x80 to 64x64 by `tools/hoenn/install_sinnoh_pics.py`: it drops the body rows nobody misses instead of shrinking, so faces and lines stay sharp. PAUL is EPaulM's (credited), and ZOEY is drawn over Diamond/Pearl's RANGER. **The walking sprites are all still placeholders** (PAUL's is in EPaulM's sheet, `hoenn-docs/2.3-mockups/sinnoh-gen4/`). ROWAN, REGGIE and LOOKER don't battle, so they only need walking sprites. Test: `sinnoh_pics_run.py`.
 
 ## Rules for the cast (Aidan, Dec 20)
 

@@ -693,6 +693,49 @@ const u32 gTrainerFrontPic_Mika[] = INCBIN_U32("graphics/hoenn/people/mika_front
 const u16 gTrainerPalette_Mika[] = INCBIN_U16("graphics/hoenn/people/mika_front_pic.gbapal");
 const u32 gTrainerFrontPic_MiaPia[] = INCBIN_U32("graphics/hoenn/people/mia_pia_front_pic.4bpp.smol");
 const u16 gTrainerPalette_MiaPia[] = INCBIN_U16("graphics/hoenn/people/mia_pia_front_pic.gbapal");
+// Hoenn & Seek: the SINNOH visitors, Gen 4's own pictures fitted to 64x64; PAUL by EPaulM (tools/hoenn/install_sinnoh_pics.py)
+const u32 gTrainerFrontPic_SinnohRoark[] = INCBIN_U32("graphics/hoenn/sinnoh/roark_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohRoark[] = INCBIN_U16("graphics/hoenn/sinnoh/roark_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohGardenia[] = INCBIN_U32("graphics/hoenn/sinnoh/gardenia_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohGardenia[] = INCBIN_U16("graphics/hoenn/sinnoh/gardenia_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohMaylene[] = INCBIN_U32("graphics/hoenn/sinnoh/maylene_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohMaylene[] = INCBIN_U16("graphics/hoenn/sinnoh/maylene_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohCrasherWake[] = INCBIN_U32("graphics/hoenn/sinnoh/crasher_wake_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohCrasherWake[] = INCBIN_U16("graphics/hoenn/sinnoh/crasher_wake_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohFantina[] = INCBIN_U32("graphics/hoenn/sinnoh/fantina_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohFantina[] = INCBIN_U16("graphics/hoenn/sinnoh/fantina_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohByron[] = INCBIN_U32("graphics/hoenn/sinnoh/byron_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohByron[] = INCBIN_U16("graphics/hoenn/sinnoh/byron_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohCandice[] = INCBIN_U32("graphics/hoenn/sinnoh/candice_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohCandice[] = INCBIN_U16("graphics/hoenn/sinnoh/candice_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohVolkner[] = INCBIN_U32("graphics/hoenn/sinnoh/volkner_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohVolkner[] = INCBIN_U16("graphics/hoenn/sinnoh/volkner_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohAaron[] = INCBIN_U32("graphics/hoenn/sinnoh/aaron_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohAaron[] = INCBIN_U16("graphics/hoenn/sinnoh/aaron_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohBertha[] = INCBIN_U32("graphics/hoenn/sinnoh/bertha_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohBertha[] = INCBIN_U16("graphics/hoenn/sinnoh/bertha_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohFlint[] = INCBIN_U32("graphics/hoenn/sinnoh/flint_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohFlint[] = INCBIN_U16("graphics/hoenn/sinnoh/flint_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohLucian[] = INCBIN_U32("graphics/hoenn/sinnoh/lucian_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohLucian[] = INCBIN_U16("graphics/hoenn/sinnoh/lucian_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohCynthia[] = INCBIN_U32("graphics/hoenn/sinnoh/cynthia_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohCynthia[] = INCBIN_U16("graphics/hoenn/sinnoh/cynthia_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohBarry[] = INCBIN_U32("graphics/hoenn/sinnoh/barry_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohBarry[] = INCBIN_U16("graphics/hoenn/sinnoh/barry_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohLucas[] = INCBIN_U32("graphics/hoenn/sinnoh/lucas_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohLucas[] = INCBIN_U16("graphics/hoenn/sinnoh/lucas_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohDawn[] = INCBIN_U32("graphics/hoenn/sinnoh/dawn_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohDawn[] = INCBIN_U16("graphics/hoenn/sinnoh/dawn_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohPalmer[] = INCBIN_U32("graphics/hoenn/sinnoh/palmer_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohPalmer[] = INCBIN_U16("graphics/hoenn/sinnoh/palmer_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohRiley[] = INCBIN_U32("graphics/hoenn/sinnoh/riley_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohRiley[] = INCBIN_U16("graphics/hoenn/sinnoh/riley_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohCharon[] = INCBIN_U32("graphics/hoenn/sinnoh/charon_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohCharon[] = INCBIN_U16("graphics/hoenn/sinnoh/charon_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohPaul[] = INCBIN_U32("graphics/hoenn/sinnoh/paul_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohPaul[] = INCBIN_U16("graphics/hoenn/sinnoh/paul_front_pic.gbapal");
+const u32 gTrainerFrontPic_SinnohZoey[] = INCBIN_U32("graphics/hoenn/sinnoh/zoey_front_pic.4bpp.smol");
+const u16 gTrainerPalette_SinnohZoey[] = INCBIN_U16("graphics/hoenn/sinnoh/zoey_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -971,6 +1014,27 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_KOJI, gTrainerFrontPic_Koji, gTrainerPalette_Koji),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_MIKA, gTrainerFrontPic_Mika, gTrainerPalette_Mika),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_MIA_PIA, gTrainerFrontPic_MiaPia, gTrainerPalette_MiaPia),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_ROARK, gTrainerFrontPic_SinnohRoark, gTrainerPalette_SinnohRoark),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_GARDENIA, gTrainerFrontPic_SinnohGardenia, gTrainerPalette_SinnohGardenia),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_MAYLENE, gTrainerFrontPic_SinnohMaylene, gTrainerPalette_SinnohMaylene),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_CRASHER_WAKE, gTrainerFrontPic_SinnohCrasherWake, gTrainerPalette_SinnohCrasherWake),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_FANTINA, gTrainerFrontPic_SinnohFantina, gTrainerPalette_SinnohFantina),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_BYRON, gTrainerFrontPic_SinnohByron, gTrainerPalette_SinnohByron),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_CANDICE, gTrainerFrontPic_SinnohCandice, gTrainerPalette_SinnohCandice),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_VOLKNER, gTrainerFrontPic_SinnohVolkner, gTrainerPalette_SinnohVolkner),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_AARON, gTrainerFrontPic_SinnohAaron, gTrainerPalette_SinnohAaron),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_BERTHA, gTrainerFrontPic_SinnohBertha, gTrainerPalette_SinnohBertha),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_FLINT, gTrainerFrontPic_SinnohFlint, gTrainerPalette_SinnohFlint),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_LUCIAN, gTrainerFrontPic_SinnohLucian, gTrainerPalette_SinnohLucian),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_CYNTHIA, gTrainerFrontPic_SinnohCynthia, gTrainerPalette_SinnohCynthia),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_BARRY, gTrainerFrontPic_SinnohBarry, gTrainerPalette_SinnohBarry),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_LUCAS, gTrainerFrontPic_SinnohLucas, gTrainerPalette_SinnohLucas),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_DAWN, gTrainerFrontPic_SinnohDawn, gTrainerPalette_SinnohDawn),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_PALMER, gTrainerFrontPic_SinnohPalmer, gTrainerPalette_SinnohPalmer),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_RILEY, gTrainerFrontPic_SinnohRiley, gTrainerPalette_SinnohRiley),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_CHARON, gTrainerFrontPic_SinnohCharon, gTrainerPalette_SinnohCharon),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_PAUL, gTrainerFrontPic_SinnohPaul, gTrainerPalette_SinnohPaul),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_ZOEY, gTrainerFrontPic_SinnohZoey, gTrainerPalette_SinnohZoey),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

@@ -454,7 +454,7 @@ void GetTrainerHillTrainerName(u8 *dst, u16 trainerId)
         dst[i] = sFloorTrainers->name[id][i];
 }
 
-u8 GetTrainerHillTrainerFrontSpriteId(u16 trainerId)
+u16 GetTrainerHillTrainerFrontSpriteId(u16 trainerId)
 {
     u8 id, facilityClass;
 

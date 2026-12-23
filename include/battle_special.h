@@ -3,7 +3,7 @@
 
 void DoSpecialTrainerBattle(void); 
 void SetEReaderTrainerGfxId(void);
-u8 GetEreaderTrainerFrontSpriteId(void);
+u16 GetEreaderTrainerFrontSpriteId(void);
 enum TrainerClassID GetEreaderTrainerClassId(void);
 void GetEreaderTrainerName(u8 *dst);
 void ValidateEReaderTrainer(void);

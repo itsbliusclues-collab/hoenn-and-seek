@@ -5524,7 +5524,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GABRIELLE_2 ===
 Name: MAYLENE
 Class: Leader Hns
-Pic: Battle Girl
+Pic: Sinnoh Maylene
 Gender: Female
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -5588,7 +5588,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GABRIELLE_3 ===
 Name: WAKE
 Class: Leader Hns
-Pic: Black Belt
+Pic: Sinnoh Crasher Wake
 Gender: Male
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -5652,7 +5652,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GABRIELLE_4 ===
 Name: FANTINA
 Class: Leader Hns
-Pic: Beauty
+Pic: Sinnoh Fantina
 Gender: Female
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -5716,7 +5716,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_GABRIELLE_5 ===
 Name: CANDICE
 Class: Leader Hns
-Pic: Skier F Hns
+Pic: Sinnoh Candice
 Gender: Female
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -5780,7 +5780,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_THALIA_2 ===
 Name: AARON
 Class: Elite Four Hns
-Pic: Cooltrainer M
+Pic: Sinnoh Aaron
 Gender: Male
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -5844,7 +5844,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_THALIA_3 ===
 Name: ROARK
 Class: Leader Hns
-Pic: Hiker
+Pic: Sinnoh Roark
 Gender: Male
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -5909,7 +5909,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_THALIA_4 ===
 Name: GARDENIA
 Class: Leader Hns
-Pic: Picnicker
+Pic: Sinnoh Gardenia
 Gender: Female
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -5974,7 +5974,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_THALIA_5 ===
 Name: LUCIAN
 Class: Elite Four Hns
-Pic: Gentleman
+Pic: Sinnoh Lucian
 Gender: Male
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -6039,7 +6039,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_KATELYN_2 ===
 Name: BYRON
 Class: Leader Hns
-Pic: Expert M
+Pic: Sinnoh Byron
 Gender: Male
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -6104,7 +6104,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_KATELYN_3 ===
 Name: BERTHA
 Class: Elite Four Hns
-Pic: Expert F
+Pic: Sinnoh Bertha
 Gender: Female
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -6169,7 +6169,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_KATELYN_4 ===
 Name: FLINT
 Class: Elite Four Hns
-Pic: Firebreather Hns
+Pic: Sinnoh Flint
 Gender: Male
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -6233,7 +6233,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_KATELYN_5 ===
 Name: VOLKNER
 Class: Leader Hns
-Pic: Guitarist
+Pic: Sinnoh Volkner
 Gender: Male
 Music: Rg Gym Leader
 Items: Full Restore / Full Restore
@@ -6297,7 +6297,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LYDIA_4 ===
 Name: CYNTHIA
 Class: Champion Hns
-Pic: Cooltrainer F
+Pic: Sinnoh Cynthia
 Gender: Female
 Music: Hg Champion
 Items: Full Restore / Full Restore / Full Restore
@@ -6361,7 +6361,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LYDIA_2 ===
 Name: VOLKNER
 Class: Leader Hns
-Pic: Guitarist
+Pic: Sinnoh Volkner
 Gender: Male
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -6398,7 +6398,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LYDIA_3 ===
 Name: FLINT
 Class: Elite Four Hns
-Pic: Firebreather Hns
+Pic: Sinnoh Flint
 Gender: Male
 Music: Hg Elite Four
 Items: Full Restore / Full Restore
@@ -6435,7 +6435,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ISABEL_2 ===
 Name: BARRY
 Class: Rival Hns
-Pic: Youngster
+Pic: Sinnoh Barry
 Gender: Male
 Music: Hg Boy 2
 Items: Super Potion / Super Potion
@@ -6473,7 +6473,7 @@ Level: 25
 === TRAINER_ISABEL_3 ===
 Name: BARRY
 Class: Rival Hns
-Pic: Youngster
+Pic: Sinnoh Barry
 Gender: Male
 Music: Hg Boy 2
 Items: Hyper Potion / Hyper Potion
@@ -6518,7 +6518,7 @@ Level: 58
 === TRAINER_ISABEL_4 ===
 Name: BARRY
 Class: Rival Hns
-Pic: Youngster
+Pic: Sinnoh Barry
 Gender: Male
 Music: Hg Boy 2
 Items: Full Restore / Full Restore
@@ -6570,7 +6570,7 @@ Level: 74
 === TRAINER_ISABEL_5 ===
 Name: BARRY
 Class: Rival Hns
-Pic: Youngster
+Pic: Sinnoh Barry
 Gender: Male
 Music: Hg Boy 2
 Items: Full Restore / Full Restore / Full Restore
@@ -6634,7 +6634,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LYDIA_5 ===
 Name: PALMER
 Class: Tower Tycoon
-Pic: Gentleman
+Pic: Sinnoh Palmer
 Gender: Male
 Music: Hg Champion
 Items: Full Restore / Full Restore / Full Restore
@@ -6671,7 +6671,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CATHERINE_2 ===
 Name: LUCAS
 Class: Rival Hns
-Pic: School Kid M
+Pic: Sinnoh Lucas
 Gender: Male
 Music: Hg Boy 2
 Items: Hyper Potion / Hyper Potion
@@ -6702,7 +6702,7 @@ Level: 46
 === TRAINER_CATHERINE_3 ===
 Name: LUCAS
 Class: Rival Hns
-Pic: School Kid M
+Pic: Sinnoh Lucas
 Gender: Male
 Music: Hg Boy 2
 Items: Full Restore / Hyper Potion
@@ -6740,7 +6740,7 @@ Level: 64
 === TRAINER_CATHERINE_4 ===
 Name: LUCAS
 Class: Rival Hns
-Pic: School Kid M
+Pic: Sinnoh Lucas
 Gender: Male
 Music: Hg Boy 2
 Items: Full Restore / Full Restore
@@ -6793,7 +6793,7 @@ Level: 79
 === TRAINER_CYNDY_2 ===
 Name: DAWN
 Class: Rival Hns
-Pic: Lass
+Pic: Sinnoh Dawn
 Gender: Female
 Music: Hg Girl 1
 Items: Full Restore / Full Restore
@@ -6847,7 +6847,7 @@ Ability: Torrent
 === TRAINER_CYNDY_3 ===
 Name: CHARON
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Sinnoh Charon
 Gender: Male
 Music: Hg Suspicious 1
 Items: Full Restore / Full Restore
@@ -6887,7 +6887,7 @@ Ability: Adaptability
 === TRAINER_STEVE_2 ===
 Name: PAUL
 Class: Cooltrainer Hns
-Pic: Cooltrainer M
+Pic: Sinnoh Paul
 Gender: Male
 Music: Silver
 Items: Full Restore / Full Restore
@@ -6945,7 +6945,7 @@ Ability: Motor Drive
 === TRAINER_STEVE_3 ===
 Name: RILEY
 Class: Cooltrainer Hns
-Pic: Cooltrainer M
+Pic: Sinnoh Riley
 Gender: Male
 Music: Hg Sage
 Items: Full Restore / Full Restore
@@ -6995,7 +6995,7 @@ Ability: Inner Focus
 === TRAINER_CYNDY_4 ===
 Name: ZOEY
 Class: Beauty Hns
-Pic: Cooltrainer F
+Pic: Sinnoh Zoey
 Gender: Female
 Music: Hg Girl 2
 Items: Full Restore / Full Restore
