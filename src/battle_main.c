@@ -488,6 +488,8 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_ATHLETE] =              { _("ATHLETE"), 25 },
     // Hoenn & Seek (Dec 21): PALMER, BARRY's dad (src/hoenn_barry.c)
     [TRAINER_CLASS_TOWER_TYCOON] =         { _("TOWER TYCOON"), 30 },
+    // Hoenn & Seek (Dec 23): AYA and SHIZUKA, paid like the NINJA BOYs they train with
+    [TRAINER_CLASS_NINJA_GIRL] =           { _("NINJA GIRL"), 3 },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

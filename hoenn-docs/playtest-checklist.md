@@ -1797,7 +1797,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## The last recolors (Dec 23)
 - [ ] ANAMARIA (CHERRYGROVE House 3): do the pinned-up hair with a pencil, teal dress and labeled apron suit her?
 - [ ] KENJI and SHIN (ROUTE 7, CELADON MANSION 2F), HOLLIS (the guide gent, from the start of the game) and PERCY (GOLDENROD House 3): do they match their battle pictures?
-- [ ] JANINE's five students: does each gi give away the right disguise?
+- [ ] JANINE's five students: does each gi give away the right disguise? Do AYA and SHIZUKA read as girls on a phone screen?
 
 ## Event review (Dec 22; `event-review.md`)
 - [ ] ROUTE 45 at night: URSARING climbs the cliff until it's off screen, then you follow. By day it's a short hop. Does the wait feel right at normal speed?
