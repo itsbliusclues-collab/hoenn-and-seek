@@ -7,7 +7,7 @@ set -e
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 DIR=${1:-$HOME/emu}
 mkdir -p "$DIR/pt"
-if ! [ -x "$DIR/harness" ]; then
+if ! [ "$DIR/harness" -nt "$REPO/tools/hoenn/emu/harness.c" ]; then  # missing, or older than its source
   dpkg -s libmgba-dev >/dev/null 2>&1 || sudo apt-get install -y libmgba-dev libpng-dev
   gcc -O2 -o "$DIR/harness" "$REPO/tools/hoenn/emu/harness.c" -lmgba -lpng
 fi

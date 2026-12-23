@@ -1781,3 +1781,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Playthrough fixes (Dec 22)
 - [ ] MOM's tip about your starter's family: does it come at a good moment (3 BADGES, 4 for TOTODILE)?
 - [ ] On a save that's a few days old, pick a day and then a time at a POKéMON CENTER clock: the start menu still shows that day.
+
+## Event review (Dec 22; `event-review.md`)
+- [ ] ROUTE 45 at night: URSARING climbs the cliff until it's off screen, then you follow. By day it's a short hop. Does the wait feel right at normal speed?
+- [ ] GREEN on the cape: say NO to her tag battle. The two grunts leave by the stairs and come back up them next time.
+- [ ] Friends' lines after your events no longer end on "That was you, right?". Do the calls from BRENDAN, MAY, ETHAN and LYRA still sound like them?
+- [ ] SILVER reading GIOVANNI's letter: no name card on the letter itself, `???` or his name on his own lines.

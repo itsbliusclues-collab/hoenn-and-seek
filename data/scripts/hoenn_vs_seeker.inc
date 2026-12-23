@@ -25,12 +25,9 @@ HoennSeek_EventScript_SeekerNeighborGive:
 	call HoennSeek_EventScript_NeighborSpeaker
 	msgbox HoennSeek_Text_SeekerNeighborHowTo, MSGBOX_DEFAULT
 	closemessage
-	specialvar VAR_RESULT, HoennNeighborLeaveDir
-	call_if_eq VAR_RESULT, DIR_NORTH, HoennSeek_EventScript_NeighborLeaveNorth
-	call_if_eq VAR_RESULT, DIR_SOUTH, HoennSeek_EventScript_NeighborLeaveSouth
-	call_if_eq VAR_RESULT, DIR_WEST, HoennSeek_EventScript_NeighborLeaveWest
-	call_if_eq VAR_RESULT, DIR_EAST, HoennSeek_EventScript_NeighborLeaveEast
-	removeobject VAR_LAST_TALKED
+	copyvar VAR_0x8004, VAR_LAST_TALKED
+	setvar VAR_0x8005, HOENN_LEAVE_RUN
+	call HoennSeek_EventScript_LeaveOffScreen
 	release
 	end
 HoennSeek_EventScript_SeekerNeighborNoRoom:

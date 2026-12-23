@@ -446,6 +446,7 @@ PALETTE = FC 05 @ used in credits
 FONT = FC 06 @ Given a font id, or use font constants below instead
 RESET_FONT = FC 07
 PAUSE = FC 08 @ manually print the wait byte after this, havent mapped them
+NARRATION = FC 08 00 @ Hoenn & Seek: this page is narration, so no name card (src/hoenn_speaker.c)
 PAUSE_UNTIL_PRESS = FC 09
 WAIT_SE = FC 0A
 PLAY_BGM = FC 0B

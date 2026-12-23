@@ -395,8 +395,9 @@ HoennSeek_Text_CallRainbow:
 	.string "A rainbow over TIN TOWER at dawn,\n"
 	.string "and a bird of every color flying\l"
 	.string "into it!\p"
-	.string "They said a trainer from out of town\n"
-	.string "saw it too. That was you, right?\p"
+	.string "They said a trainer from NEW BARK\n"
+	.string "TOWN saw it too. So what are you\l"
+	.string "waiting for?\p"
 	.string "Go climb that tower at dawn!$"
 
 HoennSeek_Text_SoilPlain:

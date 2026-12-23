@@ -547,7 +547,7 @@ HoennSeek_Text_SchoolsKeepGoing:
 HoennSeek_Text_SchoolsAllBeaten:
 	.string "You beat both sides?\n"
 	.string "Then nobody's right…\p"
-	.string "The KARATE KING and SABRINA want\n"
+	.string "{NARRATION}The KARATE KING and SABRINA want\n"
 	.string "to talk. At the DOJO MASTER's\l"
 	.string "house, by the POKéMON CENTER.$"
 
@@ -563,7 +563,7 @@ HoennSeek_Text_SchoolsMeeting:
 	.string "the other.$"
 
 HoennSeek_Text_SchoolsHandshake:
-	.string "The KARATE KING and SABRINA\n"
+	.string "{NARRATION}The KARATE KING and SABRINA\n"
 	.string "shook hands.\p"
 	.string "KARATE KING: A joint class, every\n"
 	.string "week. No more fights in the street!\p"
@@ -688,21 +688,22 @@ HoennSeek_EventScript_FamilyBoyReact2:
 	msgbox HoennSeek_Text_FamilyBoyReact2, MSGBOX_DEFAULT
 	goto HoennSeek_EventScript_FamilyAdopt
 
-@ VAR_0x8004 = the pick (1-3). The FRIEND BALL comes first, so a full BAG
+@ VAR_0x8004 = the pick (1-3). Room for the FRIEND BALL is checked first, so a full BAG
 @ leaves the family waiting rather than losing the gift.
 HoennSeek_EventScript_FamilyAdopt:
 	goto_if_eq VAR_HOENN_STORY_FAMILIES, 3, HoennSeek_EventScript_FamilyAdoptLast
-	giveitem ITEM_FRIEND_BALL
+	checkitemspace ITEM_FRIEND_BALL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	goto HoennSeek_EventScript_FamilyGoHome
 
 HoennSeek_EventScript_FamilyAdoptLast:
 	checkitemspace ITEM_POWER_BAND
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
-	giveitem ITEM_FRIEND_BALL
+	checkitemspace ITEM_FRIEND_BALL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 HoennSeek_EventScript_FamilyGoHome:
 	msgbox HoennSeek_Text_FamilyThanks, MSGBOX_DEFAULT
+	giveitem ITEM_FRIEND_BALL
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
 	special HoennFamilyAdopt
@@ -1304,7 +1305,7 @@ HoennSeek_Text_FujiMarowakTruth:
 	.string "on the stone.$"
 
 HoennSeek_Text_FujiMarowakArrives:
-	.string "MAROWAK walked in and stood\n"
+	.string "{NARRATION}MAROWAK walked in and stood\n"
 	.string "beside MR. FUJI.$"
 
 HoennSeek_Text_FujiMarowakOffer:
@@ -1316,7 +1317,7 @@ HoennSeek_Text_FujiMarowakOffer:
 	.string "Will you take MAROWAK with you?$"
 
 HoennSeek_Text_FujiMarowakJoined:
-	.string "MAROWAK joined you!$"
+	.string "{NARRATION}MAROWAK joined you!$"
 
 HoennSeek_Text_FujiMarowakNoRoom:
 	.string "MR. FUJI: You have no room for it\n"
@@ -1722,47 +1723,47 @@ HoennSeek_Text_SilverLetterMeet:
 	.string "I don't care.$"
 
 HoennSeek_Text_SilverLetterRead:
-	.string "You opened the letter and read it\n"
+	.string "{NARRATION}You opened the letter and read it\n"
 	.string "out loud.$"
 
 HoennSeek_Text_GiovanniLetter1:
-	.string "“To my son,$"
+	.string "{NARRATION}“To my son,$"
 
 HoennSeek_Text_GiovanniLetter2:
-	.string "A child beat me today. The third\n"
+	.string "{NARRATION}A child beat me today. The third\n"
 	.string "time. I think he'll be the last.$"
 
 HoennSeek_Text_GiovanniLetter3:
-	.string "I told you that strength was the\n"
+	.string "{NARRATION}I told you that strength was the\n"
 	.string "only thing that mattered. I built\l"
 	.string "everything I have on that, and I\l"
 	.string "made you watch me do it.$"
 
 HoennSeek_Text_GiovanniLetter4:
-	.string "It isn't true. Today I watched that\n"
+	.string "{NARRATION}It isn't true. Today I watched that\n"
 	.string "child's POKéMON get up again and\l"
 	.string "again for him, and I couldn't name\l"
 	.string "one of mine that would do the same\l"
 	.string "for me.$"
 
 HoennSeek_Text_GiovanniLetter5:
-	.string "I'm leaving. I won't ask you to\n"
+	.string "{NARRATION}I'm leaving. I won't ask you to\n"
 	.string "forgive me. I won't ask you to\l"
 	.string "follow me.$"
 
 HoennSeek_Text_GiovanniLetter6:
-	.string "Don't become what I was.\n"
+	.string "{NARRATION}Don't become what I was.\n"
 	.string "Become something I couldn't.$"
 
 HoennSeek_Text_GiovanniLetter7:
-	.string "Your father”$"
+	.string "{NARRATION}Your father”$"
 
 HoennSeek_Text_SilverLetterSilence:
 	.string "SILVER: …\p"
 	.string "…Doesn't change anything.$"
 
 HoennSeek_Text_SilverLetterChoice:
-	.string "Give SILVER the letter?\n"
+	.string "{NARRATION}Give SILVER the letter?\n"
 	.string "(NO: tear it up, as he asks.)$"
 
 HoennSeek_Text_SilverLetterGive:
@@ -1772,7 +1773,7 @@ HoennSeek_Text_SilverLetterGive:
 
 HoennSeek_Text_SilverLetterTear:
 	.string "SILVER: Tear it up.\p"
-	.string "You tore the letter in half,\n"
+	.string "{NARRATION}You tore the letter in half,\n"
 	.string "then in half again.\p"
 	.string "SILVER: …Battle me. Now.$"
 
@@ -2062,10 +2063,10 @@ HoennSeek_EventScript_DiglettForemanMap:
 	checkitemspace ITEM_ROCKY_HELMET
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	msgbox HoennSeek_Text_DiglettForemanMap, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_DiglettForemanGifts, MSGBOX_DEFAULT
 	giveitem ITEM_ROCKY_HELMET
 	giveitem ITEM_SOFT_SAND
 	setflag FLAG_HOENN_DIGLETT_DONE
-	msgbox HoennSeek_Text_DiglettForemanGifts, MSGBOX_DEFAULT
 	release
 	end
 HoennSeek_EventScript_DiglettForemanAfter:
@@ -2483,7 +2484,7 @@ HoennSeek_Text_GordonDefeatLast:
 	.string "wanted to finish.$"
 
 HoennSeek_Text_GordonLastAfter:
-	.string "Here. My TAUROS's favourite move.\n"
+	.string "Here. My TAUROS's favorite move.\n"
 	.string "It's never once held back.$"
 
 HoennSeek_Text_GordonGoodbye:
@@ -3296,9 +3297,9 @@ HoennSeek_Text_WardenTeethLost:
 	.string "around me thith morning…$"
 
 HoennSeek_Text_TeethKanga:
-	.string "The KANGASKHAN reached into her\n"
+	.string "{NARRATION}The KANGASKHAN reached into her\n"
 	.string "pouch and pulled out…\p"
-	.string "…a set of gold teeth!\n"
+	.string "{NARRATION}…a set of gold teeth!\n"
 	.string "She looks very pleased with herself.$"
 
 HoennSeek_Text_WardenTeethBack:
@@ -3358,7 +3359,7 @@ HoennSeek_Text_DratiniWait:
 	.string "Watch the water.$"
 
 HoennSeek_Text_DratiniFamily:
-	.string "A DRAGONAIR and a little DRATINI\n"
+	.string "{NARRATION}A DRAGONAIR and a little DRATINI\n"
 	.string "surfaced in the moonlight!\p"
 	.string "WARDEN: There's been a DRAGONAIR\n"
 	.string "in this cove since before I was\l"
@@ -3832,7 +3833,7 @@ HoennSeek_Text_JanineNinjasAfter:
 
 HoennSeek_Text_Ninja1Seen:
 	.string "This statue wasn't here yesterday.\n"
-	.string "Is it... breathing?\p"
+	.string "Is it… breathing?\p"
 	.string "KOJI: You saw through me? Then you\n"
 	.string "will battle me!$"
 
@@ -3840,8 +3841,8 @@ HoennSeek_Text_Ninja1Beaten:
 	.string "KOJI: I held still for six hours!$"
 
 HoennSeek_Text_Ninja2Seen:
-	.string "This fisherman's line isn't even in\n"
-	.string "the water...\p"
+	.string "This fisherman's line isn't even\n"
+	.string "in the water…\p"
 	.string "AYA: Not one bite all morning. Mine\n"
 	.string "will be on you instead!$"
 
@@ -3850,7 +3851,7 @@ HoennSeek_Text_Ninja2Beaten:
 
 HoennSeek_Text_Ninja3Seen:
 	.string "This cardboard box has feet. And\n"
-	.string "it's shuffling away...\p"
+	.string "it's shuffling away…\p"
 	.string "HANZO: No one ever looks in boxes!\n"
 	.string "Why did you look in me?$"
 
@@ -3860,7 +3861,7 @@ HoennSeek_Text_Ninja3Beaten:
 
 HoennSeek_Text_Ninja4Seen:
 	.string "This tree is on the wrong tile.\n"
-	.string "Trees don't move...\p"
+	.string "Trees don't move…\p"
 	.string "SHIZUKA: This one does! Hyaah!$"
 
 HoennSeek_Text_Ninja4Beaten:
@@ -3872,16 +3873,16 @@ HoennSeek_Text_Ninja5Seen:
 	.string "Have at you!$"
 
 HoennSeek_Text_Ninja5Beaten:
-	.string "RYUJI: My eyes were so dry...$"
+	.string "RYUJI: My eyes were so dry…$"
 
 HoennSeek_Text_NinjaFound:
-	.string "The student vanished in a puff of\n"
+	.string "{NARRATION}The student vanished in a puff of\n"
 	.string "smoke! Found: {STR_VAR_1} of 5.$"
 
 HoennSeek_Text_NinjaFoundAll:
-	.string "The student vanished in a puff of\n"
+	.string "{NARRATION}The student vanished in a puff of\n"
 	.string "smoke! That's all five.\p"
-	.string "Better go tell JANINE on ROUTE 15.$"
+	.string "{NARRATION}Better go tell JANINE on ROUTE 15.$"
 
 @ K21 The CYCLING ROAD gang: on weekends a biker gang hangs around both
 @ CYCLING ROAD gates. Their starter at ROUTE 16's gate times you from the gate's
@@ -4035,7 +4036,7 @@ HoennSeek_Text_CycleStarterGo:
 	.string "The clock's running! Go, go!$"
 
 HoennSeek_Text_CycleGo:
-	.string "BIKER: Three, two, one... GO!$"
+	.string "BIKER: Three, two, one… GO!$"
 
 HoennSeek_Text_CycleSlow:
 	.string "BIKER: {STR_VAR_1} seconds. The time to\n"
@@ -4056,7 +4057,7 @@ HoennSeek_Text_CycleDukeIntro:
 	.string "if your POKéMON keep up!$"
 
 HoennSeek_Text_CycleDukeDefeat:
-	.string "Eating my own dust...$"
+	.string "Eating my own dust…$"
 
 HoennSeek_Text_CycleDukeWon:
 	.string "DUKE: Fine, fine. The road's yours\n"
@@ -4136,14 +4137,14 @@ HoennSeek_EventScript_PuffNoRoom:
 HoennSeek_Text_PuffSings:
 	.string "The JIGGLYPUFF puffs up its cheeks\n"
 	.string "and grabs a marker like a microphone.\p"
-	.string "Jiggly... jigglypuff... puuuff...$"
+	.string "Jiggly… jigglypuff… puuuff…$"
 
 HoennSeek_Text_PuffAsleep:
-	.string "Its song is so soothing...\n"
-	.string "Your eyes are getting heavy...$"
+	.string "Its song is so soothing… Your eyes\n"
+	.string "are getting heavy…$"
 
 HoennSeek_Text_PuffWakeUp:
-	.string "...You wake up a while later.\p"
+	.string "…You wake up a while later.\p"
 	.string "The JIGGLYPUFF is gone. Everyone\n"
 	.string "slept through its song again.\p"
 	.string "It must have been upset. Somebody\n"
@@ -4279,9 +4280,9 @@ HoennSeek_Text_BlaineQuizStart:
 	.string "miss my quiz!\p"
 	.string "I wrote all my riddles in one book,\n"
 	.string "and now it's lost on these islands.\p"
-	.string "I left myself a trail of riddles to\n"
-	.string "find it... and I can't solve my own\l"
-	.string "riddles! Hah! You try. Ready?$"
+	.string "I left myself a trail of riddles\n"
+	.string "to find it… and I can't solve my\l"
+	.string "own riddles! Hah! You try. Ready?$"
 
 HoennSeek_Text_QuizRiddle1:
 	.string "QUESTION ONE!\p"
@@ -4319,7 +4320,7 @@ HoennSeek_Text_QuizRiddle5:
 
 HoennSeek_Text_QuizScrollFound:
 	.string "There's a scroll tucked in here!\n"
-	.string "It's BLAINE's handwriting...$"
+	.string "It's BLAINE's handwriting…$"
 
 HoennSeek_Text_QuizScrollAgain:
 	.string "BLAINE's scroll is still here.$"
@@ -4332,8 +4333,9 @@ HoennSeek_Text_BlaineQuizStuck:
 HoennSeek_Text_QuizNurse:
 	.string "Oh! BLAINE's riddle book? He gave it\n"
 	.string "to me years ago, for safekeeping.\p"
-	.string "...He forgot, didn't he? Of course\n"
-	.string "he did. Please take it back to him.$"
+	.string "…He forgot, didn't he? Of course\n"
+	.string "he did. Please take it back\l"
+	.string "to him.$"
 
 HoennSeek_Text_BlaineQuizBook:
 	.string "BLAINE: My riddle book! The NURSE\n"
@@ -5185,7 +5187,7 @@ HoennSeek_Text_LabChiefNoMewtwo:
 
 HoennSeek_Text_LabMewtwoBack:
 	.string "KESSLER: Ha! Running already?\p"
-	.string "MEWTWO steps back to his side.\n"
+	.string "{NARRATION}MEWTWO steps back to his side.\n"
 	.string "Its armor is covered in cracks.$"
 
 HoennSeek_Text_LabChiefBegs:
@@ -5447,7 +5449,7 @@ HoennSeek_Text_GardenErikaAsk:
 
 HoennSeek_Text_GardenErikaCount:
 	.string "ERIKA: Names on the petition: {STR_VAR_1}\n"
-	.string "of ten. Seeds: {STR_VAR_2} of three.\p"
+	.string "of 10. Seeds: {STR_VAR_2} of 3.\p"
 	.string "Ask the people of CELADON and\n"
 	.string "SAFFRON. They're kinder than the\l"
 	.string "GAME CORNER makes them look.$"
@@ -5495,8 +5497,8 @@ HoennSeek_Text_GardenSeedGranny:
 	.string "Take some of mine, dear.$"
 
 HoennSeek_Text_GardenSeedGot:
-	.string "You got seeds for ERIKA's garden!\n"
-	.string "That's {STR_VAR_2} of three.$"
+	.string "{NARRATION}You got seeds for ERIKA's garden!\n"
+	.string "That's {STR_VAR_2} of 3.$"
 
 @ K7 The stolen scroll: after K6, JANINE (her weekend chain) says her father
 @ kept a study above FUCHSIA's house by the pond. A latch under the lamp
@@ -5685,9 +5687,10 @@ HoennSeek_EventScript_TrailKoffing::
 HoennSeek_EventScript_KoffingBeachEnd::
 	lockall
 	call HoennSeek_EventScript_KoffingPiece
-	applymovement LOCALID_HOENN_KOFFING_BEACH, HoennSeek_Movement_KoffingFloatOffNorth
-	waitmovement 0
-	removeobject LOCALID_HOENN_KOFFING_BEACH
+	closemessage
+	setvar VAR_0x8004, LOCALID_HOENN_KOFFING_BEACH
+	setvar VAR_0x8005, HOENN_LEAVE_FLOAT
+	call HoennSeek_EventScript_LeaveOffScreen
 	setflag FLAG_HOENN_HIDE_KOFFING_BEACH
 	setvar VAR_HOENN_STORY_STUDY, HOENN_STUDY_BEACH
 	clearflag FLAG_HOENN_HIDE_KOFFING_MOUNTAIN
@@ -5726,12 +5729,6 @@ HoennSeek_EventScript_KoffingCaveEnd::
 @ KOFFING now floats where its line says it went before it's removed: off the
 @ BEACH's north edge, into the MOUNTAIN's cave mouth behind the rock, up onto
 @ the CAVE's ledge (where the lair KOFFING then appears).
-HoennSeek_Movement_KoffingFloatOffNorth:
-	walk_slow_up
-	walk_slow_up
-	walk_slow_up
-	step_end
-
 HoennSeek_Movement_KoffingIntoCave:
 	walk_slow_up
 	walk_slow_up
@@ -5931,7 +5928,7 @@ HoennSeek_Text_KoffingPiece:
 	.string "KOGA's scroll! That's {STR_VAR_1} of 4.$"
 
 HoennSeek_Text_KoffingLastPiece:
-	.string "You picked up the last piece of\n"
+	.string "{NARRATION}You picked up the last piece of\n"
 	.string "KOGA's scroll! That's 4 of 4.$"
 
 HoennSeek_Text_KoffingToMountain:
@@ -5947,11 +5944,11 @@ HoennSeek_Text_KoffingToLedge:
 	.string "ledge. It still has the last piece!$"
 
 HoennSeek_Text_KoffingLair:
-	.string "KOFFING: Kofff!\p"
-	.string "It won't give up the last piece!$"
+	.string "{NARRATION}Kofff!\p"
+	.string "{NARRATION}It won't give up the last piece!$"
 
 HoennSeek_Text_KoffingLairFled:
-	.string "The KOFFING fled into the dark\n"
+	.string "{NARRATION}The KOFFING fled into the dark\n"
 	.string "and let go of the last piece.$"
 
 HoennSeek_Text_KoffingLairCaught:
@@ -5959,7 +5956,7 @@ HoennSeek_Text_KoffingLairCaught:
 	.string "piece of the scroll.$"
 
 HoennSeek_Text_KoffingScrollMap:
-	.string "The pieces fit together: it's a\n"
+	.string "{NARRATION}The pieces fit together: it's a\n"
 	.string "map! A tunnel runs from this ledge\l"
 	.string "back to the study in FUCHSIA.$"
 
@@ -6356,7 +6353,7 @@ HoennSeek_Text_BillLinkThanks:
 	.string "the occasion.$"
 
 HoennSeek_Text_BillLinkWallpaper:
-	.string "The LINKED wallpaper can now be\n"
+	.string "{NARRATION}The LINKED wallpaper can now be\n"
 	.string "used in the PC's JOHTO-KANTO list!$"
 
 HoennSeek_Text_BillPCDitto:
@@ -6508,7 +6505,8 @@ HoennSeek_Text_FeudPortMeet:
 	.string "came all the way on the ferry.$"
 
 HoennSeek_Text_FeudPortSwap:
-	.string "SLATEPORT: …It's been thirty years.\n"
+	.string "SLATEPORT: …It's been\n"
+	.string "thirty years.\p"
 	.string "VERMILION: Thirty-one.\p"
 	.string "SLATEPORT: I brought you a portrait\n"
 	.string "of our members.\p"

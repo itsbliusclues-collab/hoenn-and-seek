@@ -958,4 +958,11 @@
 // The Sinnoh visitors (Dec 20): their own save block.
 #include "constants/hoenn_events_sinnoh.h"
 
+// How someone leaves (VAR_0x8005 for HoennSeek_EventScript_LeaveOffScreen,
+// data/scripts/hoenn_leave.inc).
+#define HOENN_LEAVE_WALK   0
+#define HOENN_LEAVE_RUN    1
+#define HOENN_LEAVE_FLY    2 // up off the top of the screen, over trees and roofs
+#define HOENN_LEAVE_FLOAT  3 // the same, slowly
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_3_H

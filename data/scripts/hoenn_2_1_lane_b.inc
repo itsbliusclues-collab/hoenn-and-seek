@@ -196,8 +196,8 @@ HoennSeek_EventScript_ChainBrockDayCare::
 HoennSeek_EventScript_ChainBrockQuizRight:
 	msgbox HoennSeek_Text_ChainBrockQuizRight, MSGBOX_DEFAULT
 HoennSeek_EventScript_ChainBrockDayCareGift:
-	giveitem ITEM_EVERSTONE
 	msgbox HoennSeek_Text_ChainBrockDayCare2, MSGBOX_DEFAULT
+	giveitem ITEM_EVERSTONE
 	setvar VAR_0x8004, HOENN_CHAIN_BROCK
 	special HoennChainStepDone
 	release
