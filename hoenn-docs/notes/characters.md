@@ -113,14 +113,15 @@ Aidan sent the "Gen 4-5 Trainers Gen3 OW" pack and left the choice of who gets w
 | HGSS Gentleman | HIROSHI, the HYPNO father (K20) |
 | HGSS Burglar | GUS (CERULEAN's burglar errand) |
 | DP Ruin Maniac | VANCE, the SAFARI poacher (K18; his class is RUIN MANIAC too) |
-| DP Sailor | HAMISH, the dockers' boss (K4) |
-| DP Camper, Picnicker | DREW and ELLE (K11) |
+| DP Sailor, in navy | HAMISH, the dockers' boss (K4) |
+| DP Camper, Picnicker, in rust orange | DREW and ELLE (K11) |
 | HGSS Ace Trainers | REID and TESSA (K30) |
-| BW Black Belt, Battle Girl | KOJI and MIKA (K30) |
+| BW Black Belt in a black gi, Battle Girl | KOJI and MIKA (K30) |
 | BW Twins | MIA and PIA (H25) |
 | DP Painter (walking only) | LILYCOVE MUSEUM's painter (H59) |
 
 - **To add another:** a row in `CAST` in `tools/hoenn/import_trainer_pack.py` (its header explains the conversion; the pack itself isn't in the repo), then the same tables as any object and trainer pic (`grep -rn Hiroshi src include`).
+- **Named characters shouldn't look like the regular trainers beside them** (Aidan). The four with a color in the table looked too much like the game's own SAILOR, CAMPER, PICNICKER and BLACK BELT, so `RECOLOR` in the tool changes their clothes, and `KEEP` protects eyes, mouths and the POKé BALL.
 - **Partners share a walking palette** (`SHARED` in the tool: ELLE has DREW's, TESSA REID's, MIKA KOJI's), or ROUTE 22 and the FIGHTING DOJO go over the nine palettes a screen has. `check_screens.py` and `ow_sheets.py` read `hoenn_people_graphics_info.h` for this, so write its structs out in full, not with a macro.
 - **No automatic name card** for them (`sNamedSprites`): "The thief dropped a sack…" would get GUS's.
 - **Left alone:** MAUVILLE's visiting bard calls himself "an old bard", so the young Rocker doesn't fit.

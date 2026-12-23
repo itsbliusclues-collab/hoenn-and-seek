@@ -15,6 +15,9 @@ frames, doubled). For each character in CAST this writes graphics/hoenn/people/:
                          never touched.
   <name>_overworld.png   9 frames of 16x32 stacked vertically, sAnimTable_Standard's
                          order. The game mirrors "left" for "right".
+Four of them looked too much like the game's own SAILOR, CAMPER, PICNICKER and
+BLACK BELT, so RECOLOR gives them other clothes (Aidan asked, Dec 22): only the
+colors change, no pixel moves.
 Both keep 15 colors + transparent (import_friend_pics.py's merge if there are more).
 
 Usage: tools/hoenn/import_trainer_pack.py PACK_DIR            write the game's files
@@ -53,6 +56,27 @@ CAST = {
 # Partners who stand side by side share one walking palette: the GBA shows 16
 # sprite palettes at once, and ROUTE 22 and the DOJO are at check_screens.py's limit.
 SHARED = [("drew", "elle"), ("reid", "tessa"), ("koji", "mika")]
+# New clothes: {old color: new color} for the picture and the walking sheet, after
+# gba() rounding. KEEP: boxes (left, top, right, bottom) of the 64x64 picture that
+# share a color with the clothes and stay as drawn (eyes, a mouth, a POKé BALL).
+RUST = {"50a090": "d87030", "60b098": "e88848", "409080": "d87030", "587878": "a04820", "486868": "a04820",
+        "404850": "582818", "283038": "502018"}
+RECOLOR = {
+    # a boss's navy uniform, cream stripes
+    "hamish": ({"f8f8f8": "405890", "c0c0e0": "304070", "787898": "202848", "6878a8": "e8e0c8", "485880": "c0b090"},
+               {"f8f8f8": "405890", "c0c0e0": "304070", "c0c8d8": "385080", "787898": "202848", "6878a8": "e8e0c8",
+                "485880": "6880b8"}),
+    "drew": (RUST | {"d85840": "f0d068"}, RUST | {"c84830": "f0d068"}),
+    "elle": (RUST | {"d85840": "f0d068"}, RUST | {"c84830": "f0d068"}),
+    # a black gi
+    "koji": ({"f8f8f8": "686880", "d0d0b8": "484858", "a8a088": "303040", "384048": "202030"},) * 2,
+}
+KEEP = {
+    "hamish": [(27, 8, 40, 15), (18, 18, 33, 26)],
+    "drew": [(28, 17, 38, 23), (48, 12, 60, 23)],
+    "elle": [(19, 21, 29, 28)],
+    "koji": [(23, 9, 37, 20)],
+}
 SIZE = 64
 MAX_COLORS = 15
 # sAnimTable_Standard's nine frames as (row, column) of the walking sheet:
@@ -119,6 +143,17 @@ def gba(c):
     return tuple(v >> 3 << 3 for v in c[:3])
 
 
+def recolor(im, colors, keep=()):
+    out = im.copy()
+    for y in range(im.height):
+        for x in range(im.width):
+            p = im.getpixel((x, y))
+            new = colors.get("%02x%02x%02x" % gba(p))
+            if p[3] >= 128 and new and not any(l <= x < r and t <= y < b for l, t, r, b in keep):
+                out.putpixel((x, y), tuple(bytes.fromhex(new)) + (255,))
+    return out
+
+
 def indexed(im):
     """RGBA -> 16-color image. Colors the GBA can't tell apart become one, then the
     cheapest pair (how different, times how many pixels change) until 15 are left."""
@@ -148,11 +183,14 @@ def sprites(pack):
     """{name: (front pic or None, overworld sheet)}, both indexed."""
     fronts, walks = {}, {}
     for name, (pic, walk, face, _, _) in CAST.items():
-        fronts[name] = pic and indexed(fit(halve(Image.open(os.path.join(pack, pic + ".png"))), face))[0]
+        new_front, new_walk = RECOLOR.get(name, ({}, {}))
+        front = pic and fit(halve(Image.open(os.path.join(pack, pic + ".png"))), face)
+        fronts[name] = front and indexed(recolor(front, new_front, KEEP.get(name, ())))[0]
         sheet = halve(Image.open(os.path.join(pack, walk + ".png")))
         walks[name] = Image.new("RGBA", (16, 32 * len(FRAMES)))
         for i, (r, c) in enumerate(FRAMES):
             walks[name].paste(sheet.crop((16 * c, 24 * r, 16 * c + 16, 24 * r + 24)), (0, 32 * i + 8))
+        walks[name] = recolor(walks[name], new_walk)
     paired = {n for group in SHARED for n in group}
     out = {}
     for group in SHARED + [(n,) for n in CAST if n not in paired]:
