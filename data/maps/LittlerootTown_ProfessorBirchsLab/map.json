@@ -113,7 +113,7 @@
       "flag": "FLAG_HOENN_HIDE_LAB_WALLY"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_ROWAN",
       "x": 4,
       "y": 2,
       "elevation": 3,
@@ -126,7 +126,7 @@
       "flag": "FLAG_HOENN_HIDE_ROWAN_HOENN"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LUCAS",
       "x": 5,
       "y": 2,
       "elevation": 3,
@@ -139,7 +139,7 @@
       "flag": "FLAG_HOENN_HIDE_ROWAN_HOENN"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_DAWN",
       "x": 3,
       "y": 2,
       "elevation": 3,

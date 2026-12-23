@@ -122,7 +122,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_VISITOR_ROARK",
-      "graphics_id": "OBJ_EVENT_GFX_HIKER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_ROARK",
       "x": 4,
       "y": 5,
       "elevation": 3,

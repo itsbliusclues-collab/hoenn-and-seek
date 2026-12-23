@@ -622,7 +622,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_PAUL",
-      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_PAUL",
       "x": 25,
       "y": 66,
       "elevation": 3,

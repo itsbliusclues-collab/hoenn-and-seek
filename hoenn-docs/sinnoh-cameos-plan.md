@@ -1,6 +1,6 @@
 # Sinnoh visitors: rough cameo plan
 
-Status: **everyone is built (Dec 21, PR #374) and has a real battle picture (Dec 22); real walking sprites are left.** How it works is in `notes/sinnoh-visitors.md`. This was the plan (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved. Aidan answered the open questions the same day (see "Decisions" at the end): the cast stands, BRIDGETTE stays separate, characters share a scene only if they meet in the games, anime or Pokémon Masters, and only the fan favorites get weekend spots.
+Status: **everyone is built (Dec 21, PR #374) and has their own battle picture and walking sprite (Dec 23).** How it works is in `notes/sinnoh-visitors.md`. This was the plan (Dec 20 2026, Aidan: "follow the games and the anime in terms of characterization. Come up with a rough plan for each character you think deserves a cameo"). Each entry below is a starting point for Aidan to cut, swap or approve. Nothing here changes existing scenes until it's approved. Aidan answered the open questions the same day (see "Decisions" at the end): the cast stands, BRIDGETTE stays separate, characters share a scene only if they meet in the games, anime or Pokémon Masters, and only the fan favorites get weekend spots.
 
 ## Built so far
 
@@ -80,7 +80,7 @@ Status: **everyone is built (Dec 21, PR #374) and has a real battle picture (Dec
 - **Never in two places.** A visitor uses days that no leader weekend spot, JENNY case or the Hoenn E4 open house (Sundays) already uses at that spot. A Sinnoh leader stays put on the days they're shown.
 - **Gated by progress.** Before a region's league they only talk (lore, hints, a small gift). After it they battle, with teams balanced to that region's level cap. Rematches go through the Vs. Seeker.
 - **Woven in (Dec 17 rule).** Each visitor is named by at least two other texts (a local NPC, a hint, a phone call, a journal rumor), read the town's text first, and old lines get variants instead of contradictions.
-- **Sprites are placeholders first.** The build has no Sinnoh trainer pics or overworlds yet. Each visitor gets a placeholder (Nov 28 rule), with mockups before any real art goes in.
+- **Sprites were placeholders first** (all 24 have their own since Dec 23)**.** The build has no Sinnoh trainer pics or overworlds yet. Each visitor gets a placeholder (Nov 28 rule), with mockups before any real art goes in.
 - **Species are fine.** Every signature Pokémon below is in the build's species data (Garchomp, Luxray, Infernape, Empoleon, Bastiodon, Rampardos, Floatzel, Mismagius, Drifblim, Froslass, Abomasnow, Drapion, Hippowdon, Bronzong, Spiritomb, Lucario and others). Gastrodon and Cherrim need their form names checked.
 
 ## Who gets a cameo

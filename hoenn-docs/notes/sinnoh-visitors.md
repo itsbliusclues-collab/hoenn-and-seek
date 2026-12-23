@@ -4,7 +4,9 @@ Read this before you touch a SINNOH character: the GYM LEADERS and ELITE FOUR on
 
 The plan, who's who, where each trait comes from and Aidan's decisions are in `hoenn-docs/sinnoh-cameos-plan.md`. 
 
-**Sprites (Dec 22, Aidan):** 21 of them have their own battle picture, `Sinnoh <Name>` in the `.party` file. They're Diamond, Pearl and Platinum's own, brought from 80x80 to 64x64 by `tools/hoenn/install_sinnoh_pics.py`: it drops the body rows nobody misses instead of shrinking, so faces and lines stay sharp. PAUL is EPaulM's (credited), and ZOEY is drawn over Diamond/Pearl's RANGER. **The walking sprites are all still placeholders** (PAUL's is in EPaulM's sheet, `hoenn-docs/2.3-mockups/sinnoh-gen4/`). ROWAN, REGGIE and LOOKER don't battle, so they only need walking sprites. Test: `sinnoh_pics_run.py`.
+**Sprites (Dec 22, Aidan):** 21 of them have their own battle picture, `Sinnoh <Name>` in the `.party` file. They're Diamond, Pearl and Platinum's own, brought from 80x80 to 64x64 by `tools/hoenn/install_sinnoh_pics.py`: it drops the body rows nobody misses instead of shrinking, so faces and lines stay sharp. PAUL is EPaulM's (credited), and ZOEY is drawn over Diamond/Pearl's RANGER. ROWAN, REGGIE and LOOKER don't battle, so they have none. Test: `sinnoh_pics_run.py`.
+
+**Walking sprites (Dec 23, Aidan):** all 24 have their own, `OBJ_EVENT_GFX_SINNOH_<NAME>`, made by `tools/hoenn/install_sinnoh_walkers.py` from Platinum's sheets (PAUL's from EPaulM's). Aidan wanted them trimmed to our people's size, so rows come out of the hair and columns out of the width, and nothing is shrunk. WAKE, BYRON, CANDICE, PALMER and RILEY keep a 32x32 frame, because at 16 wide they lose their shape; it costs 16 sprite tiles instead of 8. LOOKER, CHARON, ZOEY and REGGIE aren't on any sheet and are drawn over someone similar. Nothing describes REGGIE's clothes, so his green apron is a guess. LOOKER only looks like himself in the MAGMA HIDEOUT: the hiker, the sailor and the fisherman are his disguises, so leave those. Test: `sinnoh_walkers_run.py`.
 
 ## Rules for the cast (Aidan, Dec 20)
 

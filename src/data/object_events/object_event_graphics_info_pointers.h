@@ -581,6 +581,30 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Koji;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mika;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MiaPia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MuseumPainter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRoark;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohGardenia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMaylene;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCrasherWake;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFantina;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohByron;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCandice;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohVolkner;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAaron;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBertha;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFlint;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucian;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCynthia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBarry;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucas;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPalmer;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRiley;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRowan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPaul;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLooker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCharon;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohZoey;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohReggie;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1136,6 +1160,30 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MIKA] =                  &gObjectEventGraphicsInfo_Mika,
     [OBJ_EVENT_GFX_MIA_PIA] =               &gObjectEventGraphicsInfo_MiaPia,
     [OBJ_EVENT_GFX_MUSEUM_PAINTER] =        &gObjectEventGraphicsInfo_MuseumPainter,
+    [OBJ_EVENT_GFX_SINNOH_ROARK] =          &gObjectEventGraphicsInfo_SinnohRoark,
+    [OBJ_EVENT_GFX_SINNOH_GARDENIA] =       &gObjectEventGraphicsInfo_SinnohGardenia,
+    [OBJ_EVENT_GFX_SINNOH_MAYLENE] =        &gObjectEventGraphicsInfo_SinnohMaylene,
+    [OBJ_EVENT_GFX_SINNOH_CRASHER_WAKE] =   &gObjectEventGraphicsInfo_SinnohCrasherWake,
+    [OBJ_EVENT_GFX_SINNOH_FANTINA] =        &gObjectEventGraphicsInfo_SinnohFantina,
+    [OBJ_EVENT_GFX_SINNOH_BYRON] =          &gObjectEventGraphicsInfo_SinnohByron,
+    [OBJ_EVENT_GFX_SINNOH_CANDICE] =        &gObjectEventGraphicsInfo_SinnohCandice,
+    [OBJ_EVENT_GFX_SINNOH_VOLKNER] =        &gObjectEventGraphicsInfo_SinnohVolkner,
+    [OBJ_EVENT_GFX_SINNOH_AARON] =          &gObjectEventGraphicsInfo_SinnohAaron,
+    [OBJ_EVENT_GFX_SINNOH_BERTHA] =         &gObjectEventGraphicsInfo_SinnohBertha,
+    [OBJ_EVENT_GFX_SINNOH_FLINT] =          &gObjectEventGraphicsInfo_SinnohFlint,
+    [OBJ_EVENT_GFX_SINNOH_LUCIAN] =         &gObjectEventGraphicsInfo_SinnohLucian,
+    [OBJ_EVENT_GFX_SINNOH_CYNTHIA] =        &gObjectEventGraphicsInfo_SinnohCynthia,
+    [OBJ_EVENT_GFX_SINNOH_BARRY] =          &gObjectEventGraphicsInfo_SinnohBarry,
+    [OBJ_EVENT_GFX_SINNOH_LUCAS] =          &gObjectEventGraphicsInfo_SinnohLucas,
+    [OBJ_EVENT_GFX_SINNOH_DAWN] =           &gObjectEventGraphicsInfo_SinnohDawn,
+    [OBJ_EVENT_GFX_SINNOH_PALMER] =         &gObjectEventGraphicsInfo_SinnohPalmer,
+    [OBJ_EVENT_GFX_SINNOH_RILEY] =          &gObjectEventGraphicsInfo_SinnohRiley,
+    [OBJ_EVENT_GFX_SINNOH_ROWAN] =          &gObjectEventGraphicsInfo_SinnohRowan,
+    [OBJ_EVENT_GFX_SINNOH_PAUL] =           &gObjectEventGraphicsInfo_SinnohPaul,
+    [OBJ_EVENT_GFX_SINNOH_LOOKER] =         &gObjectEventGraphicsInfo_SinnohLooker,
+    [OBJ_EVENT_GFX_SINNOH_CHARON] =         &gObjectEventGraphicsInfo_SinnohCharon,
+    [OBJ_EVENT_GFX_SINNOH_ZOEY] =           &gObjectEventGraphicsInfo_SinnohZoey,
+    [OBJ_EVENT_GFX_SINNOH_REGGIE] =         &gObjectEventGraphicsInfo_SinnohReggie,
     // HnS protagonists
     [OBJ_EVENT_GFX_GOLD_NORMAL_HNS] =       &gObjectEventGraphicsInfo_GoldNormal_hns,
     [OBJ_EVENT_GFX_GOLD_MACH_BIKE_HNS] =    &gObjectEventGraphicsInfo_GoldMachBike_hns,

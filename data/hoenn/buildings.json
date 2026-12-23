@@ -560,14 +560,14 @@
         },
         {
           "type": "npc",
-          "gfx": "OBJ_EVENT_GFX_BEAUTY_HNS",
+          "gfx": "OBJ_EVENT_GFX_SINNOH_FANTINA",
           "x": 9,
           "y": 6,
           "facing": "left",
           "local_id": "LOCALID_HOENN_VISITOR_FANTINA",
           "flag": "FLAG_HOENN_HIDE_VISITOR_FANTINA",
           "script": "HoennSeek_EventScript_VisitorFantina",
-          "_comment": "Sinnoh visitors S1: FANTINA (TUE/THU evenings and nights), placeholder sprite"
+          "_comment": "Sinnoh visitors S1: FANTINA (TUE/THU evenings and nights)"
         },
         {
           "type": "mon",

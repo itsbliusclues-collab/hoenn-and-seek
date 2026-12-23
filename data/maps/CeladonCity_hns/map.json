@@ -505,7 +505,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_VISITOR_GARDENIA",
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_GARDENIA",
       "x": 5,
       "y": 31,
       "elevation": 3,
@@ -549,7 +549,7 @@
       "x": 25,
       "y": 19,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",

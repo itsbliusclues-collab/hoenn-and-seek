@@ -1738,7 +1738,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Before the JOHTO title they only talk; after it, one battle each a week. Are their teams the right strength at your level?
 - [ ] Each first win gives one gift (FOCUS SASH, CHOICE BAND, DUSK STONE, ICY ROCK, BRIGHT POWDER). Try it with a full ITEMS pocket: the gift should wait for next week's win.
 - [ ] A save from before this build loads with every visitor unmet.
-- [ ] Placeholder sprites (HnS's BATTLE GIRL, BLACK BELT, BEAUTY, SKIER, COOLTRAINER): fine until real art?
 
 ## Sinnoh visitors, S2–S4 (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
 - [ ] Meet KANTO's three (ROARK at the PEWTER MUSEUM SAT/SUN, GARDENIA on CELADON's west street MON/WED/FRI, LUCIAN on SAFFRON's south street TUE/THU/SUN evenings) and HOENN's two (BYRON in RUSTBORO MON/TUE/THU, BERTHA in LAVARIDGE WED/FRI/SAT). Do they feel like themselves?
@@ -1759,7 +1758,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] BARRY on ROUTE 38 after your fourth JOHTO BADGE, ROUTE 7 after the fourth KANTO one, ROUTE 102 after the fourth HOENN one, each only once you've beaten him in the region before: he walks up, battles, gives his gift and runs off. Does he run off cleanly from where you stood?
 - [ ] Losing to him leaves him on the route for another try.
 - [ ] After all three, BARRY in the BATTLE TOWER lobby (weekly), then PALMER beside him after the first win there. Teams feel right at your level? (PALMER has three Pokémon, as in Platinum.)
-- [ ] Does BARRY read like himself (the fine, the countdown, his dad)? Placeholder sprite until real art.
+- [ ] Does BARRY read like himself (the fine, the countdown, his dad)?
 - [ ] The journal's BARRY row lists the regions beaten and still waiting.
 
 ## Sinnoh visitors, LUCAS + DAWN + PROF. ROWAN (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
@@ -1767,26 +1766,25 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] LUCAS's three battles: right strength at each point? He asks to see a friendship, trade and Sinnoh evolution; does showing one from your party work, and is the item worth it?
 - [ ] After BIRCH's lab, ROWAN's EVERSTONE + DAWN STONE (try with a full BAG too).
 - [ ] DAWN in LILYCOVE's CONTEST LOBBY afterwards: are the twin BLACK BELT and GAMEBOY kid gone while she's there (the lobby's sprite budget), and back when she isn't?
-- [ ] Do ROWAN (gruff, "Hm."), LUCAS (calm) and DAWN ("No need to worry!") read like themselves? Placeholder sprites until real art.
+- [ ] Do ROWAN (gruff, "Hm."), LUCAS (calm) and DAWN ("No need to worry!") read like themselves?
 
 ## Sinnoh visitors, LOOKER + CHARON (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
 - [ ] LOOKER in disguise in BLACKTHORN (hiker), then VIRIDIAN (sailor), then PACIFIDLOG (fisherman), each only after that region's five JENNY cases. Does he walk off cleanly and stay gone?
 - [ ] CHARON in the MAGMA HIDEOUT 4F after the third sighting: is his team (ROTOM-W, BRONZONG, MAGNEZONE, PORYGON-Z) a fair fight at that point?
 - [ ] The arrest: LOOKER and JENNY walk in, the lines read in order, LOOKER's 2 PP MAX + ABILITY CAPSULE (try with a full BAG too), everyone gone afterwards.
-- [ ] Does LOOKER read like himself ("my friend", the disguises, the notebook)? Placeholder sprites (hiker, sailor, fisherman, scientist) until real art.
+- [ ] Does LOOKER read like himself ("my friend", the disguises, the notebook)?
 
 ## Sinnoh visitors, the one-offs: PAUL + REGGIE, ZOEY, RILEY (Dec 21; `sinnoh-cameos-plan.md`, "Built so far")
 - [ ] REGGIE at the ROUTE 34 DAY-CARE after the JOHTO title: do his lines move on once you've met PAUL, then beaten him (DESTINY KNOT; try with a full BAG)?
 - [ ] PAUL on the BATTLE FRONTIER's west dock after the KANTO title: one battle a week, cold and blunt like the anime. Is his ELECTIVIRE team a fair fight then?
 - [ ] ZOEY in LILYCOVE's CONTEST HALL once you've met DAWN: talk only until WALLACE, then a battle a week, ZOOM LENS on the first win. The hall's SAILOR steps out while she's there: does the hall still look busy enough?
 - [ ] RILEY + LUCARIO at MT. SILVER: does the aura line name the right stat for your lead? The RIOLU EGG with a full party (he waits), then with room. Does it hatch?
-- [ ] Placeholder sprites for all four until real art.
 - [ ] ETHAN or LYRA's call about the SINNOH visitors, once you're JOHTO CHAMPION: does it come at a good moment, not on top of their CHAMPION call?
 
 ## Sinnoh visitors, battle pictures (Dec 22; `notes/sinnoh-visitors.md`, "Sprites")
 - [ ] Each of the 21 who battle has their own Gen 4 picture now. Do any look squashed next to the game's other trainers (FANTINA, PALMER, BYRON, WAKE and AARON lost the most height)?
 - [ ] CHARON looks back over his shoulder, as in PLATINUM. Does that work for a battle?
-- [ ] The people on the map are still placeholders, so ROARK is a HIKER until the battle starts.
+- [ ] Their walking sprites (Dec 23) next to our own people: does anyone look too big, above all WAKE, BYRON, CANDICE, PALMER and RILEY, who are wider? Does REGGIE's green apron suit him?
 
 ## Playthrough fixes (Dec 22)
 - [ ] MOM's tip about your starter's family: does it come at a good moment (3 BADGES, 4 for TOTODILE)?
