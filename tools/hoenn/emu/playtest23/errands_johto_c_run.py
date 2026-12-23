@@ -138,10 +138,10 @@ if want(1):
 # 2. The captain's wife: the debug lead is a LAPRAS.
 if want(2):
     g = edit_mon(base, f"{OUT}/_nolapras.ss", 0, species=C["SPECIES_MACHAMP"])
-    s, t = talk(g, "OlivineCity_CaptainsHouse_hoenn", 8, 5, "RIGHT", "lapras_ask")
+    s, t = talk(g, "OlivineCity_CaptainsHouse_hoenn", 7, 7, "RIGHT", "lapras_ask")
     check("wife asks for a LAPRAS", E.getflag(s, F("CAPTAIN_LAPRAS_ASKED")) and not E.getflag(s, F("CAPTAIN_LAPRAS_DONE")))
     g = edit_mon(s, f"{OUT}/_lapras.ss", 0, species=C["SPECIES_LAPRAS"])
-    s, t = talk(g, "OlivineCity_CaptainsHouse_hoenn", 8, 5, "RIGHT", "lapras_show", keys=["A"] * 14)
+    s, t = talk(g, "OlivineCity_CaptainsHouse_hoenn", 7, 7, "RIGHT", "lapras_show", keys=["A"] * 14)
     check("LAPRAS shown: done (LAPRAS DOLL)", E.getflag(s, F("CAPTAIN_LAPRAS_DONE")))
 
 # 3. The CIANWOOD letter to the LIGHTHOUSE sailor (weekly).

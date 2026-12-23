@@ -37,6 +37,7 @@ GENERATORS=(
     gen_hoenn_squad_tiles    # the Squirtle Squad's leaves, pit and flower bed (Vermilion secondary, after the base entrances)
     gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
+    gen_hoenn_harbor_tiles   # OLIVINE's harbor rooms' tileset (2.3 P3; before the interiors, which add to it)
     gen_hoenn_interiors      # 2.3 P4 rooms from the P3 mockups (layouts + tileset metatiles; before buildings)
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
     gen_cinnabar_stages      # 2.3 K4: CINNABAR's rebuild stages (tile swaps on load)

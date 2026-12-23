@@ -137,62 +137,36 @@
         "x": 2,
         "y": 15
       },
-      "template": "office",
       "purpose": "Harbor office: ship schedules for the S.S. AQUA and the HOENN ferry, a clerk who hints about Hoenn.",
       "signs": [
         {
           "x": 1,
-          "y": 1,
-          "text": "Logbooks of every ship that has docked in OLIVINE, going back fifty years."
+          "y": 2,
+          "text": [
+            "The sailing board.",
+            "S.S. AQUA: OLIVINE to VERMILION and back. HOENN ferry: leaves from VERMILION."
+          ]
         },
         {
           "x": 2,
-          "y": 1,
-          "text": "Logbooks of every ship that has docked in OLIVINE, going back fifty years."
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "text": "Tide tables for the waters around OLIVINE and CIANWOOD."
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "text": "Tide tables for the waters around OLIVINE and CIANWOOD."
-        },
-        {
-          "x": 3,
-          "y": 4,
+          "y": 2,
           "text": [
-            "A chart of the sea routes.",
-            "A line runs from OLIVINE to VERMILION, and a long dotted one from VERMILION far to the south, to SLATEPORT CITY in HOENN."
+            "The sailing board.",
+            "S.S. AQUA: OLIVINE to VERMILION and back. HOENN ferry: leaves from VERMILION."
           ]
         },
         {
-          "x": 4,
-          "y": 4,
-          "text": [
-            "A chart of the sea routes.",
-            "A line runs from OLIVINE to VERMILION, and a long dotted one from VERMILION far to the south, to SLATEPORT CITY in HOENN."
-          ]
-        },
-        {
-          "x": 8,
-          "y": 4,
-          "text": "The ship-to-shore radio crackles: “…calm seas past CIANWOOD… light winds…”"
-        },
-        {
-          "x": 9,
-          "y": 4,
-          "text": "The ship-to-shore radio crackles: “…calm seas past CIANWOOD… light winds…”"
+          "x": 3,
+          "y": 2,
+          "text": "Tide tables for the waters around OLIVINE and CIANWOOD."
         }
       ],
       "objects": [
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_ATTENDANT_F_HNS",
-          "x": 7,
-          "y": 3,
+          "x": 3,
+          "y": 4,
           "facing": "down",
           "text": [
             "Welcome to the OLIVINE HARBOR OFFICE!",
@@ -206,9 +180,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_SAILOR_HNS",
-          "x": 1,
-          "y": 6,
-          "facing": "right",
+          "x": 7,
+          "y": 7,
+          "facing": "left",
           "text": [
             "I just signed on with the HOENN ferry out of VERMILION.",
             "Warm seas, wild WAILMER, and the ship docks right in SLATEPORT. Can't wait!"
@@ -217,12 +191,89 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
-          "x": 9,
-          "y": 7,
+          "x": 3,
+          "y": 8,
           "facing": "up",
           "text": "I've waited an hour to ask about my lost luggage. The clerk keeps talking about the weather!"
         }
-      ]
+      ],
+      "upstairs": "OlivineCity_HarborOffice_2F_hoenn"
+    },
+    {
+      "name": "OlivineCity_HarborOffice_2F_hoenn",
+      "purpose": "2.3 P3: the harbor office's radio room, with the logbooks and the sea chart.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_ATTENDANT_M_HNS",
+          "x": 2,
+          "y": 4,
+          "facing": "up",
+          "text": [
+            "OLIVINE HARBOR to S.S. AQUA. I read you. The way in is clear.",
+            "…Sorry about that! Every ship in these waters calls this room. I know all the captains by voice."
+          ]
+        },
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_FISHERMAN_HNS",
+          "x": 7,
+          "y": 7,
+          "facing": "left",
+          "text": [
+            "I come up here to listen before I take my boat out.",
+            "The radio knows about a storm long before the sky does."
+          ],
+          "hints": [
+            "RUMOR_LANTURN_LIGHTS",
+            "TIP_TIMES"
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 3,
+          "text": "The ship-to-shore radio crackles: “…calm seas past CIANWOOD… light winds…”"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "text": "The ship-to-shore radio crackles: “…calm seas past CIANWOOD… light winds…”"
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "text": "Logbooks of every ship that has docked in OLIVINE, going back fifty years."
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "text": "Logbooks of every ship that has docked in OLIVINE, going back fifty years."
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "text": "Logbooks of every ship that has docked in OLIVINE, going back fifty years."
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "text": [
+            "A chart of the sea routes.",
+            "A line runs from OLIVINE to VERMILION, and a long dotted one from VERMILION far to the south, to SLATEPORT CITY in HOENN."
+          ]
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "text": [
+            "A chart of the sea routes.",
+            "A line runs from OLIVINE to VERMILION, and a long dotted one from VERMILION far to the south, to SLATEPORT CITY in HOENN."
+          ]
+        }
+      ],
+      "upstairs_of": "OlivineCity_HarborOffice_hoenn"
     },
     {
       "name": "OlivineCity_SailorsHouse_hoenn",
@@ -231,15 +282,14 @@
         "x": 6,
         "y": 15
       },
-      "template": "house_yellow",
       "purpose": "Sailor's family home: the sailor is away at sea, his kids are home, and there's a Wingull pet.",
       "objects": [
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WOMAN_1_HNS",
-          "x": 9,
-          "y": 5,
-          "facing": "left",
+          "x": 2,
+          "y": 4,
+          "facing": "right",
           "text": [
             "My husband sails on the S.S. AQUA.",
             "He's at sea half the week, so the kids and the WINGULL keep me busy!"
@@ -247,32 +297,41 @@
         },
         {
           "type": "npc",
-          "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
-          "x": 2,
-          "y": 4,
-          "facing": "wander",
-          "text": "Dad brought WINGULL home from VERMILION. It follows the ships all the way across the sea!"
-        },
-        {
-          "type": "npc",
           "gfx": "OBJ_EVENT_GFX_LITTLE_GIRL_HNS",
-          "x": 8,
-          "y": 7,
-          "facing": "up",
+          "x": 7,
+          "y": 5,
+          "facing": "left",
           "text": "When I grow up, I'm going to captain my own ship and sail all the way to HOENN!",
           "hints": [
             "TIP_NAMERATER_JK",
             "TIP_NAMERATER_H"
           ]
+        }
+      ],
+      "upstairs": "OlivineCity_SailorsHouse_2F_hoenn"
+    },
+    {
+      "name": "OlivineCity_SailorsHouse_2F_hoenn",
+      "purpose": "2.3 P3: the sailor's children's bedroom, with their WINGULL.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LITTLE_BOY_HNS",
+          "x": 3,
+          "y": 6,
+          "facing": "right",
+          "text": "Dad brought WINGULL home from VERMILION. It follows the ships all the way across the sea!"
         },
         {
           "type": "mon",
           "species": "WINGULL",
-          "x": 2,
+          "x": 7,
           "y": 7,
           "facing": "look"
         }
-      ]
+      ],
+      "signs": [],
+      "upstairs_of": "OlivineCity_SailorsHouse_hoenn"
     },
     {
       "name": "OlivineCity_CaptainsHouse_hoenn",
@@ -281,7 +340,6 @@
         "x": 10,
         "y": 15
       },
-      "template": "house_clock",
       "purpose": "Retired captain: sea stories, and he rates your Pokémon's friendship.",
       "texts": {
         "RateIntro": [
@@ -300,9 +358,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_CAPTAIN_HNS",
-          "x": 2,
-          "y": 4,
-          "facing": "right",
+          "x": 4,
+          "y": 5,
+          "facing": "down",
           "script": "HoennSeek_EventScript_OlivineCaptain",
           "hints": [
             "RUMOR_LAPRAS"
@@ -311,8 +369,8 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
-          "x": 9,
-          "y": 5,
+          "x": 8,
+          "y": 7,
           "first_call": "HoennSeek_EventScript_Giver_CAPTAIN_WIFE",
           "facing": "left",
           "text": [
@@ -320,7 +378,46 @@
             "I've heard it three hundred times. I still like it."
           ]
         }
-      ]
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 3,
+          "text": "Forty years of logbooks, and one very worn book about LAPRAS."
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "text": "Forty years of logbooks, and one very worn book about LAPRAS."
+        }
+      ],
+      "upstairs": "OlivineCity_CaptainsHouse_2F_hoenn"
+    },
+    {
+      "name": "OlivineCity_CaptainsHouse_2F_hoenn",
+      "purpose": "2.3 P3: the retired captain's bedroom, with his old ship's gauges.",
+      "objects": [],
+      "signs": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": [
+            "Gauges from the captain's last ship. They still work.",
+            "The needle points to “FAIR WEATHER.”"
+          ]
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "text": "A painting of the islands off CIANWOOD, seen from the sea."
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "text": "A painting of the islands off CIANWOOD, seen from the sea."
+        }
+      ],
+      "upstairs_of": "OlivineCity_CaptainsHouse_hoenn"
     },
     {
       "name": "OlivineCity_TackleShop_hoenn",
@@ -329,17 +426,36 @@
         "x": 27,
         "y": 15
       },
-      "template": "house_wood",
       "purpose": "Fishing tackle shop: a small mart (Net/Dive/Lure Balls, Repels).",
       "signs": [
         {
+          "x": 1,
+          "y": 8,
+          "text": "Fishing line, hooks and lures, sorted by size."
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "text": "Fishing line, hooks and lures, sorted by size."
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "text": "Fishing line, hooks and lures, sorted by size."
+        },
+        {
           "x": 6,
-          "y": 4,
+          "y": 8,
           "text": "Fishing line, hooks and lures, sorted by size."
         },
         {
           "x": 7,
-          "y": 4,
+          "y": 8,
+          "text": "Fishing line, hooks and lures, sorted by size."
+        },
+        {
+          "x": 8,
+          "y": 8,
           "text": "Fishing line, hooks and lures, sorted by size."
         }
       ],
@@ -347,17 +463,17 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_MART_EMPLOYEE_HNS",
-          "x": 2,
+          "x": 3,
           "y": 4,
-          "facing": "right",
+          "facing": "down",
           "script": "HoennSeek_EventScript_OlivineTackleShop"
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_FISHERMAN_HNS",
-          "x": 9,
-          "y": 6,
-          "facing": "up",
+          "x": 4,
+          "y": 9,
+          "facing": "right",
           "text": [
             "A LURE BALL for anything you hook, a NET BALL for WATER and BUG types…",
             "And a DIVE BALL for anything you meet under the waves. This shop has all three!"
@@ -369,11 +485,82 @@
         {
           "type": "mon",
           "species": "MAGIKARP",
-          "x": 9,
-          "y": 3,
+          "x": 8,
+          "y": 5,
           "facing": "look"
         }
-      ]
+      ],
+      "upstairs": "OlivineCity_TackleShop_2F_hoenn"
+    },
+    {
+      "name": "OlivineCity_TackleShop_2F_hoenn",
+      "purpose": "2.3 P3: the tackle shop's stock room.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
+          "x": 4,
+          "y": 6,
+          "facing": "up",
+          "text": [
+            "I count the stock every morning. Hooks, lines, floats, BALLS…",
+            "Whenever it rains, half the town buys a new line. Then I get to count it all again!"
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "x": 1,
+          "y": 4,
+          "text": "Crates of fishing line, stacked right up to the wall."
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "text": "Crates of fishing line, stacked right up to the wall."
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "text": "Crates of fishing line, stacked right up to the wall."
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "text": "Crates of fishing line, stacked right up to the wall."
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "text": "Spare rods, reels and nets, all neatly labeled."
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "text": "Spare rods, reels and nets, all neatly labeled."
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "text": "Spare rods, reels and nets, all neatly labeled."
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "text": "Spare rods, reels and nets, all neatly labeled."
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "text": "Spare rods, reels and nets, all neatly labeled."
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "text": "Spare rods, reels and nets, all neatly labeled."
+        }
+      ],
+      "upstairs_of": "OlivineCity_TackleShop_hoenn"
     },
     {
       "name": "OlivineCity_Shipwright_hoenn",
@@ -382,27 +569,46 @@
         "x": 31,
         "y": 15
       },
-      "template": "house_wood_book",
       "purpose": "Shipwright's workshop: workers, and talk of the lighthouse and Amphy.",
       "signs": [
         {
-          "x": 6,
-          "y": 4,
-          "text": "Blueprints for a new ferry. They're stamped “S.S. TIDAL, SLATEPORT SHIPYARD.”"
+          "x": 1,
+          "y": 3,
+          "text": "Saws, planes and hammers. Every one hangs in its place."
         },
         {
-          "x": 7,
-          "y": 4,
-          "text": "Blueprints for a new ferry. They're stamped “S.S. TIDAL, SLATEPORT SHIPYARD.”"
+          "x": 2,
+          "y": 3,
+          "text": "Saws, planes and hammers. Every one hangs in its place."
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "text": "Saws, planes and hammers. Every one hangs in its place."
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "text": "Crates of bolts and planks, marked “S.S. AQUA, SPARE PARTS.”"
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "text": "Crates of bolts and planks, marked “S.S. AQUA, SPARE PARTS.”"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "text": "Crates of bolts and planks, marked “S.S. AQUA, SPARE PARTS.”"
         }
       ],
       "objects": [
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WORKER_M_HNS",
-          "x": 2,
-          "y": 5,
-          "facing": "right",
+          "x": 3,
+          "y": 8,
+          "facing": "up",
           "text": [
             "We repair every ship that docks in OLIVINE.",
             "The shipyard in SLATEPORT sent us these plans so we can fix their ferry when it's in port."
@@ -414,8 +620,8 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_WORKER_F_HNS",
-          "x": 9,
-          "y": 4,
+          "x": 7,
+          "y": 8,
           "facing": "look",
           "text": [
             "No captain sails at night without the LIGHTHOUSE.",
@@ -425,12 +631,58 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_ENGINEER_HNS",
-          "x": 9,
-          "y": 7,
-          "facing": "up",
+          "x": 6,
+          "y": 6,
+          "facing": "left",
           "text": "Steel hulls, strong as a STEELIX! Well, almost."
         }
-      ]
+      ],
+      "upstairs": "OlivineCity_Shipwright_2F_hoenn"
+    },
+    {
+      "name": "OlivineCity_Shipwright_2F_hoenn",
+      "purpose": "2.3 P3: the shipwright's drafting office, with the S.S. TIDAL's plans.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_MAN_HNS",
+          "x": 4,
+          "y": 6,
+          "facing": "left",
+          "text": [
+            "A ship starts as one line on paper.",
+            "Get that line wrong, and no amount of steel will keep her afloat."
+          ]
+        }
+      ],
+      "signs": [
+        {
+          "x": 2,
+          "y": 6,
+          "text": "Blueprints for a new ferry. They're stamped “S.S. TIDAL, SLATEPORT SHIPYARD.”"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "text": "Blueprints for a new ferry. They're stamped “S.S. TIDAL, SLATEPORT SHIPYARD.”"
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "text": "Repair orders, pinned up by date. The oldest one just says “LEAKS.”"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "text": "Repair orders, pinned up by date. The oldest one just says “LEAKS.”"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "text": "Repair orders, pinned up by date. The oldest one just says “LEAKS.”"
+        }
+      ],
+      "upstairs_of": "OlivineCity_Shipwright_hoenn"
     },
     {
       "name": "OlivineCity_KeepersHouse_hoenn",
@@ -439,9 +691,14 @@
         "x": 35,
         "y": 15
       },
-      "template": "house_tv",
       "purpose": "Lighthouse keeper's family: Jasmine and Amphy lines, and a daily item.",
-      "signs": [],
+      "signs": [
+        {
+          "x": 1,
+          "y": 9,
+          "text": "A small stone statue from the LIGHTHOUSE. Someone polishes it every day."
+        }
+      ],
       "objects": [
         {
           "type": "npc",
@@ -469,9 +726,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_MAN_HNS",
-          "x": 9,
-          "y": 4,
-          "facing": "left",
+          "x": 5,
+          "y": 5,
+          "facing": "down",
           "text": [
             "I've kept the LIGHTHOUSE for thirty years, and AMPHY lights the lamp now.",
             "JASMINE climbs up every evening after the GYM closes, just to say goodnight to it."
@@ -484,10 +741,30 @@
           "type": "mon",
           "species": "MAREEP",
           "x": 8,
-          "y": 7,
-          "facing": "wander"
+          "y": 6,
+          "facing": "look"
         }
-      ]
+      ],
+      "upstairs": "OlivineCity_KeepersHouse_2F_hoenn"
+    },
+    {
+      "name": "OlivineCity_KeepersHouse_2F_hoenn",
+      "purpose": "2.3 P3: the lighthouse keeper's daughter's bedroom.",
+      "objects": [
+        {
+          "type": "npc",
+          "gfx": "OBJ_EVENT_GFX_LASS_HNS",
+          "x": 3,
+          "y": 6,
+          "facing": "up",
+          "text": [
+            "I can see the LIGHTHOUSE from my bed.",
+            "When I wave good night, AMPHY's light goes around once more. I'm sure it's waving back!"
+          ]
+        }
+      ],
+      "signs": [],
+      "upstairs_of": "OlivineCity_KeepersHouse_hoenn"
     },
     {
       "name": "EcruteakCity_DanceTeacher_hoenn",
@@ -496,15 +773,13 @@
         "x": 57,
         "y": 25
       },
-      "template": "house_wood_b",
-      "layout": "LAYOUT_ECRUTEAK_CITY_DANCE_TEACHER_HOENN",
       "purpose": "Kimono dance teacher's house: students practicing, and Eevee pets.",
       "objects": [
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
-          "x": 5,
-          "y": 7,
+          "x": 3,
+          "y": 6,
           "facing": "up",
           "text": [
             "I taught the KIMONO GIRLS of the DANCE THEATER, every one of them.",
@@ -514,7 +789,7 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_KIMONO_HNS",
-          "x": 4,
+          "x": 2,
           "y": 4,
           "facing": "right",
           "text": [
@@ -528,7 +803,7 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_KIMONO_HNS",
-          "x": 6,
+          "x": 4,
           "y": 4,
           "facing": "left",
           "text": "Our teacher says EEVEE dance better than any of us. I think she's right!"
@@ -537,20 +812,20 @@
           "type": "mon",
           "species": "EEVEE",
           "x": 7,
-          "y": 6,
+          "y": 7,
           "facing": "wander"
         },
         {
           "type": "mon",
           "species": "UMBREON",
-          "x": 10,
-          "y": 3,
+          "x": 8,
+          "y": 5,
           "facing": "look"
         },
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_MORTY_HNS",
-          "x": 5,
+          "x": 3,
           "y": 4,
           "facing": "down",
           "local_id": "LOCALID_HOENN_CHAIN_MORTY_DANCE",
@@ -561,9 +836,9 @@
         {
           "type": "npc",
           "gfx": "OBJ_EVENT_GFX_SINNOH_FANTINA",
-          "x": 9,
-          "y": 6,
-          "facing": "left",
+          "x": 6,
+          "y": 3,
+          "facing": "down",
           "local_id": "LOCALID_HOENN_VISITOR_FANTINA",
           "flag": "FLAG_HOENN_HIDE_VISITOR_FANTINA",
           "script": "HoennSeek_EventScript_VisitorFantina",
@@ -572,13 +847,14 @@
         {
           "type": "mon",
           "species": "MISMAGIUS",
-          "x": 10,
-          "y": 6,
+          "x": 7,
+          "y": 3,
           "facing": "look",
           "local_id": "LOCALID_HOENN_VISITOR_FANTINA_MON",
           "flag": "FLAG_HOENN_HIDE_VISITOR_FANTINA"
         }
-      ]
+      ],
+      "signs": []
     },
     {
       "name": "Route34_BreedersHouse_hoenn",

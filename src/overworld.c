@@ -1,5 +1,6 @@
 #include "global.h"
 #include "hoenn.h" // Hoenn & Seek 2.1-09 (HoennSilverStarterUpdate)
+#include "hoenn_rooms.h" // Hoenn & Seek 2.3 P3 (HoennLeaveRebuiltRoom)
 #include "overworld.h"
 #include "constants/heal_locations.h"
 #include "battle_pyramid.h"
@@ -2229,6 +2230,9 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
+#if IS_HNS // Hoenn & Seek 2.3 P3: a save inside a room that has been rebuilt starts at its door
+    HoennLeaveRebuiltRoom();
+#endif
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if ((gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR || gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR_HNS))
         LoadBattlePyramidFloorObjectEventScripts();

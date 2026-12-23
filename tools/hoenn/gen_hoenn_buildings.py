@@ -133,7 +133,8 @@ def build(b, templates):
             sys.exit("%s: %s has no stair up to it (list the 1F first)" % (name, b["upstairs_of"]))
         outside, idx = below, 1
         entrance = {"x": room["down"][0], "y": room["down"][1]}
-        taken_extra = {(entrance["x"], entrance["y"] + 1), (entrance["x"] + 1, entrance["y"])}
+        taken_extra = {(entrance["x"], entrance["y"] + 1), (entrance["x"] + 1, entrance["y"]),
+                       (entrance["x"] - 1, entrance["y"])}  # the mat is on either side of the stairs
     else:
         outside = load("data/maps/%s/map.json" % b["door"]["map"])
         dx, dy = b["door"]["x"], b["door"]["y"]

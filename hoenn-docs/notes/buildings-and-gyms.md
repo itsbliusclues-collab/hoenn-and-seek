@@ -9,7 +9,7 @@ Read this before you open a building, change a room's furniture, or redraw a gym
 - Part 8b options: `signs` replaces the template's signs (`[]` = none), `texts` become `<Map>_Text_<Key>` labels, and an NPC with `script` jumps to a hand-written script in `data/scripts/hoenn_buildings.inc` (Olivine's tackle-shop mart, the captain's friendship rater). Part 10: an NPC with `daily_gift` (daily flag, 7 weekday items, intro/after/full/done texts) gets a generated once-a-day gift script (the Olivine keeper's wife, `FLAG_HOENN_DAILY_KEEPER_GIFT`; the Celadon florist, `FLAG_HOENN_DAILY_FLORIST_GIFT`). HnS's 13×10 house chairs are walkable, so keep objects off them (`hoenn-docs/buildings.md`). Template signs are often map-specific (Goldenrod House 1 has a rename-rival sign), so check them before keeping them.
 - **New buildings go to `gMapGroup_SpecialArea2_Hns`** (17r): the first 16 stay in `gMapGroup_SpecialArea_Hns`, which is full; the generator stops if a group passes 128 maps.
 - All 16 buildings are open since part 11 (Olivine 6, Johto 5, Kanto 3, Melemele 2). Any HnS indoor map works as a template (Melemele's 20×20 houses and mart too).
-- **Buildings with their own furniture:** a building in `buildings.json` may name a `"layout"`, a composed copy of its template house (`composed_maps.json`, `"border": "source"`, register the layout in `layouts.json` first) with the furniture moved. Objects are then checked against that layout's collision. The Celadon florist and the Ecruteak dance teacher use it, because nearly every HnS house is the same room.
+- **Buildings with their own furniture:** a building in `buildings.json` may name a `"layout"`, a composed copy of its template house (`composed_maps.json`, `"border": "source"`, register the layout in `layouts.json` first) with the furniture moved. Objects are then checked against that layout's collision. The Celadon florist uses it, because nearly every HnS house is the same room.
 
 ## Finding buildings that don't open (2.3 P4 step 1)
 
@@ -19,12 +19,23 @@ Read this before you open a building, change a room's furniture, or redraw a gym
 
 *2.3 P4 step 2, Dec 6, Brock: all regions at once; `hoenn-docs/2.3-doorless-buildings.md`*
 
-22 buildings + 4 upstairs, all P3 mockups (`2.3-p3-interiors.md`) except Olivine's rebuilds and the dance teacher.
+22 buildings + 4 upstairs, all P3 mockups (`2.3-p3-interiors.md`) except Olivine's rebuilds and the dance teacher, which came last (next section).
 
 - **`tools/hoenn/gen_hoenn_interiors.py`** (its header explains it; in `regen_all.sh` before the composed maps) builds each room's layout from its mockup: stacked cells become new metatiles in unused slots of the room's secondary (`data/hoenn/interior_slots.json` keeps the old contents, so re-runs start clean), collision is a vote over HnS's layouts (`"solid"` in `data/hoenn/interiors.json` overrides it), and the exit/stair tiles go to `data/hoenn/interior_warps.json`.
 - **`buildings.json` entries may have no template**: the layout is the room's (`LAYOUT_` + the map constant), signs default to none, and `"upstairs"` / `"upstairs_of"` link a 1F and 2F (HnS's stairs: RIGHT on the 1F mat, LEFT on the 2F one). Doors are `composed_maps.json` patches on the town layouts (the town's own door metatile); **a non-animated door (behaviour 0x60) must be walkable** to warp, an animated one blocked. SAFFRON's yellow blocks got railing gaps and the south huts a brick walk. Daily gifts use 2.1 lane B daily +1..+3.
 - **Testing:** warp to the tile below a door, press UP, check the map, then DOWN to come back out.
 - **Cleanup (Dec 6, Aidan):** rooms are built from HnS's own room frames in `tools/hoenn/p3_mockups/styles.py` (`hl_room`, `th_room2`, `barn_room2`, `flower_room`, `cel_room2`, `silph_room2`; each puts the door mat on the last floor row and its bottom half in a black row) and HnS's staircases via `room.py`'s `up_stairs`/`down_stairs`. The generator keeps both layers of the stair pieces (`TWO_LAYER_PIECES`; other primary furniture has its source room's floor on the bottom layer, so only its top is stacked), and `SOLID_PIECES` blocks furniture whatever the vote says. After editing a mockup, run `regen_all.sh` (not the generators one by one: the hints generator rewrites the building scripts). Moving furniture means moving NPCs in `buildings.json`; `gen_hoenn_buildings.py` refuses an object on a blocked tile.
+
+## OLIVINE's harbor rooms and the dance teacher (2.3 P3, Dec 23)
+
+Seven 2.0 buildings that had plain houses inside now have mockup rooms like P4's: the six in OLIVINE (1F + 2F each, `p3_mockups/olivine.py`) and ECRUTEAK's dance teacher (`ecruteak.py`, A). Same doors, people and scripts; six new maps (`OlivineCity_<Name>_2F_hoenn`), no flags or vars.
+
+- **Homes** (sailor, captain, keeper) are `lh_room2`: Lighthouse_Hns as it is, with the lighthouse's own stairs. Its down mat is an east arrow left of the steps (HnS's houses' is a west arrow), so `gen_hoenn_interiors.py` reads a 2F's only arrow as the way down. The lighthouse draws its walls on the top layer: the generator moves an opaque top tile down when a piece is stacked on it, or black shows round the piece.
+- **Work rooms** (harbor office, tackle shop, shipwright) are `port_room2` on **`OlivineHarbor_Hoenn`**, a secondary tileset we generate: `gen_hoenn_harbor_tiles.py` copies the pieces listed in `p3_mockups/harbor.py` out of PortIndoor_Hns and Lighthouse_Hns onto the Johto_Building primary. Add pieces at the end of that list. The tileset is declared in `src/data/tilesets/hoenn_harbor.h`, so a tool that reads only `headers.h` doesn't know it.
+- **Clerks** stand two tiles from you, behind the counter (619-621 are `MB_COUNTER`).
+- **Old saves:** a save made inside one of these rooms before Dec 23 remembers the old room, whose way out no longer exists. `src/hoenn_rooms.c` puts it on the new door mat on Continue. **If you rebuild another room that players can already save in, add its map there.**
+- In the dance room MORTY's chain spot is (3,4), between the two students, and FANTINA's (6,3).
+- **Testing:** `playtest23/olivine_rooms_run.py [doors|people|signs|special|saves|pics|all]`; `pics` makes a whole picture of each room, player hidden.
 
 ## ECRUTEAK's rooms refurnished (Dec 15)
 

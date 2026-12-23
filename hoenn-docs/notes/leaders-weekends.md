@@ -64,7 +64,7 @@ The fourth fan chain, on 2.1-21's engine (`fan_chains.json` → `gen_hoenn_chain
 
 ## MORTY's chain (2.3 P9b)
 
-The fifth fan chain, in P9a's block (2.1 shared flags +0x14–0x17, vars +2/+3, `HOENN_CHAIN_MORTY` 4): DANCE THEATER spot → BURNED TOWER 1F (12,19), talk from (12,20), SPELL TAG → the dance teacher's house (5,4), REAPER CLOTH → spot, `DECOR_GENGAR_DOLL` (134), BRENDAN's call `HOENN_CALL_MORTY_CHAIN` (136), 18 pool lines, journal `MORTY_WEEKENDS` (heard flag 98).
+The fifth fan chain, in P9a's block (2.1 shared flags +0x14–0x17, vars +2/+3, `HOENN_CHAIN_MORTY` 4): DANCE THEATER spot → BURNED TOWER 1F (12,19), talk from (12,20), SPELL TAG → the dance teacher's house (3,4), REAPER CLOTH → spot, `DECOR_GENGAR_DOLL` (134), BRENDAN's call `HOENN_CALL_MORTY_CHAIN` (136), 18 pool lines, journal `MORTY_WEEKENDS` (heard flag 98).
 
 - **`gen_hoenn_buildings.py` takes `"local_id"` and `"flag"` on a building NPC**, so a chain object in a generated building goes in `buildings.json` (the dance teacher's MORTY), not in its map.json, which the generator rewrites.
 - **Testing:** `FLAG_DEFEATED_ECRUTEAK_CITY_GYM`, same pattern as P9a.

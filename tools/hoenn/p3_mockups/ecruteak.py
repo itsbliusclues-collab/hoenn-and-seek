@@ -9,13 +9,16 @@ LOWTABLE = [[804, 805], [802, 803]]
 def up(r, x, k='TH'): r.stamp(x, 0, k, [[235,236],[243,244],[251,252]]); r.mark(x, 3, "to 2F", STAIR)
 def dn(r, x): r.stamp(x, 1, 'PH', [[218,219,220],[226,227,228]], 'f'); r.mark(x+1, 3, "to 1F", STAIR)
 
-# A dance teacher (2.0 part 9, already open, generic house today) ----------
-a = th_room(10, 10, door=5, sections=4)
-tatami(a, 5, 4, 4, 3, cushions=[(1, 1), (2, 1)])          # where students wait
-for x, y in ((2, 4), (2, 6)): npc(a, x, y, "student")
-npc(a, 3, 5, "teacher"); npc(a, 6, 3, "Eevee", PET); npc(a, 8, 8, "Eevee", PET)
-T(a, 1, 3, 778); T(a, 8, 3, 778); a.stamp(1, 7, 'TH', LOWTABLE, 't')
-A = building('EcruteakCity_hns', (56, 22, 4, 4), "A  Kimono dance teacher's house (rebuild)", "Opened in 2.0 part 9 as a plain house; becomes a dance room. Bare wood floor to dance on, a tatami corner for students waiting, bonsai, Eevee pets.",
+# A dance teacher (2.0 part 9; this room replaced its plain house on Dec 23) ----------
+# The hideout's frame like B-D. Bare boards to dance on at the left, paper screens behind, a
+# tatami corner with cushions for whoever is waiting. MORTY (his weekend chain) stands between the
+# two students, FANTINA (TUESDAY and THURSDAY evenings) by the back wall: data/hoenn/buildings.json.
+a = th_room2(10, 10, door=5, wall='screens')
+tatami2(a, 5, 4, 4, 3, cushions=[(1, 1), (2, 1)])
+a.stamp(1, 6, 'TH', LOWTABLE, 't'); T(a, 1, 3, 778); T(a, 8, 3, 778)
+npc(a, 2, 4, "student"); npc(a, 4, 4, "student"); npc(a, 3, 6, "teacher")
+npc(a, 7, 7, "Eevee", PET); npc(a, 8, 5, "Umbreon", PET)
+A = building('EcruteakCity_hns', (56, 22, 4, 4), "A  Kimono dance teacher's house (rebuild)", "A dance room: bare wood floor to dance on, a tatami corner for students waiting, bonsai, Eevee pets.",
              [("1F practice room", a)])
 
 # P4 cleanup (Dec 6): B-D use th_room2 (HnS's Kimono hideout frame: pillars, bases, a whole door

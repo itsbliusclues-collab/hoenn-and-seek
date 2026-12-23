@@ -1821,3 +1821,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## OLIVINE's harbor rooms and the dance teacher (Dec 23; `2.3-p3-interiors.md`)
+- [ ] Walk through all six OLIVINE buildings, upstairs too, and the dance teacher's house: does each look like a place someone works or lives in? Anything you bump into that looks walkable, or the other way round?
+- [ ] New people upstairs: the radio operator and a fisherman (harbor office), the stock boy (tackle shop), the foreman (shipwright), the keeper's daughter. Do their lines fit?
+- [ ] MORTY's lesson (his weekend chain's third stop) and FANTINA's evenings in the new dance room.

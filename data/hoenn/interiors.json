@@ -119,6 +119,70 @@
   {
    "name": "SaffronCity_ReporterHouse_hoenn",
    "mockup": "Saffron 8"
+  },
+  {
+   "name": "OlivineCity_HarborOffice_hoenn",
+   "mockup": "1  Harbor",
+   "floor": 0
+  },
+  {
+   "name": "OlivineCity_HarborOffice_2F_hoenn",
+   "mockup": "1  Harbor",
+   "floor": 1
+  },
+  {
+   "name": "OlivineCity_SailorsHouse_hoenn",
+   "mockup": "2  Sailor",
+   "floor": 0
+  },
+  {
+   "name": "OlivineCity_SailorsHouse_2F_hoenn",
+   "mockup": "2  Sailor",
+   "floor": 1
+  },
+  {
+   "name": "OlivineCity_CaptainsHouse_hoenn",
+   "mockup": "3  Retired",
+   "floor": 0
+  },
+  {
+   "name": "OlivineCity_CaptainsHouse_2F_hoenn",
+   "mockup": "3  Retired",
+   "floor": 1
+  },
+  {
+   "name": "OlivineCity_TackleShop_hoenn",
+   "mockup": "4  Fishing",
+   "floor": 0
+  },
+  {
+   "name": "OlivineCity_TackleShop_2F_hoenn",
+   "mockup": "4  Fishing",
+   "floor": 1
+  },
+  {
+   "name": "OlivineCity_Shipwright_hoenn",
+   "mockup": "5  Ship",
+   "floor": 0
+  },
+  {
+   "name": "OlivineCity_Shipwright_2F_hoenn",
+   "mockup": "5  Ship",
+   "floor": 1
+  },
+  {
+   "name": "OlivineCity_KeepersHouse_hoenn",
+   "mockup": "6  Lighthouse",
+   "floor": 0
+  },
+  {
+   "name": "OlivineCity_KeepersHouse_2F_hoenn",
+   "mockup": "6  Lighthouse",
+   "floor": 1
+  },
+  {
+   "name": "EcruteakCity_DanceTeacher_hoenn",
+   "mockup": "A  Kimono"
   }
  ]
 }
