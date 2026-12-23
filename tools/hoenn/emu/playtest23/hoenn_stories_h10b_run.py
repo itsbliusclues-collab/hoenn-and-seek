@@ -170,10 +170,16 @@ POST = [("FortreeCity_House1", "FortreeCity_House1_EventScript_ExpertF"),
 
 
 def lady(st, tag, presses=8):
-    """She wanders round her room, so find her by her script."""
+    """She wanders round her room, so find her by her script. A first press can miss her,
+    so go on with A until the talk ends: settle's B would answer NO to "Will you carry them?"."""
     out = f"{OUT}/{tag}.ss"
     t = talk_to(E, st, "FortreeCity_House4", "FortreeCity_House4_EventScript_Woman", out, presses=presses,
                 shots=f"{OUT}/{tag}")
+    for i in range(12):
+        if idle(out):
+            break
+        t += E.talk(out, f"{OUT}/{tag}_a{i}.ss", presses=1, shots=f"{OUT}/{tag}_a{i}")
+        out = f"{OUT}/{tag}_a{i}.ss"
     show(tag, t)
     return settle(out, tries=12), t
 
@@ -188,7 +194,11 @@ def new_week(st, tag, hour):
 def deliver(st, i, tag):
     m, script = POST[i]
     out = f"{OUT}/{tag}.ss"
-    t = talk_to(E, st, m, script, out, presses=6, shots=f"{OUT}/{tag}")
+    for i in range(5):  # a wanderer can step away: wait a bit longer, so they move differently
+        t = talk_to(E, st, m, script, out, presses=6, shots=f"{OUT}/{tag}")
+        if t:
+            break
+        st = E.steps(st, f"{OUT}/{tag}_w{i}.ss", [("wait", 37)])
     show(tag, t)
     return settle(out, tries=12), t
 

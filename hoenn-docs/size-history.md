@@ -451,3 +451,5 @@ Add your row at the end.
 | Playthrough fixes (Dec 22): name cards for two speakers, wall clocks keep the weekday, BARRY's BADGE count, MOM's and WAKE's early lines: +576 B release, +640 B debug | 26,261,156 / 7,122 KB | 26,371,988 / 7,014 KB | 256,328 B (97.78%, release, +16 B) |
 | Combat playthrough (Dec 22): LT. SURGE's name in battle: no change | 26,261,156 / 7,122 KB | 26,371,988 / 7,014 KB | 256,328 B (97.78%, release, unchanged) |
 | Eased side fights (Dec 22, Aidan): JENNY heals between the gauntlet's fights, softer grunts, PROTON, PETREL, ARCHER, REID and TESSA, TOMMY's CUBONE: +16 B release, +16 B debug | 26,261,172 / 7,122 KB | 26,372,004 / 7,014 KB | 256,328 B (97.78%, release, unchanged) |
+| Event review (Dec 22, Aidan): people leave by walking off screen, `{NARRATION}` pages, errands offer before they give, dialogue: +720 B release, +720 B debug | 26,261,876 / 7,121 KB | 26,372,708 / 7,013 KB | 256,380 B (97.80%, release, +52 B) |
+| BROCK's team and AI (Dec 22, Aidan), on top of the event review and the eased fights: +16 B release, +16 B debug | 26,261,892 / 7,121 KB | 26,372,724 / 7,013 KB | 256,380 B (97.80%, release, unchanged) |

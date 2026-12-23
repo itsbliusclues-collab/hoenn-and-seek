@@ -13,6 +13,8 @@
 //   tobattle MAIN N         mash A (at most N frames) until gMain.inBattle (MAIN = gMain + 0x439)
 //   battle TEXT OUTCOME N MONS   run a battle that plays itself (playtest_cap) to its outcome, at most
 //                           N frames, printing each new line and the four battlers as species:HP:max HP
+// With HNS_WATCH=DIR (and DIR/syms.txt from watch_syms.py) every frame is also watched for
+// staging mistakes; see watch.h.
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>
 #include <mgba/core/serialize.h>
@@ -36,7 +38,14 @@ static int keymask(const char* s) {
     }
     return m;
 }
-static void frames(struct mCore* c, int n, int keys) { c->setKeys(c, keys); for (int i=0;i<n;i++) c->runFrame(c); c->setKeys(c, 0); }
+static void shot(struct mCore* c, color_t* buf, const char* f);
+#include "watch.h"
+static void frames(struct mCore* c, int n, int keys) {
+    if (n > 0) watch_press(c, keys);
+    c->setKeys(c, keys);
+    for (int i=0;i<n;i++) { c->runFrame(c); watch_frame(c); }
+    c->setKeys(c, 0);
+}
 static void shot(struct mCore* c, color_t* buf, const char* f) {
     unsigned w,h; c->desiredVideoDimensions(c,&w,&h);
     FILE* fp=fopen(f,"wb"); png_structp p=png_create_write_struct(PNG_LIBPNG_VER_STRING,0,0,0); png_infop i=png_create_info_struct(p);
@@ -73,6 +82,7 @@ int main(int argc, char** argv) {
     struct mCore* c = mCoreFind(argv[1]); if(!c){fprintf(stderr,"no core\n");return 1;}
     c->init(c); mCoreInitConfig(c,NULL);
     color_t* buf = malloc(256*256*sizeof(color_t)); c->setVideoBuffer(c,buf,256);
+    watch_init(buf);
     mCoreLoadFile(c, argv[1]);
     char line[512]; int started=0;
     while (fgets(line,sizeof line,stdin)) {
@@ -90,6 +100,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(cmd,"r8")) { uint32_t ad=strtoul(a,0,16); printf("%08x: %02x\n",ad,c->rawRead8(c,ad,-1)); }
         else if (!strcmp(cmd,"w8")) c->rawWrite8(c,strtoul(a,0,16),-1,strtoul(b,0,0));
         else if (!strcmp(cmd,"w16")) c->rawWrite16(c,strtoul(a,0,16),-1,strtoul(b,0,0));
+        else if (!strcmp(cmd,"w16nz")) { uint32_t ad=strtoul(a,0,16); if (c->rawRead16(c,ad,-1)) c->rawWrite16(c,ad,-1,strtoul(b,0,0)); } // only if it isn't 0
         else if (!strcmp(cmd,"w32")) c->rawWrite32(c,strtoul(a,0,16),-1,strtoul(b,0,0));
         else if (!strcmp(cmd,"tobattle")) {
             uint32_t ad=strtoul(a,0,16); int mx=atoi(b), f=0;
@@ -99,7 +110,7 @@ int main(int argc, char** argv) {
         else if (!strcmp(cmd,"battle")) runBattle(c, strtoul(a,0,16), strtoul(b,0,16), atoi(d), strtoul(e,0,16));
         else if (!strcmp(cmd,"dump")) { uint32_t ad=strtoul(a,0,16); int n2=atoi(b); printf("D "); for(int i=0;i<n2;i++) printf("%02x",c->rawRead8(c,ad+i,-1)); printf("\n"); }
         else if (!strcmp(cmd,"savestate")) { struct VFile* vf=VFileOpen(a,O_CREAT|O_TRUNC|O_RDWR); mCoreSaveStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); }
-        else if (!strcmp(cmd,"loadstate")) { struct VFile* vf=VFileOpen(a,O_RDONLY); mCoreLoadStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); }
+        else if (!strcmp(cmd,"loadstate")) { struct VFile* vf=VFileOpen(a,O_RDONLY); mCoreLoadStateNamed(c,vf,SAVESTATE_ALL); vf->close(vf); watch_reset(); }
         fflush(stdout);
     }
     c->deinit(c); return 0;

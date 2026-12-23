@@ -44,12 +44,12 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 
 - **One test at a time.** `E.go` writes a shared `_menu.ss` in `~/emu`, so two tests at once load each other's states.
 - **Remake the saves after every rebuild** (`setup.sh`, or `mkbase.sh`). Save states only work with the exact ROM that made them; an old one loads into the new-game intro.
-- **Time:** the harness clock is the host's real time, and a saved state keeps its hour while host time moves on, so set the hour after loading. After `next_week`, warp once before `set_hour`, or it doesn't apply. Some tests need a daytime host clock (`TZ=UTC-3`).
+- **Time:** the harness clock is the host's real time, and a saved state keeps its hour while host time moves on, so set the hour after loading. `set_hour` can be called more than once: it moves `gLocalTime` too, which `clock()` reads. After `next_week`, warp once before `set_hour`, or it doesn't apply. Some tests need a daytime host clock (`TZ=UTC-3`).
 - **Event calls stop scripted walks.** Turn `FLAG_HAS_MATCH_CALL` off, or mark every other `FLAG_HOENN_CALL_*` done. To test a call, stand where you can walk (New Bark (12,12), not Route 1 (10,20)) and zero `sEventCallGap`.
 - **Wild battles stop them too:** `VAR_REPEL_STEP_COUNT` (0x4021) = 250. Trainers: `FLAG_DISABLE_TRAINERS` (2406). Flag 2405 turns encounters off altogether, roamers included.
 - **Talking:** too few presses leave the script open and the next step starts inside it; press B until `sGlobalScriptContextStatus` is idle. `E.talk` drops a text it saw in its last three. `talk_to` warps next to the object, which reloads the map and re-runs hide flags; walk when a scene must stay. Wandering people need it, or a retry.
 - **`where()`** returns a map name, and the camera's tile while a camera pan is on.
-- **Battles:** `E.fight` mashes A on through the scene after the battle, so fight in short chunks when the scene matters. Don't pass `hp=` in a double (a fainted foe set back to 1 HP hangs the battle). Against a team of six, loop `fight(guard=True)`. Call `set_battle_style` so no switch question appears.
+- **Battles:** `E.fight` mashes A on through the scene after the battle, so fight in short chunks when the scene matters. A fainted Pokémon is never given HP again (`w16nz`): it would attack without a sprite and hang the game. Against a team of six, loop `fight(guard=True)`. Call `set_battle_style` so no switch question appears.
 - **Catching:** free a party slot first (`mon.free_last_slot`), or the naming screen and the PC question come up. The battle bag opens on the pocket used last (RIGHT twice from ITEMS to the balls); or write `gLastThrownBall`/`gBallToDisplay` at the action menu and press R.
 - **Items:** `e.give_item`; item IDs are enums, which `resolve()` can't read: use `playtest23/hoenn_items.py`. `resolve()` returns a dict keyed by name.
 - **`Random()` repeats** from the same state, so wait a different number of frames before each retry.
@@ -66,8 +66,14 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 - **A tag battle started from its battle label has no party:** the label comes after the choose-three screen, so save the party and fill `gSelectedOrderFromParty` first (`combat.py` does).
 - **Warp to a League room's door**, not its middle: the walk-in is scripted and goes straight through the leader.
 
+## The watcher: catches what a screenshot misses (Dec 22)
+
+- `python3 tools/hoenn/emu/watch_syms.py ~/emu/pt.elf DIR`, then run any test with `HNS_WATCH=DIR`. The harness looks at every frame (`watch.h`) and writes `DIR/log.txt` with a picture for each hit: `TEXT` (every page drawn, with its card), and people or Pokémon that `VANISH`, `POPIN`, stand in a `WALL`, `OVERLAP` on one tile or talk with their back turned (`NOFACE`).
+- Hits to ignore: `local=254` (the follower going into its BALL), a `VANISH` under a fade or after a catch, a teleport, `running=0` while the map scrolls. The two men on one tile in both contest lobbies are HnS's own: one covers the other, so it looks like one man.
+- `waitmovement 0` waits only for the last person given a movement. If someone else has further to walk, wait for them by name, or the next text opens while they're still off screen (GREEN's two grunts).
+
 ## Logs of the big test runs
 
-- `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `combat-playthrough.md` (Dec 22, `playtest_cap/`), `2.2-prepass.md`, `polish-playthrough.md`.
+- `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `combat-playthrough.md` (Dec 22, `playtest_cap/`), `2.2-prepass.md`, `polish-playthrough.md`, `event-review.md` (Dec 22: every event, 1,070 branches).
 - **`script_status`** (`sGlobalScriptContextStatus` 2 and `sLockFieldControls` 0) is the harness's test that a talk really ended. `spots_next_to` also offers water tiles, and talking to a land object from the water does nothing; an arrival scene (Silver in Mt. Moon) can move you a tile.
 - `playtest23/dec20_fixes_run.py [heidi|doors|steven|safari|hidden|all]` (14 doors in and out, HEIDI's battle text, STEVEN at VERMILION and SILPH, the SAFARI welcome, a hidden STAR PIECE).

@@ -104,4 +104,4 @@ HoennSeek_Text_Dan_Bye::
 	.string "Then go make some history of your\nown. I'll be here.$"
 
 HoennSeek_Text_Dan_CallBrendan::
-	.string "{PLAYER}! It's BRENDAN.\pDo you ever listen to THE DEEP\nPAST? The history show, on the\lradio here in KANTO.\pMAY and I had it on in PEWTER, and\nthe host, DAN, said a trainer from\lJOHTO comes by the MUSEUM every\lweek to hear his stories.\pThat's you, right? I knew it! Tell\nhim to do one about HOENN's gyms\lnext. Bye!$"
+	.string "{PLAYER}! It's BRENDAN.\pDo you ever listen to THE DEEP\nPAST? The history show, on the\lradio here in KANTO.\pMAY and I had it on in PEWTER, and\nthe host, DAN, said a trainer from\lJOHTO comes by the MUSEUM every\lweek to hear his stories.\pThat has to be you! Tell him to do\none about HOENN's gyms next. Bye!$"

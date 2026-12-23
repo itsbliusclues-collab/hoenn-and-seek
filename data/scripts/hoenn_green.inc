@@ -169,7 +169,7 @@ HoennSeek_EventScript_GreenCapeMet::
 	applymovement LOCALID_HOENN_GREEN_ROCKET_2, HoennSeek_Movement_GreenRocketsIn
 	applymovement LOCALID_HOENN_GREEN_CAPE, Common_Movement_FaceLeft
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
-	waitmovement 0
+	waitmovement LOCALID_HOENN_GREEN_ROCKET_1
 	msgbox HoennSeek_Text_GreenRocketsDemand, MSGBOX_DEFAULT
 	applymovement LOCALID_HOENN_GREEN_CAPE, Common_Movement_FacePlayer
 	waitmovement 0
@@ -238,7 +238,16 @@ HoennSeek_EventScript_GreenRocket::
 	release
 	end
 
+@ They come along the shore path and up the stairs, from off screen, and go back
+@ the same way.
 HoennSeek_Movement_GreenRocketsIn:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
 	walk_up
 	walk_right
 	walk_right
@@ -251,6 +260,13 @@ HoennSeek_Movement_GreenRocketsOut:
 	walk_left
 	walk_left
 	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
 	step_end
 
 @ ---------------------------------------------------------------- 5. home

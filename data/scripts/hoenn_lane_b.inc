@@ -197,7 +197,7 @@ HoennSeek_EventScript_HoneyUrsaringNight:
 	applymovement OBJ_EVENT_ID_PLAYER, HoennSeek_Movement_HoneyFollowMother
 	waitmovement LOCALID_HOENN_HONEY_URSARING
 	waitmovement OBJ_EVENT_ID_PLAYER
-	applymovement LOCALID_HOENN_HONEY_URSARING, HoennSeek_Movement_HoneyClimb
+	applymovement LOCALID_HOENN_HONEY_URSARING, HoennSeek_Movement_HoneyClimbAway
 	waitmovement 0
 	removeobject LOCALID_HOENN_HONEY_URSARING
 	setflag FLAG_HOENN_HIDE_HONEY_URSARING
@@ -365,9 +365,24 @@ HoennSeek_Movement_HoneyCub1Flee:
 	walk_fast_right
 	step_end
 
+@ By day this happens off screen (you're at the pine), so it's short.
 HoennSeek_Movement_HoneyClimb:
 	walk_right
 	jump_in_place_right
+	step_end
+
+@ At night you're right behind her: up the rock until she's off screen.
+HoennSeek_Movement_HoneyClimbAway:
+	walk_right
+	jump_in_place_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
 	step_end
 
 HoennSeek_Movement_HoneyMotherWalk:
@@ -559,9 +574,9 @@ HoennSeek_Text_CallMoonHollow:
 	.string "ROUTE 45. He and Dad swap notes\l"
 	.string "about COMBEE.\p"
 	.string "His letter says his granddaughter\n"
-	.string "saw a trainer climb a cliff after\l"
-	.string "an URSARING one night.\p"
-	.string "That was you, right?\p"
+	.string "saw you climb a cliff after an\l"
+	.string "URSARING one night. An URSARING!\l"
+	.string "Are you okay?\p"
 	.string "There's an old HOENN story about a\n"
 	.string "POKéMON that wakes to grant wishes\l"
 	.string "under the stars.\p"
@@ -1518,8 +1533,9 @@ HoennSeek_Text_CallTunnels:
 	.string "He swears he saw a trainer walk\n"
 	.string "out of a hole in the wall with an\l"
 	.string "ONIX that sparkled like crystal!\p"
-	.string "That was you, right? Dad wants to\n"
-	.string "see it. Bring it to HOENN sometime!$"
+	.string "I only know one trainer who'd do\n"
+	.string "that. Dad wants to see it. Bring\l"
+	.string "it to HOENN sometime!$"
 
 @ ==========================================================================
 @ Part 30a: the lost Kangaskhan baby (Fuchsia Safari Zone)

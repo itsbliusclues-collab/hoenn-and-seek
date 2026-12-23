@@ -526,8 +526,8 @@ HoennSeek_EventScript_Errand_MIMEY_SWEEP_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MIMEY_SWEEP_Full
 	setflag FLAG_HOENN_ERRAND_MIMEY_SWEEP_DONE
 	setflag FLAG_HOENN_DAILY_ERRAND_MIMEY_SWEEP
-	giveitem VAR_0x8006, 2
 	msgbox HoennSeek_Text_Errand_MIMEY_SWEEP_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 2
 	release
 	end
 
@@ -572,8 +572,8 @@ HoennSeek_EventScript_Errand_COFFEE_GRAMPS_Ready:
 	checkitemspace ITEM_ULTRA_BALL, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_COFFEE_GRAMPS_Full
 	setflag FLAG_HOENN_ERRAND_COFFEE_GRAMPS_DONE
-	giveitem ITEM_ULTRA_BALL, 3
 	msgbox HoennSeek_Text_Errand_COFFEE_GRAMPS_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_ULTRA_BALL, 3
 	release
 	end
 
@@ -671,8 +671,8 @@ HoennSeek_EventScript_Errand_PEWTER_KIDS_Ready:
 	checkitemspace ITEM_HARD_STONE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PEWTER_KIDS_Full
 	setflag FLAG_HOENN_ERRAND_PEWTER_KIDS_DONE
-	giveitem ITEM_HARD_STONE, 1
 	msgbox HoennSeek_Text_Errand_PEWTER_KIDS_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_HARD_STONE, 1
 	release
 	end
 
@@ -696,8 +696,8 @@ HoennSeek_EventScript_Errand_PEWTER_KID_MUSEUM_Ready:
 	checkitemspace ITEM_STARDUST, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PEWTER_KID_MUSEUM_Full
 	setflag FLAG_HOENN_ERRAND_PEWTER_KID_MUSEUM_DONE
-	giveitem ITEM_STARDUST, 1
 	msgbox HoennSeek_Text_Errand_PEWTER_KID_MUSEUM_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STARDUST, 1
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
@@ -724,8 +724,8 @@ HoennSeek_EventScript_Errand_PEWTER_KID_GYM_Ready:
 	checkitemspace ITEM_EVERSTONE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PEWTER_KID_GYM_Full
 	setflag FLAG_HOENN_ERRAND_PEWTER_KID_GYM_DONE
-	giveitem ITEM_EVERSTONE, 1
 	msgbox HoennSeek_Text_Errand_PEWTER_KID_GYM_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_EVERSTONE, 1
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
@@ -752,8 +752,8 @@ HoennSeek_EventScript_Errand_PEWTER_KID_MART_Ready:
 	checkitemspace ITEM_HONEY, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PEWTER_KID_MART_Full
 	setflag FLAG_HOENN_ERRAND_PEWTER_KID_MART_DONE
-	giveitem ITEM_HONEY, 1
 	msgbox HoennSeek_Text_Errand_PEWTER_KID_MART_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_HONEY, 1
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
@@ -780,8 +780,8 @@ HoennSeek_EventScript_Errand_PEWTER_KID_ROUTE3_Ready:
 	checkitemspace ITEM_TINY_MUSHROOM, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PEWTER_KID_ROUTE3_Full
 	setflag FLAG_HOENN_ERRAND_PEWTER_KID_ROUTE3_DONE
-	giveitem ITEM_TINY_MUSHROOM, 1
 	msgbox HoennSeek_Text_Errand_PEWTER_KID_ROUTE3_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_TINY_MUSHROOM, 1
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
 	fadescreenswapbuffers FADE_FROM_BLACK
@@ -829,8 +829,8 @@ HoennSeek_EventScript_Errand_BIKE_PIKACHU_Ready:
 	checkdecorspace DECOR_PIKA_CUSHION
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BIKE_PIKACHU_Full
 	setflag FLAG_HOENN_ERRAND_BIKE_PIKACHU_DONE
-	givedecoration DECOR_PIKA_CUSHION
 	msgbox HoennSeek_Text_Errand_BIKE_PIKACHU_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_PIKA_CUSHION
 	release
 	end
 
@@ -975,8 +975,8 @@ HoennSeek_EventScript_Errand_SWIM_BALLET_Ready:
 	checkitemspace ITEM_MYSTIC_WATER, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SWIM_BALLET_Full
 	setflag FLAG_HOENN_ERRAND_SWIM_BALLET_DONE
-	giveitem ITEM_MYSTIC_WATER, 1
 	msgbox HoennSeek_Text_Errand_SWIM_BALLET_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_MYSTIC_WATER, 1
 	release
 	end
 
@@ -1023,9 +1023,9 @@ HoennSeek_EventScript_Errand_CERULEAN_LOOT_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CERULEAN_LOOT_Full
 	setflag FLAG_HOENN_ERRAND_CERULEAN_LOOT_DONE
+	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_NUGGET, 1
 	giveitem ITEM_STAR_PIECE, 1
-	msgbox HoennSeek_Text_Errand_CERULEAN_LOOT_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1098,8 +1098,8 @@ HoennSeek_EventScript_Errand_VERMILION_KID_Ready:
 	checkitemspace ITEM_QUICK_POWDER, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERMILION_KID_Full
 	setflag FLAG_HOENN_ERRAND_VERMILION_KID_DONE
-	giveitem ITEM_QUICK_POWDER, 1
 	msgbox HoennSeek_Text_Errand_VERMILION_KID_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_POWDER, 1
 	release
 	end
 
@@ -1196,8 +1196,8 @@ HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Ready:
 	checkitemspace ITEM_THUNDER_STONE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERMILION_PIKACHU_Full
 	setflag FLAG_HOENN_ERRAND_VERMILION_PIKACHU_DONE
-	giveitem ITEM_THUNDER_STONE, 1
 	msgbox HoennSeek_Text_Errand_VERMILION_PIKACHU_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_THUNDER_STONE, 1
 	release
 	end
 
@@ -1242,8 +1242,8 @@ HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Ready:
 	checkitemspace ITEM_SPELL_TAG, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LAVENDER_HAUNTER_Full
 	setflag FLAG_HOENN_ERRAND_LAVENDER_HAUNTER_DONE
-	giveitem ITEM_SPELL_TAG, 1
 	msgbox HoennSeek_Text_Errand_LAVENDER_HAUNTER_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_SPELL_TAG, 1
 	release
 	end
 
@@ -1310,8 +1310,8 @@ HoennSeek_EventScript_Errand_MUSIC_BOX_Ready:
 	setflag FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX
 	clearflag FLAG_HOENN_ERRAND_MUSIC_BOX_STEP1
 	clearflag FLAG_HOENN_ERRAND_MUSIC_BOX_STEP2
-	giveitem ITEM_CLEANSE_TAG, 1
 	msgbox HoennSeek_Text_Errand_MUSIC_BOX_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_CLEANSE_TAG, 1
 	releaseall
 	end
 
@@ -1370,8 +1370,8 @@ HoennSeek_EventScript_Errand_CELADON_MEOWTH_Ready:
 	checkitemspace ITEM_LUCK_INCENSE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CELADON_MEOWTH_Full
 	setflag FLAG_HOENN_ERRAND_CELADON_MEOWTH_DONE
-	giveitem ITEM_LUCK_INCENSE, 1
 	msgbox HoennSeek_Text_Errand_CELADON_MEOWTH_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_LUCK_INCENSE, 1
 	release
 	end
 
@@ -1443,8 +1443,8 @@ HoennSeek_EventScript_Errand_EATATHON_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_EATATHON_Full
 	setflag FLAG_HOENN_ERRAND_EATATHON_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_EATATHON
-	giveitem ITEM_LEFTOVERS, 1
 	msgbox HoennSeek_Text_Errand_EATATHON_thanks_first, MSGBOX_DEFAULT
+	giveitem ITEM_LEFTOVERS, 1
 	release
 	end
 
@@ -1455,8 +1455,8 @@ HoennSeek_EventScript_Errand_EATATHON_Again:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_EATATHON_Full
 	setflag FLAG_HOENN_ERRAND_EATATHON_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_EATATHON
-	giveitem VAR_0x8006, 3
 	msgbox HoennSeek_Text_Errand_EATATHON_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 3
 	release
 	end
 
@@ -1501,8 +1501,8 @@ HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Ready:
 	checkitemspace ITEM_SMOKE_BALL, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PERFUMER_GLOOM_Full
 	setflag FLAG_HOENN_ERRAND_PERFUMER_GLOOM_DONE
-	giveitem ITEM_SMOKE_BALL, 1
 	msgbox HoennSeek_Text_Errand_PERFUMER_GLOOM_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_SMOKE_BALL, 1
 	release
 	end
 
@@ -1550,8 +1550,8 @@ HoennSeek_EventScript_Errand_STOCK_CLERK_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_STOCK_CLERK_Full
 	setflag FLAG_HOENN_ERRAND_STOCK_CLERK_DONE
 	setflag FLAG_HOENN_DAILY_ERRAND_STOCK_CLERK
-	giveitem VAR_0x8006, 2
 	msgbox HoennSeek_Text_Errand_STOCK_CLERK_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 2
 	release
 	end
 
@@ -1619,8 +1619,8 @@ HoennSeek_EventScript_Errand_DOLLS_10_Ready:
 	checkdecorspace DECOR_SEEDOT_DOLL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DOLLS_10_Full
 	setflag FLAG_HOENN_ERRAND_DOLLS_10_DONE
-	givedecoration DECOR_SEEDOT_DOLL
 	msgbox HoennSeek_Text_Errand_DOLLS_10_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_SEEDOT_DOLL
 	release
 	end
 
@@ -1655,8 +1655,8 @@ HoennSeek_EventScript_Errand_DOLLS_25_Ready:
 	checkdecorspace DECOR_PORYGON_DOLL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DOLLS_25_Full
 	setflag FLAG_HOENN_ERRAND_DOLLS_25_DONE
-	givedecoration DECOR_PORYGON_DOLL
 	msgbox HoennSeek_Text_Errand_DOLLS_25_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_PORYGON_DOLL
 	release
 	end
 
@@ -1695,8 +1695,8 @@ HoennSeek_EventScript_Errand_REPORTER_40_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_REPORTER_40_Full
 	setflag FLAG_HOENN_ERRAND_REPORTER_40_DONE
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_REPORTER_40_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	release
 	end
 
@@ -1725,8 +1725,8 @@ HoennSeek_EventScript_Errand_REPORTER_80_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_REPORTER_80_Full
 	setflag FLAG_HOENN_ERRAND_REPORTER_80_DONE
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_REPORTER_80_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	release
 	end
 
@@ -1761,8 +1761,8 @@ HoennSeek_EventScript_Errand_REPORTER_120_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_REPORTER_120_Full
 	setflag FLAG_HOENN_ERRAND_REPORTER_120_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_REPORTER_120_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -1809,9 +1809,9 @@ HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Ready:
 	checkitemspace ITEM_MAX_REVIVE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FUCHSIA_SAFARI_Full
 	setflag FLAG_HOENN_ERRAND_FUCHSIA_SAFARI_DONE
+	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_LUCKY_PUNCH, 1
 	giveitem ITEM_MAX_REVIVE, 1
-	msgbox HoennSeek_Text_Errand_FUCHSIA_SAFARI_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1843,8 +1843,8 @@ HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CINNABAR_GLITCH_Full
 	setflag FLAG_HOENN_ERRAND_CINNABAR_GLITCH_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_CINNABAR_GLITCH
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_CINNABAR_GLITCH_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	releaseall
 	end
 
@@ -1893,8 +1893,8 @@ HoennSeek_EventScript_Errand_ROUTE16_FLY_Ready:
 	checkitemspace ITEM_SHARP_BEAK, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ROUTE16_FLY_Full
 	setflag FLAG_HOENN_ERRAND_ROUTE16_FLY_DONE
-	giveitem ITEM_SHARP_BEAK, 1
 	msgbox HoennSeek_Text_Errand_ROUTE16_FLY_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_SHARP_BEAK, 1
 	release
 	end
 
@@ -1933,8 +1933,8 @@ HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Ready:
 	checkitemspace ITEM_SILVER_POWDER, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BUG_CLUB_JOIN_Full
 	setflag FLAG_HOENN_ERRAND_BUG_CLUB_JOIN_DONE
-	giveitem ITEM_SILVER_POWDER, 1
 	msgbox HoennSeek_Text_Errand_BUG_CLUB_JOIN_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_SILVER_POWDER, 1
 	release
 	end
 
@@ -1972,8 +1972,8 @@ HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BUG_CLUB_WEEKLY_Full
 	setflag FLAG_HOENN_ERRAND_BUG_CLUB_WEEKLY_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_BUG_CLUB_WEEKLY
-	giveitem VAR_0x8006, 1
 	msgbox HoennSeek_Text_Errand_BUG_CLUB_WEEKLY_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 1
 	release
 	end
 
@@ -2046,8 +2046,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Ready:
 	checkitemspace ITEM_OCCA_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIRE_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIRE_DONE
-	giveitem ITEM_OCCA_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIRE_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_OCCA_BERRY, 3
 	release
 	end
 
@@ -2076,8 +2076,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Ready:
 	checkitemspace ITEM_PASSHO_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_WATER_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_WATER_DONE
-	giveitem ITEM_PASSHO_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_WATER_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_PASSHO_BERRY, 3
 	release
 	end
 
@@ -2106,8 +2106,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Ready:
 	checkitemspace ITEM_RINDO_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_GRASS_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_GRASS_DONE
-	giveitem ITEM_RINDO_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_GRASS_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_RINDO_BERRY, 3
 	release
 	end
 
@@ -2136,8 +2136,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Ready:
 	checkitemspace ITEM_WACAN_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_ELECTRIC_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_ELECTRIC_DONE
-	giveitem ITEM_WACAN_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ELECTRIC_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_WACAN_BERRY, 3
 	release
 	end
 
@@ -2166,8 +2166,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Ready:
 	checkitemspace ITEM_YACHE_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_ICE_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_ICE_DONE
-	giveitem ITEM_YACHE_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_ICE_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_YACHE_BERRY, 3
 	release
 	end
 
@@ -2196,8 +2196,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Ready:
 	checkitemspace ITEM_CHOPLE_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_FIGHTING_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_FIGHTING_DONE
-	giveitem ITEM_CHOPLE_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_FIGHTING_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_CHOPLE_BERRY, 3
 	release
 	end
 
@@ -2226,8 +2226,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Ready:
 	checkitemspace ITEM_KEBIA_BERRY, 3
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPE_POISON_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPE_POISON_DONE
-	giveitem ITEM_KEBIA_BERRY, 3
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPE_POISON_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_KEBIA_BERRY, 3
 	release
 	end
 
@@ -2272,8 +2272,8 @@ HoennSeek_EventScript_Errand_PETALBURG_TYPES_Ready:
 	checkitemspace ITEM_COVERT_CLOAK, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PETALBURG_TYPES_Full
 	setflag FLAG_HOENN_ERRAND_PETALBURG_TYPES_DONE
-	giveitem ITEM_COVERT_CLOAK, 1
 	msgbox HoennSeek_Text_Errand_PETALBURG_TYPES_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_COVERT_CLOAK, 1
 	release
 	end
 
@@ -2296,8 +2296,8 @@ HoennSeek_EventScript_Errand_SEA_ROCK_105_Ready:
 	checkitemspace ITEM_BIG_PEARL, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_ROCK_105_Full
 	setflag FLAG_HOENN_ERRAND_SEA_ROCK_105_DONE
-	giveitem ITEM_BIG_PEARL, 1
 	msgbox HoennSeek_Text_Errand_SEA_ROCK_105_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_PEARL, 1
 	releaseall
 	end
 
@@ -2320,8 +2320,8 @@ HoennSeek_EventScript_Errand_SEA_ROCK_108_Ready:
 	checkitemspace ITEM_HEART_SCALE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_ROCK_108_Full
 	setflag FLAG_HOENN_ERRAND_SEA_ROCK_108_DONE
-	giveitem ITEM_HEART_SCALE, 2
 	msgbox HoennSeek_Text_Errand_SEA_ROCK_108_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_HEART_SCALE, 2
 	releaseall
 	end
 
@@ -2344,8 +2344,8 @@ HoennSeek_EventScript_Errand_SEA_ROCK_109_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_ROCK_109_Full
 	setflag FLAG_HOENN_ERRAND_SEA_ROCK_109_DONE
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_SEA_ROCK_109_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	releaseall
 	end
 
@@ -2390,8 +2390,8 @@ HoennSeek_EventScript_Errand_SEA_MAP_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_SEA_MAP_Full
 	setflag FLAG_HOENN_ERRAND_SEA_MAP_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_SEA_MAP_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -2430,8 +2430,8 @@ HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DEWFORD_BRAILLE_Full
 	setflag FLAG_HOENN_ERRAND_DEWFORD_BRAILLE_DONE
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_DEWFORD_BRAILLE_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	release
 	end
 
@@ -2466,8 +2466,8 @@ HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Ready:
 	checkdecorspace DECOR_REGIROCK_DOLL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DEWFORD_GUARDIANS_Full
 	setflag FLAG_HOENN_ERRAND_DEWFORD_GUARDIANS_DONE
-	givedecoration DECOR_REGIROCK_DOLL
 	msgbox HoennSeek_Text_Errand_DEWFORD_GUARDIANS_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_REGIROCK_DOLL
 	release
 	end
 
@@ -2562,8 +2562,8 @@ HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_VERDANTURF_KIRLIA_Full
 	setflag FLAG_HOENN_ERRAND_VERDANTURF_KIRLIA_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_VERDANTURF_KIRLIA_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -2602,8 +2602,8 @@ HoennSeek_EventScript_Errand_FORTREE_DEX_100_Ready:
 	checkitemspace ITEM_TIMER_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_100_Full
 	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_100_DONE
-	giveitem ITEM_TIMER_BALL, 5
 	msgbox HoennSeek_Text_Errand_FORTREE_DEX_100_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_TIMER_BALL, 5
 	release
 	end
 
@@ -2632,8 +2632,8 @@ HoennSeek_EventScript_Errand_FORTREE_DEX_200_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_200_Full
 	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_200_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_FORTREE_DEX_200_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -2662,8 +2662,8 @@ HoennSeek_EventScript_Errand_FORTREE_DEX_300_Ready:
 	checkitemspace ITEM_ABILITY_CAPSULE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_300_Full
 	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_300_DONE
-	giveitem ITEM_ABILITY_CAPSULE, 1
 	msgbox HoennSeek_Text_Errand_FORTREE_DEX_300_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_CAPSULE, 1
 	release
 	end
 
@@ -2698,8 +2698,8 @@ HoennSeek_EventScript_Errand_FORTREE_DEX_400_Ready:
 	checkitemspace ITEM_ABILITY_PATCH, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_FORTREE_DEX_400_Full
 	setflag FLAG_HOENN_ERRAND_FORTREE_DEX_400_DONE
-	giveitem ITEM_ABILITY_PATCH, 1
 	msgbox HoennSeek_Text_Errand_FORTREE_DEX_400_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_PATCH, 1
 	release
 	end
 
@@ -2730,8 +2730,8 @@ HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_LETTER_PAY_Full
 	setflag FLAG_HOENN_ERRAND_MOSSDEEP_LETTER_PAY_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_MOSSDEEP_LETTER_PAY
-	giveitem ITEM_HEART_SCALE, 1
 	msgbox HoennSeek_Text_Errand_MOSSDEEP_LETTER_PAY_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_HEART_SCALE, 1
 	release
 	end
 
@@ -2838,8 +2838,8 @@ HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Ready:
 	checkdecorspace DECOR_RED_TENT
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_4_Full
 	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_4_DONE
-	givedecoration DECOR_RED_TENT
 	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_4_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_RED_TENT
 	release
 	end
 
@@ -2868,8 +2868,8 @@ HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Ready:
 	checkdecorspace DECOR_SILVER_SHIELD
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_8_Full
 	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_8_DONE
-	givedecoration DECOR_SILVER_SHIELD
 	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_8_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_SILVER_SHIELD
 	release
 	end
 
@@ -2904,8 +2904,8 @@ HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Ready:
 	checkdecorspace DECOR_GOLD_SHIELD
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_MOSSDEEP_BASE_12_Full
 	setflag FLAG_HOENN_ERRAND_MOSSDEEP_BASE_12_DONE
-	givedecoration DECOR_GOLD_SHIELD
 	msgbox HoennSeek_Text_Errand_MOSSDEEP_BASE_12_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_GOLD_SHIELD
 	release
 	end
 
@@ -2950,8 +2950,8 @@ HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LILYCOVE_MAGIC_Full
 	setflag FLAG_HOENN_ERRAND_LILYCOVE_MAGIC_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_LILYCOVE_MAGIC_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -3073,8 +3073,8 @@ HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LILYCOVE_DEEP_SEA_Full
 	setflag FLAG_HOENN_ERRAND_LILYCOVE_DEEP_SEA_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_LILYCOVE_DEEP_SEA
-	giveitem VAR_0x8006, 1
 	msgbox HoennSeek_Text_Errand_LILYCOVE_DEEP_SEA_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 1
 	release
 	end
 
@@ -3205,9 +3205,9 @@ HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Ready:
 	checkitemspace ITEM_MYSTIC_WATER, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PACIFIDLOG_LOGS_Full
 	setflag FLAG_HOENN_ERRAND_PACIFIDLOG_LOGS_DONE
+	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_BIG_PEARL, 1
 	giveitem ITEM_MYSTIC_WATER, 1
-	msgbox HoennSeek_Text_Errand_PACIFIDLOG_LOGS_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3252,8 +3252,8 @@ HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PACIFIDLOG_SKY_Full
 	setflag FLAG_HOENN_ERRAND_PACIFIDLOG_SKY_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_PACIFIDLOG_SKY_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -3337,8 +3337,8 @@ HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Ready:
 	checkitemspace ITEM_DAMP_ROCK, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ROUTE119_PELIPPER_Full
 	setflag FLAG_HOENN_ERRAND_ROUTE119_PELIPPER_DONE
-	giveitem ITEM_DAMP_ROCK, 1
 	msgbox HoennSeek_Text_Errand_ROUTE119_PELIPPER_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_DAMP_ROCK, 1
 	release
 	end
 
@@ -3431,8 +3431,8 @@ HoennSeek_EventScript_Errand_ELM_LUNCH_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ELM_LUNCH_Full
 	setflag FLAG_HOENN_ERRAND_ELM_LUNCH_DONE
 	setflag FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH
-	giveitem ITEM_EVERSTONE, 1
 	msgbox HoennSeek_Text_Errand_ELM_LUNCH_thanks_first, MSGBOX_DEFAULT
+	giveitem ITEM_EVERSTONE, 1
 	release
 	end
 
@@ -3443,8 +3443,8 @@ HoennSeek_EventScript_Errand_ELM_LUNCH_Again:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_ELM_LUNCH_Full
 	setflag FLAG_HOENN_ERRAND_ELM_LUNCH_DONE
 	setflag FLAG_HOENN_DAILY_ERRAND_ELM_LUNCH
-	giveitem VAR_0x8006, 1
 	msgbox HoennSeek_Text_Errand_ELM_LUNCH_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 1
 	release
 	end
 
@@ -3489,8 +3489,8 @@ HoennSeek_EventScript_Errand_PICHU_FAN_Ready:
 	checkdecorspace DECOR_PICHU_DOLL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_PICHU_FAN_Full
 	setflag FLAG_HOENN_ERRAND_PICHU_FAN_DONE
-	givedecoration DECOR_PICHU_DOLL
 	msgbox HoennSeek_Text_Errand_PICHU_FAN_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_PICHU_DOLL
 	release
 	end
 
@@ -3535,8 +3535,8 @@ HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Ready:
 	checkitemspace ITEM_LURE_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CHERRYGROVE_FISHING_Full
 	setflag FLAG_HOENN_ERRAND_CHERRYGROVE_FISHING_DONE
-	giveitem ITEM_LURE_BALL, 5
 	msgbox HoennSeek_Text_Errand_CHERRYGROVE_FISHING_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_LURE_BALL, 5
 	release
 	end
 
@@ -3580,8 +3580,8 @@ HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CHERRYGROVE_HOTSHOT_Full
 	setflag FLAG_HOENN_ERRAND_CHERRYGROVE_HOTSHOT_DONE
 	setflag FLAG_HOENN_DAILY_ERRAND_CHERRYGROVE_HOTSHOT
-	giveitem ITEM_EXP_CANDY_M, 2
 	msgbox HoennSeek_Text_Errand_CHERRYGROVE_HOTSHOT_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_CANDY_M, 2
 	release
 	end
 
@@ -3642,8 +3642,8 @@ HoennSeek_EventScript_Errand_GOLDENROD_COACH_Ready:
 	setflag FLAG_HOENN_DAILY_ERRAND_GOLDENROD_COACH
 	clearflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP1
 	clearflag FLAG_HOENN_ERRAND_GOLDENROD_COACH_STEP2
-	giveitem ITEM_LUCKY_EGG, 1
 	msgbox HoennSeek_Text_Errand_GOLDENROD_COACH_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_LUCKY_EGG, 1
 	release
 	end
 
@@ -3739,9 +3739,9 @@ HoennSeek_EventScript_Errand_BEAST_RAIKOU_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_RAIKOU_Full
 	setflag FLAG_HOENN_ERRAND_BEAST_RAIKOU_DONE
+	msgbox HoennSeek_Text_Errand_BEAST_RAIKOU_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MAGNET, 1
 	giveitem ITEM_STAR_PIECE, 1
-	msgbox HoennSeek_Text_Errand_BEAST_RAIKOU_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3767,9 +3767,9 @@ HoennSeek_EventScript_Errand_BEAST_ENTEI_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_ENTEI_Full
 	setflag FLAG_HOENN_ERRAND_BEAST_ENTEI_DONE
+	msgbox HoennSeek_Text_Errand_BEAST_ENTEI_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_CHARCOAL, 1
 	giveitem ITEM_STAR_PIECE, 1
-	msgbox HoennSeek_Text_Errand_BEAST_ENTEI_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3801,9 +3801,9 @@ HoennSeek_EventScript_Errand_BEAST_SUICUNE_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BEAST_SUICUNE_Full
 	setflag FLAG_HOENN_ERRAND_BEAST_SUICUNE_DONE
+	msgbox HoennSeek_Text_Errand_BEAST_SUICUNE_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MYSTIC_WATER, 1
 	giveitem ITEM_STAR_PIECE, 1
-	msgbox HoennSeek_Text_Errand_BEAST_SUICUNE_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3849,8 +3849,8 @@ HoennSeek_EventScript_Errand_TIN_BELLS_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TIN_BELLS_Full
 	setflag FLAG_HOENN_ERRAND_TIN_BELLS_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_TIN_BELLS
-	giveitem ITEM_SACRED_ASH, 1
 	msgbox HoennSeek_Text_Errand_TIN_BELLS_thanks_first, MSGBOX_DEFAULT
+	giveitem ITEM_SACRED_ASH, 1
 	release
 	end
 
@@ -3861,8 +3861,8 @@ HoennSeek_EventScript_Errand_TIN_BELLS_Again:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TIN_BELLS_Full
 	setflag FLAG_HOENN_ERRAND_TIN_BELLS_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_TIN_BELLS
-	giveitem VAR_0x8006, 3
 	msgbox HoennSeek_Text_Errand_TIN_BELLS_thanks, MSGBOX_DEFAULT
+	giveitem VAR_0x8006, 3
 	release
 	end
 
@@ -3932,8 +3932,8 @@ HoennSeek_EventScript_Errand_TEA_GUARD_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_TEA_GUARD_Full
 	removeitem ITEM_TEA, 1
 	setflag FLAG_HOENN_ERRAND_TEA_GUARD_DONE
-	giveitem ITEM_LEFTOVERS, 1
 	msgbox HoennSeek_Text_Errand_TEA_GUARD_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_LEFTOVERS, 1
 	release
 	end
 
@@ -3972,8 +3972,8 @@ HoennSeek_EventScript_Errand_UNOWN_5_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_5_Full
 	setflag FLAG_HOENN_ERRAND_UNOWN_5_DONE
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_UNOWN_5_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	release
 	end
 
@@ -3997,8 +3997,8 @@ HoennSeek_EventScript_Errand_UNOWN_14_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_14_Full
 	setflag FLAG_HOENN_ERRAND_UNOWN_14_DONE
-	giveitem ITEM_STAR_PIECE, 2
 	msgbox HoennSeek_Text_Errand_UNOWN_14_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 2
 	release
 	end
 
@@ -4024,9 +4024,9 @@ HoennSeek_EventScript_Errand_UNOWN_26_Ready:
 	checkdecorspace DECOR_UNOWN_DOLL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_UNOWN_26_Full
 	setflag FLAG_HOENN_ERRAND_UNOWN_26_DONE
+	msgbox HoennSeek_Text_Errand_UNOWN_26_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_STAR_PIECE, 3
 	givedecoration DECOR_UNOWN_DOLL
-	msgbox HoennSeek_Text_Errand_UNOWN_26_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -4067,9 +4067,9 @@ HoennSeek_EventScript_Errand_WOODSMAN_Ready:
 	checkdecorspace DECOR_HEAVY_DESK
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_WOODSMAN_Full
 	setflag FLAG_HOENN_ERRAND_WOODSMAN_DONE
+	msgbox HoennSeek_Text_Errand_WOODSMAN_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_MIRACLE_SEED, 1
 	givedecoration DECOR_HEAVY_DESK
-	msgbox HoennSeek_Text_Errand_WOODSMAN_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -4212,8 +4212,8 @@ HoennSeek_EventScript_Errand_BIRDS_ONE_Ready:
 	checkitemspace ITEM_STAR_PIECE, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BIRDS_ONE_Full
 	setflag FLAG_HOENN_ERRAND_BIRDS_ONE_DONE
-	giveitem ITEM_STAR_PIECE, 1
 	msgbox HoennSeek_Text_Errand_BIRDS_ONE_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_STAR_PIECE, 1
 	release
 	end
 
@@ -4245,9 +4245,9 @@ HoennSeek_EventScript_Errand_BIRDS_ALL_Ready:
 	checkitemspace ITEM_STAR_PIECE, 2
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BIRDS_ALL_Full
 	setflag FLAG_HOENN_ERRAND_BIRDS_ALL_DONE
+	msgbox HoennSeek_Text_Errand_BIRDS_ALL_thanks, MSGBOX_DEFAULT
 	giveitem ITEM_PP_MAX, 1
 	giveitem ITEM_STAR_PIECE, 2
-	msgbox HoennSeek_Text_Errand_BIRDS_ALL_thanks, MSGBOX_DEFAULT
 	release
 	end
 
@@ -4292,8 +4292,8 @@ HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Ready:
 	checkdecorspace DECOR_LAPRAS_DOLL
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_CAPTAIN_LAPRAS_Full
 	setflag FLAG_HOENN_ERRAND_CAPTAIN_LAPRAS_DONE
-	givedecoration DECOR_LAPRAS_DOLL
 	msgbox HoennSeek_Text_Errand_CAPTAIN_LAPRAS_thanks, MSGBOX_DEFAULT
+	givedecoration DECOR_LAPRAS_DOLL
 	release
 	end
 
@@ -4369,8 +4369,8 @@ HoennSeek_EventScript_Errand_LETTER_GRANDSON_Ready:
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_LETTER_GRANDSON_Full
 	setflag FLAG_HOENN_ERRAND_LETTER_GRANDSON_DONE
 	setflag FLAG_HOENN_WEEKLY_ERRAND_LETTER_GRANDSON
-	giveitem ITEM_BERRY_JUICE, 1
 	msgbox HoennSeek_Text_Errand_LETTER_GRANDSON_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_BERRY_JUICE, 1
 	release
 	end
 
@@ -4415,8 +4415,8 @@ HoennSeek_EventScript_Errand_DRAGON_HATCHED_Ready:
 	checkitemspace ITEM_DRAGON_FANG, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_DRAGON_HATCHED_Full
 	setflag FLAG_HOENN_ERRAND_DRAGON_HATCHED_DONE
-	giveitem ITEM_DRAGON_FANG, 1
 	msgbox HoennSeek_Text_Errand_DRAGON_HATCHED_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_DRAGON_FANG, 1
 	release
 	end
 
@@ -4455,8 +4455,8 @@ HoennSeek_EventScript_Errand_BREEDER_HATCHED_Ready:
 	checkitemspace ITEM_DESTINY_KNOT, 1
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_Errand_BREEDER_HATCHED_Full
 	setflag FLAG_HOENN_ERRAND_BREEDER_HATCHED_DONE
-	giveitem ITEM_DESTINY_KNOT, 1
 	msgbox HoennSeek_Text_Errand_BREEDER_HATCHED_thanks, MSGBOX_DEFAULT
+	giveitem ITEM_DESTINY_KNOT, 1
 	release
 	end
 
@@ -5378,10 +5378,10 @@ HoennSeek_Text_Errand_ELM_LUNCH_ready::
 	.string "Is that my lunch? I completely\nforgot to eat again! Thank\lyou, {PLAYER}!$"
 
 HoennSeek_Text_Errand_ELM_LUNCH_thanks_first::
-	.string "You handed over the lunch box. ELM\neats while he reads his notes.\pHere, for your trouble. An\nEVERSTONE keeps a POKéMON from\levolving. I study them, you know!$"
+	.string "{NARRATION}You handed over the lunch box. ELM\neats while he reads his notes.\pHere, for your trouble. An\nEVERSTONE keeps a POKéMON from\levolving. I study them, you know!$"
 
 HoennSeek_Text_Errand_ELM_LUNCH_thanks::
-	.string "You handed over the lunch box. ELM\nfinds a BERRY in it. My wife\lalways packs too many, he says,\land hands it to you.$"
+	.string "{NARRATION}You handed over the lunch box. ELM\nfound a BERRY in it.\pMy wife always packs too many.\nHere, take it!$"
 
 HoennSeek_Text_Errand_PICHU_FAN_intro::
 	.string "If PIKACHU is an evolved POKéMON,\nits baby must be so tiny! PROF.\lELM says it's called PICHU. I want\lto see one!$"

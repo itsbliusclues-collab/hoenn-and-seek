@@ -37,7 +37,7 @@
       "lead_flag": "FLAG_HOENN_JENNY_LEAD_JOHTO",
       "gfx": "OBJ_EVENT_GFX_OFFICER_JENNY",
       "done": [
-        "Johto's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
+        "JOHTO's quieter thanks to you, {PLAYER}. ROCKET's leftovers are behind bars, and the ICE PATH's thief is fed.",
         "If you ever meet my big sister in KANTO, say hi for me."
       ]
     },
