@@ -1780,3 +1780,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Playthrough fixes (Dec 22)
 - [ ] MOM's tip about your starter's family: does it come at a good moment (3 BADGES, 4 for TOTODILE)?
 - [ ] On a save that's a few days old, pick a day and then a time at a POKéMON CENTER clock: the start menu still shows that day.
+
+## Trainer pack sprites (Dec 23)
+- [ ] Do the new looks suit HIROSHI, GUS, VANCE (now RUIN MANIAC VANCE), HAMISH, DREW and ELLE, REID and TESSA, KOJI and MIKA, MIA and PIA, and LILYCOVE MUSEUM's painter?

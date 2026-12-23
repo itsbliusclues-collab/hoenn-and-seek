@@ -100,8 +100,29 @@ Class `TRAINER_CLASS_HYPE_BEAST`, pic/object `*_HYPE_BEAST_BRIDGETTE`, at Lilyco
   2. `tools/hoenn/draw_friend_overworlds.py hoenn-docs/2.1-mockups/friends [--mock]` draws the overworld sheets in the pic's colours, as repaints of HnS's COOLTRAINER M (BROCK), LASS (BRIDGETTE) and ENGINEER (AIDAN). `--mock` writes a before/after sheet.
   3. `tools/hoenn/install_friend_sprites.py` copies both into `graphics/hoenn/friends/` (overworld frames restacked 16×320). Rebuild.
 - **IDs:** trainer pics `TRAINER_PIC_FRONT_HYPE_BEAST_BRIDGETTE/SKYDIVER_AIDAN/ATHLETE_BROCK` (`Pic: Hype Beast Bridgette` etc. in `trainer_parties.party`); objects `OBJ_EVENT_GFX_*` 548–550, palette tags 0x119D–0x119F, defined in `src/data/object_events/hoenn_friend_pics.h` and `hoenn_friend_graphics_info.h`. Each friend takes a palette slot of its own on screen.
-- **The game's own object graphics so far:** 548–550 the friends, 551 CLAUDE, 552 RYAN, 553 DAN, 554 OFFICER JENNY, 555 the Squirtle Squad's leader (`NUM_OBJ_EVENT_GFX` 556, palette tags 0x119D–0x11A4). A new one goes after them and moves `OBJ_EVENT_GFX_VAR_*`, which only matters to saves with copied object templates.
+- **The game's own object graphics so far:** 548–550 the friends, 551 CLAUDE, 552 RYAN, 553 DAN, 554 OFFICER JENNY, 555 the Squirtle Squad's leader, 556–567 the trainer pack's people (`NUM_OBJ_EVENT_GFX` 568, palette tags 0x119D–0x11AD). A new one goes after them and moves `OBJ_EVENT_GFX_VAR_*`, which only matters to saves with copied object templates.
 - `tools/hoenn/draw_friend_mockups.py` drew the first placeholder repaints (2.1-01).
+
+## Sprites from the trainer pack (Dec 23, Aidan)
+
+Aidan sent the "Gen 4-5 Trainers Gen3 OW" pack and left the choice of who gets what to Claude. It's free to use with credit: Mashirosakura, and Young-Dante for DREW's and ELLE's walking sprites (`CREDITS.md`, `data/hoenn/credits.json`).
+
+| Pack sprite | Character |
+|---|---|
+| HGSS Gentleman | HIROSHI, the HYPNO father (K20) |
+| HGSS Burglar | GUS (CERULEAN's burglar errand) |
+| DP Ruin Maniac | VANCE, the SAFARI poacher (K18; his class is RUIN MANIAC too) |
+| DP Sailor | HAMISH, the dockers' boss (K4) |
+| DP Camper, Picnicker | DREW and ELLE (K11) |
+| HGSS Ace Trainers | REID and TESSA (K30) |
+| BW Black Belt, Battle Girl | KOJI and MIKA (K30) |
+| BW Twins | MIA and PIA (H25) |
+| DP Painter (walking only) | LILYCOVE MUSEUM's painter (H59) |
+
+- **To add another:** a row in `CAST` in `tools/hoenn/import_trainer_pack.py` (its header explains the conversion; the pack itself isn't in the repo), then the same tables as any object and trainer pic (`grep -rn Hiroshi src include`).
+- **Partners share a walking palette** (`SHARED` in the tool: ELLE has DREW's, TESSA REID's, MIKA KOJI's), or ROUTE 22 and the FIGHTING DOJO go over the nine palettes a screen has. `check_screens.py` and `ow_sheets.py` read `hoenn_people_graphics_info.h` for this, so write its structs out in full, not with a macro.
+- **No automatic name card** for them (`sNamedSprites`): "The thief dropped a sack…" would get GUS's.
+- **Left alone:** MAUVILLE's visiting bard calls himself "an old bard", so the young Rocker doesn't fit.
 
 ## ANAMARIA, the organizer (2.1-32)
 
