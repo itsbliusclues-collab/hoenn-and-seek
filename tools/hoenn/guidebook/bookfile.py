@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 W, H = 864, 1152
 PICTURE = 1296  # an EPUB page's width in pixels: sharp on a phone when zoomed in, still small enough to send
 TITLE = "Pokémon HS2: The complete trainer’s guide"
-NAME = "Hoenn-and-Seek-Guidebook"
+NAME = "HS2-Guidebook"
 
 
 def offline(site, to):
@@ -129,7 +129,8 @@ def epub(pdf, chapters, to):
             f'<manifest>\n<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>\n<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>\n<item id="css" href="page.css" media-type="text/css"/>\n{items}</manifest>\n<spine toc="ncx">\n{spine}</spine></package>')
 
 
-README = """HOENN & SEEK: THE COMPLETE TRAINER'S GUIDE
+README = """POKEMON HS2 (HEART & SOUL + HOENN & SEEK)
+The complete trainer's guide
 
 The same guidebook three ways. Pick the one that suits you.
 
