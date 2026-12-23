@@ -22,7 +22,13 @@ A .guide file, one thing a line ("|" separates parts, "#" starts a comment):
                                             a map; places are "x,y" or a neighboring map. "then" goes on
                                             with the route (after a cave, say), "also" is a side trip
         rooms 1F, 2F                        a map made of separate rooms, one picture each, in walking order
+        push 14,13 > 11,16                  push that boulder there first (into a hole, say)
+        rock x,y / set Label,Label / gone x,y   the map after a boulder fell in, after those map scripts
+                                            changed its tiles (doors, bridges), without those objects
+        called What to do                   the answer box's own title, if "Puzzle answer" doesn't fit
     pin x,y Name | note                     a numbered place on the map above
+    do x,y Name | note                      a puzzle's next step: what to press or talk to, in order
+    stones KABUTO,HO_OH                     RUINS OF ALPH picture puzzles: how each starts and how it ends
     npc OBJ_EVENT_GFX_X x,y DOWN            someone the map's own data leaves out
     wild Route 32                           a wild table, for a stop without that map
     nowild                                  leave the stop's wild tables out
@@ -40,14 +46,15 @@ import argparse, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import art, mapinfo  # noqa: E402
+import art, faces, mapinfo  # noqa: E402
 import gamedata as G  # noqa: E402
 from sheets import Sheet  # noqa: E402
 from PIL import Image  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 CAPS = {"Cut": "cut", "Rock Smash": "smash", "Surf": "surf", "Strength": "strength", "Whirlpool": "whirlpool", "Waterfall": "waterfall"}
-WATER = ("Surf", "Old Rod", "Good Rod", "Super Rod", "Rock Smash")
+WATER = ("Surf", "Old Rod", "Good Rod", "Super Rod", "Rock Smash", "Headbutt")
+METHOD = {"Headbutt": "Headbutt a tree", "Rock Smash": "Rock Smash a rock"}
 OAK = ["Oh! {} here!", "Ah, look at this! {}!", "My word, {} for you!", "Wonderful! {} at this stop!", "Aha! {} to find!"]
 esc = html.escape
 
@@ -61,10 +68,11 @@ def caps(text):
     def one(m):
         words = [w if w in keep or re.fullmatch(r"B?\dF", w) else re.sub(r"[A-Zé][A-Zé]+", lambda k: k.group(0).capitalize(), w)
                  for w in re.split(r"([ -])", m.group(0))]
+        words = [re.sub(r"(['’])S$", r"\1s", w) for w in words]
         nice = re.sub(r"(?<= )(Of|The|And)(?= )", lambda k: k.group(0).lower(), "".join(words))
         return nice if nice in plain or nice in keep else f"<b>{nice}</b>"
-    text = esc(text.replace("FARFETCH'D", "FARFETCHD"), quote=False).replace("'", "’")
-    return re.sub(r"(?:PROF|EXP|MR|LT|MT|VS|S\.S)\. (?:[A-Zé]{2,}|[A-Z]\w*)(?: [A-Zé]{2,})?|\b[A-Zé]*[A-Z]{2,}[A-Zé]*(?:[ -][A-Zé]*[A-Z]{2,}[A-Zé]*)*(?: \d+\b)?", one, text).replace("Farfetchd", "Farfetch’d")
+    text = esc(text.replace("FARFETCH'D", "FARFETCHD").replace("KING'S ROCK", "KINGS ROCK"), quote=False).replace("'", "’")
+    return re.sub(r"(?:PROF|EXP|MR|LT|MT|VS|S\.S)\. (?:[A-Zé]{2,}|[A-Z]\w*)(?: [A-Zé]{2,})?|\b[A-Zé]*[A-Z]{2,}[A-Zé]*(?:[ -][A-Zé]*[A-Z]{2,}[A-Zé]*)*(?: \d+\b)?", one, text).replace("Farfetchd", "Farfetch’d").replace("Kings Rock", "King’s Rock")
 
 
 def slug(s):
@@ -98,7 +106,7 @@ def parse(path):
             boss = {"head": rest}
             stop["items"].append(("boss", boss))
         else:
-            if word not in ("-", "tip", "note", "oak", "map", "pin", "npc", "wild", "nowild", "catch", "have", "spot", "shot", "quest"):
+            if word not in ("-", "tip", "note", "oak", "map", "pin", "do", "stones", "npc", "wild", "nowild", "catch", "have", "spot", "shot", "quest"):
                 raise ValueError(f"{path}:{i}: what is '{word}'?")
             stop["items"].append((word, rest))
     return ch
@@ -115,6 +123,10 @@ def trim(im):
     """Cut the black border the GBA draws round a small room."""
     box = im.point(lambda v: 255 if v > 8 else 0).getbbox()
     return im.crop(box) if box else im
+
+
+def snug(im):
+    return im.crop(im.getbbox())
 
 
 class Pictures:
@@ -185,11 +197,14 @@ def chip(t, extra=""):
 
 # ---------------------------------------------------------------- maps
 SHORT = {"PokemonCenter": "Pokémon Center", "Mart": "Mart", "Gym": "Gym", "DeptStore": "Dept. Store", "GameCorner": "Game Corner", "DayCare": "Day Care"}
+ARROW = {way: f'<svg class="arr {way}" viewBox="0 0 20 20" role="img" aria-label="{way}"><path d="M10 1 18 10H13V19H7V10H2Z"/></svg>' for way in ("up", "down", "left", "right")}
 SERVICE = [("PokemonCenter", "PC"), ("PokeCenter", "PC"), ("Mart", "Mart"), ("DepartmentStore", "Store"), ("DeptStore", "Store"), ("_Gym", "Gym"), ("Shop", "Shop")]
 
 
 def exit_label(here, other):
     """What to write on the way to another map, or None for an ordinary house."""
+    if other == here.split("+")[0]:
+        return None
     j = art.map_json(other)
     name = G.location(other)
     floor = re.search(r"(B?\d+F)( |$)", name)
@@ -257,10 +272,17 @@ def straight(pts):
     return [p for i, p in enumerate(pts) if i in (0, len(pts) - 1) or (pts[i + 1][0] - p[0], pts[i + 1][1] - p[1]) != (p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])]
 
 
+def tip(pts, bx, by):
+    """An arrowhead on the last tile of a boulder's way."""
+    (a, b), (x, y) = pts[-2:]
+    dx, dy, x, y = x - a, y - b, (x - bx) * 16 + 8, (y - by) * 16 + 8
+    return f"M{x + dx * 7} {y + dy * 7}L{x - dx * 4 - dy * 8} {y - dy * 4 - dx * 8}L{x - dx * 4 + dy * 8} {y - dy * 4 + dx * 8}Z"
+
+
 def parse_map(spec):
     first, *opts = [s.strip() for s in spec.split(";")]
     name, _, path = first.partition(" ")
-    m = {"map": mapinfo.full(name), "paths": [], "pins": [], "npcs": [], "time": "day"}
+    m = {"map": mapinfo.full(name), "paths": [], "push": [], "pins": [], "do": [], "npcs": [], "time": "day"}
     if path:
         m["paths"].append(("route", [p.strip() for p in path.split(">")]))
     for o in opts:
@@ -271,6 +293,12 @@ def parse_map(spec):
             m["paths"].append(("route", [p.strip() for p in v.split(">")]))
         elif w == "crop":
             m["crop"] = tuple(int(x) for x in v.split(","))
+        elif w == "push":
+            m["push"].append(tuple(tuple(int(x) for x in p.split(",")) for p in v.split(">")))
+        elif w in ("rock", "set", "gone"):
+            m["map"] += f"+{w}:{v.replace(' ', '')}"
+        elif w == "called":
+            m["called"] = v
         elif w == "label":
             m["label"] = v
         elif w == "night":
@@ -303,13 +331,13 @@ class Book:
         name = m["map"]
         can = self.caps() | m.get("with", set())
         grid, W, H = art.tiles(name)
-        lines = []
+        lines, pushes = [], []
         for cls, places in m["paths"]:
             if len(places) < 2:
                 continue
             try:
-                lines.append((cls, mapinfo.route(name, places, can)))
-            except ValueError as e:  # moving floors, ice, whirlpools: the chapter explains those in words
+                lines.append((cls, mapinfo.route(name, places, can, pushes, m["push"] if not lines else ())))
+            except ValueError as e:  # moving floors: the chapter explains those in words
                 self.warn.append(f"ch {ch['n']}: {e}")
         starts = {pts[i] for _, pts in lines for i in (0, -1)} if lines else {t for e in mapinfo.exits(name) for t in e[3]}
         for p in m["pins"]:
@@ -323,6 +351,9 @@ class Book:
         for c in sorted((c for c in stuff if c["kind"] != "trainer"), key=lambda c: min([reach.get((c["x"] + dx, c["y"] + dy), 9999) for dx, dy in ((0, 0), (0, 1), (1, 0), (-1, 0), (0, -1))])):
             k = (name, c["x"], c["y"])
             before = self.items.get(k, "unseen")
+            cx, cy, cw, chh = m.get("crop", (0, 0, W, H))
+            if not (cx <= c["x"] < cx + cw and cy <= c["y"] < cy + chh):  # off this picture: another one may show it
+                continue
             if c["need"] == "?" or before is None or (before != "unseen" and before == c["need"]):
                 continue
             self.items[k] = c["need"]
@@ -330,9 +361,16 @@ class Book:
         if "crop" in m:
             x0, y0, w, h = m["crop"]
         else:
-            pts = set(reach) | {(p["x"], p["y"]) for p in m["pins"]} | {(c["x"], c["y"]) for c in keep}
-            x0, x1 = max(0, min(x for x, _ in pts) - 2), min(W, max(x for x, _ in pts) + 3)
-            y0, y1 = max(0, min(y for _, y in pts) - 2), min(H, max(y for _, y in pts) + 3)
+            town = art.map_json(name)["map_type"] in ("MAP_TYPE_TOWN", "MAP_TYPE_CITY")
+            pts = {(p["x"], p["y"]) for p in m["pins"] + m["do"]} | {(c["x"], c["y"]) for c in keep} | {t for _, line in lines for t in line}
+            if not lines or town:  # a town is shown whole, a cave only as far as the route and its items go
+                pts |= set(reach)
+            seen = pts | set(reach)
+
+            def span(axis, size):
+                near, far = [t[axis] for t in pts], [t[axis] for t in seen]
+                return max(0, min(far) - 2, min(near) - 5), min(size, max(far) + 3, max(near) + 6)
+            (x0, x1), (y0, y1) = span(0, W), span(1, H)
             w, h = x1 - x0, y1 - y0
         inside = lambda x, y, b: b[0] <= x < b[0] + b[2] and b[1] <= y < b[1] + b[3]
         # a wide map becomes a few columns, so it can be read on a phone
@@ -342,6 +380,18 @@ class Book:
         parts = list(zip(boxes, names))
         if n > 1 and lines and lines[0][1][0][0] > x0 + w / 2:
             parts.reverse()
+        glide = [s for _, pts in lines for s in mapinfo.slides(name, pts)]
+        shoves = []  # one boulder's moves after another: [[tiles it goes through], "right 1, down 3"]
+        for r, way, to in pushes:
+            if shoves and shoves[-1][0][-1] == r:
+                shoves[-1][0].append(to)
+                ways = shoves[-1][1]
+                if ways[-1][0] == way:
+                    ways[-1][1] += 1
+                else:
+                    ways.append([way, 1])
+            else:
+                shoves.append([[r, to], [[way, 1]]])
         lines = [(c, leg) for c, pts in lines for leg in legs(pts)]
         doors = {}  # a letter at both ends of every flight of stairs the route takes
         for (c, a), (c2, z) in zip(lines, lines[1:]):
@@ -361,7 +411,7 @@ class Book:
             label = exit_label(name, other) if "LowTide" not in other else None
             cells = [c for c in cells if not reach or c in reach or any((c[0] + dx, c[1] + dy) in reach for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))]
             told = any(abs(p["x"] - c[0]) + abs(p["y"] - c[1]) < 4 for p in m["pins"] for c in cells)
-            if label and cells and "Burrow" not in label and not (told and kind == "warp"):
+            if label and cells and "Burrow" not in label and "Bore" not in label and "House" not in label and not (told and kind == "warp"):
                 if kind == "edge":
                     cx = sorted(cells)[len(cells) // 2]
                     if not any(l == label and abs(cx[0] - q[0]) + abs(cx[1] - q[1]) < 9 for q, l, _ in labels):
@@ -381,6 +431,10 @@ class Book:
             for c, pts in [(c, pts) for c, pts in lines if any(inside(x, y, box) for x, y in pts)]:
                 xy = " ".join(f"{(x - bx) * 16 + 8},{(y - by) * 16 + 10}" for x, y in straight(pts))
                 svg += f'<polyline class="case" points="{xy}"/><polyline class="{c}" points="{xy}"/>'
+            for pts, _ in shoves:
+                if inside(*pts[0], box):
+                    xy = " ".join(f"{(x - bx) * 16 + 8},{(y - by) * 16 + 8}" for x, y in straight(pts))
+                    svg += f'<polyline class="case" points="{xy}"/><polyline class="shove" points="{xy}"/><path class="tip" d="{tip(pts, bx, by)}"/>'
             at = lambda x, y, dy=4: f"left:{((x - bx) * 16 + 8) / (bw * 16) * 100:.2f}%;top:{((y - by) * 16 + dy) / (bh * 16) * 100:.2f}%"
             pins = keys = ""
             for p in [p for p in m["pins"] if inside(p["x"], p["y"], box)]:
@@ -394,6 +448,21 @@ class Book:
                 pins += f'<b class="pin {kind}" style="{at(c["x"], c["y"])}">{num}</b>'
                 keys += f'<li><b class="pin {kind}">{num}</b>{self.pic.item(c["item"])}<div><strong>{esc(G.item_name(c["item"]))}</strong>' + (f"<small>{note}</small>" if note else "") + "</div></li>"
                 num += 1
+            answer = ""
+            for i2, (pts, ways) in enumerate(shoves, 1):
+                if inside(*pts[0], box):
+                    pins += f'<b class="pin rock" style="{at(*pts[0], 12)}">{i2}</b>'
+                    answer += f'<li><b class="pin rock">{i2}</b><div><strong>Push the boulder {", ".join(f"{w} {n}" for w, n in ways)}</strong></div></li>'
+            for i2, d in enumerate(m["do"], 1):
+                if inside(d["x"], d["y"], box):
+                    pins += f'<b class="pin do" style="{at(d["x"], d["y"], 12)}">{i2}</b>'
+                    answer += f'<li><b class="pin do">{i2}</b><div><strong>{caps(d["name"])}</strong>' + (f'<small>{caps(d["note"])}</small>' if d["note"] else "") + "</div></li>"
+            here = [g for g in glide if inside(g[0], g[1], box)]
+            pins += "".join(f'<b class="glide" style="{at(x, y, 10)}">{ARROW[w]}</b>' for x, y, w in here)
+            if here:
+                answer += f'<li class="ice"><span>{" ".join(ARROW[w] for _, _, w in here)}</span><small>One arrow is one slide, in order from the start of the red line.</small></li>'
+            if answer:
+                answer = f'<div class="answer"><h5>{m.get("called", "Puzzle answer")}</h5><ol>{answer}</ol></div>'
             for (x, y), letter in doors.items():
                 if inside(x, y, box):
                     pins += f'<b class="stairs" style="{at(x, y)}">{letter}</b>'
@@ -404,8 +473,25 @@ class Book:
                     pins += f'<em class="way {side} {"end" if x - bx > bw * .7 else "start" if x - bx < bw * .3 else ""} {slug(label) if label in ("PC", "Mart", "Gym", "Store", "Shop") else ""}" style="{at(x, y, 8)}">{arrow}{esc(label)}{tail}</em>'
             head = " · ".join(x for x in (title, part + (": start here" if len(parts) > 1 and i == 0 and lines else "") if part else "") if x)
             out += (f'<figure class="map" style="--mw:{bw * 16}px"><figcaption>{esc(head)}</figcaption><div class="canvas"><div class="m {cls}" role="img" aria-label="Map: {esc(head)}"></div>'
-                    f'<svg viewBox="0 0 {bw * 16} {bh * 16}" aria-hidden="true">{svg}</svg>{pins}</div>' + (f'<ol class="key">{keys}</ol>' if keys else "") + "</figure>")
+                    f'<svg viewBox="0 0 {bw * 16} {bh * 16}" aria-hidden="true">{svg}</svg>{pins}</div>{answer}' + (f'<ol class="key">{keys}</ol>' if keys else "") + "</figure>")
         return out, num, len(parts), trainers
+
+    def stones(self, ch, name):
+        """A RUINS OF ALPH puzzle as two boards: the pieces keep their numbers from the first to the second."""
+        nice = {"HO_OH": "HO-OH"}.get(name, name)
+        boards, moves = art.stone_puzzle(name)
+        out = ""
+        for i, (board, words) in enumerate(zip(boards, ("How it starts", "Where each piece goes"))):
+            cls = self.pic.sheet(ch["n"]).add(f"stones {name} {i}", lambda: board)
+            pins = "".join(f'<b class="pin do" style="left:{(at[i][0] + .5) / 6 * 100:.2f}%;top:{(at[i][1] + .5) / 4 * 100:.2f}%">{n}</b>' for n, *at, _ in moves)
+            out += f'<div><h6>{words}</h6><div class="canvas"><div class="m {cls}" role="img" aria-label="{nice.title()} puzzle: {words.lower()}"></div>{pins}</div></div>'
+        turns = {}
+        for n, _, _, turn in moves:
+            turns.setdefault(turn, []).append(str(n))
+        said = {"R": "Press R once", "L": "Press L once", "R R": "Press R twice", "": "No turn needed"}
+        keys = "".join(f'<li>{"".join(f"<b class=\"pin do\">{n}</b>" for n in turns[t])}<strong>{w}</strong></li>' for t, w in said.items() if t in turns)
+        return (f'<figure class="map stones"><figcaption>{caps(nice)} puzzle</figcaption><div class="boards">{out}</div>'
+                f'<div class="answer"><h5>Puzzle answer</h5><p>Pick a piece up with A, turn it while you hold it, then put it down where its number is on the second picture.</p><ol class="turns">{keys}</ol></div></figure>')
 
     def trainer_list(self, trainers, where):
         if not trainers:
@@ -462,7 +548,7 @@ class Book:
                                  f'<small>Lv {lv}</small></div><div class="odds">{self.odds(e, "day")}{self.odds(e, "night")}</div></li>')
                     body = f"<ul>{body}</ul>"
                 else:
-                    body += f'<div class="wet {slug(method)}"><h5>{method}</h5><ul>' + "".join(
+                    body += f'<div class="wet {slug(method)}"><h5>{self.prop(method)}{METHOD.get(method, method)}</h5><ul>' + "".join(
                         f'<li class="{"new" if e["dex"] in fresh else ""}">{self.pic.mon(e["sp"], "", .75)}<strong>{esc(e["name"])}</strong><small>{max(e["day"], e["night"])}%{" at night" if not e["day"] else ""}</small></li>' for e in mons) + "</ul></div>"
             sky = ""
             for w in G.weathers(loc):
@@ -484,6 +570,14 @@ class Book:
             title = names[0] + "".join(", " + (n[len(first):].strip() if n.startswith(first + " ") else n) for n in names[1:])
             out += f'<section class="wild{"" if land else " wetonly"}"><h4>{esc(title)}{rest}</section>'
         return out, new
+
+    def prop(self, method):
+        """The thing you hit, so nobody mixes up HEADBUTT's trees and ROCK SMASH's rocks."""
+        if method == "Headbutt":
+            return self.pic.sprite("prop tree", lambda: art.drawn("Route30_hns").crop((448, 592, 480, 640)).convert("RGBA"), "", .9, "tree")
+        if method == "Rock Smash":
+            return self.pic.sprite("prop rock", lambda: art.person("OBJ_EVENT_GFX_BREAKABLE_ROCK_HNS"), "", 1.5)
+        return ""
 
     def trip_back(self, what, ch, stop):
         """What a new rod or HM opens up on maps already visited."""
@@ -513,7 +607,7 @@ class Book:
             got += '<ul class="goods">' + "".join(f'<li>{self.pic.item(t)}<div><strong>{esc(G.item_name(t))}</strong><small>{esc(G.location(n))}</small></div></li>' for n, t in found) + "</ul>"
         if not got:
             return ""
-        return f'<aside class="back"><h4>Worth a trip back: {esc(what)}</h4><p>Places you’ve already been have more to give now.</p>{got}</aside>'
+        return f'<aside class="back"><h4>{self.prop(what)}Worth a trip back: {esc(what)}</h4><p>Places you’ve already been have more to give now.</p>{got}</aside>'
 
     def oak(self, new, line=""):
         if not new:
@@ -600,11 +694,23 @@ class Book:
                     f'<div class="inside"><div><h4>The team</h4>{foes}</div><div><h4>How to win</h4>{body}{allies}{prize}{test}</div></div></section>')
         return (f'<section class="boss {kind}"><header>{pics}<div><h4>{esc(name)}</h4><p>{esc(where)}</p></div></header><div class="inside"><div>{foes}</div><div>{body}{allies}{prize}{test}</div></div></section>')
 
+    def face(self, key):
+        """Who a side story is about (faces.py)."""
+        pics = []
+        for t in faces.who(key):
+            if t.startswith("gfx:"):
+                pics.append(self.pic.sprite("walk " + t, lambda: snug(art.person("OBJ_EVENT_GFX_" + t[4:])), "", 2))
+            elif t.isupper():
+                pics.append(self.pic.mon("SPECIES_" + t, "", .8 if len(faces.who(key)) > 1 else 1))
+            elif art.trainer_file(t):
+                pics.append(self.pic.person(t))
+        return f'<div class="face{" pair" if len(pics) > 1 else ""}" aria-hidden="true">{"".join(pics[:2])}</div>'
+
     def quest(self, spec):
         key, text = bits(spec, 2)
         e = G.journal()[key]
-        when = "".join(f"<span>{esc(w)}</span>" for w in G.journal_when(e))
-        return f'<li><strong>{caps(e["title"])}</strong>{f"<p class=when>{when}</p>" if when else ""}<p>{caps(text or e["rumor"])}</p></li>'
+        when = "".join(f"<span>{caps(w)}</span>" for w in G.journal_when(e))
+        return f'<li>{self.face(key)}<div><strong>{caps(e["title"])}</strong>{f"<p class=when>{when}</p>" if when else ""}<p>{caps(text or e["rumor"])}</p></div></li>'
 
     # ------------------------------------------------------------ a stop, a chapter
     def stop(self, ch, s):
@@ -615,10 +721,10 @@ class Book:
         for k, v in items:
             if k == "map":
                 panels.append(parse_map(v))
-            elif k == "pin":
+            elif k in ("pin", "do"):
                 m = re.match(r"(-?\d+),(-?\d+) (.*)", v)
                 name, note = bits(m.group(3), 2)
-                panels[-1]["pins"].append(dict(x=int(m.group(1)), y=int(m.group(2)), name=name, note=note))
+                panels[-1][k + "s" if k == "pin" else k].append(dict(x=int(m.group(1)), y=int(m.group(2)), name=name, note=note))
             elif k == "npc":
                 gfx, xy, *face = v.split()
                 panels[-1]["npcs"].append((gfx, *map(int, xy.split(",")), face[0] if face else "DOWN"))
@@ -649,6 +755,9 @@ class Book:
             count += n
             trainers += t
             places.append(G.location(m["map"]))
+        for name in [n.strip() for k, v in items if k == "stones" for n in v.split(",")]:
+            maps += self.stones(ch, name)
+            count += 1
         for h in have:  # a "have" under the maps is something you get at the end of the stop
             self.have.add(h)
         tables, new = ("", []) if nowild else self.tables(dict.fromkeys(places), ch, s)

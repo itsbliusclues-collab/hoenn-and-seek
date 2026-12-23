@@ -40,7 +40,11 @@ spot SUDOWOODO | It looks like GRASS but it's ROCK, so water it and it fights ba
 == Ruins of Alph
 - A side trip from ROUTE 36 or ROUTE 32. Solve the sliding puzzles and the walls start to talk.
 - UNOWN live in the hall below. There are 28 shapes, and the lab wants to hear about them.
-map RuinsOfAlph_Outside Gate_RuinsOfAlph_Route36 > RuinsOfAlph_Lab
+- The KABUTO chamber is the only one you can walk to today. The other three need SURF or STRENGTH, so they're in the next chapter.
+- When the picture is finished, the floor opens and drops you into the hall. That's when the UNOWN start to appear.
+map RuinsOfAlph_Outside Gate_RuinsOfAlph_Route36 > 28,12 ; also 28,12 > RuinsOfAlph_Lab
+pin 28,11 Kabuto chamber | Walk up to the wall and press A.
+stones KABUTO
 wild Ruins of Alph B1F
 quest UNOWN_ROSETTA
 quest UNOWN_WORDS
@@ -72,7 +76,7 @@ quest BEASTS
 tip You can try the beasts now, but they run on the first turn. MEAN LOOK or a sleep move keeps them there. Most people wait for ULTRA BALLS.
 
 == Ecruteak City Gym
-- The floor is dark and full of holes. Follow the line on the map, and if you fall, just walk back up.
+- The floor is dark and full of holes you can't see. The red line is the safe way: every other black tile next to it drops you back to the start.
 map EcruteakCity_Gym EcruteakCity > 4,6
 boss TRAINER_MORTY_1_HNS | Morty | Ecruteak City Gym
   text GENGAR puts you to sleep, then eats your dreams. Use an AWAKENING or a CHESTO BERRY and hit back: it's frail.

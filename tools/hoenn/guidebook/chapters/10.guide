@@ -1,0 +1,147 @@
+title A ship to Kanto
+places Olivine City to Lavender Town
+region Kanto
+cap 63
+badges 2
+hero vermilion VermilionCity_hns 28,30 10
+intro Eight more BADGES are waiting across the sea. Your ticket is in PROF. ELM's lab, and the lights are out in half of KANTO.
+challenge You've seen most of these. The SAFARI ZONE is where the new faces are, so stay a while.
+
+== The S.S. Aqua
+- PROF. ELM has an S.S. TICKET for you in NEW BARK TOWN. Take it to the port in OLIVINE CITY.
+- On board, an old man has lost his granddaughter. She's in the CAPTAIN's room, in the west. Talk to her, then to him.
+- The rooms are full of trainers. Your own room has a bed that heals.
+map SSAqua_1F 29,3 > 23,9 ; then 23,9 > 36,15 ; also 8,12 > SSAqua_CaptainsRoom ; label S.S. Aqua 1F ; called What to do on board
+do 23,9 Wake the sleeping sailor | His friend downstairs won't let you pass until you find him.
+do 36,15 Take the stairs down | The other end of the lower deck is where you come up again.
+do 4,16 Talk to the girl | She's in the CAPTAIN's room.
+do 31,17 Tell her grandfather | He's in this cabin, and then the ship arrives.
+map SSAqua_B1F 30,12 > 3,12 ; gone 28,8 ; label S.S. Aqua B1F
+wild Olivine City Port Outside
+tip This is a good moment to buy ULTRA BALLS and FULL RESTORES. There's no quick way back until the MAGNET TRAIN runs.
+
+== Vermilion City
+- SUICUNE runs along the shore here, with EUSINE after it.
+- At the top of town you meet STEVEN. He asks what color you saw on TV. RED or BLUE decides whether LATIAS or LATIOS starts to roam KANTO.
+- A SNORLAX is asleep in front of DIGLETT'S CAVE. You need the radio to wake it, and the radio needs power. Later.
+shot surge VermilionCity_Gym_hns 5,18 10 | LT. SURGE's GYM. Every trash can could hide a switch.
+map VermilionCity 28,54 > VermilionCity_Gym ; also VermilionCity_PokemonCenter > Route6
+pin 46,16 Badge collector | HP UP for all eight KANTO BADGES.
+pin 61,13 Snorlax | Asleep until you have the POKé FLUTE channel.
+catch LATIAS,LATIOS | Roams Kanto, one of the two
+quest BLACKOUT_BET
+quest JENNY_SQUAD
+
+== Vermilion City Gym
+- Two switches in the trash cans open the electric fence. The second is always right next to the first. Get it wrong and they move.
+map VermilionCity_Gym VermilionCity > 5,3 ; set VermilionCity_Gym_EventScript_SetBeamsOff
+do 5,12 Check the cans one by one | The first switch is in a different can every time. Nothing bad happens while you look for it.
+do 7,12 Then try a can right next to it | Left, right, above or below, never diagonal. A wrong guess moves both switches, so start over.
+boss TRAINER_LTSURGE_HNS | Lt. Surge | Vermilion City Gym
+  text The LIGHTNING AMERICAN opens with an ELECTRODE that paralyzes you, then EXPLODES. Its FOCUS SASH means it always survives the first hit.
+  text GROUND is all you need: not one of the six can take it. MAGNEZONE takes four times the damage. Watch for RAICHU's SURF and LANTURN's HYDRO PUMP.
+  tip ELECTRIC moves do nothing to a GROUND type, so half of his attacks are wasted turns.
+  use DONPHAN | Safari Zone or Victory Road | EARTHQUAKE at Lv 43
+  use NIDOKING | Nidorino, use Moon Stone | EARTH POWER at Lv 43
+  use MAMOSWINE | Piloswine with ANCIENT POWER | EARTHQUAKE at Lv 46
+  badge 11 Thunder Badge | 62
+  prize ITEM_TM_SHOCK_WAVE | Weak, but it never misses
+  fight LT. SURGE
+  type electric
+quest LEADER_SURGE
+
+== Route 6
+- In the morning and by day, watch the pond. Four SQUIRTLE, and the one in front wears sunglasses. Mind the leaves on the ground.
+map Route6 VermilionCity > Gate_SaffronCity_Route6
+catch SQUIRTLE | The SQUIRTLE SQUAD
+spot SQUIRTLE | Fall into their pit and you're in the SQUAD's hideout. One of them is sick. Bring it medicine and it wants to come with you.
+quest SQUIRTLE_SQUAD
+
+== Saffron City
+- The GYM is SABRINA's, and she's too strong for now. Look around instead.
+- MR. PSYCHIC in his house gives you TM PSYCHIC.
+- In SILPH CO. the officer gives you an UP-GRADE, and STEVEN has a BELDUM EGG for you.
+map SaffronCity 28,46 > SaffronCity_SilphCo ; also SaffronCity_SilphCo > Gate_SaffronCity_Route7
+catch BELDUM | An Egg from STEVEN, Silph Co.
+spot BELDUM | It only knows TAKE DOWN for 20 levels, but METAGROSS is one of the best POKéMON there is. It hatches at Lv 1, so start early.
+quest TWO_SCHOOLS
+quest HYPNO_NAPTIME
+quest VISITOR_LUCIAN
+
+== Celadon City
+- The DEPT. STORE has every TM and stone you've been missing. The GAME CORNER is next door.
+- In CELADON MANSION, four brothers argue about an EEVEE.
+map Route7 Gate_SaffronCity_Route7 > CeladonCity
+map CeladonCity Route7 > CeladonCity_Gym
+have Leaf Stone
+have Moon Stone
+have Sun Stone
+quest EEVEE_BROTHERS
+quest JENNY_BACK_ROOM
+quest ERIKA_GARDEN
+quest VISITOR_GARDENIA
+
+== Celadon City Gym
+map CeladonCity_Gym CeladonCity > 6,5 ; with Cut
+boss TRAINER_ERIKA_HNS | Erika | Celadon City Gym
+  text She looks half asleep, and wants the same for you: four of the six have a move that puts you to sleep or paralyzes you.
+  text FLYING, ICE and FIRE beat all six. VENUSAUR sets up the sun first, which makes your FIRE moves stronger too.
+  tip BELLOSSOM gets out of hand after one QUIVER DANCE. Knock it out on the turn it comes in.
+  use TYPHLOSION | Quilava at Lv 36 | FLAMETHROWER at Lv 48
+  use CROBAT | A happy Golbat | AIR SLASH at Lv 48
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICE FANG
+  badge 12 Rainbow Badge | 63
+  prize ITEM_TM_GIGA_DRAIN | Damage that heals you
+  fight ERIKA
+  type grass
+quest LEADER_ERIKA
+
+== Cycling Road
+- Get on your bike and roll. It's downhill all the way to the sea.
+map Route16 CeladonCity > 43,42 ; then 36,42 > Route17 ; crop 0,14,64,40
+map Route17 Route16 > Route18 ; crop 0,0,33,34 ; label Route 17, the top
+map Route17 Route16 > Route18 ; crop 0,131,33,32 ; label Route 17, the end of the road
+map Route18 Route17 > 41,9 ; then 48,9 > FuchsiaCity
+quest CYCLING_GANG
+
+== Fuchsia City
+- JANINE's GYM comes after MISTY. For now, rest and visit the SAFARI ZONE.
+map FuchsiaCity Route18 > FuchsiaCity_PokemonCenter ; also FuchsiaCity_PokemonCenter > 26,5
+quest WARDEN_TEETH
+quest KOGA_STUDY
+
+== Kanto Safari Zone
+- Same rules as in JOHTO: SAFARI BALLS, bait, patience. CHANSEY, KANGASKHAN and TAUROS live only here.
+- Bring ROCK SMASH, CUT and SURF for the hidden corners.
+map FuchsiaCity_SafariZoneBeach
+map FuchsiaCity_SafariZoneBrush
+map FuchsiaCity_SafariZoneMountain
+map FuchsiaCity_SafariZoneCave
+spot CHANSEY | Rare and quick to run, and worth every ball. A friendly CHANSEY becomes BLISSEY, which almost no special attack can knock out.
+quest KANGA_BABY
+quest TAUROS_STAMPEDE
+quest DRATINI_COVE
+
+== Route 15 and Route 14
+- Don't skip this walk. SUICUNE stands at the bend of ROUTE 14.
+map Route15 FuchsiaCity > 9,6 ; then 16,6 > Route14
+map Route14 Route15 > Route13
+pin 17,44 Suicune | It leads you to CERULEAN.
+note See SUICUNE here before you battle MISTY. If you beat her first, it won't show up at the cape, and that's where you can catch it.
+quest HIDDEN_STUDENTS
+
+== Route 13 and Route 12
+- The house on ROUTE 12 has the last rod: the SUPER ROD.
+map Route13 Route14 > Route12
+map Route12 Route13 > LavenderTown ; also Route13 > Route12_House
+have Super Rod
+quest WAITING_MAIDEN
+
+== Lavender Town
+- The RADIO TOWER is off the air. The director would love it if someone fixed the POWER PLANT.
+map LavenderTown Route12 > LavenderTown_PokemonCenter
+catch GENGAR | Lavender Town's living shadow, some nights
+quest GENGAR_SHADOW
+quest JENNY_SHADOWS
+quest FUJI_FAMILIES
+quest MAROWAK_STONE

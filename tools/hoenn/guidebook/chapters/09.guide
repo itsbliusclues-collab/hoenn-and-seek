@@ -33,8 +33,8 @@ quest HOOH_DAWN
 == If you saw silver: Lugia
 - Surf to ROUTE 41 and cross the whirlpool to the island in the north-east. The way down is long, wet and dark.
 map Route41 Route40 > 48,39 ; with Whirlpool ; label The island in the north-east ; crop 34,0,34,46
-map WhirlIslands_1F 39,14 > 47,17 ; rooms The island in the north-east
-map WhirlIslands_B1F 71,7 > 64,33 ; crop 40,0,40,50
+map WhirlIslands_1F 39,14 > 49,7 ; rooms The island in the north-east
+map WhirlIslands_B1F 75,5 > 64,33 ; crop 40,0,40,50
 map WhirlIslands_Descent 44,7 > 35,85
 map WhirlIslands_LugiaChamber 29,35 > 29,9
 wild Whirl Islands B2F
@@ -57,11 +57,16 @@ map Route26 Route27 > Route26North
 map Route26North Route26 > ReceptionGate
 
 == Victory Road
-- Bring STRENGTH and ROCK SMASH for the items.
+- Bring STRENGTH: two boulders are in the way. ROCK SMASH is only for items.
+- You drop down two holes on purpose. The maps are in the order you walk them.
 - SILVER waits near the exit. It's his last try before the LEAGUE.
-map VictoryRoadKanto_B2F ReceptionGate > 4,3
-map VictoryRoadKanto_B1F 7,15 > 5,2
-map VictoryRoadKanto_1F 4,6 > Route23
+map VictoryRoadKanto_B2F ReceptionGate > 4,3 ; label Victory Road, first floor you enter
+map VictoryRoadKanto_B1F 7,15 > 47,22 ; label Victory Road, one floor up
+map VictoryRoadKanto_1F 41,21 > 45,23 ; label Victory Road, top floor: drop down the hole
+map VictoryRoadKanto_B1F 52,24 > 54,5 ; label Victory Road, one floor up again
+map VictoryRoadKanto_1F 42,7 > 24,22 ; label Victory Road, top floor: the second hole
+map VictoryRoadKanto_B1F 33,26 > 30,26 ; label Victory Road, a few steps to the ladder
+map VictoryRoadKanto_1F 21,23 > Route23 ; label Victory Road, the way out
 boss TRAINER_RIVAL_CHIKORITA_5_HNS,TRAINER_RIVAL_CYNDAQUIL_5_HNS,TRAINER_RIVAL_TOTODILE_5_HNS | Rival battle | Victory Road
   text He has a TYRANITAR now. A FIGHTING move does four times the damage. URSARING falls to the same trick.
 
@@ -86,7 +91,7 @@ boss TRAINER_BRUNO_1_HNS | Bruno | Elite Four 3
   type fighting
 boss TRAINER_KAREN_1_HNS | Karen | Elite Four 4
   text GENGAR and VILEPLUME both put you to sleep. FIRE is good for VILEPLUME, ROCK for HOUNDOOM and HONCHKROW, FIGHTING for UMBREON.
-  use HERACROSS | Route 46, Rock Smash | CLOSE COMBAT at Lv 43
+  use HERACROSS | Route 26 or 45, Headbutt | CLOSE COMBAT at Lv 43
   fight KAREN
   type dark
 boss TRAINER_LANCE_1_HNS | Lance | Champion

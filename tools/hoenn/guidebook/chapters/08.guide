@@ -11,11 +11,14 @@ challenge Look hard at the ICE PATH and the back of DARK CAVE. ROUTE 45 has the 
 - PROF. ELM calls with bad news: TEAM ROCKET has taken the RADIO TOWER. Fly to GOLDENROD.
 - Fight up to 5F. The director is PETREL in a costume. Beat him for the BASEMENT KEY.
 - Go down into the UNDERGROUND and use the key. SILVER catches up with you by the switches.
-- The shutters: press the switch at the far end first, then the others. Opening one closes another.
+- The shutters: press the three switches from left to right. If you mix them up, press them all off and start again.
 - The real director is in the storage room. He gives you the CARD KEY.
 map GoldenrodCity_RadioTower_5F 11,5 > 12,9
 map GoldenrodCity_UndergroundTunnel 2,3 > 12,10
-map GoldenrodCity_UndergroundSwitches 34,2 > 30,11
+map GoldenrodCity_UndergroundSwitches 34,2 > 30,11 ; set GoldenrodUnderground1_ClearTheWay
+do 5,1 Left switch first
+do 13,1 Then the middle one
+do 22,1 The right one last | The way to the storage room is open.
 map GoldenrodCity_UndergroundStorage 3,11 > 13,9
 pin 13,8 The director | He has the CARD KEY.
 boss TRAINER_PETREL_2_HNS | Petrel | Radio Tower 5F
@@ -27,7 +30,7 @@ boss TRAINER_RIVAL_CHIKORITA_4_HNS,TRAINER_RIVAL_CYNDAQUIL_4_HNS,TRAINER_RIVAL_T
 - Use the CARD KEY on 3F. Behind the shutter are PROTON, ARIANA and ARCHER, one after another. Heal between them.
 - When ARCHER loses, TEAM ROCKET is finished, for real this time. The director gives you a feather: a TIDAL WING or a CLEAR WING. Which one depends on what you told BAOBA you saw on ROUTE 39.
 - On 3F a trainer gives you TM SUNNY DAY.
-map GoldenrodCity_RadioTower_3F 9,6 > 29,5
+map GoldenrodCity_RadioTower_3F 9,6 > 29,5 ; set GoldenrodCity_RadioTower_3F_HideGate
 map GoldenrodCity_RadioTower_4F 27,5 > 29,5
 map GoldenrodCity_RadioTower_5F 24,5 > 25,11
 boss TRAINER_PROTON_2_HNS | Proton | Radio Tower 4F
@@ -43,17 +46,22 @@ map Route44 Mahoganytown > IcePath_1F
 spot LICKITUNG | It becomes LICKILICKY once it learns ROLLOUT. Slow, sturdy, and it learns nearly every TM you own.
 
 == Ice Path
-- It's a slide puzzle on four floors. The letters and floors on these maps show the short way through.
+- It's an ice puzzle on four floors. The maps below are in the order you walk them, and every arrow is one slide.
+- B1F: push the boulder into the hole, then jump in after it. It lands where you need something to stop you.
 - HM WATERFALL is on the first floor. A KIMONO GIRL is frozen in place near the exit: give her a push.
 - B3F: a DELIBIRD and a SWINUB want an ASPEAR BERRY. They give you TM AVALANCHE.
 shot icepath IcePath_1F_hns 47,24 10 | The ICE PATH. One wrong step and you slide.
-map IcePath_1F Route44 > 50,10 ; then 50,18 > BlackthornCity
+map IcePath_1F Route44 > 26,19 ; crop 11,14,31,18 ; label Ice Path 1F, first part
+map IcePath_1F 26,19 > 31,14 ; crop 9,4,26,18 ; label Ice Path 1F, second part
+map IcePath_1F 31,14 > 50,10 ; crop 28,4,30,17 ; label Ice Path 1F, to the ladder
 pin 41,11 Free HM | WATERFALL.
-pin 49,25 Kimono Girl | Give her a push.
-map IcePath_B1F 9,20 > 10,11 ; then 17,34 > 10,32
-map IcePath_B2F 12,11 > 16,15
+map IcePath_B1F 9,20 > 10,11 ; push 14,13 > 11,16 ; label Ice Path B1F, first time
+map IcePath_B2F 12,11 > 16,15 ; rock 12,17
 map IcePath_B4F 9,18 > 21,18
 map IcePath_B3F 14,8 > 14,21
+map IcePath_B1F 17,34 > 10,32 ; label Ice Path B1F, on the way up
+map IcePath_1F 50,18 > BlackthornCity ; label Ice Path 1F, the exit
+do 49,25 Talk to the KIMONO GIRL | She's frozen in your way. Say yes and give her a push.
 catch SNEASEL | Ice Path B2F, at night
 quest SNEASEL_THIEF
 quest JENNY_ICE_THIEF
@@ -69,7 +77,7 @@ catch MR_MIME | Trade a DODRIO
 
 == Blackthorn City Gym
 - The GYM is one long bridge over lava. Parts of it move when you step on certain tiles, so keep walking and the way opens.
-map BlackthornCity_Gym BlackthornCity ; crop 8,2,28,58
+map BlackthornCity_Gym BlackthornCity > 20,6 ; set BlackthornGym_MapScript_Var4 ; crop 8,2,28,58
 boss TRAINER_CLAIR_1_HNS | Clair | Blackthorn City Gym
   text DRAGONAIR paralyzes you, then the rest come in fresh. GYARADOS takes four times the damage from ELECTRIC moves.
   text KINGDRA is the real problem. WATER and DRAGON together leave only two weaknesses: DRAGON and FAIRY.
@@ -84,7 +92,7 @@ quest LEADER_CLAIR
 
 == Dragon's Den
 - CLAIR won't hand over the BADGE. She sends you to the shrine behind the GYM. Surf there: you need WHIRLPOOL once.
-- The MASTER asks five questions. Answer PAL, STRATEGY, ANYBODY, LOVE and BOTH.
+- The MASTER asks five questions. The right answers, in order: PAL, STRATEGY, ANYBODY, LOVE and BOTH.
 - You get the RISING BADGE, and CLAIR says sorry with TM DRAGON PULSE on your way out.
 - Go back to the MASTER afterwards. If you got every answer right, he gives you a special DRATINI.
 map DragonsDen_Cavern 31,3 > DragonsDen_Shrine

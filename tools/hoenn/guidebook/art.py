@@ -6,7 +6,7 @@ from the game's own graphics (no emulator and no build needed).
 Used by build.py. The tiles come from tools/hoenn/render_layout.py; this module adds
 the objects, which render_layout leaves out.
 """
-import functools, heapq, json, os, re, struct, sys
+import functools, glob, heapq, json, os, re, struct, sys, tempfile
 
 from PIL import Image
 
@@ -25,7 +25,47 @@ def text(*path):
 
 @functools.lru_cache(None)
 def map_json(name):
-    return json.load(open(P("data", "maps", name, "map.json")))
+    """A map's data. "Name+set:Label1,Label2+gone:x,y" is that map after those scripts have changed
+    its tiles (doors opened, bridges built) and without the objects on those tiles, "+rock:x,y" with
+    a boulder that fell in from the floor above."""
+    name, *changes = name.split("+")
+    d = json.load(open(P("data", "maps", name, "map.json")))
+    for c in changes:
+        if c.startswith("gone:"):
+            n = [int(v) for v in c[5:].split(",")]
+            d["object_events"] = [o for o in d["object_events"] if (o.get("x"), o.get("y")) not in list(zip(n[::2], n[1::2]))]
+        if c.startswith("rock:"):
+            x, y = map(int, c[5:].split(","))
+            d["object_events"].append(dict(x=x, y=y, graphics_id="OBJ_EVENT_GFX_PUSHABLE_BOULDER_HNS", script="0", flag="0", trainer_type="TRAINER_TYPE_NONE", trainer_sight_or_berry_tree_id="0"))
+    return d
+
+
+def metatile(word):
+    """A metatile's number, from a number or a METATILE_ name."""
+    if word.startswith("METATILE_"):
+        word = re.search(r"#define %s\s+(\w+)" % word, text("include/constants/metatile_labels.h")).group(1)
+    return int(word, 0)
+
+
+@functools.lru_cache(None)
+def changed_tiles(name):
+    """{(x, y): (metatile, blocked)} from the "+set:" scripts of a map name, calls included."""
+    name, *changes = name.split("+")
+    out = {}
+
+    def run(label):
+        body = re.search(r"^%s::?.*?\n(.*?)(?=^\w+:|\Z)" % label, text("data", "maps", name, "scripts.inc"), re.M | re.S).group(1)
+        for line in body.split("\n"):
+            w = line.split("@")[0].replace(",", " ").split()
+            if w[:1] == ["call"]:
+                run(w[1])
+            elif w[:1] == ["setmetatile"]:
+                out[int(w[1]), int(w[2])] = (metatile(w[3]), w[4] in ("TRUE", "1"))
+
+    for c in changes:
+        for label in c[4:].split(",") if c.startswith("set:") else []:
+            run(label)
+    return out
 
 
 @functools.lru_cache(None)
@@ -67,8 +107,16 @@ def mon_walk(species):
     return im.crop((0, 0, im.height, im.height))
 
 
+@functools.lru_cache(None)
+def trainer_file(name):
+    """A battle picture by name, ours first (graphics/hoenn has one folder per artist)."""
+    ours = glob.glob(P("graphics/hoenn/*", name + "_front_pic.png")) + glob.glob(P("graphics/hoenn", name, "front_pic.png"))
+    f = ours[0] if ours else P(f"graphics/trainers/front_pics/{name}.png")
+    return f if os.path.exists(f) else None
+
+
 def trainer(name):
-    im = paletted(f"graphics/trainers/front_pics/{name}.png")
+    im = paletted(trainer_file(name))
     return im.crop(im.getbbox())
 
 
@@ -93,6 +141,37 @@ def item(token):
     path = lambda sym: re.search(r"%s\[\]\s*=\s*INCBIN_\w+\(\"([^\"]+)\"" % sym, src).group(1)
     im = paletted(re.sub(r"\.4bpp.*", ".png", path(pic)), re.sub(r"\.gbapal.*", ".pal", path(pal)))
     return im.crop(im.getbbox())
+
+
+def stone_puzzle(name):
+    """A RUINS OF ALPH picture puzzle: the board as it starts, the board solved, and for each loose piece
+    (number, column and row at the start, column and row solved, "L"/"R" presses that turn it upright)."""
+    src = text("src/data/sliding_puzzles.h")
+    key = {"ORIENTATION_0": 0, "ORIENTATION_90": 1, "ORIENTATION_180": 2, "ORIENTATION_270": 3, "IMMOVABLE_TILE": 4, "__": 0}
+
+    def table(which, puzzle):
+        body = src[src.index(which):]
+        body = body[body.index("[SLIDING_PUZZLE_%s] =" % puzzle):]
+        rows = re.findall(r"\{([^{}]+)\}", body[:body.index("},\n    [") if "},\n    [" in body[:4000] else 4000])[:4]
+        return [[key[v] if v in key else int(v) for v in re.split(r"\s*,\s*", r.strip())] for r in rows]
+
+    start, turned, solved = table("sPuzzleLayouts", name), table("sTileOrientations", name), table("sPuzzleLayouts", "SOLVED")
+    sheet = Image.open(P("graphics/sliding_puzzle/puzzles", name.lower(), "tiles.png")).convert("RGB")
+    sheet.putdata([(92, 78, 60) if p == (0, 255, 255) else p for p in sheet.getdata()])  # the see-through color
+    piece = lambda n: sheet.crop(((n - 1) % 4 * 32, (n - 1) // 4 * 32, (n - 1) % 4 * 32 + 32, (n - 1) // 4 * 32 + 32))
+    boards, moves, where = [], [], {solved[r][c]: (c, r) for r in range(4) for c in range(6)}
+    for layout_, turns in ((start, turned), (solved, None)):
+        im = Image.new("RGB", (192, 128), (92, 78, 60))
+        for r in range(4):
+            for c in range(6):
+                n = layout_[r][c]
+                if n:
+                    t = turns[r][c] % 4 if turns else 0
+                    im.paste(piece(n).rotate(-90 * t), (c * 32, r * 32))
+                    if turns and turns[r][c] != 4:
+                        moves.append((n, (c, r), where[n], ["", "L", "R R", "R"][t]))
+        boards.append(im)
+    return boards, [(i, *m[1:]) for i, m in enumerate(sorted(moves), 1)]
 
 
 # ---------------------------------------------------------------- map objects
@@ -147,16 +226,34 @@ def objects(name, time="day", hide=()):
     out = []
     for o in map_json(name)["object_events"]:
         gfx = o["graphics_id"]
-        if gfx in hide or "SMALL_LIGHT" in gfx or not keep.match(str(o.get("flag", "0"))):
+        rock = "BOULDER" in gfx and "Strength" in str(o.get("script"))  # its flag only says it fell down a hole
+        home = "Gym" in name and gfx.replace("OBJ_EVENT_GFX_", "").replace("_HNS", "").replace("_", "") in str(o.get("script")).upper()  # the LEADER, who's away on weekends
+        if gfx in hide or "SMALL_LIGHT" in gfx or not (rock or home or keep.match(str(o.get("flag", "0")))):
             continue
         out.append(o)
     return out
 
 
+def drawn(name):
+    """The bare map, with any changed tiles in place."""
+    new = changed_tiles(name)
+    if not new:
+        return rl.render_image(map_json(name)["layout"])
+    lay = dict(layout(map_json(name)["layout"]))
+    raw = bytearray(open(P(lay["blockdata_filepath"]), "rb").read())
+    for (x, y), (mid, _) in new.items():
+        at = (y * lay["width"] + x) * 2
+        struct.pack_into("<H", raw, at, struct.unpack_from("<H", raw, at)[0] & 0xFC00 | mid)
+    with tempfile.NamedTemporaryFile(suffix=".bin") as f:
+        f.write(raw)
+        f.flush()
+        return rl.render_image(lay["id"], bin_path=f.name)
+
+
 @functools.lru_cache(None)
 def map_image(name, time="day", extra=()):
     """The whole map at 1 pixel per game pixel, objects included. extra: (gfx, x, y, facing)."""
-    img = rl.render_image(map_json(name)["layout"]).convert("RGBA")
+    img = drawn(name).convert("RGBA")
     draw = [(o["y"], o["x"], o["graphics_id"], facing(o.get("movement_type"))) for o in objects(name, time)]
     draw += [(y, x, gfx, f) for gfx, x, y, f in extra]
     for y, x, gfx, face in sorted(draw):
@@ -197,8 +294,11 @@ def tiles(name):
         raw = open(P(m.group(2)), "rb").read()
         size = int(m.group(1)) // 8
         attrs.append(struct.unpack("<%d%s" % (len(raw) // size, "H" if size == 2 else "I"), raw))
-    out = {}
+    out, new = {}, changed_tiles(name)
     for i, b in enumerate(blocks):
+        if (i % w, i // w) in new:
+            mid, shut = new[i % w, i // w]
+            b = b & 0xF000 | shut << 10 | mid
         mid = b & 0x3FF
         table, k = (attrs[0], mid) if mid < nprim else (attrs[1], mid - nprim)
         out[i % w, i // w] = ((b >> 10) & 3, behaviors().get(table[k] & 0xFF, "?") if k < len(table) else "?", b >> 12)

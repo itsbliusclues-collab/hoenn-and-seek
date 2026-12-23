@@ -10,7 +10,7 @@ import art  # noqa: E402
 import where_to_find as W  # noqa: E402
 
 P, text = art.P, art.text
-WILD = ("Grass/cave", "Surf", "Rock Smash", "Old Rod", "Good Rod", "Super Rod")
+WILD = ("Grass/cave", "Surf", "Headbutt", "Rock Smash", "Old Rod", "Good Rod", "Super Rod")
 TYPES = "NORMAL FIGHTING FLYING POISON GROUND ROCK BUG GHOST STEEL MYSTERY FIRE WATER GRASS ELECTRIC PSYCHIC ICE DRAGON DARK FAIRY".split()
 
 
@@ -103,16 +103,41 @@ def rows():
 
 
 @functools.lru_cache(None)
+def shaken(place):
+    """What the "Rock Smash" table of a place is really for. The game keeps one table for both moves
+    (RockSmashWildEncounter): a place with trees you can reach uses it for HEADBUTT, one with rocks for
+    ROCK SMASH, a few have both, and some have neither, so their table never comes up."""
+    import art, mapinfo
+    out = set()
+    for m in sorted(mapinfo.map_dirs()):
+        if m.endswith("_Frlg") or location(m) != place:
+            continue
+        if any("BREAKABLE_ROCK" in o.get("graphics_id", "") for o in art.map_json(m)["object_events"]):
+            out.add("Rock Smash")
+        grid, _, _ = art.tiles(m)
+        trees = [t for t, v in grid.items() if v[1] == "MB_HEADBUTT_TREE"]
+        if trees:
+            ways = {t for e in mapinfo.exits(m) for t in e[3]}
+            stand = {c[:2] for c in mapinfo.flood(m, ways, frozenset(c for c, _ in mapinfo.NEED), avoid_grass=False)[0]}
+            if any((x + dx, y + dy) in stand for x, y in trees for dx, dy in art.STEP):
+                out.add("Headbutt")
+    return out
+
+
+@functools.lru_cache(None)
 def wild_index():
     out = {}
     for r in rows():
-        if r["method"] in WILD:
+        if r["method"] == "Rock Smash":
+            for kind in shaken(r["location"]):
+                out.setdefault(r["location"], []).append(dict(r, method=kind))
+        elif r["method"] in WILD:
             out.setdefault(r["location"], []).append(r)
     return out
 
 
 def location(map_name):
-    return W.humanize(map_name)
+    return W.humanize(map_name.split("+")[0])
 
 
 def wild(place, method, weather=None):

@@ -48,7 +48,7 @@ map Route41 Route40 > CianwoodCity
 - The pharmacy gives you the SECRET POTION for AMPHY.
 - KIRK, in the house by the POKéMON CENTER, has a SHUCKLE he's scared to lose. Take it for him.
 - A fisherman in the POKéMON CENTER gives you a TENTACOOL.
-- Break the rocks by the shore: SHUCKLE and KRABBY hide under them.
+- Break the rocks by the shore with ROCK SMASH. Most hide a GEODUDE, and one in twenty hides a SHUCKLE.
 map CianwoodCity Route41 > CianwoodShop ; also CianwoodShop > CianwoodGym
 pin 24,46 Kirk's house | A SHUCKLE to look after.
 pin 18,47 Chuck's wife | HM FLY, once you've beaten him.
@@ -58,8 +58,8 @@ boss TRAINER_EUSINE_HNS | Eusine | Cianwood City
 quest VISITOR_MAYLENE
 
 == Cianwood City Gym
-- Push the middle boulder straight up, then walk around the others.
-map CianwoodGym CianwoodCity > 10,8
+- Three boulders block the way to CHUCK. Push them in the order on the map. If one gets stuck, walk out and back in to reset them.
+map CianwoodGym CianwoodCity > 10,3
 boss TRAINER_CHUCK_1_HNS | Chuck | Cianwood City Gym
   text He stands under a waterfall to get stronger. His POLIWRATH puts you to sleep, takes aim, and lands a DYNAMIC PUNCH that never misses.
   text Three of the four are FIGHTING types. FLYING, PSYCHIC and FAIRY moves all work. SUDOWOODO is ROCK, so swap out your birds when it comes.
@@ -74,3 +74,13 @@ boss TRAINER_CHUCK_1_HNS | Chuck | Cianwood City Gym
   type fighting
 have Fly
 quest LEADER_CHUCK
+
+== The rest of the Ruins of Alph
+- With SURF and STRENGTH you can reach the last three chambers. Fly to VIOLET CITY and walk down ROUTE 32.
+- The AERODACTYL chamber is over the pond. The other two are behind UNION CAVE: go down to B1F and push the boulders aside.
+- Bring the POKéMON from the picture back to its chamber and the wall opens. HO-OH's room has a SACRED ASH and a LIFE ORB.
+map RuinsOfAlph_Outside Gate_RuinsOfAlph_Route32 > 34,42
+pin 34,41 Aerodactyl chamber | Over the pond.
+map UnionCave_B1F UnionCave_1F > 3,13 ; label To the Omanyte chamber
+map UnionCave_B1F UnionCave_1F > 3,3 ; label To the Ho-Oh chamber
+stones AERODACTYL,OMANYTE,HO_OH

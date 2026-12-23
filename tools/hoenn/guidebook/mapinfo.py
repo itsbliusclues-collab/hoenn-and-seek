@@ -37,7 +37,8 @@ def scripts():
     """All event scripts, label -> body (up to the next global label)."""
     out = {}
     files = [P("data", "maps", d, "scripts.inc") for d in map_dirs()]
-    files += [P("data", "scripts", f) for f in sorted(os.listdir(P("data", "scripts"))) if f.endswith(".inc")]
+    files += [P("data", "scripts", f) for f in sorted(os.listdir(P("data", "scripts"))) if f.endswith(".inc") and "frlg" not in f]
+    files.sort(key=lambda f: "_hns" in f)  # some labels exist twice: ours, read last, wins
     for f in files:
         if os.path.exists(f):
             parts = re.split(r"^(\w+)::?.*$", open(f, encoding="utf-8").read(), flags=re.M)
@@ -68,10 +69,26 @@ def own_warps(name):
     return out
 
 
-def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True):
-    """Dijkstra over (x, y, elevation). starts/goals: sets of tiles. Returns (best, prev, goal state)."""
+FACING_BACK = {"NORTH": "SOUTH", "SOUTH": "NORTH", "EAST": "WEST", "WEST": "EAST"}
+
+
+def deep(beh):
+    return any(w in beh for w in ("WATER", "SEAWEED", "CURRENT", "WHIRLPOOL")) and not any(w in beh for w in ("SHALLOW", "PUDDLE", "BRIDGE"))
+
+
+def shut(beh, way):
+    """Whether this tile's edge (a ledge drawn on the floor, say) can't be crossed on that side."""
+    return "IMPASSABLE" in beh and way in beh
+
+
+def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders=None):
+    """Dijkstra over (x, y, elevation). starts/goals: sets of tiles. Returns (best, prev, goal state).
+    One step onto ice slides on until something stops it. boulders: where they are now, if they moved."""
     grid, _, _ = art.tiles(name)
-    walls = {(o["x"], o["y"]) for o in art.objects(name) if solid(o, caps)}
+    walls = {(o["x"], o["y"]) for o in art.objects(name) if solid(o, caps) and not (boulders is not None and "BOULDER" in o["graphics_id"])}
+    walls |= set(boulders or ())
+    ice = {t for t, v in grid.items() if v[1] == "MB_ICE" and not v[0]}
+    doors = {(v["x"], v["y"]) for v in map_json(name)["warp_events"]}
     goals = goals or set()
     best, prev, heap = {}, {}, []
     for s in starts:
@@ -100,6 +117,8 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True):
             if n not in grid:
                 continue
             blocked, beh, el = grid[n]
+            if shut(here, way) or shut(beh, FACING_BACK[way]):
+                continue
             if beh == "MB_JUMP_" + way:
                 n = (n[0] + dx, n[1] + dy)
                 if n not in grid or grid[n][0]:
@@ -107,10 +126,12 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True):
                 el = grid[n][2]
                 nz = el
             else:
+                if boulders and n in boulders or "HOLE" in beh and n in doors and n not in goals:  # a hole with no way down is safe to cross
+                    continue
                 if n not in goals and n not in own_warps(name):
                     if blocked or n in walls or "JUMP" in beh:
                         continue
-                wet = any(w in beh for w in ("WATER", "SEAWEED", "CURRENT", "WHIRLPOOL")) and "SHALLOW" not in beh and "PUDDLE" not in beh and "BRIDGE" not in beh
+                wet = deep(beh) or el == 1  # foam under a waterfall is plain floor at the height of the water
                 if not blocked:
                     if wet and "surf" not in caps:
                         continue
@@ -118,11 +139,19 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True):
                         continue
                     if "WHIRLPOOL" in beh and "whirlpool" not in caps:
                         continue
-                was_wet = "WATER" in here
+                was_wet = deep(here) or grid[x, y][2] == 1
+                if wet != was_wet and n not in goals and (el if was_wet else z or 3) != 3:  # you get on and off the water only from level ground
+                    continue
                 if el not in (0, 15) and z not in (0, 15) and el != z and not (wet or was_wet) and n not in goals and n not in own_warps(name):
                     continue
                 nz = z if el == 15 else el
-            cost = d + 1 + (3 if avoid_grass and "GRASS" in beh else 0)
+                while n in ice and n not in doors:
+                    on = (n[0] + dx, n[1] + dy)
+                    if on not in grid or grid[on][0] or on in walls:
+                        break
+                    n = on
+                beh = grid[n][1]
+            cost = d + 1 + (3 if avoid_grass and ("GRASS" in beh or deep(beh)) else 0)  # a bridge is nicer than a swim
             p = prev.get(c)
             if p and (x - p[0], y - p[1]) != (dx, dy):
                 cost += 0.05
@@ -170,21 +199,106 @@ def place(name, where):
     return set().union(*hit)
 
 
-def route(name, places, caps=frozenset()):
-    """Tiles from place to place."""
+WAYS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+
+
+def boulders_of(name):
+    return {(o["x"], o["y"]) for o in art.objects(name) if "BOULDER" in o["graphics_id"]}
+
+
+def trail(prev, end, name):
+    """The tiles from the start to `end`, every tile of a slide or a hop included."""
+    pts, c = [], end
+    while c is not None:
+        pts.append(c[:2])
+        c = prev.get(c)
+    pts.reverse()
+    out = pts[:1]
+    for a, b in zip(pts, pts[1:]):
+        if own_warps(name).get(a) != b and (a[0] == b[0] or a[1] == b[1]):
+            n = max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+            out += [(a[0] + (b[0] - a[0]) * i // n, a[1] + (b[1] - a[1]) * i // n) for i in range(1, n)]
+        out.append(b)
+    return out
+
+
+def push(name, start, goals, caps, only=None, most=60000):
+    """The fewest boulder pushes that open the way: ([(from, way, to)], where they end up), or None.
+    A push moves the boulder one tile and leaves the player where they stand. only=(from, to): get
+    that one boulder to that tile instead (into a hole, say)."""
+    grid, _, _ = art.tiles(name)
+    walls = {(o["x"], o["y"]) for o in art.objects(name) if solid(o, caps)}
+    caps = frozenset(caps) - {"strength"}
+    first = frozenset(boulders_of(name))
+    if only:
+        first -= {only[0]}
+        walls |= first
+        first = frozenset({only[0]})
+    todo, seen = [(first, frozenset(start), ())], set()
+    for rocks, at, done in todo:  # grows while it runs: breadth first, so the first hit is the shortest
+        if only and done and done[-1][2] == only[1]:
+            return list(done), rocks | frozenset(boulders_of(name)) - {only[0]}
+        best, _, end = flood(name, at, caps, None if only else set(goals), False, rocks | (walls & boulders_of(name)))
+        if end is not None:
+            return list(done), rocks
+        area = {c[:2] for c in best}
+        key = (rocks, min(area) if area else None)
+        if key in seen or len(todo) > most:
+            continue
+        seen.add(key)
+        for r in rocks:
+            for way, (dx, dy) in WAYS.items():
+                to, me = (r[0] + dx, r[1] + dy), (r[0] - dx, r[1] - dy)
+                if me not in area or to not in grid or grid[to][0] or to in rocks or to in walls or "JUMP" in grid[to][1]:
+                    continue
+                if any(z not in (0, 15, grid[to][2]) for z in (grid[r][2],)) and grid[to][2] not in (0, 15):
+                    continue
+                left = rocks - {r} if "HOLE" in grid[to][1] else rocks - {r} | {to}
+                todo.append((left, frozenset({me}), done + ((r, way, to),)))
+    return None
+
+
+def route(name, places, caps=frozenset(), pushes=None, first=()):
+    """Tiles from place to place. If boulders are in the way, `pushes` gets the moves that clear it.
+    first: [(from, to)] boulders to push somewhere before anything else."""
     path, at = [], place(name, places[0])
+    rocks = None
+    for only in first:
+        found = push(name, at, None, caps, only)
+        if not found:
+            raise ValueError(f"{name}: can't push {only}")
+        pushes is not None and pushes.extend(found[0])
+        rocks = found[1]
     for nxt in places[1:]:
         goal = place(name, nxt)
-        _, prev, end = flood(name, at, caps, goal)
+        _, prev, end = flood(name, at, frozenset(caps) - {"strength"}, goal, boulders=rocks)
+        if end is None and "strength" in caps and boulders_of(name):
+            found = push(name, at, goal, caps)
+            if found:
+                pushes is not None and pushes.extend(found[0])
+                rocks = found[1]
+                _, prev, end = flood(name, at, frozenset(caps) - {"strength"}, goal, boulders=rocks)
+                if end is None:  # a push shut the way behind you: draw it from the last push
+                    r, way, _ = found[0][-1]
+                    _, prev, end = flood(name, {(r[0] - WAYS[way][0], r[1] - WAYS[way][1])}, frozenset(caps) - {"strength"}, goal, boulders=rocks)
         if end is None:
             raise ValueError(f"{name}: no way from {places} ... to {nxt}")
-        leg, c = [], end
-        while c is not None:
-            leg.append(c[:2])
-            c = prev.get(c)
-        path += reversed(leg)
+        path += trail(prev, end, name)
         at = {end[:2]}
     return path
+
+
+def slides(name, path):
+    """Which way to press at each stop on the ice: [(x, y, way)], in order."""
+    grid, _, _ = art.tiles(name)
+    out, last = [], None
+    for a, b in zip(path, path[1:]):
+        way = next((w for w, d in WAYS.items() if d == (b[0] - a[0], b[1] - a[1])), None)
+        icy = grid[b][1] == "MB_ICE" or grid[a][1] == "MB_ICE"
+        if icy and way and way != last and grid[b][1] == "MB_ICE":
+            out.append((*a, way))
+        last = way if icy else None
+    return out
 
 
 # ---------------------------------------------------------------- what's on it

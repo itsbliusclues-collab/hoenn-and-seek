@@ -45,7 +45,10 @@ boss TRAINER_PROTON_1_HNS | Proton | Slowpoke Well
 quest SLOWKING_SAGE | Deep in the well sits a SLOWKING with a riddle for every day of the week. Come back with STRENGTH.
 
 == Azalea Town Gym
-map AzaleaTown_Gym AzaleaTown > 11,8
+- The SPINARAK carry you across on their threads. Two rides are enough: left first, then right.
+map AzaleaTown_Gym AzaleaTown > 6,39 ; then 11,27 > 16,23 ; then 11,11 > 11,8
+do 6,39 Ride the left thread | It sets you down in the middle.
+do 16,23 Ride the right thread | It takes you up to BUGSY.
 boss TRAINER_BUGSY_1_HNS | Bugsy | Azalea Town Gym
   text SCYTHER is fast and hits hard with U-TURN, then swaps out before you can answer. FIRE, FLYING and ROCK moves all hit it hard, ROCK four times as hard.
   tip PINECO likes to use ROLLOUT, which gets stronger every turn. Knock it out fast.

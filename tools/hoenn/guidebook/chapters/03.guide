@@ -10,12 +10,15 @@ challenge Leave two POKéMON at the DAY CARE on ROUTE 34. Some of these only com
 == Ilex Forest
 - The charcoal maker's FARFETCH'D has run off. Sneak up behind it and herd it back to the boy: it runs away from you, so come at it from the far side.
 - His boss gives you HM CUT for it. Teach it to anything you have, and cut the tree by the shrine.
+- A man deeper in the forest teaches HEADBUTT. From here on, walk up to a tree and press A: some POKéMON only live up there.
 - Back in AZALEA TOWN, the house by the gate gives you CHARCOAL for your FIRE type.
 shot ilex IlexForest_hns 32,38 10 | The ILEX FOREST shrine. Remember where it is.
 map IlexForest Gate_AzaleaTown_IlexForest > 42,40 ; also 42,40 > Gate_IlexForest_Route34 ; with Cut
 pin 42,39 The lost Farfetch'd | It runs from bush to bush.
+pin 42,26 Headbutt tutor | He teaches it to any POKéMON that can learn it.
 pin 33,14 Your friend | ETHAN or LYRA shows you how SECRET POWER opens a SECRET BASE.
 have Cut
+have Headbutt
 quest CELEBI_OFFERINGS | The shrine has three empty dishes. That story is for much later, but look at it now.
 
 == Route 34

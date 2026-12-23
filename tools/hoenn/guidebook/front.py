@@ -12,9 +12,11 @@ esc = html.escape
 PINS = {
     "johto": [(1, "New Bark Town", 773, 500), (1, "Violet City", 480, 338), (2, "Azalea Town", 378, 572), (3, "Goldenrod City", 283, 458), (4, "Ecruteak City", 347, 186),
               (5, "Cianwood City", 34, 488), (6, "Olivine City", 202, 306), (7, "Mahogany Town", 574, 198), (8, "Blackthorn City", 770, 228)],
+    "kanto": [(10, "Vermilion City", 508, 456), (10, "Celadon City", 368, 302), (10, "Fuchsia City", 374, 638), (10, "Lavender Town", 702, 306), (11, "Cerulean City", 520, 146), (11, "Pewter City", 140, 156), (11, "Saffron City", 508, 302), (12, "Cinnabar Island", 176, 766), (12, "Viridian City", 140, 370), (12, "Pallet Town", 140, 499)],
 }
-SIZE = {"johto": (830, 757)}
-SAY = {"johto": "Eight Badges, then the League. Tap a number to open its chapter."}
+SIZE = {"johto": (830, 757), "kanto": (750, 816)}
+SAY = {"johto": "Eight Badges, then the League. Tap a number to open its chapter.",
+       "kanto": "Eight more Badges, in the order that keeps the levels fair."}
 
 
 def page(pic, chapters, worlds):
