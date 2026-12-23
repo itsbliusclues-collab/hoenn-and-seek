@@ -187,3 +187,27 @@ static const struct SpriteFrameImage sPicTable_Duke[] = {
     overworld_ascending_frames(gObjectEventPic_Duke, 4, 4),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Duke = {TAG_NONE, OBJ_EVENT_PAL_TAG_DUKE, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 4, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_BIKE_TIRE, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_AcroBike, sPicTable_Duke, gDummySpriteAffineAnimTable};
+
+// Hoenn & Seek 2.3 H50: BLAISE, FLANNERY's grandfather. EXPERT M's graphics info with his
+// own pictures and palette.
+static const struct SpriteFrameImage sPicTable_Blaise[] = {
+    overworld_ascending_frames(gObjectEventPic_Blaise, 2, 4),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blaise = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BLAISE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_4,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Blaise,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

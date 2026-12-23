@@ -568,6 +568,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kessler;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Lester;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Farren;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Duke;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blaise;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1109,6 +1110,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LESTER] =                &gObjectEventGraphicsInfo_Lester,
     [OBJ_EVENT_GFX_FARREN] =                &gObjectEventGraphicsInfo_Farren,
     [OBJ_EVENT_GFX_DUKE] =                  &gObjectEventGraphicsInfo_Duke, // Hoenn & Seek 2.3
+    [OBJ_EVENT_GFX_BLAISE] =                 &gObjectEventGraphicsInfo_Blaise,
     // HnS protagonists
     [OBJ_EVENT_GFX_GOLD_NORMAL_HNS] =       &gObjectEventGraphicsInfo_GoldNormal_hns,
     [OBJ_EVENT_GFX_GOLD_MACH_BIKE_HNS] =    &gObjectEventGraphicsInfo_GoldMachBike_hns,

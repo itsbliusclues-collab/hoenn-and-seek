@@ -37,3 +37,7 @@ const u16 gObjectEventPal_Lester[] = INCBIN_U16("graphics/hoenn/people/lester_ov
 // over HnS's BIKER: the same 10 frames of 32x32, stacked in one column.
 const u32 gObjectEventPic_Duke[] = INCBIN_U32("graphics/hoenn/duke/duke_overworld.4bpp");
 const u16 gObjectEventPal_Duke[] = INCBIN_U16("graphics/hoenn/duke/duke_overworld.gbapal");
+// Hoenn & Seek 2.3 H50: BLAISE, FLANNERY's grandfather: EXPERT M in red robes with a gray
+// beard (tools/hoenn/draw_blaise_sprites.py), nine 16x32 frames stacked in one column.
+const u32 gObjectEventPic_Blaise[] = INCBIN_U32("graphics/hoenn/blaise/overworld.4bpp");
+const u16 gObjectEventPal_Blaise[] = INCBIN_U16("graphics/hoenn/blaise/overworld.gbapal");
