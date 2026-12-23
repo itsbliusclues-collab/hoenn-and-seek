@@ -9,6 +9,16 @@ Read this before you touch HnS's challenge settings, SPEED UP or anything timed 
 - **A party limit below your current party is refused** (an `#if IS_HNS` check in `ProcessLeftRight`, kept with the switch off): day care, gifts and field-move checks only look at the first `GetMaxPartySize()` slots, so the day care would overwrite a Pokémon.
 - **Testing:** Violet Pokémon Center's PC is (11,1), stand at (11,2) facing up; CHALLENGES is the third item before `FLAG_SYS_GAME_CLEAR`; R changes tab, R on the last tab is SAVE.
 
+## Runs that limit catching (Dec 23, Brock)
+
+NUZLOCKE, ONE TYPE and either EVO LIMIT can't fill the POKéDEX, so nothing that needs a full one waits on those runs. `src/hoenn_catch_limits.c` (its header says why these settings and not EASY NUZLOCKE, the party limit or the randomizer) has `HoennCatchLimitedRun()`; scripts use `specialvar VAR_RESULT, HoennCatchLimited`.
+
+- **What it opens:** PANGEA's POKéDEX condition, journal entries whose POKéMON the run rules out (`journal.md`, `needs_species`), the ILEX shrine without a CELEBI of your own (`pangea-systems.md`), and SAMSON OAK's survey of the Alolan variants, which gates the Totem battles (`data/scripts/hoenn_catch_limits.inc`).
+- **It follows the settings as they are now.** ONE TYPE can be switched at any PC, so switching it on late opens these too; switching it off closes them again, except PANGEA once you've been.
+- **Left alone, because nothing waits behind them:** the FORTREE boy's prizes for 100 to 400 catches, the trainer card's star, ELM's and OAK's ratings.
+- **Anything new that asks for a full POKéDEX, or for a list of catches, calls it too.**
+- **Testing:** `tools/hoenn/emu/playtest23/catch_limited_run.py`.
+
 ## SPEED UP (Dec 13)
 
 *Dec 13, Bryan*

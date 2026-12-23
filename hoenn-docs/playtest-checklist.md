@@ -1804,3 +1804,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] GREEN on the cape: say NO to her tag battle. The two grunts leave by the stairs and come back up them next time.
 - [ ] Friends' lines after your events no longer end on "That was you, right?". Do the calls from BRENDAN, MAY, ETHAN and LYRA still sound like them?
 - [ ] SILVER reading GIOVANNI's letter: no name card on the letter itself, `???` or his name on his own lines.
+
+## Runs that limit catching (Dec 23)
+- [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
+- [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?

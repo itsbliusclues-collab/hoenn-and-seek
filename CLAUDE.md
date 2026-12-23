@@ -43,7 +43,7 @@ And by topic:
 | Errands, in-game trades, GREEN | `errands-trades-green.md` |
 | PANGEA: unlock, streaming, behaviours, reactions, CELEBI, the finale | `pangea-systems.md` |
 | PANGEA's twelve maps, their joins and vignettes | `pangea-maps.md` |
-| Challenge settings, SPEED UP, playtest switches, releases | `settings-and-releases.md` |
+| Challenge settings, runs that limit catching, SPEED UP, playtest switches, releases | `settings-and-releases.md` |
 | The visual guidebook (route, maps, Oak's Challenge) and its generator | `guidebook.md` |
 
 Section headings carry the part they came from ("2.0 part 24a", "2.3 P11a", "K5"), which is also how code comments and commits name things: `grep -rn "part 24a" hoenn-docs/notes`. Plans, logs and generated lists are catalogued in `hoenn-docs/README.md`.
@@ -87,7 +87,7 @@ What's left after THE END?, Dec 23 (the linker prints the first two at the end o
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,458,596 B release, 26,569,300 B debug | 6,930 KB, 6,822 KB |
+| ROM | 26,462,676 B release, 26,573,460 B debug | 6,926 KB, 6,818 KB |
 | **EWRAM** | 256,388 B (97.80%) | **5,756 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |

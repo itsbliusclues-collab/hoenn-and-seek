@@ -11,8 +11,9 @@ The journal is a POKéGEAR page. Main files: `data/hoenn/journal.json` (the entr
 3. **`found`** is a list of hint conditions (`text-and-hints.md`).
 4. **`when`** if it depends on a weekday, time, tide or weather, so it shows on TODAY. The when-line does say the hours.
 5. **`progress`** if it has more than one step (below).
-6. Run the generator. It takes the next heard-flag number and writes it to `data/hoenn/journal_flags.json`. **Commit that file and never edit or reuse a number in it**, removed entries included.
-7. If no hint line feeds it, give it `places` or a `gate` in `data/hoenn/seeker_news.json` so phone trainers can mention it (`phone-and-vs-seeker.md`).
+6. **`needs_species`** if it can't be found without having a certain POKéMON (caught, shown to someone, in the party): all of them, and a list inside the list means any one. `caught` conditions count by themselves; `needs_evolving` if one only comes from evolving twice. A ONE TYPE or EVO LIMIT run that can't have them doesn't count the entry (`IsOutOfReach`), so its page, doll and PANGEA stay possible. Forget it and those runs can never finish the page.
+7. Run the generator. It takes the next heard-flag number and writes it to `data/hoenn/journal_flags.json`. **Commit that file and never edit or reuse a number in it**, removed entries included.
+8. If no hint line feeds it, give it `places` or a `gate` in `data/hoenn/seeker_news.json` so phone trainers can mention it (`phone-and-vs-seeker.md`).
 
 Two open PRs that both add entries take the same numbers. The one that merges second re-runs the generator after merging `hoenn`.
 

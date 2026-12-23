@@ -45,6 +45,11 @@
 // step's list fills STR_VAR_1 (how many are done), STR_VAR_2 (their names)
 // and STR_VAR_3 (the names still missing); a step with a list only holds once
 // list_min of them are done. A step that holds also counts as heard.
+//
+// A challenge run that can't have a POKéMON an entry needs (ONE TYPE, EVO LIMIT;
+// journal.json's "needs_species") doesn't have to find that entry: until it's
+// found it counts in no total, so the pages, the dolls and PANGEA stay within
+// reach (src/hoenn_catch_limits.c). Reading it says so.
 #include "global.h"
 #include "event_data.h"
 #include "hoenn.h"
@@ -110,6 +115,9 @@ struct HoennJournalEntry
     u8 page;
     const struct HoennJournalStep *steps; // 2.3 P18: progress, in story order (NULL: none)
     u8 stepCount;
+    const u16 *needs;    // species it takes: groups ended by SPECIES_NONE, one of each (NULL: none)
+    u8 needsCount;       // with the SPECIES_NONEs
+    bool8 needsEvolving; // one of them only comes from a second evolution
 };
 
 struct HoennJournalCall
@@ -122,11 +130,18 @@ struct HoennJournalCall
 
 static const u8 sText_Unknown[] = _("? ? ? ? ?");
 static const u8 sText_NotHeard[] = _("Nothing written here yet.\nKeep your ears open!");
+static const u8 sText_OutOfReach[] = _("Your challenge rules out a POKéMON\nthis takes, so your journal is\ncomplete without it.");
 static const u8 sText_Today[] = _("TODAY");
 
 static bool32 IsFound(const struct HoennJournalEntry *e)
 {
     return HoennHintConditionsHold(e->found, e->foundCount);
+}
+
+// Not found, and this challenge run never can (see the header).
+static bool32 IsOutOfReach(const struct HoennJournalEntry *e)
+{
+    return HoennNeedsOutOfReach(e->needs, e->needsCount, e->needsEvolving) && !IsFound(e);
 }
 
 // 2.3 P18: how many of a step's checks are done.
@@ -246,7 +261,7 @@ static void CountPage(u32 page, u32 *found, u32 *total)
     *found = *total = 0;
     for (i = 0; i < ARRAY_COUNT(sJournalEntries); i++)
     {
-        if (sJournalEntries[i].page != page)
+        if (sJournalEntries[i].page != page || IsOutOfReach(&sJournalEntries[i]))
             continue;
         (*total)++;
         if (IsFound(&sJournalEntries[i]))
@@ -307,6 +322,8 @@ const u8 *HoennJournalEntryName(u32 entry)
 // What reading it shows: the found line, the rumor, or "nothing yet".
 const u8 *HoennJournalEntryText(u32 entry)
 {
+    if (IsOutOfReach(&sJournalEntries[entry]))
+        return sText_OutOfReach;
     switch (HoennJournalEntryState(entry))
     {
     case HOENN_JOURNAL_FOUND:
@@ -370,12 +387,16 @@ STATIC_ASSERT(FLAG_HOENN_GOT_SEEKERS_JOURNAL >= HOENN_21_LANE_A_FLAGS && FLAG_HO
 // Found entries, and all entries, on every page.
 u32 HoennJournalCountFound(u32 *total)
 {
-    u32 i, found = 0;
+    u32 page, found = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sJournalEntries); i++)
-        if (IsFound(&sJournalEntries[i]))
-            found++;
-    *total = ARRAY_COUNT(sJournalEntries);
+    *total = 0;
+    for (page = 0; page < HOENN_JOURNAL_PAGE_COUNT; page++)
+    {
+        u32 pageFound, pageTotal;
+        CountPage(page, &pageFound, &pageTotal);
+        found += pageFound;
+        *total += pageTotal;
+    }
     return found;
 }
 
@@ -390,10 +411,10 @@ const u8 *HoennJournalFieldNote(void)
 
     for (p = 0; p < ARRAY_COUNT(sOrder) && pick == NULL; p++)
         for (i = 0; i < ARRAY_COUNT(sJournalEntries) && pick == NULL; i++)
-            if (sJournalEntries[i].page == sOrder[p] && !IsHeard(&sJournalEntries[i]))
+            if (sJournalEntries[i].page == sOrder[p] && !IsHeard(&sJournalEntries[i]) && !IsOutOfReach(&sJournalEntries[i]))
                 pick = &sJournalEntries[i];
     for (i = 0; i < ARRAY_COUNT(sJournalEntries) && pick == NULL; i++)
-        if (!IsFound(&sJournalEntries[i]))
+        if (!IsFound(&sJournalEntries[i]) && !IsOutOfReach(&sJournalEntries[i]))
             pick = &sJournalEntries[i];
     if (pick == NULL)
         return NULL;
