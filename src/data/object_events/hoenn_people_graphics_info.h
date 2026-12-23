@@ -224,3 +224,316 @@ static const struct SpriteFrameImage sPicTable_MuseumPainter[] = {
     overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 8),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MuseumPainter = {TAG_NONE, OBJ_EVENT_PAL_TAG_MUSEUM_PAINTER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_MuseumPainter, gDummySpriteAffineAnimTable};
+
+// The SINNOH visitors. WAKE, BYRON, CANDICE, PALMER and RILEY are wider than the others, so their frames are 32x32.
+static const struct SpriteFrameImage sPicTable_SinnohRoark[] = {
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohRoark, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRoark = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_ROARK, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohRoark, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohGardenia[] = {
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohGardenia, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohGardenia = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_GARDENIA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohGardenia, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohMaylene[] = {
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohMaylene, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMaylene = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_MAYLENE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohMaylene, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohCrasherWake[] = {
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohCrasherWake, 4, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCrasherWake = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_CRASHER_WAKE, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard, sPicTable_SinnohCrasherWake, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohFantina[] = {
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohFantina, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFantina = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_FANTINA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohFantina, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohByron[] = {
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohByron, 4, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohByron = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_BYRON, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard, sPicTable_SinnohByron, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohCandice[] = {
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohCandice, 4, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCandice = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_CANDICE, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard, sPicTable_SinnohCandice, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohVolkner[] = {
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohVolkner, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohVolkner = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_VOLKNER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohVolkner, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohAaron[] = {
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohAaron, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAaron = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_AARON, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohAaron, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohBertha[] = {
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohBertha, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBertha = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_BERTHA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohBertha, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohFlint[] = {
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohFlint, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFlint = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_FLINT, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohFlint, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohLucian[] = {
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohLucian, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucian = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_LUCIAN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohLucian, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohCynthia[] = {
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohCynthia, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCynthia = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_CYNTHIA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohCynthia, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohBarry[] = {
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohBarry, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBarry = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_BARRY, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohBarry, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohLucas[] = {
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohLucas, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucas = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_LUCAS, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohLucas, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohDawn[] = {
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohDawn, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_DAWN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohDawn, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohPalmer[] = {
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohPalmer, 4, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPalmer = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_PALMER, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard, sPicTable_SinnohPalmer, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohRiley[] = {
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohRiley, 4, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRiley = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_RILEY, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard, sPicTable_SinnohRiley, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohRowan[] = {
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohRowan, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRowan = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_ROWAN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohRowan, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohPaul[] = {
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohPaul, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPaul = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_PAUL, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohPaul, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohLooker[] = {
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohLooker, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLooker = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_LOOKER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohLooker, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohCharon[] = {
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohCharon, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCharon = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_CHARON, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohCharon, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohZoey[] = {
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohZoey, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohZoey = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_ZOEY, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohZoey, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_SinnohReggie[] = {
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 3),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 4),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 5),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 6),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 7),
+    overworld_frame(gObjectEventPic_SinnohReggie, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohReggie = {TAG_NONE, OBJ_EVENT_PAL_TAG_SINNOH_REGGIE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_SinnohReggie, gDummySpriteAffineAnimTable};

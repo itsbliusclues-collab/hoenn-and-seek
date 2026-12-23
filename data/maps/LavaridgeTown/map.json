@@ -168,7 +168,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_VISITOR_BERTHA",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_BERTHA",
       "x": 8,
       "y": 9,
       "elevation": 3,

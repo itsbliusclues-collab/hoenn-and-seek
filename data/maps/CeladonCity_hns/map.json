@@ -505,7 +505,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_VISITOR_GARDENIA",
-      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_GARDENIA",
       "x": 5,
       "y": 31,
       "elevation": 3,

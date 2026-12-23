@@ -2,6 +2,7 @@
  "_comment": [
   "Hoenn & Seek 2.1-28: people's Pokémon (plan section 8). Read by tools/hoenn/gen_hoenn_peoples_pokemon.py, which puts a Pokémon next to people in towns and one pet in every house or shop that has no Pokémon yet.",
   "owners: graphics of the people who get a Pokémon, and the species that fit them (one is picked per person, deterministically). Anyone not listed (shop clerks, nurses, story characters, gym leaders, Rockets) never gets one.",
+  "stand_ins: SINNOH visitors who had an owner's sprite before they got their own (Dec 23). They still count as that owner, so every town's picks, and its pets, stay as they were. New people don't need a line.",
   "towns: map types that count as towns, and how many owner-pet pairs a town gets at most (pairs_default; pairs overrides it per map).",
   "interiors: which indoor maps get a pet (a name containing one of include, and none of exclude), and species for rooms whose people aren't owners (room_species, else a pick from fallback by the first key found in the map's name; the empty key is for any other room).",
   "local_ok: in towns, an owner whose own species don't fit the screen budget may take a species the town already shows (its palette is often loaded already), if it's in this list or any owner's list.",
@@ -16,6 +17,15 @@
  "temperament": {
   "active": ["PIKACHU", "PICHU", "PLUSLE", "MINUN", "ELECTRIKE", "ZIGZAGOON", "LINOONE", "FURRET", "SENTRET", "RATTATA", "MEOWTH", "SKITTY", "POOCHYENA", "GROWLITHE", "VULPIX", "EEVEE", "AIPOM", "MANKEY", "MACHOP", "TYROGUE", "MAKUHITA", "MARILL", "AZURILL", "JIGGLYPUFF", "TOGEPI", "SNUBBULL", "SMOOCHUM", "PONYTA", "SMEARGLE", "SPOINK", "CLEFAIRY", "CLEFFA", "IGGLYBUFF", "TEDDIURSA", "HOUNDOUR", "WHISMUR", "ELECTABUZZ", "POLIWAG"],
   "sleepy": ["SLOWPOKE", "SLOWBRO", "SNORLAX", "MUNCHLAX", "SHUCKLE", "NUMEL", "DROWZEE", "HOOTHOOT", "NOCTOWL", "UMBREON", "ABRA", "NOSEPASS", "SEEDOT", "VOLTORB", "CORSOLA", "DITTO", "LICKITUNG", "SWINUB", "SLAKOTH", "WOBBUFFET", "SUDOWOODO", "LOTAD"]
+ },
+ "stand_ins": {
+  "OBJ_EVENT_GFX_SINNOH_GARDENIA": "OBJ_EVENT_GFX_PICNICKER_HNS",
+  "OBJ_EVENT_GFX_SINNOH_MAYLENE": "OBJ_EVENT_GFX_BATTLE_GIRL_HNS",
+  "OBJ_EVENT_GFX_SINNOH_CRASHER_WAKE": "OBJ_EVENT_GFX_BLACK_BELT_HNS",
+  "OBJ_EVENT_GFX_SINNOH_LUCIAN": "OBJ_EVENT_GFX_GENTLEMAN_HNS",
+  "OBJ_EVENT_GFX_SINNOH_FLINT": "OBJ_EVENT_GFX_MAN_5",
+  "OBJ_EVENT_GFX_SINNOH_BERTHA": "OBJ_EVENT_GFX_EXPERT_F",
+  "OBJ_EVENT_GFX_SINNOH_BYRON": "OBJ_EVENT_GFX_EXPERT_M"
  },
  "owners": {
   "OBJ_EVENT_GFX_YOUNGSTER_HNS": ["RATTATA", "SENTRET", "PIDGEY"],

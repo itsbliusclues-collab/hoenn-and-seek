@@ -626,7 +626,32 @@
 #define OBJ_EVENT_GFX_MIKA                      574
 #define OBJ_EVENT_GFX_MIA_PIA                   575
 #define OBJ_EVENT_GFX_MUSEUM_PAINTER            576
-#define NUM_OBJ_EVENT_GFX                        577
+// Hoenn & Seek: the SINNOH visitors, from Platinum's sheets; PAUL by EPaulM (tools/hoenn/install_sinnoh_walkers.py)
+#define OBJ_EVENT_GFX_SINNOH_ROARK              577
+#define OBJ_EVENT_GFX_SINNOH_GARDENIA           578
+#define OBJ_EVENT_GFX_SINNOH_MAYLENE            579
+#define OBJ_EVENT_GFX_SINNOH_CRASHER_WAKE       580
+#define OBJ_EVENT_GFX_SINNOH_FANTINA            581
+#define OBJ_EVENT_GFX_SINNOH_BYRON              582
+#define OBJ_EVENT_GFX_SINNOH_CANDICE            583
+#define OBJ_EVENT_GFX_SINNOH_VOLKNER            584
+#define OBJ_EVENT_GFX_SINNOH_AARON              585
+#define OBJ_EVENT_GFX_SINNOH_BERTHA             586
+#define OBJ_EVENT_GFX_SINNOH_FLINT              587
+#define OBJ_EVENT_GFX_SINNOH_LUCIAN             588
+#define OBJ_EVENT_GFX_SINNOH_CYNTHIA            589
+#define OBJ_EVENT_GFX_SINNOH_BARRY              590
+#define OBJ_EVENT_GFX_SINNOH_LUCAS              591
+#define OBJ_EVENT_GFX_SINNOH_DAWN               592
+#define OBJ_EVENT_GFX_SINNOH_PALMER             593
+#define OBJ_EVENT_GFX_SINNOH_RILEY              594
+#define OBJ_EVENT_GFX_SINNOH_ROWAN              595
+#define OBJ_EVENT_GFX_SINNOH_PAUL               596
+#define OBJ_EVENT_GFX_SINNOH_LOOKER             597
+#define OBJ_EVENT_GFX_SINNOH_CHARON             598
+#define OBJ_EVENT_GFX_SINNOH_ZOEY               599
+#define OBJ_EVENT_GFX_SINNOH_REGGIE             600
+#define NUM_OBJ_EVENT_GFX                        601
 
 
 // These are dynamic object gfx ids.
@@ -852,6 +877,31 @@
 #define OBJ_EVENT_PAL_TAG_KOJI                    0x11B4
 #define OBJ_EVENT_PAL_TAG_MIA_PIA                 0x11B5
 #define OBJ_EVENT_PAL_TAG_MUSEUM_PAINTER          0x11B6
+// Hoenn & Seek: the SINNOH visitors
+#define OBJ_EVENT_PAL_TAG_SINNOH_ROARK            0x11B7
+#define OBJ_EVENT_PAL_TAG_SINNOH_GARDENIA         0x11B8
+#define OBJ_EVENT_PAL_TAG_SINNOH_MAYLENE          0x11B9
+#define OBJ_EVENT_PAL_TAG_SINNOH_CRASHER_WAKE     0x11BA
+#define OBJ_EVENT_PAL_TAG_SINNOH_FANTINA          0x11BB
+#define OBJ_EVENT_PAL_TAG_SINNOH_BYRON            0x11BC
+#define OBJ_EVENT_PAL_TAG_SINNOH_CANDICE          0x11BD
+#define OBJ_EVENT_PAL_TAG_SINNOH_VOLKNER          0x11BE
+#define OBJ_EVENT_PAL_TAG_SINNOH_AARON            0x11BF
+#define OBJ_EVENT_PAL_TAG_SINNOH_BERTHA           0x11C0
+#define OBJ_EVENT_PAL_TAG_SINNOH_FLINT            0x11C1
+#define OBJ_EVENT_PAL_TAG_SINNOH_LUCIAN           0x11C2
+#define OBJ_EVENT_PAL_TAG_SINNOH_CYNTHIA          0x11C3
+#define OBJ_EVENT_PAL_TAG_SINNOH_BARRY            0x11C4
+#define OBJ_EVENT_PAL_TAG_SINNOH_LUCAS            0x11C5
+#define OBJ_EVENT_PAL_TAG_SINNOH_DAWN             0x11C6
+#define OBJ_EVENT_PAL_TAG_SINNOH_PALMER           0x11C7
+#define OBJ_EVENT_PAL_TAG_SINNOH_RILEY            0x11C8
+#define OBJ_EVENT_PAL_TAG_SINNOH_ROWAN            0x11C9
+#define OBJ_EVENT_PAL_TAG_SINNOH_PAUL             0x11CA
+#define OBJ_EVENT_PAL_TAG_SINNOH_LOOKER           0x11CB
+#define OBJ_EVENT_PAL_TAG_SINNOH_CHARON           0x11CC
+#define OBJ_EVENT_PAL_TAG_SINNOH_ZOEY             0x11CD
+#define OBJ_EVENT_PAL_TAG_SINNOH_REGGIE           0x11CE
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

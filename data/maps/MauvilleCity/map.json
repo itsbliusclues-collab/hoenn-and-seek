@@ -198,7 +198,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_VISITOR_FLINT",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_FLINT",
       "x": 7,
       "y": 15,
       "elevation": 3,

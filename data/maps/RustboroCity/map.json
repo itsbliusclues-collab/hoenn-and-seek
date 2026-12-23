@@ -247,7 +247,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_VISITOR_BYRON",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_BYRON",
       "x": 13,
       "y": 17,
       "elevation": 3,
