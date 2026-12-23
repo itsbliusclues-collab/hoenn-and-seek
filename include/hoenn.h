@@ -298,6 +298,7 @@ struct Pokemon;
 bool32 HoennIsAbsolRoamer(u32 roamerIndex);
 bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum);
 void HoennGetAbsolLocation(u8 *mapGroup, u8 *mapNum);
+void HoennAbsolWander(void);
 bool32 HoennRoamerSlotReserved(u32 roamerIndex);
 void HoennTuneRoamerMon(u32 roamerIndex, struct Pokemon *mon);
 void HoennRoamerBattleEnded(u32 roamerIndex);
@@ -397,6 +398,7 @@ void HoennBardBufferVerse(void);          // H42
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }
 static inline void HoennGetAbsolLocation(u8 *mapGroup, u8 *mapNum) { }
+static inline void HoennAbsolWander(void) { }
 static inline bool32 HoennRoamerSlotReserved(u32 roamerIndex) { return FALSE; }
 static inline void HoennTuneRoamerMon(u32 roamerIndex, struct Pokemon *mon) { }
 static inline void HoennRoamerBattleEnded(u32 roamerIndex) { }

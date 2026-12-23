@@ -729,8 +729,8 @@ HoennSeek_Text_CallFeud:
 @ On Route 120's storm day (its weather cycle), in the evening or at night,
 @ an ABSOL stands on the ridge between the route's two paths, (15,50). The
 @ first step onto row 52 on either side plays the scene: it looks at you,
-@ lightning, and it's gone. From then on it roams Route 120's grass on storm
-@ evenings and nights (src/hoenn_roamer.c): it flees like Raikou and Entei,
+@ lightning, and it's gone. From then on it roams Routes 119, 120 and 121 on
+@ storm evenings and nights (src/hoenn_roamer.c): it flees like Raikou and Entei,
 @ and keeps its HP and status between battles. Knocked out, it's back on the
 @ ridge the next storm night, and the same scene revives the same ABSOL.
 @ Caught: the ridge stays empty. It knows Earthquake, Eruption, Extreme Speed
@@ -824,7 +824,8 @@ HoennSeek_Text_CallAbsol:
 	.string "ROUTE 120, staring right at you!\p"
 	.string "They say ABSOL show up when\n"
 	.string "disaster's near. Or a big storm!\p"
-	.string "It runs from everybody. You'll\n"
+	.string "It runs from everybody, all over\n"
+	.string "ROUTES 119, 120 and 121. You'll\l"
 	.string "need a way to stop it escaping.\p"
 	.string "Good luck out there! Bye!$"
 

@@ -1432,7 +1432,7 @@ HoennSeek_Text_Hint_RumorAbsolBefore::
 	.string "They say a white POKéMON stands\nover ROUTE 120 on stormy nights.\lNobody's ever caught it.$"
 
 HoennSeek_Text_Hint_RumorAbsolAfter::
-	.string "Somebody saw the white one on\nROUTE 120's ridge! Now it runs\lthrough the grass on\lstormy nights.$"
+	.string "Somebody saw the white one on\nROUTE 120's ridge! On stormy\lnights it runs from ROUTE 119 to\lROUTE 121 and back.$"
 
 HoennSeek_Text_Hint_RumorWailordBefore::
 	.string "They say a WAILORD sleeps in a gap\nin the rocks on ROUTE 131, and\lnothing will wake it.$"
@@ -1967,6 +1967,9 @@ HoennSeek_Text_Hint_LineStoryFeud::
 
 HoennSeek_Text_Hint_LineStoryAbsol::
 	.string "The white one stands on the cliff\nwhen the storm rolls in.\pOn ROUTE 120, up on the ridge\nbetween the paths. Only on the\lstormy nights, mind you.$"
+
+HoennSeek_Text_Hint_LineStoryAbsolRoams::
+	.string "The white one's come down from its\ncliff. I hear it cry on both sides\lof town now.\pStormy nights, it roams ROUTES\n119, 120 and 121. Not in the grass\lhere? Try the next route over.$"
 
 HoennSeek_Text_Hint_LineStoryWailord::
 	.string "There's a WAILORD asleep in the\nrocks off ROUTE 131. Been there\lsince spring.\pIt's always listening for its\nlittle ones. SATURDAY mornings, it\lnearly wakes up.$"
@@ -2767,7 +2770,7 @@ HoennSeek_Text_Hint_Forecast2::
 	.string "Thunderstorms are coming to ROUTE\n10's POWER PLANT {STR_VAR_1}.\pThe plant's manager says that's\nwhen his generator acts up!$"
 
 HoennSeek_Text_Hint_Forecast3::
-	.string "Storms are rolling in around ROUTE\n120 {STR_VAR_1}.\pFolks say that's when the white\none walks.$"
+	.string "Storms are rolling in over ROUTES\n119 to 121 {STR_VAR_1}.\pFolks say that's when the white\none walks.$"
 
 HoennSeek_Text_Hint_Forecast4::
 	.string "Our instruments say ROUTE 120 gets\na thunderstorm {STR_VAR_1}.\pCASTFORM come out in weather\nlike that!$"
@@ -2786,9 +2789,6 @@ HoennSeek_Text_Hint_Forecast8::
 
 HoennSeek_Text_Hint_Forecast9::
 	.string "Rain is coming to ROUTES 114 and\n115 {STR_VAR_1}.\pThat's when MASQUERAIN flutter out\nof the grass!$"
-
-HoennSeek_Text_Hint_Forecast10::
-	.string "Rain is coming to ROUTE\n121 {STR_VAR_1}.\pThat's when MASQUERAIN flutter out\nof the grass!$"
 
 HoennSeek_Text_FieldNotesIntro:
 	.string "Oh, hello! I keep PROF. BIRCH's\nfield notes on POKéMON rumors from\lall over.\pYou've confirmed {STR_VAR_1} of the\n{STR_VAR_2} rumors in my notes\lso far!\pThey're in your SEEKER'S JOURNAL\ntoo, once you've heard of them.$"

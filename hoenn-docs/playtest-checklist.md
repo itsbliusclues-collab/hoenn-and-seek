@@ -299,10 +299,11 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 
 ## 2.0 part 22a — Absol, the storm wanderer
 - [ ] Find the ridge from the hints on a real storm evening (the forecast on a TV the day before should say so).
-- [ ] Catch it: trap it first (Mean Look, Block, Shadow Tag, Arena Trap). Catching wasn't tested; the caught flag should keep the ridge empty for good, and the roamer slot should free up.
+- [ ] Catch it: trap it first (Mean Look, Block, Shadow Tag, Arena Trap). A MASTER BALL catch is emulator-tested (Dec 23): the ridge stays empty.
 - [ ] Wear it down over two storm nights: its HP and status should carry over between battles (only a one-hit knock-out was tested).
-- [ ] The roamer peek on arrival in Route 120 (HnS's animation, random).
-- [ ] The Pokédex area page for Absol shows Route 120 while it roams.
+- [ ] The roamer peek on arrival in Routes 119, 120 or 121 (HnS's animation, random).
+- [ ] Chase it over the three routes on one storm night: is half the time per map edge a fun chase, or too slippery?
+- [ ] The Pokédex area page follows it from route to route (emulator-tested on all three).
 - [ ] A Hall of Fame rerun (Johto) while Absol is knocked out: Raikou and Entei come back and Absol still returns at the ridge.
 - [ ] May's call rings once; Fortree's old man, the Lilycove Pokémon Center boy's rumor, the field notes.
 

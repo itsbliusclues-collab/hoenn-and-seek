@@ -2354,7 +2354,7 @@ HoennSeek_Text_JournalAbsolRidgeRumor::
 	.string "A white POKéMON stands on ROUTE\n120's ridge when the storm\lrolls in.$"
 
 HoennSeek_Text_JournalAbsolRidgeFoundText::
-	.string "ABSOL on the ridge in the storm.\nIt only roams ROUTE 120 on\lstormy nights.$"
+	.string "ABSOL on the ridge in the storm.\nOn stormy nights it roams ROUTES\l119, 120 and 121.$"
 
 HoennSeek_Text_JournalAbsolRidgeWhen::
 	.string "Storm day on ROUTE 120! From 6 PM\nuntil dawn.$"

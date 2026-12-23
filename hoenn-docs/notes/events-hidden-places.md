@@ -2,7 +2,7 @@
 
 Read this before you touch one of these chains, or to copy a mechanic from one:
 
-- **a roamer tied to one route:** ABSOL
+- **a roamer with its own few routes:** ABSOL
 - **a camera that follows someone:** the Trapinch (desert song A)
 - **a key item that runs a script from the bag:** the SAND CHIME (desert song B)
 - **"follow the lights":** night dive A, OLIVINE nights, the NUMEL caravan (`stories-hoenn.md`)
@@ -12,12 +12,15 @@ Read this before you touch one of these chains, or to copy a mechanic from one:
 
 Most scripts are in `data/scripts/hoenn_hidden.inc`, `hoenn_lane_a.inc` and `hoenn_lane_b.inc`.
 
-## Absol, a roamer that never leaves ROUTE 120 (2.0 part 22a)
+## Absol, a roamer on ROUTES 119, 120 and 121 (2.0 part 22a; three routes since 2.3, Dec 23)
 
-`src/hoenn_roamer.c` (its header explains the design), scene in `data/scripts/hoenn_hidden.inc`, flags in part 22a's section of `hoenn_events.h`. Absol is an ordinary roamer struct marked by `locationTableId` = `HOENN_ROAMER_TABLE_ABSOL` (0xA5) + species, **never by slot**. Eight one-line hooks in `src/roamer.c` (`HoennIsAbsolRoamer` early returns in `RoamerMove`, `RoamerMoveToOtherLocationSet`, `TryAttractRoamer`; `HoennAbsolIsAt` in `IsRoamerAt`; `HoennGetAbsolLocation` in `GetRoamerLocation` for the dex; `HoennTuneRoamerMon` at the end of `CreateRoamerMonInstance` for its moves and Razor Claw; `HoennRoamerBattleEnded` in `UpdateRoamerHPStatus` sets the caught flag; `HoennRoamerSlotReserved` in `GetFirstInactiveRoamerIndex`). A knocked-out Absol is inactive (battle_main.c) but its slot stays reserved until it's caught, so the Hall of Fame's `InitRoamer`/`InitKantoRoamers` can't overwrite it. It only "is at" Route 120 on its storm day (`HoennIsSpecialWeatherDay`), evening or night, with HP left.
+`src/hoenn_roamer.c` (its header explains the design), scene in `data/scripts/hoenn_hidden.inc`, flags in part 22a's section of `hoenn_events.h`. Absol is an ordinary roamer struct marked by `locationTableId` = `HOENN_ROAMER_TABLE_ABSOL` (0xA5) + species, **never by slot**. Eight one-line hooks in `src/roamer.c` (`RoamerMove` hands it to `HoennAbsolWander`; `HoennIsAbsolRoamer` early returns in `RoamerMoveToOtherLocationSet`, `TryAttractRoamer`; `HoennAbsolIsAt` in `IsRoamerAt`; `HoennGetAbsolLocation` in `GetRoamerLocation` for the dex; `HoennTuneRoamerMon` at the end of `CreateRoamerMonInstance` for its moves and Razor Claw; `HoennRoamerBattleEnded` in `UpdateRoamerHPStatus` sets the caught flag; `HoennRoamerSlotReserved` in `GetFirstInactiveRoamerIndex`). A knocked-out Absol is inactive (battle_main.c) but its slot stays reserved until it's caught, so the Hall of Fame's `InitRoamer`/`InitKantoRoamers` can't overwrite it. It only "is at" its route on Route 120's storm day (`HoennIsSpecialWeatherDay`), evening or night, with HP left.
+
+- **Where it is:** `sAbsolFromHome` (one EWRAM byte, -1/0/1 = Route 119/120/121, not saved: Route 120 after a load). Walking over a map edge moves it to a neighbouring route half the time (always would let you and it miss each other forever), getting away from a battle always does, doors and Fly never do. The ridge scene puts it back on Route 120.
+- **The storm:** Route 121 has a thunderstorm on the same day (`weather_cycles.json`; it was rain, so its MASQUERAIN days and forecast line are gone). Route 119 keeps Emerald's own cycle: plain rain that day.
 
 - **`sRoamerLocation` only ever holds map group 0** (Emerald's `ROAMER_MAP_GROUP`), so any other non-Johto/Kanto roamer needs the same `IsRoamerAt` treatment. Its battle uses the normal wild theme (one line in `BattleSetup_StartRoamerBattle`). The ridge object is `LOCALID_HOENN_ABSOL_CLIFF` (15,50); row 52's 32 walkable tiles are `VAR_TEMP_4` triggers.
-- **Testing:** `SaveBlock1 + 12348` is the roamer array (28 bytes each: species +8, HP +0xA, level +0xC, active +0x13, table +0x16); **don't poke flag 0x965 (2405) in tests: it's `FLAG_DISABLE_ENCOUNTERS`**; Route 120's weather offset is 1, so stage 1 is its storm day.
+- **Testing:** `SaveBlock1 + 12348` is the roamer array (28 bytes each: species +8, HP +0xA, level +0xC, active +0x13, table +0x16); **don't poke flag 0x965 (2405) in tests: it's `FLAG_DISABLE_ENCOUNTERS`**; Route 120's weather offset is 1, so stage 1 is its storm day. `playtest23/absol_roams_run.py` covers the scene, crossings, battles, knockout, catch, lines and the POKéDEX's AREA page.
 - **Not while surfing (22r, Bryan):** `HoennAbsolIsAt` returns FALSE when the player surfs, since `TryStartRoamerEncounter` also runs for water encounters.
 
 ## Wailord and Chimecho (2.0 part 22b)

@@ -213,7 +213,7 @@ static void TryAttractRoamer(u32 roamerIndex)
     u8 playerMapNum = gSaveBlock1Ptr->location.mapNum;
     u8 legendCount = CountLegendariesInParty();
 
-    if (HoennIsAbsolRoamer(roamerIndex)) // Hoenn & Seek 2.0 part 22a: Absol (src/hoenn_roamer.c) never moves
+    if (HoennIsAbsolRoamer(roamerIndex)) // Hoenn & Seek 2.0 part 22a: Absol (src/hoenn_roamer.c) has its own three routes
         return;
     if (legendCount == 0)
         return;
@@ -392,7 +392,7 @@ void RoamerMoveToOtherLocationSet(u32 roamerIndex)
 {
     u8 mapNum = 0;
 
-    if (!ROAMER(roamerIndex)->active || HoennIsAbsolRoamer(roamerIndex)) // Hoenn & Seek 2.0 part 22a: Absol (src/hoenn_roamer.c) never moves
+    if (!ROAMER(roamerIndex)->active || HoennIsAbsolRoamer(roamerIndex)) // Hoenn & Seek 2.0 part 22a: Absol (src/hoenn_roamer.c) has its own three routes
         return;
 
     const u8 (*locs)[6] = GetRoamerLocations(roamerIndex);
@@ -416,8 +416,8 @@ void RoamerMove(u32 roamerIndex)
 {
     u8 locSet = 0;
 
-    if (HoennIsAbsolRoamer(roamerIndex)) // Hoenn & Seek 2.0 part 22a: Absol (src/hoenn_roamer.c) never moves
-        return;
+    if (HoennIsAbsolRoamer(roamerIndex)) // Hoenn & Seek 2.0 part 22a: Absol (src/hoenn_roamer.c) has its own three routes
+        return HoennAbsolWander();
     if ((Random() % 16) == 0)
     {
         RoamerMoveToOtherLocationSet(roamerIndex);
