@@ -119,7 +119,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | CeruleanCity_hns | 13 | 9 | 424 | (15, 25), (27, 32) |
 | EcruteakCity_Theater_hns | 13 | 9 | 304 | (7, 3), (7, 3) |
 | LavenderTown_hns | 13 | 9 | 560 | (11, 12), (11, 12) |
-| MauvilleCity | 13 | 9 | 640 | (18, 10), (13, 7) |
 | NationalPark_Normal_hns | 13 | 9 | 620 | (32, 17), (16, 42) |
 | OlivineCity_hns | 13 | 9 | 624 | (16, 25), (16, 25) |
 | Route22_hns | 13 | 9 | 636 | (21, 10), (24, 10) |
@@ -136,10 +135,10 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 640 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
 | PalletTown_Lab_hns | 10 | 9 | 136 | (8, 10), (8, 10) |
+| RustboroCity | 10 | 9 | 608 | (10, 20), (10, 20) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (10, 12), (10, 12) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |
-| RustboroCity | 10 | 9 | 608 | (10, 20), (10, 20) |
 | CianwoodCity_hns | 13 | 8 | 600 | (8, 26), (7, 40) |
 | NewSinjoh_HotSprings_hns | 9 | 9 | 592 | (25, 18), (38, 14) |
 | SafariZone_Low_Left_hns | 5 | 5 | 592 | (24, 23), (24, 23) |
@@ -156,3 +155,4 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | MtSilver_Snow_hns | 7 | 5 | 560 | (32, 32), (32, 16) |
 | Route25_Garden_hoenn | 8 | 2 | 560 | (6, 2), (2, 2) |
 | Route28_hns | 10 | 6 | 560 | (44, 15), (25, 14) |
+| RuinsOfAlph_Sanctum_hoenn | 5 | 1 | 560 | (5, 2), (5, 2) |

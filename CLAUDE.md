@@ -84,7 +84,7 @@ What's left after the SINNOH visitors' walking sprites, Dec 23 (the linker print
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,438,948 B release, 26,549,860 B debug | 6,948 KB, 6,840 KB |
+| ROM | 26,438,916 B release, 26,549,828 B debug | 6,948 KB, 6,840 KB |
 | **EWRAM** | 256,380 B (97.80%) | **5,764 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |

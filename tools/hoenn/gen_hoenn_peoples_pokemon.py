@@ -341,10 +341,15 @@ class Placer:
         self.added = []
         self.used = set()
 
+    def look(self, o):
+        """The sprite that says which species suit this person (a SINNOH visitor's is the
+        stand-in they had first, so the random picks for everyone else don't move)."""
+        return self.cfg["stand_ins"].get(o["graphics_id"], o["graphics_id"])
+
     def owners(self):
         out = []
         for o in self.room.objs:
-            if o["graphics_id"] not in self.cfg["owners"]:
+            if self.look(o) not in self.cfg["owners"]:
                 continue
             if o.get("trainer_type", "TRAINER_TYPE_NONE") not in ("TRAINER_TYPE_NONE", "0"):
                 continue
@@ -496,11 +501,11 @@ class Placer:
         for owner in owners:
             if len(self.added) >= pairs:
                 break
-            choices = self.species_for(self.cfg["owners"][owner["graphics_id"]])
+            choices = self.species_for(self.cfg["owners"][self.look(owner)])
             if str(owner.get("local_id", "")).startswith("LOCALID_HOENN_JENNY_"):
                 # 2.3 P11: OFFICER JENNY's partner is a GROWLITHE (her lines say so), or none
                 # where it doesn't fit; never the town's own species.
-                choices = [c for c in choices if c in self.cfg["owners"][owner["graphics_id"]]]
+                choices = [c for c in choices if c in self.cfg["owners"][self.look(owner)]]
             if self.has_pokemon(owner):
                 # Skipped here, after the shuffle and species_for(), so the random
                 # picks for every other owner on the map stay as they were.
@@ -514,7 +519,7 @@ class Placer:
         for owner in owners:
             if self.has_pokemon(owner):
                 continue
-            if self.with_owner(owner, [rs] if rs else self.species_for(self.cfg["owners"][owner["graphics_id"]])):
+            if self.with_owner(owner, [rs] if rs else self.species_for(self.cfg["owners"][self.look(owner)])):
                 return
         # Nobody to sit beside: anywhere free in the room, facing down or looking around.
         fb = self.cfg["interiors"]["fallback"]
