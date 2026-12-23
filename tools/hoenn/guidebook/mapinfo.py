@@ -7,6 +7,8 @@ the edge or the warps that lead there. route() joins places into the line drawn 
 import functools, heapq, os, re
 
 import art
+import gates
+import ice
 from art import P, map_json, text
 
 NEED = [("cut", "Cut"), ("smash", "Rock Smash"), ("surf", "Surf"), ("strength", "Strength"), ("whirlpool", "Whirlpool"), ("waterfall", "Waterfall")]
@@ -88,6 +90,7 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders
     walls = {(o["x"], o["y"]) for o in art.objects(name) if solid(o, caps) and not (boulders is not None and "BOULDER" in o["graphics_id"])}
     walls |= set(boulders or ())
     ice = {t for t, v in grid.items() if v[1] == "MB_ICE" and not v[0]}
+    lake = any(deep(v[1]) for v in grid.values())  # a dry GYM uses elevation 1 for plain floor
     doors = {(v["x"], v["y"]) for v in map_json(name)["warp_events"]}
     goals = goals or set()
     best, prev, heap = {}, {}, []
@@ -112,7 +115,13 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders
                 best[k], prev[k] = d + 2, c
                 heapq.heappush(heap, (d + 2, k))
             continue
-        for (dx, dy), way in art.STEP.items():
+        ways = art.STEP.items()
+        if here.endswith("_CURRENT"):  # it carries you along until something is in the way
+            drift = next(v for v in ways if here.startswith(f"MB_{v[1]}WARD"))
+            on = (x + drift[0][0], y + drift[0][1])
+            if on in grid and not grid[on][0] and on not in walls:
+                ways = [drift]
+        for (dx, dy), way in ways:
             n = (x + dx, y + dy)
             if n not in grid:
                 continue
@@ -126,12 +135,12 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders
                 el = grid[n][2]
                 nz = el
             else:
-                if boulders and n in boulders or "HOLE" in beh and n in doors and n not in goals:  # a hole with no way down is safe to cross
+                if boulders and n in boulders or ("HOLE" in beh or "LAVARIDGE" in beh) and n in doors and n not in goals:  # a hole with no way down is safe to cross; LAVARIDGE's are geysers
                     continue
                 if n not in goals and n not in own_warps(name):
                     if blocked or n in walls or "JUMP" in beh:
                         continue
-                wet = deep(beh) or el == 1  # foam under a waterfall is plain floor at the height of the water
+                wet = deep(beh) or lake and el == 1  # foam under a waterfall is plain floor at the height of the water
                 if not blocked:
                     if wet and "surf" not in caps:
                         continue
@@ -139,7 +148,9 @@ def flood(name, starts, caps=frozenset(), goals=None, avoid_grass=True, boulders
                         continue
                     if "WHIRLPOOL" in beh and "whirlpool" not in caps:
                         continue
-                was_wet = deep(here) or grid[x, y][2] == 1
+                was_wet = deep(here) or lake and (z if grid[x, y][2] == 15 else grid[x, y][2]) == 1
+                if el == 15 and lake and was_wet and "BRIDGE" in beh:  # swimming under a bridge
+                    wet = True
                 if wet != was_wet and n not in goals and (el if was_wet else z or 3) != 3:  # you get on and off the water only from level ground
                     continue
                 if el not in (0, 15) and z not in (0, 15) and el != z and not (wet or was_wet) and n not in goals and n not in own_warps(name):
@@ -271,6 +282,21 @@ def route(name, places, caps=frozenset(), pushes=None, first=()):
         rocks = found[1]
     for nxt in places[1:]:
         goal = place(name, nxt)
+        if gates.config(name):
+            walk = gates.route(name, at, goal, {(o["x"], o["y"]) for o in art.objects(name) if solid(o, caps)})
+            if not walk:
+                raise ValueError(f"{name}: no way through the gates to {nxt}")
+            path += walk
+            at = {walk[-1]}
+            continue
+        sheet = next((f for f in ice.floors(name) if at <= f and goal <= f), None)
+        if sheet:
+            walk = ice.cross(sheet, min(at), goal)
+            if not walk:
+                raise ValueError(f"{name}: no way over all the ice to {nxt}")
+            path += walk
+            at = {walk[-1]}
+            continue
         _, prev, end = flood(name, at, frozenset(caps) - {"strength"}, goal, boulders=rocks)
         if end is None and "strength" in caps and boulders_of(name):
             found = push(name, at, goal, caps)

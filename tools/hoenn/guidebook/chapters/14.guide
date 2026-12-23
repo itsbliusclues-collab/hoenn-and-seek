@@ -1,0 +1,311 @@
+title Sky and sea
+places Petalburg City to Sootopolis City
+region Hoenn
+cap 78
+badges 4
+hero mossdeep MossdeepCity 60,20 10
+intro Four BADGES down, and the hard half of HOENN is ahead: a desert, a volcano's ash, a rainforest, and then nothing but water. Keep a strong swimmer and a flier in your party.
+challenge The sea changes everything. Fish with every rod, look at the grass at night as well, and dive as soon as STEVEN's letter lets you.
+
+== Petalburg City
+- Fly back here. NORMAN battles you now that you have four HOENN BADGES.
+map PetalburgCity PetalburgCity_PokemonCenter_1F > PetalburgCity_Gym
+
+== Petalburg City Gym
+- Each room has two doors at the top, and each door says what kind of fight waits behind it. Every way up ends at NORMAN, so take the one in red: three rooms, three TRAINERS.
+map PetalburgCity_Gym PetalburgCity > 4,3 ; rooms The entrance, First room, Second room, Third room, Norman's room
+boss TRAINER_NORMAN_1 | Norman | Petalburg City Gym
+  ace 74
+  text Six NORMAL types, and FIGHTING does double damage to all of them. Nothing else in HOENN is this simple.
+  text GHOST types can't be touched by NORMAL moves. They're safe to switch in, but watch for surprises from URSARING.
+  tip SLAKING hits harder than anything you've met, then has to rest a turn. Use PROTECT or a GHOST on its turn, and hit it while it loafs around.
+  tip LINOONE has a FOCUS SASH, so it always lives through your first hit.
+  use MACHAMP | Machoke, trade or level up | DYNAMIC PUNCH at Lv 57
+  use HERACROSS | Headbutt trees in Johto | FIGHTING moves with real power
+  use GENGAR | Haunter, trade or level up | Immune to NORMAL moves
+  badge 21 Balance Badge | 75
+  prize ITEM_TM_FACADE | Doubles in power if you're hurt
+  fight NORMAN
+  type normal
+quest LEADER_NORMAN
+
+== The desert
+shot desert Route111 13,58 12 | The desert on ROUTE 111. In the evening it hums.
+- Fly to LAVARIDGE and walk east. With the GO-GOGGLES on, the sandstorm can't stop you any more.
+map Route111 Route112 > 35,60 ; also Route112 > 8,38 ; crop 0,30,40,52 ; label Route 111, the desert
+pin 26,58 A TRAPINCH | In the evening it leads you to a hollow in the sand. The FLYGON story starts here.
+pin 30,35 The hollow | Where the sand drains away.
+catch FLYGON | On top of the Mirage Tower, after the desert's song
+spot FLYGON | Evening: follow the TRAPINCH, hear the VIBRAVA in the DESERT UNDERPASS, then take its SINGING SAND to the glassblower on ROUTE 113. He makes the SAND CHIME that raises the tower.
+quest DESERT_SONG
+quest MIRAGE_FLYGON
+quest NUMEL_CARAVAN
+quest VISITOR_BERTHA
+
+== Mirage Tower
+- It only stands while the SAND CHIME has raised it. Bring ROCK SMASH, and a BICYCLE: cracked floor holds only if you ride over it at full speed.
+map MirageTower_1F Route111 > MirageTower_2F
+map MirageTower_2F MirageTower_1F > MirageTower_3F
+map MirageTower_3F MirageTower_2F > MirageTower_4F
+map MirageTower_4F MirageTower_3F > 6,5
+pin 5,4 Root Fossil | A LILEEP. You can only take one, so save first.
+pin 7,4 Claw Fossil | An ANORITH.
+catch LILEEP | Root Fossil, revived at Devon in Rustboro
+catch ANORITH | Claw Fossil, revived at Devon in Rustboro
+- Once you take a fossil the tower crumbles for good. Catch FLYGON before you do.
+
+== Route 113
+- Volcanic ash falls all day. Ask the glassblower for the SOOT SACK, then walk through every bit of ash: 500 steps buy the GLASS FLUTE.
+map Route113 Route111 > FallarborTown
+pin 14,14 A MUNCHLAX | Asleep between the trees. Play the GLASS FLUTE, and it joins you.
+pin 33,5 Glass Workshop | SOOT SACK, flutes, and the SAND CHIME.
+catch MUNCHLAX | Wake it with the Glass Flute
+quest MUNCHLAX_NAP
+quest SPINDA_DANCE
+quest MOLTRES_FLYOVER
+quest GLASS_ORDERS
+
+== Fallarbor Town
+- PROF. COZMO gives you a METEORITE for MOSSDEEP's SPACE CENTER. Don't leave without it: TATE and LIZA won't battle you until it's delivered.
+map FallarborTown Route113 > FallarborTown_CozmosHouse ; also FallarborTown_CozmosHouse > Route114
+pin 1,6 Move Relearner | His house also has MAVIS, who teaches egg moves and event moves.
+quest METEOR_THIEF
+
+== Route 114
+map Route114 FallarborTown > MeteorFalls_1F_1R
+pin 19,11 TM05 Roar | From the man whose POKéMON only knows how to roar.
+quest ZANGOOSE_FEUD
+quest ROXANNE_TRIP
+
+== Meteor Falls
+- The back rooms are behind a waterfall. Come back for BAGON and DRAGON CLAW once WALLACE has given you the HM.
+map MeteorFalls_1F_1R Route114 > Route115 ; also Route114 > MeteorFalls_1F_2R ; with Waterfall
+map MeteorFalls_1F_2R MeteorFalls_1F_1R > MeteorFalls_B1F_1R ; with Waterfall
+map MeteorFalls_B1F_1R MeteorFalls_1F_2R > MeteorFalls_B1F_2R ; with Waterfall
+map MeteorFalls_B1F_2R MeteorFalls_B1F_1R > 6,6 ; with Waterfall
+pin 6,4 BAGON | It jumps off this ledge every morning.
+catch BAGON | Meteor Falls, in the morning
+quest BAGON_LEAP
+quest ALTARIA_CHORUS
+quest METAGROSS_FUSION
+
+== Route 118
+- Fly to MAUVILLE, go east, and surf across. The fisherman on the far shore has the GOOD ROD.
+map Route118 MauvilleCity > Route119
+pin 28,8 Good Rod | From the fisherman.
+
+== Route 119
+shot route119 Route119 12,64 12 | Tall grass and heavy rain. The little pond on the left is the mirror pool.
+- The longest route in HOENN, all rain and tall grass. The WEATHER INSTITUTE is at the end of it, and WINONA is standing right outside.
+- Talk to WINONA. She goes back to her GYM once you do.
+map Route119 Route118 > Route119_WeatherInstitute_1F ; crop 0,60,44,80 ; label Route 119, south
+pin 11,67 The mirror pool | Use the OLD ROD here in the evening or at night for a FEEBAS.
+map Route119 Route118 > Route119_WeatherInstitute_1F ; then Route119_WeatherInstitute_1F > FortreeCity ; crop 0,0,44,62 ; label Route 119, north
+pin 8,34 Winona | Talk to her, or her GYM stays empty.
+pin 26,21 A hollow tree | Walk into the trunk in the morning. There's a hidden orchard behind it.
+catch FEEBAS | Mirror pool on Route 119, evening or night
+catch TROPIUS | Hidden orchard on Route 119, in the morning
+catch CASTFORM | A gift upstairs in the Weather Institute
+quest FEEBAS_POND
+quest TROPIUS_ORCHARD
+quest CASTFORM
+quest CASTFORM_TEST
+quest BOG_READINGS
+quest FRIEND_AIDAN
+
+== Fortree City
+shot fortree FortreeCity 21,7 12 | Houses in the treetops, and swinging bridges between them.
+map FortreeCity Route119 > FortreeCity_Gym ; also FortreeCity_Gym > Route120
+pin 8,13 An empty spot | Something invisible is standing here. Come back with the DEVON SCOPE.
+quest KECLEON_SHOP
+quest PELIPPER_POST
+quest WINONA_SWABLU
+quest JENNY_BAD_LUCK
+
+== Fortree City Gym
+- The gates turn when you push them, unless a wall stops an arm. Follow the red line from the door, and the loops in it are on purpose: each one turns a gate out of your way.
+map FortreeCity_Gym FortreeCity > 15,4
+do 9,12 1. Loop around the little fence, counterclockwise | That sets the gate you need next.
+do 1,7 2. Step left through the gate and come straight back
+do 2,3 3. Walk around the tall hedge, counterclockwise | Up the east side, down the west side.
+do 6,8 4. Step right once, then come back and go up
+do 12,4 5. East along the top row to WINONA
+boss TRAINER_WINONA_1 | Winona | Fortree City Gym
+  ace 75
+  text ROCK or ELECTRIC beats most of the team. ICE does four times the damage to TROPIUS and ALTARIA.
+  text SKARMORY is the wall: STEEL as well as FLYING. FIRE or ELECTRIC gets through it.
+  tip PELIPPER takes four times from ELECTRIC. SWELLOW has a FOCUS SASH, so it gets one move in whatever you do.
+  use AMPHAROS | Flaaffy at Lv 30 | THUNDER at Lv 62
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICE for the dragons
+  use LAPRAS | Union Cave on Fridays | Bulky, with ICE moves
+  badge 22 Feather Badge | 77
+  prize ITEM_TM_AERIAL_ACE | Never misses
+  fight WINONA
+  type flying
+quest LEADER_WINONA
+
+== A quick trip to Rustboro
+- Someone from DEVON stands on ROUTE 120's bridge, stopped by something invisible. Talk to him: his DEVON SCOPE breaks.
+- Fly to RUSTBORO and see MR. STONE on DEVON's 3F. He has the finished one.
+quest VISITOR_BYRON
+
+== Route 120
+shot route120 Route120 15,54 12 | ABSOL's ridge. On a storm day, look up here after dark.
+- Back at the bridge, use the scope on the KECLEON. Catch it: it's the easiest one you'll find.
+map Route120 FortreeCity > Route121
+pin 15,50 The ridge | On a stormy evening ABSOL stands here. After that it roams this route on storm nights.
+catch KECLEON | On Route 120's bridge, with the Devon Scope
+catch ABSOL | Route 120, stormy evenings and nights
+quest ABSOL_RIDGE
+
+== Route 121
+map Route121 Route120 > LilycoveCity ; also LilycoveCity > Route122
+
+== Lilycove City
+- HOENN's biggest shops. The DEPT. STORE sells vitamins on 3F and strong TMs on 4F: THUNDER, BLIZZARD, EARTH POWER and more.
+- TEAM AQUA's hideout is in the cove. They do sea rescues these days.
+map LilycoveCity Route121 > Route124 ; also LilycoveCity_PokemonCenter_1F > LilycoveCity_DepartmentStore_1F
+quest FRIEND_BRIDGETTE
+quest LOTTERY_FORGERY
+quest PAINTER_DRAGONS
+quest PARTNER_PORTRAIT
+quest AQUA_SCANNER
+
+== Mt. Pyre
+shot pyre MtPyre_Summit 23,9 11 | The summit of MT. PYRE, above the clouds.
+- A side trip south of ROUTE 121. At the top of the inside is SHADOW BALL, outside is the way to the summit.
+map Route122 Route121 > MtPyre_1F
+map MtPyre_1F Route122 > MtPyre_Exterior ; also 18,17 > 11,1
+pin 21,2 Cleanse Tag | From the woman in the corner.
+map MtPyre_2F 2,1 > 10,1
+map MtPyre_3F 10,1 > 2,1
+map MtPyre_4F 2,5 > 10,1
+map MtPyre_5F 10,5 > 2,1
+map MtPyre_6F 2,1 > 6,10
+map MtPyre_Exterior MtPyre_1F > MtPyre_Summit
+map MtPyre_Summit MtPyre_Exterior > 23,8 ; also 23,8 > 8,5
+pin 8,4 CHIMECHO | At night, follow the chimes from the graves to here.
+catch CHIMECHO | Mt. Pyre's summit, at night
+quest CHIMECHO_CHIMES
+quest FESTIVAL_LANTERNS
+quest PYRE_VISITOR
+quest TEAMS_SUMMIT
+
+== Route 123
+- The long way back to MAUVILLE, downhill all the way. Worth it once, for the TM and the berries.
+map Route123 Route122 > Route118
+pin 108,13 TM19 Giga Drain | Show the girl a GRASS type.
+
+== Route 124
+- East of LILYCOVE it's open sea. Follow the line, and note the dark water: that's where you can DIVE later.
+map Route124 LilycoveCity > MossdeepCity
+quest NIGHT_DIVE
+quest TRENCH_GUARDIANS
+
+== Mossdeep City
+- Bring the METEORITE to the SPACE CENTER first. TATE and LIZA battle you after that.
+- STEVEN is out, but his letter is on the table. It comes with DIVE and the EON TICKET.
+map MossdeepCity Route124 > MossdeepCity_SpaceCenter_1F ; also MossdeepCity_SpaceCenter_1F > MossdeepCity_StevensHouse > MossdeepCity_Gym
+pin 23,13 King's Rock | From the boy on the beach.
+quest STEVENS_ARON
+quest DEOXYS_SIGNAL
+
+== Mossdeep City Gym
+- Statues and TRAINERS block the way. A floor switch moves everyone standing on that color's arrows by one tile. Where it says three times, step off the switch and on again.
+map MossdeepCity_Gym 6,34 > 23,24 ; rooms First room, Second room ; label Mossdeep City Gym, steps 1 and 2
+do 1,33 1. Take the pad on the left side
+do 23,24 2. Purple switch, once
+map MossdeepCity_Gym 23,24 > 15,34 ; pressed Purple ; rooms Second room ; label Step 3
+do 15,34 3. Green switch, twice
+map MossdeepCity_Gym 15,34 > 23,24 > 23,20 ; pressed Purple,Green,Green ; rooms Second room ; label Steps 4 to 6
+do 23,24 4. Purple switch here, once
+do 23,21 5. Purple switch here, once
+do 23,20 6. Take the pad | Then take the next one, right beside where you land.
+map MossdeepCity_Gym 23,21 > 8,10 ; pressed Purple,Green,Green,Purple,Purple ; crop 3,2,12,12 ; label Step 7
+do 8,10 7. Blue switch here, three times
+map MossdeepCity_Gym 8,10 > 6,7 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue ; crop 3,2,12,12 ; label Step 8
+do 6,7 8. Blue switch here, three times
+map MossdeepCity_Gym 6,7 > 8,6 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue,Blue,Blue,Blue ; crop 3,2,12,12 ; label Step 9
+do 8,6 9. Red switch, three times
+map MossdeepCity_Gym 8,6 > 6,7 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue,Blue,Blue,Blue,Red,Red,Red ; crop 3,2,12,12 ; label Step 10
+do 6,7 10. Blue switch here, once
+map MossdeepCity_Gym 6,7 > 8,10 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue,Blue,Blue,Blue,Red,Red,Red,Blue ; crop 3,2,12,12 ; label Step 11
+do 8,10 11. Blue switch here, once
+map MossdeepCity_Gym 8,10 > 24,8 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue,Blue,Blue,Blue,Red,Red,Red,Blue,Blue ; crop 3,2,12,12 ; label Step 12
+do 11,3 12. The pad is open
+map MossdeepCity_Gym 8,10 > 24,8 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue,Blue,Blue,Blue,Red,Red,Red,Blue,Blue ; crop 9,30,7,6 ; label Step 13
+do 13,32 13. The last pad
+map MossdeepCity_Gym 8,10 > 24,8 ; pressed Purple,Green,Green,Purple,Purple,Blue,Blue,Blue,Blue,Blue,Blue,Red,Red,Red,Blue,Blue ; crop 19,2,7,10 ; label Tate and Liza
+boss TRAINER_TATE_AND_LIZA_1 | Tate and Liza | Mossdeep City Gym
+  ace 77
+  both yes
+  text A double battle, six against six. GHOST moves do double damage to every single one of them, and DARK works on all but GARDEVOIR.
+  text LUNATONE and SOLROCK also fall to WATER and GRASS. SURF hits both sides, so put a WATER type next to it.
+  tip EARTHQUAKE does nothing here: half the team floats. It only hits your own partner.
+  use GENGAR | Haunter, trade or level up | SHADOW BALL from MT. PYRE
+  use WEAVILE | Sneasel at night with a Razor Claw | DARK PULSE at Lv 47
+  use TYRANITAR | Pupitar at Lv 55 | CRUNCH, and it shrugs off PSYCHIC
+  badge 23 Mind Badge | 78
+  prize ITEM_TM_CALM_MIND | Better specials, both ways
+  fight TATE & LIZA
+  type psychic
+quest LEADER_TATE_LIZA
+
+== Shoal Cave
+- North of MOSSDEEP on ROUTE 125. Come at low tide, from 3 to 9, morning or evening. At high tide most of the floor is under water.
+- One boulder is in the way in the last room before the ice. Push it east.
+map Route125 MossdeepCity > ShoalCave_LowTideEntranceRoom
+map ShoalCave_LowTideEntranceRoom Route125 > 19,5
+map ShoalCave_LowTideInnerRoom ShoalCave_LowTideEntranceRoom > ShoalCave_LowTideLowerRoom
+map ShoalCave_LowTideLowerRoom ShoalCave_LowTideInnerRoom > ShoalCave_LowTideIceRoom
+map ShoalCave_LowTideIceRoom ShoalCave_LowTideLowerRoom > 16,21 ; label The ice room, to the hole
+map ShoalCave_LowTideIceRoom ShoalCave_LowTideLowerRoom > 12,8 ; label The ice room, to TM Hail
+map ShoalCave_IceChamber_hoenn ShoalCave_LowTideIceRoom > 7,18
+pin 7,19 GLALIE | On the frozen pool, any time but night. At night a FROSLASS hides in the pillars instead.
+catch GLALIE | Shoal Cave's ice chamber, low tide, not at night
+catch FROSLASS | Shoal Cave's ice chamber, low tide, at night
+quest ICE_CHAMBER
+quest ICE_FROSLASS
+quest SHOAL_BELL
+
+== Sootopolis City
+shot sootopolis SootopolisCity 31,38 12 | A city in a crater. The GYM is on the island in the lake.
+- Swim south from MOSSDEEP over ROUTES 127 and 126 to the dark water south of the big crater. DIVE, swim into the cave door straight north of you, then come up again.
+map Route127 MossdeepCity > Route126
+map Route126 Route127 > 45,66 ; called Where to dive
+do 45,66 Dive here
+map SootopolisCity 30,37 > SootopolisCity_Gym_1F
+pin 31,18 Wallace | Gives you WATERFALL.
+pin 44,17 A trade | Her LUVDISC for your WAILMER.
+catch LUVDISC | Trade a Wailmer in Sootopolis
+quest DIVING_DARE
+
+== Sootopolis City Gym
+shot sootgym SootopolisCity_Gym_1F 9,13 9 | Thin ice. The second step on a tile sends you to the basement.
+- Step on every tile of thin ice exactly once, and the stairs behind it open. Step on one twice and you fall to the floor below, where the TRAINERS are. This is the way over all three sheets.
+map SootopolisCity_Gym_1F 9,19 > 8,17 ; crop 3,15,12,11 ; label The first ice, 10 tiles
+do 9,19 Start on this tile
+do 8,17 Up the stairs from here
+map SootopolisCity_Gym_1F 8,14 > 9,12 ; crop 3,10,12,8 ; label The second ice, 22 tiles
+do 8,14 Start on this tile
+do 9,12 Up the stairs from here
+map SootopolisCity_Gym_1F 9,9 > 8,6 ; crop 1,1,16,11 ; label The third ice, 41 tiles
+do 9,9 Start on this tile
+do 8,6 Up the stairs to JUAN
+boss TRAINER_JUAN_1 | Juan | Sootopolis City Gym
+  ace 78
+  text All WATER, but he covers his weak spots. GRASS or ELECTRIC beats WALREIN, CRAWDAUNT and MILOTIC, and GRASS does four times the damage to WHISCASH.
+  text WHISCASH is immune to ELECTRIC, and LUDICOLO doesn't mind GRASS. FLYING or POISON takes care of LUDICOLO.
+  tip KINGDRA comes last and has only two weaknesses, DRAGON and FAIRY. Save a healthy FAIRY type for it.
+  use VENUSAUR | From Bulbasaur's garden | GRASS and POISON, good for five of six
+  use TOGEKISS | Togetic, use Shiny Stone | MOONBLAST at Lv 50 for KINGDRA
+  use AMPHAROS | Flaaffy at Lv 30 | THUNDER at Lv 62
+  badge 24 Rain Badge | 84
+  prize ITEM_TM_WATER_PULSE | May confuse
+  prize ITEM_CRUISE_TICKET | Weekend trips on the S.S. TIDAL
+  fight JUAN
+  type water
+quest LEADER_JUAN
+quest JUAN_WEEKENDS
+quest SS_TIDAL_CRUISE
+quest DOOR_GUARD

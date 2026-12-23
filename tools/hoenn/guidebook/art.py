@@ -27,7 +27,7 @@ def text(*path):
 def map_json(name):
     """A map's data. "Name+set:Label1,Label2+gone:x,y" is that map after those scripts have changed
     its tiles (doors opened, bridges built) and without the objects on those tiles, "+rock:x,y" with
-    a boulder that fell in from the floor above."""
+    a boulder that fell in from the floor above, "+pressed:Blue,Blue" after those floor switches."""
     name, *changes = name.split("+")
     d = json.load(open(P("data", "maps", name, "map.json")))
     for c in changes:
@@ -37,6 +37,10 @@ def map_json(name):
         if c.startswith("rock:"):
             x, y = map(int, c[5:].split(","))
             d["object_events"].append(dict(x=x, y=y, graphics_id="OBJ_EVENT_GFX_PUSHABLE_BOULDER_HNS", script="0", flag="0", trainer_type="TRAINER_TYPE_NONE", trainer_sight_or_berry_tree_id="0"))
+        if c.startswith("pressed:"):
+            import statues  # needs this module itself
+            for color in c[8:].split(","):
+                statues.press(name, d, color)
     return d
 
 
@@ -123,6 +127,8 @@ def trainer(name):
 @functools.lru_cache(None)
 def item_token(token):
     """Some items have two names in the source (ITEM_X_DEFEND is ITEM_X_DEFENSE)."""
+    if token.startswith(("ITEM_TM_", "ITEM_HM_")):
+        return token
     m = re.search(r"\b%s\s*(?:=\s*)?(ITEM_\w+)" % token, text("include/constants/items.h"))
     return m.group(1) if m else token
 
@@ -263,6 +269,8 @@ def map_image(name, time="day", extra=()):
             print("no picture for", gfx, "on", name)
             continue
         img.alpha_composite(pic, (max(0, x * 16 + 8 - pic.width // 2), max(0, y * 16 + 16 - pic.height)))
+    import gates  # needs this module itself
+    gates.draw(img, name)
     return img.convert("RGB")
 
 

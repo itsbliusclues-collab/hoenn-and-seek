@@ -1,0 +1,146 @@
+title The Hoenn League
+places The open sea to Littleroot Town
+region Hoenn
+cap 84
+badges 0
+face champion_wallace
+hero evergrande EverGrandeCity 18,51 10
+intro All eight HOENN BADGES are yours, and so are DIVE and WATERFALL. Clean up the sea first: there's an EARTHQUAKE at the bottom of it. Then climb VICTORY ROAD, where WALLACE waits at the top.
+challenge Two trades and one very loud WAILORD are left out here. After the LEAGUE, a pair of friends bring you two EGGS.
+
+== The Abandoned Ship
+shot ship AbandonedShip_Deck 13,11 12 | The ABANDONED SHIP on ROUTE 108. Half of it is under water.
+- MATT at SLATEPORT's harbor asks for a SCANNER. It's in the flooded part of this ship. Talk to him first, or it won't be there.
+map Route108 Route107 > AbandonedShip_Deck
+map AbandonedShip_Deck Route108 > 13,9
+map AbandonedShip_Corridors_1F 9,11 > 16,2
+map AbandonedShip_Corridors_B1F 8,2 > 8,7
+map AbandonedShip_Rooms_B1F 13,1 > 12,5 ; called Where to dive
+do 12,5 Dive here | Then swim down through the opening, along the hall, and come up at the far end.
+map AbandonedShip_HiddenFloorCorridors 1,9 > 6,3 ; also 6,3 > 6,8
+do 6,3 1. This door is open | ROOM 2's key is hidden on the floor inside.
+do 6,8 2. Unlock ROOM 2 | The SCANNER is in here.
+do 9,8 3. For the rest: this door is open too | ROOM 1's key is hidden at the far right.
+do 3,8 4. Unlock ROOM 1 | RAIN DANCE, and ROOM 4's key.
+do 3,3 5. Unlock ROOM 4 | ROOM 6's key.
+do 9,3 6. Unlock ROOM 6 | A LUXURY BALL.
+map AbandonedShip_HiddenFloorRooms ; rooms ROOM 1, ROOM 2, ROOM 3, ROOM 4, ROOM 5, ROOM 6
+
+== Team Aqua's hideout
+- Surf into the cave in LILYCOVE's cove, and take the SCANNER to ARCHIE. He's right by the stairs on B1F.
+- The four balls at the end of the warp pads are two items and two ELECTRODES. The left column is safe, and the top one is a MASTER BALL.
+map LilycoveCity LilycoveCity_PokemonCenter_1F > AquaHideout_1F ; crop 36,0,44,24 ; label Lilycove City, the cove
+map AquaHideout_1F LilycoveCity > AquaHideout_B1F
+map AquaHideout_B1F AquaHideout_1F > 30,4 ; label Archie
+map AquaHideout_B1F AquaHideout_1F > 15,11 ; label The way to the Master Ball
+boss TRAINER_ARCHIE | Archie | Aqua Hideout
+  text He battles you to say thanks. ELECTRIC and GRASS do most of the work.
+
+== The Seafloor Cavern
+shot seafloor SeafloorCavern_Room9 13,8 12 | KYOGRE's old cavern. It's quiet now, and the TM is still here.
+- TM26 EARTHQUAKE is at the end. Dive on ROUTE 128 at the spot on the map: the cavern's door is right there on the seabed.
+- Bring STRENGTH and ROCK SMASH. In the water rooms the current carries you, so follow the red line and don't fight it.
+map Route128 Route127 > 38,27 ; crop 20,0,46,40 ; called Where to dive
+do 38,27 Dive here
+map SeafloorCavern_Entrance 10,17 > 10,1
+map SeafloorCavern_Room1 5,18 > 6,2
+map SeafloorCavern_Room2 10,7 > 11,1
+map SeafloorCavern_Room7 3,23 > 5,1
+map SeafloorCavern_Room3 9,13 > 8,1
+map SeafloorCavern_Room8 5,12 > 5,2
+map SeafloorCavern_Room9 5,4 > 14,6
+
+== Pacifidlog Town
+- Three more sea routes east and south of EVER GRANDE. The town floats on a reef.
+map Route129 Route128 > Route130
+map Route130 Route129 > Route131
+map Route131 Route130 > PacifidlogTown ; also Route130 > 17,39
+pin 17,38 WAILORD | Asleep in the gap. OFFICER JENNY's case in PACIFIDLOG is about its snoring.
+map PacifidlogTown Route131 > PacifidlogTown_House3 ; also PacifidlogTown_House3 > Route132
+catch HORSEA | Trade a Bagon in Pacifidlog Town
+quest JENNY_SNORING
+quest WAILORD_STRAIT
+quest CORSOLA_REEF
+
+== The currents to Slateport
+- West of PACIFIDLOG the sea only goes one way. Pick your line at the start, because you can't swim back.
+map Route132 PacifidlogTown > Route133
+map Route133 Route132 > Route134
+map Route134 Route133 > SlateportCity
+
+== Ever Grande City
+- East from ROUTE 128 and up the waterfall. Heal here: VICTORY ROAD is the last long walk.
+map Route128 Route127 > EverGrandeCity
+map EverGrandeCity Route128 > VictoryRoad_1F ; crop 0,30,36,40
+quest E4_OPEN_HOUSE
+
+== Victory Road
+- B1F and B2F are dark, so bring FLASH. You also need STRENGTH, ROCK SMASH, SURF and WATERFALL. The maps are in the order you walk them.
+map VictoryRoad_1F 15,39 > 9,14 ; label Victory Road 1F, the way in
+map VictoryRoad_B1F 8,3 > 30,25 ; label Victory Road B1F, first visit
+map VictoryRoad_B2F 30,25 > 19,12 ; label Victory Road B2F
+map VictoryRoad_B1F 17,16 > 20,21 ; label Victory Road B1F, second visit
+map VictoryRoad_1F 21,32 > 39,5 ; label Victory Road 1F, the way out
+pin 31,9 Wally | The last battle before the LEAGUE.
+boss TRAINER_WALLY_VR_2 | Wally | Victory Road
+  text The shy boy from PETALBURG has come a long way. GARDEVOIR leads his heart and his team: use STEEL, POISON or GHOST on it.
+  text MAGNETON takes four times the damage from GROUND, and ALTARIA four times from ICE.
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICE and GROUND, for both
+
+== The Hoenn League
+shot hoennleague EverGrandeCity 18,8 10 | The door only opens for all eight HOENN BADGES.
+- Four battles, then the CHAMPION, with no way out in between. Buy FULL RESTORES and REVIVES at the counter, and save. Everyone at level 84 is the goal.
+map EverGrandeCity 18,28 > EverGrandeCity_PokemonLeague_1F ; crop 0,0,36,32
+boss TRAINER_SIDNEY | Sidney | Elite Four 1
+  text DARK types, and every one of them is weak to FIGHTING. BUG does four times the damage to SHIFTRY and CACTURNE.
+  use MACHAMP | Machoke, trade or level up | DYNAMIC PUNCH at Lv 57
+  fight SIDNEY
+  type dark
+boss TRAINER_PHOEBE | Phoebe | Elite Four 2
+  text GHOSTS. DARK moves win this without being hit back hard, but not against SABLEYE and SPIRITOMB: those two only fear FAIRY.
+  text NORMAL and FIGHTING moves go straight through all six.
+  use HOUNDOOM | Houndour at Lv 24 | CRUNCH, and FIRE for FROSLASS
+  use TOGEKISS | Togetic, use Shiny Stone | MOONBLAST at Lv 50
+  fight PHOEBE
+  type ghost
+boss TRAINER_GLACIA | Glacia | Elite Four 3
+  text ICE. FIRE, FIGHTING and ROCK do double damage to nearly all of them. ABOMASNOW takes four times from FIRE, and WEAVILE four times from FIGHTING.
+  text WALREIN and MAMOSWINE are the exceptions. Use ELECTRIC or GRASS on WALREIN, and WATER, GRASS or FIGHTING on MAMOSWINE.
+  use ARCANINE | Growlithe, use Fire Stone | FLARE BLITZ at Lv 55
+  use MACHAMP | Machoke, trade or level up | CROSS CHOP at Lv 47
+  fight GLACIA
+  type ice
+boss TRAINER_DRAKE | Drake | Elite Four 4
+  text Six DRAGONS. ICE does four times the damage to ALTARIA, FLYGON, GARCHOMP, DRAGONITE and SALAMENCE. That's five of the six.
+  text KINGDRA doesn't mind ICE. DRAGON or FAIRY moves are all that hurts it more.
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICE moves, and BLIZZARD at Lv 52
+  use WEAVILE | Sneasel at night with a Razor Claw | Faster than nearly everything here
+  use TOGEKISS | Togetic, use Shiny Stone | Immune to DRAGON moves
+  fight DRAKE
+  type dragon
+boss TRAINER_WALLACE | Wallace | Champion of Hoenn
+  text WATER at its very best. ELECTRIC does four times the damage to GYARADOS and double to WAILORD, TENTACRUEL and MILOTIC.
+  text WHISCASH shuts ELECTRIC out, but GRASS does four times the damage to it. LUDICOLO falls to FLYING, POISON or BUG.
+  tip Save something healthy for MILOTIC. It comes last and takes a lot of hitting.
+  use AMPHAROS | Flaaffy at Lv 30 | THUNDER at Lv 62
+  use VENUSAUR | From Bulbasaur's garden | WHISCASH, and it has POISON for LUDICOLO
+  use EXEGGUTOR | Exeggcute, use Leaf Stone | LEAF STORM at Lv 46
+  fight WALLACE
+  type water
+quest VISITOR_ZOEY
+
+== Home to Littleroot
+shot bm LittlerootTown 10,12 10 | LITTLEROOT TOWN, where BRENDAN and MAY wait for you.
+- MAY calls after the HALL OF FAME: they're home. BRENDAN and MAY battle you together outside, three POKéMON each.
+- When you win, each of them gives you an EGG. Keep two spots free in your party.
+map LittlerootTown Route101 > 9,12
+catch TREECKO | Egg from Brendan and May
+catch TORCHIC | Egg from May and Brendan
+boss TRAINER_BRENDAN_LILYCOVE_MUDKIP,TRAINER_MAY_LILYCOVE_MUDKIP | Brendan and May | Littleroot Town
+  both yes
+  text The hardest battle of the story. There's no level cap after WALLACE, so train past 84 before you take it.
+  text ROCK or GROUND works on MANECTRIC and BLAZIKEN. Those two do the most damage, so they go first.
+  tip It's a double battle, and EARTHQUAKE hits everyone but the user. Pair it with a FLYING type.
+  use GARCHOMP | Gabite at Lv 48 | EARTHQUAKE from the SEAFLOOR CAVERN
+  use LAPRAS | Union Cave on Fridays | ICE for SCEPTILE, WATER for BLAZIKEN
+  fight BRENDAN + MAY

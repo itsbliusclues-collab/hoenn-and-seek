@@ -1,0 +1,262 @@
+title A new shore
+places Slateport City to Lavaridge Town
+region Hoenn
+cap 73
+badges 4
+hero slateport SlateportCity 12,44 10
+intro A whole new region, eight new GYMS, and a professor who has been waiting to meet you. The TRAINERS here are as strong as you are, but the wild POKéMON are around level 40, so a new friend catches up fast.
+challenge This is the big one. Nearly every patch of grass in HOENN has something you've never seen, and it starts at the harbor.
+
+== Slateport City
+- PROF. OAK gives you the TIDAL TICKET once you have all 16 BADGES. Show it to the sailor at VERMILION's port and pick SLATEPORT CITY.
+- One of PROF. BIRCH's aides meets you at the harbor. He sends you to LITTLEROOT TOWN.
+- The market in the south sells vitamins, dolls and decorations. Come back with money.
+map SlateportCity 28,13 > Route110 ; also 28,13 > SlateportCity_PokemonCenter_1F
+pin 5,20 Name Rater | He can change any nickname you gave.
+pin 11,37 Berry Powder clerk | Gives you the POWDER JAR.
+quest NAME_MIXUP
+quest FESTIVAL_FISH
+quest MARKET_SKITTY
+
+== Route 110
+- North out of SLATEPORT, then west along the water to ROUTE 103. Keep the rest of ROUTE 110 for later.
+map Route110 SlateportCity > Route103 ; crop 0,54,40,46
+
+== Route 103 and Oldale Town
+- Surf west across ROUTE 103. OLDALE is just south of it.
+map Route103 Route110 > OldaleTown
+map OldaleTown Route103 > Route101
+quest TWINS_RACE
+quest JENNY_ZIGZAGOON
+
+== Littleroot Town
+- PROF. BIRCH is in his lab, for once. He has one POKéMON left for you.
+- BRENDAN and MAY live here, but they're away in KANTO. They come home once you're HOENN's CHAMPION.
+map Route101 OldaleTown > LittlerootTown
+map LittlerootTown Route101 > LittlerootTown_ProfessorBirchsLab
+catch MUDKIP | A gift from Prof. Birch, Lv 5
+spot MUDKIP | SWAMPERT is WATER and GROUND, so GRASS is its only weakness. It's worth raising for the HOENN GYMS: it beats three of the first four.
+quest BIRCH_PAGES
+quest MAYS_RECIPE
+
+== Route 102
+- In the mornings, walk past the trees at the PETALBURG end slowly. Never run.
+map Route102 OldaleTown > PetalburgCity
+catch RALTS | Route 102, three quiet mornings
+quest MUDKIP_POND
+quest RALTS_GUARD
+
+== Petalburg City
+- NORMAN has the GYM here, but he only battles people with four HOENN BADGES. Remember the way.
+map PetalburgCity Route102 > Route104
+quest BREEDER_RANDALL
+
+== Petalburg Woods
+shot slaking PetalburgWoods 26,9 11 | Asleep in the gap. Come back at noon, and it gets up.
+- ROUTE 104 is cut in two by the woods. Go in at the south, come out in the north.
+map Route104 PetalburgCity > 11,38 ; crop 0,36,40,44 ; label Route 104, south
+map PetalburgWoods 16,38 > 14,5
+catch SLAKING | Petalburg Woods, only at noon
+quest SLAKING_NOON
+quest LOST_RESEARCHER
+quest SHROOMISH_RING
+map Route104 11,30 > RustboroCity ; crop 0,0,40,36 ; label Route 104, north
+pin 5,18 Pretty Petal Flower Shop | Berries and plants for your secret base.
+quest MASQUERAIN
+
+== Rustboro City
+- DEVON's scientists on 2F bring fossils back to life, like the ones from the MIRAGE TOWER.
+- Three people in town want to trade POKéMON. Two of them have ones you can't easily find.
+map RustboroCity Route104 > RustboroCity_Gym ; also RustboroCity_Gym > Route116
+pin 11,16 Devon Corporation | Fossils on 2F. MR. STONE on 3F gives you a LUCKY EGG.
+pin 33,20 A trade | His SEEDOT for your RALTS.
+pin 26,47 A trade | A CORPHISH for your LOTAD.
+catch SEEDOT | Trade a Ralts in Rustboro
+catch CORPHISH | Trade a Lotad in Rustboro
+quest ROXANNE_CLASS
+
+== Rustboro City Gym
+- Straight up the middle. Two of the trainers can be walked around.
+map RustboroCity_Gym RustboroCity > 5,3
+boss TRAINER_ROXANNE_1 | Roxanne | Rustboro City Gym
+  ace 68
+  text All ROCK, but no two are alike: four of the six are something else as well, from old sea creatures to PROBOPASS.
+  text GRASS does four times the damage to GOLEM, KABUTOPS, OMASTAR and RELICANTH. PROBOPASS falls to FIGHTING or GROUND the same way.
+  tip KABUTOPS, OMASTAR and RELICANTH are WATER types too. A FIRE or GROUND lead has a bad day here.
+  use VENUSAUR | From Bulbasaur's garden | GRASS wins this alone
+  use SWAMPERT | Raise Birch's Mudkip | WATER and GROUND together
+  use MACHAMP | Machoke, trade or level up | CROSS CHOP for PROBOPASS
+  badge 17 Stone Badge | 71
+  prize ITEM_TM_ROCK_TOMB | Hits, and slows them down
+  prize ITEM_RARE_CANDY | Three of them, from every Hoenn leader
+  fight ROXANNE
+  type rock
+quest LEADER_ROXANNE
+
+== Route 116 and Rusturf Tunnel
+- A side trip east of RUSTBORO, for new faces. ROCK SMASH opens the tunnel to VERDANTURF for good.
+map Route116 RustboroCity > RusturfTunnel
+map RusturfTunnel 4,10 > 29,16
+quest DEVON_COURIER
+quest WANDA_RING
+
+== Route 115
+- The beach north of RUSTBORO. Someone very loud trains at the far end.
+map Route115 RustboroCity > MeteorFalls_1F_1R
+quest FRIEND_BROCK
+
+== Dewford Town
+- Fly back to PETALBURG and surf south from ROUTE 104.
+map Route105 Route104 > Route106
+map Route106 Route105 > GraniteCave_1F ; then GraniteCave_1F > DewfordTown
+map DewfordTown Route106 > DewfordTown_Gym
+quest TRENDY_PHRASE
+quest JENNY_SANDCASTLES
+quest CAVE_TOUR
+
+== Granite Cave
+- The lower floors are dark, so use FLASH. STEVEN's old room is behind them all.
+map GraniteCave_1F 37,11 > 17,11 ; then 35,3 > 5,10
+map GraniteCave_B1F 4,21 > 28,21 ; then 29,13 > 25,13 ; also 4,21 > 29,2
+map GraniteCave_B2F 28,21 > 29,13 ; also 29,2 > 29,5
+
+== Dewford Town Gym
+- It's pitch black. Every trainer you beat brings more light. This is the way through.
+map DewfordTown_Gym DewfordTown > 3,4
+boss TRAINER_BRAWLY_1 | Brawly | Dewford Town Gym
+  ace 69
+  text Six fighters, and one answer: FLYING does double damage to every single one, and BRELOOM takes four times.
+  text PSYCHIC works as well, except on MEDICHAM. FAIRY hits all six and barely feels their punches.
+  tip Don't lead with a NORMAL or DARK type. You'd hand him the first knockout.
+  use CROBAT | Golbat with high friendship | Fast, and it resists FIGHTING
+  use TOGEKISS | Togetic, use Shiny Stone | FLYING and FAIRY in one
+  use ALAKAZAM | Kadabra, trade or level up | PSYCHIC for five of the six
+  badge 18 Knuckle Badge | 72
+  prize ITEM_TM_BULK_UP | ATTACK and DEFENSE up, together
+  fight BRAWLY
+  type fighting
+quest LEADER_BRAWLY
+
+== Back to Slateport by sea
+- East over ROUTES 107 and 108, past the ABANDONED SHIP. You'll come back for its flooded floor once you can DIVE.
+map Route107 DewfordTown > Route108
+map Route108 Route107 > Route109 ; also 28,10 > AbandonedShip_Deck
+map Route109 Route108 > SlateportCity
+pin 25,18 Soft Sand | A girl on the beach gives you some.
+quest SURF_SCHOOL
+quest SEASHORE_DRINK
+
+== Route 110, north
+- The CYCLING ROAD runs over your head. Walk the grass below it to MAUVILLE.
+map Route110 SlateportCity > MauvilleCity
+quest RYDEL_RECORD
+
+== Mauville City
+- WATTSON won't battle yet. NEW MAUVILLE's generator is running wild, and he gives you the BASEMENT KEY to turn it off.
+map MauvilleCity Route110 > MauvilleCity_Gym ; also MauvilleCity_PokemonCenter_1F > MauvilleCity_BikeShop
+quest BARD_SONG
+quest JENNY_SHOPLIFTER
+quest LIGHTS_OUT
+quest VISITOR_FLINT
+
+== New Mauville
+- The door is under the CYCLING ROAD. Surf from the shore just south of MAUVILLE.
+- Blue buttons open blue gates and close the green ones. Green buttons do the opposite. Five steps, in this order.
+- The three POKé BALLS on the buttons are VOLTORB. Save before you touch them, or don't.
+map Route110 MauvilleCity > NewMauville_Entrance ; crop 0,0,40,38 ; label The way to New Mauville
+map NewMauville_Inside 32,34 > 30,38 ; label New Mauville, first button
+do 30,38 1. Step on the blue button | The gate to the west opens.
+map NewMauville_Inside 30,38 > 18,36 ; set NewMauville_Inside_EventScript_SetBarrierStateBlueButton ; label New Mauville, second button
+do 18,36 2. Step on the green button | The gate in the east opens. Walk all the way around.
+map NewMauville_Inside 18,36 > 16,22 ; set NewMauville_Inside_EventScript_SetBarrierStateGreenButton ; label New Mauville, third button
+do 16,22 3. Step on the blue button
+map NewMauville_Inside 16,22 > 17,10 ; set NewMauville_Inside_EventScript_SetBarrierStateBlueButton ; label New Mauville, fourth button
+do 17,10 4. Step on the green button
+map NewMauville_Inside 17,10 > 33,6 ; set NewMauville_Inside_EventScript_SetBarrierStateGreenButton ; label New Mauville, the generator
+do 33,6 5. Step on the red button | The generator stops. Use the ESCAPE ROPE from the way here, and go see WATTSON.
+quest NEW_MAUVILLE_WIRING
+quest VISITOR_VOLKNER
+
+== Mauville City Gym
+- One floor switch is all it takes. It's in the southwest corner, and it turns off the beams on the way to WATTSON.
+map MauvilleCity_Gym MauvilleCity > 0,15 ; then 0,15 > 5,3 ; set MauvilleCity_Gym_EventScript_SetAltBarriers
+do 0,15 Step on this switch | Leave the others alone. Each one flips every beam in the room.
+boss TRAINER_WATTSON_1 | Wattson | Mauville City Gym
+  ace 71
+  text ELECTRIC from start to finish, so GROUND wins it. MAGNEZONE takes four times the damage.
+  text LANTURN is a WATER type too, and the one that can hurt a GROUND type. GRASS deals with it.
+  tip ELECTRODE goes first and its FOCUS SASH lets it live through one hit. Don't waste your best move on it.
+  use SWAMPERT | Raise Birch's Mudkip | Takes nothing from ELECTRIC moves
+  use DONPHAN | Safari Zone or Victory Road | EARTHQUAKE at Lv 43
+  use MAMOSWINE | Piloswine with ANCIENT POWER | EARTHQUAKE at Lv 46
+  badge 19 Dynamo Badge | 73
+  prize ITEM_TM_SHOCK_WAVE | Never misses
+  prize ITEM_TM_THUNDERBOLT | Talk to him again for this one
+  fight WATTSON
+  type electric
+quest LEADER_WATTSON
+
+== Route 117 and Verdanturf Town
+- Another side trip. The DAY CARE here holds two more POKéMON, and on ROUTE 117 the grass changes completely at night.
+map Route117 MauvilleCity > VerdanturfTown
+map VerdanturfTown Route117 > RusturfTunnel
+quest VOLBEAT_SHOW
+
+== Route 111 and the Fiery Path
+- Go north past the WINSTRATE house and break the rocks. The desert is off limits until you have GO-GOGGLES.
+- Three POKéMON in a row live in the WINSTRATE house. No, four. It's a family.
+map Route111 MauvilleCity > Route112 ; crop 0,80,40,60
+map Route112 Route111 > FieryPath ; also Route111 > Route112_CableCarStation
+map FieryPath 26,36 > 26,4 ; also 26,36 > 8,3 > 7,32
+nowild Route 111
+quest WINSTRATE_LETTER
+quest MAGMA_TORKOAL
+
+== Mt. Chimney
+shot chimney MtChimney 14,17 14 | TEAM MAGMA's camp on the summit. They study the volcano now.
+- Take the cable car up. LAVARIDGE is on the other side, down JAGGED PASS. On a rainy day the cable car doesn't run.
+map MtChimney 17,36 > JaggedPass ; also 17,36 > 10,9
+map JaggedPass MtChimney > Route112
+map Route112 JaggedPass > LavaridgeTown ; crop 0,38,28,20 ; label Route 112, west
+quest CABLE_CAR
+quest LAVA_COOKIES
+quest SPOINK_PEARL
+
+== Lavaridge Town
+shot lavaridge LavaridgeTown 7,11 10 | LAVARIDGE's hot springs. The old woman with the EGG is always close by.
+- The old woman by the hot springs has an EGG for you. Come back another day and she may have a second one.
+map LavaridgeTown Route112 > LavaridgeTown_Gym_1F
+pin 4,7 The egg | A WYNAUT hatches from it.
+catch WYNAUT | Egg from Lavaridge's hot springs
+catch HAPPINY | The second egg, a day later
+quest SECOND_EGG
+
+== Lavaridge Town Gym
+- Holes in the floor drop you to B1F, and geysers shoot you back up. Follow the numbers from floor to floor: odd ones are holes on 1F, even ones are geysers on B1F. Any other hole only costs you time.
+- Trainers are buried in the ash. If the ground moves, there's one underneath.
+map LavaridgeTown_Gym_1F 13,17 > 8,9 ; then 1,14 > 0,10 ; then 0,6 > 2,3 ; then 7,2 > 10,6 ; then 12,12 > 12,9
+do 8,9 1. Drop down the hole
+do 0,10 3. Drop down the hole
+do 2,3 5. Drop down the hole
+do 10,6 7. Drop down the hole
+do 12,12 9. Out of the last geyser | FLANNERY is right in front of you.
+map LavaridgeTown_Gym_B1F 8,9 > 1,14 ; then 0,10 > 0,6 ; then 2,3 > 7,2 ; then 10,6 > 12,12
+do 1,14 2. Ride the geyser up
+do 0,6 4. Ride the geyser up
+do 7,2 6. Ride the geyser up
+do 12,12 8. Ride the geyser up
+boss TRAINER_FLANNERY_1 | Flannery | Lavaridge Town Gym
+  ace 72
+  text WATER, ROCK and GROUND all do double damage to every one of the six. MAGCARGO and CAMERUPT take four times from WATER.
+  text HOUNDOOM is DARK too, so FIGHTING works. Keep your PSYCHIC and GHOST types away from it.
+  tip SWAMPERT again: WATER and GROUND moves, and nothing here likes either.
+  use SWAMPERT | Raise Birch's Mudkip | SURF and EARTHQUAKE
+  use LAPRAS | Union Cave on Fridays | HYDRO PUMP at Lv 47
+  use TYRANITAR | Pupitar at Lv 55 | STONE EDGE, and it eats HOUNDOOM's bites
+  badge 20 Heat Badge | 74
+  prize ITEM_TM_OVERHEAT | One huge hit, then a weaker one
+  prize ITEM_GO_GOGGLES | Now the desert is open
+  fight FLANNERY
+  type fire
+quest FLANNERY_GRANDPA
+quest LEADER_FLANNERY

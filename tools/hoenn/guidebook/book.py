@@ -28,10 +28,11 @@ A .guide file, one thing a line ("|" separates parts, "#" starts a comment):
         called What to do                   the answer box's own title, if "Puzzle answer" doesn't fit
     pin x,y Name | note                     a numbered place on the map above
     do x,y Name | note                      a puzzle's next step: what to press or talk to, in order
+                                            ("do x,y 4. Name" sets the number, to count on over several maps)
     stones KABUTO,HO_OH                     RUINS OF ALPH picture puzzles: how each starts and how it ends
     npc OBJ_EVENT_GFX_X x,y DOWN            someone the map's own data leaves out
     wild Route 32                           a wild table, for a stop without that map
-    nowild                                  leave the stop's wild tables out
+    nowild [Route 111]                      leave the stop's wild tables out (or just that one)
     catch SPECIES | how                     a gift, trade, egg or one-time Pokémon
     have Old Rod                            a rod, HM, evolution stone, Day Care or friendship
     spot SPECIES | why                      a card about one Pokémon
@@ -72,7 +73,7 @@ def caps(text):
         nice = re.sub(r"(?<= )(Of|The|And)(?= )", lambda k: k.group(0).lower(), "".join(words))
         return nice if nice in plain or nice in keep else f"<b>{nice}</b>"
     text = esc(text.replace("FARFETCH'D", "FARFETCHD").replace("KING'S ROCK", "KINGS ROCK"), quote=False).replace("'", "’")
-    return re.sub(r"(?:PROF|EXP|MR|LT|MT|VS|S\.S)\. (?:[A-Zé]{2,}|[A-Z]\w*)(?: [A-Zé]{2,})?|\b[A-Zé]*[A-Z]{2,}[A-Zé]*(?:[ -][A-Zé]*[A-Z]{2,}[A-Zé]*)*(?: \d+\b)?", one, text).replace("Farfetchd", "Farfetch’d").replace("Kings Rock", "King’s Rock")
+    return re.sub(r"(?:PROF|EXP|MR|LT|MT|VS|S\.S)\. (?:[A-Zé]{2,}|[A-Z]\w*)(?: [A-Zé]{2,})?|\b[A-Zé]*[A-Z]{2,}[A-Zé]*(?:[ -][A-Zé]*[A-Z]{2,}[A-Zé]*)*(?: \d+\b)?", one, text).replace("Farfetchd", "Farfetch’d").replace("Kings Rock", "King’s Rock").replace("</b>’S ", "</b>’s ")
 
 
 def slug(s):
@@ -153,6 +154,8 @@ class Pictures:
 
     def badge(self, i, k=1):
         def make():
+            if i > 16:  # HOENN's own row
+                return art.paletted("graphics/trainer_card/badges.png").crop(((i - 17) * 16, 0, (i - 16) * 16, 16))
             im = art.paletted("graphics/trainer_card/hns/combined_badges.png").crop(((i - 1) % 8 * 16, (i - 1) // 8 * 16, (i - 1) % 8 * 16 + 16, (i - 1) // 8 * 16 + 16))
             return im.crop(im.getbbox())
         return self.sprite(f"badge {i}", make, "", k)
@@ -203,7 +206,7 @@ SERVICE = [("PokemonCenter", "PC"), ("PokeCenter", "PC"), ("Mart", "Mart"), ("De
 
 def exit_label(here, other):
     """What to write on the way to another map, or None for an ordinary house."""
-    if other == here.split("+")[0]:
+    if other == here.split("+")[0] or "_Gym" in here and "_Gym" in other or other.startswith("TerraCave"):
         return None
     j = art.map_json(other)
     name = G.location(other)
@@ -218,12 +221,12 @@ def exit_label(here, other):
         if floor:
             return floor.group(1)
         name = name[len(G.location(here.split("_")[0])):].strip() or name
-    return re.sub(r"^Hoenn ", "", place_name(name))
+    return re.sub(r"^Hoenn | Deck$", "", place_name(name))
 
 
 def place_name(loc):
     """A location the way the book writes it."""
-    for a, c in (("Mahoganytown", "Mahogany Town"), (" Normal", ""), ("Victory Road Kanto", "Victory Road"), ("Hoenn ", ""), ("Enterance", "Entrance"), ("Fuchsia City Safari", "Safari")):
+    for a, c in (("Mahoganytown", "Mahogany Town"), (" Normal", ""), ("Victory Road Kanto", "Victory Road"), ("Hoenn ", ""), (" Low Tide", ""), ("Enterance", "Entrance"), ("Fuchsia City Safari", "Safari")):
         loc = loc.replace(a, c)
     return loc
 
@@ -295,7 +298,7 @@ def parse_map(spec):
             m["crop"] = tuple(int(x) for x in v.split(","))
         elif w == "push":
             m["push"].append(tuple(tuple(int(x) for x in p.split(",")) for p in v.split(">")))
-        elif w in ("rock", "set", "gone"):
+        elif w in ("rock", "set", "gone", "pressed"):
             m["map"] += f"+{w}:{v.replace(' ', '')}"
         elif w == "called":
             m["called"] = v
@@ -454,6 +457,7 @@ class Book:
                     pins += f'<b class="pin rock" style="{at(*pts[0], 12)}">{i2}</b>'
                     answer += f'<li><b class="pin rock">{i2}</b><div><strong>Push the boulder {", ".join(f"{w} {n}" for w, n in ways)}</strong></div></li>'
             for i2, d in enumerate(m["do"], 1):
+                i2 = d["n"] or i2
                 if inside(d["x"], d["y"], box):
                     pins += f'<b class="pin do" style="{at(d["x"], d["y"], 12)}">{i2}</b>'
                     answer += f'<li><b class="pin do">{i2}</b><div><strong>{caps(d["name"])}</strong>' + (f'<small>{caps(d["note"])}</small>' if d["note"] else "") + "</div></li>"
@@ -680,7 +684,7 @@ class Book:
         if gym:
             left, nxt = bits(b["badge"][0], 2)
             n, bname = left.split(" ", 1)
-            badge = f'<div class="prize">{self.pic.badge(int(n), 3) if int(n) <= 16 else ""}<div><h4>{esc(bname)}</h4>' + (f"<p>Level cap goes up to {nxt}</p>" if nxt else "") + "</div></div>"
+            badge = f'<div class="prize">{self.pic.badge(int(n), 3) if int(n) <= 24 else ""}<div><h4>{esc(bname)}</h4>' + (f"<p>Level cap goes up to {nxt}</p>" if nxt else "") + "</div></div>"
         prize = badge + (f'<ul class="allies">{prizes}</ul>' if prizes else "")
         test = ""
         if "fight" in b:
@@ -717,14 +721,15 @@ class Book:
         steps = shots = bosses = extras = maps = quests = spots = back = ""
         new, line, count, num, places, trainers, panels = [], "", 0, 1, [], [], []
         items, i = s["items"], 0
-        nowild = any(k == "nowild" for k, _ in items)
+        nowild = [v for k, v in items if k == "nowild"]
         for k, v in items:
             if k == "map":
                 panels.append(parse_map(v))
             elif k in ("pin", "do"):
                 m = re.match(r"(-?\d+),(-?\d+) (.*)", v)
                 name, note = bits(m.group(3), 2)
-                panels[-1][k + "s" if k == "pin" else k].append(dict(x=int(m.group(1)), y=int(m.group(2)), name=name, note=note))
+                own = re.match(r"(\d+)\. ", name)
+                panels[-1][k + "s" if k == "pin" else k].append(dict(x=int(m.group(1)), y=int(m.group(2)), n=own and int(own.group(1)), name=name[own.end():] if own else name, note=note))
             elif k == "npc":
                 gfx, xy, *face = v.split()
                 panels[-1]["npcs"].append((gfx, *map(int, xy.split(",")), face[0] if face else "DOWN"))
@@ -760,7 +765,7 @@ class Book:
             count += 1
         for h in have:  # a "have" under the maps is something you get at the end of the stop
             self.have.add(h)
-        tables, new = ("", []) if nowild else self.tables(dict.fromkeys(places), ch, s)
+        tables, new = ("", []) if "" in nowild else self.tables(dict.fromkeys(p for p in places if p not in nowild), ch, s)
         for k, v in items:
             if k == "catch":
                 sp, text = bits(v, 2)

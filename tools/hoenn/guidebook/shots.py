@@ -49,7 +49,7 @@ def wanted():
     """{name: (map, x, y, hour, extras)} from every chapter, in order."""
     out, folder = {}, os.path.join(HERE, "chapters")
     for f in sorted(os.listdir(folder)):
-        lead = "155" if f < "05" else "156" if f < "08" else "157"
+        lead = "155" if f < "05" else "156" if f < "08" else "157" if f < "13" else "260"
         for m in re.finditer(r"^(?:shot|hero) ([^|\n]+)", open(os.path.join(folder, f), encoding="utf-8").read(), re.M):
             p = m.group(1).split()
             if len(p) >= 4:
