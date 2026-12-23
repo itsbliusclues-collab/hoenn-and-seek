@@ -10,8 +10,8 @@
 #define PARTNER_SILVER_FERALIGATR_HNS 5
 #define PARTNER_DUMMY 6
 #define PARTNER_EEVEE_BROTHER 7 // Hoenn & Seek 2.3 K17: the youngest EEVEE brother (src/hoenn_stories.c scales him)
-#define PARTNER_ROBIN_BOY 8  // Hoenn & Seek 2.3 K11: ROBIN as a boy (a girl player), training on ROUTE 22
-#define PARTNER_ROBIN_GIRL 9 // ROBIN as a girl (a boy player)
+#define PARTNER_ROBIN_BOY 8  // Hoenn & Seek 2.3 K11: ROBIN training on ROUTE 22, for a girl player (NIDORINO)
+#define PARTNER_ROBIN_GIRL 9 // ROBIN for a boy player (NIDORINA); one look since Dec 22
 #define PARTNER_BRENDAN_KANTO 10 // Hoenn & Seek 2.3 K30: BRENDAN at SAFFRON's DOJO (src/hoenn_stories.c scales him)
 #define PARTNER_MAY_KANTO 11     // MAY at the CERULEAN CAPE
 #define PARTNER_GREEN 12         // GREEN on ROUTE 25's cape (plan part 6)

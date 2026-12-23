@@ -309,7 +309,7 @@ static inline const enum TrainerPicID GetTrainerPicFromId(u16 trainerId)
     return GetTrainerStructFromId(trainerId)->trainerPic;
 }
 
-static inline const u8 GetTrainerBackPicFromId(u16 trainerId)
+static inline const enum TrainerPicID GetTrainerBackPicFromId(u16 trainerId)
 {
     return GetTrainerStructFromId(trainerId)->trainerBackPic;
 }

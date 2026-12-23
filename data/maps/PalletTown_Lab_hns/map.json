@@ -95,7 +95,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_ROBIN_LAB",
-      "graphics_id": "OBJ_EVENT_GFX_VAR_D",
+      "graphics_id": "OBJ_EVENT_GFX_ROBIN",
       "x": 11,
       "y": 17,
       "elevation": 3,

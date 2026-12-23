@@ -41,7 +41,7 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_GORDON",
       "x": 6,
       "y": 2,
       "elevation": 0,
@@ -67,7 +67,7 @@
       "flag": "FLAG_HOENN_HIDE_GORDON_HOME"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_LASS_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_NELL",
       "x": 9,
       "y": 5,
       "elevation": 0,

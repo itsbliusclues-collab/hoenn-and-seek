@@ -370,7 +370,7 @@ void GetTrainerTowerOpponentName(u8 *dest)
     StringCopyN(dest, sTrainerTowerOpponent->name, 11);
 }
 
-u8 GetTrainerTowerTrainerFrontSpriteId(void)
+u16 GetTrainerTowerTrainerFrontSpriteId(void)
 {
     return gFacilityClassToPicIndex[sTrainerTowerOpponent->facilityClass];
 }

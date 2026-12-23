@@ -3287,7 +3287,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_LEROY ===
 Name: DAMIAN
 Class: Cooltrainer
-Pic: Cooltrainer M
+Pic: Damian
 Gender: Male
 Music: Cool
 Items: Full Restore / Full Restore
@@ -6870,7 +6870,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BROOKE_3 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Sage
 Items: Full Restore
@@ -6921,7 +6921,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BROOKE_4 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Sage
 Items: Full Restore
@@ -6982,7 +6982,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CALVIN_2 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Sage
 Double Battle: No
@@ -7053,7 +7053,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CALVIN_3 ===
 Name: GORDON
 Class: Expert Hns
-Pic: Expert M
+Pic: Gordon
 Gender: Male
 Music: Hg Elite Four
 Double Battle: No
@@ -7124,7 +7124,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CALVIN_4 ===
 Name: NELL
 Class: Lass Hns
-Pic: Lass
+Pic: Nell
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -7353,8 +7353,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_LOLA_3 ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -7370,8 +7370,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_LOLA_4 ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -7395,8 +7395,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_ROSE_4 ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -7428,8 +7428,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RICKY_2 ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -7445,8 +7445,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RICKY_3 ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -7470,8 +7470,8 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_RICKY_4 ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -7822,7 +7822,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CAMERON_3 ===
 Name: DUKE
 Class: Biker Hns
-Pic: Biker Hns
+Pic: Duke
 Gender: Male
 Music: Hg Suspicious 2
 Double Battle: No
@@ -8025,7 +8025,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_DALTON_5 ===
 Name: KESSLER
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Kessler
 Gender: Male
 Music: Rocket
 Double Battle: No
@@ -8562,7 +8562,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 === TRAINER_MIGUEL_2 ===
 Name: BLAISE
 Class: Expert Hns
-Pic: Expert M
+Pic: Blaise
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -8627,7 +8627,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 === TRAINER_MIGUEL_3 ===
 Name: FARREN
 Class: Scientist Frlg
-Pic: Scientist Frlg
+Pic: Farren
 Gender: Male
 Music: Male
 Double Battle: No
@@ -8663,7 +8663,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MIGUEL_4 ===
 Name: LESTER
 Class: Gentleman Hns
-Pic: Gentleman
+Pic: Lester
 Gender: Male
 Music: Suspicious
 Double Battle: No

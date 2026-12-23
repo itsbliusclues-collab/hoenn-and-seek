@@ -429,7 +429,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_CHARMANDER_TRAINER",
-      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_DAMIAN",
       "x": 37,
       "y": 32,
       "elevation": 0,
@@ -471,7 +471,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_ROBIN_CERULEAN",
-      "graphics_id": "OBJ_EVENT_GFX_VAR_D",
+      "graphics_id": "OBJ_EVENT_GFX_ROBIN",
       "x": 31,
       "y": 26,
       "elevation": 3,

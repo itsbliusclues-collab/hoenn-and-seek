@@ -3091,7 +3091,7 @@ u16 GetBattleFacilityTrainerGfxId(u16 trainerId)
     }
 }
 
-u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
+u16 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
     SetFacilityPtrsGetLevel();
 

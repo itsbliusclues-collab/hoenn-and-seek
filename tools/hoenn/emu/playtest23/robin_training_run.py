@@ -83,12 +83,13 @@ def session(s, n, intro_boxes, lead_species, lead_level):
     print(f"    ROBIN's lead: species {sp} Lv {lv}; DREW's lead: species {fsp} Lv {flv}")
     check(f"session {n}: ROBIN's lead {lead_species} Lv {lead_level}", sp == lead_species and lv == lead_level)
     check(f"session {n}: DREW's ace at ROBIN's level", flv == lead_level)
-    bt, still = E.fight(f"{OUT}/{n}c.ss", f"{OUT}/{n}d.ss", rounds=30, shots=f"{OUT}/fight{n}", every=6)
-    cur, k = f"{OUT}/{n}d.ss", 0
-    while still and k < 10:
+    # A few rounds at a time: fight() keeps pressing A after the battle ends, and a
+    # long run of it skips ROBIN's boxes (the PIDGEOTTO evolving) before they're read.
+    E.fight(f"{OUT}/{n}c.ss", f"{OUT}/{n}d.ss", rounds=16, shots=f"{OUT}/fight{n}", every=4)
+    cur, k, still = f"{OUT}/{n}d.ss", 0, True
+    while still and k < 60:
         E.unstick_party(cur)
-        t2, still = E.fight(cur, cur, rounds=12)
-        bt += t2
+        _, still = E.fight(cur, cur, rounds=2)
         k += 1
     check(f"session {n}: won", not still)
     t = E.talk(cur, f"{OUT}/{n}e.ss", keys=["A"] * 10, wait=90, shots=f"{OUT}/won{n}")

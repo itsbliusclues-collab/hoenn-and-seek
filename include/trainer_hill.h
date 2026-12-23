@@ -47,7 +47,7 @@ void CallTrainerHillFunction(void);
 void ResetTrainerHillResults(void);
 enum TrainerClassID GetTrainerHillOpponentClass(u16 trainerId);
 void GetTrainerHillTrainerName(u8 *dst, u16 trainerId);
-u8 GetTrainerHillTrainerFrontSpriteId(u16 trainerId);
+u16 GetTrainerHillTrainerFrontSpriteId(u16 trainerId);
 void InitTrainerHillBattleStruct(void);
 void FreeTrainerHillBattleStruct(void);
 void CopyTrainerHillTrainerText(u8 which, u16 trainerId);

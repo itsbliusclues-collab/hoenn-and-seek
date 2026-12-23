@@ -29,7 +29,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_CYCLE_DUKE",
-      "graphics_id": "OBJ_EVENT_GFX_BIKER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_DUKE",
       "x": 3,
       "y": 4,
       "elevation": 3,
