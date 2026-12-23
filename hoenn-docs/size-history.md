@@ -475,3 +475,4 @@ Add your row at the end.
 | Hoenn's night lights (Dec 23, Brock): lit windows and doors in 16 tilesets, halos on RUSTBORO's 17 street lamps: +512 B release, +528 B debug | 26,459,108 / 6,930 KB | 26,569,828 / 6,821 KB | 256,388 B (97.80%, release, unchanged) |
 | CYNTHIA's second team once RED is beaten (Dec 23, Brock): -5,808 B release (the trainer override isn't inlined into every caller any more), +480 B debug | 26,452,788 / 6,935 KB | 26,569,780 / 6,822 KB | 256,376 B (97.80%, release, -12 B) |
 | Runs that limit catching need no full POKéDEX (Dec 23, Brock): +4,080 B release, +4,160 B debug | 26,462,676 / 6,926 KB | 26,573,460 / 6,818 KB | 256,388 B (97.80%, release, unchanged) |
+| The three rows above merged together (Dec 23): Hoenn's night lights, CYNTHIA's second team, runs that limit catching | 26,457,732 / 6,930 KB | 26,574,468 / 6,816 KB | 256,376 B (97.80%, release) |

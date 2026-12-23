@@ -83,12 +83,12 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 - **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 2 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
 - **Patches:** `tools/hoenn/build_patch.sh [--debug] baserom/emerald.gba` → `dist/`.
 
-What's left after CYNTHIA's second team, Dec 23 (the linker prints the first two at the end of a build):
+What's left after CYNTHIA's second team and the runs that limit catching, Dec 23 (the linker prints the first two at the end of a build):
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,459,108 B release, 26,569,828 B debug | 6,930 KB, 6,821 KB |
-| **EWRAM** | 256,388 B (97.80%) | **5,756 B** |
+| ROM | 26,457,732 B release, 26,574,468 B debug | 6,930 KB, 6,816 KB |
+| **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 
