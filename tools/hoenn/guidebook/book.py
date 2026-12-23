@@ -31,6 +31,7 @@ A .guide file, one thing a line ("|" separates parts, "#" starts a comment):
                                             ("do x,y 4. Name" sets the number, to count on over several maps)
     stones KABUTO,HO_OH                     RUINS OF ALPH picture puzzles: how each starts and how it ends
     npc OBJ_EVENT_GFX_X x,y DOWN            someone the map's own data leaves out
+    herds day                               PANGEA's Pokémon, where they are by day (or night)
     wild Route 32                           a wild table, for a stop without that map
     nowild [Route 111]                      leave the stop's wild tables out (or just that one)
     catch SPECIES | how                     a gift, trade, egg or one-time Pokémon
@@ -63,7 +64,7 @@ esc = html.escape
 # ---------------------------------------------------------------- words
 def caps(text):
     """The game writes names in capitals; the book sets them in bold instead (plain for everyday words)."""
-    keep = {"HP", "TM", "HM", "PC", "EXP", "PP", "AI", "TV", "DJ", "OK", "SS", "VS", "KO", "PM", "AM", "EV", "IV"}
+    keep = {"HP", "TM", "HM", "PC", "EXP", "PP", "AI", "TV", "DJ", "OK", "SS", "VS", "KO", "PM", "AM", "EV", "IV", "GS"}
     plain = {"Pokémon", "Badge", "Badges", "Gym", "Gyms", "Egg", "Eggs", "Bag"}
 
     def one(m):
@@ -107,7 +108,7 @@ def parse(path):
             boss = {"head": rest}
             stop["items"].append(("boss", boss))
         else:
-            if word not in ("-", "tip", "note", "oak", "map", "pin", "do", "stones", "npc", "wild", "nowild", "catch", "have", "spot", "shot", "quest"):
+            if word not in ("-", "tip", "note", "oak", "map", "pin", "do", "stones", "npc", "herds", "wild", "nowild", "catch", "have", "spot", "shot", "quest"):
                 raise ValueError(f"{path}:{i}: what is '{word}'?")
             stop["items"].append((word, rest))
     return ch
@@ -411,7 +412,7 @@ class Book:
             parts = [(b, m["rooms"][i] if i < len(m["rooms"]) else f"Room {i + 1}") for i, b in enumerate(boxes)]
         labels = []
         for kind, other, side, cells in mapinfo.exits(name):
-            label = exit_label(name, other) if "LowTide" not in other else None
+            label = exit_label(name, other) if "LowTide" not in other and "Pangea" not in name else None  # PANGEA has no doors, only the way home
             cells = [c for c in cells if not reach or c in reach or any((c[0] + dx, c[1] + dy) in reach for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))]
             told = any(abs(p["x"] - c[0]) + abs(p["y"] - c[1]) < 4 for p in m["pins"] for c in cells)
             if label and cells and "Burrow" not in label and "Bore" not in label and "House" not in label and not (told and kind == "warp"):
@@ -475,7 +476,7 @@ class Book:
                     arrow = {"up": "↑ ", "down": "↓ ", "left": "← ", "right": ""}.get(side, "") if side != "door" else ""
                     tail = " →" if side == "right" else ""
                     pins += f'<em class="way {side} {"end" if x - bx > bw * .7 else "start" if x - bx < bw * .3 else ""} {slug(label) if label in ("PC", "Mart", "Gym", "Store", "Shop") else ""}" style="{at(x, y, 8)}">{arrow}{esc(label)}{tail}</em>'
-            head = " · ".join(x for x in (title, part + (": start here" if len(parts) > 1 and i == 0 and lines else "") if part else "") if x)
+            head = " · ".join(x for x in (title, part + (": start here" if len(parts) > 1 and i == 0 and lines and "start here" not in title else "") if part else "") if x)
             out += (f'<figure class="map" style="--mw:{bw * 16}px"><figcaption>{esc(head)}</figcaption><div class="canvas"><div class="m {cls}" role="img" aria-label="Map: {esc(head)}"></div>'
                     f'<svg viewBox="0 0 {bw * 16} {bh * 16}" aria-hidden="true">{svg}</svg>{pins}</div>{answer}' + (f'<ol class="key">{keys}</ol>' if keys else "") + "</figure>")
         return out, num, len(parts), trainers
@@ -614,8 +615,8 @@ class Book:
         return f'<aside class="back"><h4>{self.prop(what)}Worth a trip back: {esc(what)}</h4><p>Places you’ve already been have more to give now.</p>{got}</aside>'
 
     def oak(self, new, line=""):
-        if not new:
-            return ""
+        if not new:  # nothing to catch, but he may still have something to say
+            return f'<aside class="oak"><header>{self.pic.person("professor_oak_frlg", "Professor Oak", 1.25)}<p><b>Professor Oak’s Challenge</b><span>{caps(line)}</span></p></header></aside>' if line else ""
         self.oaks += 1
         n = len(new)
         what = "One new Pokémon" if n == 1 else f"{n} new Pokémon"
@@ -643,8 +644,10 @@ class Book:
     def foes(self, team, scaled=False):
         out = ""
         for m in team:
-            types, _ = G.species_info().get(m["sp"]) or G.species_info()["SPECIES_" + m["sp"][8:].split("_")[0]]
-            base = m["sp"] if m["sp"] in G.species_info() else "SPECIES_" + m["sp"][8:].split("_")[0]
+            base = m["sp"]
+            while base not in G.species_info():  # PIKACHU_STARTER is just PIKACHU here, TAUROS_PALDEA_COMBAT is TAUROS_PALDEA
+                base = base.rsplit("_", 1)[0]
+            types, _ = G.species_info()[base]
             weak = G.weak_to(base, m["ability"])
             held = f'<p class="held">{self.pic.item("ITEM_" + re.sub(r"[^A-Z0-9]+", "_", m["item"].upper().replace(chr(39), "").replace("É", "E")), 1)} {esc(m["item"].replace("Kings Rock", "King’s Rock"))}</p>' if m["item"] else ""
             out += (f'<li>{self.pic.mon(m["sp"], m["name"], 1.5)}<div><h5>{esc(m["name"])}<span>Lv {m["lv"]}</span></h5><p class="tys">{"".join(chip(t) for t in types)}</p>'
@@ -733,6 +736,8 @@ class Book:
             elif k == "npc":
                 gfx, xy, *face = v.split()
                 panels[-1]["npcs"].append((gfx, *map(int, xy.split(",")), face[0] if face else "DOWN"))
+            elif k == "herds":
+                panels[-1]["npcs"] += art.herds(panels[-1]["map"], v)
         have = [v for k, v in items if k == "have"]
         for k, v in items:
             if k == "-":
@@ -833,7 +838,7 @@ class Book:
         n = ch["n"]
         nav = "".join(f'<a href="#{s["id"]}">{esc(s["name"])}</a>' for s in ch["stops"]) + f'<a href="#c{n:02d}-oak">Oak’s list</a>'
         mine = sum(c["ch"] == n for c in self.caught.values()) - (2 if n == 1 else 0)
-        facts = (f'<li><b>{ch["cap"]}</b>level to reach</li>' if ch.get("cap") else "") + (f"<li><b>{mine}</b>new Pokémon</li>" if mine else "") + (f'<li><b>{ch["badges"]}</b>{"Badge" if ch["badges"] == "1" else "Badges"}</li>' if ch.get("badges") else "")
+        facts = (f'<li><b>{ch["cap"]}</b>level to reach</li>' if ch.get("cap") else "") + (f"<li><b>{mine}</b>new Pokémon</li>" if mine else "") + (f'<li><b>{ch["badges"]}</b>{"Badge" if ch["badges"] == "1" else "Badges"}</li>' if ch.get("badges", "0") != "0" else "")
         hero = self.pic.shot(n, ch["hero"].split()[0], ch["title"]) if ch.get("hero") else ""
         return (f'<main class="chapter {ch["region"].lower()}" id="c{n:02d}"><header class="opener">{hero}<div><p>Chapter {n}</p><h2>{esc(ch["title"].replace(chr(39), "’"))}</h2><p>{esc(ch["places"])}</p></div></header>'
                 f'<ul class="facts">{facts}</ul><div class="tabs">{nav}</div><p class="intro">{caps(ch["intro"])}</p>{LEGEND}{body}{check}'

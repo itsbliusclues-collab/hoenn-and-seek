@@ -13,11 +13,11 @@ challenge ROUTE 43 and the mountain are full of new faces. Bring a GOOD ROD to R
 map Route42 Gate_EcruteakCity_Route42 > Mahoganytown
 
 == Side trip: Mt. Mortar
-- Use the small cave door high on the rocks above the middle entrance. The other three doors don't reach him.
+- Use the first cave door, the one on the west side. You need SURF and STRENGTH.
 - KIYO, the KARATE KING, trains alone at the bottom. Beat him with a free place in your party and he gives you a TYROGUE.
-map Route42 46,14 > 49,2 ; crop 34,0,28,22 ; label Route 42, the high cave door
-map MtMortar_1F_South 56,46 > 77,27
-map MtMortar_1F_North 66,61 > 15,31
+map Route42 Gate_EcruteakCity_Route42 > 20,10 ; crop 0,2,30,22 ; label Route 42, the west cave door
+map MtMortar_1F_South 16,40 > 30,26
+map MtMortar_1F_North 20,64 > 15,31
 map MtMortar_B1F 19,2 > 38,11
 pin 39,8 Kiyo | TYROGUE, Lv 25.
 catch TYROGUE | Beat KIYO

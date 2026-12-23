@@ -91,7 +91,13 @@ def paletted(png, pal=None):
 
 
 def folder(species):
-    return species.replace("SPECIES_", "").lower()
+    """graphics/pokemon/<this>. A form's folder is inside its species': SNEASEL_HISUI is sneasel/hisui."""
+    name = species.replace("SPECIES_", "").lower()
+    base, *form = name.split("_")
+    for f in ("/".join([base] + form), base + "/" + "_".join(form)) if form else ():
+        if not os.path.isdir(P("graphics/pokemon/" + name)) and os.path.isdir(P("graphics/pokemon/" + f)):
+            return f
+    return name if os.path.isdir(P("graphics/pokemon/" + name)) else base
 
 
 def mon_front(species):
@@ -102,11 +108,15 @@ def mon_front(species):
         if os.path.exists(P(f"{d}/{pic}.png")):
             im = paletted(f"{d}/{pic}.png", f"{d}/{pal}.pal").crop((0, 0, 64, 64))
             return im.crop(im.getbbox())
+    if "/" in folder(species):  # a form that only differs in its icon or its walking picture
+        return mon_front("SPECIES_" + folder(species).split("/")[0].upper())
     raise FileNotFoundError(d)
 
 
 def mon_walk(species):
     d = f"graphics/pokemon/{folder(species)}"
+    if not os.path.exists(P(d + "/overworld.png")):  # a form that looks the same on the map
+        d = d.rsplit("/", 1)[0]
     im = paletted(f"{d}/overworld.png", f"{d}/overworld_normal.pal")
     return im.crop((0, 0, im.height, im.height))
 
@@ -198,7 +208,10 @@ def person(gfx, facing="DOWN"):
         m = m and re.search(r"%s\s*=\s*\{(.*?)\};" % m.group(1), src, re.S)
         if not m:
             return None
-        table = re.search(r"sPicTable_\w+", m.group(1)).group(0)
+        table = re.search(r"sPicTable_\w+", m.group(1))
+        if not table:
+            return None
+        table = table.group(0)
         nums = re.findall(r"(?<![\w.])\d+(?![\w.])", m.group(1).replace("0x", "x"))
         dims = re.search(r"\.width\s*=\s*(\d+).*?\.height\s*=\s*(\d+)", m.group(1), re.S)
         size = tuple(map(int, dims.groups())) if dims else (int(nums[1]), int(nums[2]))
@@ -240,6 +253,17 @@ def objects(name, time="day", hide=()):
     return out
 
 
+def herds(name, time="day"):
+    """PANGEA streams its Pokémon in from a table instead of keeping them in map.json."""
+    rows = text("src/data/hoenn_pangea_vignettes.h")
+    out = []
+    for sp, x, y, flag, where in re.findall(r"\{OBJ_EVENT_GFX_MON_BASE \+ (SPECIES_\w+), (\d+), (\d+),[^}]*?(0|FLAG_\w+), \d+, [^}]*\}, // (\w+): ", rows[rows.index("Members_" + name.replace("_hoenn", "") + "["):].split("\n};")[0]):
+        if "NIGHT" in flag and time == "day" or "DAY" in flag and time == "night":
+            continue
+        out.append(("OBJ_EVENT_GFX_" + sp, int(x), int(y), "DOWN"))
+    return out
+
+
 def drawn(name):
     """The bare map, with any changed tiles in place."""
     new = changed_tiles(name)
@@ -263,8 +287,8 @@ def map_image(name, time="day", extra=()):
     draw = [(o["y"], o["x"], o["graphics_id"], facing(o.get("movement_type"))) for o in objects(name, time)]
     draw += [(y, x, gfx, f) for gfx, x, y, f in extra]
     for y, x, gfx, face in sorted(draw):
-        m = re.search(r"SPECIES_\w+", gfx)
-        pic = mon_walk(m.group(0)) if m else person(gfx, face)
+        m = re.search(r"SPECIES[_(](\w+)", gfx)
+        pic = mon_walk("SPECIES_" + m.group(1)) if m else person(gfx, face)
         if pic is None:
             print("no picture for", gfx, "on", name)
             continue

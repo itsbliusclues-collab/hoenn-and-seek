@@ -139,6 +139,12 @@ map Route4 Route3 > 18,9
 map MtMoon_Cave 4,12 > 46,31
 boss TRAINER_RIVAL_CHIKORITA_6_HNS,TRAINER_RIVAL_CYNDAQUIL_6_HNS,TRAINER_RIVAL_TOTODILE_6_HNS | Rival battle | Mt. Moon
   text All six are level 64. He trains with his POKéMON now, and it shows. Start with a FIGHTING type: it's good against three of them.
+- Save the scientist at the dig and take the HELIX or the DOME FOSSIL. The other one is dug out by the next day. Back at the MUSEUM, he also gives you the OLD AMBER.
+catch OMANYTE | From the Helix Fossil, at Pewter Museum
+catch KABUTO | From the Dome Fossil, at Pewter Museum
+catch AERODACTYL | From the Old Amber, at Pewter Museum
+catch OMASTAR | Omanyte at Lv 40
+catch KABUTOPS | Kabuto at Lv 40
 quest FOSSIL_DIG
 quest CLEFAIRY_SHIP
 quest COZMO_MOON

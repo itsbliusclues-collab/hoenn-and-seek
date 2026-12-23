@@ -196,9 +196,10 @@ def party(trainer, ace=None):
         name = re.sub(r"\s*\((M|F)\)$", "", name.strip())
         nick = re.match(r"(.+?) \((.+)\)$", name)
         name = nick.group(2) if nick else name
+        shown = {"Pikachu-Starter": "Pikachu", "Tauros-Paldea-Combat": "Paldean Tauros"}.get(name, name)
         get = lambda k: next((l[len(k) + 2:].strip() for l in rest if l.startswith(k + ": ")), None)
         sp = "SPECIES_" + re.sub(r"\W+", "_", name.upper().replace("♀", "_F").replace("♂", "_M").replace("'", "")).strip("_")
-        team.append(dict(sp=sp, name=name, lv=int(get("Level") or 100), item=held.strip(), ability=(get("Ability") or "").upper().replace(" ", "_") or None,
+        team.append(dict(sp=sp, name=shown, lv=int(get("Level") or 100), item=held.strip(), ability=(get("Ability") or "").upper().replace(" ", "_") or None,
                          moves=[l[2:] for l in rest if l.startswith("- ")]))
     if ace:
         top = max(m["lv"] for m in team)

@@ -1,0 +1,93 @@
+# PANGEA. Points the way and stops at the gate of the heart: what waits there isn't for a guidebook.
+
+title Pangea
+places Ilex Forest to The Heart
+region Beyond
+badges 0
+face CELEBI
+hero edge Pangea_Edge_hoenn 39,42 12
+intro Long ago the regions were one land, and every POKéMON lived there together. CELEBI remembers the way. There are no trainers here, no battles and no catching. You walk, and they come to you.
+challenge Your POKéDEX is why the way is open. Every POKéMON you caught on this journey is here, living its own life. This time, just watch.
+
+== How to open the way
+- Become the champion of JOHTO, KANTO and HOENN. WALLACE is the last of the three.
+- Catch every POKéMON in this book. The full list at the end shows what's missing.
+- Find everything in your JOURNAL, on the JOHTO, KANTO and HOENN pages.
+- Finish SINJOH, then beat RED on MT. SILVER one more time.
+- Beat BRIDGETTE, AIDAN and BROCK on HARD. All their POKéMON are level 100, and so should yours be.
+- Then go to the shrine in ILEX FOREST with a CELEBI in your party.
+note The three friends on HARD are the toughest battles in the game. Expect to lose a few times. Copy what works: held items on everyone, and a move for each of their POKéMON.
+map IlexForest Gate_AzaleaTown_IlexForest > 32,36 ; label The shrine in Ilex Forest
+pin 32,36 The shrine | Bring CELEBI.
+
+== The Edge
+- You arrive by the trees. Your CELEBI follows you, and it can take you home whenever you like.
+- Walk slowly. Most groups do something when you come close, and some know the POKéMON walking behind you.
+- North is the OLD FOREST. East are the RIVERLANDS.
+map Pangea_Edge 45,66 > 40,1 ; also 45,66 > 94,37 ; label The Edge
+herds day
+pin 45,66 You arrive here | CELEBI too.
+pin 40,1 North | To the OLD FOREST.
+pin 94,37 East | To the RIVERLANDS.
+tip Come back at night. Half of PANGEA only wakes up after dark, and one species a day is shiny.
+
+== Old Forest
+shot forest Pangea_Forest_hoenn 43,41 12 | Light through very old trees.
+map Pangea_Forest 50,70 > 94,29 ; label Old Forest
+herds day
+pin 94,29 East | To the CAVERNS.
+
+== Riverlands
+shot rivers Pangea_Riverlands_hoenn 28,46 12 | The river cuts the land in two. SURF across.
+map Pangea_Riverlands 1,36 > 94,36 ; label Riverlands
+herds day
+pin 94,36 East | To THE SHORE.
+
+== The Shore and The Deep
+shot shore Pangea_Shore_hoenn 12,25 12 | Sand, palms and open sea.
+- DIVE in one of the dark patches to reach THE DEEP. It lies right under THE SHORE.
+map Pangea_Shore 1,25 > 30,1 ; also 1,25 > 36,42 ; also 1,25 > 59,14 ; label The Shore
+herds day
+pin 36,42 DIVE here | Down to THE DEEP.
+pin 59,14 Or here | Same water, further up.
+map Pangea_Deep ; label The Deep
+herds day
+
+== Caverns
+- It's dark. Use FLASH when you come in.
+map Pangea_Caverns 1,23 > 30,1 ; also 1,23 > 62,26 ; label Caverns
+herds day
+pin 30,1 North | To the HIGHLANDS.
+pin 62,26 East | To the SUNKEN RUINS.
+
+== Highlands
+shot highlands Pangea_Highlands_hoenn 44,64 12 | The HIGHLANDS on a foggy day. Three more lands start here.
+map Pangea_Highlands 44,69 > 44,1 ; also 44,40 > 94,32 ; also 44,40 > 1,32 ; label Highlands
+herds day
+pin 44,1 North | To FROSTREACH.
+pin 94,32 East | To the DUNE SEA.
+pin 1,32 West | To the EMBER PEAKS.
+
+== Dune Sea, Ember Peaks and Frostreach
+shot dunes Pangea_Dunes_hoenn 25,53 12 | The DUNE SEA, in a sandstorm that never stops.
+shot ember Pangea_Ember_hoenn 51,62 12 | The EMBER PEAKS. Ash falls all day.
+shot frost Pangea_Frost_hoenn 33,49 12 | FROSTREACH, white from end to end.
+- Three dead ends, and three of the best looking places in the game. You need to visit all of them.
+map Pangea_Dunes ; label Dune Sea
+herds day
+map Pangea_Ember ; label Ember Peaks
+herds day
+map Pangea_Frost ; label Frostreach
+herds day
+
+== Sunken Ruins
+shot ruins Pangea_Ruins_hoenn 10,9 12 | Somebody is still guarding the SUNKEN RUINS.
+map Pangea_Ruins 1,27 > 62,28 ; also 1,27 > 29,54 ; label Sunken Ruins
+herds day
+pin 29,54 South | To THE SHORE.
+pin 62,28 The gate | It opens once you've visited the other eleven lands.
+
+== The Heart
+- Every road ends here. Go in with CELEBI, and take your time.
+- This is where the guide stops. What's inside is for you.
+oak You did it. When I handed out the first POKéDEX, I never dreamed I'd see it full. Thank you, and enjoy the walk.
