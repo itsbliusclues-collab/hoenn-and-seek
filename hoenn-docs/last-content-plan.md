@@ -14,11 +14,12 @@ Aidan (Dec 23) wants as much built at once as possible, so every part that waits
 | **H10–H17:** the sea. Order: H16, H13, H14, H15, H10, H11, H12, H17 (H14 needs H16's rudder, H15 follows H14's storm, H10's ending can use H14's boat) | same | nothing | building |
 | **H18–H23:** WALLY, the MOSSDEEP launch | same | nothing (the launch is off screen unless someone draws a rocket) | building |
 | **H70–H75:** the small AQUA and MAGMA stories | `2.3-stories/hoenn-teams.md` | nothing | building |
-| **Starters and MEW** | `2.3-dec9-plan.md`, sections 2 and 3 | Aidan and Brock's yes on `2.3-scene-drafts.md` | text drafted |
-| **LUGIA and HO-OH** | section 4 | same | text drafted |
-| **CELEBI's** forest of the past | section 5 | same, and a map mockup | text drafted |
-| **H69:** the KYOGRE/GROUDON story, then **H76:** the MANAPHY temple | `2.3-stories/hoenn-teams.md` | a yes on the scene text (`2.3-scene-drafts.md`) and the map mockups | H69's text drafted |
+| **Starters and MEW** | `2.3-dec9-plan.md`, sections 2 and 3; text in `2.3-scene-drafts.md` | nothing (Aidan approved the text Dec 23) | building |
+| **CELEBI's** forest of the past | section 5; text in `2.3-scene-drafts.md` | a yes on the map mockup (text approved Dec 23) | building |
+| **H69:** the KYOGRE/GROUDON story, then **H76:** the MANAPHY temple | `2.3-stories/hoenn-teams.md` | H69: a yes on the map mockups (Aidan approved the text in `2.3-scene-drafts.md` Dec 23). H76: a yes on its scene text and its mockup | building |
 | **People with routines,** JENNY's night patrol | `2.3-plan.md`, P11 | the parts above: it moves people their scenes use | not started |
+
+**Dropped (Aidan, Dec 23):** the new LUGIA and HO-OH quests (`2.3-dec9-plan.md`, section 4). They're fine how they are, so leave both events, their journal entries and their calls alone.
 
 **Stays shelved (Bryan):** the ROUTE 19 SNORLAX hint, HnS's own events in the journal, and limiting how much of the POKéDEX you can catch.
 
@@ -39,7 +40,8 @@ Take numbers only from your part's row, lowest first, so open PRs can't collide.
 | Part | Flags | Vars | Daily flags | Weekly flags |
 |---|---|---|---|---|
 | ABSOL | 0x22BF–0x22C2 | none | none | none |
-| Starters and MEW, LUGIA and HO-OH, CELEBI | 0x22C3–0x22EF (45) | 0x7174–0x7176 | 0x26A0–0x26A3 | none |
+| Starters and MEW | 0x22C3–0x22D2 (16) | 0x7174 | 0x26A0–0x26A1 | none |
+| CELEBI | 0x22D3–0x22EF (29) | 0x7175–0x7176 | 0x26A2–0x26A3 | none |
 | H1–H9 | 0x28AD–0x28CC (32) | 0x7161–0x7162 | 0x2AA3–0x2AA7 | 0x2AE0–0x2AE4 |
 | H10–H17 | 0x28CD–0x28FF (51) | 0x7163–0x7165 | 0x2AA8–0x2AAB | 0x2AE5–0x2AE9 |
 | H18–H23 | 0x264C–0x266A (31) | 0x7166–0x7167 | 0x2AAC–0x2AAF | 0x2AEA–0x2AEC |
@@ -54,7 +56,9 @@ Take numbers only from your part's row, lowest first, so open PRs can't collide.
 | H18–H23 | 250–259 | 209–212 | E, F, H, I (WALLY keeps his own slots) |
 | H70–H75 | 260–269 | 213–216 | J, K |
 | H69, H76 | 270–279 | 217–222 | G (the grunts), M |
-| ABSOL, starters, MEW, LUGIA and HO-OH, CELEBI | 280–289 | 223–226 | L, N, P, R |
+| ABSOL | 280–281 | 223 | none |
+| Starters and MEW | 282–284 | 224 | none |
+| CELEBI | 285–289 | 225–226 | none |
 | Rooms, routines, JENNY's patrol | 290–299 | 227–229 | S, T, V, W |
 
 - **In the headers,** write a number as its block's base plus an offset, as the lines around it do. The blocks: 0x2290 `HOENN_FLAGS_SPARE`, 0x24C0 `HOENN_22_LANE_A_FLAGS`, 0x2640 2.2 shared, 0x2800 `HOENN_23_HOENN_FLAGS`; daily and weekly 0x26A0/0x26E0 are 2.2's, 0x2A98/0x2AD8 `HOENN_23_HOENN_DAILY`/`_WEEKLY`.
