@@ -226,6 +226,9 @@ NINJAS = {
 # AYA and SHIZUKA are girls (Dec 23, Aidan), so their hair and faces are drawn over the
 # NINJA BOY's: (row, column of the first letter, palette numbers), "." keeps what's there.
 # 5 and e are the hair, 8 the eyes (the gi's dark color), c d the scarf's colors.
+# Eyes as on the game's own girls (LASS, POKeMON BREEDER, TWINS): two rows tall, white on
+# the outside, black over the eye's color on the inside, no lashes; a brow in a skin
+# shade, and a mouth of one pixel. A black bar over the eyes looks like another game's.
 AYA_HEAD = [            # a high ponytail, tied with a piece of her scarf's cloth
     (12, 43, "ffff"),
     (13, 40, "ff5555ff"),
@@ -241,13 +244,13 @@ AYA_HEAD = [            # a high ponytail, tied with a piece of her scarf's clot
     (23, 25, "f55e5551555e5eef"), (23, 50, "f"),
     (24, 25, "f5e151115515eef"),
     (25, 25, "f5e111111515eef"),
-    (26, 25, "f51111111115eff"),
+    (26, 25, "f51331113325eff"),
     (27, 26, "51111111125ef"),
-    (28, 26, "51ff111ff15ef"),
-    (29, 26, "f1981119815ef"),
-    (30, 27, "f881118825ef"),
-    (31, 28, "211111125ef"),
-    (32, 28, "31144125e"),
+    (28, 26, "519f111f925ef"),
+    (29,26,"f1981118925ef"),
+    (30, 27, "f111111225ef"),
+    (31, 28, "211d11225ef"),
+    (32, 28, "32112225e"),
 ]
 SHIZUKA_HEAD = [        # a chin-length bob with a blossom in it
     (18, 29, "ffffffff"),
@@ -258,13 +261,13 @@ SHIZUKA_HEAD = [        # a chin-length bob with a blossom in it
     (23, 24, "f55e55555e555ceef"),
     (24, 24, "f5ee5ee5ee55ee5ef"),
     (25, 24, "f5e1511e111155eef"),
-    (26, 24, "f5e1111111115e5ef"),
-    (27, 24, "f5e1111111115e5ef"),
-    (28, 24, "f5e1ff111ff155eef"),
-    (29, 24, "f5e19811198155eef"),
-    (30, 24, "f5e18811188155eef"),
-    (31, 24, "f5e21111111255eef"),
-    (32, 24, "fee.3114411255eef"),
+    (26, 24, "f5e1331113325e5ef"),
+    (27, 24, "f5e1111111125e5ef"),
+    (28, 24, "f5e19f111f9255eef"),
+    (29, 24, "f5e19811189255eef"),
+    (30, 24, "f5e11111112255eef"),
+    (31, 24, "f5e2111d112255eef"),
+    (32, 24, "fee.3211222255eef"),
     (33, 24, ".ff.........e5eef"),
     (34, 36, "ffff"),
 ]
@@ -295,7 +298,8 @@ def ninja(name):
                 im.putpixel((x, y), int(c, 16))
     return paint(im, {
         6: gi[0], 7: gi[1], 8: gi[2], 12: scarf[0], 13: scarf[1], 10: scarf[2],
-        5: hair[0], 14: hair[1], 9: (230, 230, 238)})
+        5: hair[0], 14: hair[1],
+        9: (255, 255, 255) if name in HEADS else (230, 230, 238)})    # the eyes need pure white
 
 
 # ---------------------------------------------------------------- ANAMARIA
