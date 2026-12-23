@@ -596,7 +596,9 @@
 #define OBJ_EVENT_GFX_OFFICER_JENNY             554
 // Hoenn & Seek 2.3: the Squirtle Squad's leader, SQUIRTLE in sunglasses (tools/hoenn/draw_squad_leader.py)
 #define OBJ_EVENT_GFX_SQUAD_LEADER              555
-#define NUM_OBJ_EVENT_GFX                        556
+// Hoenn & Seek 2.3 H50: BLAISE, FLANNERY's grandfather (tools/hoenn/draw_blaise_sprites.py)
+#define OBJ_EVENT_GFX_BLAISE                    556
+#define NUM_OBJ_EVENT_GFX                        557
 
 
 // These are dynamic object gfx ids.
@@ -803,6 +805,7 @@
 #define OBJ_EVENT_PAL_TAG_DAN                     0x11A2
 #define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A3 // Hoenn & Seek 2.3 P11 (0x11A0 on hoenn)
 #define OBJ_EVENT_PAL_TAG_SQUAD_LEADER            0x11A4 // Hoenn & Seek 2.3: SQUIRTLE's normal overworld palette
+#define OBJ_EVENT_PAL_TAG_BLAISE                  0x11A5 // Hoenn & Seek 2.3 H50
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

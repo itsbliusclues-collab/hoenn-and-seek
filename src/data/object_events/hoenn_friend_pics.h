@@ -17,3 +17,7 @@ const u16 gObjectEventPal_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenn
 // down, up, up, side, side) stacked in one column, SQUIRTLE's normal palette.
 const u32 gObjectEventPic_SquadLeader[] = INCBIN_U32("graphics/hoenn/squad/leader_overworld.4bpp");
 const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leader_overworld.gbapal");
+// Hoenn & Seek 2.3 H50: BLAISE, FLANNERY's grandfather: EXPERT M in red robes with a gray
+// beard (tools/hoenn/draw_blaise_sprites.py), nine 16x32 frames stacked in one column.
+const u32 gObjectEventPic_Blaise[] = INCBIN_U32("graphics/hoenn/blaise/overworld.4bpp");
+const u16 gObjectEventPal_Blaise[] = INCBIN_U16("graphics/hoenn/blaise/overworld.gbapal");

@@ -1474,6 +1474,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 ## 2.3 stories, Hoenn line 9 (Dec 13; `2.3-stories/hoenn.md` H50–H53)
 - [ ] FLANNERY's spars: three on three real days; is the watch scene (told, no battle screen) clear enough? Is BLAISE's team (Lv 52–55 on the progress ladder) a fair fight at that point?
+- [ ] BLAISE's red robes and gray hair (Dec 22): do the reds stand out from the volcanic battle background on your screen?
 - [ ] The egg lady's HAPPINY egg: the day wait after she tells you, and the egg hatching into HAPPINY.
 - [ ] The SPOINK on JAGGED PASS: easy to spot? Does the GRUMPIG's battle read as a fair trade, and does the SPOINK in the hot spring look right?
 - [ ] The cookie stand: FALLARBOR MART's woman gives the flour as a line, not an item; is that clear? Five LAVA COOKIES a week worth it?
