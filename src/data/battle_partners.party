@@ -228,11 +228,11 @@ EVs: 252 HP / 252 Atk / 0 Def / 0 SpA / 6 SpD / 0 Spe
 
 === PARTNER_ROBIN_BOY ===
 Name: ROBIN
-Class: Youngster Hns
-Pic: Youngster
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Male
 Music: Male
-Back Pic: Wally
+Back Pic: Robin
 AI: Basic Trainer
 
 Pidgeotto
@@ -262,11 +262,11 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === PARTNER_ROBIN_GIRL ===
 Name: ROBIN
-Class: Lass Hns
-Pic: Lass
+Class: Pkmn Trainer 2
+Pic: Robin
 Gender: Female
 Music: Female
-Back Pic: Leaf
+Back Pic: Robin
 AI: Basic Trainer
 
 Pidgeotto

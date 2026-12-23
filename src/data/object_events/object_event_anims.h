@@ -1603,6 +1603,10 @@ static const union AffineAnimCmd *const sAffineAnimTable_KyogreGroudon[] = {
     sAffineAnim_KyogreGroudon_DipEast,      // Unused
 };
 
+#if IS_HNS
+static const union AnimCmd *const sAnimTable_Kessler[ANIM_STD_COUNT]; // hoenn_friend_graphics_info.h
+#endif
+
 // For animations with alternating steps
 static const struct StepAnimTable sStepAnimTables[] = {
     {
@@ -1641,6 +1645,12 @@ static const struct StepAnimTable sStepAnimTables[] = {
         .anims = sAnimTable_Fishing,
         .animPos = {1, 3, 0, 2},
     },
+#if IS_HNS
+    {
+        .anims = sAnimTable_Kessler,
+        .animPos = {1, 3, 0, 2},
+    },
+#endif
     {},
 };
 

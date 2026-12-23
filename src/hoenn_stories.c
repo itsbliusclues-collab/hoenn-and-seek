@@ -115,8 +115,8 @@
 #define HOENN_STORY_TRAINER_GREEN_ROCKET_2 TRAINER_EDWIN_3
 // (Errands, Johto A's PERCY, TRAINER_CORY_4, keeps his own low levels: you're coaching him.)
 // (K12's granddaughter, TRAINER_CALVIN_4, keeps her own levels: she's just starting out.)
-// K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 as a boy, TRAINER_RICKY_2..4 as a girl) keeps
-// low levels too: a beginner's soft battles.
+// K11's ROBIN (TRAINER_LOLA_3, LOLA_4, ROSE_4 if you're a girl, TRAINER_RICKY_2..4 if you're a boy;
+// UpdateRobin says why there are two sets) keeps low levels too: a beginner's soft battles.
 
 // Story trainers follow the progress ladder (the cap you'd have with LEVEL CAP
 // on), never below their own levels, like OFFICER JENNY's grunts.
@@ -360,9 +360,12 @@ static void UpdateNinjas(void)
 // starts), ROUTE 1's grass, VIRIDIAN, PEWTER's GYM door, CERULEAN, then back
 // on ROUTE 1 with a PIDGEOT once they've called from INDIGO PLATEAU (Brock:
 // "see them in the overworld afterwards with a PIDGEOT"; ROUTE 1, not PALLET,
-// whose screen has no palette left for the PIDGEOT). They're
-// the other gender from the player (VAR_OBJ_GFX_ID_D, only set on their maps:
-// secret bases use it too).
+// whose screen has no palette left for the PIDGEOT).
+//
+// ROBIN looks the same whoever you play as, and everyone says "they" (Aidan,
+// Dec 22: one androgynous sprite, OBJ_EVENT_GFX_ROBIN). Two sets of trainers are
+// left from when ROBIN was the other gender from you (see sStoryTrainers): they
+// differ only in the NIDORINO or NIDORINA, and saves hold their flags.
 //
 // Once you've had the RARE CANDY, ROBIN keeps a schedule (Bryan, Dec 12):
 // mornings on ROUTE 1 with PIDGEOT; days at OAK's lab on MONDAY, WEDNESDAY
@@ -404,13 +407,8 @@ static u8 RobinPlace(u16 robin)
 static void UpdateRobin(void)
 {
     u16 robin = VarGet(VAR_HOENN_STORY_ROBIN);
-    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
     u8 place = RobinPlace(robin);
 
-    if (map == MAP_PALLET_TOWN_HNS || map == MAP_ROUTE1_HNS || map == MAP_VIRIDIAN_CITY_HNS
-     || map == MAP_PEWTER_CITY_HNS || map == MAP_CERULEAN_CITY_HNS || map == MAP_ROUTE22_HNS
-     || map == MAP_PALLET_TOWN_LAB_HNS)
-        VarSet(VAR_OBJ_GFX_ID_D, gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_LASS : OBJ_EVENT_GFX_YOUNGSTER);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_PALLET, robin != HOENN_ROBIN_NONE && place != ROBIN_AT_PALLET);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_LAB, place != ROBIN_AT_LAB);
     FlagSetTo(FLAG_HOENN_HIDE_ROBIN_ROUTE1, robin != HOENN_ROBIN_MET);

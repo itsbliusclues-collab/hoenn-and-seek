@@ -1303,6 +1303,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] **The CLEFAIRY's ship (K24):** on a MONDAY night, a CLEFAIRY stands in the sand south of MT. MOON's square, beside a pile of rocks. Talk to it, then check the pile: without a MOON STONE it says what's missing; with one, STARDUST ×3 and a CLEFAIRY DOLL (to the PC).
 - [ ] **The old challenger (K12):** with 8 KANTO BADGES, GORDON and his TAUROS camp by the small cave east of VICTORY ROAD's entrance on ROUTE 23. He battles on SATURDAYS only, once a week, three times (teams of 4, 5, 6). The week after the third, INDIGO's POKéMON CENTER COOLTRAINER says he reached AGATHA; that SATURDAY he's back at camp: one last battle, TM122 DOUBLE-EDGE. He then lives in ROUTE 2's house with his TAUROS; his granddaughter NELL battles you once.
 - [ ] Do GORDON's levels feel right? He follows the progress ladder like the other story trainers (his teams are written at 58–66 and never go below that).
+- [ ] **GORDON's and NELL's colors (Dec 22):** he's a GENTLEMAN in navy with a burgundy tie, she's a LASS with auburn hair and a blue skirt, on the map and in battle. Do they look right on your screen, at night too?
 
 ## 2.3 stories, Kanto line 4c: routes, third batch (Dec 12; `2.3-stories/kanto.md` K31)
 
@@ -1310,13 +1311,14 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 ## 2.3 stories, Kanto line 4d: routes, fourth batch (Dec 12; `2.3-stories/kanto.md` K11)
 
-- [ ] **A kid from PALLET (K11):** ROBIN (the other gender from you) stands by OAK's lab. Say YES, then talk to them in ROUTE 1's grass: three throws, a PIDGEY. Battle them in VIRIDIAN (south road), at PEWTER's GYM door and by CERULEAN's GYM (POWER ANKLET). The next day, away from CERULEAN, they call from INDIGO PLATEAU; then they're on ROUTE 1 with a PIDGEOT and a RARE CANDY. The journal entry "Kid from PALLET" follows each step.
+- [ ] **A kid from PALLET (K11):** ROBIN (black cap, striped shirt) stands by OAK's lab. Say YES, then talk to them in ROUTE 1's grass: three throws, a PIDGEY. Battle them in VIRIDIAN (south road), at PEWTER's GYM door and by CERULEAN's GYM (POWER ANKLET). The next day, away from CERULEAN, they call from INDIGO PLATEAU; then they're on ROUTE 1 with a PIDGEOT and a RARE CANDY. The journal entry "Kid from PALLET" follows each step.
 
 ## 2.3 stories, Kanto line 4e: ROCKET's leftovers, continued (Dec 12; `2.3-stories/kanto.md` K2)
 
 - [ ] **A letter never sent (K2):** after K1's safe, go to ROUTE 22 at night: SILVER is by the pond. The letter is read out, then choose: YES gives it to him, NO tears it up. Battle him (his INDIGO team), get 2 STAR PIECES. On MONDAY, WEDNESDAY or FRIDAY nights he's outside VIRIDIAN's GYM, with a line for what you chose.
 
 ## ROBIN's training (Dec 12, Bryan; `notes/stories-kanto.md`)
+- [ ] **ROBIN's sprites (Dec 22, RichardPT and Remer):** the same ROBIN as a boy and as a girl, on the map, in battle ("PKMN TRAINER ROBIN") and from behind in the tag battle. Does the throw look right in motion? The emulator only showed it in stills.
 - [ ] After beating ROBIN in CERULEAN, ROBIN, DREW and ELLE are in the yard in front of ROUTE 22's LEAGUE gate; the walk from the fence gap to the gate is still open.
 - [ ] The tag battle: pick three, ROBIN brings three (PIDGEOTTO, RATICATE, NIDORINO or NIDORINA); DREW and ELLE are about ROBIN's level, so ROBIN's Pokémon stay in the fight.
 - [ ] Once a day: a second talk the same day says ROBIN's team is worn out.
@@ -1362,6 +1364,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 ## 2.3 stories, Kanto line 5c: CINNABAR's lab (Dec 12; `2.3-stories/kanto.md` K5)
 
 - [ ] **Under the MANSION (K5, one MEWTWO since Dec 12):** after K4, BLAINE stands in front of the crater's stairs (north of the beach). Before the KANTO champion title he sends you away; as champion without the PROJECT: M page he points you to JENNY in VIRIDIAN; with the page from GIOVANNI's safe he tells how he and FUJI made MEWTWO from MEW's DNA and ROCKET took it the night the MANSION burned, says he'll call JENNY, and steps aside. Down the stairs: two scientists; the terminal gives FUJI's first page, then the PROJECT: M log. KESSLER stands at the back with the armored MEWTWO beside him (talking to MEWTWO first makes him stop you). Beat him and he orders MEWTWO to attack: run once (it steps back to his side), then talk to KESSLER or MEWTWO to fight again; try a MASTER BALL (it bounces back) and another ball (lost), then knock it out: the armored sprite flashes white three times and turns into MEWTWO, KESSLER begs it to protect him and it teleports away at once, JENNY arrives and takes him in, 3 STAR PIECES. Climbing out: MEWTWO over the crater, then toward CERULEAN. CERULEAN CAVE's MEWTWO is there now, pages or not. Check the scene's positions and that the dialogue reads well.
+- [ ] **KESSLER's look (Dec 22):** he has OgJazz's sprites now: gray hair, monocle, purple cravat, in the lab and in battle. He turns right to MEWTWO when he orders it to attack (no lens on that side of his face).
 - [ ] **MEWTWO's choice:** catch MEWTWO in CERULEAN CAVE ("it never once looked at you"). With it in battle it ignores you most turns (loafs, naps, uses another move), and after every battle it was in you say to see MR. FUJI (not after a battle it stayed in the party for). FUJI in the SOUL HOUSE: with MEWTWO in a box he asks you to bring it; with it in the party he apologizes and says CINNABAR, at night. The line after battles changes to CINNABAR. CINNABAR by day: nothing; at night: MEWTWO floats over the crater, speaks, chooses you. Then it obeys and nothing is said after battles; FUJI thanks you. Check the journal's "MEWTWO's choice" entry at each step. Is the disobedience too strong or about right?
 
 ## 2.3 stories, Kanto line 5d: ERIKA's garden (Dec 12; `2.3-stories/kanto.md` K34)
@@ -1474,6 +1477,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 ## 2.3 stories, Hoenn line 9 (Dec 13; `2.3-stories/hoenn.md` H50–H53)
 - [ ] FLANNERY's spars: three on three real days; is the watch scene (told, no battle screen) clear enough? Is BLAISE's team (Lv 52–55 on the progress ladder) a fair fight at that point?
+- [ ] BLAISE's red robes and gray hair (Dec 22): do the reds stand out from the volcanic battle background on your screen?
 - [ ] The egg lady's HAPPINY egg: the day wait after she tells you, and the egg hatching into HAPPINY.
 - [ ] The SPOINK on JAGGED PASS: easy to spot? Does the GRUMPIG's battle read as a fair trade, and does the SPOINK in the hot spring look right?
 - [ ] The cookie stand: FALLARBOR MART's woman gives the flour as a line, not an item; is that clear? Five LAVA COOKIES a week worth it?
@@ -1489,6 +1493,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The three gauges (crates on ROUTES 119, 120 and 121): easy to find from the field worker's line? Does the INSTITUTE's forecaster make the weather days easy enough to catch?
 - [ ] The rewards: a rock per reading, then PEAT BLOCK + LIGHT CLAY, a PEAT BLOCK each week. Fair for three trips on weather days?
 - [ ] The CASTFORM test: SCIENTIST FARREN's three Pokémon are Lv 30, a gentle show. Too easy, or right for a demonstration?
+- [ ] FARREN's own look (brown hair, sky-blue tie, a rain cloud over his flask): does it read well in battle and on the map?
 - [ ] The PELIPPER post: the woman's directions to the five houses clear enough? Is the "before 6 PM" limit tight enough to matter (FORTREE to LILYCOVE by Fly)?
 - [ ] The five letters' gossip lines: do they read right next to what they point at?
 
@@ -1497,6 +1502,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 - [ ] The portrait: does the contest painting of your lead look right in each style? Is a week on the wall too long before the poster?
 - [ ] The LOTTERY watch: three times of day in one day (morning, afternoon, evening, night). Is the count line clear about trying another time?
 - [ ] LESTER's team (SMEARGLE with Spore + Focus Sash, a Protean KECLEON, MR. MIME's screens): fair at its scaled level?
+- [ ] LESTER's younger look (green suit, brown hair): does it read well on a phone screen, walking in and in battle?
 - [ ] MT. PYRE's visitor: is the trip to LAVENDER's SOUL HOUSE and back worth a CLEANSE TAG and a SPELL TAG?
 
 ## 2.3 stories, Hoenn line 12 (Dec 14; `2.3-stories/hoenn.md` H63–H66)

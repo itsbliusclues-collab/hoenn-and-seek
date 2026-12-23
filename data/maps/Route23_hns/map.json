@@ -22,7 +22,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_HOENN_GORDON",
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
+      "graphics_id": "OBJ_EVENT_GFX_GORDON",
       "x": 19,
       "y": 23,
       "elevation": 3,

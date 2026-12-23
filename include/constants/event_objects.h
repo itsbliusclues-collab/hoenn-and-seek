@@ -596,7 +596,24 @@
 #define OBJ_EVENT_GFX_OFFICER_JENNY             554
 // Hoenn & Seek 2.3: the Squirtle Squad's leader, SQUIRTLE in sunglasses (tools/hoenn/draw_squad_leader.py)
 #define OBJ_EVENT_GFX_SQUAD_LEADER              555
-#define NUM_OBJ_EVENT_GFX                        556
+// Hoenn & Seek 2.3 K11: ROBIN, by RichardPT and Remer (tools/hoenn/install_robin_sprites.py)
+#define OBJ_EVENT_GFX_ROBIN                     556
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer: HnS's COOLTRAINER M in a palette with blue hair
+#define OBJ_EVENT_GFX_DAMIAN                    557
+// Hoenn & Seek 2.3 K12: GORDON and NELL, the GENTLEMAN and the LASS recolored (tools/hoenn/draw_gordon_nell.py)
+#define OBJ_EVENT_GFX_GORDON                    558
+#define OBJ_EVENT_GFX_NELL                      559
+// Hoenn & Seek: KESSLER, ROCKET's chief scientist (OgJazz; tools/hoenn/install_kessler_sprites.py)
+#define OBJ_EVENT_GFX_KESSLER                   560
+// Hoenn & Seek 2.3, H61: LESTER, the LOTTERY forger (tools/hoenn/draw_lester.py)
+#define OBJ_EVENT_GFX_LESTER                    561
+// Hoenn & Seek 2.3: FARREN, the WEATHER INSTITUTE's CASTFORM scientist (tools/hoenn/draw_farren_sprites.py)
+#define OBJ_EVENT_GFX_FARREN                    562
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader (tools/hoenn/draw_duke.py)
+#define OBJ_EVENT_GFX_DUKE                      563
+// Hoenn & Seek 2.3 H50: BLAISE, FLANNERY's grandfather (tools/hoenn/draw_blaise_sprites.py)
+#define OBJ_EVENT_GFX_BLAISE                    564
+#define NUM_OBJ_EVENT_GFX                        565
 
 
 // These are dynamic object gfx ids.
@@ -803,6 +820,15 @@
 #define OBJ_EVENT_PAL_TAG_DAN                     0x11A2
 #define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A3 // Hoenn & Seek 2.3 P11 (0x11A0 on hoenn)
 #define OBJ_EVENT_PAL_TAG_SQUAD_LEADER            0x11A4 // Hoenn & Seek 2.3: SQUIRTLE's normal overworld palette
+#define OBJ_EVENT_PAL_TAG_ROBIN                   0x11A5 // Hoenn & Seek 2.3 K11
+#define OBJ_EVENT_PAL_TAG_DAMIAN                  0x11A6 // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_GORDON                  0x11A7 // Hoenn & Seek 2.3 K12
+#define OBJ_EVENT_PAL_TAG_NELL                    0x11A8
+#define OBJ_EVENT_PAL_TAG_KESSLER                 0x11A9 // Hoenn & Seek: KESSLER
+#define OBJ_EVENT_PAL_TAG_LESTER                  0x11AA // Hoenn & Seek 2.3, H61
+#define OBJ_EVENT_PAL_TAG_FARREN                  0x11AB // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_DUKE                    0x11AC // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_BLAISE                  0x11AD // Hoenn & Seek 2.3 H50
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
