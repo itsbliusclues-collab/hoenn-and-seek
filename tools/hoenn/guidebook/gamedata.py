@@ -148,7 +148,7 @@ def wild(place, method, weather=None):
             continue
         name = re.sub(r"^(Unown).*", r"\1", r["name"])
         e = out.setdefault(name, {"dex": r["dex"], "sp": token_of(r), "name": name, "day": 0, "night": 0, "lo": 999, "hi": 0})
-        lv = [int(x) for x in str(r["level"]).split("-")]
+        lv = sorted(int(x) for x in str(r["level"]).split("-"))
         e["lo"], e["hi"] = min(e["lo"], lv[0]), max(e["hi"], lv[-1])
         # "15% day, 50% night" where they differ; pct alone is then only the larger one
         both = re.match(r"(\d+)% day, (\d+)% night", r.get("pct_text", ""))

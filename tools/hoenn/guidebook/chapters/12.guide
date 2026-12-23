@@ -60,7 +60,7 @@ quest SEAFOAM_TITANS
 quest JYNX_HOME
 
 == Viridian City Gym
-- BLUE is home. The arrow tiles push you along: the line on the map shows how to get past.
+- BLUE is home. The way to him is open: he wants the battle as much as you do.
 map ViridianCity_Gym ViridianCity > 5,3
 boss TRAINER_BLUE_HNS | Blue | Viridian City Gym
   text No single type beats him. That's the point. Think one POKéMON ahead, and switch when you have to.

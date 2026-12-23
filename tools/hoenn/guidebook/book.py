@@ -223,7 +223,7 @@ def exit_label(here, other):
 
 def place_name(loc):
     """A location the way the book writes it."""
-    for a, c in (("Mahoganytown", "Mahogany Town"), (" Normal", ""), ("Victory Road Kanto", "Victory Road"), ("Hoenn ", ""), ("Fuchsia City Safari", "Safari")):
+    for a, c in (("Mahoganytown", "Mahogany Town"), (" Normal", ""), ("Victory Road Kanto", "Victory Road"), ("Hoenn ", ""), ("Enterance", "Entrance"), ("Fuchsia City Safari", "Safari")):
         loc = loc.replace(a, c)
     return loc
 
@@ -906,6 +906,7 @@ def main():
     import front
     home, regions = front.page(pic, chapters, a.worlds)
     page = open(os.path.join(HERE, "page.html"), encoding="utf-8").read().replace("{{HOME}}", home).replace("{{PAGES}}", pages + dex)
+    page = re.sub(r"fetch(?:&#x27;|'|’)D\b", "fetch’d", page)
     css = open(os.path.join(HERE, "style.css"), encoding="utf-8").read() + "\n"
     for sheet in [pic.sprites] + list(pic.maps.values()) + regions:
         css += sheet.write(os.path.join(a.out, "img"))
