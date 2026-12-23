@@ -834,7 +834,6 @@ gSpecials::
 	def_special HoennFriendTypeReaction
 	def_special HoennNeighborStage @ 2.1-15
 	def_special HoennNeighborTownArm @ 2.1-16
-	def_special HoennNeighborLeaveDir @ 2.1-16
 	def_special HoennLoadNeighborMarill
 	def_special HoennStartNeighborDemo
 	def_special HoennEndNeighborDemo
@@ -1000,3 +999,4 @@ gSpecials::
 	def_special HoennSinnohExtraState         @ Dec 21: PAUL + REGGIE, ZOEY, RILEY (hoenn_sinnoh_extras.c)
 	def_special HoennSinnohExtraBattleEnded
 	def_special HoennRileyAuraRead
+	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)

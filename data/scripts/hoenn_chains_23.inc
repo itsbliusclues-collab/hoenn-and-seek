@@ -619,7 +619,7 @@ HoennSeek_Text_ChainSabrinaWaitStation:
 HoennSeek_Text_ChainSabrinaStation1:
 	.string "{PLAYER}. I've been sitting here\n"
 	.string "since the first train.\p"
-	.string "If I close my eyes, I could see\n"
+	.string "If I closed my eyes, I could see\n"
 	.string "where that ABRA is right now.\p"
 	.string "I haven't. I won't.\p"
 	.string "Some things should be found, not\n"
@@ -678,8 +678,8 @@ HoennSeek_Text_CallSabrinaChain:
 	.string "It's an old ALAKAZAM now, with a\n"
 	.string "family that loves it.\p"
 	.string "He said a trainer went with her\n"
-	.string "every weekend. …That's you,\l"
-	.string "isn't it? I knew it!$"
+	.string "every weekend, and he described\l"
+	.string "you right down to your shoes!$"
 
 @ ---------------------------------------------------------------- 2.3 P9d: JUAN's weekend chain
 @ Four weekends: the CONTEST LOBBY (WALLACE, his student, has never seen him in a
@@ -886,5 +886,5 @@ HoennSeek_Text_CallJuanChain:
 	.string "Everybody stood up. Even I did, in\n"
 	.string "KANTO. I cried a little. Okay, a lot.\p"
 	.string "Afterwards JUAN told the camera a\n"
-	.string "young TRAINER helped him get ready.\l"
-	.string "I knew it was you!$"
+	.string "young TRAINER helped him get\l"
+	.string "ready. Then he said your name!$"

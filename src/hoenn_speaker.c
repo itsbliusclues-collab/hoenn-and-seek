@@ -23,6 +23,11 @@
 // ("KURT is hard at work."), with a "NAME: " label (the text names its own
 // speaker), with "(", or with "Obtained", "Received" or "Registered".
 //
+// Narration that reads like speech ("The KOFFING fled into the dark…") opens with
+// {NARRATION} (charmap.txt: a pause of no length, so it draws nothing), on every
+// page that needs it. The speaker's card comes back on the next page without it
+// (Dec 22 event review).
+//
 // Text that labels its own speaker ("MAY: Hi!") gets that label as its card
 // instead, and the label comes off the text (HoennLabelSpeaker), except on
 // signs, TVs and PCs ("EAST: CENTER AREA" stays a sign).
@@ -65,6 +70,7 @@ static EWRAM_DATA u16 sPendingGfx = 0;
 static EWRAM_DATA u16 sSpeakerGfx = 0;
 static EWRAM_DATA const u8 *sAutoName = NULL; // the card this file set, if any
 static EWRAM_DATA bool8 sPendingIsObject = FALSE;
+static EWRAM_DATA bool8 sAfterNarration = FALSE; // the page before opened with {NARRATION}
 static EWRAM_DATA bool8 sFromSign = FALSE;   // the script came from a sign, TV, PC…
 static EWRAM_DATA const u8 *sLabelSpeaker = NULL; // the last "NAME: " label's card, while it holds
 #define LABEL_MAX 16
@@ -488,12 +494,38 @@ static bool32 IsUpperOrPunct(u8 c)
 static const u8 sObtained[] = _("Obtained");
 static const u8 sReceived[] = _("Received");
 static const u8 sRegistered[] = _("Registered");
+static const u8 sToThePC[] = _("to the PC.");
+static const u8 sNicknameAsk[] = _("Do you want to give a nickname");
+
+// Does this page (up to its \p) say so?
+static bool32 PageContains(const u8 *str, const u8 *what)
+{
+    for (; *str != EOS && *str != CHAR_PROMPT_CLEAR; str++)
+    {
+        if (StartsWith(str, what))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Does the page open with {NARRATION} (among other codes)?
+static bool32 IsMarkedNarration(const u8 *str)
+{
+    for (; *str == EXT_CTRL_CODE_BEGIN; str += 1 + GetExtCtrlCodeLength(str[1]))
+    {
+        if (str[1] == EXT_CTRL_CODE_PAUSE && str[2] == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
 
 // TRUE if the text reads as the speaker talking, not as narration.
 static bool32 IsSpeech(const u8 *str, const u8 *name)
 {
     u32 i;
 
+    if (IsMarkedNarration(str))
+        return FALSE;
     // Skip text speed, colour and sound codes at the start.
     while (*str == EXT_CTRL_CODE_BEGIN)
         str += 1 + GetExtCtrlCodeLength(str[1]);
@@ -508,6 +540,10 @@ static bool32 IsSpeech(const u8 *str, const u8 *name)
     if (str[0] == CHAR_LEFT_PAREN)
         return FALSE;
     if (StartsWith(str, sObtained) || StartsWith(str, sReceived) || StartsWith(str, sRegistered))
+        return FALSE;
+    // "The DOLL was transferred to the PC.", "Do you want to give a nickname to this
+    // TOTODILE?": the game asks that one, not whoever gave it to you.
+    if (PageContains(str, sToThePC) || PageContains(str, sNicknameAsk))
         return FALSE;
 
     // "KURT is hard at work.", "KESSLER's desk drawer is open." name a
@@ -555,6 +591,7 @@ void HoennAutoSpeaker(const u8 *str)
     else
         gSpeakerName = NULL;
     sAutoName = gSpeakerName;
+    sAfterNarration = str != NULL && IsMarkedNarration(str);
 }
 
 // Called right after the message is expanded into gStringVar4. A line that
@@ -644,12 +681,14 @@ void HoennSpeakerNewPage(struct TextPrinter *printer)
 {
     const u8 *page = printer->printerTemplate.currentChar;
     const u8 *card;
+    bool32 afterNarration = sAfterNarration;
     u32 i;
 
     if (printer->printerTemplate.windowId != 0 || IsFieldMessageBoxHidden() || !LabelsAllowed())
         return;
     if (gSpeakerName != NULL && gSpeakerName != sAutoName)
         return; // the script's own card
+    sAfterNarration = IsMarkedNarration(page);
     while (*page == EXT_CTRL_CODE_BEGIN)
         page += 1 + GetExtCtrlCodeLength(page[1]);
 
@@ -679,9 +718,22 @@ void HoennSpeakerNewPage(struct TextPrinter *printer)
     }
     // A page of narration ("{PLAYER} put away…", "KESSLER's desk drawer is
     // open.") drops a card this file set.
-    if (gSpeakerName != NULL && !IsSpeech(page, gSpeakerName))
+    if (gSpeakerName != NULL && !IsSpeech(printer->printerTemplate.currentChar, gSpeakerName))
     {
         TrySpawnAndShowNamebox(NULL, NAME_BOX_BASE_TILE_NUM);
         sAutoName = NULL;
+    }
+    // After a {NARRATION} page the speaker goes on, card and all. Narration found by
+    // its wording doesn't do this: its next page is often more narration.
+    else if (gSpeakerName == NULL && afterNarration)
+    {
+        card = NameOfSprite(sSpeakerGfx);
+        if (card == NULL)
+            card = sLabelSpeaker;
+        if (card != NULL && IsSpeech(printer->printerTemplate.currentChar, card))
+        {
+            TrySpawnAndShowNamebox(card, NAME_BOX_BASE_TILE_NUM);
+            sAutoName = gSpeakerName;
+        }
     }
 }

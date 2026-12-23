@@ -256,15 +256,21 @@ class Emu:
 
     def _shift_time(self, state_in, state_out, seconds):
         """Move local time forward by `seconds` (negative: back) by changing
-        SaveBlock2's localTimeOffset (local = RTC - offset), kept normalized."""
+        SaveBlock2's localTimeOffset (local = RTC - offset), kept normalized. gLocalTime,
+        which clock() reads, moves with it: the game refreshes it only now and then, and
+        a second set_hour on a stale reading would land hours off."""
         sb2 = self._sb2(state_in) + self.SB2_TIME_OFFSET
         out = self.run([f"loadstate {state_in}", f"r16 {sb2:x}", f"r8 {sb2 + 2:x}", f"r8 {sb2 + 3:x}", f"r8 {sb2 + 4:x}"])
         d, h, m, sec = [int(l.split(": ")[1], 16) for l in out]
         sx = lambda x, bits: x - (1 << bits) if x & (1 << (bits - 1)) else x
         total = sx(d, 16) * 86400 + sx(h, 8) * 3600 + sx(m, 8) * 60 + sx(sec, 8) - seconds
         d, rest = divmod(total, 86400); h, rest = divmod(rest, 3600); m, sec = divmod(rest, 60)
+        lt, c = self.s("gLocalTime"), self.clock(state_in)
+        ld, lrest = divmod(c["days"] * 86400 + c["hour"] * 3600 + c["minute"] * 60 + seconds, 86400)
         self.run([f"loadstate {state_in}", f"w16 {sb2:x} {d & 0xFFFF}", f"w8 {sb2 + 2:x} {h}",
-                  f"w8 {sb2 + 3:x} {m}", f"w8 {sb2 + 4:x} {sec}", "wait 2", f"savestate {state_out}"])
+                  f"w8 {sb2 + 3:x} {m}", f"w8 {sb2 + 4:x} {sec}", "wait 2",
+                  f"w16 {lt:x} {ld & 0xFFFF}", f"w8 {lt + 2:x} {lrest // 3600}",
+                  f"w8 {lt + 3:x} {lrest % 3600 // 60}", f"savestate {state_out}"])
         return state_out
 
     def set_hour(self, state_in, state_out, hour):
@@ -379,19 +385,21 @@ class Emu:
     def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False):
         """Auto-win the current battle: foe battlers get HP 1 and Atk/SpA 1, then A is mashed.
         guard=True also puts our battlers back at 200 HP with no status every round
-        (stay under max HP: long battles against strong teams of six). Returns (texts, still_in_battle)."""
+        (stay under max HP: long battles against strong teams of six). A fainted Pokémon is left alone (w16nz):
+        with HP again it would attack without a sprite, and the game hangs.
+        Returns (texts, still_in_battle)."""
         bm, main = self.s("gBattleMons"), self.s("gMain")
         cmds = [f"loadstate {state_in}"]
         for i in range(rounds):
             for b in (1, 3):  # foes: Atk/SpA 1 (and HP if hp is given)
                 base = bm + 136 * b
-                cmds += [f"w16 {base + 2:x} 1", f"w16 {base + 8:x} 1"] + ([f"w16 {base + 42:x} {hp}"] if hp is not None else [])
+                cmds += [f"w16 {base + 2:x} 1", f"w16 {base + 8:x} 1"] + ([f"w16nz {base + 42:x} {hp}"] if hp is not None else [])
             for b in (0, 2):  # us: Atk/SpA/Spe 999
                 base = bm + 136 * b
                 cmds += [f"w16 {base + 2:x} 999", f"w16 {base + 6:x} 999", f"w16 {base + 8:x} 999"]
                 cmds += [f"w8 {base + 37 + m:x} 20" for m in range(4)]  # PP never runs out
                 if guard:  # HP (+42), and no status (status1, +80): a sleeping lead stalls the bot
-                    cmds += [f"w16 {base + 42:x} 200", f"w32 {base + 80:x} 0"]
+                    cmds += [f"w16nz {base + 42:x} 200", f"w32 {base + 80:x} 0"]
             if i % 2 == 0:  # pick a move explicitly: FIGHT, then rotate through moves 1-3
                 extra = [[], ["RIGHT"], ["DOWN"], ["DOWN", "RIGHT"]][(i // 2) % 4]
                 cmds += ["press UP 2", "wait 3", "press LEFT 2", "wait 3", "press A 4", "wait 20",

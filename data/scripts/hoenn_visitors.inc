@@ -490,15 +490,15 @@ HoennSeek_Text_VisitorCandiceAgain::
 HoennSeek_Text_VisitorCandiceChallenge::
 	.string "CANDICE: Wait, you're JOHTO's\n"
 	.string "CHAMPION? No way! So cool!\p"
-	.string "Let's battle! Me and my ICE\n"
-	.string "POKéMON, focused to the max!$"
+	.string "Let's battle! My ICE POKéMON and I\n"
+	.string "have been waiting for this!$"
 
 HoennSeek_Text_VisitorCandiceDefeat:
 	.string "Wow! Now that's what\n"
 	.string "I call real focus!$"
 
 HoennSeek_Text_VisitorCandiceWon::
-	.string "CANDICE: You really focused! I can\n"
+	.string "CANDICE: That was amazing! I can\n"
 	.string "learn a lot from you.\p"
 	.string "Here! This rock makes a hailstorm\n"
 	.string "last longer. Super useful!$"
@@ -513,8 +513,8 @@ HoennSeek_Text_VisitorCandiceDone::
 	.string "our match. Next week, okay?$"
 
 HoennSeek_Text_VisitorCandiceNo::
-	.string "CANDICE: That's okay! I'll be\n"
-	.string "here, focusing!$"
+	.string "CANDICE: That's okay! I've got\n"
+	.string "shopping to do anyway!$"
 
 @ ---------------------------------------------------------------- AARON
 @ SINNOH's ELITE FOUR, BUG type. Games: young, proud of how beautiful and
@@ -738,15 +738,14 @@ HoennSeek_Text_VisitorByronFirst::
 	.string "I came to see this DEVON company's\n"
 	.string "steel! They say it's the best!\p"
 	.string "BASTIODON and I will be the judges\n"
-	.string "of that! BWAHAHA!$"
+	.string "of that!$"
 
 HoennSeek_Text_VisitorByronAgain::
 	.string "BYRON: My son ROARK is a GYM\n"
 	.string "LEADER too! ROCK type!\p"
 	.string "He says ROCK is tougher than STEEL.\n"
 	.string "Ha! The boy's got spirit!\p"
-	.string "Don't tell him I said that.\n"
-	.string "BWAHAHA! BWAHAHA!$"
+	.string "Don't tell him that! BWAHAHA!$"
 
 HoennSeek_Text_VisitorByronChallenge::
 	.string "BYRON: HOENN's CHAMPION?\n"
@@ -765,16 +764,16 @@ HoennSeek_Text_VisitorByronWon::
 	.string "But no tricks while wearing it!$"
 
 HoennSeek_Text_VisitorByronRematch::
-	.string "BYRON: BWAHAHA! Again! I'll hammer\n"
+	.string "BYRON: Beaten again! I'll hammer\n"
 	.string "my team harder! Next week!$"
 
 HoennSeek_Text_VisitorByronDone::
 	.string "BYRON: BASTIODON needs a polish.\n"
-	.string "Next week! BWAHAHA!$"
+	.string "Come back next week!$"
 
 HoennSeek_Text_VisitorByronNo::
-	.string "BYRON: No? BWAHAHA! Then I'll go\n"
-	.string "look at more steel!$"
+	.string "BYRON: No? Then I'll go look at\n"
+	.string "more steel!$"
 
 @ ---------------------------------------------------------------- BERTHA
 @ SINNOH's ELITE FOUR, GROUND type. Games: a warm grandmother who calls you
@@ -787,8 +786,8 @@ HoennSeek_Text_VisitorBerthaFirst::
 	.string "Come for the hot springs too?\p"
 	.string "I'm BERTHA. One of SINNOH's ELITE\n"
 	.string "FOUR. GROUND POKéMON.\p"
-	.string "My old bones love this town's\n"
-	.string "springs. Ahahaha!\p"
+	.string "My old bones love this\n"
+	.string "town's springs.\p"
 	.string "And HIPPOWDON loves a bath in the\n"
 	.string "hot sand. Look at it smile.$"
 
@@ -817,8 +816,8 @@ HoennSeek_Text_VisitorBerthaWon::
 	.string "battle. Keeps you going.$"
 
 HoennSeek_Text_VisitorBerthaRematch::
-	.string "BERTHA: Ahahaha! Beaten again!\n"
-	.string "Come see me next week, child.$"
+	.string "BERTHA: My, my. Beaten again! Come\n"
+	.string "see me next week, child.$"
 
 HoennSeek_Text_VisitorBerthaDone::
 	.string "BERTHA: HIPPOWDON's napping in the\n"
@@ -981,8 +980,9 @@ HoennSeek_Text_VisitorDuoWon::
 	.string "MAGMORTAR grow with these.$"
 
 HoennSeek_Text_VisitorDuoWon2::
-	.string "FLINT: One spark, one flame! We'll\n"
-	.string "beat you next time, CHAMPION!$"
+	.string "FLINT: Now that got my fire going!\n"
+	.string "We'll beat you next\l"
+	.string "time, CHAMPION!$"
 
 HoennSeek_Text_VisitorDuoRematch::
 	.string "FLINT: Ha! Beaten together! VOLKNER,\n"

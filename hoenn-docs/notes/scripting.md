@@ -28,7 +28,7 @@ Hoenn & Seek's scripts are `data/scripts/hoenn_*.inc`, its specials are at the e
 | The follower's name | `specialvar VAR_RESULT, HoennBufferFollower`: TRUE if one follows; nickname in STR_VAR_1, species in STR_VAR_2 [13] |
 | Is the player running or biking? | `specialvar VAR_RESULT, HoennPlayerIsRushing`, **before `lockall`**: locking stops the player and clears the dash flag [18] |
 | A camera pan and back | `HoennSeek_EventScript_StarterPanTo` (target `VAR_0x8008`/`0x8009`) and `…StarterPanBack` (`hoenn_starters.inc`; they keep your tile in `VAR_0x800A`/`0x800B`) [17r] |
-| Someone walks off | `specialvar VAR_RESULT, HoennNeighborLeaveDir` finds open land away from you; `special HoennJennyLeave` for JENNY. Walk until off screen (about 8 tiles across or 6 down), then `removeobject` |
+| Someone leaves | `VAR_0x8004` = who, `VAR_0x8005` = `HOENN_LEAVE_WALK`, `_RUN`, `_FLY` (over the trees) or `_FLOAT`, `closemessage`, then `call HoennSeek_EventScript_LeaveOffScreen` (`hoenn_leave.inc`): it finds the way off screen, waits and removes them, or fades them if they're walled in. `special HoennJennyLeave` for JENNY and her GROWLITHE [Dec 22 event review] |
 | Follow a light or a Pokémon through a map | a path in `data/hoenn/light_paths.json` (`events-hidden-places.md`, night dive A) [25a, 32, H44] |
 | An object flashes white and becomes another | `special HoennFlashObjectWhite` (local ID `VAR_0x8004`, flashes `VAR_0x8005`) + `waitstate` [K5] |
 | Redraw the map in place | behind a fade: set metatiles, `addobject`, `special DrawWholeMapView`. `special HoennDebugReloadMap` reloads the map but ends the script (it works in release builds) [K16, K34] |
