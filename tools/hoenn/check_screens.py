@@ -72,6 +72,12 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 P = lambda *a: os.path.join(ROOT, *a)
 
 OBJECT_SLOTS, PALETTE_SLOTS = 16, 16
+# HS2 night lights (Dec 23): a light never becomes an object event. SpawnLightSprite
+# makes a plain sprite for it, with OBJ_EVENT_PAL_TAG_LIGHT, reserved below, and 4 tiles
+# out of RESERVED_TILES. So Rustboro's lamp posts (light type 6) aren't counted. Johto's
+# and Kanto's lights still are, as they always were: leaving them out would make the
+# generators put more Pokémon in towns that were laid out and looked at without them.
+HOENN_LAMP = ("OBJ_EVENT_GFX_SMALL_LIGHT_HNS", "6")
 # Slots the map's objects can't use (measured in the emulator, 2.1-03): player,
 # follower, one scripted object.
 RESERVED_OBJECTS = 3
@@ -335,6 +341,8 @@ def count_map(m, scenario):
         if o.get("script") == "HoennSeek_EventScript_PangeaSlot":
             continue
         if o.get("flag") in hidden:
+            continue
+        if (o["graphics_id"], o.get("trainer_sight_or_berry_tree_id")) == HOENN_LAMP:
             continue
         objs.append(o)
     groups = {}

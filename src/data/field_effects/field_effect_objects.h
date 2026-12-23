@@ -131,6 +131,7 @@ const struct SpriteTemplate *const gFieldEffectLightTemplates[] = {
     [LIGHT_TYPE_SMALL_LAMP]           = &gFieldEffectObjectTemplate_SmallLight_Hns,
     [LIGHT_TYPE_LIGHTHOUSE]           = &gFieldEffectObjectTemplate_BallLight_Hns,
     [LIGHT_TYPE_BATTLE_FRONTIER_ARCH] = &gFieldEffectObjectTemplate_BallLight_Hns,
+    [LIGHT_TYPE_HOENN_LAMP]           = &gFieldEffectObjectTemplate_SmallLight_Hns,
 #else
     [LIGHT_TYPE_BALL]             = &gFieldEffectObjectTemplate_BallLight,
     [LIGHT_TYPE_PKMN_CENTER_SIGN] = &gFieldEffectObjectTemplate_PokeCenterLight,

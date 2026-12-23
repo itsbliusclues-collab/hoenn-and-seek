@@ -1812,5 +1812,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] NUZLOCKE in HOENN: catch one Pokémon on ROUTE 101 and one on ROUTE 102. Each route allows one, and JOHTO's and KANTO's routes aren't used up by it.
 - [ ] POKéMON CENTER: NO: the cruise's bed on the way to HOENN says no to healing, and the ship still arrives.
 - [ ] The new descriptions of NUZLOCKE, EXP. MULTIPLIER, NATURE MINTS, PLAYER EVs and TRAINER STATS fit their box.
-- [ ] PARTY LIMIT 1: TATE & LIZA battle your one Pokémon (won in the emulator). Losing to them, and the tag battles with a partner, haven't been played with one Pokémon.
+- [ ] PARTY LIMIT 1: TATE & LIZA battle your one Pokémon (won in the emulator). Losing to them, and the screen where you choose Pokémon for a tag battle, haven't been played with one.
 - [ ] EVO LIMIT: LUCAS adds that one that could have evolved is okay.
+
+## Hoenn's night lights (Dec 23; `notes/time-and-weather.md`)
+- [ ] Stand in RUSTBORO or MAUVILLE from evening into night: do the windows and lamps come up as smoothly as GOLDENROD's?

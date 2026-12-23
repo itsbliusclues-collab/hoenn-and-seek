@@ -1,0 +1,143 @@
+{
+  "_comment": [
+    "Which windows and lamps glow at night in HOENN. Read by tools/hoenn/gen_hoenn_night_lights.py,",
+    "whose header explains every key. JOHTO's and KANTO's tilesets came with their lights; Emerald's had none.",
+    "Tile numbers are the game's (a secondary tileset starts at 512). Colours are 0-15, palettes 0-12."
+  ],
+  "tilesets": {
+    "general": {
+      "why": "POKéMON CENTER and MART doors, GYM windows and doors, the red house. The small lake shared the CENTER door's palette, so it moves to palette 0, which has the same blues and never glows.",
+      "repaint": [{"what": "small lake", "everywhere": true, "tiles": [286], "from": 1, "to": 0}],
+      "palettes": {"4": {"set": {"3": [222, 230, 238], "4": [189, 205, 230], "5": [156, 180, 222]}}},
+      "overlay": [
+        {"what": "red house's window, top", "tile": 166, "pal": 5, "colors": {"2": 3, "3": 4}, "new_tile": 167, "new_pal": 4, "metatiles": {"general": [11], "slateport": [721, 729]}},
+        {"what": "red house's window, bottom", "tile": 182, "pal": 5, "colors": {"3": 4, "4": 5}, "new_tile": 183, "new_pal": 4, "metatiles": {"general": [19]}}
+      ],
+      "lights": {"1": [9, 10], "4": [3, 4, 5], "5": [9, 10]}
+    },
+    "petalburg": {
+      "why": "LITTLEROOT's houses (6), BIRCH's lab (8), OLDALE's houses (9)",
+      "lights": {"6": [9, 10], "8": [9, 10], "9": [9, 10]}
+    },
+    "rustboro": {
+      "why": "Everything glass, DEVON's dark windows, the street lamps. The paving uses the windows' colours too, so the windows get their own.",
+      "palettes": {
+        "8": {"set": {"1": [205, 213, 230]}},
+        "10": {"set": {"8": [41, 49, 90], "13": [222, 230, 238], "14": [156, 180, 222], "15": [156, 180, 213]}},
+        "11": {"set": {"15": [65, 74, 106]}},
+        "12": {"copy": 11, "night": {"8": [156, 213, 255], "15": [98, 164, 222]}}
+      },
+      "recolor": [
+        {"what": "flower shop and CUTTER's windows", "tiles": [713, 729], "pal": 8, "colors": {"9": 1}},
+        {"what": "grey houses' windows (the fountain shares colour 10)", "tiles": [597, 598], "pal": 10, "colors": {"10": 15}},
+        {"what": "DEVON's windows: the lit half of the pane is the outlines' colour", "tiles": [811, 840, 841, 856], "pal": 11, "colors": {"7": 15}},
+        {"what": "street lamps' glass", "tiles": [688, 689], "pal": 5, "colors": {"2": 13, "4": 14}}
+      ],
+      "repaint": [
+        {"what": "DEVON's windows, tan houses' windows", "tiles": [811, 840, 841, 856, 674, 675, 690, 691], "from": 11, "to": 12, "except": [714]},
+        {"what": "ROUTE 104's pond", "tiles": [642, 646, 650, 654, 658, 662, 666, 670], "from": 1, "to": 0},
+        {"what": "street lamps' glass", "tiles": [688, 689], "from": 5, "to": 10}
+      ],
+      "lights": {"8": [1, 10], "10": [13, 14, 15], "12": [8, 9, 10, 15]}
+    },
+    "mauville": {
+      "why": "Houses (7), the GAME CORNER's bulbs, lamps and shop windows (10). The BATTLE TENT's canvas keeps dark in a copy of palette 1; only its door is glass. ROUTE 111's TRAINER HILL (11).",
+      "palettes": {
+        "8": {"set": {"1": [255, 255, 180], "7": [238, 238, 90]}},
+        "12": {"copy": "general:1"}
+      },
+      "repaint": [{"what": "BATTLE TENT's canvas and emblem", "tiles": [780, 781, 824, 825, 827, 828, 829, 830, 841, 843, 844, 845, 846, 851, 852], "from": 1, "to": 12}],
+      "overlay": [
+        {"what": "arched window's lower pane, left", "tile": 569, "pal": 7, "colors": {"1": 1, "2": 7}, "new_tile": "blank", "new_pal": 8, "metatiles": {"mauville": [631, 678]}},
+        {"what": "arched window's lower pane, right", "tile": 570, "pal": 7, "colors": {"1": 1, "2": 7}, "new_tile": "blank", "new_pal": 8, "metatiles": {"mauville": [631, 678]}}
+      ],
+      "lights": {"7": [15], "8": [1, 7], "11": [7, 8], "10": [1, 2, 9, 10]}
+    },
+    "slateport": {
+      "why": "FAN CLUB (10), harbour portholes (palette 1), museum (8). The harbour's painted bubbles and the BATTLE TENT's canvas aren't glass.",
+      "palettes": {
+        "8": {"set": {"9": [41, 49, 90]}, "night": {"9": [115, 189, 246]}},
+        "12": {"copy": "general:1"}
+      },
+      "recolor": [{"what": "museum's windows (its dark entrance shares colour 8)", "tiles": [857], "pal": 8, "colors": {"8": 9}}],
+      "repaint": [
+        {"what": "BATTLE TENT's canvas and emblem", "tiles": [603, 619, 635, 652, 662, 663, 805, 806, 822, 837, 838, 853, 854], "from": 1, "to": 12},
+        {"what": "harbour's painted bubbles", "tiles": [843, 859, 875], "from": 1, "to": 12}
+      ],
+      "lights": {"8": [9], "10": [10]}
+    },
+    "fallarbor": {
+      "why": "Houses' windows (7). The telescope on the roof shared their colours.",
+      "palettes": {
+        "7": {"set": {"8": [90, 172, 172], "15": [131, 197, 222]}},
+        "12": {"copy": "general:1"}
+      },
+      "recolor": [{"what": "telescope", "tiles": [778, 779, 780, 794, 795], "pal": 7, "colors": {"9": 8, "10": 15}}],
+      "repaint": [{"what": "BATTLE TENT's canvas and emblem", "tiles": [846, 847, 862, 863, 879, 892, 893, 894, 895, 908, 909, 910, 911, 924, 925], "from": 1, "to": 12}],
+      "lights": {"7": [9, 10]}
+    },
+    "lilycove": {
+      "why": "Houses (8), museum (10, a copy of 8), motel (9), the little lighthouse's lamp (7). The harbour's stripes and the CONTEST HALL's trim aren't glass.",
+      "palettes": {
+        "10": {"copy": 8},
+        "12": {"copy": "general:1"}
+      },
+      "repaint": [
+        {"what": "museum's windows", "tiles": [662, 665], "from": 8, "to": 10},
+        {"what": "harbour's stripes", "tiles": [907, 923, 939], "from": 1, "to": 12},
+        {"what": "CONTEST HALL's trim", "tiles": [896, 912, 913], "from": 1, "to": 12}
+      ],
+      "lights": {"7": [9, 10], "8": [10], "9": [9, 10], "10": [3, 8, 11]}
+    },
+    "mossdeep": {
+      "why": "SPACE CENTER (8), houses' dark windows (9). The rocket's stripes shared the SPACE CENTER's glass.",
+      "palettes": {
+        "9": {"set": {"8": [65, 74, 106]}, "night": {"8": [115, 189, 246]}},
+        "12": {"copy": 8}
+      },
+      "recolor": [{"what": "houses' windows (the outlines share colour 7)", "tiles": [851, 867, 900, 916], "pal": 9, "colors": {"7": 8}}],
+      "repaint": [{"what": "rocket's stripes", "tiles": [959, 975, 991], "from": 8, "to": 12}],
+      "lights": {"8": [9, 10], "9": [8]}
+    },
+    "sootopolis": {
+      "why": "The arched windows, grey behind their lattice by day. Their bricks and doors share the greys, so the windows get a copy of the palette.",
+      "palettes": {
+        "12": {"copy": 6, "set": {"9": [98, 106, 98]}, "night": {"11": [156, 213, 255], "12": [115, 189, 246], "13": [98, 164, 222], "14": [74, 131, 197]}}
+      },
+      "recolor": [
+        {"what": "bricks around the arch, left", "tiles": [615], "pal": 6, "colors": {"13": 9}, "boxes": [[0, 0, 3, 5], [0, 1, 7, 1]]},
+        {"what": "bricks around the arch, right", "tiles": [616], "pal": 6, "colors": {"13": 9}, "boxes": [[4, 0, 7, 5], [0, 1, 7, 1]]}
+      ],
+      "repaint": [{"what": "arched windows", "tiles": [615, 616, 631, 632], "from": 6, "to": 12}],
+      "lights": {"12": [11, 12, 13, 14]}
+    },
+    "fortree": {
+      "why": "ROUTE 119's WEATHER INSTITUTE. The tree houses have no glass.",
+      "palettes": {"8": {"set": {"12": [189, 230, 238]}}},
+      "recolor": [{"what": "flowers at the INSTITUTE's wall", "tiles": [885], "pal": 8, "colors": {"8": 12}}],
+      "lights": {"8": [8, 9]}
+    },
+    "lavaridge": {
+      "why": "The cable car stations' windows above the entrance (7). The town has the shared houses; its hot spring isn't a light.",
+      "palettes": {"12": {"copy": 7}},
+      "repaint": [{"what": "MT. CHIMNEY's meteorite machine", "tiles": [585, 586, 601, 602], "from": 7, "to": 12}],
+      "lights": {"7": [10]}
+    },
+    "pacifidlog": {"why": "Only the small lake: the raft houses have no glass"},
+    "facility": {"why": "Only the small lake"},
+    "navel_rock": {"why": "Only the small lake"},
+    "battle_frontier_outside_west": {
+      "why": "BATTLE DOME's glass front. Its top row is palette 1 and glows with the rest of the FRONTIER; the rows below it are palette 0, which is also water.",
+      "palettes": {"7": {"copy": "general:0"}},
+      "repaint": [{"what": "BATTLE DOME's glass", "tiles": [994, 995, 996, 1010, 1011, 1012], "from": 0, "to": 7}],
+      "lights": {"7": [9, 10, 11, 13, 14]}
+    },
+    "ever_grande": {
+      "why": "POKéMON LEAGUE",
+      "lights": {"8": [9, 10]}
+    }
+  },
+  "lamps": [
+    {"map": "RustboroCity", "blocks": [530, 531], "type": "LIGHT_TYPE_HOENN_LAMP"}
+  ]
+}

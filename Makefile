@@ -450,6 +450,8 @@ generated: $(AUTO_GEN_TARGETS)
 %.4bpp:     %.png  ; $(GFX) $< $@
 %.8bpp:     %.png  ; $(GFX) $< $@
 %.gbapal:   %.pal  ; $(GFX) $< $@
+# HS2: gbagfx also reads the .pla next to a .pal (the colours that glow at night), so a new one rebuilds the palette.
+$(foreach pla,$(shell find data/tilesets -name '*.pla'),$(eval $(pla:.pla=.gbapal): $(pla)))
 %.gbapal:   %.png  ; $(GFX) $< $@
 %.lz:       %      ; $(GFX) $< $@
 %.smolTM:   %      ; $(SMOLTM) $< $@

@@ -51,6 +51,15 @@ Both gate attendants `call HoennSeek_EventScript_BugContestDay` (`specialvar Hoe
   - **Emerald's cycles live in coord-event weather zones (Route 119/123 headers say SUNNY)**, so the cycle maps are a table, `sWeatherCycleMaps` (generated, see above). `HoennGetWeatherCycleStage` returns the raw stage.
 - **Testing:** `e.set_weather_stage(s, out, stage)` then warp; `e.weather(s)` reads `gSaveBlock1Ptr->weather` (+0x32, asserted). Warping onto a weather-zone tile runs that zone, so pick the tile with care. Mon objects' palette tag is `species + OBJ_EVENT_MON` plus the shiny (bit 13) and female (bit 12) bits: compare the tag with the whole graphicsId.
 
+## Hoenn's night lights (Dec 23)
+
+Windows, glass doors and street lamps glow in the evening, at night and in the early morning, as HnS's do in Johto and Kanto. `data/hoenn/night_lights.json` says what's lit, and `gen_hoenn_night_lights.py` writes the tilesets from it. Its header explains both engine tricks (`.pla` files and `swapPalettes`) and every key.
+
+- **A colour glows, not a tile.** Anything else drawn with that colour of that palette lights up too: ROUTE 104's pond shared its blue with the POKéMON CENTER's door. So after adding a block or a map with a Hoenn tileset, look at it at night. General's palettes 1 and 5, colours 9 and 10, are always lit.
+- **Dark on purpose:** houses without glass (FORTREE, PACIFIDLOG), BATTLE TENT canvas, awnings, umbrellas, the CONTEST HALL's trim, LAVARIDGE's spring, the cable cars' roof windows.
+- **Halos** are `OBJ_EVENT_GFX_SMALL_LIGHT_HNS` objects. RUSTBORO's 17 posts have light type 6 (`LIGHT_TYPE_HOENN_LAMP`), Johto's type 3 but 8 pixels lower. The generator finds the posts by their block, so don't place them by hand.
+- **Test:** `tools/hoenn/emu/night_lights.py 22 OUT.png` photographs every kind of light beside Johto's and Kanto's; `walk` does doors, the menu and map edges. By day nothing may change: the generator stops if a step would swap one colour for another.
+
 ## Festival days (2.3 P6)
 
 *2.3 P6, Bryan: "definitely"*

@@ -81,6 +81,8 @@ const struct Tileset gTileset_Rustboro =
     .metatiles = gMetatiles_Rustboro,
     .metatileAttributes = gMetatileAttributes_Rustboro,
     .callback = InitTilesetAnim_Rustboro,
+    // HS2: DEVON's windows (palette 12) are dark by day and glow at night (gen_hoenn_night_lights.py).
+    .swapPalettes = 1 << 6,
 };
 
 const struct Tileset gTileset_Dewford =
@@ -303,6 +305,8 @@ const struct Tileset gTileset_Slateport =
     .metatiles = gMetatiles_Slateport,
     .metatileAttributes = gMetatileAttributes_Slateport,
     .callback = InitTilesetAnim_Slateport,
+    // HS2: the museum's windows (palette 8) are dark by day and glow at night (gen_hoenn_night_lights.py).
+    .swapPalettes = 1 << 2,
 };
 
 const struct Tileset gTileset_Mauville =
@@ -358,6 +362,8 @@ const struct Tileset gTileset_Mossdeep =
     .metatiles = gMetatiles_Mossdeep,
     .metatileAttributes = gMetatileAttributes_Mossdeep,
     .callback = InitTilesetAnim_Mossdeep,
+    // HS2: the houses' windows (palette 9) are dark by day and glow at night (gen_hoenn_night_lights.py).
+    .swapPalettes = 1 << 3,
 };
 
 const struct Tileset gTileset_EverGrande =
@@ -391,6 +397,8 @@ const struct Tileset gTileset_Sootopolis =
     .metatiles = gMetatiles_Sootopolis,
     .metatileAttributes = gMetatileAttributes_Sootopolis,
     .callback = InitTilesetAnim_Sootopolis,
+    // HS2: the arched windows (palette 12) are dark by day and glow at night (gen_hoenn_night_lights.py).
+    .swapPalettes = 1 << 6,
 };
 
 const struct Tileset gTileset_Cave =

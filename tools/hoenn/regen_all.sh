@@ -31,6 +31,7 @@ GENERATORS=(
     gen_hoenn_weather        # weather-cycle routes
     gen_hoenn_weather_wild   # special-weather wild tables (after wild + weather)
     gen_hoenn_strait         # Tidal Strait maps, Route 41 rocks
+    gen_hoenn_night_lights   # windows and street lamps that glow at night in HOENN (before anything that adds blocks to these tilesets)
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
     gen_hoenn_squad_tiles    # the Squirtle Squad's leaves, pit and flower bed (Vermilion secondary, after the base entrances)
