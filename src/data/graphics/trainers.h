@@ -660,6 +660,10 @@ const u16 gTrainerPalette_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler
 // Hoenn & Seek 2.3, H61: LESTER, the GENTLEMAN thirty years younger (tools/hoenn/draw_lester.py)
 const u32 gTrainerFrontPic_Lester[] = INCBIN_U32("graphics/hoenn/people/lester_front_pic.4bpp.smol");
 const u16 gTrainerPalette_Lester[] = INCBIN_U16("graphics/hoenn/people/lester_front_pic.gbapal");
+// Hoenn & Seek 2.3: FARREN, the WEATHER INSTITUTE's CASTFORM scientist
+// (tools/hoenn/draw_farren_sprites.py)
+const u32 gTrainerFrontPic_Farren[] = INCBIN_U32("graphics/hoenn/people/farren_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Farren[] = INCBIN_U16("graphics/hoenn/people/farren_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -924,6 +928,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_NELL, gTrainerFrontPic_Nell, gTrainerPalette_Nell),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_KESSLER, gTrainerFrontPic_Kessler, gTrainerPalette_Kessler),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_LESTER, gTrainerFrontPic_Lester, gTrainerPalette_Lester),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_FARREN, gTrainerFrontPic_Farren, gTrainerPalette_Farren),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

@@ -101,7 +101,7 @@ Class `TRAINER_CLASS_HYPE_BEAST`, pic/object `*_HYPE_BEAST_BRIDGETTE`, at Lilyco
   2. `tools/hoenn/draw_friend_overworlds.py hoenn-docs/2.1-mockups/friends [--mock]` draws the overworld sheets in the pic's colours, as repaints of HnS's COOLTRAINER M (BROCK), LASS (BRIDGETTE) and ENGINEER (AIDAN). `--mock` writes a before/after sheet.
   3. `tools/hoenn/install_friend_sprites.py` copies both into `graphics/hoenn/friends/` (overworld frames restacked 16×320). Rebuild.
 - **IDs:** trainer pics `TRAINER_PIC_FRONT_HYPE_BEAST_BRIDGETTE/SKYDIVER_AIDAN/ATHLETE_BROCK` (`Pic: Hype Beast Bridgette` etc. in `trainer_parties.party`); objects `OBJ_EVENT_GFX_*` 548–550, palette tags 0x119D–0x119F, defined in `src/data/object_events/hoenn_friend_pics.h` and `hoenn_friend_graphics_info.h`. Each friend takes a palette slot of its own on screen.
-- **The game's own object graphics so far:** 548–550 the friends, 551 CLAUDE, 552 RYAN, 553 DAN, 554 OFFICER JENNY, 555 the Squirtle Squad's leader, 556 ROBIN, 557 DAMIAN, 558 GORDON, 559 NELL, 560 KESSLER, 561 LESTER (`NUM_OBJ_EVENT_GFX` 562, palette tags 0x119D–0x11AA). A new one goes after them and moves `OBJ_EVENT_GFX_VAR_*`, which only matters to saves with copied object templates.
+- **The game's own object graphics so far:** 548–550 the friends, 551 CLAUDE, 552 RYAN, 553 DAN, 554 OFFICER JENNY, 555 the Squirtle Squad's leader, 556 ROBIN, 557 DAMIAN, 558 GORDON, 559 NELL, 560 KESSLER, 561 LESTER, 562 FARREN (`NUM_OBJ_EVENT_GFX` 563, palette tags 0x119D–0x11AB). A new one goes after them and moves `OBJ_EVENT_GFX_VAR_*`, which only matters to saves with copied object templates.
 - `tools/hoenn/draw_friend_mockups.py` drew the first placeholder repaints (2.1-01).
 
 ## ANAMARIA, the organizer (2.1-32)

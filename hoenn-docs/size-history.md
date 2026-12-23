@@ -458,3 +458,4 @@ Add your row at the end.
 | GORDON and NELL recolored (Dec 22, Aidan): the GENTLEMAN and the LASS in their own colors, battle pictures, overworlds, name cards: +6,144 B release, +6,144 B debug | 26,267,300 / 7,116 KB | 26,378,132 / 7,008 KB | 256,328 B (97.78%, release, unchanged) |
 | KESSLER's sprites (Dec 22, Aidan): OgJazz's trainer pic and overworld, a credits page: +4,112 B release, +4,096 B debug | 26,265,268 / 7,118 KB | 26,376,084 / 7,010 KB | 256,328 B (97.78%, release, unchanged) |
 | LESTER's own sprites (Dec 22, Aidan): battle pic and overworld, a younger GENTLEMAN in green: +2,976 B release, +2,976 B debug | 26,264,132 / 7,119 KB | 26,374,964 / 7,011 KB | 256,328 B (97.78%, release, unchanged) |
+| FARREN's own sprites (Dec 22, Aidan): a recoloured SCIENTIST battle picture and overworld for the CASTFORM scientist: +3,344 B release, +3,328 B debug | 26,264,500 / 7,119 KB | 26,375,316 / 7,011 KB | 256,328 B (97.78%, release, unchanged) |
