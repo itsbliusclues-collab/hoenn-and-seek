@@ -23,7 +23,7 @@ Aidan (Dec 23) wants as much built at once as possible, so every part that waits
 **Stays shelved (Bryan):** the ROUTE 19 SNORLAX hint, HnS's own events in the journal, and limiting how much of the POKéDEX you can catch.
 
 **Where two parts meet:**
-- H17's reward "whichever you didn't pick in H16" and H69's undersea half both read H16's choice flag. The H10–H17 builder names it `FLAG_HOENN_SALVAGE_TOOK_TOOTH` (set = TOOTH, clear with H16 done = SCALE).
+- H69's undersea half can give whichever of the DEEPSEATOOTH and DEEPSEASCALE you didn't pick in H16, so it needs H16's choice. The H10–H17 builder names it `FLAG_HOENN_SALVAGE_TOOK_TOOTH` (set = TOOTH, clear with H16 done = SCALE).
 - H70 (rescues) and H10's ending both use the AQUA rescue crews' objects. Show or hide them with your own flag; don't change P10's.
 - H72 moves MAXIE and ARCHIE around, and H69 will too. H72 must leave them at their usual places when it ends.
 
