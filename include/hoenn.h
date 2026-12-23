@@ -165,6 +165,11 @@ u32 HoennJournalCountFound(u32 *total);
 const u8 *HoennJournalFieldNote(void);
 bool32 HoennJournalPageComplete(u32 page);
 u16 HoennJournalPageDone(void); // specialvar, page in VAR_0x8004
+// Challenge runs that can't fill the POKéDEX (src/hoenn_catch_limits.c)
+bool32 HoennCatchLimitedRun(void);
+u16 HoennCatchLimited(void); // specialvar
+u16 HoennSpeciesOutOfReach(void); // specialvar, species in VAR_0x8004
+bool32 HoennNeedsOutOfReach(const u16 *needs, u32 count, bool32 evolving);
 // 2.1-07: the daily swarm (src/hoenn_swarm.c) and soil planting (src/hoenn_2_1_lane_a.c)
 bool32 HoennMapRegionReached(u8 mapGroup, u8 mapNum); // polish playthrough: KANTO after the JOHTO title, HOENN once visited
 void HoennSwarmRoll(void);

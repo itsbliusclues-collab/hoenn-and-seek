@@ -43,7 +43,7 @@ And by topic:
 | Errands, in-game trades, GREEN | `errands-trades-green.md` |
 | PANGEA: unlock, streaming, behaviours, reactions, CELEBI, the finale | `pangea-systems.md` |
 | PANGEA's twelve maps, their joins and vignettes | `pangea-maps.md` |
-| Challenge settings, SPEED UP, playtest switches, releases | `settings-and-releases.md` |
+| Challenge settings, runs that limit catching, SPEED UP, playtest switches, releases | `settings-and-releases.md` |
 | The visual guidebook (route, maps, Oak's Challenge) and its generator | `guidebook.md` |
 
 Section headings carry the part they came from ("2.0 part 24a", "2.3 P11a", "K5"), which is also how code comments and commits name things: `grep -rn "part 24a" hoenn-docs/notes`. Plans, logs and generated lists are catalogued in `hoenn-docs/README.md`.
@@ -87,7 +87,7 @@ What's left after the start-of-game settings fixes, Dec 23 (the linker prints th
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,454,516 B release, 26,570,724 B debug | 6,933 KB, 6,820 KB |
+| ROM | 26,458,580 B release, 26,574,884 B debug | 6,929 KB, 6,815 KB |
 | **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
@@ -188,3 +188,16 @@ This file was 556,000 characters on Dec 21, because every part added a paragraph
 - **Write what the code can't show:** why it's built this way, where its hooks are, what breaks it, how to test it. The design itself goes in the code file's header.
 - **A new topic** is a new file in `hoenn-docs/notes/` and a row in the table above. Put the part or the date in each section heading.
 - **`tools/hoenn/check_notes.py`** (part of `regen_all.sh`) stops on a file that's too long, a notes file missing from the table, or a conflict marker.
+
+## Tokens used, per Claude account
+
+Aidan asked for this (Dec 23, 2026). **If your account's row is blank or over a month old, fill it in** with your next PR: only your own row, then the total. Each number is everything so far, so replace the old one, don't add to it.
+
+To count, call `get_session` (claude-code-remote tools) on each of your account's sessions for this project, threads and coordinators, and add up `external_metadata.usage`. Leave the row blank if you can't read it: never guess.
+
+| Account | Cache reads | Cache writes | Fresh input | Output | Total | Counted |
+|---|---|---|---|---|---|---|
+| Aidan's | 4,900,438,286 | 110,930,699 | 2,110,865 | 13,669,595 | 5,027,149,445 | Dec 23, 2026 (60 threads, 29 coordinator sessions; slightly low, as older coordinators may be missing) |
+| Bryan's | | | | | | |
+| Brock's | | | | | | |
+| **Total** (partial: Aidan's only) | 4,900,438,286 | 110,930,699 | 2,110,865 | 13,669,595 | **5,027,149,445** | |

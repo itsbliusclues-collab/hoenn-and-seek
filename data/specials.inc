@@ -877,6 +877,10 @@ gSpecials::
 	def_special HoennPangeaFlipTime @ 2.2-38
 	@ (end of 2.2 lane B's specials)
 
+	@ Hoenn & Seek: runs that limit catching (hoenn_catch_limits.c)
+	def_special HoennCatchLimited
+	def_special HoennSpeciesOutOfReach
+
 	@ Hoenn & Seek 2.3 P6: festival days (hoenn_festivals.c)
 	def_special HoennFestivalOn
 	def_special HoennFestivalLanternGift

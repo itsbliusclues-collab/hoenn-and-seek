@@ -1817,3 +1817,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 
 ## Hoenn's night lights (Dec 23; `notes/time-and-weather.md`)
 - [ ] Stand in RUSTBORO or MAUVILLE from evening into night: do the windows and lamps come up as smoothly as GOLDENROD's?
+
+## Runs that limit catching (Dec 23)
+- [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
+- [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
