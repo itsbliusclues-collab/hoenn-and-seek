@@ -127,7 +127,7 @@ quest DRATINI_COVE
 map Route15 FuchsiaCity > 9,6 ; then 16,6 > Route14
 map Route14 Route15 > Route13
 pin 17,44 Suicune | It leads you to CERULEAN.
-note See SUICUNE here before you battle MISTY. If you beat her first, it won't show up at the cape, and that's where you can catch it.
+note SUICUNE's next stop is the cape on ROUTE 25, once MISTY is back in her GYM. That's where you can catch it, so don't leave this one out.
 quest HIDDEN_STUDENTS
 
 == Route 13 and Route 12

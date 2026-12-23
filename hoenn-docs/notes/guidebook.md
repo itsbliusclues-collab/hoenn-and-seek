@@ -16,7 +16,3 @@ A visual strategy guide in 18 chapters: the best route, every map with the way d
 - Puzzle answers go in the map picture. HEADBUTT and ROCK SMASH are always separate lists. A side story shows the face of who it's about (`faces.py`). (Aidan)
 - Style and structure come from the old Prima guides, never their words or art.
 - The book stops at the gate of PANGEA's HEART. Never describe or quote what's inside.
-
-## Known, not fixed
-
-- If you beat MISTY before meeting SUICUNE on ROUTE 14, it never appears on ROUTE 25: her script only sets it up when `VAR_SUICUNE_ENCOUNTERS` is exactly 5 (`CeruleanCity_Gym_hns/scripts.inc`). Chapter 11 warns about it.
