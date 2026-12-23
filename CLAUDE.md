@@ -62,11 +62,12 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 | `data/maps/<Map>/map.json` | objects, warps, triggers. Generators write here too, so an object they own goes back to where their JSON says |
 | `hoenn-docs/` | notes, plans, logs and generated lists |
 
-## Where things stand (Dec 21, 2026)
+## Where things stand (Dec 23, 2026)
 
+- **The content is finished (Bryan, Dec 23).** What's left is his final playtest: fix what it turns up, and don't start anything new unless Bryan, Aidan or Brock asks.
 - **`hoenn` is the only branch to build on.** 1.0, 2.0, 2.1, 2.2 (PANGEA) and everything finished of 2.3 are in it. The `hoenn-2.1` and `hoenn-2.2` branches, the builder lanes and the reviewer are history; "lane A" and "lane B" in file, flag and var names are left over from them and mean nothing else.
 - **The last build that went out is v2.2.1**, a playtest build (Dec 6). `HOENN_PLAYTEST_UNLOCK_SETTINGS` (`include/config/hoenn_playtest.h`) is still on, and must be off before a stable release.
-- **Planned or partly built** (in `hoenn-docs/`, each says at the top what's left): `2.3-plan.md`, `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (waits for Bryan's go-ahead), `sinnoh-cameos-plan.md` (built). The open PRs show what's being built right now.
+- **Planned but never built** (in `hoenn-docs/`; ideas only, now that the content is finished): what each of these lists as left: `2.3-plan.md`, `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 1 to 5). The open PRs show what's being worked on right now.
 
 ## Starting a session
 

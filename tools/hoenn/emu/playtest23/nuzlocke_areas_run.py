@@ -123,8 +123,8 @@ for name in ROUTES:
 # PANGEA's last area is the last flag; it has no grass to pace in, so say the battle was there.
 if not sys.argv[1:]:
     st, before, blocked = wild(s, "Route116", "pangea")
-    s = run_away(st, f"{D}/after.ss", "MAP_PANGEA_HEART_HOENN")
-    after = sb3(s)
+    # A state of its own: warping on from a map that was only poked in doesn't work.
+    after = sb3(run_away(st, f"{D}/pangea.ss", "MAP_PANGEA_HEART_HOENN"))
     lit = [f for f in list(range(0x2580, 0x25C0)) + list(range(0x2900, 0x2920)) for b, m in [e._flag_addr(f, 0, 0)] if (after[b] & ~before[b]) & m]
     check(lit == [0x291F], "PANGEA's HEART marks the last area flag: " + ", ".join(hex(f) for f in lit))
 st, _, blocked = wild(s, ROUTES[0], "second")
