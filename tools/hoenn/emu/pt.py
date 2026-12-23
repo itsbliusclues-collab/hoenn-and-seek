@@ -382,11 +382,12 @@ class Emu:
         self.log.append((state_in, texts))
         return texts
 
-    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False):
+    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False, moves=()):
         """Auto-win the current battle: foe battlers get HP 1 and Atk/SpA 1, then A is mashed.
         guard=True also puts our battlers back at 200 HP with no status every round
         (stay under max HP: long battles against strong teams of six). A fainted Pokémon is left alone (w16nz):
         with HP again it would attack without a sprite, and the game hangs.
+        moves: up to four move IDs for our battlers, when a foe's ability blanks the test LAPRAS's SURF.
         Returns (texts, still_in_battle)."""
         bm, main = self.s("gBattleMons"), self.s("gMain")
         cmds = [f"loadstate {state_in}"]
@@ -398,6 +399,7 @@ class Emu:
                 base = bm + 136 * b
                 cmds += [f"w16 {base + 2:x} 999", f"w16 {base + 6:x} 999", f"w16 {base + 8:x} 999"]
                 cmds += [f"w8 {base + 37 + m:x} 20" for m in range(4)]  # PP never runs out
+                cmds += [f"w16 {base + 12 + 2 * m:x} {move}" for m, move in enumerate(moves)]
                 if guard:  # HP (+42), and no status (status1, +80): a sleeping lead stalls the bot
                     cmds += [f"w16nz {base + 42:x} 200", f"w32 {base + 80:x} 0"]
             if i % 2 == 0:  # pick a move explicitly: FIGHT, then rotate through moves 1-3

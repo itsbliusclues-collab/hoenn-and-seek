@@ -18,6 +18,8 @@ C = resolve("FLAG_HOENN_BM_PHONE", "FLAG_HOENN_TAG_MET_MAY", "FLAG_HOENN_TAG_MET
             "FLAG_HIDE_ROUTE25_SUICUNE")
 C.update(item_ids("ITEM_DESTINY_KNOT"))
 FAIL = []
+# THUNDERBOLT, FLAMETHROWER, PSYCHIC, ICE BEAM: the COOLTRAINERS' own LAPRAS has WATER ABSORB.
+MOVES = (85, 53, 94, 58)
 
 
 def check(what, ok):
@@ -55,11 +57,11 @@ def tag_battle(s, name, to_first=("UP", "UP", "LEFT"), then=()):
            shots=f"{OUT}/{name}_menu")
     E.steps(f"{OUT}/{name}_m.ss", f"{OUT}/{name}_b.ss", [("wait", 400), ("shot", f"{OUT}/{name}_battle.png")])
     # No hp=: a double re-writes a fainted foe to 1 HP and its knockout animation then hangs.
-    t, still = E.fight(f"{OUT}/{name}_b.ss", f"{OUT}/{name}_w.ss", rounds=30, shots=f"{OUT}/{name}_fight", every=6)
+    t, still = E.fight(f"{OUT}/{name}_b.ss", f"{OUT}/{name}_w.ss", rounds=30, shots=f"{OUT}/{name}_fight", every=6, guard=True, moves=MOVES)
     s, k = f"{OUT}/{name}_w.ss", 0
     while still and k < 10:
         E.unstick_party(s)
-        t2, still = E.fight(s, s, rounds=12)
+        t2, still = E.fight(s, s, rounds=12, guard=True, moves=MOVES)
         t += t2; k += 1
     show(f"{name}: the tag battle", t)
     return s, not still
