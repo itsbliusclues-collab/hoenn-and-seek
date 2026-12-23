@@ -21,3 +21,7 @@ const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leade
 // tools/hoenn/install_robin_sprites.py.
 const u32 gObjectEventPic_Robin[] = INCBIN_U32("graphics/hoenn/robin/robin_overworld.4bpp");
 const u16 gObjectEventPal_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_overworld.gbapal");
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer, is HnS's COOLTRAINER M
+// (gObjectEventPic_CooltrainerM_hns) in this palette: blue hair (colours 8-10; the
+// darkest is also the navy trim of the clothes), everything else unchanged.
+const u16 gObjectEventPal_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_overworld.gbapal");

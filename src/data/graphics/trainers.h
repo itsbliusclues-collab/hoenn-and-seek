@@ -646,6 +646,9 @@ const u32 gTrainerFrontPic_Robin[] = INCBIN_U32("graphics/hoenn/robin/robin_fron
 const u16 gTrainerPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_front_pic.gbapal");
 const u8 gTrainerBackPic_Robin[] = INCBIN_U8("graphics/hoenn/robin/robin_back_pic.4bpp");
 const u16 gTrainerBackPicPalette_Robin[] = INCBIN_U16("graphics/hoenn/robin/robin_back_pic.gbapal");
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer, is COOLTRAINER M's own pic in a palette
+// that only turns the hair blue (colours 9-11)
+const u16 gTrainerPalette_Damian[] = INCBIN_U16("graphics/hoenn/damian/damian_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -905,6 +908,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ATHLETE_BROCK, gTrainerFrontPic_AthleteBrock, gTrainerPalette_AthleteBrock),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_OFFICER_JENNY, gTrainerFrontPic_OfficerJenny, gTrainerPalette_OfficerJenny),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_ROBIN, gTrainerFrontPic_Robin, gTrainerPalette_Robin),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_DAMIAN, gTrainerFrontPic_CoolTrainerM, gTrainerPalette_Damian),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

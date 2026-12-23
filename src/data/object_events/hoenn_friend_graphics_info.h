@@ -91,3 +91,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SquadLeader = {
     .images = sPicTable_SquadLeader,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// Hoenn & Seek 2.3: DAMIAN, HnS's COOLTRAINER M frames in a palette of his own
+// (hoenn_friend_pics.h).
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Damian = {TAG_NONE, OBJ_EVENT_PAL_TAG_DAMIAN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_CooltrainerM_hns, gDummySpriteAffineAnimTable};

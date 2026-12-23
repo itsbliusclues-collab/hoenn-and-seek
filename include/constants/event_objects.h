@@ -598,7 +598,9 @@
 #define OBJ_EVENT_GFX_SQUAD_LEADER              555
 // Hoenn & Seek 2.3 K11: ROBIN, by RichardPT and Remer (tools/hoenn/install_robin_sprites.py)
 #define OBJ_EVENT_GFX_ROBIN                     556
-#define NUM_OBJ_EVENT_GFX                        557
+// Hoenn & Seek 2.3: DAMIAN, CHARMANDER's old trainer: HnS's COOLTRAINER M in a palette with blue hair
+#define OBJ_EVENT_GFX_DAMIAN                    557
+#define NUM_OBJ_EVENT_GFX                        558
 
 
 // These are dynamic object gfx ids.
@@ -806,6 +808,7 @@
 #define OBJ_EVENT_PAL_TAG_OFFICER_JENNY           0x11A3 // Hoenn & Seek 2.3 P11 (0x11A0 on hoenn)
 #define OBJ_EVENT_PAL_TAG_SQUAD_LEADER            0x11A4 // Hoenn & Seek 2.3: SQUIRTLE's normal overworld palette
 #define OBJ_EVENT_PAL_TAG_ROBIN                   0x11A5 // Hoenn & Seek 2.3 K11
+#define OBJ_EVENT_PAL_TAG_DAMIAN                  0x11A6 // Hoenn & Seek 2.3
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
