@@ -15,6 +15,7 @@ HoennSeek_EventScript_AquaRescue109::
 	end
 
 HoennSeek_EventScript_AquaRescue124::
+	goto_if_eq VAR_HOENN_ORBS_STATE, HOENN_ORBS_HUNT, HoennSeek_EventScript_OrbsCrew @ 2.3 H69
 	msgbox HoennSeek_Text_AquaRescue124, MSGBOX_NPC
 	end
 

@@ -159,6 +159,8 @@ DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
 # Flag groups whose objects are never visible at the same time: (side A, side B).
 # Each must be a story fact, checked in the scripts that set the flags.
 EXCLUSIVE = [
+    # H69: MISTY stays away from SEAFOAM while BLAZE and RIPTIDE are on its beach (HoennUpdateOrbs)
+    ({"FLAG_HOENN_HIDE_ORBS_THIEVES", "FLAG_HOENN_HIDE_ORBS_LEADERS"}, {"FLAG_HOENN_WEEKEND_SPOT_MISTY"}),
     # Sinnoh visitors S5: VIRIDIAN's CONTEST LOBBY BLACK BELT steps out while
     # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
     # clears the other).

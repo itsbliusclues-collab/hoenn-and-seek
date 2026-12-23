@@ -962,6 +962,7 @@
 
 // The Sinnoh visitors (Dec 20): their own save block.
 #include "constants/hoenn_events_sinnoh.h"
+#include "constants/hoenn_events_orbs.h"
 
 // How someone leaves (VAR_0x8005 for HoennSeek_EventScript_LeaveOffScreen,
 // data/scripts/hoenn_leave.inc).

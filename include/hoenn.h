@@ -389,6 +389,10 @@ void HoennPortraitShow(void);
 u16 HoennForgeryWatch(void);
 bool32 HoennE4OpenHouseToday(void);     // H68
 u16 HoennE4OpenHouse(void);              // H68
+void HoennUpdateOrbs(void);                // H69 (src/hoenn_stories_orbs.c)
+u8 HoennOrbsStormWeather(void);
+u16 HoennOrbsDueCall(void);
+void HoennDigVentsStart(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

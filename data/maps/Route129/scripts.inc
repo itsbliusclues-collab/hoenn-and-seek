@@ -5,6 +5,7 @@ Route129_MapScripts::
 	.byte 0
 
 Route129_OnLoad:
+	call HoennSeek_EventScript_OrbsRoute129OnLoad @ Hoenn & Seek 2.3 H69: the buoy's dive spot
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_129_WEST, AbnormalWeather_EventScript_PlaceTilesRoute129West
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_129_EAST, AbnormalWeather_EventScript_PlaceTilesRoute129East
 	end

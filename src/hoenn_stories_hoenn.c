@@ -127,6 +127,9 @@ static const u16 sHoennStoryTrainers[] = {
     HOENN_STORY_TRAINER_VICKY,
     HOENN_STORY_TRAINER_GRANDPA, // H50
     HOENN_STORY_TRAINER_FORGER,  // H61
+    // H69 (src/hoenn_stories_orbs.c): the grunts, BLAZE and RIPTIDE
+    TRAINER_GWEN, TRAINER_GEORGIA, TRAINER_GABBY_AND_TY_5, TRAINER_GABBY_AND_TY_6,
+    TRAINER_GARRET, TRAINER_GILBERT, TRAINER_GARRISON, TRAINER_GREG,
 };
 
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer)

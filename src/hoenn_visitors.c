@@ -632,5 +632,5 @@ u16 HoennSinnohDueCall(void)
     if (FlagGet(FLAG_SYS_GAME_CLEAR) && !FlagGet(FLAG_HOENN_CALL_SINNOH)
      && (FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_ETHAN) || FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_LYRA)))
         return HOENN_CALL_SINNOH;
-    return HOENN_CALL_NONE;
+    return HoennOrbsDueCall(); // 2.3 H69 (src/hoenn_stories_orbs.c)
 }

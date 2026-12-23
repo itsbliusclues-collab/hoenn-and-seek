@@ -680,7 +680,10 @@ static bool32 LegendMoment(u32 legend)
 bool16 HoennLegendState(void)
 {
     u32 legend = LegendIndex();
-    bool32 here = !FlagGet(FLAG_HOENN_CAUGHT_KYOGRE + legend)
+    // 2.3 H69: an ORB you've only just taken back can't wake its titan before the
+    // story hands you both (old saves have this flag already).
+    bool32 here = (legend > HOENN_LEGEND_GROUDON || FlagGet(FLAG_HOENN_GOT_ORBS))
+               && !FlagGet(FLAG_HOENN_CAUGHT_KYOGRE + legend)
                && !FlagGet(FLAG_HOENN_DAILY_KYOGRE_GONE + legend)
                && CheckBagHasItem(sLegendKeys[legend], 1)
                && LegendMoment(legend);
@@ -729,6 +732,8 @@ u8 HoennOrbWeather(u8 weather)
 {
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
 
+    if (!FlagGet(FLAG_HOENN_GOT_ORBS)) // 2.3 H69
+        return weather;
     if (map == MAP_ROUTE19_HNS && CheckBagHasItem(ITEM_BLUE_ORB, 1) && !FlagGet(FLAG_HOENN_CAUGHT_KYOGRE))
         return WEATHER_DOWNPOUR;
     if (map == MAP_ROUTE20_HNS && CheckBagHasItem(ITEM_RED_ORB, 1) && !FlagGet(FLAG_HOENN_CAUGHT_GROUDON))

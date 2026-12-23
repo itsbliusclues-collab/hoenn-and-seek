@@ -1974,6 +1974,12 @@ HoennSeek_Text_Hint_LineStoryWailord::
 HoennSeek_Text_Hint_LineStoryChimecho::
 	.string "On still nights, the chimes up\nhere ring by themselves.\pFollow the sound between the\ngraves, if you're brave enough.$"
 
+HoennSeek_Text_Hint_LineStoryOrbsStands::
+	.string "I saw them from the window. Old\nred coats, old blue bandannas, and\lnot one lantern.\pOne of them said thank you to the\nstand. Isn't that strange?$"
+
+HoennSeek_Text_Hint_LineStoryOrbsFerry::
+	.string "A red hood and a blue bandanna got\non the KANTO ferry this morning.\lThey argued all the way up\lthe ramp!\pThey wanted to know how far it is\nto SEAFOAM.$"
+
 HoennSeek_Text_Hint_LineStoryChorus::
 	.string "SATURDAY mornings, you can hear\nsinging from the top of METEOR\lFALLS. ALTARIA, I'd bet.\pThere's a way up past the first\nwaterfall. Keep your head down\lbehind the rocks!$"
 

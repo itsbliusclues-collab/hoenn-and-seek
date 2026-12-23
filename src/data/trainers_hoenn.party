@@ -10463,3 +10463,116 @@ Ability: Thick Fat
 - Shadow Claw
 - Sucker Punch
 
+/* 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c) */
+
+=== TRAINER_GEORGIA ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt F
+Gender: Female
+Music: Magma
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Mightyena
+Level: 64
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Play Rough
+- Fire Fang
+- Swagger
+
+Torkoal
+Level: 64
+Ability: White Smoke
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Body Slam
+- Protect
+- Curse
+
+Claydol
+Level: 65
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earth Power
+- Psychic
+- Ancient Power
+- Cosmic Power
+
+=== TRAINER_GABBY_AND_TY_5 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Mightyena
+Level: 64
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Ice Fang
+- Play Rough
+- Swagger
+
+Crobat
+Level: 64
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Poison
+- Fly
+- Confuse Ray
+- U-turn
+
+Sharpedo
+Level: 65
+Ability: Rough Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Waterfall
+- Ice Fang
+- Aqua Jet
+
+=== TRAINER_GABBY_AND_TY_6 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+Items: Full Restore
+
+Muk
+Level: 64
+Ability: Sticky Hold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Shadow Sneak
+- Minimize
+- Brick Break
+
+Lanturn
+Level: 64
+Ability: Volt Absorb
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
+
+Walrein
+Level: 65
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Body Slam
+- Yawn
+

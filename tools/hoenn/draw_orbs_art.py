@@ -209,9 +209,19 @@ def main():
     WALL, FLOOR = 0x274 - 0x200, 0x308 - 0x200
     # Lavaridge 0x3b9 vent, 0x3ba-0x3bc the crack, 0x3bd the drill's clamp
     add_metatiles("lavaridge", list(range(408, 416)) + list(range(424, 432)) + list(range(441, 445)), 441, [
-        (VENT, dict(a=9, b=12, c=13, d=14, e=8), 11, FLOOR, None),
+        (VENT, dict(a=9, b=12, c=13, d=14, e=8), 11, FLOOR, COVERED | 8),
         (CRACK_L, crack_key, 6, WALL, None), (CRACK_M, crack_key, 6, WALL, None), (mirror, crack_key, 6, WALL, None),
-        (STAND, stand_gray, 8, FLOOR, None)])
+        (STAND, stand_gray, 8, FLOOR, COVERED | 8)])
+    # 0x3be, 0x3bf the vent with LAVARIDGE's own animated steam on top (0x2b9's and 0x2ba's
+    # top halves; the tileset's animation moves it)
+    base = ROOT / "data/tilesets/secondary/lavaridge"
+    meta, attr = bytearray((base / "metatiles.bin").read_bytes()), bytearray((base / "metatile_attributes.bin").read_bytes())
+    assert len(meta) // 16 == 0x3be - 0x200, "0x3be isn't the next free metatile"
+    for steam in (0xb9, 0xba):
+        meta += meta[0x1b9 * 16:0x1b9 * 16 + 8] + meta[steam * 16 + 8:steam * 16 + 16]
+        attr += b"\x08\x00"  # the steam draws over people
+    (base / "metatiles.bin").write_bytes(meta)
+    (base / "metatile_attributes.bin").write_bytes(attr)
     # Pacifidlog 0x2cb the shrine's stand
     add_metatiles("pacifidlog", list(range(384, 388)), 203, [
         (STAND, dict(K=8, h=2, l=3, m=4, d=5), 8, 0x279 - 0x200, None)])

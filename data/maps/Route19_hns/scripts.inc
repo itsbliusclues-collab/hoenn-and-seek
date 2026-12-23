@@ -1,7 +1,12 @@
 Route19_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route19_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SetTimeEncounters
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route19_hns_OnFrame @ Hoenn & Seek 2.3 H69: the split sky
 	.byte 0
+
+Route19_hns_OnFrame:
+	map_script_2 VAR_HOENN_ORBS_STATE, HOENN_ORBS_SEAFOAM, HoennSeek_EventScript_OrbsStormRoute19
+	.2byte 0
 
 Route19_OnTransition:
 	callnative SetTimeBasedEncounters

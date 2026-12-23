@@ -41,7 +41,9 @@
 static const u8 sText_Awards[] = _("AWARDS");
 static const u8 sText_Hoenn[] = _("HOENN");
 
-STATIC_ASSERT(HOENN_WALLPAPER_COUNT <= 16, HoennWallpaperNewsFitsAVar);
+// The news var has a bit for the first 16. A later wallpaper has to be announced
+// by the scene that gives it (H69's TITANS).
+#define HOENN_WALLPAPER_NEWS_COUNT min(HOENN_WALLPAPER_COUNT, 16)
 
 bool32 HoennWallpaperUnlocked(u32 wallpaper)
 {
@@ -67,6 +69,9 @@ bool32 HoennWallpaperUnlocked(u32 wallpaper)
     // 2.3 K26: BILL makes it once his PC and LANETTE's are linked.
     case HOENN_WALLPAPER_LINKED:
         return FlagGet(FLAG_HOENN_LINK_THANKS);
+    // 2.3 H69: MAXIE and ARCHIE's thanks, once BLAZE and RIPTIDE have come home.
+    case HOENN_WALLPAPER_TITANS:
+        return VarGet(VAR_HOENN_ORBS_STATE) >= HOENN_ORBS_DONE;
     default:
         return TRUE;
     }
@@ -103,7 +108,7 @@ u16 HoennWallpaperTakeNews(void)
 {
     u32 i, news = VarGet(VAR_HOENN_WALLPAPER_NEWS);
 
-    for (i = 0; i < HOENN_WALLPAPER_COUNT; i++)
+    for (i = 0; i < HOENN_WALLPAPER_NEWS_COUNT; i++)
     {
         u32 id = HOENN_WALLPAPER_FIRST + i;
         if (!(news & (1 << i)) && HoennWallpaperUnlocked(id))

@@ -2779,6 +2779,39 @@ HoennSeek_Text_JournalTeamsSummitRumor::
 HoennSeek_Text_JournalTeamsSummitFoundText::
 	.string "MAXIE and ARCHIE battled you\ntogether on MT. PYRE's summit.\lAfterwards they said GROUDON and\lKYOGRE rest under the\lSEAFOAM waters.$"
 
+HoennSeek_Text_JournalOrbsStolenHint::
+	.string "Bare stands?$"
+
+HoennSeek_Text_JournalOrbsStolenTitle::
+	.string "The stolen ORBS$"
+
+HoennSeek_Text_JournalOrbsStolenRumor::
+	.string "Something is wrong at MT. PYRE's\nsummit. The old man who looks\lafter the ORBS wants to talk\lto you.$"
+
+HoennSeek_Text_JournalOrbsStolenFoundText::
+	.string "BLAZE and RIPTIDE stole the ORBS\nto call the titans home. MAXIE and\lARCHIE brought them home instead,\lfrom a beach at SEAFOAM.$"
+
+HoennSeek_Text_JournalOrbsStolenStep1::
+	.string "Two old followers robbed MT. PYRE.\nAsk TABITHA in the MAGMA HIDEOUT\labout the red ORB, and the AQUA\lcrew on ROUTE 124 about the\lblue one.$"
+
+HoennSeek_Text_JournalOrbsStolenStep2::
+	.string "An old dig under the MAGMA HIDEOUT\nis open again. It starts on 3F,\lbehind the ledge. Cross its vents\lwhile they're quiet.$"
+
+HoennSeek_Text_JournalOrbsStolenStep3::
+	.string "The AQUA crew left a buoy off the\nwest side of ROUTE 129. Dive\lbeside it, then swim to the cave\lin the northeast.$"
+
+HoennSeek_Text_JournalOrbsStolenStep4::
+	.string "The red ORB is safe. The blue one\nis under ROUTE 129. The AQUA crew\lon ROUTE 124 knows the spot.$"
+
+HoennSeek_Text_JournalOrbsStolenStep5::
+	.string "The blue ORB is safe. The red one\nis under the MAGMA HIDEOUT.\lTABITHA knows the way down.$"
+
+HoennSeek_Text_JournalOrbsStolenStep6::
+	.string "Both ORBS are safe. Tell MAXIE and\nARCHIE on MT. PYRE.$"
+
+HoennSeek_Text_JournalOrbsStolenStep7::
+	.string "BLAZE and RIPTIDE took the ferry\nto KANTO. Look for them at the\lSEAFOAM ISLANDS, on ROUTE 20.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 

@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-137 entries can be news; 76 trainers have a nearby list.
+138 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -87,6 +87,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - ICE_FROSLASS: SHOAL_CAVE
 - MOLTRES_FLYOVER: ROUTE_113
 - DEOXYS_SIGNAL: MOSSDEEP_CITY
+- ORBS_STOLEN: MT_PYRE
 - JUAN_WEEKENDS: LILYCOVE_CITY
 - BIRCH_PAGES: ROUTE_101, ROUTE_102, ROUTE_103
 - TWINS_RACE: ROUTE_103

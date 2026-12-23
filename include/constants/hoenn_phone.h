@@ -125,6 +125,9 @@
 #define HOENN_CALL_23_STORIES_LAST  229
 #define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
 
+#define HOENN_CALL_ORBS_STOLEN (HOENN_CALL_23_STORIES_FIRST + 17) // H69: MAY, somebody took the ORBS (217 to 222 are H69's, RAYQUAZA's and H76's)
+#define HOENN_CALL_ORBS_SAFE   (HOENN_CALL_23_STORIES_FIRST + 18) // H69: BRENDAN, MAXIE phoned NORMAN
+
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230
 #define HOENN_CALL_23_SHARED_LAST   239

@@ -181,6 +181,15 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c)
+    "TRAINER_GWEN",                 # the dig's grunts
+    "TRAINER_GEORGIA",
+    "TRAINER_GABBY_AND_TY_5",       # the sunken shrine's grunts
+    "TRAINER_GABBY_AND_TY_6",
+    "TRAINER_GARRET",               # BLAZE, in the dig
+    "TRAINER_GILBERT",              # RIPTIDE, in the shrine
+    "TRAINER_GARRISON",             # BLAZE and RIPTIDE together, at SEAFOAM
+    "TRAINER_GREG",
 ]
 
 def rd(p):

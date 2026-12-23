@@ -359,6 +359,11 @@ gStdScripts_End::
 	.include "data/maps/FuchsiaCity_House1_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.3 K7
 	.include "data/maps/Route111_Oasis_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H44
 	.include "data/maps/SootopolisCity_AirPocket_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H65
+	.include "data/maps/MagmaHideout_Dig_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/Underwater_SunkenShrine_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Hall_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Currents_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Orb_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
 	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
@@ -1190,6 +1195,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
 	.include "data/scripts/hoenn_stories_kanto.inc" @ Hoenn & Seek 2.3: the Kanto stories
 	.include "data/scripts/hoenn_stories_hoenn.inc" @ Hoenn & Seek 2.3: the Hoenn stories
+	.include "data/scripts/hoenn_stories_orbs.inc" @ 2.3 H69: the stolen ORBS
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them
