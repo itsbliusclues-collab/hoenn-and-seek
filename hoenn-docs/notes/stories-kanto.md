@@ -119,7 +119,7 @@ After CERULEAN (`HOENN_ROBIN_CERULEAN`), ROBIN, CAMPER DREW and PICNICKER ELLE s
 
 *Dec 12, Brock*
 
-**K25:** the JYNX (SEAFOAM 1F (57,41)) shows only on ROUTE 20's special weather day (`HoennIsSpecialWeatherDay`, in `HoennUpdateStories`). While `FLAG_HOENN_JYNX_FOLLOWING` is set, `HoennStoriesFollowerOverride`/`HoennStoriesFollowerScript` (chained from `HoennFollowerOverride`/`HoennFollowerScript` in `hoenn_lane_b.c`) make the follower a JYNX, and the sailor in `FuchsiaCity_Route19_Gate_hns` shows.
+**K25:** the JYNX (SEAFOAM 1F (57,41)) shows only on ROUTE 20's special weather day (`HoennIsSpecialWeatherDay`, in `HoennUpdateStories`). While `FLAG_HOENN_JYNX_FOLLOWING` is set, `HoennStoriesFollowerOverride`/`HoennStoriesFollowerScript` (chained from `HoennFollowerOverride`/`HoennFollowerScript` in `hoenn_lane_b.c`) make the follower a JYNX, and the sailor at `FuchsiaCity_hns`'s south end (22,37) shows. Don't use `FuchsiaCity_Route19_Gate_hns`: no door leads to it (he stood there until Dec 23).
 
 - **Test:** `kanto_stories_line4h_run.py` (`set_weather_stage(..., 3)` = ROUTE 20's fog day).
 

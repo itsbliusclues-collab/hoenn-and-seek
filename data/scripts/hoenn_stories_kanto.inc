@@ -3600,7 +3600,7 @@ HoennSeek_Text_RockslideAfter:
 @ K25 JYNX's long way home (from the anime's Holiday Hi-Jynx): on the SEAFOAM
 @ waters' fog day a JYNX is stranded in SEAFOAM 1F, pointing south. She walks
 @ behind you (in place of your follower, HoennStoriesFollowerOverride) to
-@ FUCHSIA's ROUTE 19 gate, where a VERMILION sailor's boat takes her north.
+@ FUCHSIA's south end, where a VERMILION sailor's boat takes her north.
 @ RAZOR CLAW, TM117 ICE FANG. (The plan's melting timer was left out: walking
 @ her across ROUTE 20 by SURF is the journey.)
 HoennSeek_EventScript_JynxSeafoam::
@@ -3635,7 +3635,8 @@ HoennSeek_EventScript_JynxFollower::
 	release
 	end
 
-@ The sailor in FUCHSIA's ROUTE 19 gate (only while she follows).
+@ The sailor at FUCHSIA's south end (only while she follows). Until Dec 23 he stood in the
+@ ROUTE 19 gate, a map no door leads to, so nobody could finish this.
 HoennSeek_EventScript_JynxSailor::
 	lock
 	faceplayer
@@ -3679,7 +3680,7 @@ HoennSeek_Text_JynxStays:
 
 HoennSeek_Text_JynxFollower:
 	.string "The JYNX hums a tune and points\n"
-	.string "south, toward FUCHSIA's gate.$"
+	.string "south, toward FUCHSIA CITY.$"
 
 HoennSeek_Text_JynxSailor:
 	.string "SAILOR: Well, I'll be! That's the\n"

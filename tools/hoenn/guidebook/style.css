@@ -205,3 +205,13 @@ footer{padding:40px 18px 48px;font-size:14px;color:var(--soft);text-align:center
 /* the RUINS OF ALPH picture puzzles */
 .stones .boards{display:grid;gap:12px;padding:12px}.stones h6{font:700 15px/1.2 Barlow,sans-serif;margin:0 0 6px}.stones .canvas .pin{transform:translate(-50%,-50%)}
 .answer p{margin:0 0 10px;font-size:15px;line-height:1.4}.answer .turns li{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.turns strong{margin-left:4px}
+
+/* the item dex */
+.shelf{padding:34px 18px 0}.shelf h3{font-size:clamp(30px,8vw,42px);padding-bottom:8px;border-bottom:6px solid var(--gold);margin-bottom:12px}
+.goodsdex{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.goodsdex>li{display:grid;grid-template-columns:60px 1fr;gap:12px;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:10px 12px 10px 0}
+.goodsdex .pic{display:grid;justify-items:center;padding-top:4px}.goodsdex h5{font-size:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline}
+.goodsdex em{font:700 14px Barlow,sans-serif;color:var(--soft)}.goodsdex p{margin:3px 0 6px;line-height:1.35}
+.from{display:grid;gap:3px;font-size:15px;line-height:1.35;color:var(--soft)}.from b{color:var(--ink)}
+.find{display:block;padding:20px 18px 0;font-weight:700}.find input{display:block;width:100%;max-width:420px;margin-top:6px;min-height:48px;padding:8px 14px;font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:3px solid var(--deep);border-radius:8px}
+.itemdex .none{padding:20px 18px}

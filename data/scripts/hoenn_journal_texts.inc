@@ -1850,13 +1850,13 @@ HoennSeek_Text_JournalJynxHomeRumor::
 	.string "On the foggy day in the SEAFOAM\nwaters, they say a JYNX gets\lstranded in the islands, far\lfrom home.$"
 
 HoennSeek_Text_JournalJynxHomeFoundText::
-	.string "I walked a stranded JYNX from\nSEAFOAM to FUCHSIA's ROUTE 19\lgate, where a sailor took\lher north.$"
+	.string "I walked a stranded JYNX from\nSEAFOAM to FUCHSIA CITY, where a\lsailor took her north.$"
 
 HoennSeek_Text_JournalJynxHomeWhen::
 	.string "Fog day on the SEAFOAM waters.$"
 
 HoennSeek_Text_JournalJynxHomeStep1::
-	.string "A stranded JYNX is following me\nfrom SEAFOAM. She keeps pointing\lsouth, toward FUCHSIA's ROUTE\l19 gate.$"
+	.string "A stranded JYNX is following me\nfrom SEAFOAM. She keeps pointing\ltoward FUCHSIA CITY's south end.$"
 
 HoennSeek_Text_JournalHiddenStudentsHint::
 	.string "Ninjas in hiding?$"

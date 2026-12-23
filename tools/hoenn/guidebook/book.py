@@ -48,7 +48,7 @@ import argparse, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import art, faces, mapinfo  # noqa: E402
+import art, faces, items, mapinfo  # noqa: E402
 import gamedata as G  # noqa: E402
 from sheets import Sheet  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -147,7 +147,7 @@ class Pictures:
         return self.sprite("mon " + sp, lambda: mon_picture(sp), alt, k, cls)
 
     def item(self, token, k=1):
-        key = token[5:7] if re.match("ITEM_[TH]M_", token) else token
+        key = token[5:7] if re.match(r"ITEM_[TH]M[_\d]", token) else token
         return self.sprite("item " + key, lambda: art.item(token), "", k, "it")
 
     def person(self, name, alt="", k=1, cls=""):
@@ -324,6 +324,7 @@ class Book:
         self.visited = []     # wild locations already on a page
         self.shown = {}       # location -> methods already listed
         self.items = {}       # (map, x, y) -> need, for "now open"
+        self.at = {}          # map -> (chapter, stop id) of its first page
         self.oaks = 0
         self.warn = []
 
@@ -760,6 +761,7 @@ class Book:
         early = [v for i, (k, v) in enumerate(items) if k == "have" and i < first_map]
         self.have.update(early)
         for m in panels:
+            self.at.setdefault(m["map"].split("+")[0], (ch["n"], s["id"]))
             f, num, n, t = self.map_figures(ch, m, num)
             maps += f
             count += n
@@ -849,12 +851,12 @@ class Book:
         best, missing, cells = {}, [], ""
         for r in G.rows():
             best.setdefault(r["dex"], []).append(r)
-        for n in range(1, 494):
+        for n in sorted(set(range(1, 494)) | set(self.caught)):  # the one past 493 is SYLVEON
             rows = [r for r in best.get(n, []) if r["method"] not in ("Unobtainable",)]
             rows = [r for r in rows if "No source" not in r["location"]]
-            if not rows:
-                continue
             c = self.caught.get(n)
+            if not rows and not c:
+                continue
             if c:
                 link, how_ = f'#{c["id"]}', f'Ch. {c["ch"]}: {c["where"]}'
             else:
@@ -867,7 +869,57 @@ class Book:
         total = cells.count("<li>")
         return (f'<main class="chapter dex" id="pokedex"><header class="opener plain"><div><p>Reference</p><h2>The full Pokédex</h2><p>All {total} Pokémon in the game, and where each one is first caught</p></div></header>'
                 f'<section class="challenge"><header>{self.pic.person("professor_oak_frlg", "", 2.2)}<div><h3>Professor Oak’s Challenge</h3><p class="count"><b data-got>0</b> of {total}</p></div></header><ul>{cells}</ul></section>'
-                '<nav class="turn"><span></span><a href="#contents">Contents</a><span></span></nav></main>'), missing
+                '<nav class="turn"><span></span><a href="#contents">Contents</a><a href="#items">Items →</a></nav></main>'), missing
+
+
+    # ------------------------------------------------------------ the item dex
+    def page_of(self, m):
+        """(chapter, stop id) where the book is on this map, or in the town a building belongs to."""
+        if m in self.at:
+            return self.at[m]
+        towns = {k.split("_")[0]: v for k, v in reversed(self.at.items())}
+        return next((towns[w] for w in m.split("_") if w in towns), None)
+
+    def places(self, maps, most=5):
+        """Links to the first few of these maps, in the book's order."""
+        spots = {}
+        for m in maps:
+            spots.setdefault(items.place(m), self.page_of(m))
+        spots = sorted(spots.items(), key=lambda e: (e[1] or (99, ""))[0])
+        keep = most if len(spots) > most + 1 else len(spots)
+        out = ", ".join(f'<a href="#{at[1]}">{esc(name)}</a>' if at else esc(name) for name, at in spots[:keep])
+        return out + (f" and {len(spots) - keep} more places" if len(spots) > keep else "")
+
+    def itemdex(self):
+        """Every item the player can get, by kind: what it does, what it costs and where it is."""
+        groups = {}
+        for token in items.sources():
+            groups.setdefault(items.group(token), []).append(token)
+        body, tabs = "", ""
+        for name, key in items.GROUPS:
+            rows = ""
+            for token in sorted(groups[key], key=lambda t: (items.table()[t]["num"], "") if key == "TM_HM" else (0, items.title(t))):
+                where, kinds = "", {}
+                for kind, m, words in items.sources()[token]:
+                    kinds.setdefault(kind, []).append((m, words))
+                sold = "Mart" in kinds or "Shop" in kinds
+                for kind, spots in kinds.items():
+                    if kind == "Shop" and "Mart" in kinds:
+                        continue
+                    maps = [m for m, _ in spots if m]
+                    said = [self.places(maps)] if maps else []
+                    said += [caps(w) for m, w in spots if not m]
+                    where += f"<li><b>{kind}</b> {', '.join(said)}</li>"
+                cost = items.price(token)
+                tag = f"<em>Costs {cost:,}</em>" if sold and cost else f"<em>Sells for {cost // items.SELL:,}</em>" if key == "SELL" and cost else ""
+                rows += (f'<li id="i-{slug(token[5:])}"><div class="pic">{self.pic.item(token, 1.5)}</div><div><h5>{esc(items.title(token), quote=False)}{tag}</h5>'
+                         f'<p>{caps(items.table()[token]["does"])}</p><ul class="from">{where}</ul></div></li>')
+            body += f'<section class="shelf" id="items-{slug(name)}"><h3>{name}</h3><ul class="goodsdex">{rows}</ul></section>'
+            tabs += f'<a href="#items-{slug(name)}">{name}</a>'
+        n = body.count('id="i-')
+        return (f'<main class="chapter itemdex" id="items"><header class="opener plain"><div><p>Reference</p><h2>The item dex</h2><p>All {n} items you can get, what they do and where they are</p></div></header>'
+                f'<div class="tabs">{tabs}</div><label class="find">Find an item<input type="search" placeholder="Leftovers, TM24, Moon Stone" autocomplete="off"></label><p class="none" hidden>No item by that name.</p>{body}'
+                '<nav class="turn"><a href="#pokedex">← Pokédex</a><a href="#contents">Contents</a><span></span></nav></main>')
 
 
 def how(e):
@@ -915,7 +967,7 @@ def main():
     dex, missing = book.pokedex()
     import front
     home, regions = front.page(pic, chapters, a.worlds)
-    page = open(os.path.join(HERE, "page.html"), encoding="utf-8").read().replace("{{HOME}}", home).replace("{{PAGES}}", pages + dex)
+    page = open(os.path.join(HERE, "page.html"), encoding="utf-8").read().replace("{{HOME}}", home).replace("{{PAGES}}", pages + dex + book.itemdex())
     page = re.sub(r"fetch(?:&#x27;|'|’)D\b", "fetch’d", page)
     css = open(os.path.join(HERE, "style.css"), encoding="utf-8").read() + "\n"
     for sheet in [pic.sprites] + list(pic.maps.values()) + regions:
