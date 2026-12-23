@@ -996,9 +996,9 @@
         "brief": [
           "The GYM's leader was ROCKET's boss once. Everyone ROCKET has left in KANTO is gathering at his door tonight.",
           "Grunts, PROTON, PETREL, and ARIANA and ARCHER at the front. They think he's coming back.",
-          "I'm going in, and I want you beside me. Once we start, there's no stopping to heal."
+          "I'm going in, and I want you beside me. Once we start, they'll come one after another. I'll patch your team up in between."
         ],
-        "remind": "They're still at the GYM's door. Once we start there's no stopping to heal.",
+        "remind": "They're still at the GYM's door. I'll patch your team up between fights.",
         "report": [
           "Their boss had a son. Red hair, a temper. Left home young.",
           "My sister in JOHTO asked you a boy's name at PROF. ELM's lab. {RIVAL}, wasn't it?",

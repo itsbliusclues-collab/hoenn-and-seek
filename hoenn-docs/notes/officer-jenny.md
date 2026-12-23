@@ -42,6 +42,7 @@ Five cases in VERMILION, CERULEAN, CELADON, LAVENDER and VIRIDIAN.
 - **A city can take `script` and `local_id`**: `local_id` turns an existing object into her (VERMILION's 2.0 officer) and `script` replaces her talk script. `HoennSeek_EventScript_JennyVermilion` keeps the SQUIRTLE hints while she waits; `…JennyViridian` asks YES/NO and runs the gauntlet (both in `data/scripts/hoenn_jenny_kanto.inc`).
 - **Her trainers** are 8 slots in `LATE_TRAINERS` (PROTON, PETREL, then the gauntlet's grunt pair, single grunt, PROTON, PETREL and ARCHER). `HoennIsJennyTrainer` gives them the progress ladder, never below their own level.
 - **No double battle with JENNY (Aidan, Dec 5):** ARCHER is a single while JENNY + ARCANINE and ARIANA + ARBOK fight as overworld objects. Singles have 5–6 Pokémon.
+- **JENNY heals you between the gauntlet's fights** (Aidan, Dec 22; `HoennSeek_EventScript_GauntletHeal`), and the grunts, PROTON, PETREL and ARCHER are softer than their case teams. If you change those teams, fight them with `playtest_cap/` again (`t7`, `t8`, `t12`–`t14`).
 - **The gauntlet's objects** come out of the GYM's side door at VIRIDIAN (43,14), hidden by `FLAG_HOENN_JENNY_HIDE_GAUNTLET_1..4` (set on every load). YES clears all six trainers' flags, so a loss restarts it.
 - **Afterwards** she leads into K1 (GIOVANNI's safe, `stories-kanto.md`).
 

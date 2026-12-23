@@ -58,6 +58,14 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 - **A build can go wrong silently:** a parallel build once linked an almost empty object file (`region_map.o`, 592 B). If something you didn't touch breaks, delete the odd `.o` and build again with `-j4`.
 - **Test the new code on a ROM without it too** when you fix a bug: the test should fail there.
 
+## Battles that play themselves (Dec 22)
+
+`tools/hoenn/emu/playtest_cap/` fights any battle many times and gives a win rate: a test ROM lets the game's own AI play the player's side, switching included. Use it after changing a team, a level or a partner. Its README says how; `hoenn-docs/combat-playthrough.md` has the results to compare with.
+
+- **The AI-vs-AI flag needs `testrom.patch`.** Without it a switch by the player's side hangs the battle (the text uses a partner that isn't there), and in single battles the player's side silently gets the opponent's AI flags.
+- **A tag battle started from its battle label has no party:** the label comes after the choose-three screen, so save the party and fill `gSelectedOrderFromParty` first (`combat.py` does).
+- **Warp to a League room's door**, not its middle: the walk-in is scripted and goes straight through the leader.
+
 ## The watcher: catches what a screenshot misses (Dec 22)
 
 - `python3 tools/hoenn/emu/watch_syms.py ~/emu/pt.elf DIR`, then run any test with `HNS_WATCH=DIR`. The harness looks at every frame (`watch.h`) and writes `DIR/log.txt` with a picture for each hit: `TEXT` (every page drawn, with its card), and people or Pokémon that `VANISH`, `POPIN`, stand in a `WALL`, `OVERLAP` on one tile or talk with their back turned (`NOFACE`).
@@ -66,6 +74,6 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 
 ## Logs of the big test runs
 
-- `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `2.2-prepass.md`, `polish-playthrough.md`, `event-review.md` (Dec 22: every event, 1,070 branches).
+- `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `combat-playthrough.md` (Dec 22, `playtest_cap/`), `2.2-prepass.md`, `polish-playthrough.md`, `event-review.md` (Dec 22: every event, 1,070 branches).
 - **`script_status`** (`sGlobalScriptContextStatus` 2 and `sLockFieldControls` 0) is the harness's test that a talk really ended. `spots_next_to` also offers water tiles, and talking to a land object from the water does nothing; an arrival scene (Silver in Mt. Moon) can move you a tile.
 - `playtest23/dec20_fixes_run.py [heidi|doors|steven|safari|hidden|all]` (14 doors in and out, HEIDI's battle text, STEVEN at VERMILION and SILPH, the SAFARI welcome, a hidden STAR PIECE).
