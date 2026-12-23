@@ -87,7 +87,7 @@ What's left after the HS2 title screen, Dec 23 (the linker prints the first two 
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,457,124 B release, 26,568,020 B debug | 6,931 KB, 6,823 KB |
+| ROM | 26,457,124 B release, 26,568,020 B debug | 6,930 KB, 6,822 KB |
 | **EWRAM** | 256,380 B (97.80%) | **5,764 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
