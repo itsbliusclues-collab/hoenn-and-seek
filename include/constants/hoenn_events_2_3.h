@@ -963,6 +963,9 @@
 // The Sinnoh visitors (Dec 20): their own save block.
 #include "constants/hoenn_events_sinnoh.h"
 
+// TEAM AQUA and TEAM MAGMA's stories, H70 to H75 (Dec 23).
+#include "constants/hoenn_events_teams.h"
+
 // How someone leaves (VAR_0x8005 for HoennSeek_EventScript_LeaveOffScreen,
 // data/scripts/hoenn_leave.inc).
 #define HOENN_LEAVE_WALK   0

@@ -354,6 +354,9 @@ u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's lev
 // 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
 void HoennUpdateStoriesHoenn(void);
+bool32 HoennIsTeamsStoryTrainer(const struct Trainer *trainer); // src/hoenn_stories_teams.c: H70-H75
+void HoennUpdateStoriesTeams(void);
+u16 HoennTeamsDueCall(void);
 u16 HoennPagesFound(void);                // H24
 u16 HoennTwinsRaceWinner(void);           // H25
 void HoennGiveRecipePokeblocks(void);     // H26

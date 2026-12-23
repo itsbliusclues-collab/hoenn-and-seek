@@ -144,6 +144,16 @@
       "map": "CeladonCity_hns",
       "events": ["LOCALID_HOENN_GREEN_STRANGER", "LOCALID_HOENN_GREEN_DITTO"],
       "reason": "GREEN's DITTO is the stranger: the reveal removes her and adds the DITTO on her tile (hoenn_green.inc), and HoennUpdateGreen sets the DITTO's flag on every load."
+    },
+    {
+      "map": "LavaridgeTown",
+      "events": ["MAGMA_MEMBER_M@HoennSeek_EventScript_JobSpring", "AQUA_MEMBER_M@HoennSeek_EventScript_JobNewSpring"],
+      "reason": "H74: the second takes over the first one's job. HoennUpdateStoriesTeams sets FLAG_HOENN_HIDE_JOBS_NEW exactly when it clears FLAG_HOENN_HIDE_JOBS_OLD."
+    },
+    {
+      "map": "SlateportCity_Harbor",
+      "events": ["AQUA_MEMBER_M@HoennSeek_EventScript_JobHarbor", "AQUA_MEMBER_F@HoennSeek_EventScript_JobNewHarbor"],
+      "reason": "H74: as in LAVARIDGE, the two flags are always opposite."
     }
   ]
 }

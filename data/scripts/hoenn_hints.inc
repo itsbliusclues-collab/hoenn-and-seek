@@ -626,6 +626,7 @@ HoennSeek_EventScript_Hint_AquaRescue132::
 
 @ MtChimney
 HoennSeek_EventScript_Hint_MagmaCampScientist::
+	call HoennSeek_EventScript_CoreSamples
 	callnative HoennSeek_NpcHint
 	.2byte 77
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MagmaCampScientist
@@ -1072,10 +1073,18 @@ HoennSeek_EventScript_Hint_GREEN_Daisy::
 	callstd MSGBOX_NPC
 	end
 
+@ MtChimney
+HoennSeek_EventScript_Hint_H71_MagmaCampGrunt::
+	callnative HoennSeek_NpcHint
+	.2byte 133
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MagmaCampGrunt
+	callstd MSGBOX_NPC
+	end
+
 @ Route34_FishingShack_hoenn
 HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 133
+	.2byte 134
 	goto_if_eq VAR_RESULT, FALSE, Route34_FishingShack_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1083,7 +1092,7 @@ HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 @ OlivineCity_HarborOffice_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 134
+	.2byte 135
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_HarborOffice_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1091,7 +1100,7 @@ HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 @ OlivineCity_SailorsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 135
+	.2byte 136
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_SailorsHouse_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1099,7 +1108,7 @@ HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc2::
 @ OlivineCity_CaptainsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 136
+	.2byte 137
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_CaptainsHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1107,7 +1116,7 @@ HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 @ OlivineCity_TackleShop_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 137
+	.2byte 138
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_TackleShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1115,7 +1124,7 @@ HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 @ OlivineCity_Shipwright_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 138
+	.2byte 139
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_Shipwright_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1123,7 +1132,7 @@ HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 @ OlivineCity_KeepersHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 139
+	.2byte 140
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_KeepersHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1131,7 +1140,7 @@ HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 @ EcruteakCity_DanceTeacher_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 140
+	.2byte 141
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_DanceTeacher_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1140,7 +1149,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_BREEDER
 	callnative HoennSeek_NpcHint
-	.2byte 141
+	.2byte 142
 	goto_if_eq VAR_RESULT, FALSE, Route34_BreedersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1148,7 +1157,7 @@ HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 @ Route38_MoomooStoreroom_hoenn
 HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 142
+	.2byte 143
 	goto_if_eq VAR_RESULT, FALSE, Route38_MoomooStoreroom_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1156,7 +1165,7 @@ HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 @ BellchimeTrail_Lodge_hoenn
 HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 143
+	.2byte 144
 	goto_if_eq VAR_RESULT, FALSE, BellchimeTrail_Lodge_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1165,7 +1174,7 @@ HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_BUG_CLUB
 	callnative HoennSeek_NpcHint
-	.2byte 144
+	.2byte 145
 	goto_if_eq VAR_RESULT, FALSE, Route6_BugClub_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1173,7 +1182,7 @@ HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 @ Route6_EngineersHouse_hoenn
 HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 145
+	.2byte 146
 	goto_if_eq VAR_RESULT, FALSE, Route6_EngineersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1181,7 +1190,7 @@ HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 @ CeladonCity_FloristsHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 146
+	.2byte 147
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_FloristsHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1189,7 +1198,7 @@ HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 @ MelemeleIsle_IslandHome_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 147
+	.2byte 148
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_IslandHome_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1197,7 +1206,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 @ MelemeleIsle_SurfShop_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 148
+	.2byte 149
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_SurfShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1205,7 +1214,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 @ Route45_BeekeeperHouse_hoenn
 HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 149
+	.2byte 150
 	goto_if_eq VAR_RESULT, FALSE, Route45_BeekeeperHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1213,7 +1222,7 @@ HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 @ EcruteakCity_TeaHouse_1F_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 150
+	.2byte 151
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_TeaHouse_1F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1222,7 +1231,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
 	call HoennSeek_EventScript_Giver_CALLIGRAPHER
 	callnative HoennSeek_NpcHint
-	.2byte 151
+	.2byte 152
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3
 	callstd MSGBOX_NPC
 	end
@@ -1230,7 +1239,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
 @ EcruteakCity_LanternMaker_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 152
+	.2byte 153
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_LanternMaker_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1239,7 +1248,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_WOODSMAN
 	callnative HoennSeek_NpcHint
-	.2byte 153
+	.2byte 154
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_WoodsmansHut_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1247,7 +1256,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
 @ CeruleanCity_FieldStation_hoenn
 HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 154
+	.2byte 155
 	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_FieldStation_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1255,7 +1264,7 @@ HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
 @ VermilionCity_Bunkhouse_hoenn
 HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 155
+	.2byte 156
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Bunkhouse_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1263,7 +1272,7 @@ HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
 @ ViridianCity_Herbalist_hoenn
 HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 156
+	.2byte 157
 	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Herbalist_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1271,7 +1280,7 @@ HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
 @ CeladonCity_Perfumer_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 157
+	.2byte 158
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Perfumer_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1279,7 +1288,7 @@ HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
 @ CeladonCity_StockHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 158
+	.2byte 159
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StockHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1287,7 +1296,7 @@ HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
 @ CeladonCity_StaffDorm_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 159
+	.2byte 160
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StaffDorm_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1295,7 +1304,7 @@ HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
 @ SaffronCity_SilphAnnex_1F_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 160
+	.2byte 161
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_SilphAnnex_1F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1303,7 +1312,7 @@ HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
 @ SaffronCity_PsychicSchool_2F_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 161
+	.2byte 162
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1311,7 +1320,7 @@ HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
 @ SaffronCity_ReporterHouse_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_ReporterHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 162
+	.2byte 163
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_ReporterHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -2369,6 +2378,30 @@ HoennSeek_Text_Hint_LineStoryPaul::
 
 HoennSeek_Text_Hint_LineStoryZoey::
 	.string "DAWN's rival is here! ZOEY, a TOP\nCOORDINATOR from SINNOH.\pShe's backstage in the CONTEST\nHALL, cheering on everyone\lwho loses.$"
+
+HoennSeek_Text_Hint_LineStorySeaRescues::
+	.string "TEAM AQUA takes volunteers for its\nsea rescues now.\pThe dispatch desk is just inside\nthe LILYCOVE hideout. They hand\lout one call a week.$"
+
+HoennSeek_Text_Hint_LineStoryOldSharpedo::
+	.string "ARCHIE's old SHARPEDO keeps\nsneaking out to sea, and nobody\lknows where it goes.\pHe's worried sick. You could ask\nhim about it in the\lLILYCOVE hideout.$"
+
+HoennSeek_Text_Hint_LineStoryCoreSamples::
+	.string "The scientist at the MAGMA camp on\nMT. CHIMNEY wants rocks from\lfour places.\pThere's nobody free to fetch them.\nA trainer who gets around would\lbe perfect!$"
+
+HoennSeek_Text_Hint_LineStoryApologyTour::
+	.string "MAXIE and ARCHIE stand up here and\npractice saying sorry. To each\lother, to the graves, to me…\pGo and talk to them, dear. I think\nthey need somebody to walk with.$"
+
+HoennSeek_Text_Hint_LineStoryApologyTourMagma::
+	.string "MAXIE writes apologies all night,\nand tears them up in the morning.\pHe takes them to ARCHIE on MT.\nPYRE's summit. Those two will\lnever go through with it alone.$"
+
+HoennSeek_Text_Hint_LineStoryBeachMatch::
+	.string "TEAM AQUA and TEAM MAGMA are\nhaving a match, right here on\lthe beach!\pThey can't agree on who's winning.\nThey need a referee.$"
+
+HoennSeek_Text_Hint_LineStoryJobsSpring::
+	.string "The young man who minds our spring\nused to be with TEAM MAGMA. He\lmakes it hotter every hour!\pHe means well. He's just in the\nwrong job.$"
+
+HoennSeek_Text_Hint_LineStoryJobsHarbor::
+	.string "A man who used to be with TEAM\nAQUA sells fish in the harbor now.\pOnly he never sells any! He keeps\nputting them back in the sea.$"
 
 HoennSeek_Text_Hint_LineStoryRiley::
 	.string "A man and his LUCARIO train in the\nsnow outside MT. SILVER.\pThey say he can read your\nPOKéMON's aura. Spooky, right?$"

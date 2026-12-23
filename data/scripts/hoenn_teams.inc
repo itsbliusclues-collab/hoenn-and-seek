@@ -88,6 +88,7 @@ HoennSeek_EventScript_ArchieScanner::
 	release
 	end
 HoennSeek_EventScript_ArchieAfter::
+	call HoennSeek_EventScript_ArchieSharpedo @ H75 (hoenn_stories_teams.inc)
 	call HoennSeek_EventScript_TeamsLeaderHint
 	msgbox HoennSeek_Text_ArchieChallenge, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TeamsDecline
@@ -248,6 +249,7 @@ HoennSeek_EventScript_SummitLeaders::
 	release
 	end
 HoennSeek_EventScript_SummitRematch::
+	call HoennSeek_EventScript_TourStart @ H72 (hoenn_stories_teams.inc)
 	msgbox HoennSeek_Text_SummitRematch, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_TeamsDecline
 	call HoennSeek_EventScript_SummitBattle

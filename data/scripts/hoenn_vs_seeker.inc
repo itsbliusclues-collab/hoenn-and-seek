@@ -60,6 +60,7 @@ HoennSeek_EventScript_PhoneEventVsSeeker::
 	case HOENN_CALL_SEEKER_HOENN, HoennSeek_EventScript_CallSeekerHoenn
 	case HOENN_CALL_GREEN_HOME, HoennSeek_EventScript_CallGreenHome
 	case HOENN_CALL_SINNOH, HoennSeek_EventScript_CallSinnoh
+	case HOENN_CALL_BEACH_MATCH, HoennSeek_EventScript_CallBeachMatch
 	releaseall @ no call matched: the end of the chain
 	end
 

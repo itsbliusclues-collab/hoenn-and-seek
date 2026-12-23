@@ -79,6 +79,21 @@
    "avoid_objects": true,
    "end_script": "HoennSeek_EventScript_CaravanEnd",
    "scatter_script": "HoennSeek_EventScript_CaravanScatter"
+  },
+  {
+   "name": "SHARPEDO",
+   "map": "Route124",
+   "local_id": "LOCALID_HOENN_OLD_SHARPEDO",
+   "start": [12, 26],
+   "end": [40, 44],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_2",
+   "water_only": true,
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_SharpedoEnd",
+   "scatter_script": "HoennSeek_EventScript_SharpedoScatter"
   }
  ]
 }

@@ -1006,3 +1006,12 @@ gSpecials::
 	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)
 	def_special HasEnoughMonsForTrainerDouble @ Dec 23: PARTY LIMIT 1 and double battles (script_pokemon_util.c)
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
+	def_special HoennRescueState              @ Dec 23: H70-H75 (hoenn_stories_teams.c)
+	def_special HoennRescueCall
+	def_special HoennRescueStart
+	def_special HoennRescueSolved
+	def_special HoennRescueReward
+	def_special HoennRescuePaid
+	def_special HoennCoreSamples
+	def_special HoennJobsSettled
+	def_special HoennTeamsOrbsRunning

@@ -4105,3 +4105,108 @@ HoennSeek_Text_JournalVisitorRileyFoundText::
 HoennSeek_Text_JournalVisitorRileyStep1::
 	.string "RILEY trains with his LUCARIO\noutside MT. SILVER. He'll battle\lyou once a week.$"
 
+HoennSeek_Text_JournalSeaRescuesHint::
+	.string "Calls for help?$"
+
+HoennSeek_Text_JournalSeaRescuesTitle::
+	.string "AQUA's rescue desk$"
+
+HoennSeek_Text_JournalSeaRescuesRumor::
+	.string "TEAM AQUA's dispatch desk in the\nLILYCOVE hideout takes volunteers\lfor calls its crews can't reach.$"
+
+HoennSeek_Text_JournalSeaRescuesFoundText::
+	.string "I brought someone home safe for\nTEAM AQUA's dispatch desk. There's\la new call every week.$"
+
+HoennSeek_Text_JournalSeaRescuesStep1::
+	.string "Someone needs help at sea. The\ndispatch desk in the LILYCOVE\lhideout repeats the call if I ask.$"
+
+HoennSeek_Text_JournalSeaRescuesStep2::
+	.string "They're safe! I should tell the\ndispatch desk in the\lLILYCOVE hideout.$"
+
+HoennSeek_Text_JournalCoreSamplesHint::
+	.string "Rocks wanted?$"
+
+HoennSeek_Text_JournalCoreSamplesTitle::
+	.string "Core samples$"
+
+HoennSeek_Text_JournalCoreSamplesRumor::
+	.string "The scientist at the MAGMA camp on\nMT. CHIMNEY needs rock from four\lplaces, and nobody can go.$"
+
+HoennSeek_Text_JournalCoreSamplesFoundText::
+	.string "FIERY PATH, JAGGED PASS, ROUTE 113\nand METEOR FALLS: four samples for\lMAGMA's scientist, one of them\lfrom a digger who took me for\la spy.$"
+
+HoennSeek_Text_JournalCoreSamplesStep1::
+	.string "Rock samples for MT. CHIMNEY's\nscientist: {STR_VAR_1} of\l{STR_VAR_2}.\lStill to visit:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalApologyTourHint::
+	.string "Saying sorry?$"
+
+HoennSeek_Text_JournalApologyTourTitle::
+	.string "The apology tour$"
+
+HoennSeek_Text_JournalApologyTourRumor::
+	.string "MAXIE and ARCHIE want to apologize\nto the places they hurt, but\lneither will go first. They're on\lMT. PYRE's summit.$"
+
+HoennSeek_Text_JournalApologyTourFoundText::
+	.string "MAXIE and ARCHIE said sorry at the\nWEATHER INSTITUTE, the SPACE\lCENTER, in SOOTOPOLIS and at\lSLATEPORT's museum. I went\lwith them.$"
+
+HoennSeek_Text_JournalApologyTourStep1::
+	.string "MAXIE and ARCHIE's first stop is\nROUTE 119's WEATHER INSTITUTE.$"
+
+HoennSeek_Text_JournalApologyTourStep2::
+	.string "1 of 4 apologies made. MAXIE and\nARCHIE's next stop is MOSSDEEP's\lSPACE CENTER.$"
+
+HoennSeek_Text_JournalApologyTourStep3::
+	.string "2 of 4 apologies made. MAXIE and\nARCHIE's next stop is SOOTOPOLIS,\lby the workers on the east shore.$"
+
+HoennSeek_Text_JournalApologyTourStep4::
+	.string "3 of 4 apologies made. The last\nstop is SLATEPORT's\lOCEANIC MUSEUM.$"
+
+HoennSeek_Text_JournalBeachMatchHint::
+	.string "Red against blue?$"
+
+HoennSeek_Text_JournalBeachMatchTitle::
+	.string "The friendly match$"
+
+HoennSeek_Text_JournalBeachMatchRumor::
+	.string "TEAM AQUA and TEAM MAGMA are\nplaying a match on ROUTE 109's\lbeach. They need a referee.$"
+
+HoennSeek_Text_JournalBeachMatchFoundText::
+	.string "I judged two rounds on ROUTE 109's\nbeach, one each. Then I beat both\lteams' champions, so now they can\llose together.$"
+
+HoennSeek_Text_JournalOutOfPlaceHint::
+	.string "The wrong job?$"
+
+HoennSeek_Text_JournalOutOfPlaceTitle::
+	.string "Grunts at work$"
+
+HoennSeek_Text_JournalOutOfPlaceRumor::
+	.string "Some old AQUA and MAGMA grunts\nhave found honest work around\lHOENN. They're all terrible at it.$"
+
+HoennSeek_Text_JournalOutOfPlaceFoundText::
+	.string "Three old grunts, three swapped\njobs: PETALBURG GYM, LAVARIDGE's\lhot spring and SLATEPORT's fish\lcounter. Everyone's happy.$"
+
+HoennSeek_Text_JournalOutOfPlaceStep1::
+	.string "Old grunts in the wrong jobs: I've\nmet {STR_VAR_1} of\l{STR_VAR_2}.\lStill to meet:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalOutOfPlaceStep2::
+	.string "I've met all three grunts:\nLAVARIDGE's spring, SLATEPORT's\lharbor, PETALBURG's GYM. Each\lwould be good at another's job.$"
+
+HoennSeek_Text_JournalOldSharpedoHint::
+	.string "Where does it go?$"
+
+HoennSeek_Text_JournalOldSharpedoTitle::
+	.string "ARCHIE's SHARPEDO$"
+
+HoennSeek_Text_JournalOldSharpedoRumor::
+	.string "ARCHIE's old SHARPEDO keeps\nslipping out of the LILYCOVE\lhideout. He'd love to know where\lit goes.$"
+
+HoennSeek_Text_JournalOldSharpedoFoundText::
+	.string "ARCHIE's old SHARPEDO swims to the\nspot on ROUTE 124 where he first\lcaught it, to visit the young\lCARVANHA there.$"
+
+HoennSeek_Text_JournalOldSharpedoStep1::
+	.string "Follow ARCHIE's old SHARPEDO on\nROUTE 124, east of LILYCOVE. Not\ltoo close, and don't fall behind.$"
+
+HoennSeek_Text_JournalOldSharpedoStep2::
+	.string "I know where the old SHARPEDO\ngoes. ARCHIE's waiting in the\lLILYCOVE hideout.$"
+

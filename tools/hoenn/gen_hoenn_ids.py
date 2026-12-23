@@ -181,6 +181,10 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # TEAM AQUA and TEAM MAGMA's stories, H70 to H75 (src/hoenn_stories_teams.c; story ladder)
+    "TRAINER_JACKI_2",              # H71: the MAGMA digger on ROUTE 113
+    "TRAINER_JACKI_3",              # H73: AQUA's champion in the beach match
+    "TRAINER_JACKI_4",              # H73: MAGMA's
 ]
 
 def rd(p):
