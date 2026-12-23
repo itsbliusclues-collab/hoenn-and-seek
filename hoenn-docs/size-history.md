@@ -468,3 +468,4 @@ Add your row at the end.
 | The last recolors (Dec 23, Aidan): KENJI, SHIN, HOLLIS, PERCY, JANINE's five students and a new walking sprite for ANAMARIA: +17,856 B release, +17,840 B debug | 26,456,772 / 6,931 KB | 26,567,668 / 6,823 KB | 256,380 B (97.80%, release, unchanged) |
 | Guidebook generator, and SKY PILLAR's mural moved to where you can stand (Dec 23, Aidan): no change in size | 26,456,772 / 6,931 KB | 26,567,668 / 6,823 KB | 256,380 B (97.80%, release, unchanged) |
 | AYA and SHIZUKA as girls (Dec 23, Aidan): two redrawn battle pictures and the class NINJA GIRL: +112 B release, +112 B debug | 26,456,884 / 6,931 KB | 26,567,780 / 6,823 KB | 256,380 B (97.80%, release, unchanged) |
+| HS2 (Dec 23, Brock): + HOENN & SEEK on the title screen, the new name on the first credits page: +240 B release, +240 B debug | 26,457,124 / 6,931 KB | 26,568,020 / 6,823 KB | 256,380 B (97.80%, release, unchanged) |

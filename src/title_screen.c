@@ -34,7 +34,7 @@ enum {
 #define VERSION_BANNER_RIGHT_X 162
 #define VERSION_BANNER_Y 2
 #if IS_HNS
-#define VERSION_BANNER_Y_GOAL 58
+#define VERSION_BANNER_Y_GOAL 65 // Hoenn & Seek: HnS has 58. Its words sit 7 rows higher in our banner, above a second line
 #else
 #define VERSION_BANNER_Y_GOAL 66
 #endif
