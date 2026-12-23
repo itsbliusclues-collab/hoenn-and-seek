@@ -10,7 +10,7 @@ Aidan (Dec 23) wants as much built at once as possible, so every part that waits
 |---|---|---|---|
 | **Rooms:** OLIVINE's six buildings, ECRUTEAK's dance teacher | `2.3-p3-interiors.md`, batch 1 and room A | nothing (mockups approved Dec 4) | building |
 | **ABSOL** roams ROUTES 119 to 121 | `2.3-dec9-plan.md`, section 1 | nothing | building |
-| **H1–H9:** TV crew, berry growers, lost history, SCOTT | `2.3-stories/hoenn.md` | only H6: a yes on the treehouse mockup | building |
+| **H1–H9:** TV crew, berry growers, lost history, SCOTT | `2.3-stories/hoenn.md` | nothing (Aidan gave H6's treehouse mockup a thumbs-up Dec 23) | building |
 | **H10–H17:** the sea. Order: H16, H13, H14, H15, H10, H11, H12, H17 (H14 needs H16's rudder, H15 follows H14's storm, H10's ending can use H14's boat) | same | nothing | building |
 | **H18–H23:** WALLY, the MOSSDEEP launch | same | nothing (the launch is off screen unless someone draws a rocket) | building |
 | **H70–H75:** the small AQUA and MAGMA stories | `2.3-stories/hoenn-teams.md` | nothing | building |
