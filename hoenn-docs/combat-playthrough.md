@@ -4,7 +4,7 @@ Aidan asked for every gym, Elite Four and difficult tag battle to be fought at t
 
 ## How it was played
 
-- **2,045 battles**, all in the emulator with the game's own AI on both sides, switching included. None got stuck.
+- **2,381 battles**, all in the emulator with the game's own AI on both sides, switching included. None got stuck.
 - **Three teams**, one per Johto starter, at the NORMAL level cap for that point. Each has only what a player could have by then: evolutions, level-up moves, TMs already in reach, one plain held item, average IVs.
 - **Our side never uses the BAG**, and the opponents do use their FULL RESTOREs. A person with potions does a bit better than these numbers.
 - **Each fight starts at full health.** The Elite Fours weren't fought as one run.
@@ -17,11 +17,11 @@ Aidan asked for every gym, Elite Four and difficult tag battle to be fought at t
 3. **The EEVEE brothers (with TOMMY): 10 of 36.** TOMMY brought one unevolved EEVEE against four full-strength Pokémon. Eased, below.
 4. **BRENDAN and MAY: 12 of 36** right after WALLACE (Lv 84), 9 of 18 at Lv 90. Hard, but it's the last fight of the story, and the player can level past them.
 5. **LANCE: 11 of 21, his rematch 5 of 21.** The hardest single opponent after the friends, more so than RED (16 of 30).
-6. **The friends** play full competitive teams at your own level. On arrival in Hoenn: BRIDGETTE 3 of 33, AIDAN 5 of 34, BROCK 11 of 34. After WALLACE: BRIDGETTE 4 of 30, AIDAN 5 of 30, BROCK 11 of 30. After RED: BRIDGETTE 0 of 18, AIDAN 0 of 16, BROCK 9 of 26. HARD, everyone at Lv 100: BRIDGETTE 1 of 25, AIDAN 4 of 25, BROCK 17 of 27. BROCK is the easiest of the three, BRIDGETTE and AIDAN are the hardest single trainers in the game for an everyday team. They're optional, and a player can bring items or a planned team.
+6. **The friends** play full competitive teams at your own level. On arrival in Hoenn: BRIDGETTE 3 of 33, AIDAN 5 of 34, BROCK 4 of 30. After WALLACE: BRIDGETTE 4 of 30, AIDAN 5 of 30, BROCK 9 of 30. After RED: BRIDGETTE 0 of 18, AIDAN 0 of 16, BROCK 5 of 30. HARD, everyone at Lv 100: BRIDGETTE 1 of 25, AIDAN 4 of 25, BROCK 4 of 30. They're the hardest single trainers in the game for an everyday team. They're optional, and a player can bring items or a planned team.
 
 Everything else is won at least two times in three, and every gym at least four in five. The Nov 29 run (`full-playtest.md`) lost to BLAINE, BRUNO, LANCE, RED, and BRENDAN and MAY; BLAINE and BRUNO are fine now.
 
-Aidan picked 1 to 3 to be eased (Dec 22); 4 and 5 stay as they are, and 6 is as built.
+Aidan picked 1 to 3 to be eased (Dec 22); 4 and 5 stay as they are. In 6, BRIDGETTE and AIDAN are as built, and Aidan asked for BROCK to be brought in line with them (below).
 
 ## Eased (Dec 22)
 
@@ -30,6 +30,15 @@ Aidan picked 1 to 3 to be eased (Dec 22); 4 and 5 stay as they are, and 6 is as 
 | JENNY's gauntlet | 0 of 18 | 16 of 30 | JENNY heals your party after each of the first three fights; the grunts lose their EVs, and the one with six also its held items; PROTON, PETREL and ARCHER have fewer EVs, weaker items and one FULL RESTORE each; ARCHER has five Pokémon (no TAUROS) |
 | REID and TESSA (with MAY) | 4 of 34 | 19 of 36 | MAY leads with BLASTOISE; TESSA leads with CLEFABLE; fewer EVs, no LIFE ORBs |
 | EEVEE brothers (with TOMMY) | 10 of 36 | 28 of 36 | TOMMY has a CUBONE behind EEVEE |
+
+## Made harder: BROCK (Dec 22)
+
+You won 48 of 117 battles against him before (41%), and 22 of 120 now (18%). BRIDGETTE and AIDAN are at 8 and 13%. He has the same six Pokémon at the same levels.
+
+- **He stops swapping.** His AI switched about three times a battle, and each swap gave you a free hit. Better items and moves alone only got him to 33%.
+- BRELOOM leads now (FOCUS SASH, TECHNICIAN, BULLET SEED), so SPORE nearly always gets used. STARMIE led before.
+- STARMIE has ANALYTIC and PSYCHIC instead of NATURAL CURE and RAPID SPIN; ALTARIA has a FOCUS SASH, OUTRAGE and BRAVE BIRD, and full Speed; RHYPERIOR has an ASSAULT VEST.
+- ALTARIA is still his weak spot, and METAGROSS and MACHAMP haven't changed.
 
 MAY's new lead alone (7 of 30) and the healing with weaker grunts alone (1 of 14) weren't enough, so the opponents were trimmed too.
 
@@ -124,16 +133,16 @@ An empty cell wasn't fought.
 |---|---|---|---|---|---|
 | BRIDGETTE (on arrival) | 70 | 68–70 | 3/30 | 0/3 | 2.0 of 6 |
 | AIDAN (on arrival) | 70 | 68–70 | 4/30 | 1/4 | 1.8 of 6 |
-| BROCK (on arrival) | 70 | 68–70 | 11/30 | 0/4 | 1.6 of 6 |
+| BROCK (on arrival) | 70 | 68–70 | 4/30 |  | 1.5 of 6 |
 | BRIDGETTE (after WALLACE) | 85 | 83–85 | 4/30 |  | 1.8 of 6 |
 | AIDAN (after WALLACE) | 85 | 83–85 | 5/30 |  | 1.2 of 6 |
-| BROCK (after WALLACE) | 85 | 83–85 | 11/30 |  | 2.6 of 6 |
+| BROCK (after WALLACE) | 85 | 83–85 | 9/30 |  | 1.2 of 6 |
 | BRIDGETTE (after RED) | 90 | 88–90 | 0/18 |  |  |
 | AIDAN (after RED) | 90 | 88–90 | 0/16 |  |  |
-| BROCK (after RED) | 90 | 88–90 | 9/26 |  | 2.0 of 6 |
+| BROCK (after RED) | 90 | 88–90 | 5/30 |  | 1.2 of 6 |
 | BRIDGETTE (HARD) | 100 | 100–100 | 1/25 |  | 2.0 of 6 |
 | AIDAN (HARD) | 100 | 100–100 | 4/25 |  | 1.2 of 6 |
-| BROCK (HARD) | 100 | 100–100 | 17/27 |  | 1.7 of 6 |
+| BROCK (HARD) | 100 | 100–100 | 4/30 |  | 1.5 of 6 |
 
 ### SINNOH visitors
 

@@ -13,6 +13,8 @@
 # (src/hoenn_friends.c); her levels are placeholders for the top-90 ladder (Garchomp is the ace).
 # 2.1-14: TRAINER_DUDLEY is SKYDIVER AIDAN (Salamence is the ace), TRAINER_TERRY is ATHLETE BROCK
 # (Machamp is the ace). HARD battles put every Pokémon at Lv 100 instead.
+# BROCK's AI leaves Smart Switching out on purpose (Dec 22): with it he swapped about three times a
+# battle, each a free hit, and was twice as easy to beat as the other two (combat-playthrough.md).
 
 === TRAINER_ROXANNE_1 ===
 Items: Full Restore / Full Restore / Hyper Potion
@@ -2760,10 +2762,21 @@ Pic: Athlete Brock
 Gender: Male
 Music: Cool
 Items: Full Restore / Full Restore
-AI: Smart Trainer / Prediction
+AI: Basic Trainer / Omniscient / Smart Mon Choices / Prediction
+
+Breloom @ Focus Sash
+Ability: Technician
+Level: 88
+Nature: Adamant
+EVs: 252 Atk / 4 SpD / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spore
+- Bullet Seed
+- Mach Punch
+- Swords Dance
 
 Starmie @ Life Orb
-Ability: Natural Cure
+Ability: Analytic
 Level: 88
 Nature: Timid
 EVs: 252 SpA / 4 SpD / 252 Spe
@@ -2771,30 +2784,19 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Hydro Pump
 - Thunderbolt
 - Ice Beam
-- Rapid Spin
+- Psychic
 
-Breloom @ Toxic Orb
-Ability: Poison Heal
+Altaria @ Focus Sash
 Level: 88
 Nature: Adamant
 EVs: 252 Atk / 4 SpD / 252 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Spore
-- Seed Bomb
-- Mach Punch
-- Swords Dance
-
-Altaria @ Leftovers
-Level: 88
-Nature: Adamant
-EVs: 252 HP / 252 Atk / 4 Spe
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Dance
-- Dragon Claw
+- Outrage
 - Earthquake
-- Roost
+- Brave Bird
 
-Rhyperior @ Leftovers
+Rhyperior @ Assault Vest
 Ability: Solid Rock
 Level: 89
 Nature: Adamant
