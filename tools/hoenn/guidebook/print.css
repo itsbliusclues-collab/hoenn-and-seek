@@ -1,0 +1,57 @@
+/* The guidebook as sheets of paper: added after style.css by bookfile.py, never used on the web page.
+   A sheet is 864 x 1152 (3:4, like a tablet), wide enough for style.css's two-column layout. Sides are full bleed; sections keep their own padding. */
+:root{color-scheme:light!important}
+html,body{background:none}  /* the sheet has its own color: see @page in bookprint.js */
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[hidden]{display:block!important}
+.tabs,.turn,.find,.itemdex .none,footer{display:none!important}
+body{font-size:16px;overflow:visible}main{max-width:none}
+h3,h4,h5,h6{break-after:avoid}
+a{text-decoration:none}
+.pg{font:700 13px Barlow,sans-serif;font-style:normal;color:var(--red);white-space:nowrap}
+
+/* whole-sheet pages */
+.cover,.atlas .world,.toc,.front{height:1152px;overflow:hidden;break-after:page;break-inside:avoid}
+.cover,.atlas,.toc,.front{page:full}
+.cover{display:flex;flex-direction:column;justify-content:space-between;padding:56px 30px 50px}
+.cover .art{height:640px;width:100%}.cover .blurb{font-size:24px}
+.atlas{padding:0}.atlas>h2{display:none}.world{margin:0;padding:44px 34px;display:flex;flex-direction:column;background:var(--deep)}.world h3{font-size:58px}.world p{font-size:20px;margin:6px 0 26px}
+.globe{margin:auto;width:min(100%,calc(900px*var(--shape,1)))}
+.toc{padding:40px 34px}.toc>div{display:block;columns:2;column-gap:34px;margin-top:20px;column-fill:auto;height:960px}.toc .part{break-inside:avoid;margin-bottom:20px}.toc h3{margin-bottom:5px}
+.toc li>*{min-height:60px}.toc small{font-size:13px}.toc strong{font-size:16px}.toc .pg{font:italic 900 21px Kanit,sans-serif;color:var(--deep)}
+.toc li>*{grid-template-columns:27px 58px 1fr auto;gap:6px;padding:2px 10px}
+
+/* a chapter opens on a sheet of its own */
+.front{display:flex;flex-direction:column;background:var(--paper)}
+.front>*{flex:none}.front .opener:not(.plain){flex:1 1 0;max-height:720px;display:flex;flex-direction:column}
+.front .hero{flex:1;position:relative;overflow:hidden}.front .hero .m{position:absolute;max-width:none;width:100%;left:0;top:50%;transform:translateY(-50%)}.front .opener h2{font-size:84px}
+.front .opener:not(.plain)>div:last-child{padding-inline:34px}.front .opener.plain>div:last-child{padding:120px 34px 40px}
+.front .facts{font-size:18px;display:flex;justify-content:space-around}.front .facts b{font-size:52px}
+.front .intro{font-size:23px;padding:28px 34px 0;max-width:none}
+.front .legend{padding:20px 34px 0}
+.stops{margin:auto 34px 34px;padding-top:20px;columns:2;column-gap:34px}
+.stops a{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--line);padding:7px 0;font-weight:700;font-size:17px;break-inside:avoid;line-height:1.25}
+.stops.long a{font-size:15px;padding:4px 0}
+
+/* the two reference parts start right under their titles */
+.dex .front,.itemdex .front{height:auto;break-after:auto;page:auto;background:none}
+.dex .front .opener>div:last-child,.itemdex .front .opener>div:last-child{padding:30px 34px 26px}.itemdex .stops{margin:0 34px;padding-top:24px}
+
+/* running text */
+.stop{padding:26px 34px 0}.stop h3{font-size:38px}
+.stop+.stop{margin-top:14px}
+.catch,.maps,.lead,.inside{align-items:start}
+.boss,.map,.wild,.oak,.boss header,.foes li,.spot,.note,.tip,.snap,.stories li,.trainers li,.back,.prize,.match,.allies li,.steps li,.key li,.goodsdex>li,.tested,.challenge li,.answer{break-inside:avoid}
+.map{max-width:min(100%,max(300px,calc(var(--mw)*1.6)))}
+.trainers summary::after{content:""!important}.trainers ul{grid-template-columns:repeat(3,1fr);gap:4px 10px}.trainers li{grid-template-columns:46px 1fr}
+.trainers:not(:has(li:nth-child(13))){break-inside:avoid}
+/* a big team stands two by two, so the whole fight fits on a sheet */
+.boss .inside:has(.foes li:nth-child(4)){grid-template-columns:1fr;gap:14px}.boss .foes:has(li:nth-child(4)){grid-template-columns:1fr 1fr}
+.boss .inside:has(.foes li:nth-child(4)) .allies{grid-template-columns:repeat(3,1fr)}.boss .foes li{padding:7px 10px}
+.gym{break-before:page}.gym header{margin-inline:-34px;padding-inline:34px;break-inside:avoid}
+.challenge{margin-top:0;padding:14px 34px 0}
+.challenge ul{grid-template-columns:repeat(6,1fr)}
+.challenge ul:has(li:nth-child(37)){grid-template-columns:repeat(7,1fr)}.chapter:not(.dex) .challenge ul:has(li:nth-child(37)){gap:6px}.chapter:not(.dex) .challenge ul:has(li:nth-child(37)) span{grid-template-rows:54px auto 1fr;padding:2px}
+.challenge label span::after{content:"";position:absolute;right:5px;top:5px;width:17px;height:17px;border-radius:50%;border:2.5px solid var(--deep);background:#fff}
+.dex .challenge ul{grid-template-columns:repeat(7,1fr);gap:7px 8px}.dex .challenge li>a,.dex .challenge li>small{font-size:12.5px;padding-bottom:2px}.dex .challenge .pg{color:#fff}
+.shelf{padding:22px 34px 0}.goodsdex{grid-template-columns:repeat(2,1fr);gap:8px}.goodsdex p{font-size:15px}.from{font-size:14px}

@@ -41,6 +41,22 @@
     count();
     try { localStorage.setItem(KEY, JSON.stringify([...have])); } catch (e) {}
   }));
+  // The item dex: typing hides every item without those letters in its name.
+  const find = document.querySelector('.find input');
+  find.addEventListener('input', () => {
+    const word = find.value.trim().toLowerCase();
+    let any = false;
+    document.querySelectorAll('.shelf').forEach(shelf => {
+      let some = false;
+      shelf.querySelectorAll('.goodsdex>li').forEach(li => {
+        li.hidden = !li.querySelector('h5').firstChild.textContent.toLowerCase().includes(word);
+        some = some || !li.hidden;
+      });
+      shelf.hidden = !some;
+      any = any || some;
+    });
+    document.querySelector('.itemdex .none').hidden = any;
+  });
   count();
   show();
 }

@@ -1339,7 +1339,7 @@ Emulator-tested: the rain at 6 PM, the healing, DAMIAN walking in behind you and
 
 ## 2.3 stories, Kanto line 4h: routes (Dec 12; `2.3-stories/kanto.md` K25)
 
-- [ ] **JYNX's way home (K25):** on ROUTE 20's fog day, a JYNX waits near SEAFOAM 1F's south exit. YES: she follows you in place of your Pokémon. Take her to the sailor in FUCHSIA's ROUTE 19 gate: RAZOR CLAW + TM117, and the sailor leaves with her. Your own follower comes back. On other days she isn't there, and she never comes back once she's home.
+- [ ] **JYNX's way home (K25):** on ROUTE 20's fog day, a JYNX waits near SEAFOAM 1F's south exit. YES: she follows you in place of your Pokémon. Take her to the sailor at FUCHSIA's south end (until Dec 23 he stood in a gate no door leads to): RAZOR CLAW + TM117, and the sailor leaves with her. Your own follower comes back. On other days she isn't there, and she never comes back once she's home.
 
 ## 2.3 stories, Kanto line 4i: routes (Dec 12; `2.3-stories/kanto.md` K6)
 

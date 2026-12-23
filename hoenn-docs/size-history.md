@@ -470,3 +470,4 @@ Add your row at the end.
 | AYA and SHIZUKA as girls (Dec 23, Aidan): two redrawn battle pictures and the class NINJA GIRL: +112 B release, +112 B debug | 26,456,884 / 6,931 KB | 26,567,780 / 6,823 KB | 256,380 B (97.80%, release, unchanged) |
 | HS2 (Dec 23, Brock): + HOENN & SEEK on the title screen, the new name on the first credits page: +240 B release, +240 B debug | 26,457,124 / 6,930 KB | 26,568,020 / 6,822 KB | 256,380 B (97.80%, release, unchanged) |
 | v1.0 on the title screen, and THE END? (Dec 23, Brock): +816 B release, +640 B debug | 26,457,940 / 6,930 KB | 26,568,660 / 6,822 KB | 256,388 B (97.80%, release, +8 B) |
+| JYNX's sailor moved from an unreachable gate to FUCHSIA CITY, and the guidebook's item dex and book files (Dec 23, Aidan): -16 B release, -32 B debug | 26,457,924 / 6,930 KB | 26,568,628 / 6,822 KB | 256,388 B (97.80%, release, unchanged) |

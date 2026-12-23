@@ -145,7 +145,7 @@ def item_token(token):
 
 def item(token):
     """ITEM_POTION's bag icon. TMs and HMs share one picture each."""
-    if token.startswith(("ITEM_TM_", "ITEM_HM_")):
+    if re.match(r"ITEM_[TH]M[_\d]", token):
         im = paletted("graphics/items/icons/%s.png" % token[5:7].lower())
         return im.crop(im.getbbox())
     token = item_token(token)
