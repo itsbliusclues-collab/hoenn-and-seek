@@ -1,0 +1,205 @@
+# Every legend, in an order that doesn't make you cross the sea twice, plus ALOLA.
+
+title The Legends
+places Seafoam Islands to Birth Island
+region Beyond
+badges 0
+face MEWTWO
+hero lagoon Route41_Lagoon_hoenn 16,16 12
+intro Now the hunt for the last pages of the POKéDEX. Some of these are single battles deep in a cave, and some take a week of small steps. Start the slow ones first and do the rest while you wait.
+challenge This is where the list gets finished. Every legend here can be caught, and if one faints, it comes back.
+
+== Before you go
+- Stock up on ULTRA BALLS and DUSK BALLS. DUSK BALLS are best at night and in caves, where most of these live.
+- Bring something with a sleep move, and something that won't knock out a level 40 POKéMON.
+- Never worry about running away or knocking a legend out. It returns the next day.
+note Start these today, because they take the longest: the seven rings, JIRACHI's wishes, DEOXYS's three nights and MEW's three mornings.
+
+== The three birds
+- BILL in GOLDENROD knows about three roosts. Each bird only lands for its own feather.
+- ARTICUNO: the FROST FEATHER is in SHOAL CAVE's ice chamber, at low tide.
+map SeafoamIslands_1F 4,16 > 29,39
+map SeafoamIslands_B1F 29,39 > 31,33
+pin 31,33 ARTICUNO | Lv 50.
+- ZAPDOS: wait for ROUTE 10's storm day. Lightning strikes the POWER PLANT, and the MANAGER gives you the THUNDER FEATHER. The roost is behind the plant.
+map Route10 8,51 > 5,52 ; crop 0,40,24,18 ; label Route 10, behind the Power Plant
+pin 5,52 ZAPDOS | Lv 50.
+- MOLTRES: search ROUTE 113's ash for the FLAME FEATHER, then climb the first waterfall in MT. SILVER.
+map MtSilver_1F_WaterfallRoom 43,46 > 13,4 ; label Mt. Silver 1F
+map MtSilver_1F_MoltresRoom 17,32 > 17,19 ; label Moltres's roost
+pin 17,19 MOLTRES | Lv 50.
+catch ARTICUNO | Seafoam Islands, with the Frost Feather
+catch ZAPDOS | Route 10, with the Thunder Feather
+catch MOLTRES | Mt. Silver, with the Flame Feather
+quest ARTICUNO_ROOST
+quest MOLTRES_ROOST
+
+== Under Cinnabar
+- Ask BLAINE about the stairs in CINNABAR's crater. He lets you down once you're KANTO's champion and have the page from GIOVANNI's safe.
+- KESSLER has kept MEWTWO in armor down there. Beat him and break it.
+- MEWTWO flees to CERULEAN CAVE. It won't obey you when you catch it: show it to MR. FUJI in LAVENDER, then take it to CINNABAR at night.
+quest ARMOR_LAB
+
+== Cerulean Cave
+map CeruleanCave_1F 35,22 > 26,13 ; label Cerulean Cave 1F, start here
+map CeruleanCave_B1F 24,11 > 6,7
+map CeruleanCave_1F 4,6 > 3,9 ; label Cerulean Cave 1F, the west side
+map CeruleanCave_B2F 6,8 > 8,15
+pin 8,15 MEWTWO | Bring a DARK type: PSYCHIC does nothing to it.
+wild Cerulean Cave 1F
+wild Cerulean Cave B1F
+catch MEWTWO | Cerulean Cave B2F
+spot MEWTWO | It's the hardest catch in KANTO. Put it to sleep and throw DUSK BALLS, or keep the MASTER BALL for this one.
+quest MEWTWO_TRUST
+
+== Celebi in Ilex Forest
+- Take the GS BALL to ILEX FOREST. The shrine's three dishes want berries grown in three forests.
+- Plant a berry in the soft soil in each one, come back when they're ripe, and put them in the dishes.
+map IlexForest Gate_AzaleaTown_IlexForest > 32,36 ; also 32,36 > 30,35 ; label Ilex Forest
+pin 30,35 Soft soil | The first berry.
+pin 32,36 The shrine | CELEBI, Lv 40.
+map ViridianForest ; crop 29,50,21,15 ; label Viridian Forest
+pin 39,59 Soft soil | The second berry.
+map PetalburgWoods ; crop 26,19,20,15 ; label Petalburg Woods
+pin 36,27 Soft soil | The third berry.
+catch CELEBI | Ilex Forest's shrine
+quest CELEBI_MEMORY
+
+== Mew at first light
+- Early in the morning, something pink zips through the grass. Catch a glimpse of it in three places, on any three mornings.
+- That earns you the OLD SEA MAP. The sailor in VERMILION takes you to FARAWAY ISLAND.
+map Route1 ; crop 9,5,20,14 ; label Route 1
+pin 19,12 The first blur
+map Route22 ; crop 18,10,20,14 ; label Route 22
+pin 28,17 The second blur
+map Route101 ; crop 0,0,18,11 ; label Route 101, Hoenn
+pin 8,3 The third blur
+map FarawayIsland_Entrance 13,38 > 22,8
+wild Faraway Island Entrance
+catch AZURILL | Faraway Island's grass
+catch MEW | Faraway Island, Lv 50
+spot MEW | It hides in the long grass and moves when you move. Watch where the grass shakes, and walk it into a corner.
+
+== The other Lati
+- STEVEN's question in KANTO let one of the two loose. The other lives on SOUTHERN ISLAND, which you reach with the EON TICKET.
+- Pick up three warm shards. PEWTER's fossil expert joins them into the ENIGMA STONE. Bring it to the grove.
+map SouthernIsland_Exterior_hns 13,22 > 10,17 ; also 10,17 > 24,8
+pin 10,17 A shard
+pin 24,8 A shard
+map SouthernIsland_Interior_hns
+pin 18,14 The last shard | LATIAS or LATIOS lands in the clearing.
+catch LATIAS,LATIOS | The other one, on Southern Island
+quest ENIGMA_LATI
+
+== Jirachi's three wishes
+- At night, make a wish in three places: the clifftop above METEOR FALLS, the SPACE CENTER's windows in MOSSDEEP, and the hidden pool on ROUTE 45.
+- Then visit the white rock at MT. MOON on a MONDAY night, when the CLEFAIRY dance. SURF to where JIRACHI lands.
+map MtMoon_Outside ; night ; label Mt. Moon Square at night
+pin 13,10 JIRACHI | In the pond, Lv 50.
+catch JIRACHI | Mt. Moon Square, Monday night
+quest JIRACHI_WISHES
+
+== Kyogre and Groudon
+- Once both ARCHIE and MAXIE are beaten, the old man on MT. PYRE's summit gives you the BLUE ORB and the RED ORB.
+- One day in four there's fog around the SEAFOAM ISLANDS. With an ORB in your BAG, the fog turns to pouring rain on ROUTE 19, or blazing sun on ROUTE 20.
+- KYOGRE: SURF into the cave on ROUTE 19 with the BLUE ORB.
+map Route19 FuchsiaCity > 15,44
+map Route19_Cave 11,18 > 8,7
+pin 8,7 KYOGRE | Lv 70.
+- GROUDON: go through the back door of BLAINE's GYM with the RED ORB. He stands in front of it, so come on a weekend, when he's out.
+map SeafoamIslands_Gym ; crop 8,3,22,14 ; label Blaine's Gym on a weekend
+pin 18,7 The back door | GROUDON waits behind it, Lv 70.
+catch KYOGRE | Route 19's cave, with the Blue Orb
+catch GROUDON | Under the Seafoam Islands, with the Red Orb
+
+== Sky Pillar
+- With both of them caught, SURF to SKY PILLAR on ROUTE 131. Bring the MACH BIKE: the cracked floors only hold if you race across them.
+- On 4F, ride onto the cracks on purpose. You land in the middle of 3F, and the ladder there goes to the top.
+map SkyPillar_Entrance 6,16 > 14,4
+map SkyPillar_Outside 17,13 > 14,5
+map SkyPillar_1F 6,13 > 10,1
+map SkyPillar_2F 10,1 > 3,1
+map SkyPillar_3F 3,1 > 11,1 ; label Sky Pillar 3F, first time
+map SkyPillar_4F 11,1 > 7,3 ; label Sky Pillar 4F, first time
+do 7,4 Fall here | Ride onto the cracks.
+map SkyPillar_3F 7,3 > 7,1 ; label Sky Pillar 3F, second time
+do 7,3 You land here | Take the ladder right above you.
+map SkyPillar_4F 7,1 > 3,1 ; label Sky Pillar 4F, second time
+map SkyPillar_5F 3,1 > 10,1
+map SkyPillar_Top 16,14 > 14,15
+pin 14,14 The mural | The JADE ORB is set into it.
+wild Sky Pillar 1F
+wild Sky Pillar 3F
+note CYNTHIA comes to SKY PILLAR's door on weekend mornings and days, once you hold all three titles.
+
+== Rayquaza at noon
+- Carry the JADE ORB to the EMBEDDED TOWER off ROUTE 47 at noon, between 12 and 1. If it's raining on ROUTE 47, wait for another day.
+map Route47 105,34 > 85,33 ; label Route 47, the cliff
+map CliffEdgeCave 34,11 > 24,28
+map Route47 85,47 > 40,44 ; label Route 47, down by the water
+map EmbeddedTower 14,29 > 14,14
+pin 14,14 RAYQUAZA | Lv 70.
+catch RAYQUAZA | Embedded Tower at noon
+spot RAYQUAZA | ICE does four times the damage, so leave your ICE types at home. Sleep, then DUSK BALLS.
+quest RAYQUAZA_TOWER
+
+== Deoxys on Birth Island
+- MOSSDEEP's SPACE CENTER picks up a signal at night. Talk to the scientist on 2F on three different nights, and he gives you the AURORA TICKET.
+- The ship goes to BIRTH ISLAND. Touch the triangle, and it jumps. Follow it by the shortest way each time, or it starts over.
+map BirthIsland_Exterior_hns 15,24 > 15,13 ; crop 7,5,17,14 ; called Where the triangle goes
+do 15,12 1. Touch it from below
+do 11,14 2. LEFT 4 | Then touch it, facing DOWN.
+do 15,8 3. RIGHT 4, UP 4 | Touch it, facing UP.
+do 19,14 4. RIGHT 3, DOWN 5 | Touch it, facing RIGHT.
+do 12,11 5. LEFT 5, UP 3 | Touch it, facing LEFT.
+do 18,11 6. RIGHT 4 | Touch it, facing RIGHT.
+do 15,14 7. LEFT 2, DOWN 2 | Touch it, facing DOWN.
+do 11,14 8. LEFT 3, DOWN 1 | Same spot as 2. Touch it, facing LEFT.
+do 19,14 9. RIGHT 6 | Same spot as 4. Touch it, facing RIGHT.
+do 15,15 10. LEFT 3 | Touch it, facing DOWN.
+do 15,10 11. UP 3 | Touch it, facing UP, and DEOXYS comes down.
+catch DEOXYS | Birth Island, Lv 70
+spot DEOXYS | Touch the meteorite on the island to change its form. Its DEFENSE form is the easiest to wear down.
+
+== A trip to Alola
+- Buy the STRANGE SOUVENIR at MT. MOON's shop, and show it to the captain on ROUTE 13. He sails to MELEMELE ISLE.
+- There are four islands. SURF east to AKALA, then on to ULAULA, or south to PONI. The only POKéMON CENTER is on MELEMELE.
+- Each island has a TOTEM POKéMON. Beat it, and a guardian appears: TAPU KOKO, LELE, BULU and FINI, all level 60. They're a bonus and not on PROF. OAK's list.
+map MelemeleIsle 25,33 > AkalaIsle ; also 25,33 > 34,27
+pin 34,26 The totem | TAPU KOKO comes after it.
+wild Melemele Isle
+wild Akala Isle
+wild Ulaula Isle
+wild Poni Isle
+wild Poni Cave
+catch TAILLOW | Melemele Isle
+catch WINGULL | Surfing anywhere in Alola
+catch IGGLYBUFF | Akala Isle
+catch MAKUHITA | Ulaula Isle
+catch SURSKIT | Poni Isle
+catch MASQUERAIN | Surskit at Lv 22
+catch ELECTRIKE | Poni Cave
+catch BARBOACH | Poni Cave, Super Rod
+
+== The last few evolutions
+- FEEBAS becomes MILOTIC with a PRISM SCALE, or when it's beautiful enough. The one from the mirror pool already holds the scale.
+- YANMA and TANGELA evolve once they know ANCIENT POWER.
+- Use a DEEP SEA TOOTH or a DEEP SEA SCALE on CLAMPERL. Both lie in the trench below ROUTE 124, next to the guardians, and more are hidden on ROUTE 20.
+nowild
+catch MILOTIC | Feebas with a Prism Scale
+catch YANMEGA | Yanma with Ancient Power
+catch TANGROWTH | Tangela with Ancient Power
+catch HUNTAIL | Clamperl, use Deep Sea Tooth
+catch GOREBYSS | Clamperl, use Deep Sea Scale
+
+== Friends from Sinnoh, and loose ends
+- The BATTLE FRONTIER is a FERRY ride from VERMILION, SLATEPORT or LILYCOVE.
+- Finish these before PANGEA. It only opens when your JOURNAL is full.
+quest VISITOR_BARRY
+quest VISITOR_LOOKER
+quest VISITOR_FANTINA
+quest VISITOR_PAUL
+quest RYAN_RUNS
+quest GREEN_G
+quest FAN_FEUD
+quest TIDAL_STRAIT

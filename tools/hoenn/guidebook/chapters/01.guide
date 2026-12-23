@@ -1,0 +1,118 @@
+title The first Badge
+places New Bark Town to Violet City
+region Johto
+cap 11
+badges 1
+hero newbark NewBarkTown_hns 13,12 10
+intro Pick a partner, run an errand, get robbed, and beat your first GYM. It takes an evening, and there are 26 POKéMON to find on the way if you look in every corner.
+challenge Catch everything you can get before each BADGE, then move on. I'll tell you what's new at every stop.
+
+== New Bark Town
+- Set the clock with Mom, then go next door to PROF. ELM's lab.
+- Say yes to his errand and choose a POKéMON from the table.
+- Take the free POTION from his aide on your way out, then head west.
+tip CYNDAQUIL is our pick. The other two can be found later in JOHTO, so you can still finish the page.
+shot lab NewBarkTown_Lab_hns 6,5 10 | ELM's lab. Your pick is on the green table.
+catch CHIKORITA | Pick one
+catch CYNDAQUIL | Pick one
+catch TOTODILE | Pick one
+spot CYNDAQUIL | Our pick. It melts BUGSY's bugs, JASMINE's STEELIX and PRYCE's ice, and JOHTO has few other good FIRE types this early.
+spot TOTODILE | The steady one. No bad GYM for it in JOHTO and no standout one either. It's tough and hits hard.
+spot CHIKORITA | The brave choice. FALKNER's birds and BUGSY's bugs both beat GRASS, so bring friends for the first two GYMS.
+quest CHIKORITA_MEADOW
+
+== Route 29
+- You have no POKé BALLS yet, so keep to the path and walk west to CHERRYGROVE. The full catching trip starts on the way back.
+- Grab the POTION in the north-east corner while you're here.
+map Route29 77,16 > 0,16 ; crop 0,4,78,25
+pin 42,10 Gate to Route 46 | Three new POKéMON are just past it.
+pin 29,12 Tuscany | On TUESDAYS she gives you a SILK SCARF.
+
+== Cherrygrove City
+- The old man at the edge of town walks you round: POKéMON CENTER, MART, ROUTE 30, the sea.
+- Before you go north, press A on the bare sand by the west house. There's a hidden NUGGET in it, the best money you'll find this early.
+map CherrygroveCity 66,10 > 47,8 > 34,9 > 26,11 > 34,5 > 34,0 ; crop 22,0,45,22
+npc OBJ_EVENT_GFX_HOLLIS 57,8 DOWN
+pin 57,6 The guide gent | The old man in the gold jacket.
+pin 41,7 Poké Mart | POKé BALLS come in stock once ELM has the Egg.
+
+== Route 30
+- Go north to MR. POKéMON's house. He hands you the MYSTERY EGG, and PROF. OAK, who's visiting, gives you your POKéDEX.
+- Your team is healed before you leave. ELM calls the moment you step outside, so go back.
+- The rest of the route, up the west side to ROUTE 31, is for your second trip.
+map Route30 25,57 > 25,45 > 21,34 > 31,29 > 35,5 ; also 24,30 > 23,0 ; crop 17,0,22,58
+npc OBJ_EVENT_GFX_YOUNGSTER_HNS 20,28 DOWN
+pin 35,4 Mr. Pokémon's house
+pin 26,39 Cottage | A free CHERI BERRY.
+quest JENNY_SENTRET | OFFICER JENNY in CHERRYGROVE needs help finding a girl's SENTRET once you have your POKéDEX. It bolted toward ROUTE 30's berry trees.
+
+== The red-haired thief
+- On ROUTE 29 your friend from next door shows you how to catch POKéMON and gives you 5 POKé BALLS.
+- Give ELM the Egg and tell OFFICER JENNY about the thief. The aide gives you 5 more balls.
+- Now the real journey starts.
+shot silver_10 CherrygroveCity_hns 60,10 10 | He's waiting on the road out of town.
+boss TRAINER_RIVAL_CHIKORITA_1_HNS,TRAINER_RIVAL_CYNDAQUIL_1_HNS,TRAINER_RIVAL_TOTODILE_1_HNS | Rival battle: ??? | Cherrygrove City, east side
+  text He's waiting on the road out of CHERRYGROVE, and there's no way round him. He always has the starter that beats yours.
+  tip Win a few wild battles on ROUTE 30 on the way so you're a level or two ahead, and use a POTION as soon as you drop under half.
+
+== Side trip: Route 46
+- With balls in the BAG, start catching on ROUTE 29, then go through the gate to ROUTE 46.
+- Only the grass at the south end is open for now. GEODUDE is the one you want.
+map Route46 10,40 > 12,31 ; crop 2,24,22,19
+pin 20,33 Cut tree | Something sweet-smelling is behind it. Come back with CUT.
+
+== Route 31
+- Come up from ROUTE 30 and turn east first for DARK CAVE.
+- Then follow the path west past the pond to VIOLET CITY's gate.
+- MAREEP, by day, is the best catch in this chapter. It learns THUNDER SHOCK at Lv 8, in time for the GYM.
+shot route31 Route31_hns 48,11 10 | The mouth of DARK CAVE. Go in: it's worth it.
+map Route31 33,21 > 48,10 ; also 48,11 > 26,10 > 5,10 ; crop 0,3,58,20
+spot MAREEP | The best early catch in the game. AMPHAROS stays useful all the way to the LEAGUE.
+
+== Dark Cave
+- It's pitch black without FLASH, but the first rooms are small. This map is all you need.
+- Rocks block the rest until you have ROCK SMASH.
+- LARVITAR lives here! It's 1 in 20, and from Lv 3 it knows ROCK THROW, which FALKNER's birds hate.
+map DarkCave_SouthSide 14,19 > 10,8 ; crop 8,5,17,17
+oak LARVITAR, this close to home! I had to look twice.
+
+== Violet City
+- Heal, then climb SPROUT TOWER first. The road south stays shut until you've done the tower and the GYM, and the sages are good practice.
+- In the house by the south path, RUDY swaps his ONIX for a BELLSPROUT. Catch one on ROUTE 31 and you have a rock wall for the GYM.
+shot violetnight VioletCity_hns 30,16 21 | SPROUT TOWER after dark. GASTLY comes out at night.
+map VioletCity 48,46 > 39,46 > 30,14 ; also 30,27 > 23,37 ; crop 2,0,49,53
+pin 29,47 Rudy's house | BELLSPROUT for ONIX.
+pin 39,36 Pokémon Academy
+catch ONIX | Trade a BELLSPROUT
+
+== Sprout Tower
+- Up the first ladder, across, down the far one, along the back wall and up again: that's the only way to the top.
+- The thief is upstairs. He beats the ELDER, sneers at him and leaves.
+- Beat ELDER LI for HM FLASH. You can use it once you have FALKNER's BADGE.
+map SproutTower_1F 10,15 > 6,5 ; also 19,4 > 2,7 ; crop 0,0,21,18
+map SproutTower_2F 6,4 > 19,4 ; also 1,6 > 10,16 ; crop 0,0,21,18
+map SproutTower_3F 11,16 > 13,7 > 11,4 ; crop 1,1,21,18
+
+== Violet City Gym
+map VioletCity_Gym 9,18 > 9,5 ; crop 0,0,19,20
+npc OBJ_EVENT_GFX_FALKNER_HNS 9,4 DOWN
+npc OBJ_EVENT_GFX_MON_BASE+SPECIES_NOCTOWL 9,3 DOWN
+boss TRAINER_FALKNER_1_HNS | Falkner | Violet City Gym
+  text PIDGEY is only a warm-up. NOCTOWL is the fight: it's bulky, eats a SITRUS BERRY when it's hurt, and MUD-SLAP makes you miss. Hit it with ROCK or ELECTRIC moves and don't let the fight drag on.
+  tip MUD-SLAP is a GROUND move, so it hurts MAREEP, GEODUDE, ONIX and LARVITAR. It's weak, but switch out if your accuracy has dropped a few times.
+  use MAREEP | Route 31 by day | THUNDER SHOCK at Lv 8
+  use ONIX | Trade in Violet City | ROCK THROW at Lv 7
+  use LARVITAR | Dark Cave, 1 in 20 | ROCK THROW at Lv 3
+  badge 1 Zephyr Badge | 16
+  prize ITEM_TM_ROOST | Heals half your HP
+  prize ITEM_HM_FLASH | Works outside battle now. It lights up DARK CAVE.
+  fight FALKNER
+  type flying
+
+== Before you leave Violet City
+- ELM calls as you leave the GYM. His aide is in the POKéMON CENTER with the Egg and an EXP. SHARE.
+- Keep a slot free in your party for the Egg. It hatches into TOGEPI.
+- With tower, BADGE and Egg done, the man on ROUTE 32 lets you pass and gives you a MIRACLE SEED.
+have friendship
+catch TOGEPI | Hatch ELM's Egg
+quest LEADER_FALKNER

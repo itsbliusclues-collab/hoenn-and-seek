@@ -1,0 +1,108 @@
+title Blue, and the League again
+places Viridian Forest to the Indigo Plateau
+region Kanto
+cap 70
+badges 2
+hero cinnabar CinnabarIsland_hns 39,23 18
+intro An island that isn't there anymore, a GYM in a cave, and the trainer who was CHAMPION for a few minutes. Then LANCE wants you back.
+challenge KANTO is nearly done. The birds and the biggest secrets are still out there, and LEGENDS, near the end of this book, has them all.
+
+== Viridian Forest
+map ViridianForest Gate_ViridianForest_Route2 > Gate_Route2_ViridianForest
+map Route2 Gate_ViridianForest_Route2 ; crop 0,8,24,70
+quest MEW_BLUR
+
+== Viridian City
+- The GYM is closed. The old man outside says BLUE wanders off a lot. He's on CINNABAR ISLAND.
+- The man asleep by the pond gives you TM DREAM EATER.
+map ViridianCity Route2 > ViridianCity_PokemonCenter ; also ViridianCity_PokemonCenter > Route1
+quest JENNY_GAUNTLET
+quest LETTER_UNSENT
+quest BLUE_WEEKENDS
+
+== Pallet Town
+- Say hello to PROF. OAK. He rates your POKéDEX, and he'll have a job for you soon.
+map Route1 ViridianCity > PalletTown
+map PalletTown Route1 > PalletTown_Lab ; also PalletTown_Lab > Route21
+quest PALLET_KID
+quest VISITOR_ROWAN
+
+== Cinnabar Island
+- A volcano took the town. BLUE stands at the edge and thinks about it. Talk to him with seven KANTO BADGES to send him home.
+- On the way, look at the little islet on ROUTE 21.
+map Route21 PalletTown > CinnabarIsland
+map CinnabarIsland Route21 > 40,22
+pin 40,21 Blue | He goes back to his GYM once you have seven KANTO BADGES.
+catch WEEZING | Cinnabar's old ruins, Lv 50
+quest TANGELA_VINES
+quest CINNABAR_BRICKS
+quest MANSION_JOURNAL
+quest BLAINE_QUIZ
+
+== Seafoam Islands Gym
+- BLAINE moved his GYM into the SEAFOAM ISLANDS. Surf east, then take the door on the south shore.
+map Route20 CinnabarIsland > 44,14
+map SeafoamIslands_Gym 18,23 > 18,11
+boss TRAINER_BLAINE_HNS | Blaine | Seafoam Islands
+  text This is the hardest GYM in KANTO. RAPIDASH brings the sun, and then everything behind it burns twice as hot.
+  text WATER is weaker in the sun, so ROCK and GROUND are better. MAGCARGO and CAMERUPT are the two that take four times the damage from WATER.
+  tip Bring your own weather. RAIN DANCE cuts his FIRE moves in half and turns WATER back into the best answer.
+  tip CAMERUPT's ERUPTION is strongest when it's healthy. Get any damage in first.
+  use TYRANITAR | Pupitar at Lv 55 | Its sandstorm blows the sun away
+  use LAPRAS | Union Cave on Fridays | RAIN DANCE and HYDRO PUMP
+  use RHYPERIOR | Rhydon, use Protector | Solid against all of them but CAMERUPT
+  badge 15 Volcano Badge | 69
+  prize ITEM_TM_OVERHEAT | One huge hit, then a weaker one
+  fight BLAINE
+  type fire
+quest LEADER_BLAINE
+quest SEAFOAM_TITANS
+quest JYNX_HOME
+
+== Viridian City Gym
+- BLUE is home. The way to him is open: he wants the battle as much as you do.
+map ViridianCity_Gym ViridianCity > 5,3
+boss TRAINER_BLUE_HNS | Blue | Viridian City Gym
+  text No single type beats him. That's the point. Think one POKéMON ahead, and switch when you have to.
+  text RHYPERIOR takes four times the damage from WATER and GRASS, TYRANITAR the same from FIGHTING, EXEGGUTOR the same from BUG.
+  tip EXEGGUTOR's TRICK ROOM makes the slow go first. Use your slowest POKéMON until it ends.
+  use MACHAMP | Machoke, trade or level up | CROSS CHOP for TYRANITAR
+  use FERALIGATR | Croconaw at Lv 30 | AQUA TAIL for RHYPERIOR and ARCANINE
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICE for PIDGEOT and EXEGGUTOR
+  badge 16 Earth Badge | 70
+  fight BLUE
+  type normal
+quest LEADER_BLUE
+quest UNOPENED_SAFE
+
+== The League, again
+- With 16 BADGES the ELITE FOUR bring new teams. Everyone at level 70 is the goal.
+- ROUTE 22 from VIRIDIAN is the short way to the gate.
+- SILVER is in the POKéMON CENTER there and is up for a battle every day.
+map Route22 ViridianCity > ReceptionGate
+boss TRAINER_WILL_2_HNS | Will | Elite Four 1
+  text GARDEVOIR is a FAIRY too, so use STEEL or POISON on it instead of DARK.
+  fight WILL (rematch)
+  type psychic
+boss TRAINER_KOGA_2_HNS | Koga | Elite Four 2
+  text His MUK uses MINIMIZE again and again. Moves that never miss, like AERIAL ACE and SHOCK WAVE, don't care.
+  fight KOGA (rematch)
+  type poison
+boss TRAINER_BRUNO_2_HNS | Bruno | Elite Four 3
+  text HARIYAMA gives up half its health for the strongest FOCUS PUNCH in the game. Any hit first and it loses the move.
+  fight BRUNO (rematch)
+  type fighting
+boss TRAINER_KAREN_2_HNS | Karen | Elite Four 4
+  text FIGHTING wins this. UMBREON, WEAVILE, PERSIAN and ABSOL are all weak to it, and WEAVILE takes four times the damage.
+  fight KAREN (rematch)
+  type dark
+boss TRAINER_LANCE_2_HNS | Lance | Champion
+  text This one is meant to be hard: SALAMENCE, DRAGONITE and ALTARIA, all with coverage. ICE is still four times the damage on those three.
+  text CHARIZARD and AERODACTYL hate ROCK and ELECTRIC. GYARADOS hates ELECTRIC most of all.
+  tip One ICE BEAM is enough for ALTARIA, so save your fastest ICE type for last.
+  use WEAVILE | Sneasel with a Razor Claw, at night | Faster than all of them
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICICLE SPEAR, ICE FANG
+  fight LANCE (rematch)
+  type dragon
+quest OLD_CHALLENGER
+quest PUFF_SONG

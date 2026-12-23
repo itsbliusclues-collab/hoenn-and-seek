@@ -1,0 +1,113 @@
+title The red Gyarados
+places Mt. Mortar to the Lake of Rage
+region Johto
+cap 38
+badges 1
+hero lake LakeOfRage_hns 28,37 10
+intro A quiet town with a shop that sells nothing, a lake full of furious GYARADOS, and a man in a cape who thinks you can help.
+challenge ROUTE 43 and the mountain are full of new faces. Bring a GOOD ROD to ROUTE 42.
+
+== Route 42
+- Cross three stretches of water. The caves on the way are MT. MORTAR, and they're worth a look.
+- SUICUNE is here again, on the second island, with EUSINE right behind.
+map Route42 Gate_EcruteakCity_Route42 > Mahoganytown
+
+== Side trip: Mt. Mortar
+- Use the first cave door, the one on the west side. You need SURF and STRENGTH.
+- KIYO, the KARATE KING, trains alone at the bottom. Beat him with a free place in your party and he gives you a TYROGUE.
+map Route42 Gate_EcruteakCity_Route42 > 20,10 ; crop 0,2,30,22 ; label Route 42, the west cave door
+map MtMortar_1F_South 16,40 > 30,26
+map MtMortar_1F_North 20,64 > 15,31
+map MtMortar_B1F 19,2 > 38,11
+pin 39,8 Kiyo | TYROGUE, Lv 25.
+catch TYROGUE | Beat KIYO
+spot TYROGUE | At Lv 20 it becomes HITMONLEE, HITMONCHAN or HITMONTOP. Which one depends on whether its ATTACK or DEFENSE is higher.
+quest KIYO_MACHAMP
+
+== Mahogany Town
+- The GYM is blocked, and a man on the east road only wants to sell you RAGE CANDY BARS. Go north.
+map Mahoganytown Route42 > Gate_MahoganyTown_Route43
+quest VISITOR_CANDICE
+
+== Route 43
+- The gate in the middle is held by two GRUNTS who want ¥500. Pay, or walk through the grass on the west side and keep your money.
+- After you've cleared out the hideout, the policeman gives you TM SLUDGE BOMB at the gate.
+map Route43 11,50 > Gate_Route43 ; then 22,30 > LakeOfRage
+
+== Lake of Rage
+- Surf out to the red GYARADOS. It's level 30 and always shiny. Catch it: nobody gives you another.
+- You get a RED SCALE. LANCE is on the shore. Say yes when he asks for help.
+- The house in the far north-west gives you TM HIDDEN POWER.
+map LakeOfRage Route43 > 30,36 ; also 30,36 > 32,29
+pin 32,28 Red Gyarados | Shiny, only once.
+pin 30,37 Lance | He asks for your help.
+pin 55,15 Wesley | On WEDNESDAYS he gives you a BLACK BELT.
+spot GYARADOS | Lv 30 on the spot, with INTIMIDATE and huge ATTACK. It learns CRUNCH at Lv 39 and DRAGON DANCE at Lv 45. It can carry you to the LEAGUE.
+quest TOTODILE_COVE
+quest VISITOR_WAKE
+
+== The Rocket hideout
+- Back in MAHOGANY, the shop sells nothing for a reason. LANCE's DRAGONITE finds the stairs.
+- B1F: the PERSIAN statues are cameras. Walk in front of one and GRUNTS come running. That's free experience, but one secret switch turns them all off.
+- B1F: stay off the panel next to the stairs. It sends you back to the start.
+- B2F: LANCE heals your team whenever you talk to him.
+- B3F: the GRUNT by the stairs and the one in the west each know one of the two passwords. SILVER stops by to complain.
+- The boss is PETREL, dressed as GIOVANNI. A MURKROW hears the last password, so follow it.
+map RocketHideout_B1F MahoganyTown_Shop > 21,20
+do 31,11 Press the secret switch | Every camera goes off. The other panels do nothing.
+pin 23,20 Trap panel | Don't step here: it takes you back to the start.
+map RocketHideout_B2F 3,21 > 28,20 ; then 28,6 > 3,4 ; also 3,21 > 12,15 ; set RocketHideout_B2F_HideGate
+do 15,19 Bring the MURKROW | It knows PETREL's password, and the gate opens.
+do 11,9 First ELECTRODE | LANCE takes the three on the right.
+do 11,12 Second ELECTRODE | Heal in between if you need to.
+do 11,15 Third ELECTRODE | The signal stops.
+map RocketHideout_B3F 29,18 > 32,2 ; then 3,2 > 10,4 ; set RocketHideout_B3F_HideGate
+do 29,9 Beat this GRUNT | She gives away the first password.
+do 4,16 Beat this one too | He gives away the second.
+do 12,13 Open PETREL's door | Both passwords, and it slides open.
+do 10,3 Beat PETREL | Follow his MURKROW back to B2F.
+boss TRAINER_PETREL_1_HNS | Petrel | Rocket hideout B3F
+  text He doesn't look like GIOVANNI at all. PINECO will EXPLODE, so send out something you can spare first.
+boss TRAINER_ARIANA_1_HNS | Ariana and a Grunt | Rocket hideout B2F
+  text A tag battle with LANCE at your side. His DRAGONITE does most of the work. Take out VILEPLUME before it puts someone to sleep.
+  fight ARIANA + GRUNT (with LANCE)
+
+== Turning off the signal
+- Three ELECTRODE power the machine. Knock them out or catch one: they EXPLODE.
+- LANCE hands you HM WHIRLPOOL. You can use it once you have PRYCE's BADGE.
+- The shop upstairs is a real shop now. It sells evolution items: METAL COAT, KING'S ROCK, DRAGON SCALE, UP-GRADE, ICE, DUSK, DAWN and SHINY STONES and more.
+nowild
+catch ELECTRODE | Rocket hideout B2F, Lv 30
+have Metal Coat
+have King's Rock
+have Dragon Scale
+have Upgrade
+have Dubious Disc
+have Reaper Cloth
+have Protector
+have Electirizer
+have Magmarizer
+have Ice Stone
+have Dusk Stone
+have Dawn Stone
+have Shiny Stone
+have Razor Fang
+have Razor Claw
+
+== Mahogany Town Gym
+- The floor is ice. You slide until something stops you, so follow the arrows.
+map MahoganyTown_Gym Mahoganytown > 12,5
+pin 12,4 Pryce | Winter's teacher.
+boss TRAINER_PRYCE_1_3_HNS | Pryce | Mahogany Town Gym
+  text Fifty years of training. CLOYSTER leaves SPIKES, JYNX kisses you to sleep, and MAMOSWINE hits everything with EARTHQUAKE.
+  text FIGHTING is the best type here: it hits all of them but JYNX, which hates FIRE instead.
+  tip HAIL hurts everyone that isn't ICE, every turn. Don't try to win slowly.
+  use MACHOKE | Machop, Route 33 | WAKE UP SLAP at Lv 27, DUAL CHOP at Lv 33
+  use HERACROSS | Route 42, Headbutt | BRICK BREAK at Lv 28
+  use MAGMAR | Burned Tower | FIRE PUNCH at Lv 29, LAVA PLUME at Lv 36
+  badge 7 Glacier Badge | 45
+  prize ITEM_TM_HAIL | For an ICE team of your own
+  fight PRYCE
+  type ice
+have Whirlpool
+quest LEADER_PRYCE

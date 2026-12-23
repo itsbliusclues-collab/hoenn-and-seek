@@ -1,0 +1,68 @@
+title Bright lights
+places Ilex Forest to Goldenrod City
+region Johto
+cap 21
+badges 1
+hero goldenrod GoldenrodCity_hns 34,26 18
+intro Chase a FARFETCH'D, walk into the biggest city in JOHTO, and meet the MILTANK that has made generations of trainers cry.
+challenge Leave two POKéMON at the DAY CARE on ROUTE 34. Some of these only come out of Eggs.
+
+== Ilex Forest
+- The charcoal maker's FARFETCH'D has run off. Sneak up behind it and herd it back to the boy: it runs away from you, so come at it from the far side.
+- His boss gives you HM CUT for it. Teach it to anything you have, and cut the tree by the shrine.
+- A man deeper in the forest teaches HEADBUTT. From here on, walk up to a tree and press A: some POKéMON only live up there.
+- Back in AZALEA TOWN, the house by the gate gives you CHARCOAL for your FIRE type.
+shot ilex IlexForest_hns 32,38 10 | The ILEX FOREST shrine. Remember where it is.
+map IlexForest Gate_AzaleaTown_IlexForest > 42,40 ; also 42,40 > Gate_IlexForest_Route34 ; with Cut
+pin 42,39 The lost Farfetch'd | It runs from bush to bush.
+pin 42,26 Headbutt tutor | He teaches it to any POKéMON that can learn it.
+pin 33,14 Your friend | ETHAN or LYRA shows you how SECRET POWER opens a SECRET BASE.
+have Cut
+have Headbutt
+quest CELEBI_OFFERINGS | The shrine has three empty dishes. That story is for much later, but look at it now.
+
+== Route 34
+- The DAY CARE couple look after your POKéMON. Leave a pair that gets along and you may get an Egg.
+- ABRA is here by the dozen, but it TELEPORTS away. Throw a ball on the first turn.
+map Route34 Gate_IlexForest_Route34 > GoldenrodCity
+have Day Care
+spot ABRA | It only knows TELEPORT, so it's no use until Lv 16. Then it's one of the hardest hitters in JOHTO, and here it becomes ALAKAZAM at Lv 42 without a trade.
+
+== Goldenrod City
+- Get your free BICYCLE at the bike shop first. Everything's faster from here.
+- The DEPT. STORE sells FIRE, WATER and THUNDER STONES on 2F.
+- Answer five questions at the RADIO TOWER's front desk to get the RADIO.
+- The camper in the south of town gives you TM SECRET POWER.
+- You can't leave to the north past the odd tree on ROUTE 36 until you've beaten WHITNEY.
+shot goldenday GoldenrodCity_hns 24,20 10 | GOLDENROD CITY by day.
+map GoldenrodCity Route34 > GoldenrodCity_BikeShop > GoldenrodCity_DepartmentStore_1F ; also GoldenrodCity_DepartmentStore_1F > GoldenrodCity_Gym
+pin 36,37 Camper | TM SECRET POWER.
+have Fire Stone
+have Water Stone
+have Thunder Stone
+catch CLEFAIRY | Game Corner, 500 coins
+catch MUNCHLAX | Game Corner, 2,800 coins
+catch DRATINI | Game Corner, 5,500 coins
+catch PORYGON | Game Corner, 6,500 coins
+quest FESTIVAL_MARKET
+quest VS_SEEKER
+quest DAILY_SWARM
+quest BM_KANTO | Much later, but good to know: two trainers from HOENN come to train here. You'll meet them again.
+
+== Goldenrod City Gym
+map GoldenrodCity_Gym GoldenrodCity > 15,10
+boss TRAINER_WHITNEY_1_HNS | Whitney | Goldenrod City Gym
+  text MILTANK's ROLLOUT doubles in power every turn it hits. Don't let it get past the third one. Put it to sleep, or swap in something that resists ROCK.
+  text ATTRACT only works on the other gender, and MILTANK is female. Bring a female POKéMON.
+  text She cries when she loses. Talk to the girl by the door, then to WHITNEY again, to get the BADGE.
+  tip MACHOP from ROUTE 33 makes this easy. LOW SWEEP at Lv 13 and REVENGE at Lv 19 both hit her whole team hard, except CLEFAIRY.
+  use MACHOP | Route 33, 40% | REVENGE at Lv 19
+  use GEODUDE | Route 46 or Dark Cave | MAGNITUDE from Lv 12
+  use GASTLY | Sprout Tower at night | HYPNOSIS from the start, and NORMAL moves can't touch it
+  badge 3 Plain Badge | 25
+  prize ITEM_TM_ATTRACT | Works on the other gender
+  prize ITEM_HM_STRENGTH | Works outside battle now, once you have it from OLIVINE CITY.
+  fight WHITNEY
+  type normal
+quest LEADER_WHITNEY
+quest WHITNEY_WEEKENDS

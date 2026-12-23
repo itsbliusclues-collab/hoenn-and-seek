@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoenn & Seek guidebook</title>
+<meta name="claude:search" content="A picture-heavy strategy guide for the Hoenn & Seek Pokémon game, in the style of a printed guidebook. Shows the best route with maps, items, wild Pokémon and Gym plans, and a tap-to-tick Professor Oak's Challenge list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Kanit:ital,wght@0,700;1,700;1,900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+{{HOME}}
+{{PAGES}}
+<footer>A fan-made guide to a fan-made game. Pokémon belongs to Nintendo, Creatures and Game Freak.</footer>
+<script>
+{
+  // One chapter at a time: #c05 opens chapter 5, #c05-route-42 opens it at that stop.
+  const pages = [document.getElementById('home'), ...document.querySelectorAll('.chapter')];
+  const show = () => {
+    let to = null;
+    try { to = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    const page = (to && pages.find(p => p.contains(to))) || pages[0];
+    pages.forEach(p => { p.hidden = p !== page; });
+    if (to && to !== page) to.scrollIntoView(); else scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+
+  // Ticks stay on this phone or computer only. The sample page kept names instead of numbers.
+  const KEY = 'hns-guide-caught', OLD = {};
+  let caught = [];
+  try { caught = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  const boxes = [...document.querySelectorAll('.challenge input')];
+  document.querySelectorAll('.chapter .challenge label strong').forEach(s => { OLD['c-' + s.textContent.toLowerCase()] = +s.closest('label').firstChild.dataset.n; });
+  const have = new Set(caught.map(c => OLD[c] || +c).filter(Boolean));
+  const count = () => {
+    boxes.forEach(b => { b.checked = have.has(+b.dataset.n); });
+    document.querySelectorAll('.challenge').forEach(c => {
+      const on = [...c.querySelectorAll('input:checked')], one = on.filter(b => 'one' in b.dataset).length;
+      c.querySelector('[data-got]').textContent = on.length - Math.max(0, one - 1);
+    });
+  };
+  boxes.forEach(b => b.addEventListener('change', () => {
+    b.checked ? have.add(+b.dataset.n) : have.delete(+b.dataset.n);
+    count();
+    try { localStorage.setItem(KEY, JSON.stringify([...have])); } catch (e) {}
+  }));
+  count();
+  show();
+}
+</script>
+</body></html>

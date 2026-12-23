@@ -1,0 +1,57 @@
+title The sick Ampharos
+places Olivine City and the Safari Zone
+region Johto
+cap 36
+badges 1
+hero lighthouse OlivineCity_hns 39,51 18
+intro Fly home with the medicine, turn the light back on, and find out what a kind GYM LEADER does with five sets of steel.
+challenge The SAFARI ZONE is the biggest haul in JOHTO. Bring money for a few rounds.
+
+== Back to the Lighthouse
+- Fly to OLIVINE CITY and climb the LIGHTHOUSE again. Give JASMINE the SECRET POTION.
+- AMPHY wakes up, the light comes back, and JASMINE walks home to her GYM.
+shot amphy OlivineCity_Lighthouse_hns 155,10 20 | AMPHY, at the top of the LIGHTHOUSE.
+quest AMPHAROS_RESCUE
+
+== Cliff Edge Gate
+- BAOBA calls: his new SAFARI ZONE is open. The way there starts in CIANWOOD, at the cliffs in the north.
+- Go in now, before JASMINE. There's a lot to catch, and ROUTE 47 is good training.
+map CianwoodCity CianwoodPokecenter > CliffEdgeGate
+map CliffEdgeGate CianwoodCity > Route47
+
+== Route 47
+- The path goes into the cliff and comes out further up. Use CLIFF EDGE CAVE where the map shows it.
+map Route47 CliffEdgeGate > 85,33 ; then 85,28 > Route48
+map CliffEdgeCave 34,11 > 10,11
+
+== Route 48
+map Route48 Route47 > SafariZoneGate
+
+== Johto Safari Zone
+- BAOBA gives you a POKéBLOCK CASE, and then it's 30 SAFARI BALLS and a lot of walking.
+- Some corners are behind small trees and rocks, so bring someone with CUT and ROCK SMASH.
+- GIRAFARIG, GLIGAR, PHANPY and STANTLER live only here.
+map SafariZone_Low_Mid
+map SafariZone_Low_Left
+map SafariZone_Low_Right
+map SafariZone_Top_Left
+map SafariZone_Top_Mid
+map SafariZone_Top_Right
+spot SMOOCHUM | Rare, and worth the wait. As a JYNX it hits CLAIR's dragons with ICE and puts almost anything to sleep.
+
+== Olivine City Gym
+map OlivineCity_Gym OlivineCity > 8,6
+boss TRAINER_JASMINE_1_2_HNS | Jasmine | Olivine City Gym
+  text She's shy until the battle starts. SKARMORY litters your side with SPIKES, so don't switch more than you have to.
+  text FIRE beats four of the five. SCIZOR takes four times the damage from it. CORSOLA is the odd one out: use GRASS on it.
+  tip STEELIX hits hard but it's slow. A WATER or FIGHTING move finishes it before it gets going.
+  use QUILAVA | Cyndaquil at Lv 14 | FLAME WHEEL at Lv 20
+  use MACHOKE | Machop, Route 33 | REVENGE, VITAL THROW at Lv 25
+  use QUAGSIRE | Wooper at Lv 20 | MUD BOMB, and ELECTRIC moves do nothing to it
+  badge 6 Mineral Badge | 38
+  prize ITEM_TM_IRON_TAIL | Big, but it misses sometimes
+  fight JASMINE
+  type steel
+note Got an ONIX you don't use? A STEELIX is up for trade here in the GYM.
+catch STEELIX | Trade in Jasmine's Gym
+quest LEADER_JASMINE

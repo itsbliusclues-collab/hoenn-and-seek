@@ -1,0 +1,161 @@
+# RED on MT. SILVER, then the far side of the mountain: the UNOWN cipher and SINJOH.
+
+title The Silver Mountain
+places Mt. Silver to the Sinjoh Ruins
+region Beyond
+badges 0
+face red_hns
+hero silver MtSilver_Outside_hns 17,10 10
+intro You're the champion of three regions, and one trainer is still stronger than you. RED stands on top of MT. SILVER. After him, a flute opens the way to SINJOH, a snowy land where JOHTO meets SINNOH.
+challenge SINJOH has HOENN's last hiding species. SHUPPET, DUSKULL, SNORUNT, ARON and friends live up there, and five REGIS wait behind stone doors.
+
+== The road to Mt. Silver
+- From VIRIDIAN, go west to the LEAGUE's gate and take the other door, onto ROUTE 28. Then FLY here from now on.
+- Bring FLASH, SURF, WATERFALL and ROCK CLIMB if you have it. Stock up at the POKéMON CENTER, the last one.
+- RILEY and his LUCARIO train outside. Beat him once for a RIOLU EGG, and battle him again every week.
+map Route28 ReceptionGate > MtSilver_Outside
+map MtSilver_Outside Route28 > MtSilver_PokemonCenter ; then MtSilver_PokemonCenter > 17,7
+pin 31,17 RILEY | A RIOLU EGG for your first win.
+catch RIOLU | Egg from Riley
+catch LUCARIO | Riolu, happy by day
+quest VISITOR_RILEY
+
+== Up through the mountain
+- The way winds in and out of the mountain five times. Follow the maps in order.
+- Pick up the AZURE FLUTE on the second floor. You need it for SINJOH.
+map MtSilver_1F_WaterfallRoom 43,46 > 49,35 ; label Mt. Silver 1F, start here
+map MtSilver_MountainSide 42,40 > 35,31
+map MtSilver_1F_WaterfallRoom 51,27 > 30,1 ; label Mt. Silver 1F, the upper half
+map MtSilver_2F 25,36 > 21,47 ; then 21,47 > 25,1 ; label Mt. Silver 2F
+pin 21,47 The AZURE FLUTE | Go down for it first, then head north.
+map MtSilver_Snow 24,17 > 39,34 ; label The snow, first time
+map MtSilver_2F 48,25 > 48,31 ; label Back inside, the east side
+map MtSilver_Snow 39,43 > 32,51 ; label The snow, second time
+map MtSilver_2F 35,48 > 26,48 ; label Back inside, the south side
+map MtSilver_Snow 18,51 > 14,39 ; label The snow, last climb
+map MtSilver_3F 32,15 > 12,1
+wild Mt. Silver 1F Waterfall Room
+wild Mt. Silver 2F
+wild Mt. Silver Snow
+catch MAMOSWINE | Mt. Silver's snow, or Piloswine with Ancient Power
+
+== Red
+shot red MtSilver_SummitDay_hns 10,10 12 | The summit. RED doesn't say a word.
+map MtSilver_SummitDay 10,21 > 10,8
+- Heal and SAVE before the last door. Beating him rolls the credits again.
+boss TRAINER_RED_HNS | Red | The summit of Mt. Silver
+  text PIKACHU leads at level 95. It's fast and hits hard, so open with a GROUND type that can take one surprise move.
+  text Then it's a bit of everything: SNORLAX, ESPEON and the three KANTO starters, all fully grown. ROCK does four times the damage to CHARIZARD.
+  tip Train to 90 first. Everything in MT. SILVER gives good experience, and the POKéMON CENTER is one FLY away.
+  use STEELIX | Onix, trade or level up | STONE EDGE at Lv 46
+  use HOUNDOOM | Houndour at Lv 24 | FLAMETHROWER at Lv 50, CRUNCH at Lv 56
+  use TYRANITAR | Pupitar at Lv 55 | EARTHQUAKE at Lv 54, STONE EDGE at Lv 63
+  fight RED
+
+== The rings of Unown
+- Seven people around JOHTO and KANTO taught you a word for each night. Now go where the word points, on that night, and a ring of UNOWN floats in the dark. Each ring leaves a tablet piece.
+- SUNDAY: the BELL TOWER, 2F. MONDAY: MT. MOON SQUARE. TUESDAY: the ICE PATH, 1F. WEDNESDAY: the WHIRL ISLANDS, B2F. THURSDAY: MT. MORTAR, 1F. FRIDAY: UNION CAVE, B1F. SATURDAY: SEAFOAM ISLANDS, 1F.
+- The pieces spell ANCIENT. Take them to the lab at the RUINS OF ALPH.
+- Come back at night. The split boulder south of the central chamber has opened, and a ladder goes down.
+tip Do one each night while you train. The rings only float after dark, on the right day.
+map TinTower_2F ; crop 6,9,15,13 ; label Sunday: Bell Tower 2F
+pin 13,16 The ring | It leaves the letter E.
+map MtMoon_Outside ; crop 30,6,19,13 ; night ; label Monday: Mt. Moon Square
+pin 39,12 The ring | It leaves the letter N.
+map IcePath_1F ; crop 24,21,19,14 ; label Tuesday: Ice Path 1F
+pin 33,28 The ring | It leaves the letter C.
+map WhirlIslands_B2F ; crop 25,8,19,14 ; label Wednesday: Whirl Islands B2F
+pin 34,15 The ring | It leaves the letter I.
+map MtMortar_1F_South ; crop 21,8,19,14 ; label Thursday: Mt. Mortar 1F
+pin 30,15 The ring | It leaves the letter T.
+map UnionCave_B1F ; crop 13,20,19,14 ; label Friday: Union Cave B1F
+pin 22,27 The ring | It leaves the letter N.
+map SeafoamIslands_1F ; crop 6,6,19,14 ; label Saturday: Seafoam Islands 1F
+pin 15,13 The ring | It leaves the letter A.
+map RuinsOfAlph_Outside ; crop 13,18,21,15 ; night ; label The Ruins of Alph at night ; called Where to go down
+do 23,27 The split boulder | The ladder is under it, once the tablet is whole.
+nowild
+quest UNOWN_RINGS
+quest UNOWN_SANCTUM
+
+== Snowswept Cavern
+- Show the AZURE FLUTE to MEARA in MT. SILVER's POKéMON CENTER. She walks you to a part of the mountain nobody could reach before.
+- MACHAMP blocks the ice. Play the flute, beat it, and it knocks a boulder down onto the ice. Without that boulder the puzzle can't be solved.
+note The nobles of SINJOH are level 80 and can't be caught. Each one leaves a PLATE. You need them all, so don't leave without it.
+map SnowsweptCavern 50,67 > 39,49 ; label Snowswept Cavern: Machamp first ; called The way to Machamp
+do 38,49 1. MACHAMP | FIST PLATE.
+map SnowsweptCavern 50,67 > 43,51 ; then 43,51 > 49,3 ; also 43,51 > 6,28 ; rock 38,56
+do 38,56 2. MACHAMP's boulder | It stops your slide here.
+pin 5,26 SNEASLER | TOXIC PLATE.
+wild Snowswept Cavern
+catch ARON | Snowswept Cavern, Rock Smash
+catch MEDITITE | Snowswept Cavern
+
+== Route 49
+- Three PLATES are here: one from a trainer and two from nobles. TM ROCK CLIMB is on this route too.
+map Route49 8,50 > 26,57 ; called Plates here ; also 26,57 > 48,46 ; also 48,46 > 59,9 ; also 59,9 > 31,4 ; then 31,4 > NewSinjoh
+do 48,44 OVERQWIL | DREAD PLATE.
+do 59,7 WYRDEER | MIND PLATE.
+do 29,4 SKYLAR | SKY PLATE.
+wild Route 49
+catch RELICANTH | Route 49, Good Rod
+
+== New Sinjoh
+shot newsinjoh NewSinjoh_hns 39,43 12 | NEW SINJOH, a small town in deep snow.
+- The KIMONO GIRLS hide in the big house up north. MIHARU, YOUKO and SHIZUKO have a PLATE each.
+- The HOT SPRINGS hold three more. The haunted house holds the last one here.
+map NewSinjoh Route49 > NewSinjoh_PokemonCenter ; then NewSinjoh_PokemonCenter > NewSinjoh_HotSprings ; then NewSinjoh_HotSprings > NewSinjoh_House3 ; then NewSinjoh_House3 > NewSinjoh_KimonoHideout
+pin 16,10 The kimono girls | MEADOW, ICICLE and PIXIE PLATES.
+pin 14,23 The haunted house | HISUIAN TYPHLOSION, SPOOKY PLATE.
+map NewSinjoh_HotSprings ; called Plates here
+do 40,20 MUALANI | SPLASH PLATE.
+do 16,8 HISUIAN ARCANINE | FLAME PLATE.
+do 52,28 URSALUNA | EARTH PLATE.
+
+== Route 50
+map Route50 NewSinjoh > 39,7 ; called Plates here ; also 39,7 > 52,30 ; also 52,30 > 74,16 ; also 74,16 > 20,22 ; then 20,22 > SinjohRuins
+do 39,5 WESSEL | IRON PLATE.
+do 52,28 FINLEY | DRACO PLATE.
+do 75,14 KLEAVOR | INSECT PLATE.
+do 14,31 HISUIAN ELECTRODE | ZAP PLATE.
+wild Route 50
+catch SNORUNT | Route 50
+catch NINCADA | Route 50, Headbutt
+catch SHEDINJA | Evolve Nincada with a free spot and a spare Poké Ball
+
+== The Sinjoh Ruins
+shot sinjoh SinjohRuins_hns 24,43 12 | The SINJOH RUINS. The temple stands at the end of the stairs.
+- STEVEN studies the ruins from the lab. He counts your PLATES, and one more lies in the lab.
+- Every three PLATES open a door in the cliffs. Bring a RELICANTH and a WAILORD for the first three: their boulders only move for those two, once you've read the inscription under the RUINS OF ALPH.
+- At each door, step up to it and press LEFT. Every REGI behind them is level 80.
+map SinjohRuins Route50 > SinjohRuins_House1 ; then SinjohRuins_House1 > SinjohRuins_Temple ; called Which door opens when
+do 9,44 3 PLATES | REGIROCK.
+do 7,48 6 PLATES | REGICE.
+do 8,54 9 PLATES | REGISTEEL.
+do 38,44 12 PLATES | REGIELEKI.
+do 37,49 15 PLATES | REGIDRAGO.
+pin 14,52 The lab | STEVEN, and a PLATE.
+wild Sinjoh Ruins
+catch SHUPPET | Sinjoh Ruins, at night
+catch DUSKULL | Sinjoh Ruins, at night
+catch NOSEPASS | Sinjoh Ruins, by day
+catch BALTOY | Sinjoh Ruins, Rock Smash
+catch REGIROCK | Behind the first door, Lv 80
+catch REGICE | Behind the second door, Lv 80
+catch REGISTEEL | Behind the third door, Lv 80
+catch REGIGIGAS | The temple, once five Regis are scanned
+spot REGIGIGAS | Bring all five REGIS to the scanners in the temple. It starts slow, so throw your ULTRA BALLS in the first five turns.
+quest REGI_DOORS
+
+== The temple
+- With all the PLATES, the way up from the temple opens. STEVEN battles you for the last one.
+boss TRAINER_STEVEN_HNS | Steven | Sinjoh Ruins
+  text STEEL and ROCK, as always. FIRE, GROUND and FIGHTING do most of the work.
+  use TYPHLOSION | Quilava at Lv 36 | FLAMETHROWER at Lv 48
+  use ARCANINE | Growlithe, use Fire Stone | FLARE BLITZ at Lv 55
+  use MACHAMP | Machoke, trade or level up | CROSS CHOP at Lv 47
+- Then ARCEUS comes down at level 100. You can't catch it the first time. It's not on PROF. OAK's list, but the inscription under the RUINS OF ALPH lets you meet it again.
+tip Finishing SINJOH makes RED stronger still. All six of his POKéMON are level 100 now, and beating him unlocks HARD battles with BRIDGETTE, AIDAN and BROCK.
+boss TRAINER_RED_POSTOBC_HNS | Red, one last time | The summit of Mt. Silver
+  text The same team at level 100, with a new TAUROS in ESPEON's place. Bring six POKéMON at level 100 with items to match.
+  tip You need this win for PANGEA.

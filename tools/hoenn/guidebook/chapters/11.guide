@@ -1,0 +1,170 @@
+title The missing part
+places Rock Tunnel to Pallet Town
+region Kanto
+cap 66
+badges 4
+hero nugget Route24_hns 18,20 10
+intro Find the thief, give KANTO its power back, wake up a very big sleeper, and collect four BADGES on the way.
+challenge MT. MOON and DIGLETT'S CAVE finish off most of KANTO's classics.
+
+== Rock Tunnel
+- Dark, and longer than it looks. Go down, over and up again.
+map Route10 LavenderTown > 10,67 ; crop 0,46,32,50 ; label Route 10, south
+map RockTunnel_B1F 18,37 > 45,21 ; then 20,13 > 4,2 ; then 45,2 > 17,2
+map RockTunnel_1F 2,13 > 27,22 ; then 33,13 > 38,38
+quest ONIX_BORE
+
+== The Power Plant
+- Surf down the river from the POKéMON CENTER. The MANAGER is furious: someone stole a part of his generator.
+- OFFICER JENNY has a lead. A man in black was seen at MISTY's GYM in CERULEAN CITY.
+- In a thunderstorm, look around here again. ZAPDOS does.
+map Route10 10,35 > Route10_PowerPlantEntrance ; also Route10_PowerPlantEntrance > Route9 ; crop 0,0,32,60 ; label Route 10, north
+have level up (in Route 10)
+have level up (in Power Plant)
+quest POWER_PLANT
+quest ZAPDOS_STORM
+
+== Cerulean City
+- A GRUNT bumps into you in the GYM and runs north. MISTY isn't there. Go after him.
+map Route9 Route10 > CeruleanCity
+map CeruleanCity Route9 > CeruleanCity_Gym ; also CeruleanCity_Gym > Route24
+
+== Nugget Bridge and the Cape
+- The GRUNT is on ROUTE 24. Beat him and he tells you where the part is: in MISTY's pool.
+- Walk all the way east on ROUTE 25. MISTY is on the cape, sent there by ROCKET to look for a LAPRAS that never was.
+- In the evening, a CHARMANDER waits in the rain at the foot of the bridge.
+- In the morning, slip through the trees above the cape's overlook. BULBASAUR meet in the garden behind them.
+map Route24 CeruleanCity > Route25
+pin 24,5 Charmander | Evenings.
+map Route25 Route24 > Route25_BillsHouse ; also Route25_BillsHouse > 98,20
+pin 98,9 Secret garden | Mornings. BULBASAUR.
+catch CHARMANDER | Route 24 in the evening
+catch BULBASAUR | The garden behind Route 25
+quest CHARMANDER_RAIN
+quest BULBASAUR_GARDEN
+quest JENNY_LOOKOUT
+quest NUGGET_REUNION
+quest SEA_VOICE
+quest PC_LINK
+
+== Cerulean City Gym
+- The MACHINE PART is in the water on the left side of the GYM. Take it, then battle.
+map CeruleanCity_Gym CeruleanCity > 7,7
+pin 5,13 Machine Part | It goes back to the POWER PLANT.
+boss TRAINER_MISTY_HNS | Misty | Cerulean City Gym
+  text The TOMBOYISH MERMAID has one of the hardest teams in KANTO. STARMIE is fast and has an answer for nearly everything.
+  text GRASS moves hit all six for extra damage, and QUAGSIRE takes four times as much. ELECTRIC does nothing to QUAGSIRE.
+  tip STARMIE has THUNDERBOLT, so a WATER or FLYING type shouldn't be the one to face it. Use DARK, GHOST or GRASS.
+  use MEGANIUM | Bayleef at Lv 32 | PETAL DANCE
+  use AMPHAROS | Mareep at Lv 30 | DISCHARGE, THUNDER at Lv 62
+  use VICTREEBEL | Weepinbell, use Leaf Stone | From ROUTE 44
+  badge 10 Cascade Badge | 64
+  prize ITEM_TM_WATER_PULSE | It can confuse
+  fight MISTY
+  type water
+quest LEADER_MISTY
+quest MISTY_WEEKENDS
+
+== Suicune at the cape
+- Go back to the end of ROUTE 25. If you met SUICUNE in VERMILION and on ROUTE 14, it's here, and this time it stays.
+- EUSINE wants one last battle first.
+nowild
+catch SUICUNE | Route 25, after Misty
+spot SUICUNE | Lv 50 or so, and it doesn't run. Save, then use a sleep move and DUSK BALLS at night.
+note SUICUNE follows you from OLIVINE to CIANWOOD, ROUTE 42, VERMILION and ROUTE 14. If it isn't here, one of those is still waiting.
+
+== Power is back
+- Take the MACHINE PART to the MANAGER at the POWER PLANT. He gives you a TM.
+- The MAGNET TRAIN between SAFFRON and GOLDENROD runs again. The COPYCAT in SAFFRON trades you a PASS for her lost doll, which is in VERMILION's FAN CLUB.
+- Fly to LAVENDER. The director upgrades your radio for KANTO.
+nowild
+quest OFF_THE_RAILS
+quest COPYCAT_DITTO
+
+== Fuchsia City Gym
+- The walls are invisible, and four of JANINE's students look exactly like her. The real one is in the far corner.
+map FuchsiaCity_Gym FuchsiaCity > 2,12
+do 2,11 This one is JANINE | The other four are her students in disguise. The red line goes around the walls you can't see.
+boss TRAINER_JANINE_HNS | Janine | Fuchsia City Gym
+  text KOGA's daughter fights like her father: TOXIC, then wait. Bring a STEEL type, which can't be poisoned, or finish her quickly.
+  text PSYCHIC and GROUND do the job. CROBAT, WEEZING and VENOMOTH dodge GROUND moves or shrug them off, so PSYCHIC is safer.
+  use ALAKAZAM | Kadabra at Lv 42 | PSYCHIC at Lv 38
+  use METAGROSS | Beldum at Lv 20, then Lv 45 | Can't be poisoned at all
+  badge 14 Soul Badge | 66
+  prize ITEM_TM_POISON_JAB | Strong, and it often poisons
+  fight JANINE
+  type poison
+quest LEADER_JANINE
+
+== Snorlax and Diglett's Cave
+- Fly to VERMILION. Stand in front of SNORLAX, turn the radio to the POKé FLUTE, and it wakes up angry at level 50.
+- DIGLETT'S CAVE takes you all the way to PEWTER.
+map VermilionCity VermilionCity_PokemonCenter > 61,14 ; crop 14,0,54,34
+map DiglettsCave_Tunnel 82,71 > 3,3
+map Route2 17,11 > PewterCity
+catch SNORLAX | Vermilion City, Lv 50
+spot SNORLAX | It has more HP than anything else on your team, and nothing special hurts it much. Give it LEFTOVERS and let it sit.
+quest LOST_IN_CAVE
+quest DIGLETT_STAND
+
+== Pewter City
+- An old man gives you a feather: the RAINBOW WING or the SILVER WING, for the legend you didn't meet in JOHTO.
+- The MUSEUM's scientist brings FOSSILS back to life, just like the lab at the RUINS OF ALPH.
+map PewterCity Route2 > PewterCity_Gym
+pin 37,19 The old man | A wing for the other legend.
+quest BROCK_WEEKENDS
+quest DAN_SHOW
+quest VISITOR_ROARK
+
+== Pewter City Gym
+map PewterCity_Gym PewterCity > 6,6
+boss TRAINER_BROCK_HNS | Brock | Pewter City Gym
+  text ROCK, but nothing like you remember. KLEAVOR gets faster and stronger every turn, and RELICANTH holds a WEAKNESS POLICY: hit it for extra damage and it hits back twice as hard.
+  text WATER and GRASS beat most of the team. GOLEM takes four times the damage from both, and so do KABUTOPS and OMASTAR from GRASS.
+  use FERALIGATR | Croconaw at Lv 30 | AQUA TAIL at Lv 63
+  use MEGANIUM | Bayleef at Lv 32 | PETAL DANCE
+  use TANGROWTH | Tangela, once it knows ANCIENT POWER | Route 44
+  badge 9 Boulder Badge | 66
+  prize ITEM_TM_ROCK_SLIDE | A must-have for doubles
+  fight BROCK
+  type rock
+catch BONSLY | Trade in Brock's Gym
+quest LEADER_BROCK
+
+== Mt. Moon
+- SILVER is waiting right behind the entrance.
+- The square outside the cave is where the CLEFAIRY dance, on the right night.
+map Route3 PewterCity > Route4
+map Route4 Route3 > 18,9
+map MtMoon_Cave 4,12 > 46,31
+boss TRAINER_RIVAL_CHIKORITA_6_HNS,TRAINER_RIVAL_CYNDAQUIL_6_HNS,TRAINER_RIVAL_TOTODILE_6_HNS | Rival battle | Mt. Moon
+  text All six are level 64. He trains with his POKéMON now, and it shows. Start with a FIGHTING type: it's good against three of them.
+- Save the scientist at the dig and take the HELIX or the DOME FOSSIL. The other one is dug out by the next day. Back at the MUSEUM, he also gives you the OLD AMBER.
+catch OMANYTE | From the Helix Fossil, at Pewter Museum
+catch KABUTO | From the Dome Fossil, at Pewter Museum
+catch AERODACTYL | From the Old Amber, at Pewter Museum
+catch OMASTAR | Omanyte at Lv 40
+catch KABUTOPS | Kabuto at Lv 40
+quest FOSSIL_DIG
+quest CLEFAIRY_SHIP
+quest COZMO_MOON
+quest ROUTE3_ROCKSLIDE
+
+== Saffron City Gym
+- The pads throw you from room to room. The letters on the map show the short way.
+map SaffronCity_Gym SaffronCity > 14,12
+note Match the letters: step on the pad with a letter, and you come out at the same letter in another room.
+boss TRAINER_SABRINA_HNS | Sabrina | Saffron City Gym
+  text She saw you coming. JYNX puts you to sleep, WOBBUFFET sends your own attack back at you, and ALAKAZAM goes first.
+  text DARK and BUG hit five of the six for extra damage. MR. MIME is the odd one out: use STEEL or POISON on it.
+  tip Against WOBBUFFET, set yourself up or poison it. Whatever you do, don't use your strongest move first.
+  use TYRANITAR | Pupitar at Lv 55 | CRUNCH, and PSYCHIC moves do nothing to it
+  use SCIZOR | Scyther, use Metal Coat | IRON HEAD at Lv 50
+  use HOUNDOOM | Houndour at Lv 24 | CRUNCH at Lv 56
+  badge 13 Marsh Badge | 67
+  prize ITEM_TM_SKILL_SWAP | Strange and clever
+  prize ITEM_HM_TELEPORT | Your way out of any cave
+  fight SABRINA
+  type psychic
+quest LEADER_SABRINA
+quest SABRINA_WEEKENDS

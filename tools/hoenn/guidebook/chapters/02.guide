@@ -1,0 +1,71 @@
+title Slowpoke's well
+places Route 32 to Azalea Town
+region Johto
+cap 16
+badges 1
+hero azalea AzaleaTown_hns 24,14 10
+intro A long walk south, a dark cave, and TEAM ROCKET selling something they really shouldn't. Bring something that burns: BUGSY's bugs hate it.
+challenge ROUTE 32 changes a lot after dark. Walk it once by day and once at night.
+
+== Route 32
+- With the tower, the BADGE and the Egg done, the man at the top lets you through and gives you a MIRACLE SEED.
+- The man by the fence near the ruins gives you TM ROAR.
+- Stop at the POKéMON CENTER by the cave. The fishing guru inside gives you your first rod.
+shot route32 Route32_hns 26,62 10 | The long pier on ROUTE 32.
+map Route32 VioletCity > UnionCave_1F
+pin 22,13 Free TM | TM ROAR.
+pin 27,78 Frieda | On FRIDAYS she gives you a POISON BARB.
+
+== Route 32 Pokémon Center
+- Say yes to the fishing guru. He gives you the OLD ROD, so every pond and pier from here on is worth a cast.
+have Old Rod
+
+== Union Cave
+- It's a straight run south to ROUTE 33. The way down to the lower floors is for later, when you can SURF.
+- Beat the trainers on the way. This is where your team gets its levels for BUGSY.
+map UnionCave_1F Route32 > Route33
+quest LAPRAS_SONG | Every FRIDAY a LAPRAS sings on the bottom floor of the cave. You need SURF to reach it, so come back after ECRUTEAK CITY.
+
+== Route 33
+map Route33 UnionCave_1F > AzaleaTown
+
+== Azalea Town
+- TEAM ROCKET is guarding the SLOWPOKE WELL and the GYM is shut. Go and see KURT, the POKé BALL maker, in the big house in the west.
+- He storms off to the well. Follow him down.
+- The WOODSMAN's house by the forest is where you get CHARCOAL later.
+map AzaleaTown Route33 > AzaleaTown_KurtsHouse ; also AzaleaTown_KurtsHouse > SlowpokeWell_B1F
+pin 24,12 Apricorns | KURT turns the ones you find into special POKé BALLS.
+
+== Slowpoke Well
+- Fight your way in past the GRUNTS. PROTON is at the end, and he's the one to beat.
+- KURT walks you home, gives you a FAST BALL and the GYM opens.
+map SlowpokeWell_B1F AzaleaTown > 14,4
+boss TRAINER_PROTON_1_HNS | Proton | Slowpoke Well
+  text He says he's the scariest and cruelest guy in TEAM ROCKET. He's also trying to sell SLOWPOKETAILS to tourists.
+quest SLOWKING_SAGE | Deep in the well sits a SLOWKING with a riddle for every day of the week. Come back with STRENGTH.
+
+== Azalea Town Gym
+- The SPINARAK carry you across on their threads. Two rides are enough: left first, then right.
+map AzaleaTown_Gym AzaleaTown > 6,39 ; then 11,27 > 16,23 ; then 11,11 > 11,8
+do 6,39 Ride the left thread | It sets you down in the middle.
+do 16,23 Ride the right thread | It takes you up to BUGSY.
+boss TRAINER_BUGSY_1_HNS | Bugsy | Azalea Town Gym
+  text SCYTHER is fast and hits hard with U-TURN, then swaps out before you can answer. FIRE, FLYING and ROCK moves all hit it hard, ROCK four times as hard.
+  tip PINECO likes to use ROLLOUT, which gets stronger every turn. Knock it out fast.
+  use QUILAVA | Cyndaquil at Lv 14 | EMBER
+  use SPEAROW | Route 46 by day | AERIAL ACE at Lv 15
+  use GEODUDE | Route 46 or Dark Cave | ROCK THROW at Lv 16
+  badge 2 Hive Badge | 21
+  prize ITEM_TM_U_TURN | Hit, then swap out
+  prize ITEM_HM_CUT | Works outside battle now, once you have it from ILEX FOREST.
+  fight BUGSY
+  type bug
+quest LEADER_BUGSY
+quest JENNY_TAILS | OFFICER JENNY waits outside the POKéMON CENTER after the well. One GRUNT on ROUTE 33 is still selling tails.
+
+== The rival at the west gate
+- He's waiting by the gate to ILEX FOREST, so heal first.
+nowild
+boss TRAINER_RIVAL_CHIKORITA_2_HNS,TRAINER_RIVAL_CYNDAQUIL_2_HNS,TRAINER_RIVAL_TOTODILE_2_HNS | Rival battle | Azalea Town, west side
+  text His starter has evolved. LARVITAR is the surprise: hit it with GRASS or WATER, both do four times the damage.
+  tip Three POKéMON against your six. Spread the hits and you'll be fine.
