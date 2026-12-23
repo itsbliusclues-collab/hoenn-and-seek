@@ -756,6 +756,12 @@ const u16 gTrainerPalette_NinjaShizuka[] = INCBIN_U16("graphics/hoenn/people/nin
 const u32 gTrainerFrontPic_NinjaRyuji[] = INCBIN_U32("graphics/hoenn/people/ninja_ryuji_front_pic.4bpp.smol");
 const u16 gTrainerPalette_NinjaRyuji[] = INCBIN_U16("graphics/hoenn/people/ninja_ryuji_front_pic.gbapal");
 
+// H69: BLAZE and RIPTIDE (tools/hoenn/draw_orbs_art.py)
+const u32 gTrainerFrontPic_Blaze[] = INCBIN_U32("graphics/hoenn/orbs/blaze_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Blaze[] = INCBIN_U16("graphics/hoenn/orbs/blaze_front_pic.gbapal");
+const u32 gTrainerFrontPic_Riptide[] = INCBIN_U32("graphics/hoenn/orbs/riptide_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Riptide[] = INCBIN_U16("graphics/hoenn/orbs/riptide_front_pic.gbapal");
+
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
 const u8 gTrainerBackPic_Red[] = INCBIN_U8("graphics/trainers/back_pics/red.4bpp");
@@ -1063,6 +1069,8 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_HANZO, gTrainerFrontPic_NinjaHanzo, gTrainerPalette_NinjaHanzo),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_SHIZUKA, gTrainerFrontPic_NinjaShizuka, gTrainerPalette_NinjaShizuka),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_RYUJI, gTrainerFrontPic_NinjaRyuji, gTrainerPalette_NinjaRyuji),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_BLAZE, gTrainerFrontPic_Blaze, gTrainerPalette_Blaze),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_RIPTIDE, gTrainerFrontPic_Riptide, gTrainerPalette_Riptide),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

@@ -98,3 +98,16 @@ const u32 gObjectEventPic_Percy[] = INCBIN_U32("graphics/hoenn/people/percy_over
 const u16 gObjectEventPal_Percy[] = INCBIN_U16("graphics/hoenn/people/percy_overworld.gbapal");
 const u32 gObjectEventPic_Anamaria[] = INCBIN_U32("graphics/hoenn/people/anamaria_overworld.4bpp");
 const u16 gObjectEventPal_Anamaria[] = INCBIN_U16("graphics/hoenn/people/anamaria_overworld.gbapal");
+// H69's BLAZE, RIPTIDE, drill, ORBS on their stands and buoy (tools/hoenn/draw_orbs_art.py)
+const u32 gObjectEventPic_Blaze[] = INCBIN_U32("graphics/hoenn/orbs/blaze_overworld.4bpp");
+const u16 gObjectEventPal_Blaze[] = INCBIN_U16("graphics/hoenn/orbs/blaze_overworld.gbapal");
+const u32 gObjectEventPic_Riptide[] = INCBIN_U32("graphics/hoenn/orbs/riptide_overworld.4bpp");
+const u16 gObjectEventPal_Riptide[] = INCBIN_U16("graphics/hoenn/orbs/riptide_overworld.gbapal");
+const u32 gObjectEventPic_MagmaDrill[] = INCBIN_U32("graphics/hoenn/orbs/drill.4bpp");
+const u16 gObjectEventPal_MagmaDrill[] = INCBIN_U16("graphics/hoenn/orbs/drill.gbapal");
+const u32 gObjectEventPic_StandRedOrb[] = INCBIN_U32("graphics/hoenn/orbs/orb_red.4bpp");
+const u16 gObjectEventPal_StandRedOrb[] = INCBIN_U16("graphics/hoenn/orbs/orb_red.gbapal");
+const u32 gObjectEventPic_StandBlueOrb[] = INCBIN_U32("graphics/hoenn/orbs/orb_blue.4bpp");
+const u16 gObjectEventPal_StandBlueOrb[] = INCBIN_U16("graphics/hoenn/orbs/orb_blue.gbapal");
+const u32 gObjectEventPic_DiveBuoy[] = INCBIN_U32("graphics/hoenn/orbs/buoy.4bpp");
+const u16 gObjectEventPal_DiveBuoy[] = INCBIN_U16("graphics/hoenn/orbs/buoy.gbapal");

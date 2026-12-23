@@ -657,7 +657,14 @@
 #define OBJ_EVENT_GFX_HOLLIS                    603
 #define OBJ_EVENT_GFX_PERCY                     604
 #define OBJ_EVENT_GFX_ANAMARIA                  605
-#define NUM_OBJ_EVENT_GFX                        606
+// Hoenn & Seek 2.3 H69, the stolen ORBS (tools/hoenn/draw_orbs_art.py)
+#define OBJ_EVENT_GFX_BLAZE                     606
+#define OBJ_EVENT_GFX_RIPTIDE                   607
+#define OBJ_EVENT_GFX_MAGMA_DRILL               608
+#define OBJ_EVENT_GFX_STAND_RED_ORB             609
+#define OBJ_EVENT_GFX_STAND_BLUE_ORB            610
+#define OBJ_EVENT_GFX_DIVE_BUOY                 611
+#define NUM_OBJ_EVENT_GFX                        612
 
 
 // These are dynamic object gfx ids.
@@ -913,6 +920,12 @@
 #define OBJ_EVENT_PAL_TAG_HOLLIS                  0x11D0
 #define OBJ_EVENT_PAL_TAG_PERCY                   0x11D1
 #define OBJ_EVENT_PAL_TAG_ANAMARIA                0x11D2
+#define OBJ_EVENT_PAL_TAG_BLAZE                   0x11D3 // H69's stolen ORBS, from here to 0x11D8
+#define OBJ_EVENT_PAL_TAG_RIPTIDE                 0x11D4
+#define OBJ_EVENT_PAL_TAG_MAGMA_DRILL             0x11D5
+#define OBJ_EVENT_PAL_TAG_STAND_RED_ORB           0x11D6
+#define OBJ_EVENT_PAL_TAG_STAND_BLUE_ORB          0x11D7
+#define OBJ_EVENT_PAL_TAG_DIVE_BUOY               0x11D8
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
