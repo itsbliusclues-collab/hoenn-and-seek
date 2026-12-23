@@ -605,6 +605,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLooke
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCharon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohZoey;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohReggie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kenji;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Shin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hollis;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Percy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Anamaria;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1184,6 +1189,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_CHARON] =         &gObjectEventGraphicsInfo_SinnohCharon,
     [OBJ_EVENT_GFX_SINNOH_ZOEY] =           &gObjectEventGraphicsInfo_SinnohZoey,
     [OBJ_EVENT_GFX_SINNOH_REGGIE] =         &gObjectEventGraphicsInfo_SinnohReggie,
+    [OBJ_EVENT_GFX_KENJI] =                 &gObjectEventGraphicsInfo_Kenji,
+    [OBJ_EVENT_GFX_SHIN] =                  &gObjectEventGraphicsInfo_Shin,
+    [OBJ_EVENT_GFX_HOLLIS] =                &gObjectEventGraphicsInfo_Hollis,
+    [OBJ_EVENT_GFX_PERCY] =                 &gObjectEventGraphicsInfo_Percy,
+    [OBJ_EVENT_GFX_ANAMARIA] =              &gObjectEventGraphicsInfo_Anamaria,
     // HnS protagonists
     [OBJ_EVENT_GFX_GOLD_NORMAL_HNS] =       &gObjectEventGraphicsInfo_GoldNormal_hns,
     [OBJ_EVENT_GFX_GOLD_MACH_BIKE_HNS] =    &gObjectEventGraphicsInfo_GoldMachBike_hns,

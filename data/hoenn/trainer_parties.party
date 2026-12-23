@@ -3248,7 +3248,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ANDRES_2 ===
 Name: KENJI
 Class: Camper Hns
-Pic: Camper
+Pic: Kenji
 Gender: Male
 Music: Hg Boy 1
 Items: Full Restore
@@ -3278,7 +3278,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ANDRES_3 ===
 Name: SHIN
 Class: Camper Hns
-Pic: Camper
+Pic: Shin
 Gender: Male
 Music: Hg Boy 1
 Items: Full Restore
@@ -4205,7 +4205,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ABIGAIL_2 ===
 Name: KOJI
 Class: Ninja Boy
-Pic: Ninja Boy
+Pic: Ninja Koji
 Gender: Male
 Music: Suspicious
 Items: Full Restore
@@ -4245,7 +4245,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ABIGAIL_3 ===
 Name: AYA
 Class: Ninja Boy
-Pic: Ninja Boy
+Pic: Ninja Aya
 Gender: Male
 Music: Suspicious
 Items: Full Restore
@@ -4285,7 +4285,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ABIGAIL_4 ===
 Name: HANZO
 Class: Ninja Boy
-Pic: Ninja Boy
+Pic: Ninja Hanzo
 Gender: Male
 Music: Suspicious
 Items: Full Restore
@@ -4325,7 +4325,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_ABIGAIL_5 ===
 Name: SHIZUKA
 Class: Ninja Boy
-Pic: Ninja Boy
+Pic: Ninja Shizuka
 Gender: Male
 Music: Suspicious
 Items: Full Restore
@@ -4365,7 +4365,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CAMERON_2 ===
 Name: RYUJI
 Class: Ninja Boy
-Pic: Ninja Boy
+Pic: Ninja Ryuji
 Gender: Male
 Music: Suspicious
 Items: Full Restore
@@ -5317,7 +5317,7 @@ Ability: Super Luck
 === TRAINER_CORY_3 ===
 Name: HOLLIS
 Class: Expert Hns
-Pic: Expert M
+Pic: Hollis
 Gender: Male
 Music: Hg Sage
 Items: Full Restore
@@ -5357,7 +5357,7 @@ Ability: Intimidate
 === TRAINER_CORY_4 ===
 Name: PERCY
 Class: Pokefan Hns
-Pic: Pokefan M
+Pic: Percy
 Gender: Male
 Music: Hg Suspicious 2
 Double Battle: No

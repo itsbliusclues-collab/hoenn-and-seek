@@ -69,7 +69,7 @@
       "flag": "FLAG_HOENN_HIDE_EEVEE_YOUNGEST_HOME"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_KENJI",
       "x": 5,
       "y": 18,
       "elevation": 3,
@@ -82,7 +82,7 @@
       "flag": "FLAG_HOENN_HIDE_EEVEE_MIDDLE_HOME"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_CAMPER_HNS",
+      "graphics_id": "OBJ_EVENT_GFX_SHIN",
       "x": 6,
       "y": 18,
       "elevation": 3,

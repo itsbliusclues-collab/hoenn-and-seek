@@ -159,6 +159,7 @@ static const u8 sName_Ryan[] = _("RYAN");
 static const u8 sName_Dan[] = _("DAN");
 static const u8 sName_Robin[] = _("ROBIN");
 static const u8 sName_Gordon[] = _("GORDON");
+static const u8 sName_Anamaria[] = _("ANAMARIA");
 static const u8 sName_Nell[] = _("NELL");
 
 // Sprites that only ever stand for one person. A sprite a script also uses
@@ -253,6 +254,7 @@ static const struct NamedSprite sNamedSprites[] =
     { OBJ_EVENT_GFX_ROBIN, sName_Robin },
     { OBJ_EVENT_GFX_GORDON, sName_Gordon },
     { OBJ_EVENT_GFX_NELL, sName_Nell },
+    { OBJ_EVENT_GFX_ANAMARIA, sName_Anamaria },
 };
 
 // ---------------------------------------------------------------- one card per person
