@@ -1,0 +1,102 @@
+title The Johto League
+places Ecruteak City to the Indigo Plateau
+region Johto
+cap 56
+badges 0
+face champion_lance_hns
+hero indigo IndigoPlateau_hns 11,9 10
+intro Five sisters, one legend, a long swim east, and then the five best trainers in two regions, one after another.
+challenge One big name here, and it only shows itself to someone with the right feather.
+
+== A gift from Prof. Elm
+- Go home to NEW BARK TOWN. PROF. ELM has been saving a MASTER BALL for you.
+- He says the KIMONO GIRLS are waiting in ECRUTEAK CITY.
+nowild
+tip Keep the MASTER BALL for RAIKOU or ENTEI. They run away, and nothing else you meet for a long time does.
+
+== The Kimono Girls
+- Five battles in a row at the theater, one POKéMON each. They're all EEVEE's family.
+- Win, and they send you to the legend you described to BAOBA: HO-OH on top of the TIN TOWER, or LUGIA under the WHIRL ISLANDS.
+boss TRAINER_ZUKI_HNS,TRAINER_NAOKO_HNS,TRAINER_MIKI_HNS,TRAINER_SAYO_HNS,TRAINER_KUNI_HNS | The Kimono Girls | Ecruteak City Theater
+  both yes
+  text You can't heal at a POKéMON CENTER in between. GROUND moves are good against two of them, and one strong FIGHTING type covers UMBREON.
+
+== If you saw a rainbow: Ho-Oh
+- Walk the BELLCHIME TRAIL to the TIN TOWER and climb to the roof.
+- The KIMONO GIRLS dance, the CLEAR BELL rings, and HO-OH comes down. Save first.
+map BellchimeTrail EcruteakCity_SageOffice2 > TinTower_1F
+wild Tin Tower 5F
+catch HO_OH | Tin Tower roof
+spot HO_OH | FIRE and FLYING, so any ROCK move does four times the damage. Don't use one if you want to catch it.
+quest HOOH_DAWN
+
+== If you saw silver: Lugia
+- Surf to ROUTE 41 and cross the whirlpool to the island in the north-east. The way down is long, wet and dark.
+map Route41 Route40 > 48,39 ; with Whirlpool ; label The island in the north-east ; crop 34,0,34,46
+map WhirlIslands_1F 39,14 > 47,17 ; rooms The island in the north-east
+map WhirlIslands_B1F 71,7 > 64,33 ; crop 40,0,40,50
+map WhirlIslands_Descent 44,7 > 35,85
+map WhirlIslands_LugiaChamber 29,35 > 29,9
+wild Whirl Islands B2F
+wild Whirl Islands B3F
+catch LUGIA | Whirl Islands
+spot LUGIA | It can take a beating like nothing else. Put it to sleep and be patient.
+quest LUGIA_SHRINE
+quest LANTURN_LIGHT
+note You can only follow one of them now. The other comes later, and LEGENDS, near the end of this book, says how.
+
+== Route 27
+- From NEW BARK TOWN, surf east. That's your first step into KANTO.
+- TOHJO FALLS is one waterfall up and one down.
+map Route27 NewBarkTown > TohjoFalls_Cavern ; then 45,17 > Route26
+map TohjoFalls_Cavern 37,23 > 68,23
+
+== Route 26
+- The house in the north heals your team for free.
+map Route26 Route27 > Route26North
+map Route26North Route26 > ReceptionGate
+
+== Victory Road
+- Bring STRENGTH and ROCK SMASH for the items.
+- SILVER waits near the exit. It's his last try before the LEAGUE.
+map VictoryRoadKanto_B2F ReceptionGate > 4,3
+map VictoryRoadKanto_B1F 7,15 > 5,2
+map VictoryRoadKanto_1F 4,6 > Route23
+boss TRAINER_RIVAL_CHIKORITA_5_HNS,TRAINER_RIVAL_CYNDAQUIL_5_HNS,TRAINER_RIVAL_TOTODILE_5_HNS | Rival battle | Victory Road
+  text He has a TYRANITAR now. A FIGHTING move does four times the damage. URSARING falls to the same trick.
+
+== Indigo Plateau
+- Buy FULL RESTORES and REVIVES at the counter, and save. You can't leave between the five battles.
+- Everyone at level 56 is the goal. ROUTE 26 and VICTORY ROAD are the best places to get there.
+map Route23 VictoryRoadKanto_1F > IndigoPlateau
+boss TRAINER_WILL_1_HNS | Will | Elite Four 1
+  text PSYCHIC, one and all. DARK, GHOST and BUG moves win this. XATU heals itself, so finish it with ELECTRIC or ICE.
+  use HOUNDOOM | Houndour at Lv 24 | CRUNCH hits all five
+  fight WILL
+  type psychic
+boss TRAINER_KOGA_1_HNS | Koga | Elite Four 2
+  text He poisons you and hides. A STEEL type can't be poisoned at all, and PSYCHIC or GROUND ends most of them.
+  use ALAKAZAM | Kadabra at Lv 42 | PSYCHIC at Lv 38
+  fight KOGA
+  type poison
+boss TRAINER_BRUNO_1_HNS | Bruno | Elite Four 3
+  text FLYING and PSYCHIC for the fighters. HERACROSS takes four times the damage from FLYING. Have WATER or FIRE for STEELIX.
+  use CROBAT | A happy Golbat | Fast, and FIGHTING moves barely touch it
+  fight BRUNO
+  type fighting
+boss TRAINER_KAREN_1_HNS | Karen | Elite Four 4
+  text GENGAR and VILEPLUME both put you to sleep. FIRE is good for VILEPLUME, ROCK for HOUNDOOM and HONCHKROW, FIGHTING for UMBREON.
+  use HERACROSS | Route 46, Rock Smash | CLOSE COMBAT at Lv 43
+  fight KAREN
+  type dark
+boss TRAINER_LANCE_1_HNS | Lance | Champion
+  text The man in the cape was the CHAMPION all along. Three DRAGONITE, and each one takes four times the damage from ICE.
+  text ROCK moves hit every one of the six for extra damage, and CHARIZARD for four times. ELECTRIC handles GYARADOS and AERODACTYL.
+  tip One fast POKéMON with ICE BEAM can win this almost alone. LAPRAS has had it since level 32.
+  use LAPRAS | Union Cave on Fridays | ICE BEAM
+  use MAMOSWINE | Piloswine with ANCIENT POWER | ICE FANG
+  use AMPHAROS | Mareep at Lv 30 | POWER GEM and DISCHARGE
+  fight LANCE
+  type dragon
+have level up (knowing Rollout)
+have level up (knowing Double Hit)

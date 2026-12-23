@@ -6,42 +6,43 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Kanit:ital,wght@0,700;1,700;1,900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header class="cover">
-  <div class="title"><h1>Hoenn &amp; Seek</h1><p>The complete trainer’s guide</p></div>
-  <div class="art">{{COVER}}</div>
-  <p class="blurb">The best route through Johto, Kanto and Hoenn, with every map, item, Gym and catch along the way</p>
-</header>
-<section class="atlas">
-  <h2>The best route</h2>
-  <p>Eight Johto Badges first, in this order. Each stop is a chapter, and each chapter tells you the level to aim for.</p>
-  <div class="johto">{{JOHTO}}</div>
-</section>
-<nav class="toc" aria-label="Chapters"><h2>What’s inside</h2><div>{{TOC}}</div><p class="fine">Chapter 1 is finished as a sample. The rest of the list is the plan.</p></nav>
-<main id="chapter">
-  <header class="opener">
-    {{HERO}}
-    <div><p>Chapter 1</p><h2>The first Badge</h2><p>New Bark Town to Violet City</p></div>
-  </header>
-  <ul class="facts"><li><b>{{CAP}}</b>level to reach</li><li><b>{{NEWCOUNT}}</b>Pokémon to catch</li><li><b>1</b>Badge</li></ul>
-  <div class="tabs">{{NAV}}<a href="#oak">Oak’s list</a><a href="#gym">The Gym</a></div>
-  <p class="legend"><span><i class="r1"></i>Your route</span><span><i class="r2"></i>Second leg</span><span><b class="pin item"></b>Item</span><span><b class="pin hidden"></b>Hidden</span><span><b class="pin berry"></b>Berries</span><span><b class="pin trainer"></b>Trainer</span><span><b class="pin place"></b>Place</span></p>
-  {{BODY}}
-</main>
+{{HOME}}
+{{PAGES}}
 <footer>A fan-made guide to a fan-made game. Pokémon belongs to Nintendo, Creatures and Game Freak.</footer>
 <script>
 {
-  // Ticks stay on this phone or computer only.
-  const KEY = 'hns-guide-caught', starters = ['c-chikorita', 'c-cyndaquil', 'c-totodile'];
+  // One chapter at a time: #c05 opens chapter 5, #c05-route-42 opens it at that stop.
+  const pages = [document.getElementById('home'), ...document.querySelectorAll('.chapter')];
+  const show = () => {
+    let to = null;
+    try { to = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    const page = (to && pages.find(p => p.contains(to))) || pages[0];
+    pages.forEach(p => { p.hidden = p !== page; });
+    if (to && to !== page) to.scrollIntoView(); else scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+
+  // Ticks stay on this phone or computer only. The sample page kept names instead of numbers.
+  const KEY = 'hns-guide-caught', OLD = {};
   let caught = [];
   try { caught = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
-  const boxes = [...document.querySelectorAll('.challenge input')], got = document.getElementById('got');
+  const boxes = [...document.querySelectorAll('.challenge input')];
+  document.querySelectorAll('.chapter .challenge label strong').forEach(s => { OLD['c-' + s.textContent.toLowerCase()] = +s.closest('label').firstChild.dataset.n; });
+  const have = new Set(caught.map(c => OLD[c] || +c).filter(Boolean));
   const count = () => {
-    const on = boxes.filter(b => b.checked).map(b => b.id);
-    got.textContent = on.filter(i => !starters.includes(i)).length + (on.some(i => starters.includes(i)) ? 1 : 0);
-    try { localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {}
+    boxes.forEach(b => { b.checked = have.has(+b.dataset.n); });
+    document.querySelectorAll('.challenge').forEach(c => {
+      const on = [...c.querySelectorAll('input:checked')], one = on.filter(b => 'one' in b.dataset).length;
+      c.querySelector('[data-got]').textContent = on.length - Math.max(0, one - 1);
+    });
   };
-  boxes.forEach(b => { b.checked = caught.includes(b.id); b.addEventListener('change', count); });
+  boxes.forEach(b => b.addEventListener('change', () => {
+    b.checked ? have.add(+b.dataset.n) : have.delete(+b.dataset.n);
+    count();
+    try { localStorage.setItem(KEY, JSON.stringify([...have])); } catch (e) {}
+  }));
   count();
+  show();
 }
 </script>
 </body></html>

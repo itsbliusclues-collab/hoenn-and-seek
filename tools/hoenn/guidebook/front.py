@@ -1,0 +1,52 @@
+"""The guidebook's front: cover, the route over each region, and the contents."""
+import html, os
+
+from PIL import Image
+
+import art
+from sheets import Sheet
+
+esc = html.escape
+
+# Chapter number and place on each region's map, in the map picture's own pixels.
+PINS = {
+    "johto": [(1, "New Bark Town", 773, 500), (1, "Violet City", 480, 338), (2, "Azalea Town", 378, 572), (3, "Goldenrod City", 283, 458), (4, "Ecruteak City", 347, 186),
+              (5, "Cianwood City", 34, 488), (6, "Olivine City", 202, 306), (7, "Mahogany Town", 574, 198), (8, "Blackthorn City", 770, 228)],
+}
+SIZE = {"johto": (830, 757)}
+SAY = {"johto": "Eight Badges, then the League. Tap a number to open its chapter."}
+
+
+def page(pic, chapters, worlds):
+    cover = (pic.mon("SPECIES_HO_OH", "Ho-Oh", 3, "hooh") + pic.mon("SPECIES_LUGIA", "Lugia", 3, "lugia") + pic.mon("SPECIES_RAYQUAZA", "Rayquaza", 3, "ray")
+             + pic.person("gold_hns", "Your trainer", 4, "gold") + "".join(pic.mon("SPECIES_" + s, s.title(), 2, s.lower()) for s in ("CHIKORITA", "CYNDAQUIL", "TOTODILE")))
+    atlas, sheets = "", []
+    for region, pins in PINS.items():
+        f = worlds and os.path.join(worlds, region + ".png")
+        if not f or not os.path.exists(f):
+            continue
+        sheet = Sheet("w" + region, False)
+        cls = sheet.add(region, lambda: Image.open(f).convert("RGB"))
+        sheets.append(sheet)
+        w, h = SIZE[region]
+        dots = "".join(f'<a class="gp" href="#c{n:02d}" style="left:{x / w * 100:.2f}%;top:{y / h * 100:.2f}%"><i>{n}</i><span>{esc(t)}</span></a>' for n, t, x, y in pins)
+        atlas += f'<div class="world"><h3>{region.title()}</h3><p>{SAY[region]}</p><div class="globe"><div class="m {cls}" role="img" aria-label="Map of {region.title()} with the chapters in order"></div>{dots}</div></div>'
+    toc, regions = "", {}
+    for c in chapters:
+        regions.setdefault(c["region"], []).append(c)
+    for region, cs in regions.items():
+        rows = ""
+        for c in cs:
+            boss = next((v for s in reversed(c["stops"]) for k, v in s["items"] if k == "boss" and ("badge" in v or c.get("face"))), None)
+            if c.get("face", "").isupper():
+                face = pic.mon("SPECIES_" + c["face"], "", 1.1)
+            else:
+                import gamedata as G
+                face = pic.person(c.get("face") or G.party(boss["head"].split("|")[0].split(",")[0].strip())["pic"], "", 1.1)
+            rows += (f'<li><a href="#c{c["n"]:02d}"><b>{c["n"]}</b>{face}<span><strong>{esc(c["title"])}</strong><small>{esc(c["places"])}</small></span>' + (f'<em>Lv {c["cap"]}</em>' if c.get("cap") else "<em></em>") + "</a></li>")
+        toc += f'<section class="part {region.lower()}"><h3>{esc(region)}</h3><ol>{rows}</ol></section>'
+    toc += '<section class="part"><h3>Reference</h3><ol><li><a href="#pokedex"><b>★</b>' + pic.mon("SPECIES_MEW", "", 1.1) + "<span><strong>The full Pokédex</strong><small>Every Pokémon, and where to find it first</small></span><em></em></a></li></ol></section>"
+    return (f'<div id="home"><header class="cover"><div class="title"><h1>Hoenn &amp; Seek</h1><p>The complete trainer’s guide</p></div><div class="art">{cover}</div>'
+            '<p class="blurb">The best route through Johto, Kanto and Hoenn, with every map, item, Gym and catch along the way</p></header>'
+            f'<section class="atlas"><h2>The best route</h2>{atlas}</section>'
+            f'<nav class="toc" id="contents" aria-label="Chapters"><h2>What’s inside</h2><div>{toc}</div></nav></div>'), sheets

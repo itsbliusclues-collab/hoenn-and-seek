@@ -1,0 +1,100 @@
+title The burned tower
+places Route 35 to Ecruteak City
+region Johto
+cap 25
+badges 1
+hero ecruteak EcruteakCity_hns 38,24 21
+intro A tree that isn't a tree, a park full of bugs, old ruins that talk, and a tower where three legends have been asleep for 150 years.
+challenge The NATIONAL PARK and ROUTE 37 are the best catching spots so far.
+
+== The Squirt Bottle
+- With the PLAIN BADGE, go to the flower shop next to WHITNEY's GYM. The owner gives you the SQUIRT BOTTLE.
+- Head north through the gate. RANDY, inside, asks you to deliver his SPEAROW. Say yes: his friend naps on ROUTE 31, and RANDY pays with an HP UP.
+nowild
+catch SPEAROW | Randy's delivery
+
+== Route 35
+map Route35 Gate_GoldenrodCity_Route35 > Gate_NationalPark
+
+== National Park
+- The teacher by the fountain gives you a QUICK CLAW.
+- On TUESDAY, THURSDAY and SATURDAY there's a Bug-Catching Contest, with better bugs and prizes.
+map NationalPark_Normal Gate_NationalPark > 32,43
+pin 32,42 Teacher | A free QUICK CLAW.
+wild National Park Bug Contest
+quest SCIZOR_DUEL
+quest VISITOR_AARON
+
+== Route 36
+- Water the odd tree. It's a SUDOWOODO, Lv 20, and it's angry. Catch it.
+- The man standing by it gives you HM ROCK SMASH as thanks.
+shot sudowoodo Route36_hns 38,19 10 | That is not a tree.
+map Route36 Gate_NationalPark > 38,19 ; also 38,19 > Route37
+pin 39,19 The odd tree | SUDOWOODO, once only.
+pin 46,20 Free HM | ROCK SMASH.
+pin 47,16 Arthur | On THURSDAYS he gives you a HARD STONE.
+have Rock Smash
+catch SUDOWOODO | Water the odd tree
+spot SUDOWOODO | It looks like GRASS but it's ROCK, so water it and it fights back. It already knows WOOD HAMMER, which wrecks WATER and GROUND types.
+
+== Ruins of Alph
+- A side trip from ROUTE 36 or ROUTE 32. Solve the sliding puzzles and the walls start to talk.
+- UNOWN live in the hall below. There are 28 shapes, and the lab wants to hear about them.
+map RuinsOfAlph_Outside Gate_RuinsOfAlph_Route36 > RuinsOfAlph_Lab
+wild Ruins of Alph B1F
+quest UNOWN_ROSETTA
+quest UNOWN_WORDS
+quest VISITOR_CYNTHIA
+
+== Route 37
+- SUNNY gives you a MAGNET here on SUNDAYS.
+map Route37 Route36 > EcruteakCity
+spot GROWLITHE | GROWLITHE and VULPIX both live here. A FIRE STONE from GOLDENROD turns either into something you can take to the LEAGUE.
+
+== Ecruteak City
+- The BURNED TOWER comes first. The GYM opens once you've been through it.
+- Then go to the KIMONO GIRLS' theater. A GRUNT is bullying them. Beat him and a gentleman gives you HM SURF.
+- As you leave, you'll see that SILVER lost to one of them. He isn't happy that you saw.
+- In a house in the south, a man gives you the DOWSING MACHINE, which finds hidden items.
+map EcruteakCity Route37 > BurnedTower_1F ; also EcruteakCity_Theater > EcruteakCity_Gym
+
+== Burned Tower
+- EUSINE and MORTY are inside, and so is your rival. After the battle the floor gives way.
+- Walk up to the three legendary beasts. RAIKOU and ENTEI run off and roam JOHTO from now on. SUICUNE lets you see it again, and again.
+shot burned BurnedTower_1F_hns 15,14 10 | The BURNED TOWER, just before the floor gives way.
+map BurnedTower_1F EcruteakCity > 15,12
+map BurnedTower_B1F 11,11 > BurnedTower_1F
+boss TRAINER_RIVAL_CHIKORITA_3_HNS,TRAINER_RIVAL_CYNDAQUIL_3_HNS,TRAINER_RIVAL_TOTODILE_3_HNS | Rival battle | Burned Tower 1F
+  text He has four now. WEEPINBELL is the dangerous one, because it puts you to sleep. Burn it first.
+catch RAIKOU,ENTEI | Roam Johto from now on
+quest CYNDAQUIL_TOWER
+quest BEASTS
+tip You can try the beasts now, but they run on the first turn. MEAN LOOK or a sleep move keeps them there. Most people wait for ULTRA BALLS.
+
+== Ecruteak City Gym
+- The floor is dark and full of holes. Follow the line on the map, and if you fall, just walk back up.
+map EcruteakCity_Gym EcruteakCity > 4,6
+boss TRAINER_MORTY_1_HNS | Morty | Ecruteak City Gym
+  text GENGAR puts you to sleep, then eats your dreams. Use an AWAKENING or a CHESTO BERRY and hit back: it's frail.
+  text HAUNTER and GENGAR float, so GROUND moves miss them. NORMAL types can't be hit by SHADOW BALL.
+  tip NOCTOWL is the perfect answer. INSOMNIA keeps it awake if yours has it, GHOST moves can't touch it, and its PSYCHIC moves hit HAUNTER and GENGAR for double.
+  use NOCTOWL | Hoothoot at Lv 20 | EXTRASENSORY at Lv 23
+  use KADABRA | Abra at Lv 16 | PSYBEAM at Lv 21
+  use HOUNDOUR | Route 36 at night or the Burned Tower | BITE at Lv 16
+  badge 4 Fog Badge | 31
+  prize ITEM_TM_SHADOW_BALL | The best GHOST move there is
+  prize ITEM_HM_SURF | Works outside battle now. JOHTO just doubled in size.
+  fight MORTY
+  type ghost
+quest LEADER_MORTY
+quest MORTY_WEEKENDS
+quest FESTIVAL_DANCE
+
+== Now you can Surf
+- Stop and look back before you go on to OLIVINE. SURF opens ponds, coves and caves on almost every map you've seen.
+- On FRIDAY, LAPRAS is waiting at the bottom of UNION CAVE. It's one of the best POKéMON in the game, and it learns ICE BEAM.
+have Surf
+map UnionCave_B1F 
+map UnionCave_B2F UnionCave_B1F > 15,37
+catch LAPRAS | Union Cave B2F, Fridays
+spot LAPRAS | Fridays only, Lv 20. It learns ICE BEAM at Lv 32, in time for CLAIR and LANCE. Don't miss it.

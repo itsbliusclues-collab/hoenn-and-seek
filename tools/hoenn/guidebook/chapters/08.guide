@@ -1,0 +1,100 @@
+title Radio Tower to Dragon's Den
+places Goldenrod City to Blackthorn City
+region Johto
+cap 45
+badges 1
+hero blackthorn BlackthornCity_hns 24,29 10
+intro TEAM ROCKET takes over the airwaves. After that there's only ice between you and the last BADGE, and a LEADER who hates to lose.
+challenge Look hard at the ICE PATH and the back of DARK CAVE. ROUTE 45 has the rarest DRAGON in the water.
+
+== Goldenrod Underground
+- PROF. ELM calls with bad news: TEAM ROCKET has taken the RADIO TOWER. Fly to GOLDENROD.
+- Fight up to 5F. The director is PETREL in a costume. Beat him for the BASEMENT KEY.
+- Go down into the UNDERGROUND and use the key. SILVER catches up with you by the switches.
+- The shutters: press the switch at the far end first, then the others. Opening one closes another.
+- The real director is in the storage room. He gives you the CARD KEY.
+map GoldenrodCity_RadioTower_5F 11,5 > 12,9
+map GoldenrodCity_UndergroundTunnel 2,3 > 12,10
+map GoldenrodCity_UndergroundSwitches 34,2 > 30,11
+map GoldenrodCity_UndergroundStorage 3,11 > 13,9
+pin 13,8 The director | He has the CARD KEY.
+boss TRAINER_PETREL_2_HNS | Petrel | Radio Tower 5F
+  text The same team as before, grown up. PINECO is FORRETRESS now and still wants to EXPLODE. One FIRE move ends it.
+boss TRAINER_RIVAL_CHIKORITA_4_HNS,TRAINER_RIVAL_CYNDAQUIL_4_HNS,TRAINER_RIVAL_TOTODILE_4_HNS | Rival battle | Goldenrod Underground
+  text He's starting to care, even if he won't say so. PUPITAR takes four times the damage from WATER and GRASS.
+
+== Radio Tower
+- Use the CARD KEY on 3F. Behind the shutter are PROTON, ARIANA and ARCHER, one after another. Heal between them.
+- When ARCHER loses, TEAM ROCKET is finished, for real this time. The director gives you a feather: a TIDAL WING or a CLEAR WING. Which one depends on what you told BAOBA you saw on ROUTE 39.
+- On 3F a trainer gives you TM SUNNY DAY.
+map GoldenrodCity_RadioTower_3F 9,6 > 29,5
+map GoldenrodCity_RadioTower_4F 27,5 > 29,5
+map GoldenrodCity_RadioTower_5F 24,5 > 25,11
+boss TRAINER_PROTON_2_HNS | Proton | Radio Tower 4F
+  text All five are weak to PSYCHIC or GROUND, or both. RHYDON is the exception: hit it with WATER or GRASS.
+boss TRAINER_ARIANA_2_HNS | Ariana | Radio Tower 5F
+  text ELECTRIC takes care of GYARADOS and MURKROW. PSYCHIC beats ARBOK and VILEPLUME, but not her DARK type.
+boss TRAINER_ARCHER_HNS | Archer | Radio Tower 5F
+  text PORYGON-Z hits harder than anything you've met so far. Knock it out with a FIGHTING move and the rest is easy going.
+quest JENNY_UNDERGROUND
+
+== Route 44
+map Route44 Mahoganytown > IcePath_1F
+spot LICKITUNG | It becomes LICKILICKY once it learns ROLLOUT. Slow, sturdy, and it learns nearly every TM you own.
+
+== Ice Path
+- It's a slide puzzle on four floors. The letters and floors on these maps show the short way through.
+- HM WATERFALL is on the first floor. A KIMONO GIRL is frozen in place near the exit: give her a push.
+- B3F: a DELIBIRD and a SWINUB want an ASPEAR BERRY. They give you TM AVALANCHE.
+shot icepath IcePath_1F_hns 47,24 10 | The ICE PATH. One wrong step and you slide.
+map IcePath_1F Route44 > 50,10 ; then 50,18 > BlackthornCity
+pin 41,11 Free HM | WATERFALL.
+pin 49,25 Kimono Girl | Give her a push.
+map IcePath_B1F 9,20 > 10,11 ; then 17,34 > 10,32
+map IcePath_B2F 12,11 > 16,15
+map IcePath_B4F 9,18 > 21,18
+map IcePath_B3F 14,8 > 14,21
+catch SNEASEL | Ice Path B2F, at night
+quest SNEASEL_THIEF
+quest JENNY_ICE_THIEF
+spot SWINUB | ICE and GROUND, the best pair in the game for hurting things. PILOSWINE becomes MAMOSWINE once it knows ANCIENT POWER.
+
+== Blackthorn City
+- SANTOS is here on SATURDAYS with a SPELL TAG.
+- In the house in the south-east, someone trades a MR. MIME for your DODRIO.
+map BlackthornCity IcePath_1F > BlackthornCity_Gym
+pin 27,39 Santos | On SATURDAYS he gives you a SPELL TAG.
+pin 36,42 Trade | A DODRIO for a MR. MIME.
+catch MR_MIME | Trade a DODRIO
+
+== Blackthorn City Gym
+- The GYM is one long bridge over lava. Parts of it move when you step on certain tiles, so keep walking and the way opens.
+map BlackthornCity_Gym BlackthornCity ; crop 8,2,28,58
+boss TRAINER_CLAIR_1_HNS | Clair | Blackthorn City Gym
+  text DRAGONAIR paralyzes you, then the rest come in fresh. GYARADOS takes four times the damage from ELECTRIC moves.
+  text KINGDRA is the real problem. WATER and DRAGON together leave only two weaknesses: DRAGON and FAIRY.
+  tip LAPRAS will REST and wake up right away, because it holds a CHESTO BERRY. Save a FIGHTING or ELECTRIC move for it.
+  use MAGNETON | Magnemite at Lv 30 | ELECTRO BALL, DISCHARGE at Lv 43
+  use LAPRAS | Union Cave on Fridays | ICE BEAM at Lv 32
+  use GRANBULL | Snubbull at Lv 23 | PLAY ROUGH at Lv 43
+  badge 8 Rising Badge | 56
+  fight CLAIR
+  type dragon
+quest LEADER_CLAIR
+
+== Dragon's Den
+- CLAIR won't hand over the BADGE. She sends you to the shrine behind the GYM. Surf there: you need WHIRLPOOL once.
+- The MASTER asks five questions. Answer PAL, STRATEGY, ANYBODY, LOVE and BOTH.
+- You get the RISING BADGE, and CLAIR says sorry with TM DRAGON PULSE on your way out.
+- Go back to the MASTER afterwards. If you got every answer right, he gives you a special DRATINI.
+map DragonsDen_Cavern 31,3 > DragonsDen_Shrine
+catch DRATINI | A gift from the Master
+have Waterfall
+
+== Route 45 and Dark Cave
+- ROUTE 45 is a one-way slope south, back to where you started. Take it once for the catches and the items.
+- The back door of DARK CAVE is at the top, over the water.
+map Route45 BlackthornCity > Route46
+map DarkCave_NorthSide Route45
+quest HONEY_TRAIL
+quest DUNSPARCE_BURROW

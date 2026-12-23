@@ -1,0 +1,76 @@
+title Across the sea
+places Ecruteak City to Cianwood City
+region Johto
+cap 31
+badges 1
+hero cianwood CianwoodCity_hns 20,49 10
+intro Milk for a sick MILTANK, a lighthouse with its light out, and a swim to an island where the GYM LEADER trains under a waterfall.
+challenge SURF turns the whole sea into tall grass. TENTACOOL is most of it, so bring REPELS for the crossing.
+
+== Route 38
+map Route38 Gate_EcruteakCity_Route38 > Route39
+spot MAGNEMITE | Its STEEL type shrugs off NORMAL moves, and it's the best thing you can have when CLAIR sends out GYARADOS.
+
+== Moomoo Farm
+- A MILTANK in the barn is sick. Feed it five ORAN BERRIES, one at a time.
+- Then talk to the farmer's wife for TM SNATCH, and buy MOOMOO MILK. It heals more than a SUPER POTION and costs less.
+map Route39 Route38 > OlivineCity ; also Route38 > Route39_Barn
+
+== Olivine City
+- SILVER bumps into you outside the GYM. No battle this time.
+- In the café by the harbor, a sailor gives you HM STRENGTH.
+- The fishing guru in the house to the north-east of the café has the GOOD ROD.
+- The GYM is empty. JASMINE is at the top of the LIGHTHOUSE.
+shot olivine OlivineCity_hns 22,45 10 | OLIVINE CITY, the port of JOHTO.
+map OlivineCity Route39 > OlivineCity_Cafe ; also OlivineCity_Cafe > OlivineCity_Lighthouse ; also OlivineCity_Cafe > Route40
+pin 19,37 Good Rod | From the fishing guru.
+pin 27,25 Trade | A KRABBY for a VOLTORB.
+have Good Rod
+have Strength
+catch VOLTORB | Trade a KRABBY
+quest JENNY_MEDICINE
+
+== Olivine Lighthouse
+- Climb to the top. Follow the letters: every flight of stairs has the same letter at both ends.
+- AMPHY, the AMPHAROS that lights the sea, is ill. JASMINE asks you to fetch medicine from CIANWOOD CITY.
+map OlivineCity_Lighthouse OlivineCity > 156,10 ; rooms 1F, 2F, 3F, 4F, 5F, 6F, 7F
+note The trainers up here are around level 25. It's the best training before CHUCK.
+
+== Route 40 and Route 41
+- Surf south, then west. You don't need the four whirlpools yet: what's behind them waits for WHIRLPOOL.
+- MONICA is on the beach on MONDAYS, with a SHARP BEAK.
+map Route40 OlivineCity > 13,60
+pin 19,13 Monica | On MONDAYS she gives you a SHARP BEAK.
+map Route41 Route40 > CianwoodCity
+
+== Cianwood City
+- SUICUNE is waiting on the shore. It runs, and EUSINE wants a battle about it.
+- The pharmacy gives you the SECRET POTION for AMPHY.
+- KIRK, in the house by the POKéMON CENTER, has a SHUCKLE he's scared to lose. Take it for him.
+- A fisherman in the POKéMON CENTER gives you a TENTACOOL.
+- Break the rocks by the shore: SHUCKLE and KRABBY hide under them.
+map CianwoodCity Route41 > CianwoodShop ; also CianwoodShop > CianwoodGym
+pin 24,46 Kirk's house | A SHUCKLE to look after.
+pin 18,47 Chuck's wife | HM FLY, once you've beaten him.
+catch SHUCKLE | A gift from KIRK
+boss TRAINER_EUSINE_HNS | Eusine | Cianwood City
+  text He chases SUICUNE, and he's upset that SUICUNE likes you. HYPNO and POLITOED both put you to sleep, so keep an AWAKENING ready.
+quest VISITOR_MAYLENE
+
+== Cianwood City Gym
+- Push the middle boulder straight up, then walk around the others.
+map CianwoodGym CianwoodCity > 10,8
+boss TRAINER_CHUCK_1_HNS | Chuck | Cianwood City Gym
+  text He stands under a waterfall to get stronger. His POLIWRATH puts you to sleep, takes aim, and lands a DYNAMIC PUNCH that never misses.
+  text Three of the four are FIGHTING types. FLYING, PSYCHIC and FAIRY moves all work. SUDOWOODO is ROCK, so swap out your birds when it comes.
+  tip POLIWRATH needs two turns to set up. Hit it hard on both and you'll never see the punch.
+  use KADABRA | Abra, Route 34 | PSYBEAM at Lv 21
+  use PIDGEOTTO | Pidgey at Lv 18 | WING ATTACK at Lv 23
+  use NOCTOWL | Hoothoot at Lv 20 | EXTRASENSORY at Lv 23
+  badge 5 Storm Badge | 36
+  prize ITEM_TM_FOCUS_PUNCH | Huge power, if nobody hits you first
+  prize ITEM_HM_FLY | From his wife outside. Every town you've seen is now one step away.
+  fight CHUCK
+  type fighting
+have Fly
+quest LEADER_CHUCK

@@ -72,12 +72,22 @@ def trainer(name):
     return im.crop(im.getbbox())
 
 
+@functools.lru_cache(None)
+def item_token(token):
+    """Some items have two names in the source (ITEM_X_DEFEND is ITEM_X_DEFENSE)."""
+    m = re.search(r"\b%s\s*(?:=\s*)?(ITEM_\w+)" % token, text("include/constants/items.h"))
+    return m.group(1) if m else token
+
+
 def item(token):
     """ITEM_POTION's bag icon. TMs and HMs share one picture each."""
     if token.startswith(("ITEM_TM_", "ITEM_HM_")):
         im = paletted("graphics/items/icons/%s.png" % token[5:7].lower())
         return im.crop(im.getbbox())
+    token = item_token(token)
     m = re.search(r"\[%s\]\s*=\s*\{(.*?)\n    \}," % token, text("src/data/items.h"), re.S)
+    if not m:
+        raise ValueError("no item called " + token)
     pic, pal = (re.search(r"\.%s\s*=\s*(\w+)" % k, m.group(1)).group(1) for k in ("iconPic", "iconPalette"))
     src = "".join(text("src/data/graphics", f) for f in os.listdir(P("src/data/graphics")) if "item" in f)
     path = lambda sym: re.search(r"%s\[\]\s*=\s*INCBIN_\w+\(\"([^\"]+)\"" % sym, src).group(1)
