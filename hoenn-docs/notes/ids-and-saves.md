@@ -112,6 +112,10 @@ New games start at the current version. If upstream HnS ever ships its own versi
   - **Shrinking a save array that a trainer ID is computed from moves those IDs**: check `constants/trainers.h` after any such cut.
 - **Battle partners** are `PARTNER_*` (`include/constants/battle_partner.h`, `PARTNER_COUNT` 13): the EEVEE brother 7, ROBIN 8/9, BRENDAN 10 and MAY 11 in KANTO, GREEN 12.
 
+## Trainer pictures
+
+`enum TrainerPicID` (`include/constants/trainers.h`) is packed: one byte while its last value is under 256, two after that. The front pictures come first, then the player's back pictures, so a new front picture moves every back one. Nothing saves these IDs. `battle_transition.c` keeps the front ones in a `u8`, so **front pictures must stay under 256**: with the SINNOH visitors (Dec 22) `TRAINER_PIC_FRONT_COUNT` is 235 (249 with the back ones).
+
 ## Key-item pocket (2.1-04)
 
 `tools/hoenn/key_item_audit.py` (its header explains the scan) lists every key item a player can get and the ones the story always takes back; at most **57** could be held at once against a 60-slot pocket, so the pocket now has **80** (`HOENN_KEY_ITEMS_COUNT` in `include/hoenn_bag.h`). SaveBlock1's 60 slots stay where they are; the 20 more are `gSaveBlock3Ptr->hoennKeyItemsExtra` (SB3 +0x494, one u32 per slot because `struct ItemSlot` is defined after SaveBlock3; `HOENN_KEY_ITEMS_SB3` in `pt.py`).

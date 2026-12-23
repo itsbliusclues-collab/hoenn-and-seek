@@ -131,6 +131,8 @@ Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprit
 - OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
 - Armored MEWTWO's battle sprites: [othienka](https://www.deviantart.com/othienka) (fitted to 64x64 and 15 colours for Hoenn & Seek); its overworld sprite is othienka's too (cleaned of JPEG noise for Hoenn & Seek)
 - ATHLETE BROCK's, HYPE BEAST BRIDGETTE's and SKYDIVER AIDAN's trainer sprites: Pixels by Ejay (@ejayfernandez), commissioned for Hoenn & Seek (`tools/hoenn/import_friend_pics.py` converts them; the overworld sprites are drawn from them by `tools/hoenn/draw_friend_overworlds.py`)
+- PAUL's trainer sprite: EPaulM (DeviantArt), found by Aidan (fitted to 64x64 and 15 colours; EPaulM's page allows use with credit, checked by Aidan, Dec 22)
+- The other SINNOH visitors' trainer sprites: Pokémon Diamond, Pearl and Platinum's own (GAME FREAK), from [Bulbagarden Archives](https://archives.bulbagarden.net/wiki/Category:Generation_IV_Trainer_sprites), fitted to 64x64; ZOEY is drawn over their RANGER. `tools/hoenn/install_sinnoh_pics.py` converts them all.
 
 ### Hoenn & Seek Battle Background Credits:
 Free to use with credit. `tools/hoenn/gen_hoenn_battle_art.py` converts them; the files as received are in `graphics/hoenn/battle_bg_src/`.
