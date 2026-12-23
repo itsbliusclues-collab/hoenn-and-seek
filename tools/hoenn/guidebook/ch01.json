@@ -68,7 +68,7 @@
             {"kind": "place", "x": 47, "y": 7, "name": "Pokémon Center"},
             {"kind": "place", "x": 41, "y": 7, "name": "Poké Mart", "note": "POKé BALLS come in stock once ELM has the Egg."},
             {"kind": "hidden", "x": 26, "y": 12, "item": "ITEM_NUGGET", "name": "Nugget"},
-            {"kind": "person", "x": 57, "y": 7, "name": "The guide gent", "note": "The old man in the gold jacket."}
+            {"kind": "person", "x": 57, "y": 6, "name": "The guide gent", "note": "The old man in the gold jacket."}
           ]
         }
       ]
