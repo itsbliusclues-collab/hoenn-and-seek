@@ -228,7 +228,8 @@ NINJAS = {
 # 5 and e are the hair, 8 the eyes (the gi's dark color), c d the scarf's colors.
 # Eyes as on the game's own girls (LASS, POKeMON BREEDER, TWINS): two rows tall, white on
 # the outside, black over the eye's color on the inside, no lashes; a brow in a skin
-# shade, and a mouth of one pixel. A black bar over the eyes looks like another game's.
+# shade right on top of them, and a small flat mouth. A black bar over the eyes looks like
+# another game's; a gap under the brows, or a mouth of one pixel, looks surprised.
 AYA_HEAD = [            # a high ponytail, tied with a piece of her scarf's cloth
     (12, 43, "ffff"),
     (13, 40, "ff5555ff"),
@@ -244,12 +245,12 @@ AYA_HEAD = [            # a high ponytail, tied with a piece of her scarf's clot
     (23, 25, "f55e5551555e5eef"), (23, 50, "f"),
     (24, 25, "f5e151115515eef"),
     (25, 25, "f5e111111515eef"),
-    (26, 25, "f51331113325eff"),
-    (27, 26, "51111111125ef"),
+    (26, 25, "f51111111125eff"),
+    (27,26,"51331113325ef"),
     (28, 26, "519f111f925ef"),
     (29,26,"f1981118925ef"),
     (30, 27, "f111111225ef"),
-    (31, 28, "211d11225ef"),
+    (31, 28, "21dd11225ef"),
     (32, 28, "32112225e"),
 ]
 SHIZUKA_HEAD = [        # a chin-length bob with a blossom in it
@@ -261,12 +262,12 @@ SHIZUKA_HEAD = [        # a chin-length bob with a blossom in it
     (23, 24, "f55e55555e555ceef"),
     (24, 24, "f5ee5ee5ee55ee5ef"),
     (25, 24, "f5e1511e111155eef"),
-    (26, 24, "f5e1331113325e5ef"),
-    (27, 24, "f5e1111111125e5ef"),
+    (26, 24, "f5e1111111125e5ef"),
+    (27, 24, "f5e1331113325e5ef"),
     (28, 24, "f5e19f111f9255eef"),
     (29, 24, "f5e19811189255eef"),
     (30, 24, "f5e11111112255eef"),
-    (31, 24, "f5e2111d112255eef"),
+    (31, 24, "f5e211dd112255eef"),
     (32, 24, "fee.3211222255eef"),
     (33, 24, ".ff.........e5eef"),
     (34, 36, "ffff"),
