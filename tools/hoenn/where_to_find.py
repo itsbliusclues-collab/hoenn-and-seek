@@ -53,7 +53,7 @@ FORM_WORDS = {'ALOLA': 'Alola', 'GALAR': 'Galar', 'HISUI': 'Hisui', 'PALDEA': 'P
 
 def nice(sp, base_name=None):
     """SPECIES_MEOWTH_GALAR -> 'Meowth (Galar)'."""
-    name = SPECIES_NAMES.get(sp) or sp.replace('SPECIES_', '').replace('_', ' ').title()
+    name = SPECIES_NAMES.get(sp) or re.sub('_NORMAL$', '', sp.replace('SPECIES_', '')).replace('_', ' ').title()
     name = name.title() if name.isupper() else name
     tail = sp.replace('SPECIES_', '')
     if base_name and tail != base_name and tail.startswith(base_name + '_'):
@@ -332,6 +332,7 @@ def script_rows(files, idx, minfo):
             code = line.split('@')[0].strip()
             if not code:
                 continue
+            code = LD.plain_battle(code)
             found = []   # (species, method, level)
             m = re.match(r'(givemon|giveegg|seteventmon|setwildbattle)\s+(SPECIES_[A-Z0-9_]+)\s*(?:,\s*([^,\s]+))?(.*)', code)
             if m:
@@ -376,7 +377,7 @@ def script_rows(files, idx, minfo):
             maps_hit = idx.maps_for(label) if label else []
             mm = re.match(r'data/maps/([^/]+)/scripts\.inc$', rel)
             if not maps_hit and (mm or os.path.basename(rel).startswith('gift_')):
-                continue   # unreachable: an unused map label, or a Mystery Gift script   # a map script nothing reaches (test labels like Route25_BillsHouse_Test)
+                continue   # unreachable: an unused map label, or a Mystery Gift script; a map script nothing reaches (test labels like Route25_BillsHouse_Test)
             if label in DROP_LABELS:
                 continue
             if no_catch(lines, i):
@@ -665,7 +666,7 @@ def main():
         forms = sorted(by_dex.get(n, []), key=lambda s: (s.count('_'), s))
         if not forms:
             continue
-        base = forms[0]
+        base = next((f for f in forms if f.endswith('_NORMAL')), forms[0])  # ARCEUS_NORMAL, not ARCEUS_BUG
         base_name = base.replace('SPECIES_', '')
         if n not in in_scope:
             out.append(dict(dex=n, name=nice(base), species=base, region='—', location='Not in HS2',

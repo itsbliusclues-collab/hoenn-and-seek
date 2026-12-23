@@ -450,13 +450,16 @@ def map_id(name):
 
 def talk_to(e, state_in, map_name, match, state_out, presses=12, shots=None, group_num=None):
     """Warp next to the first object whose script contains `match` and talk to it.
-    Tries each free side (wandering NPCs move). Returns texts."""
+    Tries each free side, then all of them again a little later each time: the emulator is
+    deterministic, so a wandering NPC who has stepped away once always has. Returns texts."""
     obj = next(o for o in objects(map_name) if match in str(o[4]))
     g, n = group_num or map_of(map_name)
-    for px, py, key in spots_next_to(map_name, obj[2], obj[3]):
-        s = e.go(state_in, g, n, px, py, "_talk_w.ss")
-        t = e.talk(s, state_out, face=key, presses=presses, shots=shots)
-        if t: return t
+    for later in (0, 45, 140, 310):
+        for px, py, key in spots_next_to(map_name, obj[2], obj[3]):
+            s = e.go(state_in, g, n, px, py, "_talk_w.ss")
+            if later: e.run([f"loadstate {s}", f"wait {later}", f"savestate {s}"])
+            t = e.talk(s, state_out, face=key, presses=presses, shots=shots)
+            if t: return t
     return []
 
 def map_of(map_name):
