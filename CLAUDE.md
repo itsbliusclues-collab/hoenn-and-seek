@@ -1,4 +1,6 @@
-# Hoenn & Seek: notes for every Claude session
+# HS2 (Hoenn & Seek): notes for every Claude session
+
+**The game is called HS2** since Dec 23 (Brock): "HS squared", for Heart & Soul + Hoenn & Seek. Players see HS2 (patches, credits, release notes, the guides) and the title screen spells both names out. Hoenn & Seek is still the name of what we add, so the repo, `hoenn-*` files and code comments keep it.
 
 A fork of Pokémon Heart & Soul (HnS) 2.0.6, which is built on pokeemerald-expansion 1.15.2. It adds Hoenn as an open region after Emerald's story, new events all over Johto and Kanto, and PANGEA for the endgame. It's Bryan's hobby project. Bryan, Aidan and Brock each work on it with their own Claude accounts, and **those accounts share only this repo**: a decision that stays in a chat is lost to everyone else.
 
@@ -81,12 +83,12 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 - **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 2 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
 - **Patches:** `tools/hoenn/build_patch.sh [--debug] baserom/emerald.gba` → `dist/`.
 
-What's left after the last recolors, Dec 23 (the linker prints the first two at the end of a build):
+What's left after THE END?, Dec 23 (the linker prints the first two at the end of a build):
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,456,884 B release, 26,567,780 B debug | 6,931 KB, 6,823 KB |
-| **EWRAM** | 256,380 B (97.80%) | **5,764 B** |
+| ROM | 26,457,940 B release, 26,568,660 B debug | 6,930 KB, 6,822 KB |
+| **EWRAM** | 256,388 B (97.80%) | **5,756 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 

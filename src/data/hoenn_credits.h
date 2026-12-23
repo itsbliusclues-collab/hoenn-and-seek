@@ -2,122 +2,123 @@
 // Hoenn & Seek 2.2-30: the credits pages before HnS's own (src/credits_hns.c).
 #define HOENN_CREDITS_PAGE_COUNT 25
 
-static const u8 sHoennCreditsText_0[] = _("POKéMON HOENN & SEEK");
-static const u8 sHoennCreditsText_1[] = _("");
-static const u8 sHoennCreditsText_2[] = _("HOENN, open after EMERALD,");
-static const u8 sHoennCreditsText_3[] = _("in a POKéMON HEART & SOUL world");
-static const u8 sHoennCreditsText_4[] = _("Created by");
-static const u8 sHoennCreditsText_5[] = _("BRYAN");
-static const u8 sHoennCreditsText_6[] = _("Built with");
-static const u8 sHoennCreditsText_7[] = _("CLAUDE");
-static const u8 sHoennCreditsText_8[] = _("Playtested by");
-static const u8 sHoennCreditsText_9[] = _("HOENN");
-static const u8 sHoennCreditsText_10[] = _("POKéMON EMERALD");
-static const u8 sHoennCreditsText_11[] = _("GAME FREAK");
-static const u8 sHoennCreditsText_12[] = _("pokeemerald - pret");
-static const u8 sHoennCreditsText_13[] = _("Built on");
-static const u8 sHoennCreditsText_14[] = _("POKéMON HEART & SOUL");
-static const u8 sHoennCreditsText_15[] = _("LIL DILL and the HnS team");
-static const u8 sHoennCreditsText_16[] = _("pokeemerald-expansion");
-static const u8 sHoennCreditsText_17[] = _("ROM HACKING HIDEOUT");
-static const u8 sHoennCreditsText_18[] = _("Mega overworld sprites");
-static const u8 sHoennCreditsText_19[] = _("princess-phoenix");
-static const u8 sHoennCreditsText_20[] = _("larryturbo");
-static const u8 sHoennCreditsText_21[] = _("kidkatt");
-static const u8 sHoennCreditsText_22[] = _("OFFICER JENNY's sprites");
-static const u8 sHoennCreditsText_23[] = _("ginzhio");
-static const u8 sHoennCreditsText_24[] = _("Teraneck, from kalarie");
-static const u8 sHoennCreditsText_25[] = _("KESSLER's sprites");
-static const u8 sHoennCreditsText_26[] = _("OgJazz");
-static const u8 sHoennCreditsText_27[] = _("The friends' sprites");
-static const u8 sHoennCreditsText_28[] = _("Pixels by Ejay");
-static const u8 sHoennCreditsText_29[] = _("ejayfernandez");
-static const u8 sHoennCreditsText_30[] = _("ROBIN's sprites");
-static const u8 sHoennCreditsText_31[] = _("RichardPT");
-static const u8 sHoennCreditsText_32[] = _("Remer");
-static const u8 sHoennCreditsText_33[] = _("Trainer sprites");
-static const u8 sHoennCreditsText_34[] = _("Mashirosakura");
-static const u8 sHoennCreditsText_35[] = _("Young-Dante");
-static const u8 sHoennCreditsText_36[] = _("SINNOH sprites");
-static const u8 sHoennCreditsText_37[] = _("spaceemotion");
-static const u8 sHoennCreditsText_38[] = _("EPaulM");
-static const u8 sHoennCreditsText_39[] = _("Battle backgrounds");
-static const u8 sHoennCreditsText_40[] = _("Arnie");
-static const u8 sHoennCreditsText_41[] = _("all the CFRU folks");
-static const u8 sHoennCreditsText_42[] = _("RavePossum and Ruki");
-static const u8 sHoennCreditsText_43[] = _("LIBERTYTWINS' sprites pack");
-static const u8 sHoennCreditsText_44[] = _("Resources");
-static const u8 sHoennCreditsText_45[] = _("Sugimori Palettes and Sprites");
-static const u8 sHoennCreditsText_46[] = _("DS Style Gen VI Sprites");
-static const u8 sHoennCreditsText_47[] = _("Gen VII and Beyond Sprites");
-static const u8 sHoennCreditsText_48[] = _("Icons from POKéMON GAIA");
-static const u8 sHoennCreditsText_49[] = _("Data Files");
-static const u8 sHoennCreditsText_50[] = _("Complete FireRed Upgrade");
-static const u8 sHoennCreditsText_51[] = _("Expansion contributors");
-static const u8 sHoennCreditsText_52[] = _("AgustinGDLV    Alex");
-static const u8 sHoennCreditsText_53[] = _("Bassoonian    DizzyEggg");
-static const u8 sHoennCreditsText_54[] = _("ghoulslash    hedara90");
-static const u8 sHoennCreditsText_55[] = _("Martin Griffin    Pawkkie");
-static const u8 sHoennCreditsText_56[] = _("Philipp AUER    tertu");
-static const u8 sHoennCreditsText_57[] = _("psf    wiz1989");
-static const u8 sHoennCreditsText_58[] = _("PCG    kittenchilly");
-static const u8 sHoennCreditsText_59[] = _("ExpoSeed    Linathan");
-static const u8 sHoennCreditsText_60[] = _("Eduardo Quezada    khbsd");
-static const u8 sHoennCreditsText_61[] = _("Cafe    agsmgmaster64");
-static const u8 sHoennCreditsText_62[] = _("Ruby    mudskipper13");
-static const u8 sHoennCreditsText_63[] = _("surskitty    grintoul");
-static const u8 sHoennCreditsText_64[] = _("bassforte123    iriv24");
-static const u8 sHoennCreditsText_65[] = _("Bivurnum    Emilia Daelman");
-static const u8 sHoennCreditsText_66[] = _("RavePossum    Zatsu");
-static const u8 sHoennCreditsText_67[] = _("poetahto    lordraindance2");
-static const u8 sHoennCreditsText_68[] = _("Pablo Pena    tustin2121");
-static const u8 sHoennCreditsText_69[] = _("Phantonomy    Enrico Drago");
-static const u8 sHoennCreditsText_70[] = _("Pyredrid    mv");
-static const u8 sHoennCreditsText_71[] = _("Avara    Doesnty");
-static const u8 sHoennCreditsText_72[] = _("FosterProgramming    Squeetz");
-static const u8 sHoennCreditsText_73[] = _("ghostyboyy97    Marky");
-static const u8 sHoennCreditsText_74[] = _("MandL27    cawtds");
-static const u8 sHoennCreditsText_75[] = _("Frank DeBlasio    leo60228");
-static const u8 sHoennCreditsText_76[] = _("shachar700    Eva");
-static const u8 sHoennCreditsText_77[] = _("amiosi    mrdollsteak");
-static const u8 sHoennCreditsText_78[] = _("TheXaman    ZnogyroP");
-static const u8 sHoennCreditsText_79[] = _("luckytyphlosion    Josh");
-static const u8 sHoennCreditsText_80[] = _("Gamer2020    SonikkuA-DatH");
-static const u8 sHoennCreditsText_81[] = _("Jaizu    Kildemal");
-static const u8 sHoennCreditsText_82[] = _("Skeli    Josh Hufford");
-static const u8 sHoennCreditsText_83[] = _("Kasenn    SabataLunar");
-static const u8 sHoennCreditsText_84[] = _("PacFire    ChrispyChris27");
-static const u8 sHoennCreditsText_85[] = _("LogicalLlama    KnightGallade");
-static const u8 sHoennCreditsText_86[] = _("luuma    Emma");
-static const u8 sHoennCreditsText_87[] = _("gammel2013    blusunrize");
-static const u8 sHoennCreditsText_88[] = _("Thank you for playing!");
+static const u8 sHoennCreditsText_0[] = _("POKéMON HS2");
+static const u8 sHoennCreditsText_1[] = _("HEART & SOUL + HOENN & SEEK");
+static const u8 sHoennCreditsText_2[] = _("");
+static const u8 sHoennCreditsText_3[] = _("HOENN, open after EMERALD,");
+static const u8 sHoennCreditsText_4[] = _("in a POKéMON HEART & SOUL world");
+static const u8 sHoennCreditsText_5[] = _("Created by");
+static const u8 sHoennCreditsText_6[] = _("BRYAN");
+static const u8 sHoennCreditsText_7[] = _("Built with");
+static const u8 sHoennCreditsText_8[] = _("CLAUDE");
+static const u8 sHoennCreditsText_9[] = _("Playtested by");
+static const u8 sHoennCreditsText_10[] = _("HOENN");
+static const u8 sHoennCreditsText_11[] = _("POKéMON EMERALD");
+static const u8 sHoennCreditsText_12[] = _("GAME FREAK");
+static const u8 sHoennCreditsText_13[] = _("pokeemerald - pret");
+static const u8 sHoennCreditsText_14[] = _("Built on");
+static const u8 sHoennCreditsText_15[] = _("POKéMON HEART & SOUL");
+static const u8 sHoennCreditsText_16[] = _("LIL DILL and the HnS team");
+static const u8 sHoennCreditsText_17[] = _("pokeemerald-expansion");
+static const u8 sHoennCreditsText_18[] = _("ROM HACKING HIDEOUT");
+static const u8 sHoennCreditsText_19[] = _("Mega overworld sprites");
+static const u8 sHoennCreditsText_20[] = _("princess-phoenix");
+static const u8 sHoennCreditsText_21[] = _("larryturbo");
+static const u8 sHoennCreditsText_22[] = _("kidkatt");
+static const u8 sHoennCreditsText_23[] = _("OFFICER JENNY's sprites");
+static const u8 sHoennCreditsText_24[] = _("ginzhio");
+static const u8 sHoennCreditsText_25[] = _("Teraneck, from kalarie");
+static const u8 sHoennCreditsText_26[] = _("KESSLER's sprites");
+static const u8 sHoennCreditsText_27[] = _("OgJazz");
+static const u8 sHoennCreditsText_28[] = _("The friends' sprites");
+static const u8 sHoennCreditsText_29[] = _("Pixels by Ejay");
+static const u8 sHoennCreditsText_30[] = _("ejayfernandez");
+static const u8 sHoennCreditsText_31[] = _("ROBIN's sprites");
+static const u8 sHoennCreditsText_32[] = _("RichardPT");
+static const u8 sHoennCreditsText_33[] = _("Remer");
+static const u8 sHoennCreditsText_34[] = _("Trainer sprites");
+static const u8 sHoennCreditsText_35[] = _("Mashirosakura");
+static const u8 sHoennCreditsText_36[] = _("Young-Dante");
+static const u8 sHoennCreditsText_37[] = _("SINNOH sprites");
+static const u8 sHoennCreditsText_38[] = _("spaceemotion");
+static const u8 sHoennCreditsText_39[] = _("EPaulM");
+static const u8 sHoennCreditsText_40[] = _("Battle backgrounds");
+static const u8 sHoennCreditsText_41[] = _("Arnie");
+static const u8 sHoennCreditsText_42[] = _("all the CFRU folks");
+static const u8 sHoennCreditsText_43[] = _("RavePossum and Ruki");
+static const u8 sHoennCreditsText_44[] = _("LIBERTYTWINS' sprites pack");
+static const u8 sHoennCreditsText_45[] = _("Resources");
+static const u8 sHoennCreditsText_46[] = _("Sugimori Palettes and Sprites");
+static const u8 sHoennCreditsText_47[] = _("DS Style Gen VI Sprites");
+static const u8 sHoennCreditsText_48[] = _("Gen VII and Beyond Sprites");
+static const u8 sHoennCreditsText_49[] = _("Icons from POKéMON GAIA");
+static const u8 sHoennCreditsText_50[] = _("Data Files");
+static const u8 sHoennCreditsText_51[] = _("Complete FireRed Upgrade");
+static const u8 sHoennCreditsText_52[] = _("Expansion contributors");
+static const u8 sHoennCreditsText_53[] = _("AgustinGDLV    Alex");
+static const u8 sHoennCreditsText_54[] = _("Bassoonian    DizzyEggg");
+static const u8 sHoennCreditsText_55[] = _("ghoulslash    hedara90");
+static const u8 sHoennCreditsText_56[] = _("Martin Griffin    Pawkkie");
+static const u8 sHoennCreditsText_57[] = _("Philipp AUER    tertu");
+static const u8 sHoennCreditsText_58[] = _("psf    wiz1989");
+static const u8 sHoennCreditsText_59[] = _("PCG    kittenchilly");
+static const u8 sHoennCreditsText_60[] = _("ExpoSeed    Linathan");
+static const u8 sHoennCreditsText_61[] = _("Eduardo Quezada    khbsd");
+static const u8 sHoennCreditsText_62[] = _("Cafe    agsmgmaster64");
+static const u8 sHoennCreditsText_63[] = _("Ruby    mudskipper13");
+static const u8 sHoennCreditsText_64[] = _("surskitty    grintoul");
+static const u8 sHoennCreditsText_65[] = _("bassforte123    iriv24");
+static const u8 sHoennCreditsText_66[] = _("Bivurnum    Emilia Daelman");
+static const u8 sHoennCreditsText_67[] = _("RavePossum    Zatsu");
+static const u8 sHoennCreditsText_68[] = _("poetahto    lordraindance2");
+static const u8 sHoennCreditsText_69[] = _("Pablo Pena    tustin2121");
+static const u8 sHoennCreditsText_70[] = _("Phantonomy    Enrico Drago");
+static const u8 sHoennCreditsText_71[] = _("Pyredrid    mv");
+static const u8 sHoennCreditsText_72[] = _("Avara    Doesnty");
+static const u8 sHoennCreditsText_73[] = _("FosterProgramming    Squeetz");
+static const u8 sHoennCreditsText_74[] = _("ghostyboyy97    Marky");
+static const u8 sHoennCreditsText_75[] = _("MandL27    cawtds");
+static const u8 sHoennCreditsText_76[] = _("Frank DeBlasio    leo60228");
+static const u8 sHoennCreditsText_77[] = _("shachar700    Eva");
+static const u8 sHoennCreditsText_78[] = _("amiosi    mrdollsteak");
+static const u8 sHoennCreditsText_79[] = _("TheXaman    ZnogyroP");
+static const u8 sHoennCreditsText_80[] = _("luckytyphlosion    Josh");
+static const u8 sHoennCreditsText_81[] = _("Gamer2020    SonikkuA-DatH");
+static const u8 sHoennCreditsText_82[] = _("Jaizu    Kildemal");
+static const u8 sHoennCreditsText_83[] = _("Skeli    Josh Hufford");
+static const u8 sHoennCreditsText_84[] = _("Kasenn    SabataLunar");
+static const u8 sHoennCreditsText_85[] = _("PacFire    ChrispyChris27");
+static const u8 sHoennCreditsText_86[] = _("LogicalLlama    KnightGallade");
+static const u8 sHoennCreditsText_87[] = _("luuma    Emma");
+static const u8 sHoennCreditsText_88[] = _("gammel2013    blusunrize");
+static const u8 sHoennCreditsText_89[] = _("Thank you for playing!");
 
 static const u8 *const sHoennCreditsPages[HOENN_CREDITS_PAGE_COUNT][5] = {
-    {sHoennCreditsText_0, sHoennCreditsText_1, sHoennCreditsText_2, sHoennCreditsText_3, sHoennCreditsText_1},
-    {sHoennCreditsText_4, sHoennCreditsText_5, sHoennCreditsText_1, sHoennCreditsText_1, sHoennCreditsText_1},
-    {sHoennCreditsText_6, sHoennCreditsText_7, sHoennCreditsText_1, sHoennCreditsText_8, sHoennCreditsText_5},
-    {sHoennCreditsText_9, sHoennCreditsText_10, sHoennCreditsText_11, sHoennCreditsText_1, sHoennCreditsText_12},
-    {sHoennCreditsText_13, sHoennCreditsText_14, sHoennCreditsText_15, sHoennCreditsText_16, sHoennCreditsText_17},
-    {sHoennCreditsText_18, sHoennCreditsText_19, sHoennCreditsText_20, sHoennCreditsText_21, sHoennCreditsText_1},
-    {sHoennCreditsText_22, sHoennCreditsText_23, sHoennCreditsText_1, sHoennCreditsText_24, sHoennCreditsText_1},
-    {sHoennCreditsText_25, sHoennCreditsText_26, sHoennCreditsText_1, sHoennCreditsText_1, sHoennCreditsText_1},
-    {sHoennCreditsText_27, sHoennCreditsText_28, sHoennCreditsText_29, sHoennCreditsText_1, sHoennCreditsText_1},
-    {sHoennCreditsText_30, sHoennCreditsText_31, sHoennCreditsText_32, sHoennCreditsText_1, sHoennCreditsText_1},
-    {sHoennCreditsText_33, sHoennCreditsText_34, sHoennCreditsText_35, sHoennCreditsText_1, sHoennCreditsText_1},
-    {sHoennCreditsText_36, sHoennCreditsText_37, sHoennCreditsText_38, sHoennCreditsText_1, sHoennCreditsText_1},
-    {sHoennCreditsText_39, sHoennCreditsText_40, sHoennCreditsText_41, sHoennCreditsText_42, sHoennCreditsText_43},
-    {sHoennCreditsText_44, sHoennCreditsText_45, sHoennCreditsText_46, sHoennCreditsText_47, sHoennCreditsText_48},
-    {sHoennCreditsText_44, sHoennCreditsText_49, sHoennCreditsText_50, sHoennCreditsText_12, sHoennCreditsText_1},
-    {sHoennCreditsText_51, sHoennCreditsText_52, sHoennCreditsText_53, sHoennCreditsText_54, sHoennCreditsText_55},
-    {sHoennCreditsText_51, sHoennCreditsText_56, sHoennCreditsText_57, sHoennCreditsText_58, sHoennCreditsText_59},
-    {sHoennCreditsText_51, sHoennCreditsText_60, sHoennCreditsText_61, sHoennCreditsText_62, sHoennCreditsText_63},
-    {sHoennCreditsText_51, sHoennCreditsText_64, sHoennCreditsText_65, sHoennCreditsText_66, sHoennCreditsText_67},
-    {sHoennCreditsText_51, sHoennCreditsText_68, sHoennCreditsText_69, sHoennCreditsText_70, sHoennCreditsText_71},
-    {sHoennCreditsText_51, sHoennCreditsText_72, sHoennCreditsText_73, sHoennCreditsText_74, sHoennCreditsText_75},
-    {sHoennCreditsText_51, sHoennCreditsText_76, sHoennCreditsText_77, sHoennCreditsText_78, sHoennCreditsText_79},
-    {sHoennCreditsText_51, sHoennCreditsText_80, sHoennCreditsText_81, sHoennCreditsText_82, sHoennCreditsText_83},
-    {sHoennCreditsText_51, sHoennCreditsText_84, sHoennCreditsText_85, sHoennCreditsText_86, sHoennCreditsText_87},
-    {sHoennCreditsText_1, sHoennCreditsText_88, sHoennCreditsText_1, sHoennCreditsText_1, sHoennCreditsText_1},
+    {sHoennCreditsText_0, sHoennCreditsText_1, sHoennCreditsText_2, sHoennCreditsText_3, sHoennCreditsText_4},
+    {sHoennCreditsText_5, sHoennCreditsText_6, sHoennCreditsText_2, sHoennCreditsText_2, sHoennCreditsText_2},
+    {sHoennCreditsText_7, sHoennCreditsText_8, sHoennCreditsText_2, sHoennCreditsText_9, sHoennCreditsText_6},
+    {sHoennCreditsText_10, sHoennCreditsText_11, sHoennCreditsText_12, sHoennCreditsText_2, sHoennCreditsText_13},
+    {sHoennCreditsText_14, sHoennCreditsText_15, sHoennCreditsText_16, sHoennCreditsText_17, sHoennCreditsText_18},
+    {sHoennCreditsText_19, sHoennCreditsText_20, sHoennCreditsText_21, sHoennCreditsText_22, sHoennCreditsText_2},
+    {sHoennCreditsText_23, sHoennCreditsText_24, sHoennCreditsText_2, sHoennCreditsText_25, sHoennCreditsText_2},
+    {sHoennCreditsText_26, sHoennCreditsText_27, sHoennCreditsText_2, sHoennCreditsText_2, sHoennCreditsText_2},
+    {sHoennCreditsText_28, sHoennCreditsText_29, sHoennCreditsText_30, sHoennCreditsText_2, sHoennCreditsText_2},
+    {sHoennCreditsText_31, sHoennCreditsText_32, sHoennCreditsText_33, sHoennCreditsText_2, sHoennCreditsText_2},
+    {sHoennCreditsText_34, sHoennCreditsText_35, sHoennCreditsText_36, sHoennCreditsText_2, sHoennCreditsText_2},
+    {sHoennCreditsText_37, sHoennCreditsText_38, sHoennCreditsText_39, sHoennCreditsText_2, sHoennCreditsText_2},
+    {sHoennCreditsText_40, sHoennCreditsText_41, sHoennCreditsText_42, sHoennCreditsText_43, sHoennCreditsText_44},
+    {sHoennCreditsText_45, sHoennCreditsText_46, sHoennCreditsText_47, sHoennCreditsText_48, sHoennCreditsText_49},
+    {sHoennCreditsText_45, sHoennCreditsText_50, sHoennCreditsText_51, sHoennCreditsText_13, sHoennCreditsText_2},
+    {sHoennCreditsText_52, sHoennCreditsText_53, sHoennCreditsText_54, sHoennCreditsText_55, sHoennCreditsText_56},
+    {sHoennCreditsText_52, sHoennCreditsText_57, sHoennCreditsText_58, sHoennCreditsText_59, sHoennCreditsText_60},
+    {sHoennCreditsText_52, sHoennCreditsText_61, sHoennCreditsText_62, sHoennCreditsText_63, sHoennCreditsText_64},
+    {sHoennCreditsText_52, sHoennCreditsText_65, sHoennCreditsText_66, sHoennCreditsText_67, sHoennCreditsText_68},
+    {sHoennCreditsText_52, sHoennCreditsText_69, sHoennCreditsText_70, sHoennCreditsText_71, sHoennCreditsText_72},
+    {sHoennCreditsText_52, sHoennCreditsText_73, sHoennCreditsText_74, sHoennCreditsText_75, sHoennCreditsText_76},
+    {sHoennCreditsText_52, sHoennCreditsText_77, sHoennCreditsText_78, sHoennCreditsText_79, sHoennCreditsText_80},
+    {sHoennCreditsText_52, sHoennCreditsText_81, sHoennCreditsText_82, sHoennCreditsText_83, sHoennCreditsText_84},
+    {sHoennCreditsText_52, sHoennCreditsText_85, sHoennCreditsText_86, sHoennCreditsText_87, sHoennCreditsText_88},
+    {sHoennCreditsText_2, sHoennCreditsText_89, sHoennCreditsText_2, sHoennCreditsText_2, sHoennCreditsText_2},
 };
 
 // bit i: line i is a heading

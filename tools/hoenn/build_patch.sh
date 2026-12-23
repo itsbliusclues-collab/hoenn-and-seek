@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Hoenn & Seek (HnS target, release mode) and make a .ups patch
+# Build HS2 (Hoenn & Seek; HnS target, release mode) and make a .ups patch
 # against an unmodified Pokemon - Emerald Version (U).
 #
 #   tools/hoenn/build_patch.sh [--debug] [path/to/emerald.gba]
@@ -15,7 +15,7 @@ MODE=release
 if [[ "${1:-}" == "--debug" ]]; then MODE=debug; shift; fi
 BASE="${1:-baserom/emerald.gba}"
 EMERALD_SHA1="f3ae088181bf583e55daf962a92bb46f4f1d07b7"
-NAME="hoenn-and-seek"
+NAME="hs2"
 
 if [[ ! -f "$BASE" ]]; then
   echo "error: base ROM not found at '$BASE'." >&2

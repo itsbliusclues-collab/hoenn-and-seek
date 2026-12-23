@@ -668,7 +668,7 @@ def main():
         base = forms[0]
         base_name = base.replace('SPECIES_', '')
         if n not in in_scope:
-            out.append(dict(dex=n, name=nice(base), species=base, region='—', location='Not in Hoenn & Seek',
+            out.append(dict(dex=n, name=nice(base), species=base, region='—', location='Not in HS2',
                             method='Unobtainable', time='', cond='Sinnoh-only line; HnS has no source', level='', pct=None))
             continue
         any_row = False
