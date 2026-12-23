@@ -35,6 +35,8 @@ NationalPark_Normal_EventScript_Youngster2::
 NationalPark_Normal_EventScript_Teacher2::
 	lock
 	faceplayer
+	specialvar VAR_RESULT, IsPokecenterChallengeActivated
+	goto_if_eq VAR_RESULT, TRUE, SSAquaRooms_EventScript_Bed_PokecenterChallenge
 	msgbox NationalPark_Normal_Text_Teacher2, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal

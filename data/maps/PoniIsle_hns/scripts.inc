@@ -338,6 +338,8 @@ Alola_Poni_Bench_Heal_Skip:
 Alola_Poni_Bench_Heal:
 	lock
 	faceplayer
+	specialvar VAR_RESULT, IsPokecenterChallengeActivated
+	goto_if_eq VAR_RESULT, TRUE, SSAquaRooms_EventScript_Bed_PokecenterChallenge
 	msgbox Alola_Poni_Bench_Heal_Text_0, MSGBOX_YESNO
 	compare VAR_RESULT, YES
 	goto_if_eq Alola_Poni_Bench_Heal_2

@@ -9,6 +9,23 @@ Read this before you touch HnS's challenge settings, SPEED UP or anything timed 
 - **A party limit below your current party is refused** (an `#if IS_HNS` check in `ProcessLeftRight`, kept with the switch off): day care, gifts and field-move checks only look at the first `GetMaxPartySize()` slots, so the day care would overwrite a Pokémon.
 - **Testing:** Violet Pokémon Center's PC is (11,1), stand at (11,2) facing up; CHALLENGES is the third item before `FLAG_SYS_GAME_CLEAR`; R changes tab, R on the last tab is SAVE.
 
+## NUZLOCKE areas (Dec 23)
+
+*`src/nuzlocke.c`*
+
+- **One area per map section**, in every region: a route, a town, a cave, each UNDERWATER section and each of PANGEA's twelve biomes. A wild battle or a hatched egg uses it up.
+- HnS's table (`sNuzlockeLUT`) covers the sections up to WHIRL ISLANDS, in `nuzlockeEncounterFlags`. HOENN's and PANGEA's 96 come after it and use event flags, one each in section order (`HOENN_NUZLOCKE_AREAS_1`, 0x2580, 64; `_2`, 0x2900, 32). SaveBlock3 had no room for them, and spare flags are 0 in older saves, so there was no save version to bump.
+- **A new map section** has to go after THE HEART, and stops the build until it gets a flag.
+- Before Dec 23, HOENN read past the table: many routes shared ROUTE 1's area, and others wrote into the settings and flags after the array. A NUZLOCKE begun before then keeps whatever that marked in JOHTO and KANTO, and starts HOENN fresh.
+- A NUZLOCKE and PLAYER EVs: NO end when RED is beaten.
+- **Test:** `nuzlocke_areas_run.py`.
+
+## POKéMON CENTER: NO (Dec 23)
+
+- **It closes every place that heals you whenever you ask:** nurses, home, beds, the healing machine in ELM's lab, ROUTE 26's and ROUTE 111's rest houses, NATIONAL PARK's teacher, ALOLA's benches. The cruise's bed still passes the time, but heals nobody. A new one starts with `specialvar VAR_RESULT, IsPokecenterChallengeActivated` and `goto_if_eq VAR_RESULT, TRUE, SSAquaRooms_EventScript_Bed_PokecenterChallenge`.
+- **One-time heals inside a story scene stay:** MR. POKéMON, LANCE in the ROCKET HIDEOUT, STEVEN at the SINJOH RUINS, JENNY between the gauntlet's fights. So does the heal after a friendly SECRET BASE battle.
+- **Test:** `no_center_run.py` uses each place with the setting on and off.
+
 ## SPEED UP (Dec 13)
 
 *Dec 13, Bryan*

@@ -4,6 +4,8 @@ Route26_House1_hns_MapScripts::
 Route26_House1_EventScript_HealWoman::
 	lock
 	faceplayer
+	specialvar VAR_RESULT, IsPokecenterChallengeActivated
+	goto_if_eq VAR_RESULT, TRUE, SSAquaRooms_EventScript_Bed_PokecenterChallenge
 	msgbox Route26_Text_HealHouseRest, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal

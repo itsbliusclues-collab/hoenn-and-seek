@@ -1807,3 +1807,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 
 ## CYNTHIA after RED (Dec 23)
 - [ ] Beat RED on MT. SILVER, then battle CYNTHIA at SKY PILLAR on a weekend: a real fight at Lv 90, harder than RED but not as hard as the friends?
+
+## Start-of-game settings (Dec 23)
+- [ ] NUZLOCKE in HOENN: catch one Pokémon on ROUTE 101 and one on ROUTE 102. Each route allows one, and JOHTO's and KANTO's routes aren't used up by it.
+- [ ] POKéMON CENTER: NO: the cruise's bed on the way to HOENN says no to healing, and the ship still arrives.
+- [ ] The new descriptions of NUZLOCKE, EXP. MULTIPLIER, NATURE MINTS, PLAYER EVs and TRAINER IVs fit their box.

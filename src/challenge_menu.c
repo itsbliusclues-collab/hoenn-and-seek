@@ -397,7 +397,7 @@ static const u8 *const sDesc_InfiniteTMs[] = {
     COMPOUND_STRING("TMs are reusable."),
 };
 static const u8 *const sDesc_Mints[] = {
-    COMPOUND_STRING("Mints are not available ingame until\nfinishing the game."),
+    COMPOUND_STRING("The FLOWER SHOP never sells mints."),
     COMPOUND_STRING("Mints can be bought at the\nFLOWER SHOP after the 3rd badge."),
 };
 static const u8 *const sDesc_SurvivePoison[] = {
@@ -891,8 +891,8 @@ static const struct ChallengeMenuItem sTabItems_Randomizer[] = {
 
 static const u8 *const sDesc_Nuzlocke[] = {
     COMPOUND_STRING("Nuzlocke mode is disabled."),
-    COMPOUND_STRING("Fainted {PKMN} can't be used anymore!\nNo more rules are enforced."),
-    COMPOUND_STRING("One catch per route! Fainted {PKMN}\ncan't be used anymore."),
+    COMPOUND_STRING("Fainted {PKMN} are lost, no other\nrules. Ends when you beat RED."),
+    COMPOUND_STRING("One catch per area! Fainted {PKMN}\nare lost. Ends when you beat RED."),
     COMPOUND_STRING("Same rules as NORMAL but also\ndeletes SAVE on battle loss!"),
 };
 static const u8 *const sDesc_SpeciesClause[] = {
@@ -979,10 +979,10 @@ static const u8 *const sDesc_LevelCap[] = {
     COMPOUND_STRING("Maximum level is based on the next\ngym's lowest {PKMN} level."),
 };
 static const u8 *const sDesc_ExpMult[] = {
-    COMPOUND_STRING("{PKMN} gain normal EXP. Points.\nStacks with HARD MODE EXP."),
-    COMPOUND_STRING("{PKMN} gain 50 percent more EXP.\nPoints! Stacks with HARD MODE EXP."),
-    COMPOUND_STRING("{PKMN} gain double EXP. Points!\nStacks with HARD MODE EXP."),
-    COMPOUND_STRING("{PKMN} gain ZERO EXP. Points!!!\nApplies to HARD MODE EXP. as well."),
+    COMPOUND_STRING("{PKMN} gain normal EXP. Points."),
+    COMPOUND_STRING("{PKMN} gain 50 percent more EXP.\nPoints!"),
+    COMPOUND_STRING("{PKMN} gain double EXP. Points!"),
+    COMPOUND_STRING("{PKMN} gain ZERO EXP. Points!!!"),
 };
 static const u8 *const sDesc_ItemPlayer[] = {
     COMPOUND_STRING("The player can use battle items."),
@@ -994,11 +994,11 @@ static const u8 *const sDesc_ItemTrainer[] = {
 };
 static const u8 *const sDesc_NoEVs[] = {
     COMPOUND_STRING("The player's {PKMN} gain effort\nvalues as expected."),
-    COMPOUND_STRING("The player's {PKMN} do NOT gain any\neffort values!"),
+    COMPOUND_STRING("The player's {PKMN} do NOT gain any\neffort values until you beat RED!"),
 };
 static const u8 *const sDesc_ScalingIVs[] = {
     COMPOUND_STRING("The {PKMN} of enemy Trainer have\nthe expected IVs."),
-    COMPOUND_STRING("The IVs of Trainer {PKMN} increase\nwith gym badges!"),
+    COMPOUND_STRING("The IVs of Trainer {PKMN} go from low\nto perfect with your gym badges."),
     COMPOUND_STRING("All Trainer {PKMN} have perfect IVs!"),
 };
 static const u8 *const sDesc_ScalingEVs[] = {

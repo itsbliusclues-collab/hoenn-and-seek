@@ -7,6 +7,8 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "constants/flags.h"
+#include "constants/hoenn_events_2_2.h"
+#include "constants/hoenn_events_2_3.h"
 #include "constants/items.h"
 #include "constants/party_menu.h"
 #include "constants/region_map_sections.h"
@@ -24,6 +26,7 @@ EWRAM_DATA u8 OneTypeChallengeCaptureBlocked = FALSE;
 // Only locations with wild encounters should be listed.
 // Egg hatching counts as an encounter in the hatching zone.
 // Special/gift Pokemon do NOT consume the zone's encounter.
+// HnS: Hoenn's and Pangea's places aren't in this table, see GetNuzlockeAreaByte.
 static const u8 sNuzlockeLUT[] =
 {
 #if IS_HNS
@@ -149,7 +152,19 @@ static const u8 sNuzlockeLUT[] =
     [MAPSEC_ROUTE_50] = 0x6D,
     [MAPSEC_NEW_SINJOH] = 0x6E,
     [MAPSEC_SINJOH_RUINS] = 0x6F,
-    // Max bit index: 0x6F (112 bits). nuzlockeEncounterFlags[16] supports up to 0x7F (128 bits).
+    // Hoenn & Seek: places that had no entry, so they shared Route 1's bit
+    [MAPSEC_ABANDONED_SHIP]      = 0x70,
+    [MAPSEC_BIRTH_ISLAND]        = 0x71,
+    [MAPSEC_LILYCOVE_CITY]       = 0x72,
+    [MAPSEC_SOUTHERN_ISLAND]     = 0x73,
+    [MAPSEC_TRAINER_HILL]        = 0x74,
+    [MAPSEC_VICTORY_ROAD]        = 0x75,
+    [MAPSEC_INDIGO_PLATEAU]      = 0x76,
+    [MAPSEC_POWER_PLANT]         = 0x77,
+    [MAPSEC_EMBEDDED_TOWER]      = 0x78,
+    [MAPSEC_OLIVINE_LIGHTHOUSE]  = 0x79,
+    [MAPSEC_SS_AQUA]             = 0x7A,
+    // Max bit index: 0x7A (123 bits). nuzlockeEncounterFlags[16] supports up to 0x7F (128 bits).
     // If you exceed 0x7F, grow nuzlockeEncounterFlags in include/global.h.
 
 #else
@@ -313,32 +328,73 @@ bool8 IsNuzlockeNicknamingActive(void)
     return cs->tx_Nuzlocke_Nicknaming;
 }
 
+#if IS_HNS
+// Hoenn & Seek: HnS's table above ends at Whirl Islands. Every section after it is Hoenn's or
+// Pangea's, and reading the table for one of those ran past its end: many routes landed on Route 1's
+// bit, others on bits past nuzlockeEncounterFlags, in the settings and flags that follow it.
+// The array has no room for them and SaveBlock3 has 12 bytes left, so they use spare event flags,
+// one per section in map section order. Those are 0 in every save made before this, so nothing has
+// to be migrated. The order can't change: met locations save the section numbers too.
+STATIC_ASSERT(ARRAY_COUNT(sNuzlockeLUT) == MAPSEC_LITTLEROOT_TOWN, NuzlockeTableEndsAtHoenn);
+STATIC_ASSERT(MAPSEC_NONE - MAPSEC_LITTLEROOT_TOWN == HOENN_NUZLOCKE_AREAS_1_COUNT + HOENN_NUZLOCKE_AREAS_2_COUNT, NuzlockeAreaFlagsFit);
+#endif
+
+// The byte and bit that remember whether a place's encounter is used up. NULL if the section
+// isn't a place (MAPSEC_NONE).
+static u8 *GetNuzlockeAreaByte(u16 mapsec, u8 *mask)
+{
+    u32 id;
+
+#if IS_HNS
+    if (mapsec >= MAPSEC_LITTLEROOT_TOWN)
+    {
+        if (mapsec >= MAPSEC_NONE)
+            return NULL;
+
+        id = mapsec - MAPSEC_LITTLEROOT_TOWN;
+        if (id < HOENN_NUZLOCKE_AREAS_1_COUNT)
+            id += HOENN_NUZLOCKE_AREAS_1;
+        else
+            id += HOENN_NUZLOCKE_AREAS_2 - HOENN_NUZLOCKE_AREAS_1_COUNT;
+        *mask = 1 << (id & 7);
+        return GetFlagPointer(id);
+    }
+#else
+    if (mapsec >= ARRAY_COUNT(sNuzlockeLUT))
+        return NULL;
+#endif
+
+    id = sNuzlockeLUT[mapsec];
+    *mask = 1 << (id & 7);
+    return &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
+}
+
 u8 NuzlockeFlagSet(u16 mapsec)
 {
-    u16 id = sNuzlockeLUT[mapsec];
-    u8 *ptr = &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
+    u8 mask;
+    u8 *ptr = GetNuzlockeAreaByte(mapsec, &mask);
 
-    *ptr |= 1 << (id & 7);
+    if (ptr != NULL)
+        *ptr |= mask;
     return 0;
 }
 
 u8 NuzlockeFlagClear(u16 mapsec)
 {
-    u16 id = sNuzlockeLUT[mapsec];
-    u8 *ptr = &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
+    u8 mask;
+    u8 *ptr = GetNuzlockeAreaByte(mapsec, &mask);
 
-    *ptr &= ~(1 << (id & 7));
+    if (ptr != NULL)
+        *ptr &= ~mask;
     return 0;
 }
 
 u8 NuzlockeFlagGet(u16 mapsec)
 {
-    u16 id = sNuzlockeLUT[mapsec];
-    u8 *ptr = &gSaveBlock3Ptr->challengeSettings.nuzlockeEncounterFlags[id / 8];
+    u8 mask;
+    u8 *ptr = GetNuzlockeAreaByte(mapsec, &mask);
 
-    if (!((*ptr >> (id & 7)) & 1))
-        return 0;
-    return 1;
+    return ptr != NULL && (*ptr & mask);
 }
 
 void NuzlockeDeletePartyMon(u8 position)
