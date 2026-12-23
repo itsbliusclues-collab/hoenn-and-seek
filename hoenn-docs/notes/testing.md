@@ -66,6 +66,12 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 - **A tag battle started from its battle label has no party:** the label comes after the choose-three screen, so save the party and fill `gSelectedOrderFromParty` first (`combat.py` does).
 - **Warp to a League room's door**, not its middle: the walk-in is scripted and goes straight through the leader.
 
+## Looking at everything (Dec 23)
+
+`tools/hoenn/emu/playtest_sweep/` takes pictures of the whole game: `map_tour.py` stands at the busiest spot of every map, at any hour, and `move_sweep.py` plays every move's animation and checks that the battle goes on. Use them after a change to tilesets, palettes, sprites or the engine. `hoenn-docs/final-playthrough.md` has the results to compare with.
+
+- **A person who wanders can walk away from the test.** `talk_to` tries again a few times, because the emulator does exactly the same thing on every run.
+
 ## The watcher: catches what a screenshot misses (Dec 22)
 
 - `python3 tools/hoenn/emu/watch_syms.py ~/emu/pt.elf DIR`, then run any test with `HNS_WATCH=DIR`. The harness looks at every frame (`watch.h`) and writes `DIR/log.txt` with a picture for each hit: `TEXT` (every page drawn, with its card), and people or Pokémon that `VANISH`, `POPIN`, stand in a `WALL`, `OVERLAP` on one tile or talk with their back turned (`NOFACE`).

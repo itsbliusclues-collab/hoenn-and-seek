@@ -382,11 +382,12 @@ class Emu:
         self.log.append((state_in, texts))
         return texts
 
-    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False):
+    def fight(self, state_in, state_out, rounds=60, shots=None, every=10, hp=None, guard=False, moves=()):
         """Auto-win the current battle: foe battlers get HP 1 and Atk/SpA 1, then A is mashed.
         guard=True also puts our battlers back at 200 HP with no status every round
         (stay under max HP: long battles against strong teams of six). A fainted Pokémon is left alone (w16nz):
         with HP again it would attack without a sprite, and the game hangs.
+        moves: up to four move IDs for our battlers, when a foe's ability blanks the test LAPRAS's SURF.
         Returns (texts, still_in_battle)."""
         bm, main = self.s("gBattleMons"), self.s("gMain")
         cmds = [f"loadstate {state_in}"]
@@ -398,6 +399,7 @@ class Emu:
                 base = bm + 136 * b
                 cmds += [f"w16 {base + 2:x} 999", f"w16 {base + 6:x} 999", f"w16 {base + 8:x} 999"]
                 cmds += [f"w8 {base + 37 + m:x} 20" for m in range(4)]  # PP never runs out
+                cmds += [f"w16 {base + 12 + 2 * m:x} {move}" for m, move in enumerate(moves)]
                 if guard:  # HP (+42), and no status (status1, +80): a sleeping lead stalls the bot
                     cmds += [f"w16nz {base + 42:x} 200", f"w32 {base + 80:x} 0"]
             if i % 2 == 0:  # pick a move explicitly: FIGHT, then rotate through moves 1-3
@@ -450,13 +452,16 @@ def map_id(name):
 
 def talk_to(e, state_in, map_name, match, state_out, presses=12, shots=None, group_num=None):
     """Warp next to the first object whose script contains `match` and talk to it.
-    Tries each free side (wandering NPCs move). Returns texts."""
+    Tries each free side, then all of them again a little later each time: the emulator is
+    deterministic, so a wandering NPC who has stepped away once always has. Returns texts."""
     obj = next(o for o in objects(map_name) if match in str(o[4]))
     g, n = group_num or map_of(map_name)
-    for px, py, key in spots_next_to(map_name, obj[2], obj[3]):
-        s = e.go(state_in, g, n, px, py, "_talk_w.ss")
-        t = e.talk(s, state_out, face=key, presses=presses, shots=shots)
-        if t: return t
+    for later in (0, 45, 140, 310):
+        for px, py, key in spots_next_to(map_name, obj[2], obj[3]):
+            s = e.go(state_in, g, n, px, py, "_talk_w.ss")
+            if later: e.run([f"loadstate {s}", f"wait {later}", f"savestate {s}"])
+            t = e.talk(s, state_out, face=key, presses=presses, shots=shots)
+            if t: return t
     return []
 
 def map_of(map_name):

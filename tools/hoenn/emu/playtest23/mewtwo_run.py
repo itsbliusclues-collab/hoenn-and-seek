@@ -224,9 +224,20 @@ def wild_battle(state, tag, rounds=8):
     check(f"{tag}: a wild battle starts", E.where(s)[3])
     s = E.steps(s, f"{OUT}/{tag}_m.ss", [("wait", 200), ("A", 4), ("wait", 500)])
     bt, still = E.fight(s, f"{OUT}/{tag}_f.ss", rounds=rounds, hp=300, guard=True, shots=f"{OUT}/{tag}_f", every=2)
-    E.run([f"loadstate {OUT}/{tag}_f.ss", f"w16 {E.s('gBattleMons') + 6:x} 999", "wait 2", f"savestate {OUT}/{tag}_r.ss"])
-    s = E.steps(f"{OUT}/{tag}_r.ss", f"{OUT}/{tag}_r2.ss", [("B", 2), ("wait", 30), ("DOWN", 2), ("RIGHT", 2), ("A", 4), ("wait", 300)])
-    after = E.talk(s, f"{OUT}/{tag}_after.ss", keys=["A"] * 6, wait=120, shots=f"{OUT}/{tag}_after")
+    s = f"{OUT}/{tag}_f.ss"
+    for k in range(8):  # the fight can stop in the middle of a turn, or MEWTWO naps: try RUN until it works
+        E.run([f"loadstate {s}", f"w16 {E.s('gBattleMons') + 6:x} 999", f"w16nz {E.s('gBattleMons') + 42:x} 200",
+               "wait 2", f"savestate {OUT}/{tag}_r{k}.ss"])
+        s = E.steps(f"{OUT}/{tag}_r{k}.ss", f"{OUT}/{tag}_s{k}.ss",
+                    [("B", 2), ("wait", 200)])
+        if E.where(s)[3]:  # still in the battle: RUN (pressed later, it would close FUJI's line)
+            s = E.steps(s, f"{OUT}/{tag}_t{k}.ss", [("DOWN", 2), ("RIGHT", 2), ("A", 4), ("wait", 300)])
+        if not E.where(s)[3]:
+            break
+    out = E.run([f"loadstate {s}"] + E.text_cmds())  # the line is already up, and talk() starts by clearing it
+    up = E.parse_text([int(l.split(": ")[1], 16) for l in out])[0]
+    after = [up] if up else []
+    after += E.talk(s, f"{OUT}/{tag}_after.ss", keys=["A"] * 6, wait=120, shots=f"{OUT}/{tag}_after")
     show(tag + " (battle)", bt)
     show(tag + " (after)", after)
     check(f"{tag}: the battle is over", not E.where(f"{OUT}/{tag}_after.ss")[3])

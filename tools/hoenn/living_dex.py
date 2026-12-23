@@ -147,6 +147,11 @@ GIVE = r'(?:givemon|giveegg|seteventmon|setwildbattle)'
 VAR_USERS = re.compile(r'^\s*(?:givemon|giveegg|seteventmon|setwildbattle)\s+(VAR_[A-Za-z0-9_]+)', re.M)
 WILD_SPECIALS = re.compile(r'special\w*\s+(?:VAR_RESULT,\s*)?(Hoenn(?:Setup\w*Wild\w*|GiveShinyEgg))')
 
+def plain_battle(code):
+    """`setwildbossbattle species=X, level=N, …` (Sinjoh's ARCEUS, Poni's GOLEM) as `setwildbattle X, N`."""
+    m = re.match(r'(\s*)setwildbossbattle\s+species=(SPECIES_[A-Z0-9_]+)\s*,\s*level=(\d+)', code)
+    return '%ssetwildbattle %s, %s' % m.groups() if m else code
+
 def script_files(dist, maps):
     skip = set(dist.get('unreachable_script_files', [])) | {'data/scripts/debug.inc'}
     files = []

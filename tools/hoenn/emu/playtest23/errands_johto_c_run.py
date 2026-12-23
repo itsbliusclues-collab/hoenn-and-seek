@@ -51,7 +51,12 @@ def talk(state, mapname, x, y, face, name, keys=None, do_settle=True):
     g, n = map_of(mapname)
     st = E.go(state, g, n, x, y, f"{OUT}/{name}_g.ss")
     out = f"{OUT}/{name}.ss"
-    t = E.talk(st, out, face=face, keys=keys or ["A"] * 12, wait=90, shots=f"{OUT}/{name}")
+    for later in (0, 45, 140, 310):  # she may have wandered off: try again a little later
+        if later:
+            E.run([f"loadstate {st}", f"wait {later}", f"savestate {st}"])
+        t = E.talk(st, out, face=face, keys=keys or ["A"] * 12, wait=90, shots=f"{OUT}/{name}")
+        if t:
+            break
     show(name, t)
     return (settle(out, name) if do_settle else out), t
 

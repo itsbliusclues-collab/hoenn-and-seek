@@ -1204,6 +1204,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_leave.inc" @ Dec 22 event review: walking off screen
 	.include "data/scripts/hoenn_sinnoh_extras.inc"
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
+	.include "data/scripts/hoenn_quiet_people.inc" @ HS2 (Dec 23): people who had nothing to say
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
