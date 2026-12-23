@@ -149,6 +149,12 @@
 // (2.2 lane B's flags and vars go here: HOENN_22_LANE_B_FLAGS + n,
 //  HOENN_22_LANE_B_DAILY + n, HOENN_22_LANE_B_VARS + n)
 
+// ---- Dec 23: NUZLOCKE areas used up in HOENN and PANGEA (src/nuzlocke.c) ---
+// All 64 of lane B's flags, one per map section from LITTLEROOT TOWN on. The last
+// 32 sections are HOENN_NUZLOCKE_AREAS_2 (hoenn_events_2_3.h).
+#define HOENN_NUZLOCKE_AREAS_1       HOENN_22_LANE_B_FLAGS // 0x2580-0x25BF
+#define HOENN_NUZLOCKE_AREAS_1_COUNT 64
+
 // ---- 2.2-38: CELEBI turns PANGEA's day to night (src/hoenn_pangea_lane_b.c) --
 // THE HEART's CELEBI can flip PANGEA between day and night. The flip only
 // changes how the hour looks inside PANGEA (UpdateTimeOfDay asks

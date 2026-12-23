@@ -346,6 +346,8 @@ NewBarkTown_Lab_EventScript_HealingMachine1::
 	end
 
 NewBarkTown_Lab_EventScript_HealingMachine2::
+	specialvar VAR_RESULT, IsPokecenterChallengeActivated
+	goto_if_eq VAR_RESULT, TRUE, SSAquaRooms_EventScript_Bed_PokecenterChallenge
 	call Common_EventScript_OutOfCenterPartyHeal
 	release
 	end

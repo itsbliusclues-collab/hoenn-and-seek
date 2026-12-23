@@ -427,6 +427,11 @@
 // (Dec 19: the Hoenn stories never used it, so it is the Johto errands' block, with
 // HOENN_23_HOENN_DAILY/WEEKLY + 0x20..0x27: gen_hoenn_errands.py's FLAG_RANGES.)
 
+// Dec 23: the rest of the NUZLOCKE areas (HOENN_NUZLOCKE_AREAS_1 in hoenn_events_2_2.h), below
+// the errands' part of the Hoenn block.
+#define HOENN_NUZLOCKE_AREAS_2       (HOENN_23_HOENN_FLAGS + 0x100) // 0x2900-0x291F
+#define HOENN_NUZLOCKE_AREAS_2_COUNT 32
+
 // ==== Shared 2.3 flags (HOENN_23_FLAGS_SPARE + 0x00..0x3F) ===============
 // SILVER at VERMILION's port (Dec 13, Bryan: a rival scene near the start of
 // KANTO): data/scripts/hoenn_silver_port.inc.

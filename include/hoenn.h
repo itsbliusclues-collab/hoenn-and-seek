@@ -42,7 +42,7 @@ u32 HoennScaledAce(u32 ladder); // 2.1-02: HOENN_LADDER_* (constants/hoenn_event
 #define HOENN_SCALED_WILD_GAP 8 // scripted wild battles: gym-ace level - 8 (60-70, 77 after Wallace)
 u8 HoennScaleTrainerMonLevel(const struct Trainer *trainer, u8 level);
 struct Pokemon;
-void HoennApplyTrainerEvSetting(struct Pokemon *mon, u8 ev); // 2.1.1
+void HoennApplyHardTrainerStats(struct Pokemon *mon); // TRAINER STATS: HARD
 void HoennSetupScaledWildBattle(void);
 u16 HoennGetStampCount(void);
 bool32 HoennIsPetalburgGymDoor(u8 metatileBehavior); // 1.1 fix: Petalburg Gym's room doors (src/hoenn_specials.c)

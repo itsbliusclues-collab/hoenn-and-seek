@@ -214,7 +214,7 @@ HoennSeek_EventScript_CruiseBed::
 	lockall
 	msgbox SSTidalRooms_Text_TakeRestOnBed, MSGBOX_DEFAULT
 	closemessage
-	call Common_EventScript_OutOfCenterPartyHeal
+	call HoennSeek_EventScript_CruiseBedRest
 	specialvar VAR_RESULT, HoennCruiseTripState
 	goto_if_ne VAR_RESULT, 1, HoennSeek_EventScript_CruiseBedEnd
 	special HoennCruiseNap
@@ -225,6 +225,17 @@ HoennSeek_EventScript_CruiseBed::
 HoennSeek_EventScript_CruiseBedEnd::
 	releaseall
 	end
+
+@ POKéMON CENTER: NO also closes this bed, but the nap still has to pass the trip.
+HoennSeek_EventScript_CruiseBedRest:
+	specialvar VAR_RESULT, IsPokecenterChallengeActivated
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_OutOfCenterPartyHeal
+	msgbox SSAquaRooms_Text_TakeRestOnBed_PokecenterChallenge, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	delay 60
+	fadescreenswapbuffers FADE_FROM_BLACK
+	return
 
 HoennSeek_EventScript_CruiseWelcomeCard::
 	msgbox HoennSeek_Text_CruiseWelcomeCard, MSGBOX_SIGN

@@ -867,7 +867,7 @@ Lane B's `## 2.0 part NN` sections go below this line, at the end of the file.
 - [ ] **Mr. POKéMON's house:** the Growlithe is there before and after he hands over the egg.
 - [ ] **Route 29 demo:** from the path, LYRA/ETHAN lead you into the tall grass at the bottom left before the catch; from the grass strip above, it starts where you are.
 - [ ] **Violet Gym:** Noctowl stands on the green rug, not under it.
-- [ ] **TRAINER EVs setting:** OFF says only gym leaders and other key trainers have EVs. On SCALE/HARD/EXTREM, a leader's or elite's Pokémon keeps its own EVs where they're higher than the setting's.
+- [ ] **TRAINER STATS setting:** NORMAL and HARD on the DIFFICULTY page, and no TRAINER IVs or TRAINER EVs. On HARD, does a gym feel clearly harder but still fair? (`challenge_settings_run.py` checks the numbers.)
 
 ## 2.1.2 — Playtest build: settings unlocked
 - [ ] **Changing settings mid-game:** at any PC, CHALLENGES lets every setting go both ways (randomizer on, Nuzlocke on, level cap on, PARTY LIMIT, POKéCENTER off...). After SAVE, does the game behave as set (randomized wild Pokémon on the next route, no healing at Centers)?
@@ -1805,11 +1805,18 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Friends' lines after your events no longer end on "That was you, right?". Do the calls from BRENDAN, MAY, ETHAN and LYRA still sound like them?
 - [ ] SILVER reading GIOVANNI's letter: no name card on the letter itself, `???` or his name on his own lines.
 
-## Hoenn's night lights (Dec 23; `notes/time-and-weather.md`)
-- [ ] Stand in RUSTBORO or MAUVILLE from evening into night: do the windows and lamps come up as smoothly as GOLDENROD's?
-
 ## CYNTHIA after RED (Dec 23)
 - [ ] Beat RED on MT. SILVER, then battle CYNTHIA at SKY PILLAR on a weekend: a real fight at Lv 90, harder than RED but not as hard as the friends?
+
+## Start-of-game settings (Dec 23)
+- [ ] NUZLOCKE in HOENN: catch one Pokémon on ROUTE 101 and one on ROUTE 102. Each route allows one, and JOHTO's and KANTO's routes aren't used up by it.
+- [ ] POKéMON CENTER: NO: the cruise's bed on the way to HOENN says no to healing, and the ship still arrives.
+- [ ] The new descriptions of NUZLOCKE, EXP. MULTIPLIER, NATURE MINTS, PLAYER EVs and TRAINER STATS fit their box.
+- [ ] PARTY LIMIT 1: TATE & LIZA battle your one Pokémon (won and lost in the emulator). The screen where you choose Pokémon for a tag battle hasn't been played with one.
+- [ ] EVO LIMIT: LUCAS adds that one that could have evolved is okay.
+
+## Hoenn's night lights (Dec 23; `notes/time-and-weather.md`)
+- [ ] Stand in RUSTBORO or MAUVILLE from evening into night: do the windows and lamps come up as smoothly as GOLDENROD's?
 
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?

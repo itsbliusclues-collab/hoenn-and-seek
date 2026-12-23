@@ -72,7 +72,7 @@ In `src/hoenn_visitors.c`.
 
 ## PROF. ROWAN, LUCAS and DAWN
 
-`src/hoenn_rowan.c`, `data/scripts/hoenn_rowan.inc`, progress in `VAR_HOENN_ROWAN`. They're in one lab at a time. LUCAS battles you, then asks to see a party Pokémon that evolved by friendship (JOHTO), by trade (KANTO) or into one of SINNOH's newer evolutions (HOENN; the lists are in the C file). After the third lab ROWAN gives an EVERSTONE and a DAWN STONE, and DAWN becomes visitor 15.
+`src/hoenn_rowan.c`, `data/scripts/hoenn_rowan.inc`, progress in `VAR_HOENN_ROWAN`. They're in one lab at a time. LUCAS battles you, then asks to see a party Pokémon that evolved by friendship (JOHTO), by trade (KANTO) or into one of SINNOH's newer evolutions (HOENN; the lists are in the C file). With EVO LIMIT on, the stage before is fine too. After the third lab ROWAN gives an EVERSTONE and a DAWN STONE, and DAWN becomes visitor 15.
 
 - **Test:** `sinnoh_rowan_run.py` walks to them, because a warp reloads the map. After a walk, turn with a 3-frame press before `E.talk`: its 2-frame tap doesn't always turn you.
 

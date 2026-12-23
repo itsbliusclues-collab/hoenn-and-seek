@@ -130,16 +130,19 @@ HoennSeek_EventScript_LucasAsk:
 	case HOENN_ROWAN_KANTO, HoennSeek_EventScript_LucasAskKanto
 	case HOENN_ROWAN_HOENN, HoennSeek_EventScript_LucasAskHoenn
 	msgbox HoennSeek_Text_LucasAskJohto, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_LucasAskEnd
+@ With EVO LIMIT on, one that would have evolved will do.
+HoennSeek_EventScript_LucasAskEnd:
+	specialvar VAR_RESULT, HoennLucasEvoLimited
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LucasEnd
+	msgbox HoennSeek_Text_LucasAskLimited, MSGBOX_DEFAULT
+	goto HoennSeek_EventScript_LucasEnd
 HoennSeek_EventScript_LucasAskKanto:
 	msgbox HoennSeek_Text_LucasAskKanto, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_LucasAskEnd
 HoennSeek_EventScript_LucasAskHoenn:
 	msgbox HoennSeek_Text_LucasAskHoenn, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_LucasAskEnd
 
 HoennSeek_EventScript_LucasDone:
 	msgbox HoennSeek_Text_LucasDone, MSGBOX_DEFAULT
@@ -271,6 +274,10 @@ HoennSeek_Text_LucasAskHoenn:
 	.string "TOGEKISS, WEAVILE, GALLADE,\n"
 	.string "MAGNEZONE, LEAFEON… any of them.\p"
 	.string "Bring one in your party, please.$"
+
+HoennSeek_Text_LucasAskLimited:
+	.string "If yours don't evolve, that's okay.\n"
+	.string "Show me one that could have.$"
 
 HoennSeek_Text_LucasSaw:
 	.string "LUCAS: Oh! Your {STR_VAR_1}! Can I…\n"

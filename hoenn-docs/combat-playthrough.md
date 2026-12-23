@@ -174,6 +174,21 @@ Brock asked if she's hard enough. 30 battles each, knowing her team:
 
 She can be met right after WALLACE (about Lv 85), where the first team is fair, but her levels never rise, so it was too easy by Lv 90. Now she keeps the first team until you've beaten RED, then uses the second row's. RED himself is at 16 of 30.
 
+## TRAINER STATS: HARD (Dec 23)
+
+15 battles each at the level cap, knowing their team. How many our side won:
+
+| Opponent | Our level | NORMAL | HARD |
+|---|---|---|---|
+| WHITNEY | cap | 14 | 6 |
+| CLAIR | cap | 15 | 13 |
+| BROCK (PEWTER) | cap | 14 | 14 |
+| WALLACE | 84 | 14 | 15 |
+| CYNTHIA, first team | 90 | 14 | 2 |
+| RED | 90 | 8 | 6 |
+
+HARD matters most where a team has no EVs of its own (JOHTO, ordinary Trainers, CYNTHIA's first team). HOENN's leaders and champion have most of theirs already, so it changes little there. One Pokémon beside LANCE in the ROCKET HIDEOUT (PARTY LIMIT 1) also won, 3 of 3.
+
 ## Not covered
 
 - Gym leaders' rematches after WALLACE.
