@@ -651,7 +651,13 @@
 #define OBJ_EVENT_GFX_SINNOH_CHARON             598
 #define OBJ_EVENT_GFX_SINNOH_ZOEY               599
 #define OBJ_EVENT_GFX_SINNOH_REGGIE             600
-#define NUM_OBJ_EVENT_GFX                        601
+// Hoenn & Seek: the last of our own characters who looked like the crowd (tools/hoenn/draw_last_recolors.py)
+#define OBJ_EVENT_GFX_KENJI                     601
+#define OBJ_EVENT_GFX_SHIN                      602
+#define OBJ_EVENT_GFX_HOLLIS                    603
+#define OBJ_EVENT_GFX_PERCY                     604
+#define OBJ_EVENT_GFX_ANAMARIA                  605
+#define NUM_OBJ_EVENT_GFX                        606
 
 
 // These are dynamic object gfx ids.
@@ -902,6 +908,10 @@
 #define OBJ_EVENT_PAL_TAG_SINNOH_CHARON           0x11CC
 #define OBJ_EVENT_PAL_TAG_SINNOH_ZOEY             0x11CD
 #define OBJ_EVENT_PAL_TAG_SINNOH_REGGIE           0x11CE
+#define OBJ_EVENT_PAL_TAG_KENJI                   0x11CF // his brother SHIN wears it too
+#define OBJ_EVENT_PAL_TAG_HOLLIS                  0x11D0
+#define OBJ_EVENT_PAL_TAG_PERCY                   0x11D1
+#define OBJ_EVENT_PAL_TAG_ANAMARIA                0x11D2
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

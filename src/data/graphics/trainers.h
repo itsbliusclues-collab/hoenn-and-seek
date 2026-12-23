@@ -736,6 +736,25 @@ const u32 gTrainerFrontPic_SinnohPaul[] = INCBIN_U32("graphics/hoenn/sinnoh/paul
 const u16 gTrainerPalette_SinnohPaul[] = INCBIN_U16("graphics/hoenn/sinnoh/paul_front_pic.gbapal");
 const u32 gTrainerFrontPic_SinnohZoey[] = INCBIN_U32("graphics/hoenn/sinnoh/zoey_front_pic.4bpp.smol");
 const u16 gTrainerPalette_SinnohZoey[] = INCBIN_U16("graphics/hoenn/sinnoh/zoey_front_pic.gbapal");
+// Hoenn & Seek: recolors (tools/hoenn/draw_last_recolors.py); the Ninja* are JANINE's students (K6)
+const u32 gTrainerFrontPic_Kenji[] = INCBIN_U32("graphics/hoenn/people/kenji_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Kenji[] = INCBIN_U16("graphics/hoenn/people/kenji_front_pic.gbapal");
+const u32 gTrainerFrontPic_Shin[] = INCBIN_U32("graphics/hoenn/people/shin_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Shin[] = INCBIN_U16("graphics/hoenn/people/shin_front_pic.gbapal");
+const u32 gTrainerFrontPic_Hollis[] = INCBIN_U32("graphics/hoenn/people/hollis_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Hollis[] = INCBIN_U16("graphics/hoenn/people/hollis_front_pic.gbapal");
+const u32 gTrainerFrontPic_Percy[] = INCBIN_U32("graphics/hoenn/people/percy_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Percy[] = INCBIN_U16("graphics/hoenn/people/percy_front_pic.gbapal");
+const u32 gTrainerFrontPic_NinjaKoji[] = INCBIN_U32("graphics/hoenn/people/ninja_koji_front_pic.4bpp.smol");
+const u16 gTrainerPalette_NinjaKoji[] = INCBIN_U16("graphics/hoenn/people/ninja_koji_front_pic.gbapal");
+const u32 gTrainerFrontPic_NinjaAya[] = INCBIN_U32("graphics/hoenn/people/ninja_aya_front_pic.4bpp.smol");
+const u16 gTrainerPalette_NinjaAya[] = INCBIN_U16("graphics/hoenn/people/ninja_aya_front_pic.gbapal");
+const u32 gTrainerFrontPic_NinjaHanzo[] = INCBIN_U32("graphics/hoenn/people/ninja_hanzo_front_pic.4bpp.smol");
+const u16 gTrainerPalette_NinjaHanzo[] = INCBIN_U16("graphics/hoenn/people/ninja_hanzo_front_pic.gbapal");
+const u32 gTrainerFrontPic_NinjaShizuka[] = INCBIN_U32("graphics/hoenn/people/ninja_shizuka_front_pic.4bpp.smol");
+const u16 gTrainerPalette_NinjaShizuka[] = INCBIN_U16("graphics/hoenn/people/ninja_shizuka_front_pic.gbapal");
+const u32 gTrainerFrontPic_NinjaRyuji[] = INCBIN_U32("graphics/hoenn/people/ninja_ryuji_front_pic.4bpp.smol");
+const u16 gTrainerPalette_NinjaRyuji[] = INCBIN_U16("graphics/hoenn/people/ninja_ryuji_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -1035,6 +1054,15 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_CHARON, gTrainerFrontPic_SinnohCharon, gTrainerPalette_SinnohCharon),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_PAUL, gTrainerFrontPic_SinnohPaul, gTrainerPalette_SinnohPaul),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_SINNOH_ZOEY, gTrainerFrontPic_SinnohZoey, gTrainerPalette_SinnohZoey),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_KENJI, gTrainerFrontPic_Kenji, gTrainerPalette_Kenji),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SHIN, gTrainerFrontPic_Shin, gTrainerPalette_Shin),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_HOLLIS, gTrainerFrontPic_Hollis, gTrainerPalette_Hollis),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_PERCY, gTrainerFrontPic_Percy, gTrainerPalette_Percy),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_KOJI, gTrainerFrontPic_NinjaKoji, gTrainerPalette_NinjaKoji),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_AYA, gTrainerFrontPic_NinjaAya, gTrainerPalette_NinjaAya),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_HANZO, gTrainerFrontPic_NinjaHanzo, gTrainerPalette_NinjaHanzo),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_SHIZUKA, gTrainerFrontPic_NinjaShizuka, gTrainerPalette_NinjaShizuka),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_NINJA_RYUJI, gTrainerFrontPic_NinjaRyuji, gTrainerPalette_NinjaRyuji),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =
