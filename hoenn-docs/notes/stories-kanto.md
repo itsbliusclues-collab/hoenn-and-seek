@@ -18,7 +18,7 @@ Read this before you change a Kanto story, or anything a story hooks into (FUJI,
 K17 the EEVEE brothers' partner double, K19 COPYCAT's DITTO, K20 HYPNO's naptime (people out only at night), K22 two schools (the street after `FLAG_DEFEATED_SAFFRON_GYM`, the meeting once the four students are beaten). Flags `HOENN_23_KANTO_FLAGS` + 0x00–0x17, var `VAR_HOENN_STORY_EEVEE` (Kanto var + 0).
 
 - **Trainers:** `TRAINER_ANDRES_2/3`, `BENJAMIN_2/3`, `BERNIE_2/3`, `BROOKE_2`.
-- **Partner double:** `PARTNER_EEVEE_BROTHER` (7, Wally's back pic) and `HoennScalePartnerMonLevel` (hook on the partner's `CreateMon` in `src/battle_partner.c`: progress ace − 2). The script copies HnS's LANCE double (`SavePlayerParty`, `ChooseHalfPartyForBattle`, `multi_2_vs_2`); the pick-three menu opens with the cursor on CANCEL.
+- **Partner double:** `PARTNER_EEVEE_BROTHER` (7, Wally's back pic) and `HoennScalePartnerMonLevel` (hook on the partner's `CreateMon` in `src/battle_partner.c`: progress ace − 2). TOMMY leads with EEVEE and brings a CUBONE behind it (Aidan, Dec 22: EEVEE alone was too little). The script copies HnS's LANCE double (`SavePlayerParty`, `ChooseHalfPartyForBattle`, `multi_2_vs_2`); the pick-three menu opens with the cursor on CANCEL.
 - **K19:** `specialvar HoennDittoShowFace` marks the first unstudied face in your party (`FLAG_HOENN_DITTO_SAW_FIRST` + 0..4: MR. MIME, SNORLAX, GENGAR, MACHAMP, WIGGLYTUFF; base species, so forms count). SAFFRON's night street was 11 palettes with three kid sprites, so the three sleepwalkers share the YOUNGSTER.
 - **Emulator:** `tools/hoenn/emu/playtest23/kanto_stories_line1_run.py [ditto|hypno|schools|eevee|all]`.
 
@@ -225,7 +225,7 @@ The lab's MEWTWO is the only one: ROCKET took it the night the MANSION burned. B
 
 ## Line 6d: BRENDAN & MAY in KANTO (K30)
 
-**K30:** flags Kanto +0xAB..0xB1 (MET_MAY, MAY_WON, BRENDAN_WON, HIDE_TAG_CAPE, HIDE_TAG_DOJO, KNOT, MET_BRENDAN), hide flags set in the stories' map-load update (weekend + `FLAG_HOENN_BM_PHONE`, cape until the KNOT, DOJO until BRENDAN's win). Partners `PARTNER_BRENDAN_KANTO` 10 / `PARTNER_MAY_KANTO` 11, scaled in `HoennScalePartnerMonLevel` (ace 52 in the file → your progress ace). Story trainers `TRAINER_CRISTIN_2/3` (REID, TESSA) and `TRAINER_DYLAN_2/3` (KOJI, MIKA).
+**K30:** flags Kanto +0xAB..0xB1 (MET_MAY, MAY_WON, BRENDAN_WON, HIDE_TAG_CAPE, HIDE_TAG_DOJO, KNOT, MET_BRENDAN), hide flags set in the stories' map-load update (weekend + `FLAG_HOENN_BM_PHONE`, cape until the KNOT, DOJO until BRENDAN's win). Partners `PARTNER_BRENDAN_KANTO` 10 / `PARTNER_MAY_KANTO` 11, scaled in `HoennScalePartnerMonLevel` (ace 52 in the file → your progress ace). Story trainers `TRAINER_CRISTIN_2/3` (REID, TESSA) and `TRAINER_DYLAN_2/3` (KOJI, MIKA). MAY leads with BLASTOISE, not BLAZIKEN, which fell to GYARADOS and STARMIE on the first turn (Dec 22).
 
 - **Test:** `playtest23/kanto_stories_line6d_run.py` (17 checks).
 - **Never in two places:** after MAY's call (`FLAG_HOENN_BM_BACK_CALLED`) the same update also decides LITTLEROOT's objects: `FLAG_HOENN_HIDE_BM_OUTSIDE`/`_HOME` are set on the weekends a KANTO tag battle is still to do, otherwise outside until `FLAG_HOENN_BEAT_BM`, at home after (test `playtest23/bm_littleroot_weekend_run.py`).

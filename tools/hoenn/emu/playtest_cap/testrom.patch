@@ -1,0 +1,212 @@
+--- a/include/config/battle.h
++++ b/include/config/battle.h
+@@ -267,7 +267,7 @@
+ #define B_SMART_WILD_AI_FLAG        FLAG_SMART_WILD_AI     // If this flag is set, wild Pokémon will become smart, with all AI flags enabled.
+ #define B_FLAG_NO_CATCHING          FLAG_NO_WILD_CATCHING     // If this flag is set, the ability to catch wild Pokémon is disabled.
+ #define B_FLAG_NO_RUNNING           FLAG_NO_WILD_RUNNING     // If this flag is set, the ability to escape from wild battles is disabled. Also makes Roar/Whirlwind and Teleport (under Gen8) fail.
+-#define B_FLAG_AI_VS_AI_BATTLE      0     // If this flag is set, the player's mons will be controlled by the ai next battles.
++#define B_FLAG_AI_VS_AI_BATTLE      0x22     // If this flag is set, the player's mons will be controlled by the ai next battles.
+ #define B_FLAG_DYNAMAX_BATTLE       0     // If this flag is set, the ability to Dynamax in battle is enabled for all trainers.
+ #define B_FLAG_TERA_ORB_CHARGED     0     // If this flag is set, the Tera Orb is charged. It is automatically set upon healing and cleared upon Terastallizing once configured.
+ #define B_FLAG_TERA_ORB_NO_COST     0     // If this flag is set, the Tera Orb does not use up its charge upon Terastallization. In S/V, this occurs after an event with Terapagos.
+--- a/src/battle_ai_items.c
++++ b/src/battle_ai_items.c
+@@ -36,7 +36,7 @@
+     if (gSaveBlock3Ptr->challengeSettings.tx_Challenges_NoItemTrainer)
+         return FALSE;
+ 
+-    if (IsAiVsAiBattle())
++    if (IsOnPlayerSide(battler) && IsAiVsAiBattle())
+         return FALSE;
+ 
+     // If teaming up with player and Pokemon is on the right, or Pokemon is currently held by Sky Drop
+--- a/src/battle_ai_main.c
++++ b/src/battle_ai_main.c
+@@ -260,10 +260,25 @@
+     return flags;
+ }
+ 
++extern u8 gTestSkill; // src/test_party.c: how well the AI plays the player's side
++
++static u64 TestSkillFlags(void)
++{
++    u64 flags = AI_FLAG_BASIC_TRAINER;
++
++    if (gTestSkill == 2)
++        flags = AI_FLAG_SMART_TRAINER;
++    else if (gTestSkill == 1)
++        flags |= AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES | AI_FLAG_ASSUME_STAB;
++    if (IsDoubleBattle())
++        flags |= AI_FLAG_DOUBLE_BATTLE;
++    return flags;
++}
++
+ void BattleAI_SetupFlags(void)
+ {
+     if (IsAiVsAiBattle())
+-        gAiThinkingStruct->aiFlags[B_BATTLER_0] = GetAiFlags(gPartnerTrainerId, B_BATTLER_0);
++        gAiThinkingStruct->aiFlags[B_BATTLER_0] = TestSkillFlags();
+     else
+         gAiThinkingStruct->aiFlags[B_BATTLER_0] = 0; // player has no AI
+ 
+@@ -313,7 +328,7 @@
+         u64 aiFlags = GetAiFlags(TRAINER_BATTLE_PARAM.opponentA, B_BATTLER_1)
+                     | GetAiFlags(TRAINER_BATTLE_PARAM.opponentB, B_BATTLER_3);
+         gAiThinkingStruct->aiFlags[B_BATTLER_2] = aiFlags;
+-        gAiThinkingStruct->aiFlags[B_BATTLER_0] = aiFlags;
++        gAiThinkingStruct->aiFlags[B_BATTLER_0] = IsAiVsAiBattle() ? TestSkillFlags() : aiFlags;
+     }
+ }
+ 
+--- a/src/battle_controller_player_partner.c
++++ b/src/battle_controller_player_partner.c
+@@ -252,6 +252,13 @@
+     else
+         isFrontPic = TRUE;
+ 
++    if (IsAiVsAiBattle() && battler == 0) // the player, played by the AI
++    {
++        trainerPicId = TRAINER_BACK_PIC_PLAYER_MALE;
++        xPos = (gBattleTypeFlags & BATTLE_TYPE_MULTI) ? 32 : 80;
++        yPos = (8 - gTrainerBacksprites[trainerPicId].coordinates.size) * 4 + 80;
++        isFrontPic = FALSE;
++    }
+     BtlController_HandleDrawTrainerPic(battler, trainerPicId, isFrontPic, xPos, yPos, -1);
+ }
+ 
+@@ -356,7 +363,9 @@
+     const u16 *trainerPal;
+     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
+ 
+-    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
++    if (IsAiVsAiBattle() && battler == 0)
++        trainerPal = gTrainerBacksprites[TRAINER_BACK_PIC_PLAYER_MALE].palette.data;
++    else if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+         trainerPal = gTrainerBacksprites[gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerBackPic].palette.data;
+     else if (IsAiVsAiBattle())
+         trainerPal = gTrainerSprites[GetTrainerBackPicFromId(gPartnerTrainerId)].palette.data;
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -2537,7 +2537,7 @@
+     case STRINGID_RETURNMON: // sending poke to ball msg
+         if ((GetBattlerPosition(battler) & BIT_FLANK) == B_FLANK_LEFT) // battler 0 and 1
+         {
+-            if (BattlerIsPlayer(battler) || BattlerIsWally(battler)) // Player
++            if ((BattlerIsPartner(battler) && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)) || BattlerIsPlayer(battler) || BattlerIsWally(battler)) // Player
+             {
+                 if (*(&gBattleStruct->hpScale) == 0)
+                     stringPtr = sText_PkmnThatsEnough;
+@@ -2571,7 +2571,7 @@
+         }
+         else // battler 2 and 3
+         {
+-            if (BattlerIsPlayer(battler)) // Player
++            if ((BattlerIsPartner(battler) && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)) || BattlerIsPlayer(battler)) // Player
+             {
+                 if (*(&gBattleStruct->hpScale) == 0)
+                 stringPtr = sText_PkmnThatsEnough;
+@@ -2614,7 +2614,7 @@
+     case STRINGID_SWITCHINMON: // switch-in msg
+         if ((GetBattlerPosition(gBattleScripting.battler) & BIT_FLANK) == B_FLANK_LEFT) // battler 0 and 1
+         {
+-            if (BattlerIsPlayer(gBattleScripting.battler)) // Player
++            if (BattlerIsPlayer(gBattleScripting.battler) || (BattlerIsPartner(gBattleScripting.battler) && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))) // Player
+             {
+                 if (*(&gBattleStruct->hpScale) == 0)
+                     stringPtr = sText_GoPkmn2;
+@@ -2655,7 +2655,7 @@
+         }
+         else // battler 2 and 3
+         {
+-            if (BattlerIsPlayer(gBattleScripting.battler)) // Player
++            if (BattlerIsPlayer(gBattleScripting.battler) || (BattlerIsPartner(gBattleScripting.battler) && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))) // Player
+             {
+                 if (*(&gBattleStruct->hpScale) == 0)
+                 stringPtr = sText_GoPkmn2;
+--- a/data/scripts/debug.inc
++++ b/data/scripts/debug.inc
+@@ -247,10 +247,12 @@
+ 	end
+ 
+ Debug_EventScript_Script_7::
++	callnative Test_SetParty
+ 	release
+ 	end
+ 
+ Debug_EventScript_Script_8::
++	goto gTestScript
+ 	release
+ 	end
+ 
+--- a/src/test_party.c
++++ b/src/test_party.c
+@@ -0,0 +1,58 @@
++#include "global.h"
++#include "event_data.h"
++#include "move.h"
++#include "pokemon.h"
++#include "script.h"
++
++// Test ROM only (tools/hoenn/emu/playtest_cap): the harness writes a team into
++// gTestMons and debug Script 7 makes it the party. gTestSkill picks how well the AI
++// plays the player's side, and debug Script 8 runs whatever script is in gTestScript.
++struct TestMon // 24 bytes: combat.py packs it as "<HH4B6B4H2x"
++{
++    u16 species;
++    u16 item;
++    u8 level;
++    u8 iv;
++    u8 nature;
++    u8 ability;
++    u8 ev[NUM_STATS];
++    u16 moves[MAX_MON_MOVES];
++};
++
++EWRAM_DATA u8 gTestSkill = 0; // 2 = smart trainer that knows the team, 1 = first try, 0 = basic
++EWRAM_DATA struct TestMon gTestMons[PARTY_SIZE] = {0};
++EWRAM_DATA u8 gTestScript[64] = {0};
++
++void Test_SetParty(struct ScriptContext *ctx)
++{
++    u32 i, j, count = 0;
++
++    ZeroPlayerPartyMons();
++    for (i = 0; i < PARTY_SIZE; i++)
++    {
++        struct TestMon *test = &gTestMons[i];
++        struct Pokemon *mon = &gPlayerParty[count];
++        u16 hp;
++
++        if (test->species == SPECIES_NONE)
++            continue;
++        CreateRandomMonWithIVs(mon, test->species, test->level, test->iv);
++        for (j = 0; j < NUM_STATS; j++)
++            SetMonData(mon, MON_DATA_HP_EV + j, &test->ev[j]);
++        for (j = 0; j < MAX_MON_MOVES; j++)
++        {
++            u32 pp = GetMovePP(test->moves[j]);
++
++            SetMonData(mon, MON_DATA_MOVE1 + j, &test->moves[j]);
++            SetMonData(mon, MON_DATA_PP1 + j, &pp);
++        }
++        SetMonData(mon, MON_DATA_HELD_ITEM, &test->item);
++        SetMonData(mon, MON_DATA_ABILITY_NUM, &test->ability);
++        SetMonData(mon, MON_DATA_HIDDEN_NATURE, &test->nature);
++        CalculateMonStats(mon);
++        hp = GetMonData(mon, MON_DATA_MAX_HP);
++        SetMonData(mon, MON_DATA_HP, &hp);
++        count++;
++    }
++    gPlayerPartyCount = count;
++}
+--- a/src/hoenn_friends.c
++++ b/src/hoenn_friends.c
+@@ -302,7 +302,7 @@
+     uq4_12_t mod, bestMod = UQ_4_12(0.5);
+     u32 i, best = PARTY_SIZE;
+ 
+-    if (IsDoubleBattle() || sSwitchTricks >= MAX_SWITCH_TRICKS || !IsBattlerAlive(foe))
++    if (IsOnPlayerSide(battler) || IsDoubleBattle() || sSwitchTricks >= MAX_SWITCH_TRICKS || !IsBattlerAlive(foe)) // the friend's trick, not ours
+         return FALSE;
+     move = GetIncomingMove(battler, foe, gAiLogicData);
+     if (move == MOVE_NONE || GetMovePower(move) == 0)
