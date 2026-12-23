@@ -77,3 +77,10 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SquadLeader = {
     .images = sPicTable_SquadLeader,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader. HnS's BIKER in every way
+// (32x32, on his bike) but with frames and a palette of his own (hoenn_friend_pics.h).
+static const struct SpriteFrameImage sPicTable_Duke[] = {
+    overworld_ascending_frames(gObjectEventPic_Duke, 4, 4),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Duke = {TAG_NONE, OBJ_EVENT_PAL_TAG_DUKE, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 4, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_BIKE_TIRE, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_AcroBike, sPicTable_Duke, gDummySpriteAffineAnimTable};

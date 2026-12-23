@@ -17,3 +17,7 @@ const u16 gObjectEventPal_OfficerJenny[] = INCBIN_U16("graphics/hoenn/jenny/jenn
 // down, up, up, side, side) stacked in one column, SQUIRTLE's normal palette.
 const u32 gObjectEventPic_SquadLeader[] = INCBIN_U32("graphics/hoenn/squad/leader_overworld.4bpp");
 const u16 gObjectEventPal_SquadLeader[] = INCBIN_U16("graphics/hoenn/squad/leader_overworld.gbapal");
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader, drawn by tools/hoenn/draw_duke.py
+// over HnS's BIKER: the same 10 frames of 32x32, stacked in one column.
+const u32 gObjectEventPic_Duke[] = INCBIN_U32("graphics/hoenn/duke/duke_overworld.4bpp");
+const u16 gObjectEventPal_Duke[] = INCBIN_U16("graphics/hoenn/duke/duke_overworld.gbapal");
