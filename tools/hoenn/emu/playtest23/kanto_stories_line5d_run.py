@@ -60,15 +60,15 @@ check("ten names", any("ten names" in x for x in t))
 
 t = talk_to(E, f"{OUT}/n4.ss", "CeladonCity_FloristsHouse_hoenn", "hoenn_EventScript_Npc0", f"{OUT}/s1.ss", presses=4)
 show("the florist", t)
-check("the florist's seeds", any("1 of three" in x for x in t))
+check("the florist's seeds", any("1 of 3" in x for x in t))
 t = talk_to(E, f"{OUT}/s1.ss", "CeruleanCity_House3_hns", "EventScript_Granny", f"{OUT}/s2.ss", presses=4)
 show("CERULEAN's granny", t)
-check("the granny's seeds", any("2 of three" in x for x in t))
+check("the granny's seeds", any("2 of 3" in x for x in t))
 # the base save has no POKéBLOCK CASE: the WARDEN's first talk hands it over
 talk_to(E, f"{OUT}/s2.ss", "FuchsiaCity_SafariZoneEntrance_hns", "SafariWarden", f"{OUT}/s2b.ss", presses=6)
 t = talk_to(E, f"{OUT}/s2b.ss", "FuchsiaCity_SafariZoneEntrance_hns", "SafariWarden", f"{OUT}/s3.ss", presses=4)
 show("the WARDEN", t)
-check("the WARDEN's seeds", any("3 of three" in x for x in t))
+check("the WARDEN's seeds", any("3 of 3" in x for x in t))
 
 t = talk_to(E, f"{OUT}/s3.ss", CEL, "EventScript_GardenErika", f"{OUT}/e2.ss", presses=16, shots=f"{OUT}/plant")
 show("ERIKA plants the garden", t)
