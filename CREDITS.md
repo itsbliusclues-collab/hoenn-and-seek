@@ -131,6 +131,7 @@ Used with the artists' permission, with credit (`tools/hoenn/install_jenny_sprit
 - OFFICER JENNY's overworld sprite: [Teraneck](https://www.deviantart.com/teraneck), compiled from [kalarie](https://www.deviantart.com/kalarie)'s work
 - Armored MEWTWO's battle sprites: [othienka](https://www.deviantart.com/othienka) (fitted to 64x64 and 15 colours for Hoenn & Seek); its overworld sprite is othienka's too (cleaned of JPEG noise for Hoenn & Seek)
 - ATHLETE BROCK's, HYPE BEAST BRIDGETTE's and SKYDIVER AIDAN's trainer sprites: Pixels by Ejay (@ejayfernandez), commissioned for Hoenn & Seek (`tools/hoenn/import_friend_pics.py` converts them; the overworld sprites are drawn from them by `tools/hoenn/draw_friend_overworlds.py`)
+- Trainer and overworld sprites of HIROSHI, GUS, VANCE, HAMISH, DREW, ELLE, REID, TESSA, KOJI, MIKA, MIA & PIA and LILYCOVE MUSEUM's painter: Mashirosakura's "Gen 4-5 Trainers Gen3 OW" pack, free to use with credit; DREW's and ELLE's overworld sprites in it are by Young-Dante on deviantART (`tools/hoenn/import_trainer_pack.py` fits them to the game)
 
 ### Hoenn & Seek Battle Background Credits:
 Free to use with credit. `tools/hoenn/gen_hoenn_battle_art.py` converts them; the files as received are in `graphics/hoenn/battle_bg_src/`.

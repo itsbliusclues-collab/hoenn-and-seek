@@ -225,6 +225,10 @@ def palette_tags():
                          open(P("src/data/object_events/object_event_graphics_info.h")).read(), re.S):
         t = re.search(r"\.paletteTag = (\w+)", m.group(2))
         infos[m.group(1)] = t.group(1) if t else None
+    # Our own people, written {tileTag, paletteTag, ...}: partners may share a palette
+    for m in re.finditer(r"const struct ObjectEventGraphicsInfo (gObjectEventGraphicsInfo_\w+) = \{\w+, (\w+),",
+                         open(P("src/data/object_events/hoenn_people_graphics_info.h")).read()):
+        infos[m.group(1)] = m.group(2)
     tags = {}
     for m in re.finditer(r"\[(OBJ_EVENT_GFX_\w+)\]\s*=\s*&(gObjectEventGraphicsInfo_\w+)",
                          open(P("src/data/object_events/object_event_graphics_info_pointers.h")).read()):

@@ -1534,7 +1534,7 @@
         },
         {
           "type": "npc",
-          "gfx": "OBJ_EVENT_GFX_SAILOR_HNS",
+          "gfx": "OBJ_EVENT_GFX_HAMISH",
           "x": 7,
           "y": 5,
           "facing": "down",

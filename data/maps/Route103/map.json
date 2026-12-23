@@ -289,7 +289,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_TWIN_MIA",
-      "graphics_id": "OBJ_EVENT_GFX_TWIN",
+      "graphics_id": "OBJ_EVENT_GFX_MIA_PIA",
       "x": 12,
       "y": 8,
       "elevation": 3,
@@ -303,7 +303,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_TWIN_PIA",
-      "graphics_id": "OBJ_EVENT_GFX_TWIN",
+      "graphics_id": "OBJ_EVENT_GFX_MIA_PIA",
       "x": 12,
       "y": 9,
       "elevation": 3,

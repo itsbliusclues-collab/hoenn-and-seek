@@ -238,6 +238,18 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_SKYDIVER_AIDAN,
     TRAINER_PIC_FRONT_ATHLETE_BROCK,
     TRAINER_PIC_FRONT_OFFICER_JENNY, // Hoenn & Seek 2.3 P11
+    // Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante
+    TRAINER_PIC_FRONT_HIROSHI, // K20
+    TRAINER_PIC_FRONT_GUS, // errands
+    TRAINER_PIC_FRONT_VANCE, // K18
+    TRAINER_PIC_FRONT_HAMISH, // K4
+    TRAINER_PIC_FRONT_DREW, // K11
+    TRAINER_PIC_FRONT_ELLE, // K11
+    TRAINER_PIC_FRONT_REID, // K30
+    TRAINER_PIC_FRONT_TESSA, // K30
+    TRAINER_PIC_FRONT_KOJI, // K30
+    TRAINER_PIC_FRONT_MIKA, // K30
+    TRAINER_PIC_FRONT_MIA_PIA, // H25
     TRAINER_PIC_FRONT_COUNT,
     TRAINER_PIC_BACK_BRENDAN = TRAINER_PIC_FRONT_COUNT, // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
     TRAINER_PIC_BACK_MAY,

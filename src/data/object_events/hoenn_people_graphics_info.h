@@ -26,3 +26,161 @@ static const struct SpriteFrameImage sPicTable_Dan[] = {
     overworld_frame(gObjectEventPic_Dan, 2, 4, 8),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Dan = {TAG_NONE, OBJ_EVENT_PAL_TAG_DAN, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Dan, gDummySpriteAffineAnimTable};
+
+// Hoenn & Seek 2.3: our own characters, from the Gen 4-5 trainer pack by Mashirosakura and Young-Dante.
+// Partners share a palette (ELLE has DREW's, TESSA REID's, MIKA KOJI's): their maps are at the screen's palette limit.
+static const struct SpriteFrameImage sPicTable_Hiroshi[] = {
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Hiroshi, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hiroshi = {TAG_NONE, OBJ_EVENT_PAL_TAG_HIROSHI, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Hiroshi, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Gus[] = {
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Gus, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gus = {TAG_NONE, OBJ_EVENT_PAL_TAG_GUS, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Gus, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Vance[] = {
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Vance, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Vance = {TAG_NONE, OBJ_EVENT_PAL_TAG_VANCE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Vance, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Hamish[] = {
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Hamish, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hamish = {TAG_NONE, OBJ_EVENT_PAL_TAG_HAMISH, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Hamish, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Drew[] = {
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Drew, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drew = {TAG_NONE, OBJ_EVENT_PAL_TAG_DREW, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Drew, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Elle[] = {
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Elle, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Elle = {TAG_NONE, OBJ_EVENT_PAL_TAG_DREW, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Elle, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Reid[] = {
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Reid, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Reid = {TAG_NONE, OBJ_EVENT_PAL_TAG_REID, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Reid, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Tessa[] = {
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Tessa, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tessa = {TAG_NONE, OBJ_EVENT_PAL_TAG_REID, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Tessa, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Koji[] = {
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Koji, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Koji = {TAG_NONE, OBJ_EVENT_PAL_TAG_KOJI, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Koji, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_Mika[] = {
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Mika, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mika = {TAG_NONE, OBJ_EVENT_PAL_TAG_KOJI, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Mika, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_MiaPia[] = {
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 0),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 1),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 2),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 3),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 4),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 5),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 6),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 7),
+    overworld_frame(gObjectEventPic_MiaPia, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MiaPia = {TAG_NONE, OBJ_EVENT_PAL_TAG_MIA_PIA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_MiaPia, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_MuseumPainter[] = {
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 0),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 1),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 2),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 3),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 4),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 5),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 6),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 7),
+    overworld_frame(gObjectEventPic_MuseumPainter, 2, 4, 8),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MuseumPainter = {TAG_NONE, OBJ_EVENT_PAL_TAG_MUSEUM_PAINTER, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_MuseumPainter, gDummySpriteAffineAnimTable};

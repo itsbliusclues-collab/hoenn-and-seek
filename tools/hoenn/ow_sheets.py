@@ -139,6 +139,10 @@ def npc_frame_tiles():
                          open(P("src/data/object_events/object_event_graphics_info.h")).read(), re.S):
         s = re.search(r"\.size = (\d+)", m.group(2))
         infos[m.group(1)] = int(s.group(1)) // 32 if s else 16
+    # Our own people, written {tileTag, paletteTag, reflectionPaletteTag, size, ...}
+    for m in re.finditer(r"const struct ObjectEventGraphicsInfo (gObjectEventGraphicsInfo_\w+) = \{\w+, \w+, \w+, (\d+),",
+                         open(P("src/data/object_events/hoenn_people_graphics_info.h")).read()):
+        infos[m.group(1)] = int(m.group(2)) // 32
     out = {}
     for m in re.finditer(r"\[(OBJ_EVENT_GFX_\w+)\]\s*=\s*&(gObjectEventGraphicsInfo_\w+)",
                          open(P("src/data/object_events/object_event_graphics_info_pointers.h")).read()):

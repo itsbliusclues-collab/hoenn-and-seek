@@ -6745,7 +6745,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_BENJAMIN_2 ===
 Name: HIROSHI
 Class: Gentleman Hns
-Pic: Gentleman
+Pic: Hiroshi
 Gender: Male
 Music: Hg Suspicious 1
 Double Battle: No
@@ -7526,7 +7526,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_JESSICA_2 ===
 Name: DREW
 Class: Camper Hns
-Pic: Camper
+Pic: Drew
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -7559,7 +7559,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_WINSTON_2 ===
 Name: ELLE
 Class: Picnicker Hns
-Pic: Picnicker
+Pic: Elle
 Gender: Female
 Music: Hg Girl 1
 Items: Full Restore
@@ -7593,7 +7593,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_RICKY_5 ===
 Name: VANCE
 Class: Fisherman Hns
-Pic: Fisherman
+Pic: Vance
 Gender: Male
 Music: Hg Suspicious 2
 Double Battle: No
@@ -7896,7 +7896,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_DALTON_2 ===
 Name: HAMISH
 Class: Sailor Hns
-Pic: Sailor
+Pic: Hamish
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -8123,7 +8123,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_MADELINE_2 ===
 Name: MIA & PIA
 Class: Twins
-Pic: Twins
+Pic: Mia Pia
 Gender: Female
 Music: Twins
 Double Battle: Yes
@@ -8265,7 +8265,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 === TRAINER_CRISTIN_2 ===
 Name: REID
 Class: Cooltrainer Hns
-Pic: Cooltrainer M
+Pic: Reid
 Gender: Male
 Music: Cool
 Items: Full Restore
@@ -8307,7 +8307,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_CRISTIN_3 ===
 Name: TESSA
 Class: Cooltrainer Hns
-Pic: Cooltrainer F
+Pic: Tessa
 Gender: Female
 Music: Cool
 Items: Full Restore
@@ -8350,7 +8350,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_DYLAN_2 ===
 Name: KOJI
 Class: Black Belt Hns
-Pic: Black Belt
+Pic: Koji
 Gender: Male
 Music: Hg Boy 1
 Double Battle: No
@@ -8393,7 +8393,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === TRAINER_DYLAN_3 ===
 Name: MIKA
 Class: Battle Girl
-Pic: Battle Girl
+Pic: Mika
 Gender: Female
 Music: Hg Girl 1
 Double Battle: No
@@ -8723,7 +8723,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 === TRAINER_CORY_2 ===
 Name: GUS
 Class: Burglar Hns
-Pic: Burglar Hns
+Pic: Gus
 Gender: Male
 Music: Hg Suspicious 1
 Double Battle: No

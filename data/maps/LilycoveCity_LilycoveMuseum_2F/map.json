@@ -84,7 +84,7 @@
     },
     {
       "local_id": "LOCALID_HOENN_MUSEUM_PAINTER",
-      "graphics_id": "OBJ_EVENT_GFX_ARTIST",
+      "graphics_id": "OBJ_EVENT_GFX_MUSEUM_PAINTER",
       "x": 3,
       "y": 3,
       "elevation": 3,
