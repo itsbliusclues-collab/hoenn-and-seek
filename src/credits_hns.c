@@ -87,6 +87,9 @@ static EWRAM_DATA struct CreditsData *sCreditsData = {0};
 
 static const u16 sCredits_Pal[] = INCBIN_U16("graphics/credits/credits.gbapal");
 static const u32 sCreditsCopyrightEnd_Gfx[] = INCBIN_U32("graphics/credits/the_end_copyright.4bpp.smol");
+// HS2: THE END? (see DrawTheEnd), drawn by tools/hoenn/draw_hs2_titles.py
+static const u32 sTheEndQuestionMark_Gfx[] = INCBIN_U32("graphics/credits/hs2_question_mark.4bpp");
+#define QUESTION_MARK_TILE 90 // right after the_end_copyright's tiles
 
 static void SpriteCB_CreditsMonBg(struct Sprite *);
 static void Task_WaitPaletteFade(u8);
@@ -1237,6 +1240,7 @@ static void LoadTheEndScreen(u16 tileOffsetLoad, u16 tileOffsetWrite, u16 palOff
     u16 i;
 
     DecompressDataWithHeaderVram(sCreditsCopyrightEnd_Gfx, (void *)(VRAM + tileOffsetLoad));
+    CpuCopy32(sTheEndQuestionMark_Gfx, (void *)(VRAM + tileOffsetLoad + QUESTION_MARK_TILE * TILE_SIZE_4BPP), sizeof(sTheEndQuestionMark_Gfx));
     LoadPalette(gIntroCopyright_Pal, palOffset, sizeof(gIntroCopyright_Pal));
 
     baseTile = (palOffset / 16) << 12;
@@ -1279,6 +1283,22 @@ static void DrawTheEnd(u16 offset, u16 palette)
 
     for (pos = 0; pos < 32 * 32; pos++)
         ((u16 *) (VRAM + offset))[pos] = baseTile + 1;
+
+    // HS2 (Dec 23, Brock): it says THE END? while there's more to come, which is after
+    // the Johto and Kanto champions and RED. Only the credits from PANGEA's HEART,
+    // the real ending, say THE END.
+    if (HoennCreditsPageCount() == 0)
+    {
+        DrawLetterMapTiles(sTheEnd_LetterMap_T, 1, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_H, 5, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_E, 9, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_E, 14, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_N, 18, 7, offset, palette);
+        DrawLetterMapTiles(sTheEnd_LetterMap_D, 22, 7, offset, palette);
+        for (pos = 0; pos < 3 * 5; pos++)
+            ((u16 *) (VRAM + offset + (7 + pos / 3) * 64))[26 + pos % 3] = baseTile + QUESTION_MARK_TILE + pos;
+        return;
+    }
 
     DrawLetterMapTiles(sTheEnd_LetterMap_T, 3, 7, offset, palette);
     DrawLetterMapTiles(sTheEnd_LetterMap_H, 7, 7, offset, palette);
