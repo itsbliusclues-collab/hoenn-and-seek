@@ -138,7 +138,8 @@ After CERULEAN (`HOENN_ROBIN_CERULEAN`), ROBIN, CAMPER DREW and PICNICKER ELLE s
 
 **K21:** both CYCLING ROAD gates run HnS's one trigger script (`Gate_CeladonCity_Route16_TriggerScript`); its Enter/Exit branches `call HoennSeek_EventScript_CycleEnter`/`CycleExit`, which ask `specialvar HoennCyclingGate` which gate it is. The clock is the play time (`HoennCyclingStart`/`HoennCyclingFinish` in `src/hoenn_stories.c`: seconds mod 32768 + the frame in two vars, times in tenths, best in `VAR_HOENN_CYCLE_BEST`).
 
-- **Test:** `kanto_stories_line4j_run.py` (rides one step onto a gate's trigger column with `gPlayerAvatar.flags` poked to the bike, and warps instead of riding the road).
+- **DUKE's look (Dec 22, Aidan):** an edit of HnS's BIKER, battle pic and overworld: blond pompadour, shades, purple jacket with a white fur collar, purple bike with a gold crown. `tools/hoenn/draw_duke.py` draws both into `graphics/hoenn/duke/` (`TRAINER_PIC_FRONT_DUKE`, `OBJ_EVENT_GFX_DUKE`, a palette of his own on screen). His starter in ROUTE 16's gate and the road's bikers keep the ordinary sprites.
+- **Test:** `kanto_stories_line4j_run.py` (rides one step onto a gate's trigger column with `gPlayerAvatar.flags` poked to the bike, and warps instead of riding the road). `duke_sprite_run.py` shows his sprites from every side and in battle.
 
 ## Line 4k: the song of JIGGLYPUFF (K16)
 

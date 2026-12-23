@@ -245,6 +245,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_KESSLER, // Hoenn & Seek: ROCKET's chief scientist (K5)
     TRAINER_PIC_FRONT_LESTER, // Hoenn & Seek 2.3, H61
     TRAINER_PIC_FRONT_FARREN, // Hoenn & Seek 2.3: the CASTFORM scientist
+    TRAINER_PIC_FRONT_DUKE, // Hoenn & Seek 2.3: the CYCLING ROAD gang's leader
     TRAINER_PIC_FRONT_COUNT,
     TRAINER_PIC_BACK_BRENDAN = TRAINER_PIC_FRONT_COUNT, // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
     TRAINER_PIC_BACK_MAY,

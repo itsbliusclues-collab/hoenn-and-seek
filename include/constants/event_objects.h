@@ -609,7 +609,9 @@
 #define OBJ_EVENT_GFX_LESTER                    561
 // Hoenn & Seek 2.3: FARREN, the WEATHER INSTITUTE's CASTFORM scientist (tools/hoenn/draw_farren_sprites.py)
 #define OBJ_EVENT_GFX_FARREN                    562
-#define NUM_OBJ_EVENT_GFX                        563
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader (tools/hoenn/draw_duke.py)
+#define OBJ_EVENT_GFX_DUKE                      563
+#define NUM_OBJ_EVENT_GFX                        564
 
 
 // These are dynamic object gfx ids.
@@ -823,6 +825,7 @@
 #define OBJ_EVENT_PAL_TAG_KESSLER                 0x11A9 // Hoenn & Seek: KESSLER
 #define OBJ_EVENT_PAL_TAG_LESTER                  0x11AA // Hoenn & Seek 2.3, H61
 #define OBJ_EVENT_PAL_TAG_FARREN                  0x11AB // Hoenn & Seek 2.3
+#define OBJ_EVENT_PAL_TAG_DUKE                    0x11AC // Hoenn & Seek 2.3
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

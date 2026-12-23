@@ -664,6 +664,9 @@ const u16 gTrainerPalette_Lester[] = INCBIN_U16("graphics/hoenn/people/lester_fr
 // (tools/hoenn/draw_farren_sprites.py)
 const u32 gTrainerFrontPic_Farren[] = INCBIN_U32("graphics/hoenn/people/farren_front_pic.4bpp.smol");
 const u16 gTrainerPalette_Farren[] = INCBIN_U16("graphics/hoenn/people/farren_front_pic.gbapal");
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader: an edit of the BIKER's pic (tools/hoenn/draw_duke.py)
+const u32 gTrainerFrontPic_Duke[] = INCBIN_U32("graphics/hoenn/duke/duke_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Duke[] = INCBIN_U16("graphics/hoenn/duke/duke_front_pic.gbapal");
 
 const u8 gTrainerBackPic_Brendan[] = INCBIN_U8("graphics/trainers/back_pics/brendan.4bpp");
 const u8 gTrainerBackPic_May[] = INCBIN_U8("graphics/trainers/back_pics/may.4bpp");
@@ -929,6 +932,7 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_KESSLER, gTrainerFrontPic_Kessler, gTrainerPalette_Kessler),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_LESTER, gTrainerFrontPic_Lester, gTrainerPalette_Lester),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_FARREN, gTrainerFrontPic_Farren, gTrainerPalette_Farren),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_DUKE, gTrainerFrontPic_Duke, gTrainerPalette_Duke),
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =

@@ -33,3 +33,7 @@ const u16 gObjectEventPal_Kessler[] = INCBIN_U16("graphics/hoenn/kessler/kessler
 // (tools/hoenn/draw_lester.py); 9 frames of 16x32.
 const u32 gObjectEventPic_Lester[] = INCBIN_U32("graphics/hoenn/people/lester_overworld.4bpp");
 const u16 gObjectEventPal_Lester[] = INCBIN_U16("graphics/hoenn/people/lester_overworld.gbapal");
+// Hoenn & Seek 2.3: DUKE, the CYCLING ROAD gang's leader, drawn by tools/hoenn/draw_duke.py
+// over HnS's BIKER: the same 10 frames of 32x32, stacked in one column.
+const u32 gObjectEventPic_Duke[] = INCBIN_U32("graphics/hoenn/duke/duke_overworld.4bpp");
+const u16 gObjectEventPal_Duke[] = INCBIN_U16("graphics/hoenn/duke/duke_overworld.gbapal");
