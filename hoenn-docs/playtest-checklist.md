@@ -1804,3 +1804,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] GREEN on the cape: say NO to her tag battle. The two grunts leave by the stairs and come back up them next time.
 - [ ] Friends' lines after your events no longer end on "That was you, right?". Do the calls from BRENDAN, MAY, ETHAN and LYRA still sound like them?
 - [ ] SILVER reading GIOVANNI's letter: no name card on the letter itself, `???` or his name on his own lines.
+
+## Hoenn's night lights (Dec 23; `notes/time-and-weather.md`)
+- [ ] Stand in RUSTBORO or MAUVILLE from evening into night: do the windows and lamps come up as smoothly as GOLDENROD's?

@@ -25,7 +25,7 @@ And by topic:
 |---|---|
 | Wild tables, weather tables, swarms, the living dex, one-time and roaming Pokémon, the Safaris, which species exist | `wild-pokemon.md` |
 | Pokémon on the map: scenery, pets, leaders' partners, what they say, how much a screen can hold | `overworld-pokemon.md` |
-| Weekdays, nights, weekly resets, special weather days, festivals | `time-and-weather.md` |
+| Weekdays, nights, lit windows and lamps, weekly resets, special weather days, festivals | `time-and-weather.md` |
 | Trainer teams, level scaling, level caps, gyms, the League, elites, RED | `trainers-and-levels.md` |
 | Battle backgrounds | `battle-backgrounds.md` |
 | Where leaders go on weekends, gym guides, the seven weekend chains | `leaders-weekends.md` |
@@ -87,7 +87,7 @@ What's left after THE END?, Dec 23 (the linker prints the first two at the end o
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,458,596 B release, 26,569,300 B debug | 6,930 KB, 6,822 KB |
+| ROM | 26,459,108 B release, 26,569,828 B debug | 6,930 KB, 6,821 KB |
 | **EWRAM** | 256,388 B (97.80%) | **5,756 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |

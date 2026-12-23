@@ -724,6 +724,7 @@
 #define LIGHT_TYPE_SMALL_LAMP           3
 #define LIGHT_TYPE_LIGHTHOUSE           4
 #define LIGHT_TYPE_BATTLE_FRONTIER_ARCH 5
+#define LIGHT_TYPE_HOENN_LAMP           6 // HS2: SMALL_LAMP for RUSTBORO's lamp posts, whose bulb is half a tile lower
 
 #define FIRST_DECORATION_SPRITE_GFX OBJ_EVENT_GFX_PICHU_DOLL
 

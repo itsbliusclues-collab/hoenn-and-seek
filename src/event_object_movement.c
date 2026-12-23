@@ -3167,6 +3167,17 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
         sprite->x += 8;
         sprite->y += 7 + sprite->centerToCornerVecY;
         break;
+#if IS_HNS
+    case LIGHT_TYPE_HOENN_LAMP: // as LIGHT_TYPE_SMALL_LAMP, 8 pixels lower
+        sprite->centerToCornerVecX = -(16 >> 1);
+        sprite->centerToCornerVecY = -(16 >> 1);
+        sprite->oam.priority = 1;
+        sprite->oam.objMode = ST_OAM_OBJ_BLEND;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        sprite->x += 8;
+        sprite->y += 15 + sprite->centerToCornerVecY;
+        break;
+#endif
     case LIGHT_TYPE_LIGHTHOUSE:
         sprite->centerToCornerVecX = -(32 >> 1);
         sprite->centerToCornerVecY = -(32 >> 1);
