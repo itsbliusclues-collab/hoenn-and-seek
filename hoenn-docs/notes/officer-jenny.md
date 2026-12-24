@@ -74,7 +74,7 @@ Five cases in VERMILION, CERULEAN, CELADON, LAVENDER and VIRIDIAN.
 - **`callnative HoennSeek_JennyHalt` goes before `lock`** in any script on her or her GROWLITHE, or it freezes them between two tiles.
 - **`gen_hoenn_jenny.py` checks a beat:** no walls, doors, triggers or other people's tiles, one elevation, and no turning straight back where a GROWLITHE is behind her. `check_screens.py` counts her at every tile of it, so a long beat in a full city fails there: shorten it.
 - **Told by** three POKéMON CENTER people (CHERRYGROVE, VERMILION, OLDALE), her call after dark (`HOENN_CALL_JENNY_PATROL`), her phone page and the journal row JENNY_PATROL, found once all three sisters are beaten.
-- **Test:** `playtest23/jenny_patrol_run.py [beats|post|talk|battle|save|phone|hints|leave]`.
+- **Test:** `playtest23/jenny_patrol_run.py [beats|post|talk|battle|lose|save|phone|hints|leave]`.
 
 ## HOENN's sister (2.3 P11c)
 

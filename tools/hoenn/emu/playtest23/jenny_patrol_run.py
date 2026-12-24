@@ -1,6 +1,6 @@
 """2.3 P11d: OFFICER JENNY's night patrol (src/hoenn_jenny_patrol.c).
 Run from ~/emu after tools/hoenn/emu/setup.sh (pt.gba/pt.elf = the debug build):
-    python3 .../playtest23/jenny_patrol_run.py [beats|post|battle|talk|save|phone|hints|leave ...]   (default: all)
+    python3 .../playtest23/jenny_patrol_run.py [beats|post|battle|lose|talk|save|phone|hints|leave ...]   (default: all)
 Prints ok/FAIL per check, writes screenshots to ~/emu/jpat/, exits 1 if anything failed.
 
 beats   every city at night: you stand at the side while she walks. She stays on the beat's
@@ -9,6 +9,7 @@ post    the nights she doesn't walk (LOOKER, the gauntlet, AZALEA's grunt, PETRE
 talk    every way her talk can end asks for a battle; talking to her and her GROWLITHE in mid-step
 battle  each of the five teams at the right badges; once a night, again the next night; NO; the flags
 save    save in the middle of a beat and continue: she's still walking
+lose    she beats you: black out, no second try tonight
 phone   the patrol page on her contact, her call
 hints   the three people who tell you about the beats
 leave   a solved case reported mid-beat, walking away and back, daybreak
@@ -297,6 +298,31 @@ def battle(night):
             ok(not E.getflag(m, DAILY + region), "the next night she has a battle again")
 
 
+def lose(night):
+    """She beats you: you black out as in any battle, and tonight's battle is used up."""
+    case = next(c for c in CASES if c["key"] == "MEDICINE")
+    DAILY, WON = F("FLAG_HOENN_DAILY_JENNY_SPAR", "FLAG_HOENN_JENNY_SPAR_WON")
+    s = arrive(night, case, "x0", step=1)
+    pp, bm = E.s("gPlayerParty"), E.s("gBattleMons")
+    E.run([f"loadstate {s}", f"w16 {pp + 86:x} 1"] + [f"w16 {pp + 100 * i + 86:x} 0" for i in range(1, 6)] + ["savestate jpat/x1.ss"])
+    t, s = talk_her("jpat/x1.ss", case, "x_t", ["A"] * 9)
+    E.steps(s, s, [("wait", 900)])
+    ok(in_battle(s), "lose: the battle starts")
+    for _ in range(12):  # our last Pokémon at 1 HP SPLASHes at full-strength foes
+        cmds = [f"loadstate {s}"]
+        for _ in range(6):
+            cmds += [f"w16nz {bm + 42:x} 1"] + [f"w16 {bm + 12 + 2 * m:x} 150" for m in range(4)] + ["press A 4", "wait 60"] * 3
+        E.run(cmds + [f"savestate {s}"])
+        if not in_battle(s):
+            break
+    E.steps(s, s, [("A", 4), ("wait", 90)] * 16 + [("B", 4), ("wait", 60)] * 6 + [("shot", "jpat/lose_after.png")])
+    ok(not in_battle(s) and E.where(s)[0] != case["city"]["map"], f"lose: blacked out to {E.where(s)[:3]}")
+    ok(E.getflag(s, DAILY) and not E.getflag(s, WON), "lose: tonight's battle is used, and she isn't beaten")
+    s = arrive(s, case, "x2", step=1)
+    t, s = talk_her(s, case, "x_2", ["A"] * 6 + ["B"] * 4)
+    ok(t and not any(ASK["JOHTO"] in x for x in t), "lose: no second try tonight")
+
+
 def talk(night):
     C = {c["key"]: c for c in CASES}
     kb = F(*[f"FLAG_BADGE{i:02d}_GET" for i in range(9, 17)])
@@ -480,7 +506,7 @@ def hints(night):
 
 
 def main():
-    parts = sys.argv[1:] or ["beats", "post", "talk", "battle", "save", "phone", "hints", "leave"]
+    parts = sys.argv[1:] or ["beats", "post", "talk", "battle", "lose", "save", "phone", "hints", "leave"]
     night = base(21)
     for p in parts:
         print("==", p, flush=True)
