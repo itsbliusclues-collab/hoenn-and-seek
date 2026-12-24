@@ -1821,3 +1821,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## The stolen ORBS (H69, Dec 23; `notes/orbs-story.md`)
+- [ ] MAGMA's dig: is the steam fair on foot, on the BIKE and running, or does it catch you too often?
+- [ ] The sunken shrine's currents: do they feel like a small puzzle, and is the way back out clear?
+- [ ] SEAFOAM's double (sun against rain) at your own level: hard enough for the end of a story?
+- [ ] With your own titan already caught, does the last scene still land?

@@ -39,6 +39,7 @@ And by topic:
 | Starter scenes, the Squirtle Squad, the smaller species events | `events-starters-and-species.md` |
 | Hidden places and long chains: ABSOL, METEOR FALLS, the desert song, night dives, the ice chamber, the UNOWN cipher, the stampede and more | `events-hidden-places.md` |
 | Legendary and mythical Pokémon | `events-legendaries.md` |
+| The stolen ORBS: BLAZE and RIPTIDE, MAGMA's dig, the sunken shrine, SEAFOAM's storm | `orbs-story.md` |
 | 2.3's story lines, K1–K34 and H24–H68 | `stories-kanto.md`, `stories-hoenn.md` |
 | Errands, in-game trades, GREEN | `errands-trades-green.md` |
 | PANGEA: unlock, streaming, behaviours, reactions, CELEBI, the finale | `pangea-systems.md` |

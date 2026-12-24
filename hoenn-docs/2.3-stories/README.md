@@ -5,7 +5,7 @@ Brock: "Kanto and Hoenn feel empty and lifeless." These are small story lines in
 - `overview.md`: how a story works in the journal, the three reward pools (MAHOGANY's shop items, TM100–TM123, items for raising Pokémon), every decision with its default, and what Brock provides.
 - `kanto.md`: K1–K34, with Brock's answers at the top (Dec 11, 7:51 PM CT).
 - `hoenn.md`: H1–H68.
-- `hoenn-teams.md`: the AQUA/MAGMA stories H69–H76. Brock picked option C (8:27 PM CT): H69 is the KYOGRE/GROUDON story, the MANAPHY sea temple is a smaller AQUA story after it (H76), no HEATRAN for now.
+- `hoenn-teams.md`: the AQUA/MAGMA stories H69–H76. **H69 is built** (Dec 23, `notes/orbs-story.md`). Brock picked option C (8:27 PM CT): H69 is the KYOGRE/GROUDON story, the MANAPHY sea temple is a smaller AQUA story after it (H76), no HEATRAN for now.
 
 ## Standing rules (Brock)
 
