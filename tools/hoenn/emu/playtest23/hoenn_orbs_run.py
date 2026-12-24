@@ -8,21 +8,27 @@ blue     the crew -> the buoy, DIVE, the sea-floor door, up into the hall -> RIP
 between  one ORB, then both: the leaders leave, SEAFOAM
 sea      ROUTE 19's rain, ROUTE 20's sun, the double, the thanks -> DONE
 after    BLAZE's camp, RIPTIDE's hideout, the leaders back, the fog-day gate
+lose     knocked out at SEAFOAM: they're still there; one Pokémon: sent away; from the right
+save     saved in the middle, and read back by a fresh emulator; a full BAG at the stand
+calls    MAY's call once the ORBS are gone, BRENDAN's when they're safe
+gate     the titans' weather needs the story's end, whatever is in the BAG
 legacy   had the ORBS already: copies, no items; caught: the other lines and the REPLICA ORB
-Screenshots + log in ~/emu/orbs/."""
-import os, sys
+Screenshots go in ./orbs/. Sections can run side by side, each in its own copy of
+~/emu (harness, pt.gba, pt.elf, pt/birch1.ss): they share state files otherwise."""
+import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-from pt import Emu, map_of, resolve
+from pt import Emu, ROOT, map_of, resolve
 from hoenn_items import item_ids
 
 OUT = "orbs"
-os.makedirs(os.path.join(os.path.expanduser("~/emu"), OUT), exist_ok=True)
+os.makedirs(OUT, exist_ok=True)
 E = Emu("pt.gba", "pt.elf")
 F = ["LEGACY", "RED_BACK", "BLUE_BACK", "TOLD_TABITHA", "TOLD_CREW", "BLAZE_GONE", "RIPTIDE_GONE", "REWARDED"]
 C = resolve(*[f"FLAG_HOENN_ORBS_{f}" for f in F], "VAR_HOENN_ORBS_STATE", "FLAG_HOENN_TEAMS_DOUBLE_WON",
             "FLAG_HOENN_GOT_ORBS", "FLAG_HOENN_CAUGHT_KYOGRE", "FLAG_HOENN_CAUGHT_GROUDON", "FLAG_HOENN_MAGMA_DONE",
             "FLAG_HOENN_AQUA_DONE", "FLAG_HOENN_HIDE_SUMMIT_LEADERS", "VAR_MT_PYRE_STATE",
+            "FLAG_HOENN_BM_PHONE", "FLAG_HAS_MATCH_CALL", "FLAG_HOENN_CALL_ORBS_STOLEN", "FLAG_HOENN_CALL_ORBS_SAFE",
             "FLAG_DISABLE_TRAINERS", "VAR_REPEL_STEP_COUNT", "FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE",
             "FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE", "FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA")
 C.update(item_ids("ITEM_RED_ORB", "ITEM_BLUE_ORB", "ITEM_STAR_PIECE"))
@@ -46,13 +52,18 @@ def idle(state):
     return ((w >> sh) & 0xFF, (w >> (sh + 8)) & 0xFF) == (2, 0)
 
 
+def now(state):
+    """The box that's up already: E.talk only reports what comes after it."""
+    return E.parse_text(E.read_words(state, E.s("gStringVar4"), 128) + [0xFFFFFFFF] * 128)[0]
+
+
 def finish(state, shots=None, rounds=12):
     """Read with B until the script is over; every text on the way."""
-    texts = []
+    texts = [now(state)]
     for i in range(rounds):
+        texts += E.talk(state, state, keys=["B"] * 6, wait=110, shots=shots and f"{shots}_{i}")
         if idle(state):
             break
-        texts += E.talk(state, state, keys=["B"] * 6, wait=110, shots=shots and f"{shots}_{i}")
     return texts
 
 
@@ -90,7 +101,7 @@ def talk_at(s, mapname, x, y, face, tag, presses=4):
 def has(t, w): return any(w in x for x in t)
 
 
-def battle(s, mapname, x, y, face, tag, pre=8):
+def battle(s, mapname, x, y, face, tag, pre=8, moves=()):
     """Talk, win, and read what comes after."""
     g = at(s, mapname, x, y, tag + "g")
     out = f"{OUT}/{tag}.ss"
@@ -100,9 +111,9 @@ def battle(s, mapname, x, y, face, tag, pre=8):
             break
         t += E.talk(out, out, keys=["B"], shots=f"{OUT}/{tag}w{k}")
     check(f"{tag}: the battle starts", E.where(out)[3])
-    for k in range(60):
+    for k in range(140):
         E.unstick_party(out)
-        bt, still = E.fight(out, out, rounds=1, hp=1, guard=True, every=1)
+        bt, still = E.fight(out, out, rounds=1, hp=1, guard=True, every=1, moves=moves)
         t += bt
         if not still or has(bt, "defeated"):
             break
@@ -163,12 +174,15 @@ def vents():
     E.run(cmds)
     g = at(s, "MagmaHideout_Dig_hoenn", 9, 31, "v1")
     t = []
-    for i in range(6):
-        t += E.talk(g, f"{OUT}/v2.ss", keys=["SELECT"], wait=60, shots=f"{OUT}/push{i}")
+    for i in range(6):  # wait for the next blast
+        E.run([f"loadstate {g}", "wait 60", f"shot {OUT}/push{i}.png", f"savestate {OUT}/v2.ss"])
         g = f"{OUT}/v2.ss"
-        if has(t, "steam"):
+        if not idle(g):
             break
+    E.run([f"loadstate {g}", "wait 60", f"savestate {g}"])
+    t = [now(g)]
     finish(g)
+    print("    ", t, E.where(g))
     check("the steam pushes you back", has(t, "blast of steam") and tuple(E.where(g)[1:3]) == (9, 32))
 
 
@@ -189,7 +203,7 @@ def blue():
            "press A 4", "wait 400", f"shot {OUT}/up.png", f"savestate {OUT}/sf4.ss"])
     check("up into the hall", E.where(f"{OUT}/sf4.ss")[0] == "SunkenShrine_Hall_hoenn")
     st, t = battle(st, "SunkenShrine_Orb_hoenn", 11, 13, "UP", "riptide")
-    check("RIPTIDE's scene", has(t, "it knows it's home") or has(t, "It knows it's home"))
+    check("RIPTIDE's scene", has(t, "It knows it’s home"))
     check("RIPTIDE dives away", E.getflag(st, fl("RIPTIDE_GONE")))
     st, t = talk_at(st, "SunkenShrine_Orb_hoenn", 11, 11, "UP", "blueorb")
     check("the BLUE ORB is in the BAG", E.has_item(st, C["ITEM_BLUE_ORB"]) and E.getflag(st, fl("BLUE_BACK")))
@@ -223,13 +237,13 @@ def sea(legacy=False):
     shot(g, tag + "r20", frames=120)
     t = finish(g)
     check("ROUTE 20's split sky", has(t, "sun is burning") and E.getvar(g, V) == 3)
-    st, t = battle(poke(s, "s3", vars_={V: 3}), "Route20_hns", 32, 11, "LEFT", tag + "seafoam", pre=8)
+    st, t = battle(poke(s, "s3", vars_={V: 3}), "Route20_hns", 32, 11, "LEFT", tag + "seafoam", pre=8, moves=(129,) * 4)  # SWIFT: both foes
     check("the thieves argue, the leaders come", has(t, "It hears me") and has(t, "enough, BLAZE"))
     check("the right last lines", has(t, "traveling with" if legacy else "It never looked at me"))
     check("DONE, with STAR PIECES", E.getvar(st, V) == 6 and E.has_item(st, C["ITEM_STAR_PIECE"])
           and E.getflag(st, C["FLAG_HOENN_GOT_ORBS"]) and E.getflag(st, fl("REWARDED")))
     if legacy:
-        check("the REPLICA ORB", has(t, "BLAZE's copy"))
+        check("the REPLICA ORB", has(t, "BLAZE’s copy"))
     shot(st, tag + "sea_after", frames=60)
 
 
@@ -257,7 +271,88 @@ def legacy():
     sea(legacy=True)
 
 
-ALL = dict(pyre=pyre, red=red, vents=vents, blue=blue, between=between, sea=sea, after=after, legacy=legacy)
+def party_hp(state, name, hps):
+    """Set the party's HP (0: fainted). None leaves one alone."""
+    p, out = E.s("gPlayerParty"), f"{OUT}/{name}.ss"
+    E.run([f"loadstate {state}"] + [f"w16 {p + 100 * i + 86:x} {h}" for i, h in enumerate(hps) if h is not None]
+          + ["wait 2", f"savestate {out}"])
+    return out
+
+
+def lose():
+    s = base(3, on=[fl("RED_BACK"), fl("BLUE_BACK")])
+    st, t = talk_at(party_hp(s, "l1", [None] + [0] * 5), "Route20_hns", 32, 11, "LEFT", "onemon", presses=8)
+    check("one Pokémon: sent away", has(t, "One POK") and not E.where(st)[3] and E.getvar(st, V) == 3)
+    g = at(party_hp(s, "l2", [1, 1, 0, 0, 0, 0]), "Route20_hns", 29, 11, "loseg")
+    out = f"{OUT}/lose.ss"
+    E.talk(g, out, face="RIGHT", presses=8, shots=f"{OUT}/lose")
+    for k in range(20):
+        if E.where(out)[3]:
+            break
+        E.talk(out, out, keys=["B"])
+    check("from the left: the battle", E.where(out)[3])
+    for k in range(40):
+        E.run([f"loadstate {out}", "mash A 6 40", f"savestate {out}"])
+        if not E.where(out)[3]:
+            break
+    finish(out)
+    print("     after the knockout:", E.where(out), "state", E.getvar(out, V))
+    check("knocked out: somewhere else, the story waits", E.where(out)[0] != "Route20_hns" and E.getvar(out, V) == 3)
+    g = at(out, "Route20_hns", 30, 9, "lose2")
+    shot(g, "lose2")
+
+
+def save():
+    s = base(1, on=[fl("RED_BACK"), fl("TOLD_CREW"), fl("RIPTIDE_GONE")])
+    g = at(s, "SunkenShrine_Orb_hoenn", 11, 11, "sv0")
+    out, p = f"{OUT}/sv1.ss", f"{OUT}/orbs.sav"
+    if os.path.exists(p):
+        os.remove(p)
+    E.run([f"load {p}", f"loadstate {g}", "press B 4", "wait 30", "press START 4", "wait 40", f"shot {OUT}/menu.png"]
+          + ["press DOWN 4", "wait 10"] * 3 + ["press A 4", "wait 60", "mash A 10 40", "wait 300"])
+    E.run([f"load {p}", "wait 300", "mash START 6 40", "mash A 3 60", "wait 400", "press B 4", "wait 60",
+           f"savestate {out}", f"shot {OUT}/reload.png"])
+    check("saved in the shrine: back in the shrine", E.where(out)[0] == "SunkenShrine_Orb_hoenn"
+          and E.getvar(out, V) == 1 and E.getflag(out, fl("RED_BACK")) and E.getflag(out, fl("RIPTIDE_GONE")))
+    t = E.talk(out, out, face="UP", presses=4, shots=f"{OUT}/svorb") + finish(out)
+    check("the BLUE ORB after a reload", E.has_item(out, C["ITEM_BLUE_ORB"]))
+
+
+def calls():
+    ev = resolve(*sorted(set(re.findall(r"FLAG_HOENN_CALL_\w+", " ".join(
+        open(os.path.join(ROOT, "include/constants", f)).read()
+        for f in os.listdir(os.path.join(ROOT, "include/constants")) if f.startswith("hoenn"))))))
+    done = [v for k, v in ev.items() if v and not k.endswith(("ORBS_STOLEN", "ORBS_SAFE"))]
+    for state, word, flag, tag in ((1, "MT. PYRE", "FLAG_HOENN_CALL_ORBS_STOLEN", "stolen"),
+                                   (6, "SEAFOAM", "FLAG_HOENN_CALL_ORBS_SAFE", "safe")):
+        s = base(state, on=[C["FLAG_HOENN_BM_PHONE"], C["FLAG_HAS_MATCH_CALL"], *done])
+        g = at(s, "LittlerootTown", 10, 10, tag + "g")
+        out, t = f"{OUT}/{tag}.ss", []
+        for _ in range(5):
+            t += E.walk_read(g, out, "LLLRRR" * 14, shots=f"{OUT}/{tag}", after=8)
+            g = out
+            if E.getflag(out, C[flag]):
+                break
+        for x in t:
+            print("    ", x[:220])
+        check(f"the call: {tag}", E.getflag(out, C[flag]))
+
+
+def gate():
+    s = base(1, on=[fl("LEGACY")])
+    s = E.give_item(E.give_item(s, f"{OUT}/g1.ss", C["ITEM_RED_ORB"]), f"{OUT}/g2.ss", C["ITEM_BLUE_ORB"])
+    seen = {}
+    for tag, kw in (("hunt", {}), ("done", dict(flags_on=[C["FLAG_HOENN_GOT_ORBS"]], vars_={V: 6}))):
+        p = poke(s, "g" + tag, **kw)
+        seen[tag] = []
+        for stage in range(7):
+            q = E.set_weather_stage(p, f"{OUT}/gs.ss", stage)
+            seen[tag].append(E.weather(at(q, "Route19_hns", 20, 30, "gw")))
+    print("     ROUTE 19 by stage:", seen)
+    check("the BLUE ORB's downpour only after the story", seen["hunt"] != seen["done"])
+
+
+ALL = dict(pyre=pyre, red=red, vents=vents, blue=blue, between=between, sea=sea, after=after, lose=lose, save=save, calls=calls, gate=gate, legacy=legacy)
 if __name__ == "__main__":
     want = sys.argv[1:] or ["all"]
     for k, f in ALL.items():

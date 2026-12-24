@@ -114,7 +114,7 @@ u16 HoennOrbsDueCall(void)
 // battle and menu, so the map's ON_RESUME starts it again.
 
 #define METATILE_DIG_VENT       0x3B9
-#define METATILE_DIG_VENT_STEAM 0x3BE // and 0x3BF, a little out of step
+#define METATILE_DIG_VENT_STEAM 0x3BE // and 0x3BF, the cloud's other step
 
 #define STEAM_CYCLE 192 // frames
 #define STEAM_ON     96
@@ -128,13 +128,14 @@ static const struct { u8 x, y, width, offset; } sVentRows[] =
 
 #define tTimer data[0]
 #define tDrawn data[1] // a bit per row: which ones are drawn steaming
+#define STEAM_BILLOW 16 // frames per step of the cloud
 
 static bool32 RowIsSteaming(u32 row, u32 timer)
 {
     return (timer + sVentRows[row].offset) % STEAM_CYCLE < STEAM_ON;
 }
 
-static void DrawVentRow(u32 row, bool32 steam)
+static void DrawVentRow(u32 row, bool32 steam, u32 step)
 {
     u32 i;
 
@@ -142,7 +143,7 @@ static void DrawVentRow(u32 row, bool32 steam)
     {
         s16 x = sVentRows[row].x + i + MAP_OFFSET, y = sVentRows[row].y + MAP_OFFSET;
 
-        MapGridSetMetatileIdAt(x, y, steam ? METATILE_DIG_VENT_STEAM + (i & 1) : METATILE_DIG_VENT);
+        MapGridSetMetatileIdAt(x, y, steam ? METATILE_DIG_VENT_STEAM + ((i + step) & 1) : METATILE_DIG_VENT);
         CurrentMapDrawMetatileAt(x, y);
     }
 }
@@ -166,10 +167,10 @@ static void Task_DigVents(u8 taskId)
     {
         bool32 steam = RowIsSteaming(row, tTimer);
 
-        if (steam != ((tDrawn >> row) & 1))
+        if (steam != ((tDrawn >> row) & 1) || (steam && tTimer % STEAM_BILLOW == 0))
         {
-            DrawVentRow(row, steam);
-            tDrawn ^= 1 << row;
+            DrawVentRow(row, steam, tTimer / STEAM_BILLOW);
+            tDrawn = (tDrawn & ~(1 << row)) | (steam << row);
         }
         if (steam && y == sVentRows[row].y && x >= sVentRows[row].x && x < sVentRows[row].x + sVentRows[row].width
          && gPlayerAvatar.tileTransitionState == T_NOT_MOVING && !ArePlayerFieldControlsLocked() && !ScriptContext_IsEnabled())

@@ -360,7 +360,7 @@ HoennSeek_Movement_DigSteamPush:
 	step_end
 
 HoennSeek_EventScript_DigGrunt1::
-	trainerbattle_single TRAINER_GWEN, HoennSeek_Text_DigGrunt1Intro, HoennSeek_Text_DigGrunt1Defeat
+	trainerbattle_single TRAINER_MARIELA, HoennSeek_Text_DigGrunt1Intro, HoennSeek_Text_DigGrunt1Defeat
 	msgbox HoennSeek_Text_DigGrunt1After, MSGBOX_AUTOCLOSE
 	end
 HoennSeek_EventScript_DigGrunt2::
@@ -403,7 +403,7 @@ HoennSeek_EventScript_DigBlazeScene:
 	setspeaker HoennSeek_Text_NameBlaze
 	msgbox HoennSeek_Text_DigBlazeIntro, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_GARRET, HoennSeek_Text_DigBlazeDefeat
+	trainerbattle_no_intro TRAINER_MARTHA, HoennSeek_Text_DigBlazeDefeat
 	setspeaker HoennSeek_Text_NameBlaze
 	msgbox HoennSeek_Text_DigBlazeAfter, MSGBOX_DEFAULT
 	closemessage
@@ -619,7 +619,7 @@ HoennSeek_EventScript_ShrineRiptideScene:
 	setspeaker HoennSeek_Text_NameRiptide
 	msgbox HoennSeek_Text_ShrineRiptideIntro, MSGBOX_DEFAULT
 	closemessage
-	trainerbattle_no_intro TRAINER_GILBERT, HoennSeek_Text_ShrineRiptideDefeat
+	trainerbattle_no_intro TRAINER_MARIA_2, HoennSeek_Text_ShrineRiptideDefeat
 	setspeaker HoennSeek_Text_NameRiptide
 	msgbox HoennSeek_Text_ShrineRiptideAfter, MSGBOX_DEFAULT
 	closemessage
@@ -798,9 +798,9 @@ HoennSeek_EventScript_SeafoamThieves::
 	closemessage
 	special HasEnoughMonsForTrainerDouble
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, HoennSeek_EventScript_SeafoamOneMon
-	cleartrainerflag TRAINER_GARRISON
-	cleartrainerflag TRAINER_GREG
-	trainerbattle_two_trainers TRAINER_GARRISON, HoennSeek_Text_SeafoamBlazeDefeat, TRAINER_GREG, HoennSeek_Text_SeafoamRiptideDefeat
+	cleartrainerflag TRAINER_MARIA_3
+	cleartrainerflag TRAINER_MARIA_4
+	trainerbattle_two_trainers TRAINER_MARIA_3, HoennSeek_Text_SeafoamBlazeDefeat, TRAINER_MARIA_4, HoennSeek_Text_SeafoamRiptideDefeat
 	clearflag FLAG_HOENN_HIDE_ORBS_LEADERS
 	addobject LOCALID_HOENN_SEAFOAM_MAXIE
 	addobject LOCALID_HOENN_SEAFOAM_ARCHIE

@@ -7051,7 +7051,7 @@ Ability: Thick Fat
 - Sucker Punch
 
 /* 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c) */
-=== TRAINER_GWEN ===
+=== TRAINER_MARIELA ===
 Name: GRUNT
 Class: Team Magma
 Pic: Magma Grunt M
@@ -7199,7 +7199,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Body Slam
 - Yawn
 
-=== TRAINER_GARRET ===
+=== TRAINER_MARTHA ===
 Name: BLAZE
 Class: Team Magma
 Pic: Blaze
@@ -7254,7 +7254,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Flash Cannon
 - Yawn
 
-=== TRAINER_GILBERT ===
+=== TRAINER_MARIA_2 ===
 Name: RIPTIDE
 Class: Team Aqua
 Pic: Riptide
@@ -7309,7 +7309,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Amnesia
 - Rest
 
-=== TRAINER_GARRISON ===
+=== TRAINER_MARIA_3 ===
 Name: BLAZE
 Class: Team Magma
 Pic: Blaze
@@ -7346,7 +7346,7 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Rock Slide
 - Protect
 
-=== TRAINER_GREG ===
+=== TRAINER_MARIA_4 ===
 Name: RIPTIDE
 Class: Team Aqua
 Pic: Riptide

@@ -152,6 +152,24 @@ def buoy():
 VENT = ["................", "................", "................", "....aabbbbaa....", "..aabccccccbaa..", ".aabcddddddcbaa.",
         ".abcddeeeeddcba.", ".abcdeeeeeedcba.", ".abcdeeeeeedcba.", ".abcddeeeeddcba.", ".aabcddddddcbaa.", "..aabccccccbaa..",
         "....aabbbbaa....", "................", "................", "................"]
+
+
+def cloud(puffs):
+    """16 rows of steam: round puffs (x, y, radius), lit from the top left. The outermost
+    ones run over the tile's sides, so a row of vents reads as one wall of steam."""
+    grid = [["."] * 16 for _ in range(16)]
+    for px, py, r in puffs:
+        for y in range(16):
+            for x in range(16):
+                dx, dy = x + .5 - px, y + .5 - py
+                if dx * dx + dy * dy <= r * r:
+                    lit = (dx + 1.4 * dy) / r  # -1.7 on the lit side, 1.7 in the shade
+                    grid[y][x] = "w" if lit < .35 else "l" if lit < .95 else "m"
+    return ["".join(row) for row in grid]
+
+
+STEAM = [cloud([(8, 12, 4), (2, 8, 4.5), (14, 9, 4.5), (8, 7.5, 5), (5, 4, 3.2), (11.5, 4.5, 2.8)]),
+         cloud([(8, 12.5, 3.6), (1.5, 9.5, 4), (14.5, 7.5, 4.5), (8, 8.5, 5), (10.5, 3.6, 3.2), (4.5, 5.5, 3)])]
 CRACK_L = ["................", "..........o.....", "...........o....", "...........oy...", "............oyo.", "......o......oyy",
            ".......oo.....oy", ".........oyo..oy", "...........oyyyw", ".............oyw", "...........ooyyw", ".........oyo.oyy",
            ".......oo.....oy", "............o.oy", "...........o...o", "................"]
@@ -165,7 +183,7 @@ STAND = ["................", "................", "................", "..........
 
 def add_metatiles(tileset, tiles, first, items):
     """items: (rows, key, palette, under): the picture goes in blank tiles, drawn over the
-    metatile `under` (its bottom layer stays). Returns nothing; numbers are appended."""
+    metatile `under` (its bottom layer stays). The new metatiles go at number `first`, the tileset's end."""
     base = ROOT / "data/tilesets/secondary" / tileset
     im = Image.open(base / "tiles.png")
     meta = bytearray((base / "metatiles.bin").read_bytes()[:first * 16])
@@ -212,16 +230,11 @@ def main():
         (VENT, dict(a=9, b=12, c=13, d=14, e=8), 11, FLOOR, COVERED | 8),
         (CRACK_L, crack_key, 6, WALL, None), (CRACK_M, crack_key, 6, WALL, None), (mirror, crack_key, 6, WALL, None),
         (STAND, stand_gray, 8, FLOOR, COVERED | 8)])
-    # 0x3be, 0x3bf the vent with LAVARIDGE's own animated steam on top (0x2b9's and 0x2ba's
-    # top halves; the tileset's animation moves it)
-    base = ROOT / "data/tilesets/secondary/lavaridge"
-    meta, attr = bytearray((base / "metatiles.bin").read_bytes()), bytearray((base / "metatile_attributes.bin").read_bytes())
-    assert len(meta) // 16 == 0x3be - 0x200, "0x3be isn't the next free metatile"
-    for steam in (0xb9, 0xba):
-        meta += meta[0x1b9 * 16:0x1b9 * 16 + 8] + meta[steam * 16 + 8:steam * 16 + 16]
-        attr += b"\x08\x00"  # the steam draws over people
-    (base / "metatiles.bin").write_bytes(meta)
-    (base / "metatile_attributes.bin").write_bytes(attr)
+    # 0x3be, 0x3bf the vent blowing: two steps of a cloud, drawn over
+    # people (src/hoenn_stories_orbs.c takes turns between them)
+    steam_key = dict(w=1, l=2, m=4)
+    add_metatiles("lavaridge", list(range(450, 456)) + [457, 458], 0x1be, [
+        (rows, steam_key, 3, FLOOR, 8) for rows in STEAM])
     # Pacifidlog 0x2cb the shrine's stand
     add_metatiles("pacifidlog", list(range(384, 388)), 203, [
         (STAND, dict(K=8, h=2, l=3, m=4, d=5), 8, 0x279 - 0x200, None)])
