@@ -2,7 +2,7 @@
 
 **Heart & Soul + Hoenn & Seek**: "HS squared", since it's HS twice. A fork of [Pokémon Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion) 2.0.6 that adds Hoenn as an open, post-Emerald region. You reach it after the 16 Johto/Kanto badges and must finish it before Red.
 
-> Status: **nearly finished.** The last events are being built, then comes the final playtest. Hoenn, the new events in Johto and Kanto, and the endgame region PANGEA are all in.
+> Status: **content complete, final playtesting next.** Hoenn, the new events in Johto and Kanto, and the endgame region PANGEA are all in.
 
 ## The idea
 - **Professor Oak gives you a ferry ticket after you beat Blue.** You sail from Vermilion to Slateport.

@@ -9,7 +9,7 @@ Screenshots + log in ~/emu/errands_johto_a/."""
 import os, sys, struct
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-from pt import Emu, map_of, resolve
+from pt import Emu, map_of, resolve, talk_to
 from hoenn_items import item_ids
 import mon
 
@@ -58,6 +58,14 @@ def talk(state, mapname, x, y, face, name, keys=None, do_settle=True):
     t = E.talk(st, out, face=face, keys=keys or ["A"] * 12, wait=90, shots=f"{OUT}/{name}")
     show(name, t)
     return (settle(out, name) if do_settle else out), t
+
+
+def talk_wander(state, mapname, match, name, presses=14):
+    """Someone who walks around: pt.talk_to follows them."""
+    out = f"{OUT}/{name}.ss"
+    t = talk_to(E, state, mapname, match, out, presses=presses, shots=f"{OUT}/{name}")
+    show(name, t)
+    return settle(out, name), t
 
 
 def win(state, name):
@@ -109,14 +117,14 @@ want = lambda n: not ONLY or n in ONLY
 if want(1):
     s, t = talk(base, "NewBarkTown_Lab_hns", 6, 4, "UP", "elm_before")
     check("ELM says nothing about lunch before it's packed", not any_text(t, "lunch"))
-    s, t = talk(base, "NewBarkTown_House2_hns", 2, 6, "UP", "lunch_ask", keys=["A"] * 14)
+    s, t = talk_wander(base, "NewBarkTown_House2_hns", "ElmsWife", "lunch_ask")
     check("wife packs the lunch", E.getflag(s, D("ELM_LUNCH_PACK")) and E.getflag(s, F("ELM_LUNCH_PACK_ASKED")))
     s, t = talk(s, "NewBarkTown_Lab_hns", 6, 4, "UP", "lunch_elm", keys=["A"] * 14)
     check("ELM eats it: EVERSTONE", E.getflag(s, D("ELM_LUNCH")) and has(s, "EVERSTONE"))
     s2, t = talk(s, "NewBarkTown_Lab_hns", 6, 4, "UP", "lunch_elm_again")
     check("ELM's own talk again after lunch", not any_text(t, "lunch"))
     s = new_day(s, "_day2", ["ELM_LUNCH_PACK", "ELM_LUNCH"])
-    s, t = talk(s, "NewBarkTown_House2_hns", 2, 6, "UP", "lunch_ask2")
+    s, t = talk_wander(s, "NewBarkTown_House2_hns", "ElmsWife", "lunch_ask2")
     s, t = talk(s, "NewBarkTown_Lab_hns", 6, 4, "UP", "lunch_elm2", keys=["A"] * 14)
     check("second lunch: a BERRY", any(has(s, b) for b in ["ORAN_BERRY", "SITRUS_BERRY", "LUM_BERRY", "LEPPA_BERRY", "PERSIM_BERRY"]))
 

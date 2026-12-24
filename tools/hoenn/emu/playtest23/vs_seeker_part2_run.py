@@ -149,7 +149,10 @@ if "sight" in cases or ALL:
         check((n > 0) == expect, f"sight: at {wins} wins JOEY {'comes' if expect else 'does not come'} from 7 tiles ({n} approaching)")
 
 if "wally" in cases or ALL:
-    h = E.poke("pt/birch1.ss", "vs2/wl_p.ss", flags_on=[tflag(C["TRAINER_WALLY_VR_2"])])
+    # His own story comes first (2.3 H18). This is the day after H19, when he's resting at the lab.
+    w = pt.resolve("VAR_HOENN_STORY_WALLY", "HOENN_WALLY_BREATHES", "FLAG_HOENN_DAILY_WALLY")
+    h = E.poke("pt/birch1.ss", "vs2/wl_p.ss", flags_on=[tflag(C["TRAINER_WALLY_VR_2"]), w["FLAG_HOENN_DAILY_WALLY"]],
+               vars_={w["VAR_HOENN_STORY_WALLY"]: w["HOENN_WALLY_BREATHES"]})
     lab = map_of("LittlerootTown_ProfessorBirchsLab")
     st = E.go(h, *lab, 9, 6, "vs2/wl_w.ss")
     check(not E.getflag(st, C["FLAG_HOENN_HIDE_LAB_WALLY"]) and E.getflag(st, C["FLAG_HIDE_VICTORY_ROAD_EXIT_WALLY"]),

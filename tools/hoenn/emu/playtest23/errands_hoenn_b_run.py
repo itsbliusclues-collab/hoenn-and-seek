@@ -150,15 +150,15 @@ want = lambda n: not ONLY or n in ONLY
 # 1. FORTREE's POKéDEX kid: 100 caught for TIMER BALLS, then 200 for STAR PIECES.
 if want(1):
     g = set_dex(base, f"{OUT}/_dex50.ss", 50)
-    s, t = talk(g, "FortreeCity_House3", 5, 5, "UP", "dex_ask", keys=["A"] * 12)
+    s, t = talk_wander(g, "FortreeCity_House3", "SchoolKidM", "dex_ask")
     check("dex kid: 50 caught isn't enough", not E.getflag(s, F("FORTREE_DEX_100_DONE")))
     g = set_dex(s, f"{OUT}/_dex100.ss", 100)
-    s, t = talk(g, "FortreeCity_House3", 5, 5, "UP", "dex_100")
+    s, t = talk_wander(g, "FortreeCity_House3", "SchoolKidM", "dex_100")
     check("100 caught: TIMER BALLS", E.getflag(s, F("FORTREE_DEX_100_DONE")) and bag_has(s, "TIMER_BALL"))
-    s2, t = talk(s, "FortreeCity_House3", 5, 5, "UP", "dex_200_wait")
+    s2, t = talk_wander(s, "FortreeCity_House3", "SchoolKidM", "dex_200_wait")
     check("200 step asks for 200", any("200" in x for x in t))
     g = set_dex(s, f"{OUT}/_dex200.ss", 200)
-    s, t = talk(g, "FortreeCity_House3", 5, 5, "UP", "dex_200")
+    s, t = talk_wander(g, "FortreeCity_House3", "SchoolKidM", "dex_200")
     check("200 caught: STAR PIECES", E.getflag(s, F("FORTREE_DEX_200_DONE")) and bag_has(s, "STAR_PIECE"))
 
 # 2. The letter run: MOSSDEEP twin -> FORTREE treehouse man -> twin pays a HEART SCALE, weekly.

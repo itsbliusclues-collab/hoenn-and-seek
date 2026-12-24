@@ -92,7 +92,8 @@ def lights():
     show("MANECTRIC", t)
     E.run([f"loadstate {OUT}/l3.ss"] + ["press B 4", "wait 30"] * 25 + [f"savestate {OUT}/l4b.ss"])
     # no hp poke: re-poking HP every round can keep a 1-HP foe alive; our Atk 999 knocks it out
-    st = f"{OUT}/l4b.ss"
+    # The win drops you on ROUTE 118, where the bot would walk into wild Pokémon.
+    st = E.poke(f"{OUT}/l4b.ss", f"{OUT}/l4r.ss", vars_={resolve("VAR_REPEL_STEP_COUNT")["VAR_REPEL_STEP_COUNT"]: 250})
     for k in range(4):
         t, inb = E.fight(st, f"{OUT}/l4_{k}.ss", rounds=20, shots=f"{OUT}/fight{k}", every=10, guard=True)
         st = f"{OUT}/l4_{k}.ss"
