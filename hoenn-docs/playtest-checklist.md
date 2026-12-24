@@ -1821,3 +1821,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## AQUA and MAGMA's small stories, H70–H75 (Dec 23; `notes/stories-hoenn.md`)
+- [ ] The rescue desk: can you find each caller from the desk's directions alone, without the journal?
+- [ ] ROUTE 124: is ARCHIE's SHARPEDO easy to follow on your POKéMON, or does it scatter too often?
+- [ ] ROUTE 113's digger and ROUTE 109's double: hard enough at your level?
+- [ ] The apology tour: does the pair leaving behind a fade after each stop feel right?

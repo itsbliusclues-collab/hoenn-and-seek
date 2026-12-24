@@ -1,6 +1,6 @@
 # Hoenn: more TEAM AQUA and TEAM MAGMA, and a grand legendary story (v4 add-on)
 
-Ideas only (Dec 11). Nothing is built. Adds to `v4-hoenn.md`, same layout, IDs H69 on. Brock asked (8:16 PM CT) for more AQUA/MAGMA action and a grand story around a legendary, like MEWTWO's.
+H70–H75 are built (Dec 23; `hoenn-docs/notes/stories-hoenn.md` says how). H69 and H76 wait for Aidan and Brock to read their scene text. Adds to `v4-hoenn.md`, same layout, IDs H69 on. Brock asked (8:16 PM CT) for more AQUA/MAGMA action and a grand story around a legendary, like MEWTWO's.
 
 ## What's there today
 - **ARCHIE's quest** (the SCANNER from the ABANDONED SHIP, his battle in the AQUA HIDEOUT) and **MAXIE's** (TABITHA, the station's TORKOAL, his battle on MT. CHIMNEY), then their **double at MT. PYRE**. After that, MT. PYRE's old man gives the ORBS and KYOGRE/GROUDON wait under the SEAFOAM waters in Kanto.
