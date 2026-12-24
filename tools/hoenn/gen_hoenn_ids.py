@@ -186,6 +186,10 @@ LATE_TRAINERS = [
     # 2.3 stories H18-H23 (src/hoenn_stories_wally.c; story ladder)
     "TRAINER_ERNEST_2",             # H18: WALLY, outside PETALBURG
     "TRAINER_ERNEST_3",             # H20: WALLY, at VICTORY ROAD's end and in EVER GRANDE
+    # TEAM AQUA and TEAM MAGMA's stories, H70 to H75 (src/hoenn_stories_teams.c; story ladder)
+    "TRAINER_JACKI_2",              # H71: the MAGMA digger on ROUTE 113
+    "TRAINER_JACKI_3",              # H73: AQUA's champion in the beach match
+    "TRAINER_JACKI_4",              # H73: MAGMA's
 ]
 
 def rd(p):

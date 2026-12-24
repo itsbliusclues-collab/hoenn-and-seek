@@ -485,3 +485,4 @@ Add your row at the end.
 | Hoenn's sea stories, H10–H17 (Dec 23, Aidan): +31,584 B release, +31,232 B debug | 26,490,164 / 6,898 KB | 26,606,116 / 6,785 KB | 256,380 B (97.80%, release, +4) |
 | WALLY's way and the MOSSDEEP launch (H18–H23, Dec 23): +30,080 B release, +29,248 B debug | 26,488,660 / 6,900 KB | 26,604,132 / 6,787 KB | 256,376 B (97.80%, release, unchanged) |
 | CELEBI's forest of the past (Dec 23, Aidan): +27,792 B release, +27,600 B debug | 26,486,372 / 6,902 KB | 26,602,484 / 6,789 KB | 256,376 B (97.80%, release, unchanged) |
+| AQUA and MAGMA's stories H70–H75 (Dec 23, Aidan): +26,096 B release | 26,484,676 / 6,903 KB | 26,600,724 / 6,789 KB | 256,376 B (97.80%, release, unchanged) |

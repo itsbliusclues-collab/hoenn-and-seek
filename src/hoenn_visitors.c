@@ -627,10 +627,13 @@ void HoennVisitorSetBeaten(void)
 // ETHAN or LYRA's call once you're JOHTO CHAMPION, the title that starts JOHTO's
 // visitors battling and PROF. ROWAN's tour: PROF. ELM told them about both. In the
 // event-call chain after HoennGreenDueCall, before HoennPastForestDueCall.
+// visitors battling and PROF. ROWAN's tour: PROF. ELM told them about both. In
+// the event-call chain after HoennGreenDueCall, before HoennTeamsDueCall.
 u16 HoennSinnohDueCall(void)
 {
     if (FlagGet(FLAG_SYS_GAME_CLEAR) && !FlagGet(FLAG_HOENN_CALL_SINNOH)
      && (FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_ETHAN) || FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_LYRA)))
         return HOENN_CALL_SINNOH;
     return HoennPastForestDueCall(); // CELEBI's dawn (src/hoenn_past_forest.c)
+    return HoennTeamsDueCall(); // MAY about ROUTE 109's match (src/hoenn_stories_teams.c)
 }

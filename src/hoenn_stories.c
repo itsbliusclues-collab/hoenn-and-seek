@@ -172,6 +172,7 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
     if (HoennIsVisitorTrainer(trainer)) // the Sinnoh visitors (src/hoenn_visitors.c)
         return TRUE;
     if (HoennIsSeaStoryTrainer(trainer)) // H10-H17 (src/hoenn_stories_sea.c)
+    if (HoennIsTeamsStoryTrainer(trainer)) // AQUA and MAGMA's, H70-H75 (src/hoenn_stories_teams.c)
         return TRUE;
     return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)
 }
@@ -546,6 +547,7 @@ void HoennUpdateStories(void)
 
     HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
     HoennUpdateStoriesSea();   // ... and the sea's, H10-H17 (src/hoenn_stories_sea.c)
+    HoennUpdateStoriesTeams(); // AQUA and MAGMA's, H70-H75 (src/hoenn_stories_teams.c)
     HoennUpdateErrands();      // errands' own people (src/hoenn_errands.c)
     HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
     HoennUpdateVisitors();     // the Sinnoh visitors (src/hoenn_visitors.c)

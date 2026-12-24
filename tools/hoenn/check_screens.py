@@ -209,6 +209,16 @@ EXCLUSIVE = [
     # (its errand's show condition), when the juggler by the slots (FLAG_DAY_POKEMON,
     # HnS's day-only flag) has gone home.
     ({"FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE"}, {"FLAG_DAY_POKEMON"}),
+    # H72's tour and H74's ex-grunts (Dec 23): Emerald's own scenes on these maps are
+    # hidden for good by the post-Emerald new game (hoenn_new_game.inc): the museum's
+    # AQUA grunts, the SPACE CENTER's MAGMA grunts and STEVEN, LAVARIDGE's rival.
+    ({"FLAG_HOENN_HIDE_TEAM_SCENE"}, {"FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS",
+                                      "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_AQUA_GRUNT",
+                                      "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA",
+                                      "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN",
+                                      "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE"}),
+    ({"FLAG_HOENN_HIDE_JOBS_OLD", "FLAG_HOENN_HIDE_JOBS_NEW"}, {"FLAG_HIDE_LAVARIDGE_TOWN_RIVAL",
+                                                                "FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They

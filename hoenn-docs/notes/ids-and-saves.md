@@ -62,8 +62,9 @@ Check the header before you rely on this; flags indexed by a weekday or a slot t
 - **Full:** the 2.0 custom flags except +0x37–0x3F (kept for 1.x fixes), 2.1 lane B's chain block and the 2.3 chain block, JENNY's KANTO block, 2.2 lane B's flags and Hoenn stories +0x100–0x11F (NUZLOCKE areas, `settings-and-releases.md`), the SINNOH flags, the 2.3 Kanto vars, the 2.3 shared spare up to +0x1F, `HOENN_23_VARS_SPARE` +0x00–0x07 and `HOENN_23_HOENN_VARS_SPARE` +0x0B–0x0F (VS. SEEKER).
 - **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F, less +0x33–0x35 (47; the starters' families and MEW; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A and shared +0x0C up (52 each), Hoenn stories +0xAD–0xFF (83).
 - **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F (50; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A and shared +0x0C up (52 each), Hoenn stories +0xAD–0xFF: H10–H17 took +0xCD–0xF8 of it, and the rest is shared out between the last stories (PR #409).
+- **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F (50; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A +0x23 up (29) and shared +0x0C up (52), Hoenn stories +0xAD–0xFF (83).
 - **Errands** have ranges of their own in `gen_hoenn_errands.py` (`FLAG_RANGES`); the generator hands out the numbers.
-- **Vars with room:** most of 2.0's blocks, Hoenn stories +0x11–0x17, the 2.3 spare +0x08–0x12, SINNOH 0x7185–0x7187.
+- **Vars with room:** most of 2.0's blocks, Hoenn stories +0x11–0x17, the 2.3 spare +0x0A–0x12, SINNOH 0x7185–0x7187.
 - **Kanto and Hoenn stories share by agreement:** spare flags 0x2980–0x29BF are Kanto's and 0x29C0 up Hoenn's (now Johto errands), journal heard numbers up to 163 are Kanto's and 164 up Hoenn's, `LATE_TRAINERS` names A–L are Kanto's and M–Z Hoenn's (`hoenn-docs/2.3-stories/README.md`).
 
 ## Save versions

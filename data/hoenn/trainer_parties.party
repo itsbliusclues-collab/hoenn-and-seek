@@ -7218,3 +7218,105 @@ IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Psychic
 - Mystical Fire
 - Calm Mind
+
+/* H70-H75, AQUA and MAGMA's stories (src/hoenn_stories_teams.c; story ladder) */
+/* H71: the MAGMA digger on ROUTE 113, sure that you're a spy */
+=== TRAINER_JACKI_2 ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Smart Trainer
+
+Torkoal @ Heat Rock
+Level: 47
+Ability: White Smoke
+- Lava Plume
+- Rapid Spin
+- Yawn
+- Protect
+
+Sandslash
+Level: 47
+Ability: Sand Veil
+- Earthquake
+- Slash
+- Rock Slide
+- Swords Dance
+
+Camerupt @ Sitrus Berry
+Level: 49
+Ability: Solid Rock
+- Lava Plume
+- Earth Power
+- Rock Slide
+- Will-O-Wisp
+
+/* H73: the beach match, both teams' champions in one double */
+=== TRAINER_JACKI_3 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena @ Sitrus Berry
+Level: 49
+Ability: Intimidate
+- Crunch
+- Thunder Fang
+- Play Rough
+- Protect
+
+Crawdaunt @ Mystic Water
+Level: 49
+Ability: Hyper Cutter
+- Crabhammer
+- Night Slash
+- Aerial Ace
+- Protect
+
+Sharpedo @ Focus Sash
+Level: 51
+Ability: Speed Boost
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+=== TRAINER_JACKI_4 ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Smart Trainer
+
+Weezing @ Black Sludge
+Level: 49
+Ability: Levitate
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+- Protect
+
+Claydol @ Leftovers
+Level: 49
+Ability: Levitate
+- Earth Power
+- Psychic
+- Ice Beam
+- Protect
+
+Houndoom @ Charcoal
+Level: 51
+Ability: Flash Fire
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Protect

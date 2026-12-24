@@ -104,7 +104,7 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | LilycoveCity_ContestLobby_hns | 14 ⚠ | 10 ⚠ | 224 | (16, 2), (16, 2) |
 | Route19_hns | 14 ⚠ | 4 | 192 | (7, 11), (7, 11) |
 | RuinsOfAlph_Outside_hns | 14 ⚠ | 6 | 528 | (23, 23), (23, 23) |
-| SlateportCity_OceanicMuseum_1F | 14 ⚠ | 3 | 108 | (8, 2), (8, 2) |
+| SlateportCity_OceanicMuseum_1F | 14 ⚠ | 4 | 108 | (8, 2), (8, 2) |
 | BellchimeTrail_hns | 11 | 8 | 692 ⚠ | (16, 49), (44, 56) |
 | BattleFrontier_BattlePalaceCorridor_hns | 7 | 7 | 688 ⚠ | (6, 3), (6, 3) |
 | MtSilver_MountainSide_hns | 10 | 7 | 688 ⚠ | (21, 35), (23, 34) |

@@ -11011,6 +11011,279 @@
           "text": "The rocket launches on the next SUNDAY, before dark. Everyone meets on the SPACE CENTER's front lawn."
         }
       ]
+    },
+    {
+      "key": "SEA_RESCUES",
+      "page": "hoenn",
+      "hint": "Calls for help?",
+      "title": "AQUA's rescue desk",
+      "rumor": "TEAM AQUA's dispatch desk in the LILYCOVE hideout takes volunteers for calls its crews can't reach.",
+      "found_text": "I brought someone home safe for TEAM AQUA's dispatch desk. There's a new call every week.",
+      "found": [
+        {
+          "var": "VAR_HOENN_RESCUE",
+          "min": 256
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_SEA_RESCUES"
+        ]
+      },
+      "progress": [
+        {
+          "if": [
+            {
+              "var": "VAR_HOENN_RESCUE",
+              "min": 1
+            }
+          ],
+          "text": "Someone needs help at sea. The dispatch desk in the LILYCOVE hideout repeats the call if I ask."
+        },
+        {
+          "if": [
+            {
+              "var": "VAR_HOENN_RESCUE",
+              "min": 128
+            }
+          ],
+          "text": "They're safe! I should tell the dispatch desk in the LILYCOVE hideout."
+        }
+      ]
+    },
+    {
+      "key": "CORE_SAMPLES",
+      "page": "hoenn",
+      "hint": "Rocks wanted?",
+      "title": "Core samples",
+      "rumor": "The scientist at the MAGMA camp on MT. CHIMNEY needs rock from four places, and nobody can go.",
+      "found_text": "FIERY PATH, JAGGED PASS, ROUTE 113 and METEOR FALLS: four samples for MAGMA's scientist, one of them from a digger who took me for a spy.",
+      "found": [
+        {
+          "flag": "FLAG_HOENN_CORES_DONE"
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_CORE_SAMPLES"
+        ]
+      },
+      "progress": [
+        {
+          "if": [
+            {
+              "flag": "FLAG_HOENN_CORES_TOLD"
+            }
+          ],
+          "text": "Rock samples for MT. CHIMNEY's scientist: {STR_VAR_1} of {STR_VAR_2}. Still to visit: {STR_VAR_3}.",
+          "list": [
+            {
+              "if": {
+                "flag": "FLAG_HOENN_CORE_FIERY"
+              },
+              "name": "FIERY PATH"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_CORE_JAGGED"
+              },
+              "name": "JAGGED PASS"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_CORE_ASH"
+              },
+              "name": "ROUTE 113"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_CORE_METEOR"
+              },
+              "name": "METEOR FALLS"
+            }
+          ],
+          "list_min": 0
+        }
+      ]
+    },
+    {
+      "key": "APOLOGY_TOUR",
+      "page": "hoenn",
+      "hint": "Saying sorry?",
+      "title": "The apology tour",
+      "rumor": "MAXIE and ARCHIE want to apologize to the places they hurt, but neither will go first. They're on MT. PYRE's summit.",
+      "found_text": "MAXIE and ARCHIE said sorry at the WEATHER INSTITUTE, the SPACE CENTER, in SOOTOPOLIS and at SLATEPORT's museum. I went with them.",
+      "found": [
+        {
+          "var": "VAR_HOENN_TOUR",
+          "min": 5
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_APOLOGY_TOUR",
+          "STORY_APOLOGY_TOUR_MAGMA"
+        ]
+      },
+      "progress": [
+        {
+          "if": [
+            {
+              "var": "VAR_HOENN_TOUR",
+              "min": 1
+            }
+          ],
+          "text": "MAXIE and ARCHIE's first stop is ROUTE 119's WEATHER INSTITUTE."
+        },
+        {
+          "if": [
+            {
+              "var": "VAR_HOENN_TOUR",
+              "min": 2
+            }
+          ],
+          "text": "1 of 4 apologies made. MAXIE and ARCHIE's next stop is MOSSDEEP's SPACE CENTER."
+        },
+        {
+          "if": [
+            {
+              "var": "VAR_HOENN_TOUR",
+              "min": 3
+            }
+          ],
+          "text": "2 of 4 apologies made. MAXIE and ARCHIE's next stop is SOOTOPOLIS, by the workers on the east shore."
+        },
+        {
+          "if": [
+            {
+              "var": "VAR_HOENN_TOUR",
+              "min": 4
+            }
+          ],
+          "text": "3 of 4 apologies made. The last stop is SLATEPORT's OCEANIC MUSEUM."
+        }
+      ]
+    },
+    {
+      "key": "BEACH_MATCH",
+      "page": "hoenn",
+      "hint": "Red against blue?",
+      "title": "The friendly match",
+      "rumor": "TEAM AQUA and TEAM MAGMA are playing a match on ROUTE 109's beach. They need a referee.",
+      "found_text": "I judged two rounds on ROUTE 109's beach, one each. Then I beat both teams' champions, so now they can lose together.",
+      "found": [
+        {
+          "flag": "FLAG_HOENN_MATCH_DONE"
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_BEACH_MATCH"
+        ],
+        "calls": [
+          "HOENN_CALL_BEACH_MATCH"
+        ]
+      }
+    },
+    {
+      "key": "OUT_OF_PLACE",
+      "page": "hoenn",
+      "hint": "The wrong job?",
+      "title": "Grunts at work",
+      "rumor": "Some old AQUA and MAGMA grunts have found honest work around HOENN. They're all terrible at it.",
+      "found_text": "Three old grunts, three swapped jobs: PETALBURG GYM, LAVARIDGE's hot spring and SLATEPORT's fish counter. Everyone's happy.",
+      "found": [
+        {
+          "flag": "FLAG_HOENN_JOB_SET_SPRING"
+        },
+        {
+          "flag": "FLAG_HOENN_JOB_SET_HARBOR"
+        },
+        {
+          "flag": "FLAG_HOENN_JOB_SET_GYM"
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_JOBS_SPRING",
+          "STORY_JOBS_HARBOR"
+        ]
+      },
+      "progress": [
+        {
+          "text": "Old grunts in the wrong jobs: I've met {STR_VAR_1} of {STR_VAR_2}. Still to meet: {STR_VAR_3}.",
+          "list": [
+            {
+              "if": {
+                "flag": "FLAG_HOENN_JOB_MET_SPRING"
+              },
+              "name": "LAVARIDGE"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_JOB_MET_HARBOR"
+              },
+              "name": "SLATEPORT"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_JOB_MET_GYM"
+              },
+              "name": "PETALBURG"
+            }
+          ]
+        },
+        {
+          "if": [
+            {
+              "flag": "FLAG_HOENN_JOB_MET_SPRING"
+            },
+            {
+              "flag": "FLAG_HOENN_JOB_MET_HARBOR"
+            },
+            {
+              "flag": "FLAG_HOENN_JOB_MET_GYM"
+            }
+          ],
+          "text": "I've met all three grunts: LAVARIDGE's spring, SLATEPORT's harbor, PETALBURG's GYM. Each would be good at another's job."
+        }
+      ]
+    },
+    {
+      "key": "OLD_SHARPEDO",
+      "page": "hoenn",
+      "hint": "Where does it go?",
+      "title": "ARCHIE's SHARPEDO",
+      "rumor": "ARCHIE's old SHARPEDO keeps slipping out of the LILYCOVE hideout. He'd love to know where it goes.",
+      "found_text": "ARCHIE's old SHARPEDO swims to the spot on ROUTE 124 where he first caught it, to visit the young CARVANHA there.",
+      "found": [
+        {
+          "flag": "FLAG_HOENN_SHARPEDO_DONE"
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_OLD_SHARPEDO"
+        ]
+      },
+      "progress": [
+        {
+          "if": [
+            {
+              "flag": "FLAG_HOENN_SHARPEDO_TOLD"
+            }
+          ],
+          "text": "Follow ARCHIE's old SHARPEDO on ROUTE 124, east of LILYCOVE. Not too close, and don't fall behind."
+        },
+        {
+          "if": [
+            {
+              "flag": "FLAG_HOENN_SHARPEDO_FOUND"
+            }
+          ],
+          "text": "I know where the old SHARPEDO goes. ARCHIE's waiting in the LILYCOVE hideout."
+        }
+      ]
     }
   ]
 }

@@ -2,6 +2,9 @@
 
 Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H24–H68 are built; H10–H17 are in `stories-sea.md`.
 Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H18–H68 are built; H1–H17 and AQUA and MAGMA's H69–H76 have their own threads (`hoenn-docs/last-content-plan.md`).
+# 2.3 stories: HOENN (H24–H68, H70–H75)
+
+Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H24–H68 and AQUA and MAGMA's H70–H75 are built.
 
 **How a story is built:** like Kanto's (`stories-kanto.md`, top), with `src/hoenn_stories_hoenn.c` (`HoennUpdateStoriesHoenn()` runs first in `HoennUpdateStories`), `data/scripts/hoenn_stories_hoenn.inc` and `HOENN_23_HOENN_FLAGS`. Trainers are `LATE_TRAINERS` slots named M–Z. Tests: `tools/hoenn/emu/playtest23/hoenn_stories_h<N>_run.py [story|all]`.
 
@@ -203,3 +206,17 @@ In their own files: `src/hoenn_stories_wally.c`, `data/scripts/hoenn_stories_wal
 - **The launch (H23):** the first SUNDAY after the day you hand in the parts, not at night, then every fourth SUNDAY (`VAR_HOENN_LAUNCH_WEEK`). The rocket is never shown: a camera object looks up three tiles so the smoke (`HoennLaunchSmoke`) is on screen. The LUNATONE on the building has elevation 13, or the building covers it. That night `HoennDeoxysSignalNight` counts for two.
 - **`check_reach.py`** lists four of these: two are scenery, the LUNATONE's way is only blocked by MAGMA's grunts (Emerald's story), and the CAMERUPT can be talked to only while no GRUMPIG is in the spring (the director always can).
 - **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_wally_run.py [home|remedy|road|center|all]` and `hoenn_stories_launch_run.py [gulls|lunatone|launch|calls|all]`. WATTSON is away from his GYM on weekends, so his battery is a weekday test.
+## AQUA and MAGMA's small stories (H70–H75)
+
+*Dec 23, Aidan*
+
+In files of their own: `src/hoenn_stories_teams.c` (its header explains the shared hide flags), `data/scripts/hoenn_stories_teams.inc`, `include/constants/hoenn_events_teams.h` (flags 0x24CC–0x24E2, vars 0x7170–0x7171, weekly `HOENN_23_HOENN_WEEKLY` + 0x15). Journal 260–265, call 213, trainers `TRAINER_JACKI_2`–`4`. No new maps and no new save fields.
+
+- **H70 rescues:** the desk is in `AquaHideout_1F` (12,9), after ARCHIE's quest. `VAR_HOENN_RESCUE` holds the call that's out (low 7 bits), solved (bit 7) and how many are paid (high byte). The eight calls go out in order, one a week; the weekly flag is set when you're paid, so an unsolved call waits for you. To add a call, add it at the end of `sRescueMaps`, with a line for the desk and an object on `FLAG_HOENN_HIDE_RESCUE`: old saves then only see the order change.
+- **H71 core samples:** `HoennSeek_EventScript_CoreSamples` is the `"first"` script of the MT. CHIMNEY scientist's hint entry. ROUTE 113's digger is only out while his sample is missing.
+- **H72 the tour:** offered at the top of the summit's rematch talk. While `VAR_HOENN_TOUR` is 1–4, MAXIE and ARCHIE are hidden at the summit, the camp and the hideout. It isn't offered while H69's var (0x7172) is 1–5, and H69 waits for the tour in turn.
+- **H73 the match** is at the top of ROUTE 109, y = 1: further down, the beach's own trainers and BRAWLY's weekend already fill the screen.
+- **H74 the jobs:** the two hide flags are always opposite. PETALBURG GYM's pair stands at x = 2 because `gen_hoenn_gym_rugs.py` moves anything right of column 4 one tile on every run.
+- **H75 the SHARPEDO** is the light path `SHARPEDO` (`light_paths.json`) on ROUTE 124. ARCHIE's rematch stays available while it's out.
+- **The first rescue gives a SEA POSTER**, not the AQUA flag the design names: that decoration would need new art.
+- **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_teams_run.py [rescue|cores|tour|match|jobs|sharpedo|call|lost|full|saved|all]`; each part can run at the same time in its own copy of `~/emu` (`HS_EMU`).

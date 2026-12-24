@@ -1848,3 +1848,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Follow the light at walking, running and SPEED UP pace. Is it easy to keep in sight, and is losing it fair?
 - [ ] Take a wrong turn on purpose. Is it clear that the forest turned you around?
 - [ ] Do you notice that the carpenter looks like KURT before KURT tells you?
+## AQUA and MAGMA's small stories, H70–H75 (Dec 23; `notes/stories-hoenn.md`)
+- [ ] The rescue desk: can you find each caller from the desk's directions alone, without the journal?
+- [ ] ROUTE 124: is ARCHIE's SHARPEDO easy to follow on your POKéMON, or does it scatter too often?
+- [ ] ROUTE 113's digger and ROUTE 109's double: hard enough at your level?
+- [ ] The apology tour: does the pair leaving behind a fade after each stop feel right?

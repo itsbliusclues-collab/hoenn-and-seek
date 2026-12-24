@@ -1033,3 +1033,12 @@ gSpecials::
 	def_special HoennWallyWeeklyPrize
 	def_special HoennPastForestShowTextBox   @ ... its text on the white screen (hoenn_past_forest.c)
 	def_special HoennLightsRestore            @ Dec 23: the forest of the past (hoenn_lights.c)
+	def_special HoennRescueState              @ Dec 23: H70-H75 (hoenn_stories_teams.c)
+	def_special HoennRescueCall
+	def_special HoennRescueStart
+	def_special HoennRescueSolved
+	def_special HoennRescueReward
+	def_special HoennRescuePaid
+	def_special HoennCoreSamples
+	def_special HoennJobsSettled
+	def_special HoennTeamsOrbsRunning

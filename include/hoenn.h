@@ -388,6 +388,9 @@ const u8 *HoennWallyFollowerScript(void);
 bool32 HoennIsWallyFollowGfx(u32 species); // SpeciesToGraphicsInfo
 bool32 HoennWallyOnStep(void);             // TryStartStepCountScript
 u16 HoennWallyDueCall(void);               // the event-call chain
+bool32 HoennIsTeamsStoryTrainer(const struct Trainer *trainer); // src/hoenn_stories_teams.c: H70-H75
+void HoennUpdateStoriesTeams(void);
+u16 HoennTeamsDueCall(void);
 u16 HoennPagesFound(void);                // H24
 u16 HoennTwinsRaceWinner(void);           // H25
 void HoennGiveRecipePokeblocks(void);     // H26

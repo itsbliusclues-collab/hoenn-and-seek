@@ -4702,6 +4702,123 @@
         "I walked home through ILEX FOREST last night. The dishes at the shrine were glowing!",
         "My granny says it's no use going at night. Whatever lives there comes at first light."
       ]
+    },
+    "STORY_SEA_RESCUES": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_AQUA_DONE"
+        },
+        {
+          "var": "VAR_HOENN_RESCUE",
+          "below": 1
+        }
+      ],
+      "text": [
+        "TEAM AQUA takes volunteers for its sea rescues now.",
+        "The dispatch desk is just inside the LILYCOVE hideout. They hand out one call a week."
+      ]
+    },
+    "STORY_OLD_SHARPEDO": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_AQUA_DONE"
+        },
+        {
+          "not_flag": "FLAG_HOENN_SHARPEDO_TOLD"
+        }
+      ],
+      "text": [
+        "ARCHIE's old SHARPEDO keeps sneaking out to sea, and nobody knows where it goes.",
+        "He's worried sick. You could ask him about it in the LILYCOVE hideout."
+      ]
+    },
+    "STORY_CORE_SAMPLES": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_MAGMA_DONE"
+        },
+        {
+          "not_flag": "FLAG_HOENN_CORES_TOLD"
+        }
+      ],
+      "text": [
+        "The scientist at the MAGMA camp on MT. CHIMNEY wants rocks from four places.",
+        "There's nobody free to fetch them. A trainer who gets around would be perfect!"
+      ]
+    },
+    "STORY_APOLOGY_TOUR": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_TEAMS_DOUBLE_WON"
+        },
+        {
+          "var": "VAR_HOENN_TOUR",
+          "below": 1
+        }
+      ],
+      "text": [
+        "MAXIE and ARCHIE stand up here and practice saying sorry. To each other, to the graves, to me…",
+        "Go and talk to them, dear. I think they need somebody to walk with."
+      ]
+    },
+    "STORY_APOLOGY_TOUR_MAGMA": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_TEAMS_DOUBLE_WON"
+        },
+        {
+          "var": "VAR_HOENN_TOUR",
+          "below": 1
+        }
+      ],
+      "text": [
+        "MAXIE writes apologies all night, and tears them up in the morning.",
+        "He takes them to ARCHIE on MT. PYRE's summit. Those two will never go through with it alone."
+      ]
+    },
+    "STORY_BEACH_MATCH": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_TEAMS_DOUBLE_WON"
+        },
+        {
+          "not_flag": "FLAG_HOENN_MATCH_DONE"
+        }
+      ],
+      "text": [
+        "TEAM AQUA and TEAM MAGMA are having a match, right here on the beach!",
+        "They can't agree on who's winning. They need a referee."
+      ]
+    },
+    "STORY_JOBS_SPRING": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_JOB_MET_SPRING"
+        }
+      ],
+      "text": [
+        "The young man who minds our spring used to be with TEAM MAGMA. He makes it hotter every hour!",
+        "He means well. He's just in the wrong job."
+      ]
+    },
+    "STORY_JOBS_HARBOR": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_JOB_MET_HARBOR"
+        }
+      ],
+      "text": [
+        "A man who used to be with TEAM AQUA sells fish in the harbor now.",
+        "Only he never sells any! He keeps putting them back in the sea."
+      ]
     }
   },
   "rumors": {
@@ -5560,7 +5677,8 @@
         "ERRAND2_DEWFORD_GUARDIANS",
         "ERRAND2_DEWFORD_GUARDIANS_AFTER",
         "STORY_SALVAGE",
-        "STORY_PASSENGER"
+        "STORY_PASSENGER",
+        "STORY_JOBS_HARBOR"
       ]
     },
     {
@@ -5615,7 +5733,9 @@
         "STORY_ERRAND_HARBOR_KIRLIA",
         "ERRAND2_LILYCOVE_SCARVES",
         "ERRAND2_LILYCOVE_SCARVES_AFTER",
-        "STORY_ZOEY"
+        "STORY_ZOEY",
+        "STORY_SEA_RESCUES",
+        "STORY_OLD_SHARPEDO"
       ]
     },
     {
@@ -5841,7 +5961,8 @@
       "map": "MtPyre_Summit",
       "script": "MtPyre_Summit_EventScript_OldLady",
       "lines": [
-        "STORY_CHIMECHO"
+        "STORY_CHIMECHO",
+        "STORY_APOLOGY_TOUR"
       ]
     },
     {
@@ -5898,7 +6019,8 @@
       "lines": [
         "STORY_SAND_CHIME",
         "STORY_MIRAGE_FLYGON",
-        "STORY_ERRAND_HOT_EGG"
+        "STORY_ERRAND_HOT_EGG",
+        "STORY_JOBS_SPRING"
       ]
     },
     {
@@ -6145,18 +6267,22 @@
       "lines": [
         "STORY_P10_AQUA_ARCHIE",
         "STORY_P10_AQUA_KYOGRE",
-        "STORY_RAFTS"
+        "STORY_RAFTS",
+        "STORY_SEA_RESCUES",
+        "STORY_OLD_SHARPEDO"
       ]
     },
     {
       "map": "MtChimney",
       "script": "HoennSeek_EventScript_MagmaCampScientist",
       "key": "MagmaCampScientist",
+      "first": "HoennSeek_EventScript_CoreSamples",
       "lines": [
         "STORY_METEOR_MAGMA",
         "STORY_LAVA_COOKIES",
         "STORY_P10_MAGMA_MAXIE",
-        "STORY_P10_MAGMA_GROUDON"
+        "STORY_P10_MAGMA_GROUDON",
+        "STORY_APOLOGY_TOUR_MAGMA"
       ]
     },
     {
@@ -6533,7 +6659,8 @@
       "lines": [
         "STORY_SEASHORE_DRINK",
         "STORY_DERBY",
-        "STORY_BOTTLES"
+        "STORY_BOTTLES",
+        "STORY_BEACH_MATCH"
       ]
     },
     {
@@ -6589,7 +6716,8 @@
         "STORY_SECOND_EGG",
         "STORY_ERRAND_HOT_EGG",
         "STORY_VISITOR_BERTHA",
-        "STORY_WALLY_REMEDY"
+        "STORY_WALLY_REMEDY",
+        "STORY_CORE_SAMPLES"
       ]
     },
     {
@@ -6694,6 +6822,14 @@
       "lines": [
         "STORY_PEEKO_BEACH",
         "STORY_SAIL"
+      ]
+    },
+    {
+      "map": "MtChimney",
+      "script": "HoennSeek_EventScript_MagmaCampGrunt",
+      "key": "H71_MagmaCampGrunt",
+      "lines": [
+        "STORY_CORE_SAMPLES"
       ]
     }
   ],

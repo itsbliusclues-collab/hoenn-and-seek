@@ -1201,6 +1201,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_stories_hoenn.inc" @ Hoenn & Seek 2.3: the Hoenn stories
 	.include "data/scripts/hoenn_stories_sea.inc" @ Hoenn & Seek 2.3: the Hoenn stories of the sea, H10-H17
 	.include "data/scripts/hoenn_stories_wally.inc" @ Hoenn & Seek 2.3 H18-H23: WALLY, the MOSSDEEP launch
+	.include "data/scripts/hoenn_stories_teams.inc" @ Hoenn & Seek 2.3: AQUA and MAGMA's stories, H70-H75
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them
