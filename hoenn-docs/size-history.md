@@ -481,3 +481,4 @@ Add your row at the end.
 | Start-of-game settings and TRAINER STATS, merged with the night lights and the runs that limit catching (Dec 23, Brock) | 26,458,580 / 6,929 KB | 26,574,884 / 6,815 KB | 256,376 B (97.80%, release, unchanged) |
 | ABSOL roams ROUTES 119 to 121, ROUTE 121 storms (Dec 23, Dec 9 plan section 1): +400 B release, +336 B debug | 26,458,980 / 6,929 KB | 26,575,220 / 6,815 KB | 256,380 B (97.80%, release, +4 B) |
 | New rooms for six OLIVINE buildings, each with an upstairs, and ECRUTEAK's dance teacher (Dec 23): +11,264 B release, +11,280 B debug | 26,469,844 / 6,918 KB | 26,586,164 / 6,804 KB | 256,376 B (97.80%, release, unchanged) |
+| Your starter meets its family, and MEWTWO senses MEW (Dec 23, 2.3 Dec 9 notes sections 2 and 3): +8,640 B release, +8,224 B debug | 26,467,220 / 6,921 KB | 26,583,108 / 6,807 KB | 256,420 B (97.82%, release, +44 B) |

@@ -68,6 +68,17 @@ u16 HoennLaneADueCall(void); // src/hoenn_lane_a.c (lane setup, Nov 27)
 u32 HoennObjectPaletteSpecies(u32 species); // src/hoenn_lane_a.c (part 27b)
 struct ObjectEvent;
 bool32 HoennPangeaPassesThrough(const struct ObjectEvent *obj); // src/hoenn_pangea_stream.c (2.2 fixes, Dec 4)
+// Your starter meets its family (2.3, src/hoenn_starter_family.c)
+struct ObjectEvent;
+struct Pokemon *HoennVisibleFollowerMon(void);
+bool32 HoennBufferStarterPartner(void);
+bool32 HoennTileOnScreen(s32 x, s32 y);
+u32 HoennDirToward(s32 x, s32 y, s32 toX, s32 toY);
+bool32 HoennOpenTileFor(struct ObjectEvent *obj, s32 x, s32 y);
+void HoennStartMoves(struct ObjectEvent *obj, const u8 *moves);
+// MEWTWO senses MEW (2.3, src/hoenn_mew_sense.c)
+bool32 HoennMewBlurDue(u32 place); // src/hoenn_lane_b.c
+bool32 HoennMewSenseOnStep(void);
 bool32 HoennLaneAOnStep(void); // src/hoenn_lane_a.c (part 32: the Ampharos ride)
 bool32 HoennLaneAFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_lane_a.c (part 32)
 u16 HoennLaneBDueCall(void); // src/hoenn_lane_b.c

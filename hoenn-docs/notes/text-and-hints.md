@@ -52,7 +52,7 @@ Written as `{"name": value}`; all of a line's conditions must hold. `COND_TYPES`
 | Story | `flag`, `not_flag`, `var` with `min` or `below` (errands also take `[VAR, op, value]`), `defeated` (TRAINER_X), `badges_min`/`badges_below` (HnS's 16), `kanto_badges_min`, `stamps_min`/`stamps_below` (Hoenn's 8), `level_cap`, `journal_min`, `in_hoenn` |
 | Dex | `caught`, `not_caught`, `dex_caught_min` |
 | Your follower | `follower` (species), `follower_type`, `follower_any`, `follower_shiny` |
-| Your party | `party` (species, no eggs), `party_type`, `party_type_kinds` ([TYPE, n]), `party_ball`, `knows_move`, `party_egg`, `party_hatched` (TYPE or true), `party_ribbon` |
+| Your party | `party` (species, no eggs), `party_type`, `party_type_kinds` ([TYPE, n]), `party_ball`, `knows_move`, `party_egg`, `party_hatched` (TYPE or true), `party_ribbon`, `starter_in_party` (any stage of your own starter's line; its nickname is in STR_VAR_1) |
 | Things you own | `item` (NAME or [NAME, qty]), `dolls_min`, `base_decor_min`, `unown_letters_min` |
 | Now | `time` (morning/day/evening/night), `weekday`, `weather` (rain/snow/fog/sand/ash/sun) |
 

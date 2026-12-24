@@ -29,6 +29,17 @@ Elm's table no longer gives the other two starters, and Route 26/27's wild and o
 - **Hints:** `npc_hints.json` lines `STORY_SILVER_*`, `STORY_MOM_*`, `STORY_AIDE_*`.
 - **Test:** `tools/hoenn/emu/playtest23/elm_escapee_call_run.py`.
 
+### Your partner meets its family (2.3, Dec 9 notes section 2)
+
+`data/scripts/hoenn_starter_family.inc` and `src/hoenn_starter_family.c`; Aidan approved the text on Dec 23.
+
+- **Who counts:** the Pokémon walking behind you, if it's any stage of your `VAR_STARTER_MON` line (`HoennFollowerKin`). It doesn't have to be the one ELM gave you. With the FOLLOWER option off nobody walks, so there's no meeting.
+- **When:** right after the first sighting, or on any later visit by the same trigger tiles, or by talking to one of the family. The triggers stay armed until `FLAG_HOENN_STARTER_FAMILY_MET`. BURNED TOWER's family stays put instead of walking off if your partner is out.
+- **The gift** (MIRACLE SEED, CHARCOAL or MYSTIC WATER) has its own flag, so with a full BAG the parent keeps it until you talk to it again (at the LAKE OF RAGE, to the TOTODILE on the shore).
+- **Moving:** `HoennFamilyWalkUp` and `HoennFamilyWalkHome` find a way round objects and stop the parent at your partner's corner. FERALIGATR stays in the water.
+- **Findable by:** MOM and ELM's aide (`STORY_MOM_OWN_KIND`, `STORY_AIDE_OWN_KIND`). No journal entry of its own: it's part of the family's.
+- **Test:** `tools/hoenn/emu/playtest23/starter_family_mew_run.py` (also MEW's).
+
 ## Kanto starters A: Bulbasaur and Charmander (2.0 part 16)
 
 Scripts and the design in `data/scripts/hoenn_kanto_starters.inc`, flags/var in part 16's section of `hoenn_events.h`. No gate; Lv 5.

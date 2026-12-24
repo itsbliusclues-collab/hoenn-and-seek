@@ -251,8 +251,6 @@ extern const u8 HoennSeek_Text_JournalEnigmaLatiRumor[];
 static const u8 sPlaces_ENIGMA_LATI[] = { MAPSEC_SOUTHERN_ISLAND, MAPSEC_PEWTER_CITY };
 extern const u8 HoennSeek_Text_JournalMansionJournalRumor[];
 static const u8 sPlaces_MANSION_JOURNAL[] = { MAPSEC_CINNABAR_ISLAND };
-extern const u8 HoennSeek_Text_JournalMewBlurRumor[];
-static const u8 sPlaces_MEW_BLUR[] = { MAPSEC_ROUTE_101, MAPSEC_ROUTE_22, MAPSEC_ROUTE_1 };
 extern const u8 HoennSeek_Text_JournalCelebiMemoryRumor[];
 static const u8 sPlaces_CELEBI_MEMORY[] = { MAPSEC_ROUTE_22 };
 extern const u8 HoennSeek_Text_JournalJirachiWishesRumor[];
@@ -491,7 +489,6 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalSeafoamTitansRumor, sPlaces_SEAFOAM_TITANS, 1, 60, FLAG_HOENN_HEARD_SEAFOAM_TITANS, NULL, 0, FALSE }, // SEAFOAM_TITANS
     { HoennSeek_Text_JournalEnigmaLatiRumor, sPlaces_ENIGMA_LATI, 2, 61, FLAG_HOENN_HEARD_ENIGMA_LATI, NULL, 0, FALSE }, // ENIGMA_LATI
     { HoennSeek_Text_JournalMansionJournalRumor, sPlaces_MANSION_JOURNAL, 1, 62, FLAG_HOENN_HEARD_MANSION_JOURNAL, NULL, 0, FALSE }, // MANSION_JOURNAL
-    { HoennSeek_Text_JournalMewBlurRumor, sPlaces_MEW_BLUR, 3, 63, FLAG_HOENN_HEARD_MEW_BLUR, NULL, 0, FALSE }, // MEW_BLUR
     { HoennSeek_Text_JournalCelebiMemoryRumor, sPlaces_CELEBI_MEMORY, 1, 64, FLAG_HOENN_HEARD_CELEBI_MEMORY, NULL, 0, FALSE }, // CELEBI_MEMORY
     { HoennSeek_Text_JournalJirachiWishesRumor, sPlaces_JIRACHI_WISHES, 1, 65, FLAG_HOENN_HEARD_JIRACHI_WISHES, NULL, 0, FALSE }, // JIRACHI_WISHES
     { HoennSeek_Text_JournalBrockWeekendsRumor, sPlaces_BROCK_WEEKENDS, 1, 66, FLAG_HOENN_HEARD_BROCK_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_PEWTER_GYM, 0}}, 1, TRUE }, // BROCK_WEEKENDS

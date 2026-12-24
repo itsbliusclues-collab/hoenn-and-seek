@@ -411,6 +411,7 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_PARTY_RIBBON:     return PartyHasContestRibbon();
     case HINT_IF_UNOWN_LETTERS_MIN: return UnownLetterCount() >= cond->value;
     case HINT_IF_PARTY_HATCHED:    return PartyHasHatched(cond->id);
+    case HINT_IF_STARTER_PARTY:    return HoennBufferStarterPartner();
     }
     return FALSE;
 }

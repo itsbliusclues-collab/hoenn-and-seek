@@ -1133,7 +1133,7 @@ HoennSeek_Text_JournalMewBlurTitle::
 	.string "The pink blur$"
 
 HoennSeek_Text_JournalMewBlurRumor::
-	.string "Something pink zips through the\ngrass at first light, on ROUTE 1,\lROUTE 22, even HOENN's ROUTE 101!$"
+	.string "Something pink hides in the grass\nat dawn, on ROUTES 1, 22 and 101.\lOnly MEWTWO, walking with you, can\lsense where.$"
 
 HoennSeek_Text_JournalMewBlurFoundText::
 	.string "A MEW at dawn, gone before you\ncould look twice. It left a scrap\lof an old sea map behind.$"

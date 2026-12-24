@@ -1827,3 +1827,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Walk through all six OLIVINE buildings, upstairs too, and the dance teacher's house: does each look like a place someone works or lives in? Anything you bump into that looks walkable, or the other way round?
 - [ ] New people upstairs: the radio operator and a fisherman (harbor office), the stock boy (tackle shop), the foreman (shipwright), the keeper's daughter. Do their lines fit?
 - [ ] MORTY's lesson (his weekend chain's third stop) and FANTINA's evenings in the new dance room.
+## Starter families, and MEW with MEWTWO (Dec 23)
+- [ ] Visit your starter's family with your starter walking behind you: does the parent walking up to it look natural at normal speed? The big ones overlap you a little when they stand below you.
+- [ ] Evolve your starter all the way and come back: does the "all grown up" version feel earned?
+- [ ] Walk MEWTWO through ROUTE 1, ROUTE 22 and ROUTE 101 at dawn: is it clear that MEWTWO found MEW, not you?
