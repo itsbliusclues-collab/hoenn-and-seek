@@ -482,7 +482,8 @@ HoennSeek_EventScript_TourSootopolis::
 	setvar VAR_0x8007, LOCALID_HOENN_TOUR3_ARCHIE
 	goto HoennSeek_EventScript_TourLeave
 
-@ Stop 4, SLATEPORT's museum: both, and the desk's attendant. The rewards need
+@ Stop 4, SLATEPORT's museum: both, and the desk's attendant. They leave the way
+@ in past them free (10,5). The rewards need
 @ room, so that's asked before the scene.
 HoennSeek_EventScript_TourMuseum::
 	lock
