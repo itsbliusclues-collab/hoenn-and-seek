@@ -965,6 +965,108 @@
 #define FLAG_HOENN_SEA_HIDE_CRATE_5     FLAG_TEMP_9
 #define FLAG_HOENN_SEA_HIDE_TIMBER      FLAG_TEMP_3  // PETALBURG WOODS: the tree BRINEY needs (H14)
 #define FLAG_HOENN_SEA_HIDE_DUSKULL     FLAG_TEMP_3  // the ABANDONED SHIP's deck (H17)
+// H1-H9 (Dec 23, 2026): GABBY & TY, the BERRY growers, the lost history and
+// SCOTT. Scenes: data/scripts/hoenn_stories_h1_h9.inc, code:
+// src/hoenn_stories_h1_h9.c. Everything countable shares two vars, bit by bit.
+//
+// H1/H2, GABBY & TY's scoop: they ask about a kind of sight, you name one
+// you've found, and they meet you there to film it. H3: after five, they
+// interview you.
+#define FLAG_HOENN_SCOOP_TOLD           (HOENN_23_HOENN_FLAGS + 0xAD) // GABBY asked you for a scoop
+#define FLAG_HOENN_SCOOP_ASSIGNED       (HOENN_23_HOENN_FLAGS + 0xAE) // they're waiting at the spot you named (lead in VAR_HOENN_SCOOP)
+#define FLAG_HOENN_HIDE_SCOOP_CREW      (HOENN_23_HOENN_FLAGS + 0xAF) // the pair on the eight filming maps (set by HoennUpdateStoriesH1H9)
+#define FLAG_HOENN_SCOOP_FIRST          (HOENN_23_HOENN_FLAGS + 0xB0) // the first scoop aired
+#define FLAG_HOENN_SCOOP_INTERVIEW_DUE  (HOENN_23_HOENN_FLAGS + 0xB1) // five scoops aired: the next one is you
+#define FLAG_HOENN_SCOOP_INTERVIEWED    (HOENN_23_HOENN_FLAGS + 0xB2) // H3 done: 2 STAR PIECES
+#define FLAG_HOENN_SCOOP_INTERVIEW_ON_TV (HOENN_23_HOENN_FLAGS + 0xB3) // the interview hasn't been on TV yet
+
+// H4, the PRETTY PETAL's seeds: six seeds all over HOENN.
+#define FLAG_HOENN_SEEDS_TOLD           (HOENN_23_HOENN_FLAGS + 0xB5) // the owner asked you
+#define FLAG_HOENN_SEEDS_DONE           (HOENN_23_HOENN_FLAGS + 0xB6) // all six planted: SHINY STONE, she sells BERRIES
+
+// H5, the BERRY MASTER's garden: water his patches on three days.
+#define FLAG_HOENN_GARDEN_TOLD          (HOENN_23_HOENN_FLAGS + 0xB7) // he asked you
+#define FLAG_HOENN_GARDEN_DONE          (HOENN_23_HOENN_FLAGS + 0xB8) // three days tended: a rare BERRY a day from now on
+
+// H6, the newlyweds' treehouse in FORTREE.
+#define FLAG_HOENN_TREEHOUSE_TOLD       (HOENN_23_HOENN_FLAGS + 0xB9) // they asked for flowers and fruit
+#define FLAG_HOENN_TREEHOUSE_BOUQUET    (HOENN_23_HOENN_FLAGS + 0xBA) // you're carrying (or gave) the PRETTY PETAL's bouquet
+#define FLAG_HOENN_TREEHOUSE_FRUIT      (HOENN_23_HOENN_FLAGS + 0xBB) // ...and the hidden orchard's fruit
+#define FLAG_HOENN_TREEHOUSE_BUILT      (HOENN_23_HOENN_FLAGS + 0xBC) // the house stands on the bridge (FORTREE's OnLoad draws it)
+#define FLAG_HOENN_TREEHOUSE_WARMED     (HOENN_23_HOENN_FLAGS + 0xBD) // the housewarming: SHELL BELL given
+#define FLAG_HOENN_HIDE_NEWLYWEDS       (HOENN_23_HOENN_FLAGS + 0xBE) // the couple and their boxes on the grass (gone once it's built)
+
+// H7, the FOSSIL MANIAC's lost skeleton, in the DESERT UNDERPASS.
+#define FLAG_HOENN_SKELETON_TOLD        (HOENN_23_HOENN_FLAGS + 0xBF) // the MANIAC asked you
+#define FLAG_HOENN_SKELETON_FOUND       (HOENN_23_HOENN_FLAGS + 0xC0) // you dug through to it
+#define FLAG_HOENN_SKELETON_FOSSIL      (HOENN_23_HOENN_FLAGS + 0xC1) // he gave you the FOSSIL you picked
+#define FLAG_HOENN_SKELETON_OTHER       (HOENN_23_HOENN_FLAGS + 0xC2) // ...and, after H8, the other one
+
+// H8, the OCEANIC MUSEUM's lost exhibit.
+#define FLAG_HOENN_EXHIBIT_TOLD         (HOENN_23_HOENN_FLAGS + 0xC3) // the curator asked you
+#define FLAG_HOENN_EXHIBIT_FOSSIL       (HOENN_23_HOENN_FLAGS + 0xC4) // you brought the sea lily up from the trench
+#define FLAG_HOENN_EXHIBIT_DONE         (HOENN_23_HOENN_FLAGS + 0xC5) // it's on show on 2F: 2 STAR PIECES
+#define FLAG_HOENN_HIDE_SEA_LILY        (HOENN_23_HOENN_FLAGS + 0xC6) // the stone on the trench floor (nights, while you look for it)
+
+// H9, SCOTT's search: five scouts, five tests, any order.
+#define FLAG_HOENN_SCOUTS_TOLD          (HOENN_23_HOENN_FLAGS + 0xC7) // SCOTT asked you
+#define FLAG_HOENN_SCOUTS_DONE          (HOENN_23_HOENN_FLAGS + 0xC8) // all five passed and told: 3 STAR PIECES
+#define FLAG_HOENN_HIDE_SCOUTS          (HOENN_23_HOENN_FLAGS + 0xC9) // the scouts in five cities (between those two)
+
+// Shared.
+#define FLAG_HOENN_HIDE_SEEDS           (HOENN_23_HOENN_FLAGS + 0xCA) // H4's seed on the current map (one flag, one seed a map; set by HoennUpdateStoriesH1H9)
+#define FLAG_HOENN_CALL_SCOTT_DONE      (HOENN_23_HOENN_FLAGS + 0xCB) // BRENDAN's call about SCOTT
+#define FLAG_HOENN_CALL_SCOOP_DONE      (HOENN_23_HOENN_FLAGS + 0xCC) // MAY's call about GABBY & TY
+
+// (0xB4 is this block's spare.)
+#define FLAG_HOENN_DAILY_GARDEN         (HOENN_23_HOENN_DAILY + 0x0B)  // H5: today's watering counted
+#define FLAG_HOENN_DAILY_RARE_BERRY     (HOENN_23_HOENN_DAILY + 0x0C)  // H5: today's rare BERRY given
+#define FLAG_HOENN_WEEKLY_SCOOP         (HOENN_23_HOENN_WEEKLY + 0x08) // H2: this week's scoop aired
+
+// VAR_HOENN_SCOOP: bits 0-2 the lead they're filming (HOENN_SCOOP_*), bits 3-6
+// scoops aired (15, then back to 10: it only has to count to five and rotate),
+// bits 7-15 H3's answers, one bit for each of 3 questions x 3 answers.
+#define VAR_HOENN_SCOOP                 (HOENN_23_HOENN_VARS + 0x11)
+#define HOENN_SCOOP_CHORUS              0
+#define HOENN_SCOOP_CHIMES              1
+#define HOENN_SCOOP_LANTERNS            2
+#define HOENN_SCOOP_WAILORD             3
+#define HOENN_SCOOP_SKELETON            4
+#define HOENN_SCOOP_POND                5
+#define HOENN_SCOOP_BAGON               6
+#define HOENN_SCOOP_ORCHARD             7
+#define HOENN_SCOOP_LEAD_COUNT          8
+#define HOENN_SCOOP_AIRED_SHIFT         3
+#define HOENN_SCOOP_ANSWER_SHIFT        7
+#define HOENN_SCOOPS_FOR_INTERVIEW      5
+#define HOENN_SCOOP_THEME_SINGS         0
+#define HOENN_SCOOP_THEME_LITTLE        1
+#define HOENN_SCOOP_THEME_HUGE          2
+#define HOENN_SCOOP_THEME_NIGHT         3
+#define HOENN_SCOOP_THEME_HIDDEN        4
+#define HOENN_SCOOP_THEME_COUNT         5
+
+// VAR_HOENN_GROWERS: bits 0-5 H4's seeds, bits 6-7 H5's days, bits 8-12 H9's
+// scouts passed, bit 13 which FOSSIL you took in H7 (set: ROOT).
+#define VAR_HOENN_GROWERS               (HOENN_23_HOENN_VARS + 0x12)
+#define HOENN_SEED_RAIN                 0 // ROUTE 119, on its rain day
+#define HOENN_SEED_ASH                  1 // ROUTE 113
+#define HOENN_SEED_GRAVE                2 // MT. PYRE's slope, at night
+#define HOENN_SEED_MASTER               3 // the BERRY MASTER, for H5
+#define HOENN_SEED_TREETOP              4 // FORTREE
+#define HOENN_SEED_SAFARI               5 // HOENN's SAFARI ZONE
+#define HOENN_SEED_COUNT                6
+#define HOENN_GARDEN_SHIFT              6
+#define HOENN_GARDEN_DAYS               3
+#define HOENN_GARDEN_PATCHES            4 // patches to water each day
+#define HOENN_SCOUT_SHIFT               8
+#define HOENN_SCOUT_ONE                 0 // RUSTBORO: one POKéMON
+#define HOENN_SCOUT_FIFTY               1 // FALLARBOR: Lv 50
+#define HOENN_SCOUT_LOCAL               2 // LILYCOVE: caught in HOENN
+#define HOENN_SCOUT_UNHURT              3 // MOSSDEEP: nobody faints
+#define HOENN_SCOUT_PAIR                4 // EVER GRANDE: beside a stranger
+#define HOENN_SCOUT_COUNT               5
+#define HOENN_GROWERS_ROOT_BIT          13
 
 // KIRK's SHUCKIE (Dec 15, Aidan): HnS's VAR_SHUCKIE is 3 whether you returned
 // it or he let you keep it; giving it back now sets this value instead, and

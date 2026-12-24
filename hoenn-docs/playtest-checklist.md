@@ -1853,3 +1853,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] ROUTE 124: is ARCHIE's SHARPEDO easy to follow on your POKéMON, or does it scatter too often?
 - [ ] ROUTE 113's digger and ROUTE 109's double: hard enough at your level?
 - [ ] The apology tour: does the pair leaving behind a fade after each stop feel right?
+## Hoenn stories H1–H9 (Dec 23; `notes/stories-hoenn.md`)
+- [ ] GABBY & TY by the road: are their new teams a fair fight for where you are? (They used to have the wrong teams.)
+- [ ] One scoop a week, five before the interview: too slow?
+- [ ] Water the BERRY MASTER's patches with the real WAILMER PAIL on three days (the emulator set the wet soil directly).
+- [ ] SCOTT's five tests with your own team: is ROSCO's "one against two" too hard?
+- [ ] After the interview, does somebody in HOENN bring up what you said on TV?

@@ -135,6 +135,8 @@
 
 #define HOENN_CALL_PAST_FOREST (HOENN_CALL_23_STORIES_FIRST + 26) // ETHAN or LYRA: the ILEX shrine is glowing (src/hoenn_past_forest.c)
 #define HOENN_CALL_BEACH_MATCH (HOENN_CALL_23_STORIES_FIRST + 13) // H73: MAY saw AQUA and MAGMA on ROUTE 109's beach (src/hoenn_stories_teams.c)
+#define HOENN_CALL_SCOTT (HOENN_CALL_23_STORIES_FIRST + 1) // H9: BRENDAN, SCOTT is looking for somebody
+#define HOENN_CALL_SCOOP (HOENN_CALL_23_STORIES_FIRST + 2) // H1: MAY, GABBY & TY want a scoop
 
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230

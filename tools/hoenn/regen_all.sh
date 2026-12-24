@@ -40,6 +40,7 @@ GENERATORS=(
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
     gen_hoenn_harbor_tiles   # OLIVINE's harbor rooms' tileset (2.3 P3; before the interiors, which add to it)
     gen_hoenn_interiors      # 2.3 P4 rooms from the P3 mockups (layouts + tileset metatiles; before buildings)
+    gen_fortree_treehouse    # 2.3 H6: the newlyweds' room, and FORTREE with their house up
     gen_hoenn_composed_maps  # maps and patches painted from other layouts
     gen_cinnabar_stages      # 2.3 K4: CINNABAR's rebuild stages (tile swaps on load)
     gen_pangea_joins         # edge triggers between Pangea maps (2.2-13; after the composed maps)

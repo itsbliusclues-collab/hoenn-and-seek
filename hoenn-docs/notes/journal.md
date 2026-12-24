@@ -19,7 +19,7 @@ Two open PRs that both add entries take the same numbers. The one that merges se
 
 ## Entries, states and heard flags (2.1-05)
 
-`gen_hoenn_journal.py` (in `regen_all.sh` right after the hints) writes `include/constants/hoenn_journal.h` (`FLAG_HOENN_HEARD_<KEY>`), `src/data/hoenn_journal.h`, `src/data/hoenn_journal_hints.h` and `data/scripts/hoenn_journal_texts.inc` (wrapped like the hint texts).
+`gen_hoenn_journal.py` (in `regen_all.sh` right after the hints) writes `include/constants/hoenn_journal.h` (`FLAG_HOENN_HEARD_<KEY>`), `src/data/hoenn_journal.h`, `src/data/hoenn_journal_hints.h` and `data/scripts/hoenn_journal_texts.inc` (wrapped like the hint texts). A list of names filled in at run time can still come out wider than the page, so `RewrapIfTooWide` (`src/hoenn_journal_page.c`) wraps such a text again when it is drawn.
 
 - An entry is **???**, **heard** (its flag, any `heard.if` condition, a holding progress step, or found) or **found**.
 - **What sets the heard flag:** `HoennSeek_NpcHint` for the line it actually shows (its tables are sized against the hint tables at build time, so regenerate both together), `HoennTryEventCall` through `HoennJournalHeardCall`, a radio segment's `"heard"`, or a scene's own `setflag`.

@@ -9,6 +9,7 @@ Route114_FossilManiacsHouse_OnTransition:
 Route114_FossilManiacsHouse_EventScript_FossilManiacsBrother::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_SkeletonBrother @ Hoenn & Seek 2.3 H7
 	goto_if_set FLAG_RECEIVED_TM_DIG, Route114_FossilManiacsHouse_EventScript_ReceivedDig
 	msgbox Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother, MSGBOX_DEFAULT
 	giveitem ITEM_TM_DIG

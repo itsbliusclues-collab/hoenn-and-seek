@@ -30,7 +30,7 @@ where
     behind the follower is fine).
 The script stops with an error if no tile fits, so a new entry never lands somewhere odd.
 """
-import json, os, re, struct, sys
+import glob, json, os, re, struct, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 P = lambda *a: os.path.join(ROOT, *a)
@@ -76,6 +76,14 @@ def tilesets():
     ts = {}
     for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};",
                          read("headers.h", "hoenn_past_forest.h"), re.S):
+    ours = "".join(open(p).read() for p in sorted(glob.glob(P("src/data/tilesets/hoenn_*.h"))))
+    sym2path = {}
+    for m in re.finditer(r"const u16 (gMetatileAttributes_\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\)",
+                         open(P("src/data/tilesets/metatiles.h")).read() + ours):
+        sym2path[m.group(1)] = m.group(2)
+    ts = {}
+    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};",
+                         open(P("src/data/tilesets/headers.h")).read() + ours, re.S):
         a = re.search(r"\.metatileAttributes = (\w+)", m.group(2))
         if a and a.group(1) in sym2path:
             d = open(P(sym2path[a.group(1)]), "rb").read()

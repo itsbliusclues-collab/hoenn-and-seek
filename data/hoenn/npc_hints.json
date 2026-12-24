@@ -33,7 +33,8 @@
     "  {follower: SPECIES} (the Pokémon following you) {party: SPECIES} {defeated: TRAINER_X} (2.1-21).",
     "  2.3 P8: {follower_type: TYPE} {follower_any: true} {follower_shiny: true} {time: morning|day|",
     "  evening|night} {weather: rain|snow|fog|sand|ash|sun} {journal_min: n} (SEEKER'S JOURNAL entries",
-    "  found) {in_hoenn: true|false}.",
+    "  found) {in_hoenn: true|false}. {var: V, bits: [shift, width], is: n}: width bits (1-4) of a var",
+    "  from bit shift hold n (stories H1-H9 keep several counts in one var).",
     "",
     "reactions (2.3 P8, people who react to you): {KEY: {if, text}}. An NPC with react: true counts the",
     "  pool as one more holding line when any reaction holds; on its turn the NPC says one of the",
@@ -4819,6 +4820,124 @@
         "A man who used to be with TEAM AQUA sells fish in the harbor now.",
         "Only he never sells any! He keeps putting them back in the sea."
       ]
+    },
+    "STORY_SCOOP": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_SCOOP_TOLD"
+        },
+        {
+          "stamps_min": 1
+        }
+      ],
+      "text": [
+        "GABBY and TY, the TV crew, are looking for a real story. Something nobody has ever filmed!",
+        "If you've beaten them once, talk to them by the road on ROUTE 111, 118 or 120."
+      ]
+    },
+    "STORY_SCOOP_AFTER": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_SCOOP_FIRST"
+        }
+      ],
+      "text": [
+        "Did you see GABBY and TY's scoop? I've lived in HOENN all my life and I never knew!"
+      ]
+    },
+    "STORY_SEEDS": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_SEEDS_TOLD"
+        }
+      ],
+      "text": [
+        "The PRETTY PETAL on ROUTE 104 wants to fill its window with plants from all over HOENN.",
+        "My sister works there. She says the seeds are so rare, they need a real traveler to find them."
+      ]
+    },
+    "STORY_GARDEN": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_GARDEN_TOLD"
+        }
+      ],
+      "text": [
+        "The BERRY MASTER on ROUTE 123 has hurt his back. I went to buy BERRIES, and he was lying on the floor!",
+        "He needs somebody to water his patches for a few days."
+      ]
+    },
+    "STORY_NEWLYWEDS": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_TREEHOUSE_TOLD"
+        }
+      ],
+      "text": [
+        "LEIF and WILLA just got married! They're sleeping on the grass by the long bridge until their treehouse is up.",
+        "Go and say hello. I think they're missing something for it."
+      ]
+    },
+    "STORY_TREEHOUSE_UP": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_TREEHOUSE_BUILT"
+        }
+      ],
+      "text": [
+        "The new treehouse is up on the long bridge! I pulled on the third rope. My arms still hurt."
+      ]
+    },
+    "STORY_SKELETON": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_SYS_GAME_CLEAR"
+        },
+        {
+          "not_flag": "FLAG_HOENN_SKELETON_TOLD"
+        }
+      ],
+      "text": [
+        "You can hear knocking on ROUTE 114 at night. It's the FOSSIL MANIAC, in his tunnel.",
+        "He told me there's something giant behind the wall down there. He was shaking!"
+      ]
+    },
+    "STORY_EXHIBIT": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_SKELETON_FOUND"
+        },
+        {
+          "not_flag": "FLAG_HOENN_EXHIBIT_TOLD"
+        }
+      ],
+      "text": [
+        "There's an empty table on the MUSEUM's second floor. The curator just got a parcel for it, from ROUTE 114.",
+        "She was crying when she opened it. Happy crying, I think."
+      ]
+    },
+    "STORY_SCOUTS": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_STAMP_WALLACE"
+        },
+        {
+          "not_flag": "FLAG_HOENN_SCOUTS_TOLD"
+        }
+      ],
+      "text": [
+        "A man in a loud shirt asked me about you! SCOTT, from the BATTLE FRONTIER.",
+        "He wrote down everything I said. You should go and see him at his house there."
+      ]
     }
   },
   "rumors": {
@@ -5678,7 +5797,8 @@
         "ERRAND2_DEWFORD_GUARDIANS_AFTER",
         "STORY_SALVAGE",
         "STORY_PASSENGER",
-        "STORY_JOBS_HARBOR"
+        "STORY_JOBS_HARBOR",
+        "STORY_EXHIBIT"
       ]
     },
     {
@@ -5691,7 +5811,9 @@
         "STORY_BARD_SONG",
         "STORY_CASTFORM_TEST",
         "ERRAND2_VERDANTURF_KIRLIA",
-        "ERRAND2_VERDANTURF_KIRLIA_AFTER"
+        "ERRAND2_VERDANTURF_KIRLIA_AFTER",
+        "STORY_SCOOP",
+        "STORY_SCOOP_AFTER"
       ]
     },
     {
@@ -5703,7 +5825,8 @@
         "RUMOR_SPINDA",
         "RUMOR_FEUD",
         "TIP_REMINDER_H",
-        "TIP_SITES"
+        "TIP_SITES",
+        "STORY_SKELETON"
       ]
     },
     {
@@ -5717,7 +5840,10 @@
         "STORY_WINONA_SWABLU",
         "STORY_ERRAND_DEX_KID",
         "ERRAND2_ROUTE119_WINGULL",
-        "ERRAND2_ROUTE119_WINGULL_AFTER"
+        "ERRAND2_ROUTE119_WINGULL_AFTER",
+        "STORY_SCOOP",
+        "STORY_NEWLYWEDS",
+        "STORY_TREEHOUSE_UP"
       ]
     },
     {
@@ -5735,7 +5861,9 @@
         "ERRAND2_LILYCOVE_SCARVES_AFTER",
         "STORY_ZOEY",
         "STORY_SEA_RESCUES",
-        "STORY_OLD_SHARPEDO"
+        "STORY_OLD_SHARPEDO",
+        "STORY_GARDEN",
+        "STORY_SCOUTS"
       ]
     },
     {
@@ -5865,7 +5993,8 @@
         "RUMOR_SLAKING",
         "RUMOR_RALTS",
         "STORY_ERRAND_TYPE_KID",
-        "STORY_WALLY_HOME"
+        "STORY_WALLY_HOME",
+        "STORY_SEEDS"
       ]
     },
     {
@@ -6498,7 +6627,8 @@
       "key": "React_RustboroWoman",
       "lines": [
         "STORY_TRADE_CORPHISH",
-        "STORY_VISITOR_BYRON"
+        "STORY_VISITOR_BYRON",
+        "STORY_SEEDS"
       ],
       "react": true
     },
@@ -6527,7 +6657,8 @@
         "STORY_ERRAND_SCARVES",
         "STORY_ERRAND_DEEP_SEA",
         "STORY_DIVE_MAP",
-        "STORY_SALVAGE"
+        "STORY_SALVAGE",
+        "STORY_GARDEN"
       ],
       "react": true
     },
@@ -6547,7 +6678,8 @@
       "key": "React_FortreeGirl",
       "lines": [
         "ERRAND2_FORTREE_DEX_400",
-        "ERRAND2_FORTREE_DEX_400_AFTER"
+        "ERRAND2_FORTREE_DEX_400_AFTER",
+        "STORY_NEWLYWEDS"
       ],
       "react": true
     },
@@ -6558,7 +6690,9 @@
       "lines": [
         "STORY_GRANDPA",
         "ERRAND2_LAVARIDGE_EGG",
-        "ERRAND2_LAVARIDGE_EGG_AFTER"
+        "ERRAND2_LAVARIDGE_EGG_AFTER",
+        "STORY_SKELETON",
+        "STORY_SCOOP_AFTER"
       ],
       "react": true
     },
@@ -6670,7 +6804,8 @@
       "lines": [
         "STORY_MARKET_SKITTY",
         "STORY_SALVAGE",
-        "STORY_PASSENGER"
+        "STORY_PASSENGER",
+        "STORY_EXHIBIT"
       ]
     },
     {
@@ -6801,7 +6936,8 @@
       "key": "H68_EverGrandePCWoman",
       "lines": [
         "STORY_E4_OPEN_HOUSE",
-        "STORY_WALLY_ROAD"
+        "STORY_WALLY_ROAD",
+        "STORY_SCOUTS"
       ]
     },
     {
@@ -6834,6 +6970,177 @@
     }
   ],
   "reactions": {
+    "TV_LILYCOVE": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            7,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "I saw you on TV! You said LILYCOVE is your favorite place. Good taste!"
+    },
+    "TV_FORTREE": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            8,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "You're the one from TV who loves FORTREE! Do the bridges make you dizzy, too?"
+    },
+    "TV_SEA": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            9,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "You're on TV! “The open sea,” you said. My grandpa stood up and clapped."
+    },
+    "TV_PARTNER": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            10,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "You told GABBY you count on your partner the most. I hugged my POKéMON after that!"
+    },
+    "TV_RIVALS": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            11,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "On TV, you said you count on your rivals. I called mine right away. He was so confused!"
+    },
+    "TV_MOM": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            12,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "You said MOM! On TV! My mom made me watch it twice."
+    },
+    "TV_BATTLE": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            13,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "“A harder battle!” That's what you told GABBY. I got goosebumps."
+    },
+    "TV_ROAD": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            14,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "You told the whole of HOENN you're off to a new place next. Send a postcard!"
+    },
+    "TV_NAP": {
+      "if": [
+        {
+          "in_hoenn": true
+        },
+        {
+          "flag": "FLAG_HOENN_SCOOP_INTERVIEWED"
+        },
+        {
+          "var": "VAR_HOENN_SCOOP",
+          "bits": [
+            15,
+            1
+          ],
+          "is": 1
+        }
+      ],
+      "text": "“A long nap!” That was the best thing on TV all year."
+    },
     "FOLLOW_SHINY": {
       "if": [
         {

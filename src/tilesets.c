@@ -8,3 +8,4 @@
 #include "data/tilesets/hoenn_tilesets.h" // Hoenn & Seek (generated)
 #include "data/tilesets/hoenn_harbor.h" // Hoenn & Seek 2.3 P3 (generated)
 #include "data/tilesets/hoenn_past_forest.h" // Hoenn & Seek: CELEBI's forest of the past
+#include "data/tilesets/hoenn_fortree_treehouse.h" // Hoenn & Seek 2.3 H6

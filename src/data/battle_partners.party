@@ -415,3 +415,39 @@ Nature: Timid
 EVs: 252 HP / 128 Spe
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Transform
+
+=== PARTNER_JULES ===
+Name: JULES
+Class: School Kid
+Pic: School Kid M
+Gender: Male
+Music: Male
+Back Pic: Wally
+AI: Basic Trainer
+
+Ludicolo @ Leftovers
+Level: 51
+Ability: Swift Swim
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Giga Drain
+- Fake Out
+- Protect
+
+Flygon @ Soft Sand
+Level: 51
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earthquake
+- Dragon Claw
+- Rock Slide
+- Protect
+
+Kecleon @ Silk Scarf
+Level: 52
+Ability: Color Change
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Shadow Claw
+- Slash
+- Fake Out
+- Thunder Wave

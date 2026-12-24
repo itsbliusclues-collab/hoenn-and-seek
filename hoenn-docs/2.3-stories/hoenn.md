@@ -31,6 +31,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Decide:** **one scoop a week** (default) or one a day; **do the TV shows replace any Emerald show?** (Default: they're added, not replaced.)
 - **Needs from you:** nothing.
 
+**Built (Dec 23):** H1–H3: eight leads (ALTARIA chorus, night chimes, lanterns, WAILORD lagoon, the H7 skeleton, MUDKIP pond, BAGON, hidden orchard), five themes that take turns, one scoop a week. They wait at the spot whenever the sight is there. ABSOL and the desert song aren't leads (they have their own quests). No POWER LENS: SCOPE LENS, WIDE LENS and ZOOM LENS come first, then STAR PIECES and rare BERRIES. The show is ours, on every HOENN TV; Emerald's shows stay.
+
 ### H4–H6. The berry growers ⭐
 **H4. The PRETTY PETAL's seeds (M)**
 - **Where / who:** `Route104_PrettyPetalFlowerShop` (the sisters).
@@ -49,6 +51,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Decide:** **which six seeds and where** (Claude picks); **does the BERRY MASTER's garden need the WAILMER PAIL** (yes, HnS has the SQUIRTBOTTLE / pail).
 - **Needs from you:** a yes on the FORTREE treehouse room mockup.
 
+**Built (Dec 23):** H4: sprouts on the ground, ROUTE 119's on its rain day, the BERRY MASTER's after H5. H5: four wet patches on three days. H6: LEIF and WILLA, a treehouse on FORTREE's long bridge (Aidan liked the mockup).
+
 ### H7–H8. Hoenn's lost history
 **H7. The FOSSIL MANIAC's brother (M)**
 - **Where / who:** `Route114_FossilManiacsHouse`, `Route114_FossilManiacsTunnel`, `DesertUnderpass`.
@@ -61,6 +65,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Reward:** 2 STAR PIECES and the exhibit (a display bg event on 2F).
 - **Build:** rubble objects, a museum bg event that changes, a dive spot item.
 - **Needs from you:** nothing.
+
+**Built (Dec 23):** H7: three rockfalls shut the skeleton in, in the DESERT UNDERPASS's lower path. The other FOSSIL comes after H8. H8: a sea lily slab on ROUTE 124's trench floor, at night.
 
 ### H9. SCOTT's scouting ⭐ (M)
 - **Where / who:** SCOTT (`BattleFrontier_ReceptionGate_hns` has him); he travels to five Hoenn places.
@@ -75,6 +81,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Build:** each rule reuses something the FRONTIER code already does (level cap, item ban). Five trainer slots.
 - **Decide:** **one test a week** or any order any time (default: any order).
 - **Needs from you:** nothing.
+
+**Built (Dec 23):** SCOTT asks from his house at the BATTLE FRONTIER; any order, losing costs nothing. RUSTBORO is one against two; MOSSDEEP's rule is that nobody faints (no items couldn't be checked reliably).
 
 ### H10–H12. Under the sea
 **H10. The bottle notes ⭐ (M)**

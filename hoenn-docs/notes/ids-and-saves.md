@@ -63,6 +63,7 @@ Check the header before you rely on this; flags indexed by a weekday or a slot t
 - **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F, less +0x33–0x35 (47; the starters' families and MEW; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A and shared +0x0C up (52 each), Hoenn stories +0xAD–0xFF (83).
 - **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F (50; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A and shared +0x0C up (52 each), Hoenn stories +0xAD–0xFF: H10–H17 took +0xCD–0xF8 of it, and the rest is shared out between the last stories (PR #409).
 - **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F (50; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A +0x23 up (29) and shared +0x0C up (52), Hoenn stories +0xAD–0xFF (83).
+- **Flags with room:** `HOENN_FLAGS_SPARE` +0x2F–0x5F and +0x6F (50; the SINNOH one-offs have +0x60–0x6E), 2.2 lane A and shared +0x0C up (52 each), Hoenn stories +0xAD–0xFF are reserved by the last-content plan, PR #409 (H1–H9 took 0xAD–0xCC; 0xB4 is free).
 - **Errands** have ranges of their own in `gen_hoenn_errands.py` (`FLAG_RANGES`); the generator hands out the numbers.
 - **Vars with room:** most of 2.0's blocks, Hoenn stories +0x11–0x17, the 2.3 spare +0x0A–0x12, SINNOH 0x7185–0x7187.
 - **Kanto and Hoenn stories share by agreement:** spare flags 0x2980–0x29BF are Kanto's and 0x29C0 up Hoenn's (now Johto errands), journal heard numbers up to 163 are Kanto's and 164 up Hoenn's, `LATE_TRAINERS` names A–L are Kanto's and M–Z Hoenn's (`hoenn-docs/2.3-stories/README.md`).
@@ -107,9 +108,10 @@ New games start at the current version. If upstream HnS ever ships its own versi
 
 ## Trainer IDs
 
-- Hoenn trainers get IDs from `HOENN_TRAINERS_START` (653) up: 355 of them on Dec 21, 653–1007. `gen_hoenn_ids.py` writes them and `MAX_TRAINERS_COUNT_HNS` (1008, rounded up to 8), which also moves `TRAINER_PARTNER()` IDs. The real limit is the defeated-flag block, 768.
+- Hoenn trainers get IDs from `HOENN_TRAINERS_START` (653) up: 367 of them with H1–H9, 653–1019. `gen_hoenn_ids.py` writes them and `MAX_TRAINERS_COUNT_HNS` (1024, rounded up to 8), which also moves `TRAINER_PARTNER()` IDs. The real limit is the defeated-flag block, 768.
 - **Add a trainer by appending to `LATE_TRAINERS`** in `gen_hoenn_ids.py`: an unused Emerald slot, renamed in `data/hoenn/trainer_parties.party`. The sorted part of the list must never gain a name, or every trainer after it moves and old saves show the wrong people as beaten. Then re-run `gen_hoenn_gyms.py` and `gen_hoenn_newgame.py` (`regen_all.sh` does it).
 - **Comments in a `.party` file are `/* */`.** A `#` line ends up inside the previous trainer's party, or stops the preprocessor.
+- **Check that a new trainer got its ID** (a `#define` in `include/constants/hoenn_trainers.h`). A name that no scanned script mentions, or that `trainer_roles.json` excludes, silently keeps Emerald's number and fights with a JOHTO trainer's team (GABBY & TY did until Dec 23).
 - **Special trainer IDs:** 2.1-36d's `BATTLE_TOWER_RECORD_COUNT` 2 moved `TRAINER_FRONTIER_BRAIN` from 330 to 327, which is HnS's HEIDI (Route 9), so her battle used a FRONTIER BRAIN's name and pic. `include/constants/trainers.h` now keeps the record-mixing slots 5 wide (`TRAINER_RECORD_MIXING_SLOTS`), so the special IDs have their old values (BRAIN 330, the slot HnS leaves free; `src/hoenn_flags.c` asserts it).
   - **Shrinking a save array that a trainer ID is computed from moves those IDs**: check `constants/trainers.h` after any such cut.
 - **Battle partners** are `PARTNER_*` (`include/constants/battle_partner.h`, `PARTNER_COUNT` 13): the EEVEE brother 7, ROBIN 8/9, BRENDAN 10 and MAY 11 in KANTO, GREEN 12.

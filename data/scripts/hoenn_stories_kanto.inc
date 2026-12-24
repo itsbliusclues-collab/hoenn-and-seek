@@ -2953,6 +2953,8 @@ HoennSeek_EventScript_PhoneEventStories::
 	case HOENN_CALL_SAIL, HoennSeek_EventScript_CallSail
 	case HOENN_CALL_BOTTLE, HoennSeek_EventScript_CallBottle
 	case HOENN_CALL_LIST, HoennSeek_EventScript_CallList
+	case HOENN_CALL_SCOTT, HoennSeek_EventScript_CallScott @ H9 (hoenn_stories_h1_h9.inc)
+	case HOENN_CALL_SCOOP, HoennSeek_EventScript_CallScoop @ H1
 	goto HoennSeek_EventScript_PhoneEventVsSeeker @ the Vs. Seeker's calls (hoenn_vs_seeker.inc), the end of the chain
 
 HoennSeek_Text_NameRobin::

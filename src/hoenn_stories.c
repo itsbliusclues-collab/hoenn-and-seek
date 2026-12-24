@@ -173,6 +173,7 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
         return TRUE;
     if (HoennIsSeaStoryTrainer(trainer)) // H10-H17 (src/hoenn_stories_sea.c)
     if (HoennIsTeamsStoryTrainer(trainer)) // AQUA and MAGMA's, H70-H75 (src/hoenn_stories_teams.c)
+    if (HoennIsH1H9Trainer(trainer)) // GABBY & TY, SCOTT's scouts (src/hoenn_stories_h1_h9.c)
         return TRUE;
     return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)
 }
@@ -219,7 +220,8 @@ u16 HoennPartnerMonSpecies(u16 partnerId, u16 species)
 // the gap his party file gives below its strongest (his EEVEE, Lv 50). ROBIN's
 // grow with training instead (above).
 // K30's BRENDAN and MAY: their ace (Lv 52 in the file) at your progress ace,
-// no gap: they're as strong as you. GREEN (plan part 6) scales the same way.
+// no gap: they're as strong as you. GREEN (plan part 6) and H9's JULES
+// scale the same way.
 #define PARTNER_EEVEE_ACE_IN_FILE 50
 #define PARTNER_BM_ACE_IN_FILE    52
 u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
@@ -228,7 +230,7 @@ u8 HoennScalePartnerMonLevel(u16 partnerId, u8 level)
 
     if (partnerId == PARTNER_ROBIN_BOY || partnerId == PARTNER_ROBIN_GIRL)
         return level + RobinLevelBonus();
-    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO || partnerId == PARTNER_GREEN)
+    if (partnerId == PARTNER_BRENDAN_KANTO || partnerId == PARTNER_MAY_KANTO || partnerId == PARTNER_GREEN || partnerId == PARTNER_JULES)
         scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - (PARTNER_BM_ACE_IN_FILE - (s32)level);
     else if (partnerId == PARTNER_EEVEE_BROTHER)
         scaled = (s32)HoennScaledAce(HOENN_LADDER_PROGRESS) - 2 - (PARTNER_EEVEE_ACE_IN_FILE - (s32)level);
@@ -438,6 +440,8 @@ u16 HoennStoriesDueCall(void)
         return HOENN_CALL_ROBIN;
     if (HoennSeaDueCall() != HOENN_CALL_NONE) // H10-H17 (src/hoenn_stories_sea.c)
         return HoennSeaDueCall();
+    if (HoennStoriesH1H9DueCall() != HOENN_CALL_NONE)
+        return HoennStoriesH1H9DueCall(); // SCOTT, GABBY & TY (src/hoenn_stories_h1_h9.c)
     return HoennVsSeekerDueCall(); // 2.3: the Vs. Seeker's calls come last (src/hoenn_vs_seeker.c)
 }
 
@@ -548,6 +552,7 @@ void HoennUpdateStories(void)
     HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
     HoennUpdateStoriesSea();   // ... and the sea's, H10-H17 (src/hoenn_stories_sea.c)
     HoennUpdateStoriesTeams(); // AQUA and MAGMA's, H70-H75 (src/hoenn_stories_teams.c)
+    HoennUpdateStoriesH1H9();  // the bigger ones, H1-H9 (src/hoenn_stories_h1_h9.c)
     HoennUpdateErrands();      // errands' own people (src/hoenn_errands.c)
     HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
     HoennUpdateVisitors();     // the Sinnoh visitors (src/hoenn_visitors.c)

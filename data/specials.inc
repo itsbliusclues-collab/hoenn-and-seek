@@ -1042,3 +1042,29 @@ gSpecials::
 	def_special HoennCoreSamples
 	def_special HoennJobsSettled
 	def_special HoennTeamsOrbsRunning
+	def_special HoennScoopTheme             @ Dec 23: Hoenn stories H1-H9 (hoenn_stories_h1_h9.c)
+	def_special HoennScoopPushLeads
+	def_special HoennScoopAssign
+	def_special HoennScoopLead
+	def_special HoennScoopReward
+	def_special HoennScoopAir
+	def_special HoennScoopOnTV
+	def_special HoennScoopAnswer
+	def_special HoennScoopRoadPair
+	def_special HoennSeedCount
+	def_special HoennSeedTake
+	def_special HoennGardenWatered
+	def_special HoennGardenDays
+	def_special HoennGardenDayDone
+	def_special HoennRareBerry
+	def_special HoennFossilPicked
+	def_special HoennFossilOther
+	def_special HoennScoutsPassed
+	def_special HoennScoutIsPassed
+	def_special HoennScoutPass
+	def_special HoennScoutOnlyMon
+	def_special HoennScoutOnlyMonDone
+	def_special HoennScoutFifty
+	def_special HoennScoutFiftyDone
+	def_special HoennScoutAllLocal
+	def_special HoennScoutNobodyFell
