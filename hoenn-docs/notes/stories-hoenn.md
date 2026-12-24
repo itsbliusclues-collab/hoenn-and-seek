@@ -198,4 +198,4 @@ In files of their own: `src/hoenn_stories_teams.c` (its header explains the shar
 - **H74 the jobs:** the two hide flags are always opposite. PETALBURG GYM's pair stands at x = 2 because `gen_hoenn_gym_rugs.py` moves anything right of column 4 one tile on every run.
 - **H75 the SHARPEDO** is the light path `SHARPEDO` (`light_paths.json`) on ROUTE 124. ARCHIE's rematch stays available while it's out.
 - **The first rescue gives a SEA POSTER**, not the AQUA flag the design names: that decoration would need new art.
-- **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_teams_run.py [rescue|cores|tour|match|jobs|sharpedo|call|all]`; each part can run at the same time in its own copy of `~/emu` (`HS_EMU`).
+- **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_teams_run.py [rescue|cores|tour|match|jobs|sharpedo|call|lost|full|saved|all]`; each part can run at the same time in its own copy of `~/emu` (`HS_EMU`).

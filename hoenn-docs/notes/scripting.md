@@ -51,6 +51,7 @@ Hoenn & Seek's scripts are `data/scripts/hoenn_*.inc`, its specials are at the e
 - **`trainerbattle` takes a constant**, so one script for several trainers needs a stub each. Clear the trainer flag first to make a battle repeatable.
 - **`Special_ViewWallClock` ends the script** (it returns with `CB2_ReturnToField`); so do `warp` and a map reload. Nothing after them runs.
 - **Silent failures:** `giveitem` with a full key-item pocket and `givedecoration` with no room print nothing. Check `VAR_RESULT` and say it in the script.
+- **Two rewards at once:** a `checkitemspace` for each counts the pocket's last free slot twice, so the second item is lost. Use `HoennSeek_EventScript_TeamsRoomForTwo` (`hoenn_stories_teams.inc`), and test with exactly one free slot.
 - **`waitfieldeffect` hangs** on `FLDEFF_SAND_HOLE` (it loops forever; use `FLDEFF_DUST`) [24a] and on Emerald's Hall of Fame record effect (HnS removes `FLDEFF_HALL_OF_FAME_RECORD_FRLG`) [13b].
 
 ## Messages

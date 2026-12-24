@@ -323,9 +323,10 @@ HoennSeek_EventScript_CoresAsk:
 	release
 	end
 HoennSeek_EventScript_CoresAll:
-	checkitemspace ITEM_STAR_PIECE, 2
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
-	checkitemspace ITEM_HEAT_ROCK
+	setvar VAR_0x8009, ITEM_STAR_PIECE
+	setvar VAR_0x800A, 2
+	setvar VAR_0x800B, ITEM_HEAT_ROCK
+	call HoennSeek_EventScript_TeamsRoomForTwo
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	msgbox HoennSeek_Text_CoresAll, MSGBOX_DEFAULT
 	giveitem ITEM_STAR_PIECE, 2
@@ -335,6 +336,19 @@ HoennSeek_EventScript_CoresAll:
 	release
 	end
 HoennSeek_EventScript_CoresReturn:
+	return
+
+@ Is there room for VAR_0x800A of item VAR_0x8009 and one of VAR_0x800B, both at
+@ once? Two checkitemspace in a row would each count the pocket's last free slot,
+@ so the first item is really put in the BAG while the second is checked.
+HoennSeek_EventScript_TeamsRoomForTwo:
+	checkitemspace VAR_0x8009, VAR_0x800A
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_CoresReturn
+	additem VAR_0x8009, VAR_0x800A
+	checkitemspace VAR_0x800B
+	copyvar VAR_0x8008, VAR_RESULT
+	removeitem VAR_0x8009, VAR_0x800A
+	copyvar VAR_RESULT, VAR_0x8008
 	return
 
 @ Three samples are signs on the rock; before he asks and after you've taken
@@ -483,14 +497,15 @@ HoennSeek_EventScript_TourSootopolis::
 	goto HoennSeek_EventScript_TourLeave
 
 @ Stop 4, SLATEPORT's museum: both, and the desk's attendant. They leave the way
-@ in past them free (10,5). The rewards need
-@ room, so that's asked before the scene.
+@ in past them free (10,5). The rewards need room, so that's asked before the
+@ scene.
 HoennSeek_EventScript_TourMuseum::
 	lock
 	faceplayer
-	checkitemspace ITEM_LEFTOVERS
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_TourFull
-	checkitemspace ITEM_SAFETY_GOGGLES
+	setvar VAR_0x8009, ITEM_LEFTOVERS
+	setvar VAR_0x800A, 1
+	setvar VAR_0x800B, ITEM_SAFETY_GOGGLES
+	call HoennSeek_EventScript_TeamsRoomForTwo
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_TourFull
 	msgbox HoennSeek_Text_Tour4Archie, MSGBOX_DEFAULT
 	closemessage

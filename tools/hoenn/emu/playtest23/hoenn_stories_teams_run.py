@@ -1,6 +1,6 @@
 """2.3 stories: TEAM AQUA and TEAM MAGMA, H70 to H75 (src/hoenn_stories_teams.c).
 Run after tools/hoenn/emu/setup.sh (pt.gba/pt.elf = the debug build):
-    python3 .../playtest23/hoenn_stories_teams_run.py [rescue|cores|tour|match|jobs|sharpedo|call|all]
+    python3 .../playtest23/hoenn_stories_teams_run.py [rescue|cores|tour|match|jobs|sharpedo|call|lost|full|saved|all]
 The parts don't depend on each other. To run several at once, give each its own copy of ~/emu:
     HS_EMU=~/emu2 python3 .../hoenn_stories_teams_run.py tour
 rescue    before the sonar quest: not yet -> yes: call 1 -> only that call is in the water -> each of
@@ -13,6 +13,10 @@ match     hidden before the double -> NO -> wrong calls -> right calls -> the do
 jobs      each before meeting all three -> a wrong answer -> right answers -> RARE CANDY -> swapped
 sharpedo  not out before ARCHIE asks -> follow it over ROUTE 124 -> scatter -> the end -> ARCHIE
 call      MAY's call is due only after the double and her first call, until the match is done
+lost      each battle lost (given up): nothing is won, they're still there, and a second try works
+full      every reward with a full BAG, then with one free slot in each pocket: kept for later, never lost
+saved     saved in the middle of each story, the game restarted, and each carries on. With OLD_SAV=x.sav
+          (made on a build from before these stories, both teams' quests done): that save loads too
 Screenshots + log in teams/."""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +34,7 @@ C = resolve("VAR_HOENN_RESCUE", "FLAG_HOENN_WEEKLY_RESCUE", "FLAG_HOENN_HIDE_RES
             "FLAG_HOENN_MAGMA_DONE", "FLAG_HOENN_CORES_TOLD", "FLAG_HOENN_CORE_FIERY", "FLAG_HOENN_CORE_JAGGED",
             "FLAG_HOENN_CORE_ASH", "FLAG_HOENN_CORE_METEOR", "FLAG_HOENN_CORES_DONE", "FLAG_HOENN_HIDE_TEAM_SCENE",
             "FLAG_HOENN_TOUR_AWAY", "VAR_HOENN_TOUR", "HOENN_TOUR_ORBS_VAR", "FLAG_HOENN_MATCH_DONE",
-            "FLAG_HOENN_TEAMS_DOUBLE_WON", "FLAG_HOENN_HIDE_SUMMIT_LEADERS", "FLAG_HOENN_JOB_MET_SPRING",
+            "FLAG_HOENN_TEAMS_DOUBLE_WON", "FLAG_HOENN_HIDE_SUMMIT_LEADERS", "FLAG_HOENN_JOB_MET_SPRING", "FLAG_HOENN_JOB_MET_HARBOR", "FLAG_HOENN_JOB_MET_GYM",
             "FLAG_HOENN_JOB_SET_SPRING", "FLAG_HOENN_JOB_SET_HARBOR", "FLAG_HOENN_JOB_SET_GYM",
             "FLAG_HOENN_HIDE_JOBS_OLD", "FLAG_HOENN_HIDE_JOBS_NEW", "FLAG_HOENN_SHARPEDO_TOLD",
             "FLAG_HOENN_SHARPEDO_FOUND", "FLAG_HOENN_SHARPEDO_DONE", "FLAG_HOENN_HIDE_SHARPEDO",
@@ -38,7 +42,7 @@ C = resolve("VAR_HOENN_RESCUE", "FLAG_HOENN_WEEKLY_RESCUE", "FLAG_HOENN_HIDE_RES
             "FLAG_DISABLE_TRAINERS", "VAR_REPEL_STEP_COUNT")
 C.update(item_ids("ITEM_DIVE_BALL", "ITEM_BIG_PEARL", "ITEM_STAR_PIECE", "ITEM_HEAT_ROCK", "ITEM_ESCAPE_ROPE",
                   "ITEM_ANTIDOTE", "ITEM_PECHA_BERRY", "ITEM_FRESH_WATER", "ITEM_LEMONADE", "ITEM_LEFTOVERS",
-                  "ITEM_SAFETY_GOGGLES", "ITEM_SODA_POP", "ITEM_SCOPE_LENS", "ITEM_RARE_CANDY"))
+                  "ITEM_SAFETY_GOGGLES", "ITEM_SODA_POP", "ITEM_SCOPE_LENS", "ITEM_RARE_CANDY", "ITEM_NUGGET"))
 FAIL = []
 
 
@@ -400,9 +404,162 @@ def call():
     check("MAY rings about the match", flag(g, "FLAG_HOENN_CALL_BEACH_MATCH") and said(rung, "beach"))
 
 
+MATCH_PICKS = [("Who", ["DOWN", "A"]), ("Who", ["A"]), ("Who", ["A"]), ("Who", ["DOWN", "A"])]
+ALL_CORES = ["FLAG_HOENN_CORES_TOLD", "FLAG_HOENN_CORE_FIERY", "FLAG_HOENN_CORE_JAGGED", "FLAG_HOENN_CORE_METEOR"]
+
+
+def give_up(s, tag):
+    """Lose the battle that's on: RUN from a trainer asks "give up?", the same as losing. Then clear
+    the white-out."""
+    steps = [("wait", 700)] + [("B", 4), ("wait", 80)] * 20 + ["DOWN", "RIGHT", ("A", 4), ("wait", 80), ("A", 4), ("wait", 60),
+             ("A", 4), ("wait", 60), "UP", ("A", 4), ("wait", 120)]
+    E.steps(s, f"{OUT}/{tag}_u.ss", steps)
+    shot(f"{OUT}/{tag}_u.ss", tag + "_gaveup")
+    E.steps(f"{OUT}/{tag}_u.ss", f"{OUT}/{tag}_l.ss", [("A", 4), ("wait", 150)] * 3 + [("wait", 400)] + [("B", 4), ("wait", 120)] * 8)
+    shot(f"{OUT}/{tag}_l.ss", tag + "_whiteout")
+    return f"{OUT}/{tag}_l.ss"
+
+
+def lost():
+    s = base(on=ALL_CORES + ["FLAG_HOENN_MAGMA_DONE"])
+    st, t = talk_at(s, "Route113", 24, 10, "UP", "l_spy")
+    check("the digger battles", bool(E.where(st)[3]))
+    st = give_up(st, "l_spy")
+    check("lost to the digger: whited out, no ash", E.where(st)[0] != "Route113" and not E.where(st)[3] and idle(st)
+          and not flag(st, "FLAG_HOENN_CORE_ASH"))
+    g = at(st, "Route113", 24, 10, "l_spy2g")
+    check("he's still digging", not flag(g, "FLAG_HOENN_HIDE_TEAM_SCENE"))
+    st, t = drive(g, "l_spy2", face="UP")
+    check("he battles you again", bool(E.where(st)[3]))
+    st, t = win(st, "l_spy2")
+    check("won this time: the ash", flag(st, "FLAG_HOENN_CORE_ASH") and idle(st))
+
+    s = base(on=["FLAG_HOENN_TEAMS_DOUBLE_WON"])
+    st, t = talk_at(s, "Route109", 28, 2, "UP", "l_match", picks=MATCH_PICKS)
+    check("the double starts", bool(E.where(st)[3]))
+    st = give_up(st, "l_match")
+    check("lost the double: whited out, no prize", E.where(st)[0] != "Route109" and not E.where(st)[3] and idle(st)
+          and not flag(st, "FLAG_HOENN_MATCH_DONE") and not E.has_item(st, C["ITEM_SCOPE_LENS"]))
+    g = at(st, "Route109", 28, 2, "l_match2g")
+    check("they're still on the beach", not flag(g, "FLAG_HOENN_HIDE_TEAM_SCENE"))
+    st, t = drive(g, "l_match2", face="UP", picks=MATCH_PICKS)
+    check("the double starts again", bool(E.where(st)[3]))
+    st, t = win(st, "l_match2")
+    check("won this time: the prize", flag(st, "FLAG_HOENN_MATCH_DONE") and E.has_item(st, C["ITEM_SCOPE_LENS"]) and idle(st))
+
+
+def pockets(s):
+    """[(slots address, [item id per slot])] of every pocket but TMs and key items (3 and 5)."""
+    out = []
+    for p in (0, 1, 2, 4):
+        slots, cap = E.read_words(s, E.s("gBagPockets") + 8 * p, 2)
+        out.append((slots, [w & 0xFFFF for w in E.read_words(s, slots, cap & 0x3FF)]))
+    return out
+
+
+def fill(s, name, free=0):
+    """Every pocket full of NUGGETS but for `free` slots."""
+    key = E.read_words(s, E.read_words(s, E.s("gSaveBlock2Ptr"), 1)[0] + 0x44, 1)[0] & 0xFFFF
+    cmds = [f"loadstate {s}"]
+    for slots, ids in pockets(s):
+        empty = [k for k, i in enumerate(ids) if i == 0]
+        for k in empty[:len(empty) - free]:
+            cmds += [f"w16 {slots + 4 * k:x} {C['ITEM_NUGGET']}", f"w16 {slots + 4 * k + 2:x} {99 ^ key}"]
+    E.run(cmds + ["wait 2", f"savestate {OUT}/{name}.ss"])
+    return f"{OUT}/{name}.ss"
+
+
+def full():
+    on = ["FLAG_HOENN_AQUA_DONE", "FLAG_HOENN_MAGMA_DONE", "FLAG_HOENN_TEAMS_DOUBLE_WON"]
+    museum = STOPS[3][:4]
+    # what: (flags, vars, where, menu answers, items, "is it paid?", a battle first?)
+    cases = {
+        "rescue_first": (on, {"VAR_HOENN_RESCUE": 0x081}, DESK, (), ["ITEM_DIVE_BALL"], lambda s: flag(s, "FLAG_HOENN_WEEKLY_RESCUE"), False),
+        "rescue_pearl": (on, {"VAR_HOENN_RESCUE": 0x182}, DESK, (), ["ITEM_BIG_PEARL"], lambda s: flag(s, "FLAG_HOENN_WEEKLY_RESCUE"), False),
+        "rescue_star": (on, {"VAR_HOENN_RESCUE": 0x384}, DESK, (), ["ITEM_STAR_PIECE"], lambda s: flag(s, "FLAG_HOENN_WEEKLY_RESCUE"), False),
+        "cores": (on + ALL_CORES + ["FLAG_HOENN_CORE_ASH"], {}, ("MtChimney", 17, 16, "UP"), (), ["ITEM_STAR_PIECE", "ITEM_HEAT_ROCK"],
+                  lambda s: flag(s, "FLAG_HOENN_CORES_DONE"), False),
+        "tour": (on, {"VAR_HOENN_TOUR": 4}, museum, (), ["ITEM_LEFTOVERS", "ITEM_SAFETY_GOGGLES"], lambda s: var(s, "VAR_HOENN_TOUR") == 5, False),
+        "match": (on, {}, ("Route109", 28, 2, "UP"), MATCH_PICKS, ["ITEM_SODA_POP", "ITEM_SCOPE_LENS"], lambda s: flag(s, "FLAG_HOENN_MATCH_DONE"), True),
+        "jobs": (on + ["FLAG_HOENN_JOB_MET_SPRING", "FLAG_HOENN_JOB_MET_HARBOR", "FLAG_HOENN_JOB_MET_GYM", "FLAG_HOENN_JOB_SET_SPRING",
+                       "FLAG_HOENN_JOB_SET_GYM"], {}, HARBOR, [("Where", ["UP", "A"])], ["ITEM_RARE_CANDY"],
+                 lambda s: flag(s, "FLAG_HOENN_JOB_SET_HARBOR"), False),
+        "sharpedo": (on + ["FLAG_HOENN_SHARPEDO_TOLD", "FLAG_HOENN_SHARPEDO_FOUND"], {}, ("AquaHideout_B1F", 30, 4, "UP"), (),
+                     ["ITEM_DIVE_BALL"], lambda s: flag(s, "FLAG_HOENN_SHARPEDO_DONE"), False),
+    }
+    s = base()
+    for name, (flags, vars_, where, picks, items, paid, battle) in cases.items():
+        p = E.poke(s, f"{OUT}/f_{name}.ss", flags_on=[C[f] for f in flags], vars_={C[k]: v for k, v in vars_.items()})
+        st, t = talk_at(fill(p, f"f_{name}0"), *where, f"f0_{name}", picks=picks)
+        check(f"{name}, full BAG: told so, nothing given or lost", said(t, "room") and not paid(st) and idle(st) and not E.where(st)[3]
+              and not any(E.has_item(st, C[i]) for i in items))
+        for free in (1, 2):  # one slot can be too few for two items; two never are
+            st, t = talk_at(fill(p, f"f_{name}{free}", free), *where, f"f{free}_{name}", picks=picks)
+            if battle:
+                st, t = win(st, f"f{free}_{name}")
+            got = [E.has_item(st, C[i]) for i in items]
+            print(f"   {free} free: paid {paid(st)}, items {got}")
+            check(f"{name}, {free} free: all of it or none", idle(st) and (all(got) if paid(st) else not any(got)) and (paid(st) or free == 1))
+
+
+def reload(s, tag):
+    """SAVE from the START menu, start the game again from the file, CONTINUE."""
+    sav = f"{OUT}/{tag}.sav"
+    if os.path.exists(sav):
+        os.remove(sav)
+    E.run([f"load {sav}", f"loadstate {s}", "press B 4", "wait 30", "press START 4", "wait 40"] + ["press DOWN 4", "wait 10"] * 3
+          + [f"shot {OUT}/{tag}_menu.png", "press A 4", "wait 60", "mash A 10 40", "wait 300"])
+    check(f"{tag}: saved", os.path.exists(sav))
+    return boot(sav, tag)
+
+
+def boot(sav, tag):
+    E.run([f"load {sav}", "wait 300", "mash START 6 40", "mash A 3 60", "wait 400", "press B 4", "wait 60",
+           f"savestate {OUT}/{tag}_on.ss", f"shot {OUT}/{tag}_on.png"])
+    return f"{OUT}/{tag}_on.ss"
+
+
+def saved():
+    # Everything half done at once: a rescue is out, a sample taken, the tour's at SOOTOPOLIS, two jobs met.
+    mid_flags = ["FLAG_HOENN_CORES_TOLD", "FLAG_HOENN_CORE_FIERY", "FLAG_HOENN_JOB_MET_SPRING", "FLAG_HOENN_JOB_SET_SPRING", "FLAG_HOENN_SHARPEDO_TOLD"]
+    s = base(on=["FLAG_HOENN_AQUA_DONE", "FLAG_HOENN_MAGMA_DONE", "FLAG_HOENN_TEAMS_DOUBLE_WON"] + mid_flags,
+             vars_={"VAR_HOENN_RESCUE": 0x102, "VAR_HOENN_TOUR": 3})
+    s = reload(at(s, "SootopolisCity", 43, 41, "v_g"), "v_tour")
+    check("the same spot, everything kept", E.where(s)[:3] == ("SootopolisCity", 43, 41) and all(flag(s, f) for f in mid_flags)
+          and var(s, "VAR_HOENN_RESCUE") == 0x102 and var(s, "VAR_HOENN_TOUR") == 3 and not flag(s, "FLAG_HOENN_CORE_JAGGED"))
+    st, t = drive(s, "v_stop", face="UP")
+    check("they're there after CONTINUE, and the tour goes on", var(st, "VAR_HOENN_TOUR") == 4 and idle(st))
+    g = at(st, "Route126", 40, 8, "v_net")
+    check("the rescue is still out", not flag(g, "FLAG_HOENN_HIDE_RESCUE"))
+    # In the middle of following SHARPEDO
+    g = at(st, "Route124", 12, 23, "v_s")
+    route, stops = light_path("SHARPEDO")
+    for dx, dy in route[:stops[1][0] - 1]:
+        _, x, y, _ = E.where(g)
+        g = step_to(g, (x + dx, y + dy), "v_f")
+    E.run([f"loadstate {g}", "wait 150", f"savestate {OUT}/v_mid.ss"])
+    g = reload(f"{OUT}/v_mid.ss", "v_sharpedo")
+    check("saved while following: still out", E.where(g)[0] == "Route124" and not flag(g, "FLAG_HOENN_HIDE_SHARPEDO")
+          and not flag(g, "FLAG_HOENN_SHARPEDO_FOUND") and idle(g))
+    g = at(g, "Route124", 12, 23, "v_back")
+    shot(g, "saved_sharpedo_back")
+    old = os.environ.get("OLD_SAV")
+    if old:
+        s = boot(old, "v_old")
+        print("   old save:", E.where(s), "vars", [var(s, v) for v in ("VAR_HOENN_RESCUE", "VAR_HOENN_TOUR", "HOENN_TOUR_ORBS_VAR")])
+        check("an old save: loads, nothing started", not E.where(s)[3] and idle(s) and var(s, "VAR_HOENN_RESCUE") == 0
+              and var(s, "VAR_HOENN_TOUR") == 0 and not any(flag(s, f) for f in mid_flags + ["FLAG_HOENN_MATCH_DONE"]))
+        g = at(s, "Route126", 41, 7, "v_o1")
+        check("nobody's in the water without a call", flag(g, "FLAG_HOENN_HIDE_RESCUE"))
+        st, t = talk_at(s, *DESK, "v_o2")
+        check("the desk gives the first call", var(st, "VAR_HOENN_RESCUE") == 1 and idle(st))
+        g = at(s, "Route109", 28, 2, "v_o3")
+        check("the beach match is out", not flag(g, "FLAG_HOENN_HIDE_TEAM_SCENE"))
+
+
 def main():
     what = sys.argv[1:] or ["all"]
-    for fn in (rescue, cores, tour, match, jobs, sharpedo, call):
+    for fn in (rescue, cores, tour, match, jobs, sharpedo, call, lost, full, saved):
         if fn.__name__ in what or "all" in what:
             fn()
     print("FAILED:" if FAIL else "ALL OK", *FAIL, sep="\n  ")
