@@ -125,6 +125,12 @@
 #define HOENN_CALL_23_STORIES_LAST  229
 #define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
 
+// H10-H17 (205-208): src/hoenn_stories_sea.c, data/scripts/hoenn_stories_sea.inc
+#define HOENN_CALL_PEEKO  (HOENN_CALL_23_STORIES_FIRST + 5) // H13, MAY: BRINEY's WINGULL is missing
+#define HOENN_CALL_SAIL   (HOENN_CALL_23_STORIES_FIRST + 6) // H14, BRENDAN: BRINEY's boat route is open
+#define HOENN_CALL_BOTTLE (HOENN_CALL_23_STORIES_FIRST + 7) // H10, MAY: you found one bottle, there are more
+#define HOENN_CALL_LIST   (HOENN_CALL_23_STORIES_FIRST + 8) // H17, BRENDAN: the museum has the S.S. CACTUS's passenger list
+
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230
 #define HOENN_CALL_23_SHARED_LAST   239

@@ -1,4 +1,5 @@
 Route132_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, HoennSeek_EventScript_SeaMapOnLoad @ Hoenn & Seek 2.3 H15
 	.byte 0
 
 Route132_EventScript_Gilbert::

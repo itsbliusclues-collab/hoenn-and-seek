@@ -12,11 +12,13 @@ Route124_DivingTreasureHuntersHouse_EventScript_TreasureHunter::
 	goto_if_set FLAG_MET_DIVING_TREASURE_HUNTER, Route124_DivingTreasureHuntersHouse_EventScript_SkipGreeting
 	msgbox Route124_DivingTreasureHuntersHouse_Text_Greeting, MSGBOX_DEFAULT
 	setflag FLAG_MET_DIVING_TREASURE_HUNTER
+	call HoennSeek_EventScript_DiveMap @ Hoenn & Seek 2.3 H11
 	goto Route124_DivingTreasureHuntersHouse_EventScript_CheckPlayerHasShard
 	end
 
 Route124_DivingTreasureHuntersHouse_EventScript_SkipGreeting::
 	msgbox Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards, MSGBOX_DEFAULT
+	call HoennSeek_EventScript_DiveMap @ Hoenn & Seek 2.3 H11
 	goto Route124_DivingTreasureHuntersHouse_EventScript_CheckPlayerHasShard
 	end
 

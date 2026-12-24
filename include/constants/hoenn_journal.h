@@ -19,7 +19,7 @@
 #define HOENN_JOURNAL_PAGE_HOENN  2
 #define HOENN_JOURNAL_PAGE_COUNT  3
 #define HOENN_JOURNAL_PAGE_TODAY  3 // 2.1-06: the TODAY page (the first tab; its id comes after the regions)
-#define HOENN_JOURNAL_ENTRIES     227 // all entries (the POKéGEAR page's ids are u16 since Dec 19)
+#define HOENN_JOURNAL_ENTRIES     235 // all entries (the POKéGEAR page's ids are u16 since Dec 19)
 #define HOENN_JOURNAL_MAX_ENTRIES 0x180 // one heard flag each: the three blocks' size
 
 #define FLAG_HOENN_HEARD_CHIKORITA_MEADOW        (HOENN_JOURNAL_FLAGS + 0x00)
@@ -249,5 +249,13 @@
 #define FLAG_HOENN_HEARD_VISITOR_PAUL            (HOENN_JOURNAL_FLAGS_2 + 0x61)
 #define FLAG_HOENN_HEARD_VISITOR_ZOEY            (HOENN_JOURNAL_FLAGS_2 + 0x62)
 #define FLAG_HOENN_HEARD_VISITOR_RILEY           (HOENN_JOURNAL_FLAGS_2 + 0x63)
+#define FLAG_HOENN_HEARD_SALVAGE                 (HOENN_JOURNAL_FLAGS_2 + 0x6E)
+#define FLAG_HOENN_HEARD_PEEKO                   (HOENN_JOURNAL_FLAGS_2 + 0x6F)
+#define FLAG_HOENN_HEARD_LAST_SAIL               (HOENN_JOURNAL_FLAGS_2 + 0x70)
+#define FLAG_HOENN_HEARD_RAFTS                   (HOENN_JOURNAL_FLAGS_2 + 0x71)
+#define FLAG_HOENN_HEARD_BOTTLES                 (HOENN_JOURNAL_FLAGS_2 + 0x72)
+#define FLAG_HOENN_HEARD_DIVE_MAP                (HOENN_JOURNAL_FLAGS_2 + 0x73)
+#define FLAG_HOENN_HEARD_FISHING_DERBY           (HOENN_JOURNAL_FLAGS_2 + 0x74)
+#define FLAG_HOENN_HEARD_PASSENGER               (HOENN_JOURNAL_FLAGS_2 + 0x75)
 
 #endif // GUARD_CONSTANTS_HOENN_JOURNAL_H

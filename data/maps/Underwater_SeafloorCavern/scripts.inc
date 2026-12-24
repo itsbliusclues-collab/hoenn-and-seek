@@ -6,7 +6,8 @@ Underwater_SeafloorCavern_MapScripts::
 
 Underwater_SeafloorCavern_OnTransition:
 	setflag FLAG_LANDMARK_SEAFLOOR_CAVERN
-	goto_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, Underwater_SeafloorCavern_EventScript_HideSubmarine
+	clearflag FLAG_HIDE_UNDERWATER_SEA_FLOOR_CAVERN_STOLEN_SUBMARINE @ Hoenn & Seek 2.3 H16: it sank here
+	goto_if_set FLAG_HOENN_SALVAGE_DONE, Underwater_SeafloorCavern_EventScript_HideSubmarine
 	end
 
 Underwater_SeafloorCavern_EventScript_HideSubmarine::
@@ -14,7 +15,7 @@ Underwater_SeafloorCavern_EventScript_HideSubmarine::
 	end
 
 Underwater_SeafloorCavern_OnLoad:
-	call_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles
+	call_if_set FLAG_HOENN_SALVAGE_DONE, Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles @ Hoenn & Seek 2.3 H16
 	end
 
 Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles::

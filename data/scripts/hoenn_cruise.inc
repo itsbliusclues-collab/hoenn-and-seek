@@ -150,6 +150,8 @@ HoennSeek_EventScript_CruiseShot::
 	lockall
 	special HoennCruiseShotSetup
 	goto_if_eq VAR_0x8007, HOENN_CRUISE_SHOT_HARBOR, HoennSeek_EventScript_CruiseShotEnd
+	goto_if_eq VAR_0x8007, HOENN_CRUISE_SHOT_BRINEY, HoennSeek_EventScript_BrineyArrive @ 2.3 H14: hoenn_stories_sea.inc
+	call_if_eq VAR_0x8007, HOENN_CRUISE_SHOT_STORM, HoennSeek_EventScript_BrineyStorm
 	delay 16
 	special HoennCruiseSail
 	waitstate

@@ -1,6 +1,6 @@
 # 2.3 stories: HOENN (H24–H68)
 
-Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H24–H68 are built; the bigger ones (H1–H23, and AQUA and MAGMA's H69–H76) aren't.
+Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H24–H68 are built; H10–H17 are in `stories-sea.md`.
 
 **How a story is built:** like Kanto's (`stories-kanto.md`, top), with `src/hoenn_stories_hoenn.c` (`HoennUpdateStoriesHoenn()` runs first in `HoennUpdateStories`), `data/scripts/hoenn_stories_hoenn.inc` and `HOENN_23_HOENN_FLAGS`. Trainers are `LATE_TRAINERS` slots named M–Z. Tests: `tools/hoenn/emu/playtest23/hoenn_stories_h<N>_run.py [story|all]`.
 

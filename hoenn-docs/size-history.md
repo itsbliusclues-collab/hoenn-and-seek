@@ -479,3 +479,4 @@ Add your row at the end.
 | Start-of-game settings (Dec 23): NUZLOCKE areas for HOENN and PANGEA, POKéMON CENTER: NO closes the places it missed, clearer descriptions: +128 B release, +272 B debug | 26,452,916 / 6,935 KB | 26,570,052 / 6,822 KB | 256,376 B (97.80%, release, unchanged) |
 | TRAINER STATS replaces TRAINER IVs and TRAINER EVs; one Pokémon can fight double battles with PARTY LIMIT 1; LUCAS and EVO LIMIT (Dec 23, Brock): +720 B release, +144 B debug | 26,453,636 / 6,934 KB | 26,570,196 / 6,822 KB | 256,376 B (97.80%, release, unchanged) |
 | Start-of-game settings and TRAINER STATS, merged with the night lights and the runs that limit catching (Dec 23, Brock) | 26,458,580 / 6,929 KB | 26,574,884 / 6,815 KB | 256,376 B (97.80%, release, unchanged) |
+| Hoenn's sea stories, H10–H17 (Dec 23, Aidan): +31,584 B release, +31,232 B debug | 26,490,164 / 6,898 KB | 26,606,116 / 6,785 KB | 256,380 B (97.80%, release, +4) |

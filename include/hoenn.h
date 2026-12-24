@@ -351,6 +351,17 @@ u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)
 u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's level
+// 2.3 Hoenn stories of the sea, H10-H17 (src/hoenn_stories_sea.c)
+bool32 HoennIsSeaStoryTrainer(const struct Trainer *trainer);
+void HoennUpdateStoriesSea(void);
+u16 HoennSeaDueCall(void);
+void HoennBrineySail(void);               // H14
+void HoennSeaMapOnLoad(void);             // H15
+u16 HoennRaftsHome(void);                 // H15
+u16 HoennNotesFound(void);                // H10
+u16 HoennCratesFound(void);               // H11
+void HoennDerbyTarget(void);              // H12
+u16 HoennDerbyJudge(void);                // H12
 // 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
 void HoennUpdateStoriesHoenn(void);

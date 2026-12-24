@@ -276,3 +276,20 @@ void GiveGiftRibbonToParty(u8 index, u8 ribbonId)
             FlagSet(FLAG_SYS_RIBBON_GET);
     }
 }
+
+#if IS_HNS
+u32 HoennMonSize(struct BoxPokemon *boxMon)
+{
+    return GetMonSize(GetBoxMonData(boxMon, MON_DATA_SPECIES), GetBoxMonSizeHash(boxMon));
+}
+
+u32 HoennMonSizeFromHash(u16 species, u16 hash)
+{
+    return GetMonSize(species, hash);
+}
+
+void HoennFormatMonSize(u8 *dest, u32 size)
+{
+    FormatMonSizeRecord(dest, size);
+}
+#endif

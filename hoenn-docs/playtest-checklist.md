@@ -1821,3 +1821,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## Hoenn's sea stories, H10–H17 (Dec 23; `notes/stories-sea.md`)
+- [ ] H14: does the storm feel like one, with sound? The thunder, the shake and PEEKO's cry haven't been heard.
+- [ ] H13: is PEEKO easy to follow down both beaches with a follower behind you and TRAINERS about?
+- [ ] H12: does the derby take a fair number of catches? About one in three is big enough.
+- [ ] H15: SURF all the way round each raft. Does anything look odd at its edges, or with a big Pokémon?
+- [ ] H17: is the scene on the ABANDONED SHIP too sad, or just right?

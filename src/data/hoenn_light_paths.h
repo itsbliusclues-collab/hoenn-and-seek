@@ -9,6 +9,9 @@ extern const u8 HoennSeek_EventScript_KoffingCaveEnd[];
 extern const u8 HoennSeek_EventScript_KoffingMountainEnd[];
 extern const u8 HoennSeek_EventScript_LanturnLightsEnd[];
 extern const u8 HoennSeek_EventScript_LightsScatter[];
+extern const u8 HoennSeek_EventScript_Peeko104End[];
+extern const u8 HoennSeek_EventScript_Peeko106End[];
+extern const u8 HoennSeek_EventScript_PeekoLost[];
 
 // NIGHT_DIVE: 73 steps, 13 stops
 static const u8 sLightRoute_NIGHT_DIVE[] = {
@@ -139,6 +142,38 @@ static const struct HoennLightStop sLightStops_NUMEL_CARAVAN[] = {
     {44, 33, 102},
 };
 
+// PEEKO_104: 30 steps, 6 stops
+static const u8 sLightRoute_PEEKO_104[] = {
+    DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH,
+    DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH,
+    DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_EAST, DIR_EAST, DIR_EAST,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+};
+static const struct HoennLightStop sLightStops_PEEKO_104[] = {
+    {0, 16, 54},
+    {6, 16, 60},
+    {12, 16, 66},
+    {18, 16, 72},
+    {24, 19, 75},
+    {30, 25, 75},
+};
+
+// PEEKO_106: 28 steps, 6 stops
+static const u8 sLightRoute_PEEKO_106[] = {
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+    DIR_EAST, DIR_SOUTH, DIR_EAST, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_SOUTH, DIR_EAST,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+};
+static const struct HoennLightStop sLightStops_PEEKO_106[] = {
+    {0, 42, 11},
+    {6, 48, 11},
+    {12, 52, 13},
+    {18, 55, 16},
+    {24, 61, 16},
+    {28, 65, 16},
+};
+
 static const struct HoennLightPath sHoennLightPaths[] = {
     {MAP_UNDERWATER_ROUTE124, LOCALID_HOENN_DIVE_LIGHT, sLightRoute_NIGHT_DIVE, sLightStops_NIGHT_DIVE, ARRAY_COUNT(sLightStops_NIGHT_DIVE), 2, 11, VAR_TEMP_2, HoennSeek_EventScript_DiveLightsEnd, HoennSeek_EventScript_LightsScatter},
     {MAP_ROUTE41_HNS, LOCALID_HOENN_LANTURN_LIGHT, sLightRoute_LANTURN_LIGHTS, sLightStops_LANTURN_LIGHTS, ARRAY_COUNT(sLightStops_LANTURN_LIGHTS), 2, 11, VAR_TEMP_2, HoennSeek_EventScript_LanturnLightsEnd, HoennSeek_EventScript_LightsScatter},
@@ -146,4 +181,6 @@ static const struct HoennLightPath sHoennLightPaths[] = {
     {MAP_FUCHSIA_CITY_SAFARI_ZONE_MOUNTAIN_HNS, LOCALID_HOENN_KOFFING_MOUNTAIN, sLightRoute_KOFFING_MOUNTAIN, sLightStops_KOFFING_MOUNTAIN, ARRAY_COUNT(sLightStops_KOFFING_MOUNTAIN), 2, 11, VAR_TEMP_8, HoennSeek_EventScript_KoffingMountainEnd, HoennSeek_EventScript_LightsScatter},
     {MAP_FUCHSIA_CITY_SAFARI_ZONE_CAVE_HNS, LOCALID_HOENN_KOFFING_CAVE, sLightRoute_KOFFING_CAVE, sLightStops_KOFFING_CAVE, ARRAY_COUNT(sLightStops_KOFFING_CAVE), 2, 11, VAR_TEMP_9, HoennSeek_EventScript_KoffingCaveEnd, HoennSeek_EventScript_LightsScatter},
     {MAP_ROUTE111, LOCALID_HOENN_CARAVAN_NUMEL, sLightRoute_NUMEL_CARAVAN, sLightStops_NUMEL_CARAVAN, ARRAY_COUNT(sLightStops_NUMEL_CARAVAN), 2, 11, VAR_TEMP_7, HoennSeek_EventScript_CaravanEnd, HoennSeek_EventScript_CaravanScatter},
+    {MAP_ROUTE104, LOCALID_HOENN_PEEKO_104, sLightRoute_PEEKO_104, sLightStops_PEEKO_104, ARRAY_COUNT(sLightStops_PEEKO_104), 2, 11, VAR_TEMP_A, HoennSeek_EventScript_Peeko104End, HoennSeek_EventScript_PeekoLost},
+    {MAP_ROUTE106, LOCALID_HOENN_PEEKO_106, sLightRoute_PEEKO_106, sLightStops_PEEKO_106, ARRAY_COUNT(sLightStops_PEEKO_106), 2, 11, VAR_TEMP_B, HoennSeek_EventScript_Peeko106End, HoennSeek_EventScript_PeekoLost},
 };

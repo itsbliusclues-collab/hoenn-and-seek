@@ -1369,6 +1369,60 @@ extern const u8 HoennSeek_Text_JournalVisitorRileyTitle[];
 extern const u8 HoennSeek_Text_JournalVisitorRileyRumor[];
 extern const u8 HoennSeek_Text_JournalVisitorRileyFoundText[];
 extern const u8 HoennSeek_Text_JournalVisitorRileyStep1[];
+extern const u8 HoennSeek_Text_JournalSalvageHint[];
+extern const u8 HoennSeek_Text_JournalSalvageTitle[];
+extern const u8 HoennSeek_Text_JournalSalvageRumor[];
+extern const u8 HoennSeek_Text_JournalSalvageFoundText[];
+extern const u8 HoennSeek_Text_JournalSalvageStep1[];
+extern const u8 HoennSeek_Text_JournalSalvageStep2[];
+extern const u8 HoennSeek_Text_JournalSalvageStep3[];
+extern const u8 HoennSeek_Text_JournalPeekoHint[];
+extern const u8 HoennSeek_Text_JournalPeekoTitle[];
+extern const u8 HoennSeek_Text_JournalPeekoRumor[];
+extern const u8 HoennSeek_Text_JournalPeekoFoundText[];
+extern const u8 HoennSeek_Text_JournalPeekoStep1[];
+extern const u8 HoennSeek_Text_JournalPeekoStep2[];
+extern const u8 HoennSeek_Text_JournalPeekoStep3[];
+extern const u8 HoennSeek_Text_JournalPeekoStep4[];
+extern const u8 HoennSeek_Text_JournalLastSailHint[];
+extern const u8 HoennSeek_Text_JournalLastSailTitle[];
+extern const u8 HoennSeek_Text_JournalLastSailRumor[];
+extern const u8 HoennSeek_Text_JournalLastSailFoundText[];
+extern const u8 HoennSeek_Text_JournalLastSailStep1[];
+extern const u8 HoennSeek_Text_JournalLastSailStep2[];
+extern const u8 HoennSeek_Text_JournalLastSailStep3[];
+extern const u8 HoennSeek_Text_JournalRaftsHint[];
+extern const u8 HoennSeek_Text_JournalRaftsTitle[];
+extern const u8 HoennSeek_Text_JournalRaftsRumor[];
+extern const u8 HoennSeek_Text_JournalRaftsFoundText[];
+extern const u8 HoennSeek_Text_JournalRaftsStep1[];
+extern const u8 HoennSeek_Text_JournalRaftsStep2[];
+extern const u8 HoennSeek_Text_JournalRaftsStep3[];
+extern const u8 HoennSeek_Text_JournalBottlesHint[];
+extern const u8 HoennSeek_Text_JournalBottlesTitle[];
+extern const u8 HoennSeek_Text_JournalBottlesRumor[];
+extern const u8 HoennSeek_Text_JournalBottlesFoundText[];
+extern const u8 HoennSeek_Text_JournalBottlesStep1[];
+extern const u8 HoennSeek_Text_JournalBottlesStep2[];
+extern const u8 HoennSeek_Text_JournalBottlesStep3[];
+extern const u8 HoennSeek_Text_JournalDiveMapHint[];
+extern const u8 HoennSeek_Text_JournalDiveMapTitle[];
+extern const u8 HoennSeek_Text_JournalDiveMapRumor[];
+extern const u8 HoennSeek_Text_JournalDiveMapFoundText[];
+extern const u8 HoennSeek_Text_JournalDiveMapStep1[];
+extern const u8 HoennSeek_Text_JournalDiveMapStep2[];
+extern const u8 HoennSeek_Text_JournalFishingDerbyHint[];
+extern const u8 HoennSeek_Text_JournalFishingDerbyTitle[];
+extern const u8 HoennSeek_Text_JournalFishingDerbyRumor[];
+extern const u8 HoennSeek_Text_JournalFishingDerbyFoundText[];
+extern const u8 HoennSeek_Text_JournalFishingDerbyStep1[];
+extern const u8 HoennSeek_Text_JournalPassengerHint[];
+extern const u8 HoennSeek_Text_JournalPassengerTitle[];
+extern const u8 HoennSeek_Text_JournalPassengerRumor[];
+extern const u8 HoennSeek_Text_JournalPassengerFoundText[];
+extern const u8 HoennSeek_Text_JournalPassengerWhen[];
+extern const u8 HoennSeek_Text_JournalPassengerStep1[];
+extern const u8 HoennSeek_Text_JournalPassengerStep2[];
 
 static const u8 *const sJournalPageNames[] = {
     COMPOUND_STRING("JOHTO"),
@@ -1604,6 +1658,14 @@ static const struct HoennJournalEntry sJournalEntries[] = {
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_BEAT_PAUL, 0}}, 1, NULL, 0, NULL, HoennSeek_Text_JournalVisitorPaulHint, HoennSeek_Text_JournalVisitorPaulTitle, HoennSeek_Text_JournalVisitorPaulRumor, HoennSeek_Text_JournalVisitorPaulFoundText, FLAG_HOENN_HEARD_VISITOR_PAUL, HOENN_JOURNAL_PAGE_JOHTO, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_MET_PAUL, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalVisitorPaulStep1}}, 1, NULL, 0, FALSE }, // VISITOR_PAUL
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_BEAT_ZOEY, 0}}, 1, NULL, 0, NULL, HoennSeek_Text_JournalVisitorZoeyHint, HoennSeek_Text_JournalVisitorZoeyTitle, HoennSeek_Text_JournalVisitorZoeyRumor, HoennSeek_Text_JournalVisitorZoeyFoundText, FLAG_HOENN_HEARD_VISITOR_ZOEY, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_MET_ZOEY, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalVisitorZoeyStep1}}, 1, NULL, 0, FALSE }, // VISITOR_ZOEY
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_BEAT_RILEY, 0}}, 1, NULL, 0, NULL, HoennSeek_Text_JournalVisitorRileyHint, HoennSeek_Text_JournalVisitorRileyTitle, HoennSeek_Text_JournalVisitorRileyRumor, HoennSeek_Text_JournalVisitorRileyFoundText, FLAG_HOENN_HEARD_VISITOR_RILEY, HOENN_JOURNAL_PAGE_KANTO, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_MET_RILEY, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalVisitorRileyStep1}}, 1, NULL, 0, FALSE }, // VISITOR_RILEY
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_DONE, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalSalvageHint, HoennSeek_Text_JournalSalvageTitle, HoennSeek_Text_JournalSalvageRumor, HoennSeek_Text_JournalSalvageFoundText, FLAG_HOENN_HEARD_SALVAGE, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalSalvageStep1}, {NULL, 0, 1, (const struct HoennJournalCheck[]){{{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_PLATE, 0}, COMPOUND_STRING("the plate")}, {{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_ENGINE, 0}, COMPOUND_STRING("the engine")}, {{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_LOG, 0}, COMPOUND_STRING("the log")}}, 3, HoennSeek_Text_JournalSalvageStep2}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SALVAGE_PLATE, 0}, {HINT_IF_FLAG, FLAG_HOENN_SALVAGE_ENGINE, 0}, {HINT_IF_FLAG, FLAG_HOENN_SALVAGE_LOG, 0}}, 3, 0, NULL, 0, HoennSeek_Text_JournalSalvageStep3}}, 3, NULL, 0, FALSE }, // SALVAGE
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PEEKO_DONE, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PEEKO_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalPeekoHint, HoennSeek_Text_JournalPeekoTitle, HoennSeek_Text_JournalPeekoRumor, HoennSeek_Text_JournalPeekoFoundText, FLAG_HOENN_HEARD_PEEKO, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PEEKO_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalPeekoStep1}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PEEKO_104, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalPeekoStep2}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PEEKO_106, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalPeekoStep3}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PEEKO_FOUND, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalPeekoStep4}}, 4, NULL, 0, FALSE }, // PEEKO
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SAIL_DONE, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SAIL_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalLastSailHint, HoennSeek_Text_JournalLastSailTitle, HoennSeek_Text_JournalLastSailRumor, HoennSeek_Text_JournalLastSailFoundText, FLAG_HOENN_HEARD_LAST_SAIL, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SAIL_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalLastSailStep1}, {NULL, 0, 1, (const struct HoennJournalCheck[]){{{HINT_IF_FLAG, FLAG_HOENN_SAIL_TIMBER, 0}, COMPOUND_STRING("timber")}, {{HINT_IF_FLAG, FLAG_HOENN_SAIL_CLOTH, 0}, COMPOUND_STRING("sailcloth")}, {{HINT_IF_FLAG, FLAG_HOENN_SAIL_RUDDER, 0}, COMPOUND_STRING("a rudder")}}, 3, HoennSeek_Text_JournalLastSailStep2}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SAIL_TIMBER, 0}, {HINT_IF_FLAG, FLAG_HOENN_SAIL_CLOTH, 0}, {HINT_IF_FLAG, FLAG_HOENN_SAIL_RUDDER, 0}}, 3, 0, NULL, 0, HoennSeek_Text_JournalLastSailStep3}}, 3, NULL, 0, FALSE }, // LAST_SAIL
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_RAFTS_DONE, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_RAFTS_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalRaftsHint, HoennSeek_Text_JournalRaftsTitle, HoennSeek_Text_JournalRaftsRumor, HoennSeek_Text_JournalRaftsFoundText, FLAG_HOENN_HEARD_RAFTS, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_RAFTS_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalRaftsStep1}, {NULL, 0, 1, (const struct HoennJournalCheck[]){{{HINT_IF_FLAG, FLAG_HOENN_RAFT_AZURILL, 0}, COMPOUND_STRING("the mother's")}, {{HINT_IF_FLAG, FLAG_HOENN_RAFT_FISHER, 0}, COMPOUND_STRING("the angler's")}, {{HINT_IF_FLAG, FLAG_HOENN_RAFT_KID, 0}, COMPOUND_STRING("the pirate's")}}, 3, HoennSeek_Text_JournalRaftsStep2}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_RAFT_AZURILL, 0}, {HINT_IF_FLAG, FLAG_HOENN_RAFT_FISHER, 0}, {HINT_IF_FLAG, FLAG_HOENN_RAFT_KID, 0}}, 3, 0, NULL, 0, HoennSeek_Text_JournalRaftsStep3}}, 3, NULL, 0, FALSE }, // RAFTS
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CASTAWAY_DONE, 0}}, 1, NULL, 0, NULL, HoennSeek_Text_JournalBottlesHint, HoennSeek_Text_JournalBottlesTitle, HoennSeek_Text_JournalBottlesRumor, HoennSeek_Text_JournalBottlesFoundText, FLAG_HOENN_HEARD_BOTTLES, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CASTAWAY_MET, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalBottlesStep1}, {NULL, 0, 1, (const struct HoennJournalCheck[]){{{HINT_IF_FLAG, FLAG_HOENN_NOTE_1, 0}, COMPOUND_STRING("ROUTE 105")}, {{HINT_IF_FLAG, FLAG_HOENN_NOTE_2, 0}, COMPOUND_STRING("ROUTE 109")}, {{HINT_IF_FLAG, FLAG_HOENN_NOTE_3, 0}, COMPOUND_STRING("ROUTE 128")}, {{HINT_IF_FLAG, FLAG_HOENN_NOTE_4, 0}, COMPOUND_STRING("ROUTE 132")}, {{HINT_IF_FLAG, FLAG_HOENN_NOTE_5, 0}, COMPOUND_STRING("ROUTE 134")}}, 5, HoennSeek_Text_JournalBottlesStep2}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_NOTE_1, 0}, {HINT_IF_FLAG, FLAG_HOENN_NOTE_2, 0}, {HINT_IF_FLAG, FLAG_HOENN_NOTE_3, 0}, {HINT_IF_FLAG, FLAG_HOENN_NOTE_4, 0}, {HINT_IF_FLAG, FLAG_HOENN_NOTE_5, 0}}, 5, 0, NULL, 0, HoennSeek_Text_JournalBottlesStep3}}, 3, NULL, 0, FALSE }, // BOTTLES
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_CRATE_1, 0}, {HINT_IF_FLAG, FLAG_HOENN_CRATE_2, 0}, {HINT_IF_FLAG, FLAG_HOENN_CRATE_3, 0}, {HINT_IF_FLAG, FLAG_HOENN_CRATE_4, 0}, {HINT_IF_FLAG, FLAG_HOENN_CRATE_5, 0}}, 5, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DIVE_MAP, 0}}, 1, NULL, HoennSeek_Text_JournalDiveMapHint, HoennSeek_Text_JournalDiveMapTitle, HoennSeek_Text_JournalDiveMapRumor, HoennSeek_Text_JournalDiveMapFoundText, FLAG_HOENN_HEARD_DIVE_MAP, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DIVE_MAP, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalDiveMapStep1}, {NULL, 0, 1, (const struct HoennJournalCheck[]){{{HINT_IF_FLAG, FLAG_HOENN_CRATE_1, 0}, COMPOUND_STRING("east 124")}, {{HINT_IF_FLAG, FLAG_HOENN_CRATE_2, 0}, COMPOUND_STRING("south 124")}, {{HINT_IF_FLAG, FLAG_HOENN_CRATE_3, 0}, COMPOUND_STRING("north 126")}, {{HINT_IF_FLAG, FLAG_HOENN_CRATE_4, 0}, COMPOUND_STRING("south 126")}, {{HINT_IF_FLAG, FLAG_HOENN_CRATE_5, 0}, COMPOUND_STRING("127")}}, 5, HoennSeek_Text_JournalDiveMapStep2}}, 2, NULL, 0, FALSE }, // DIVE_MAP
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DERBY_WON, 0}}, 1, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DERBY_TOLD, 0}}, 1, NULL, HoennSeek_Text_JournalFishingDerbyHint, HoennSeek_Text_JournalFishingDerbyTitle, HoennSeek_Text_JournalFishingDerbyRumor, HoennSeek_Text_JournalFishingDerbyFoundText, FLAG_HOENN_HEARD_FISHING_DERBY, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_DERBY_TOLD, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalFishingDerbyStep1}}, 1, NULL, 0, FALSE }, // FISHING_DERBY
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PASSENGER_CHEST, 0}}, 1, NULL, 0, &(const struct HoennJournalWhen){ NULL, 0, 0x00, 0x8, 255, 0, FALSE, HoennSeek_Text_JournalPassengerWhen }, HoennSeek_Text_JournalPassengerHint, HoennSeek_Text_JournalPassengerTitle, HoennSeek_Text_JournalPassengerRumor, HoennSeek_Text_JournalPassengerFoundText, FLAG_HOENN_HEARD_PASSENGER, HOENN_JOURNAL_PAGE_HOENN, (const struct HoennJournalStep[]){{(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PASSENGER_READ, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalPassengerStep1}, {(const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_PASSENGER_BELL, 0}}, 1, 0, NULL, 0, HoennSeek_Text_JournalPassengerStep2}}, 2, NULL, 0, FALSE }, // PASSENGER
 };
 
 static const struct HoennJournalCall sJournalCalls[] = {
@@ -1653,4 +1715,8 @@ static const struct HoennJournalCall sJournalCalls[] = {
     { HOENN_CALL_CRUISE, FLAG_HOENN_HEARD_SS_TIDAL_CRUISE },
     { HOENN_CALL_WEEKENDS, FLAG_HOENN_HEARD_LEADER_NORMAN },
     { HOENN_CALL_SINNOH, FLAG_HOENN_HEARD_VISITOR_ROWAN },
+    { HOENN_CALL_PEEKO, FLAG_HOENN_HEARD_PEEKO },
+    { HOENN_CALL_SAIL, FLAG_HOENN_HEARD_RAFTS },
+    { HOENN_CALL_BOTTLE, FLAG_HOENN_HEARD_BOTTLES },
+    { HOENN_CALL_LIST, FLAG_HOENN_HEARD_PASSENGER },
 };

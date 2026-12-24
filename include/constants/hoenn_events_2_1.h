@@ -453,5 +453,10 @@
 #define HOENN_CRUISE_SHOT_PASS     0 // the ship sails across the screen, then the next shot
 #define HOENN_CRUISE_SHOT_ARRIVE   1 // the ship sails in to the pier and stops: the trip ends here
 #define HOENN_CRUISE_SHOT_HARBOR   2 // LILYCOVE's harbor: the ship is already in, the trip ends here
+// MR. BRINEY's boat uses the same engine (2.3 H14, src/hoenn_stories_sea.c).
+#define HOENN_CRUISE_SHOT_STORM    3 // a PASS through the storm off PACIFIDLOG
+#define HOENN_CRUISE_SHOT_BRINEY   4 // one of BRINEY's four stops: the trip ends here
+#define HOENN_CRUISE_BRINEY_FIRST  3 // trips 3-18: BRINEY from stop (trip - 3) / 4 to stop (trip - 3) % 4
+#define HOENN_CRUISE_BRINEY_STORM  19 // his voyage from ROUTE 104 to PACIFIDLOG
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_1_H

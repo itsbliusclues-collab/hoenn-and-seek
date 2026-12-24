@@ -4105,3 +4105,165 @@ HoennSeek_Text_JournalVisitorRileyFoundText::
 HoennSeek_Text_JournalVisitorRileyStep1::
 	.string "RILEY trains with his LUCARIO\noutside MT. SILVER. He'll battle\lyou once a week.$"
 
+HoennSeek_Text_JournalSalvageHint::
+	.string "A lost submarine?$"
+
+HoennSeek_Text_JournalSalvageTitle::
+	.string "Salvage rights$"
+
+HoennSeek_Text_JournalSalvageRumor::
+	.string "CAPT. STERN's stolen submarine\nlies on the seafloor off ROUTE\l128. He's back in SLATEPORT's\lshipyard, and AQUA knows where\lit sank.$"
+
+HoennSeek_Text_JournalSalvageFoundText::
+	.string "I brought up CAPT. STERN's hull\nplate, engine and log. The log was\lhis grandfather's, from a voyage\lon the S.S. CACTUS.$"
+
+HoennSeek_Text_JournalSalvageStep1::
+	.string "Under ROUTE 128: a hull plate to\nthe west and an engine to the\lnorth. The log is still in the\lsubmarine, outside the\lSEAFLOOR CAVERN.$"
+
+HoennSeek_Text_JournalSalvageStep2::
+	.string "Raised\n{STR_VAR_2}\lfor CAPT. STERN. Still under ROUTE\l128:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalSalvageStep3::
+	.string "I have all three pieces of the\nsubmarine. CAPT. STERN is in\lSLATEPORT's shipyard.$"
+
+HoennSeek_Text_JournalPeekoHint::
+	.string "A lost WINGULL?$"
+
+HoennSeek_Text_JournalPeekoTitle::
+	.string "PEEKO's flight$"
+
+HoennSeek_Text_JournalPeekoRumor::
+	.string "MR. BRINEY's WINGULL, PEEKO, never\ncame home after a storm. He lives\lin the cottage on ROUTE 104.$"
+
+HoennSeek_Text_JournalPeekoFoundText::
+	.string "PEEKO had found a mate on\nDEWFORD's cliff. Now both WINGULL\llive in MR. BRINEY's cottage.$"
+
+HoennSeek_Text_JournalPeekoStep1::
+	.string "PEEKO's feathers were on ROUTE\n104's beach, just below MR.\lBRINEY's cottage.$"
+
+HoennSeek_Text_JournalPeekoStep2::
+	.string "PEEKO flew south over the sea,\ntoward ROUTE 106's beach by\lGRANITE CAVE.$"
+
+HoennSeek_Text_JournalPeekoStep3::
+	.string "PEEKO flew up to DEWFORD's cliffs.\nI should look from the water, on\lthe east side of town.$"
+
+HoennSeek_Text_JournalPeekoStep4::
+	.string "PEEKO is safe on DEWFORD's cliff,\nwith a mate. MR. BRINEY\lshould know.$"
+
+HoennSeek_Text_JournalLastSailHint::
+	.string "An old boat?$"
+
+HoennSeek_Text_JournalLastSailTitle::
+	.string "One more sail$"
+
+HoennSeek_Text_JournalLastSailRumor::
+	.string "MR. BRINEY wants to make one more\nbig voyage, all the way to\lPACIFIDLOG. His boat needs\lwork first.$"
+
+HoennSeek_Text_JournalLastSailFoundText::
+	.string "MR. BRINEY and I sailed through a\nstorm to PACIFIDLOG. His boat now\lruns between ROUTE 104, DEWFORD,\lSLATEPORT and PACIFIDLOG.$"
+
+HoennSeek_Text_JournalLastSailStep1::
+	.string "MR. BRINEY's boat needs timber\nfrom PETALBURG WOODS, sailcloth\lfrom SLATEPORT's market, and a\lrudder from CAPT. STERN.$"
+
+HoennSeek_Text_JournalLastSailStep2::
+	.string "For MR. BRINEY's boat I have\n{STR_VAR_2}.\lStill needed:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalLastSailStep3::
+	.string "The boat has everything it needs.\nMR. BRINEY is waiting in his\lcottage on ROUTE 104.$"
+
+HoennSeek_Text_JournalRaftsHint::
+	.string "Missing rafts?$"
+
+HoennSeek_Text_JournalRaftsTitle::
+	.string "PACIFIDLOG adrift$"
+
+HoennSeek_Text_JournalRaftsRumor::
+	.string "The storm tore three rafts off\nPACIFIDLOG TOWN. Two drifted out\lto ROUTE 131 and one to ROUTE 132.$"
+
+HoennSeek_Text_JournalRaftsFoundText::
+	.string "I towed all three rafts home to\nPACIFIDLOG. The girl on the south\lraft gave me her WAILMER DOLL.$"
+
+HoennSeek_Text_JournalRaftsStep1::
+	.string "Three rafts are adrift: two on\nROUTE 131 and one on ROUTE 132. I\lcan SURF up to them.$"
+
+HoennSeek_Text_JournalRaftsStep2::
+	.string "Rafts home:\n{STR_VAR_2}.\lStill adrift:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalRaftsStep3::
+	.string "All three rafts are tied up again.\nThe girl on PACIFIDLOG's south\lraft will want to know.$"
+
+HoennSeek_Text_JournalBottlesHint::
+	.string "Notes in bottles?$"
+
+HoennSeek_Text_JournalBottlesTitle::
+	.string "The bottle notes$"
+
+HoennSeek_Text_JournalBottlesRumor::
+	.string "Bottles with notes inside are\nwashing up on the beaches of\lHOENN's sea routes. Somebody out\lthere is stranded.$"
+
+HoennSeek_Text_JournalBottlesFoundText::
+	.string "Five notes made one sea chart. The\ncastaway on ROUTE 131's rock went\lhome by boat, and he fishes in\lDEWFORD now.$"
+
+HoennSeek_Text_JournalBottlesStep1::
+	.string "A fisherman is stranded on ROUTE\n131's flat rock. A boat needs his\ltorn chart, which he put in\lfive bottles.$"
+
+HoennSeek_Text_JournalBottlesStep2::
+	.string "Pieces of the chart found on\n{STR_VAR_2}.\lThe others washed up on\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalBottlesStep3::
+	.string "The five notes make one chart. It\nleads to a flat rock on ROUTE 131,\least of PACIFIDLOG.$"
+
+HoennSeek_Text_JournalDiveMapHint::
+	.string "Sunken crates?$"
+
+HoennSeek_Text_JournalDiveMapTitle::
+	.string "The diver's map$"
+
+HoennSeek_Text_JournalDiveMapRumor::
+	.string "ROUTE 124's treasure hunter has a\nmap of five crates that sank with\la cargo ship. He'd sell it.$"
+
+HoennSeek_Text_JournalDiveMapFoundText::
+	.string "I found all five crates on the\ndiver's map, under ROUTES 124, 126\land 127.$"
+
+HoennSeek_Text_JournalDiveMapStep1::
+	.string "The diver's map marks five crates:\ntwo under ROUTE 124, two under\lROUTE 126 and one under ROUTE 127.$"
+
+HoennSeek_Text_JournalDiveMapStep2::
+	.string "Crates opened:\n{STR_VAR_2}.\lStill down there:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalFishingDerbyHint::
+	.string "A fishing contest?$"
+
+HoennSeek_Text_JournalFishingDerbyTitle::
+	.string "The fishing derby$"
+
+HoennSeek_Text_JournalFishingDerbyRumor::
+	.string "DEWFORD's old fisherman picks a\nPOKéMON and a sea route each week.\lBring him a big one and win\la prize.$"
+
+HoennSeek_Text_JournalFishingDerbyFoundText::
+	.string "I won DEWFORD's fishing derby!\nThere's a new POKéMON, a new route\land a new prize every week.$"
+
+HoennSeek_Text_JournalFishingDerbyStep1::
+	.string "The derby's fisherman in DEWFORD\nsays which POKéMON and which route\lcount this week, and how big it\lhas to be.$"
+
+HoennSeek_Text_JournalPassengerHint::
+	.string "A name on a list?$"
+
+HoennSeek_Text_JournalPassengerTitle::
+	.string "The last passenger$"
+
+HoennSeek_Text_JournalPassengerRumor::
+	.string "SLATEPORT's MUSEUM has the\nABANDONED SHIP's passenger list,\lupstairs. One name was\lnever ticked.$"
+
+HoennSeek_Text_JournalPassengerFoundText::
+	.string "I read TOBY's name to his DUSKULL\non the ABANDONED SHIP's deck. The\lbell rang, and his sea\lchest opened.$"
+
+HoennSeek_Text_JournalPassengerWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalPassengerStep1::
+	.string "TOBY, age 9, never came ashore\nfrom the S.S. CACTUS. At night,\lsomething rings a bell on\lits deck.$"
+
+HoennSeek_Text_JournalPassengerStep2::
+	.string "DUSKULL is gone, and a lock\nclicked open below deck. TOBY's\lcabin was on 1F of the\lABANDONED SHIP.$"
+
