@@ -47,7 +47,7 @@ quest APOLOGY_TOUR | Once you've beaten MAXIE and ARCHIE together on MT. PYRE, o
 - After ARCHIE's quest, CAPT. STERN in SLATEPORT's shipyard wants his stolen submarine back. It lies under ROUTE 128 in three pieces.
 - Dive on ROUTE 128. The hull plate needs ROCK SMASH, the engine is in the open, and the log is still in the submarine, in front of the SEAFLOOR CAVERN's door.
 - He pays with a DEEP SEA TOOTH or a DEEP SEA SCALE. You choose.
-map Underwater_Route128 ; label Under Route 128 ; called The pieces of the submarine
+map Underwater_Route128 ; crop 18,8,40,22 ; label Under Route 128 ; called The pieces of the submarine
 do 26,21 1. The hull plate | Use ROCK SMASH.
 do 48,13 2. The engine
 do 38,27 3. The log | Swim in through the SEAFLOOR CAVERN's door. The submarine is parked inside.
