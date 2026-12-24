@@ -7056,6 +7056,13 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
+/* 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c) */
+=== TRAINER_MARIELA ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
 Items: Full Restore
 Double Battle: No
 AI: Smart Trainer
@@ -7669,4 +7676,324 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Shadow Ball
 - Flamethrower
 - Hyper Voice
+Houndoom
+Level: 64
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flamethrower
+- Crunch
+- Will-O-Wisp
+- Sludge Bomb
+
+Crobat
+Level: 64
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Poison
+- Fly
+- Confuse Ray
+- U-turn
+
+Camerupt
+Level: 65
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Earthquake
+- Rock Slide
+- Yawn
+
+=== TRAINER_GEORGIA ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt F
+Gender: Female
+Music: Magma
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena
+Level: 64
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Play Rough
+- Fire Fang
+- Swagger
+
+Torkoal
+Level: 64
+Ability: White Smoke
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Body Slam
+- Protect
+- Curse
+
+Claydol
+Level: 65
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earth Power
+- Psychic
+- Ancient Power
+- Cosmic Power
+
+=== TRAINER_JAMES_2 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena
+Level: 64
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Ice Fang
+- Play Rough
+- Swagger
+
+Crobat
+Level: 64
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Poison
+- Fly
+- Confuse Ray
+- U-turn
+
+Sharpedo
+Level: 65
+Ability: Rough Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Waterfall
+- Ice Fang
+- Aqua Jet
+
+=== TRAINER_JAMES_3 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Muk
+Level: 64
+Ability: Sticky Hold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Shadow Sneak
+- Minimize
+- Brick Break
+
+Lanturn
+Level: 64
+Ability: Volt Absorb
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
+
+Walrein
+Level: 65
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Body Slam
+- Yawn
+
+=== TRAINER_MARTHA ===
+Name: BLAZE
+Class: Team Magma
+Pic: Blaze
+Gender: Male
+Music: Magma
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Houndoom @ Charcoal
+Level: 68
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flamethrower
+- Dark Pulse
+- Nasty Plot
+- Sludge Bomb
+
+Weezing @ Black Sludge
+Level: 67
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Fire Blast
+- Will-O-Wisp
+- Thunderbolt
+
+Magcargo @ Leftovers
+Level: 67
+Ability: Flame Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Earth Power
+- Recover
+- Ancient Power
+
+Claydol @ Light Clay
+Level: 67
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earth Power
+- Psychic
+- Reflect
+- Light Screen
+
+Camerupt @ Sitrus Berry
+Level: 70
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Eruption
+- Earth Power
+- Flash Cannon
+- Yawn
+
+=== TRAINER_MARIA_2 ===
+Name: RIPTIDE
+Class: Team Aqua
+Pic: Riptide
+Gender: Male
+Music: Aqua
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Sharpedo @ Mystic Water
+Level: 68
+Ability: Speed Boost
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Muk @ Black Sludge
+Level: 67
+Ability: Sticky Hold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Brick Break
+- Shadow Sneak
+- Minimize
+
+Whiscash @ Sitrus Berry
+Level: 67
+Ability: Oblivious
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Earthquake
+- Dragon Dance
+- Rest
+
+Tentacruel @ Leftovers
+Level: 67
+Ability: Clear Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Scald
+- Sludge Bomb
+- Ice Beam
+- Toxic Spikes
+
+Wailord @ Chesto Berry
+Level: 70
+Ability: Water Veil
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Spout
+- Ice Beam
+- Amnesia
+- Rest
+
+=== TRAINER_MARIA_3 ===
+Name: BLAZE
+Class: Team Magma
+Pic: Blaze
+Gender: Male
+Music: Magma
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Torkoal @ Heat Rock
+Level: 71
+Ability: White Smoke
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Body Slam
+- Protect
+- Yawn
+
+Houndoom @ Life Orb
+Level: 71
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Camerupt @ Sitrus Berry
+Level: 72
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Heat Wave
+- Earth Power
+- Rock Slide
+- Protect
+
+=== TRAINER_MARIA_4 ===
+Name: RIPTIDE
+Class: Team Aqua
+Pic: Riptide
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Pelipper @ Damp Rock
+Level: 71
+Ability: Keen Eye
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Air Slash
+- Tailwind
+- Protect
+
+Sharpedo @ Focus Sash
+Level: 71
+Ability: Speed Boost
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Wailord @ Sitrus Berry
+Level: 72
+Ability: Water Veil
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Spout
+- Ice Beam
+- Icy Wind
 - Protect

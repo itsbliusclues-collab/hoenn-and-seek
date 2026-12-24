@@ -60,6 +60,7 @@ HoennSeek_EventScript_ShellyIntro::
 HoennSeek_EventScript_Archie::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_TempleArchie @ 2.3 H76, may end here
 	goto_if_set FLAG_HOENN_AQUA_DONE, HoennSeek_EventScript_ArchieAfter
 	checkitem ITEM_SCANNER
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ArchieScanner
@@ -103,6 +104,7 @@ HoennSeek_EventScript_ArchieAfter::
 HoennSeek_EventScript_Tabitha::
 	lock
 	faceplayer
+	goto_if_eq VAR_HOENN_ORBS_STATE, HOENN_ORBS_HUNT, HoennSeek_EventScript_OrbsTabitha @ 2.3 H69
 	goto_if_set FLAG_HOENN_MAGMA_DONE, HoennSeek_EventScript_TabithaChallenge
 	goto_if_set FLAG_HOENN_MAGMA_REPORT, HoennSeek_EventScript_TabithaRemind
 	goto_if_set FLAG_HOENN_TORKOAL_FOUND, HoennSeek_EventScript_TabithaTorkoalBack
@@ -238,6 +240,8 @@ HoennSeek_EventScript_TeamsHintNone::
 HoennSeek_EventScript_SummitLeaders::
 	lock
 	faceplayer
+	goto_if_eq VAR_HOENN_ORBS_STATE, HOENN_ORBS_HUNT, HoennSeek_EventScript_OrbsLeaders @ 2.3 H69: while the ORBS are out
+	call_if_eq VAR_HOENN_ORBS_STATE, HOENN_ORBS_DONE, HoennSeek_EventScript_OrbsRewardDue
 	goto_if_set FLAG_HOENN_TEAMS_DOUBLE_WON, HoennSeek_EventScript_SummitRematch
 	msgbox HoennSeek_Text_SummitScene, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_SummitChallenge, MSGBOX_YESNO

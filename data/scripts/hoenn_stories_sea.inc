@@ -890,24 +890,28 @@ HoennSeek_EventScript_DerbyAsk:
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_DerbyNo
 	special ChoosePartyMon
 	waitstate
+	lock @ the party menu unfroze him, and he'd wander off while he talks
+	faceplayer
 	goto_if_ge VAR_0x8004, PARTY_SIZE, HoennSeek_EventScript_DerbyNo
 	specialvar VAR_RESULT, HoennDerbyJudge
 	switch VAR_RESULT
 	case 0, HoennSeek_EventScript_DerbyWrongMon
 	case 1, HoennSeek_EventScript_DerbyWrongRoute
 	case 2, HoennSeek_EventScript_DerbySmall
-	copyvar VAR_0x8008, VAR_0x8006
+	copyvar VAR_0x800B, VAR_0x8006 @ this week's prize
 	msgbox HoennSeek_Text_DerbyWin, MSGBOX_DEFAULT
-	checkitemspace VAR_0x8008
+	checkitemspace VAR_0x800B
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	goto_if_set FLAG_HOENN_DERBY_WON, HoennSeek_EventScript_DerbyPrize
-	checkitemspace ITEM_POWER_BELT
+	setvar VAR_0x8009, ITEM_POWER_BELT @ the first win gives both, and they can share a pocket
+	setvar VAR_0x800A, 1
+	call HoennSeek_EventScript_TeamsRoomForTwo @ hoenn_stories_teams.inc
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_StoryBagFull
 	msgbox HoennSeek_Text_DerbyFirst, MSGBOX_DEFAULT
 	giveitem ITEM_POWER_BELT
 	setflag FLAG_HOENN_DERBY_WON
 HoennSeek_EventScript_DerbyPrize:
-	giveitem VAR_0x8008
+	giveitem VAR_0x800B
 	setflag FLAG_HOENN_WEEKLY_DERBY
 	msgbox HoennSeek_Text_DerbyNextWeek, MSGBOX_DEFAULT
 	release

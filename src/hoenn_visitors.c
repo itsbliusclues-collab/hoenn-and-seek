@@ -636,5 +636,7 @@ u16 HoennSinnohDueCall(void)
         return HOENN_CALL_SINNOH;
     if (HoennPastForestDueCall() != HOENN_CALL_NONE) // CELEBI's dawn (src/hoenn_past_forest.c)
         return HoennPastForestDueCall();
-    return HoennTeamsDueCall(); // MAY about ROUTE 109's match (src/hoenn_stories_teams.c)
+    if (HoennTeamsDueCall() != HOENN_CALL_NONE) // MAY about ROUTE 109's match (src/hoenn_stories_teams.c)
+        return HoennTeamsDueCall();
+    return HoennOrbsDueCall(); // 2.3 H69 (src/hoenn_stories_orbs.c)
 }

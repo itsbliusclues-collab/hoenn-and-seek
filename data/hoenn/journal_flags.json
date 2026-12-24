@@ -256,6 +256,9 @@
     "APOLOGY_TOUR": 262,
     "BEACH_MATCH": 263,
     "OUT_OF_PLACE": 264,
-    "OLD_SHARPEDO": 265
+    "OLD_SHARPEDO": 265,
+    "ORBS_STOLEN": 270,
+    "SKY_RESTLESS": 271,
+    "SEA_TEMPLE": 272
   }
 }

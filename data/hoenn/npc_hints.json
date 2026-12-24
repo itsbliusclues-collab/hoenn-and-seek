@@ -4938,6 +4938,91 @@
         "A man in a loud shirt asked me about you! SCOTT, from the BATTLE FRONTIER.",
         "He wrote down everything I said. You should go and see him at his house there."
       ]
+    },
+    "STORY_ORBS_STANDS": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_ORBS_STATE",
+          "min": 1
+        },
+        {
+          "var": "VAR_HOENN_ORBS_STATE",
+          "below": 2
+        }
+      ],
+      "text": [
+        "I saw them from the window. Old red coats, old blue bandannas, and not one lantern.",
+        "One of them said thank you to the stand. Isn't that strange?"
+      ]
+    },
+    "STORY_ORBS_FERRY": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_ORBS_STATE",
+          "min": 2
+        },
+        {
+          "var": "VAR_HOENN_ORBS_STATE",
+          "below": 6
+        }
+      ],
+      "text": [
+        "A red hood and a blue bandanna got on the KANTO ferry this morning. They argued all the way up the ramp!",
+        "They wanted to know how far it is to SEAFOAM."
+      ]
+    },
+    "STORY_SKY_CIRCLES": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_SKY_STATE",
+          "min": 1
+        },
+        {
+          "var": "VAR_HOENN_SKY_STATE",
+          "below": 2
+        }
+      ],
+      "text": [
+        "I was fishing off SKY PILLAR when it rained on my left and burned on my right!",
+        "Then I looked up. Something long and green was going round and round the top."
+      ]
+    },
+    "STORY_TEMPLE_ECHO": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_ORBS_STATE",
+          "min": 6
+        },
+        {
+          "not_flag": "FLAG_HOENN_DAILY_ORBS_OVER"
+        },
+        {
+          "not_flag": "FLAG_HOENN_TEMPLE_TOLD_CREW"
+        }
+      ],
+      "text": [
+        "I had the radio on last night. AQUA's boat on ROUTE 124 keeps finding a second shrine on its sonar.",
+        "By morning it's gone again. They think their machine is broken!"
+      ]
+    },
+    "STORY_TEMPLE_LIGHT": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_TEMPLE_TOLD_RIPTIDE"
+        },
+        {
+          "not_flag": "FLAG_HOENN_TEMPLE_GOT_EGG"
+        }
+      ],
+      "text": [
+        "I fish off ROUTE 129 at night. There's a pale light under the water, over on the east side.",
+        "It's never there when the sun's up. I don't cast my line near it."
+      ]
     }
   },
   "rumors": {
@@ -6077,6 +6162,8 @@
       "map": "PacifidlogTown",
       "script": "PacifidlogTown_EventScript_Fisherman",
       "lines": [
+        "STORY_TEMPLE_LIGHT",
+        "STORY_SKY_CIRCLES",
         "STORY_WAILORD",
         "STORY_TRENCH_PEARLS",
         "STORY_ERRAND_LOGS",
@@ -6090,6 +6177,7 @@
       "map": "MtPyre_Summit",
       "script": "MtPyre_Summit_EventScript_OldLady",
       "lines": [
+        "STORY_ORBS_STANDS",
         "STORY_CHIMECHO",
         "STORY_APOLOGY_TOUR"
       ]
@@ -6156,6 +6244,7 @@
       "map": "MossdeepCity",
       "script": "MossdeepCity_EventScript_Sailor",
       "lines": [
+        "STORY_TEMPLE_ECHO",
         "STORY_NIGHT_DIVE",
         "STORY_TRENCH_DARK",
         "STORY_TRENCH_GUARDIANS",
@@ -6636,7 +6725,9 @@
       "map": "SlateportCity",
       "script": "SlateportCity_EventScript_Woman2",
       "key": "React_SlateportWoman2",
-      "lines": [],
+      "lines": [
+        "STORY_ORBS_FERRY"
+      ],
       "react": true
     },
     {

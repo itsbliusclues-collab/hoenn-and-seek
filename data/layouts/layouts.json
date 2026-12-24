@@ -17127,6 +17127,114 @@
       "blockdata_filepath": "data/layouts/FortreeCity_Treehouse_hoenn/map.bin",
       "game_version": "hns",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MAGMA_DIG_HOENN",
+      "name": "MagmaHideout_Dig_hoenn_Layout",
+      "width": 34,
+      "height": 48,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/MagmaHideout_Dig_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/MagmaHideout_Dig_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_SUNKEN_SHRINE_HOENN",
+      "name": "Underwater_SunkenShrine_hoenn_Layout",
+      "width": 14,
+      "height": 12,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_SunkenShrine_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_SunkenShrine_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNKEN_SHRINE_HALL_HOENN",
+      "name": "SunkenShrine_Hall_hoenn_Layout",
+      "width": 21,
+      "height": 23,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/SunkenShrine_Hall_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/SunkenShrine_Hall_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNKEN_SHRINE_CURRENTS_HOENN",
+      "name": "SunkenShrine_Currents_hoenn_Layout",
+      "width": 24,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/SunkenShrine_Currents_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/SunkenShrine_Currents_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUNKEN_SHRINE_ORB_HOENN",
+      "name": "SunkenShrine_Orb_hoenn_Layout",
+      "width": 23,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/SunkenShrine_Orb_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/SunkenShrine_Orb_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEA_TEMPLE_HALL_HOENN",
+      "name": "SeaTemple_Hall_hoenn_Layout",
+      "width": 20,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SeaTempleHoenn",
+      "border_filepath": "data/layouts/SeaTemple_Hall_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/SeaTemple_Hall_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEA_TEMPLE_STREAMS_HOENN",
+      "name": "SeaTemple_Streams_hoenn_Layout",
+      "width": 22,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SeaTempleHoenn",
+      "border_filepath": "data/layouts/SeaTemple_Streams_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/SeaTemple_Streams_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SEA_TEMPLE_CRADLE_HOENN",
+      "name": "SeaTemple_Cradle_hoenn_Layout",
+      "width": 17,
+      "height": 16,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SeaTempleHoenn",
+      "border_filepath": "data/layouts/SeaTemple_Cradle_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/SeaTemple_Cradle_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UNDERWATER_SEA_TEMPLE_HOENN",
+      "name": "Underwater_SeaTemple_hoenn_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/Underwater_SeaTemple_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/Underwater_SeaTemple_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -1,0 +1,4 @@
+SeaTemple_Cradle_hoenn_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_TempleCradleOnTransition
+	map_script MAP_SCRIPT_ON_RESUME, HoennSeek_EventScript_TempleRoomOnResume
+	.byte 0

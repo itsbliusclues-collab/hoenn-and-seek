@@ -926,6 +926,7 @@ HoennSeek_EventScript_ScoutUnhurt::
 	setvar VAR_0x8004, HOENN_SCOUT_UNHURT
 	goto HoennSeek_EventScript_ScoutPassed
 HoennSeek_EventScript_ScoutUnhurtFell:
+	special HealPlayerParty
 	msgbox HoennSeek_Text_ScoutUnhurtFell, MSGBOX_DEFAULT
 	release
 	end
@@ -971,6 +972,7 @@ HoennSeek_EventScript_ScoutPairAfter:
 
 @ Shared endings. VAR_0x8004 is the scout.
 HoennSeek_EventScript_ScoutPassed:
+	special HealPlayerParty @ as after a loss: under NUZLOCKE, one left fainted would be buried after the next battle
 	specialvar VAR_RESULT, HoennScoutPass
 	copyvar VAR_0x8005, VAR_RESULT
 	playfanfare MUS_LEVEL_UP

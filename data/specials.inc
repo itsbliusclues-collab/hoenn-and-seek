@@ -1068,3 +1068,6 @@ gSpecials::
 	def_special HoennScoutFiftyDone
 	def_special HoennScoutAllLocal
 	def_special HoennScoutNobodyFell
+	def_special HoennDigVentsStart            @ H69 (hoenn_stories_orbs.c)
+	def_special HoennSkyLight                 @ RAYQUAZA's story (hoenn_stories_sky.c)
+	def_special HoennTempleDoorOpen           @ H76 (hoenn_stories_temple.c)

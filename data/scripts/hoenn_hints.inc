@@ -2755,6 +2755,21 @@ HoennSeek_Text_Hint_LineStoryExhibit::
 HoennSeek_Text_Hint_LineStoryScouts::
 	.string "A man in a loud shirt asked me\nabout you! SCOTT, from the\lBATTLE FRONTIER.\pHe wrote down everything I said.\nYou should go and see him at his\lhouse there.$"
 
+HoennSeek_Text_Hint_LineStoryOrbsStands::
+	.string "I saw them from the window. Old\nred coats, old blue bandannas, and\lnot one lantern.\pOne of them said thank you to the\nstand. Isn't that strange?$"
+
+HoennSeek_Text_Hint_LineStoryOrbsFerry::
+	.string "A red hood and a blue bandanna got\non the KANTO ferry this morning.\lThey argued all the way up\lthe ramp!\pThey wanted to know how far it is\nto SEAFOAM.$"
+
+HoennSeek_Text_Hint_LineStorySkyCircles::
+	.string "I was fishing off SKY PILLAR when\nit rained on my left and burned on\lmy right!\pThen I looked up. Something long\nand green was going round and\lround the top.$"
+
+HoennSeek_Text_Hint_LineStoryTempleEcho::
+	.string "I had the radio on last night.\nAQUA's boat on ROUTE 124 keeps\lfinding a second shrine on\lits sonar.\pBy morning it's gone again. They\nthink their machine is broken!$"
+
+HoennSeek_Text_Hint_LineStoryTempleLight::
+	.string "I fish off ROUTE 129 at night.\nThere's a pale light under the\lwater, over on the east side.\pIt's never there when the sun's\nup. I don't cast my line near it.$"
+
 HoennSeek_Text_Hint_ReactTvLilycove::
 	.string "I saw you on TV! You said LILYCOVE\nis your favorite place.\lGood taste!$"
 

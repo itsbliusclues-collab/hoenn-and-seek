@@ -612,6 +612,14 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Percy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Anamaria;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PastCarpenter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PastLight;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Blaze;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Riptide;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaDrill;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StandRedOrb;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StandBlueOrb;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DiveBuoy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SeaCrown;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TempleLight;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
@@ -1198,6 +1206,14 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ANAMARIA] =              &gObjectEventGraphicsInfo_Anamaria,
     [OBJ_EVENT_GFX_PAST_CARPENTER] =        &gObjectEventGraphicsInfo_PastCarpenter,
     [OBJ_EVENT_GFX_PAST_LIGHT] =            &gObjectEventGraphicsInfo_PastLight,
+    [OBJ_EVENT_GFX_BLAZE] =                 &gObjectEventGraphicsInfo_Blaze,
+    [OBJ_EVENT_GFX_RIPTIDE] =               &gObjectEventGraphicsInfo_Riptide,
+    [OBJ_EVENT_GFX_MAGMA_DRILL] =           &gObjectEventGraphicsInfo_MagmaDrill,
+    [OBJ_EVENT_GFX_STAND_RED_ORB] =         &gObjectEventGraphicsInfo_StandRedOrb,
+    [OBJ_EVENT_GFX_STAND_BLUE_ORB] =        &gObjectEventGraphicsInfo_StandBlueOrb,
+    [OBJ_EVENT_GFX_DIVE_BUOY] =             &gObjectEventGraphicsInfo_DiveBuoy,
+    [OBJ_EVENT_GFX_SEA_CROWN] =             &gObjectEventGraphicsInfo_SeaCrown,
+    [OBJ_EVENT_GFX_TEMPLE_LIGHT] =          &gObjectEventGraphicsInfo_TempleLight,
     // HnS protagonists
     [OBJ_EVENT_GFX_GOLD_NORMAL_HNS] =       &gObjectEventGraphicsInfo_GoldNormal_hns,
     [OBJ_EVENT_GFX_GOLD_MACH_BIKE_HNS] =    &gObjectEventGraphicsInfo_GoldMachBike_hns,

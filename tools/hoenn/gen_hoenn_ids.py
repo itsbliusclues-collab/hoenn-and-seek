@@ -205,6 +205,15 @@ LATE_TRAINERS = [
     "TRAINER_GABBY_AND_TY_4",
     "TRAINER_GABBY_AND_TY_5",
     "TRAINER_GABBY_AND_TY_6",
+    # 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c)
+    "TRAINER_MARIELA",              # the dig's grunts
+    "TRAINER_GEORGIA",
+    "TRAINER_JAMES_2",              # the sunken shrine's grunts
+    "TRAINER_JAMES_3",
+    "TRAINER_MARTHA",               # BLAZE, in the dig
+    "TRAINER_MARIA_2",              # RIPTIDE, in the shrine
+    "TRAINER_MARIA_3",              # BLAZE and RIPTIDE together, at SEAFOAM
+    "TRAINER_MARIA_4",
 ]
 
 def rd(p):
@@ -375,6 +384,11 @@ def main():
     # 2.1-12: trainers added from 2.1 on (the friend trainers' renamed Emerald slots)
     # take IDs after the sorted ones, in this order, so no earlier trainer's ID (and
     # its defeated flag in a 2.0 save) moves. Add new ones at the end of the list.
+    # A script that fights a curated-out name would get no Hoenn ID and load whichever
+    # Johto trainer has its Emerald number, so stop here (H69's BLAZE was a ROCKET GRUNT).
+    lost = [t for t in LATE_TRAINERS if t not in trainers]
+    if lost:
+        sys.exit(f"LATE_TRAINERS that no script uses, or that trainer_roles.json excludes: {lost}")
     late = [t for t in LATE_TRAINERS if t in trainers]
     hoenn_trainers = sorted(trainers - set(late)) + late
     if len(hoenn_trainers) > HOENN_TRAINER_FLAGS_COUNT:

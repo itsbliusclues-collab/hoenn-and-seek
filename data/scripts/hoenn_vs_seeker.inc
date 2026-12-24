@@ -65,8 +65,7 @@ HoennSeek_EventScript_PhoneEventVsSeeker::
 	case HOENN_CALL_LAUNCH, HoennSeek_EventScript_CallLaunch
 	case HOENN_CALL_PAST_FOREST, HoennSeek_EventScript_CallPastForest @ hoenn_past_forest.inc
 	case HOENN_CALL_BEACH_MATCH, HoennSeek_EventScript_CallBeachMatch
-	releaseall @ no call matched: the end of the chain
-	end
+	goto HoennSeek_EventScript_PhoneEventOrbs @ 2.3 H69 (hoenn_stories_orbs.inc)
 
 HoennSeek_EventScript_CallSeekerName::
 	setflag FLAG_HOENN_CALL_SEEKER_NAME

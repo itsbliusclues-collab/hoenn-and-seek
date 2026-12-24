@@ -24,7 +24,7 @@ Read this before you add a phone call, change who can call, or touch trainer rem
 
 `GetDueEventCall` (`src/hoenn_phone.c`) asks each module in turn, and each one ends by asking the next:
 
-phone → `HoennSpeciesDueCall` → `HoennHiddenDueCall` → `HoennLaneADueCall` → `HoennLaneBDueCall` → `Hoenn21LaneADueCall` → `Hoenn21LaneBDueCall` → `Hoenn22LaneADueCall` → `Hoenn22LaneBDueCall` → `HoennStoriesDueCall` → `HoennVsSeekerDueCall` → `HoennGreenDueCall` → `HoennSinnohDueCall` → `HOENN_CALL_NONE`
+phone → `HoennSpeciesDueCall` → `HoennHiddenDueCall` → `HoennLaneADueCall` → `HoennLaneBDueCall` → `Hoenn21LaneADueCall` → `Hoenn21LaneBDueCall` → `Hoenn22LaneADueCall` → `Hoenn22LaneBDueCall` → `HoennStoriesDueCall` → `HoennVsSeekerDueCall` → `HoennGreenDueCall` → `HoennSinnohDueCall` → `HoennOrbsDueCall` → `HOENN_CALL_NONE`
 
 The scripts have the same chain: each module's `HoennSeek_EventScript_PhoneEvent…` is a `switch VAR_0x8004` that ends with a `goto` to the next one. The last is `…PhoneEventVsSeeker` (`hoenn_vs_seeker.inc`).
 

@@ -402,6 +402,7 @@ void HoennScoutOnlyMon(void);
 void HoennScoutOnlyMonDone(void);
 void HoennScoutFifty(void);
 void HoennScoutFiftyDone(void);
+bool32 HoennFaintedAreHealedAfter(void);
 u16 HoennScoutAllLocal(void);
 u16 HoennScoutNobodyFell(void);
 void HoennUpdateStoriesH1H9(void);
@@ -456,6 +457,16 @@ void HoennPortraitShow(void);
 u16 HoennForgeryWatch(void);
 bool32 HoennE4OpenHouseToday(void);     // H68
 u16 HoennE4OpenHouse(void);              // H68
+void HoennUpdateOrbs(void);                // H69 (src/hoenn_stories_orbs.c)
+u8 HoennOrbsStormWeather(void);
+u16 HoennOrbsDueCall(void);
+void HoennDigVentsStart(void);
+void HoennUpdateSky(void);                 // RAYQUAZA's story (src/hoenn_stories_sky.c)
+u16 HoennSkyDueCall(void);
+void HoennSkyLight(void);
+void HoennUpdateTemple(void);              // H76 (src/hoenn_stories_temple.c)
+u16 HoennTempleDueCall(void);
+u16 HoennTempleDoorOpen(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

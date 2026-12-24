@@ -463,6 +463,11 @@ extern const u8 HoennSeek_Text_Hint_LineStoryTreehouseUp[];
 extern const u8 HoennSeek_Text_Hint_LineStorySkeleton[];
 extern const u8 HoennSeek_Text_Hint_LineStoryExhibit[];
 extern const u8 HoennSeek_Text_Hint_LineStoryScouts[];
+extern const u8 HoennSeek_Text_Hint_LineStoryOrbsStands[];
+extern const u8 HoennSeek_Text_Hint_LineStoryOrbsFerry[];
+extern const u8 HoennSeek_Text_Hint_LineStorySkyCircles[];
+extern const u8 HoennSeek_Text_Hint_LineStoryTempleEcho[];
+extern const u8 HoennSeek_Text_Hint_LineStoryTempleLight[];
 extern const u8 HoennSeek_Text_Hint_ReactTvLilycove[];
 extern const u8 HoennSeek_Text_Hint_ReactTvFortree[];
 extern const u8 HoennSeek_Text_Hint_ReactTvSea[];
@@ -995,6 +1000,11 @@ static const struct HoennHintLine sHintLines[] = {
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_SYS_GAME_CLEAR, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_SKELETON_TOLD, 0}}, 2, HoennSeek_Text_Hint_LineStorySkeleton, HINT_STORY, 0 }, // STORY_SKELETON
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_SKELETON_FOUND, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_EXHIBIT_TOLD, 0}}, 2, HoennSeek_Text_Hint_LineStoryExhibit, HINT_STORY, 0 }, // STORY_EXHIBIT
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_STAMP_WALLACE, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_SCOUTS_TOLD, 0}}, 2, HoennSeek_Text_Hint_LineStoryScouts, HINT_STORY, 0 }, // STORY_SCOUTS
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_ORBS_STATE, 1}, {HINT_IF_VAR_BELOW, VAR_HOENN_ORBS_STATE, 2}}, 2, HoennSeek_Text_Hint_LineStoryOrbsStands, HINT_STORY, 0 }, // STORY_ORBS_STANDS
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_ORBS_STATE, 2}, {HINT_IF_VAR_BELOW, VAR_HOENN_ORBS_STATE, 6}}, 2, HoennSeek_Text_Hint_LineStoryOrbsFerry, HINT_STORY, 0 }, // STORY_ORBS_FERRY
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_SKY_STATE, 1}, {HINT_IF_VAR_BELOW, VAR_HOENN_SKY_STATE, 2}}, 2, HoennSeek_Text_Hint_LineStorySkyCircles, HINT_STORY, 0 }, // STORY_SKY_CIRCLES
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_ORBS_STATE, 6}, {HINT_IF_NOT_FLAG, FLAG_HOENN_DAILY_ORBS_OVER, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_TEMPLE_TOLD_CREW, 0}}, 3, HoennSeek_Text_Hint_LineStoryTempleEcho, HINT_STORY, 0 }, // STORY_TEMPLE_ECHO
+    { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_TEMPLE_TOLD_RIPTIDE, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_TEMPLE_GOT_EGG, 0}}, 2, HoennSeek_Text_Hint_LineStoryTempleLight, HINT_STORY, 0 }, // STORY_TEMPLE_LIGHT
 };
 
 static const struct HoennHintNpc sHintNpcs[] = {
@@ -1041,8 +1051,8 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){129, 107, 269}, 3, FALSE, FALSE }, // Route119
     { (const u16[]){130, 101}, 2, FALSE, FALSE }, // FallarborTown
     { (const u16[]){131, 132, 106}, 3, FALSE, FALSE }, // FortreeCity
-    { (const u16[]){133, 150, 266, 347, 348, 385, 386}, 7, FALSE, FALSE }, // PacifidlogTown
-    { (const u16[]){134, 400}, 2, FALSE, FALSE }, // MtPyre_Summit
+    { (const u16[]){418, 416, 133, 150, 266, 347, 348, 385, 386}, 9, FALSE, FALSE }, // PacifidlogTown
+    { (const u16[]){414, 134, 400}, 3, FALSE, FALSE }, // MtPyre_Summit
     { (const u16[]){135}, 1, FALSE, FALSE }, // Route115
     { (const u16[]){140, 136}, 2, FALSE, FALSE }, // FallarborTown
     { (const u16[]){137}, 1, FALSE, FALSE }, // FallarborTown_CozmosHouse
@@ -1050,7 +1060,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){141}, 1, FALSE, FALSE }, // FallarborTown_CozmosHouse
     { (const u16[]){3, 142, 145, 259}, 4, FALSE, FALSE }, // VerdanturfTown_PokemonCenter_1F
     { (const u16[]){143, 144, 242, 403}, 4, FALSE, FALSE }, // LavaridgeTown
-    { (const u16[]){146, 147, 149, 261}, 4, FALSE, FALSE }, // MossdeepCity
+    { (const u16[]){417, 146, 147, 149, 261}, 5, FALSE, FALSE }, // MossdeepCity
     { (const u16[]){152, 156, 155, 153}, 4, FALSE, FALSE }, // ShoalCave_LowTideEntranceRoom
     { (const u16[]){175, 154, 211, 267}, 4, FALSE, FALSE }, // PacifidlogTown_PokemonCenter_1F
     { (const u16[]){297, 177, 178, 176, 6}, 5, FALSE, FALSE }, // RuinsOfAlph_Lab_hns
@@ -1098,7 +1108,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){238}, 1, FALSE, TRUE }, // OldaleTown
     { (const u16[]){239, 390}, 2, FALSE, TRUE }, // PetalburgCity
     { (const u16[]){272, 282, 407}, 3, FALSE, TRUE }, // RustboroCity
-    { (const u16[]){0}, 0, FALSE, TRUE }, // SlateportCity
+    { (const u16[]){415}, 1, FALSE, TRUE }, // SlateportCity
     { (const u16[]){284, 298}, 2, FALSE, TRUE }, // MauvilleCity
     { (const u16[]){264, 265, 387, 381, 408}, 5, FALSE, TRUE }, // LilycoveCity
     { (const u16[]){341, 342}, 2, FALSE, TRUE }, // MossdeepCity

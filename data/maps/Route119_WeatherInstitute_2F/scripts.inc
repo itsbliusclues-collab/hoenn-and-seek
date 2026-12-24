@@ -200,6 +200,9 @@ Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer:
 Route119_WeatherInstitute_2F_EventScript_WeatherScientist::
 	lock
 	faceplayer
+	goto_if_set FLAG_HOENN_DAILY_SKY_CHART, Route119_WeatherInstitute_2F_EventScript_WeatherScientistUsual @ 2.3: RAYQUAZA's story
+	goto_if_eq VAR_HOENN_SKY_STATE, HOENN_SKY_RESTLESS, HoennSeek_EventScript_SkyScientist
+Route119_WeatherInstitute_2F_EventScript_WeatherScientistUsual::
 	goto_if_set FLAG_RECEIVED_CASTFORM, Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather
 	goto Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
 	end

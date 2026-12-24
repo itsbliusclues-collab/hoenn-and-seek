@@ -163,6 +163,8 @@ EXCLUSIVE = [
     ({"FLAG_HOENN_HIDE_VISITOR_BERTHA"}, {"FLAG_HOENN_HIDE_SPRING_FILM"}),
     # H21, H23: launch day comes after all six WINGULL have flown off (same file).
     ({"FLAG_HOENN_HIDE_GULLS_FRONT", "FLAG_HOENN_HIDE_GULLS_CLIFF", "FLAG_HOENN_HIDE_GULLS_BACK"}, {"FLAG_HOENN_HIDE_LAUNCH_CROWD"}),
+    # H69: MISTY stays away from SEAFOAM while BLAZE and RIPTIDE are on its beach (HoennUpdateOrbs)
+    ({"FLAG_HOENN_HIDE_ORBS_THIEVES", "FLAG_HOENN_HIDE_ORBS_LEADERS"}, {"FLAG_HOENN_WEEKEND_SPOT_MISTY"}),
     # Sinnoh visitors S5: VIRIDIAN's CONTEST LOBBY BLACK BELT steps out while
     # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
     # clears the other).

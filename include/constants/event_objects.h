@@ -660,7 +660,17 @@
 // Hoenn & Seek: the forest of the past (CELEBI)
 #define OBJ_EVENT_GFX_PAST_CARPENTER            606 // KURT's grandfather: KURT's sprite in red work clothes
 #define OBJ_EVENT_GFX_PAST_LIGHT                607 // the green light he can't catch
-#define NUM_OBJ_EVENT_GFX                        608
+// Hoenn & Seek 2.3 H69, the stolen ORBS (tools/hoenn/draw_orbs_art.py)
+#define OBJ_EVENT_GFX_BLAZE                     608
+#define OBJ_EVENT_GFX_RIPTIDE                   609
+#define OBJ_EVENT_GFX_MAGMA_DRILL               610
+#define OBJ_EVENT_GFX_STAND_RED_ORB             611
+#define OBJ_EVENT_GFX_STAND_BLUE_ORB            612
+#define OBJ_EVENT_GFX_DIVE_BUOY                 613
+// Hoenn & Seek 2.3 H76, the sea temple (tools/hoenn/draw_sea_temple.py)
+#define OBJ_EVENT_GFX_SEA_CROWN                 614
+#define OBJ_EVENT_GFX_TEMPLE_LIGHT              615
+#define NUM_OBJ_EVENT_GFX                        616
 
 
 // These are dynamic object gfx ids.
@@ -917,6 +927,14 @@
 #define OBJ_EVENT_PAL_TAG_PERCY                   0x11D1
 #define OBJ_EVENT_PAL_TAG_ANAMARIA                0x11D2
 #define OBJ_EVENT_PAL_TAG_PAST_LIGHT              0x11D3
+#define OBJ_EVENT_PAL_TAG_BLAZE                   0x11D4 // H69's stolen ORBS, from here to 0x11D9
+#define OBJ_EVENT_PAL_TAG_RIPTIDE                 0x11D5
+#define OBJ_EVENT_PAL_TAG_MAGMA_DRILL             0x11D6
+#define OBJ_EVENT_PAL_TAG_STAND_RED_ORB           0x11D7
+#define OBJ_EVENT_PAL_TAG_STAND_BLUE_ORB          0x11D8
+#define OBJ_EVENT_PAL_TAG_DIVE_BUOY               0x11D9
+#define OBJ_EVENT_PAL_TAG_SEA_CROWN               0x11DA
+#define OBJ_EVENT_PAL_TAG_TEMPLE_LIGHT            0x11DB
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

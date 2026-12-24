@@ -1,4 +1,5 @@
 AquaHideout_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_TempleHideoutOnTransition @ Hoenn & Seek 2.3 H76
 	.byte 0
 
 @ The below two entrance guards give hints about what to do to progress the story

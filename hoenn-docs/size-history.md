@@ -487,3 +487,6 @@ Add your row at the end.
 | CELEBI's forest of the past (Dec 23, Aidan): +27,792 B release, +27,600 B debug | 26,486,372 / 6,902 KB | 26,602,484 / 6,789 KB | 256,376 B (97.80%, release, unchanged) |
 | AQUA and MAGMA's stories H70–H75 (Dec 23, Aidan): +26,096 B release | 26,484,676 / 6,903 KB | 26,600,724 / 6,789 KB | 256,376 B (97.80%, release, unchanged) |
 | Hoenn stories H1–H9 (Dec 23, Aidan): GABBY & TY's scoops and own teams, the PRETTY PETAL's seeds, the BERRY garden, FORTREE's new treehouse, the lost skeleton, the MUSEUM's exhibit, SCOTT's scouts: +40,176 B release, +40,368 B debug | 26,498,900 / 6,890 KB | 26,615,380 / 6,776 KB | 256,376 B (97.80%, release, unchanged) |
+| 2.3 H69: the stolen ORBS, BLAZE and RIPTIDE, five maps, eight trainers (Dec 23): +34,864 B release, +35,024 B debug | 26,493,444 / 6,895 KB | 26,609,908 / 6,781 KB | 256,376 B (97.80%, release, unchanged) |
+| RAYQUAZA's story on SKY PILLAR and at the EMBEDDED TOWER (Dec 24): +6,624 B release, +6,288 B debug | 26,500,068 / 6,889 KB | 26,616,196 / 6,775 KB | 256,376 B (97.80%, release, unchanged) |
+| 2.3 H76: the MANAPHY temple, four maps, its own tileset (Dec 24): +20,640 B release, +20,800 B debug | 26,520,708 / 6,869 KB | 26,636,996 / 6,755 KB | 256,376 B (97.80%, release, unchanged) |

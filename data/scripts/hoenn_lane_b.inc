@@ -2012,15 +2012,18 @@ HoennSeek_Text_CallStampede:
 @ Part 36: Hoenn's weather legendaries (Kyogre, Groudon, Rayquaza, the Lati)
 @ ==========================================================================
 @ - The ORBS: once Maxie and Archie's double at Mt. Pyre's summit is won, the
-@   old man there (object script swap) gives the BLUE and RED ORBS. He gives
-@   one again if it's gone from the bag before its titan is caught.
+@   old man there (object script swap) finds them stolen, and 2.3 H69 is the way
+@   to them (hoenn_stories_orbs.inc). After it he gives one again if it's gone
+@   from the bag before its titan is caught.
 @ - Kyogre and Groudon keep HnS's caves and battles (Lv 70). On the Seafoam
 @   waters' special day (Routes 19 and 20 share it; normally fog), an ORB in
 @   the bag brings its titan's weather instead (HoennOrbWeather: a downpour on
 @   Route 19, a drought on Route 20), and the titan waits in its cave: Kyogre in
 @   the Route 19 cave, Groudon in Seafoam's secret cave (behind Blaine's gym).
 @ - Rayquaza: with both caught, the mural on Sky Pillar's top wall (14,14), left of the door
-@   gives the JADE ORB. Rayquaza then waits in the Embedded Tower (Route 47) at
+@   gives the JADE ORB, in 2.3's scene once the ORB story is over
+@   (hoenn_stories_sky.inc), or by itself on a save that has both but not that story.
+@   Rayquaza then waits in the Embedded Tower (Route 47) at
 @   noon, unless it's Route 47's rain day.
 @ - Latias/Latios: three ENIGMA shards on HnS's Southern Island (by the
 @   landing, the east clearing, the grove's pond). The Pewter Museum's stone
@@ -2036,13 +2039,8 @@ HoennSeek_EventScript_PyreOldMan::
 	goto_if_unset FLAG_HOENN_TEAMS_DOUBLE_WON, MtPyre_Summit_EventScript_OldMan
 	lock
 	faceplayer
-	goto_if_set FLAG_HOENN_GOT_ORBS, HoennSeek_EventScript_PyreOldManAfter
-	msgbox HoennSeek_Text_PyreOrbsIntro, MSGBOX_DEFAULT
-	call HoennSeek_EventScript_PyreGiveOrbs
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBRelease
-	setflag FLAG_HOENN_GOT_ORBS
-	msgbox HoennSeek_Text_PyreOrbsGiven, MSGBOX_DEFAULT
-	goto HoennSeek_EventScript_LaneBRelease
+	goto_if_ne VAR_HOENN_ORBS_STATE, HOENN_ORBS_DONE, HoennSeek_EventScript_OrbsOldMan @ 2.3 H69: the ORBS are stolen (hoenn_stories_orbs.inc)
+	goto HoennSeek_EventScript_SkyOldMan @ 2.3: RAYQUAZA's story, or PyreOldManAfter below (hoenn_stories_sky.inc)
 
 @ Gives each ORB whose titan is still out there and that isn't in the bag.
 @ VAR_RESULT is FALSE if the bag had no room (nothing given).
@@ -2151,6 +2149,8 @@ HoennSeek_EventScript_Groudon::
 HoennSeek_EventScript_SkyPillarMural::
 	lockall
 	msgbox HoennSeek_Text_SkyPillarMural, MSGBOX_DEFAULT
+	goto_if_eq VAR_HOENN_SKY_STATE, HOENN_SKY_RESTLESS, HoennSeek_EventScript_SkyMeeting @ 2.3 (hoenn_stories_sky.inc)
+	goto_if_set FLAG_HOENN_CAUGHT_RAYQUAZA, HoennSeek_EventScript_SkyTrioRests
 	goto_if_set FLAG_HOENN_GOT_JADE_ORB, HoennSeek_EventScript_SkyPillarMuralEmpty
 	goto_if_unset FLAG_HOENN_CAUGHT_KYOGRE, HoennSeek_EventScript_SkyPillarMuralDull
 	goto_if_unset FLAG_HOENN_CAUGHT_GROUDON, HoennSeek_EventScript_SkyPillarMuralDull
@@ -2170,6 +2170,7 @@ HoennSeek_EventScript_SkyPillarMuralEmpty::
 HoennSeek_EventScript_EmbeddedTowerOnTransition::
 	setvar VAR_0x8009, HOENN_LEGEND_RAYQUAZA
 	specialvar VAR_RESULT, HoennLegendState
+	call HoennSeek_EventScript_SkyTowerArm @ 2.3: the first time, it comes down in a scene
 	end
 
 HoennSeek_EventScript_Rayquaza::
@@ -2179,16 +2180,18 @@ HoennSeek_EventScript_Rayquaza::
 	closemessage
 	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
 	waitmoncry
+HoennSeek_EventScript_RayquazaBattle::
 	seteventmon SPECIES_RAYQUAZA, 70
 	special BattleSetup_StartLegendaryBattle
 	waitstate
 	setvar VAR_0x8009, HOENN_LEGEND_RAYQUAZA
 	specialvar VAR_RESULT, HoennLegendBattleEnded
-	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_LaneBRelease
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_SkyBattleRan
+	goto_if_unset FLAG_HOENN_CAUGHT_RAYQUAZA, HoennSeek_EventScript_SkyBattleWon
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject LOCALID_EMBEDDEDRAYQUAZA
 	fadescreenswapbuffers FADE_FROM_BLACK
-	goto HoennSeek_EventScript_LaneBRelease
+	goto HoennSeek_EventScript_SkyBattleCaught
 
 @ ---- Latias/Latios: the ENIGMA shards and the Southern Island grove ----------
 HoennSeek_EventScript_SouthernIslandSign::
@@ -2320,27 +2323,6 @@ HoennSeek_EventScript_CallRayquaza::
 	goto HoennSeek_EventScript_CallEnd
 
 @ ---- Part 36 texts -------------------------------------------------------------
-HoennSeek_Text_PyreOrbsIntro:
-	.string "So, those two finally came up the\n"
-	.string "mountain together.\p"
-	.string "MAXIE and ARCHIE told me where\n"
-	.string "the titans sleep now. Far away,\l"
-	.string "under KANTO's SEAFOAM waters.\p"
-	.string "And they told me who stood\n"
-	.string "between them. You.\p"
-	.string "The ORBS have rested with us long\n"
-	.string "enough. Take them to the titans.$"
-
-HoennSeek_Text_PyreOrbsGiven:
-	.string "The BLUE ORB answers the rain,\n"
-	.string "the RED ORB the sun.\p"
-	.string "Some days, fog lies over the\n"
-	.string "SEAFOAM waters. With an ORB, those\l"
-	.string "days will bring the titan's\l"
-	.string "weather instead.\p"
-	.string "KYOGRE sleeps under ROUTE 19.\n"
-	.string "GROUDON in SEAFOAM's fire.$"
-
 HoennSeek_Text_PyreOrbsHint:
 	.string "The ORBS wait for the fog over the\n"
 	.string "SEAFOAM waters.\p"
@@ -2463,8 +2445,8 @@ HoennSeek_Text_CallTitans:
 	.string "MAXIE just called my dad. His\n"
 	.string "instruments went wild over\l"
 	.string "KANTO's SEAFOAM waters!\p"
-	.string "Then the old man on MT. PYRE told\n"
-	.string "him who'd taken the ORBS. You!\p"
+	.string "He knew right away who had the\n"
+	.string "ORBS out there. You!\p"
 	.string "Dad says HOENN's titans couldn't\n"
 	.string "be in better hands.$"
 

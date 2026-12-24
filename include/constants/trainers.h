@@ -291,6 +291,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_NINJA_HANZO,
     TRAINER_PIC_FRONT_NINJA_SHIZUKA,
     TRAINER_PIC_FRONT_NINJA_RYUJI,
+    TRAINER_PIC_FRONT_BLAZE, // Hoenn & Seek 2.3 H69
+    TRAINER_PIC_FRONT_RIPTIDE,
     TRAINER_PIC_FRONT_COUNT,
     TRAINER_PIC_BACK_BRENDAN = TRAINER_PIC_FRONT_COUNT, // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
     TRAINER_PIC_BACK_MAY,

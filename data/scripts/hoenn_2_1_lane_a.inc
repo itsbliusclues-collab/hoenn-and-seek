@@ -292,8 +292,7 @@ HoennSeek_EventScript_TVSwarm::
 @ (and replants the same berry): it has no planting, so Hoenn's 8 empty soil
 @ patches (Routes 104, 118, 121, 123) said "not ripe yet" forever. Empty soil
 @ now asks for a BERRY from the bag (berry_tree.inc's NO_BERRY case comes
-@ here); the tree then grows and replants like every HnS tree. Watering stays
-@ off, as in HnS (the WAILMER PAIL still has no use).
+@ here); the tree then grows and replants like every HnS tree.
 HoennSeek_EventScript_BerrySoil::
 	lock
 	msgbox HoennSeek_Text_BerrySoil, MSGBOX_YESNO
@@ -307,6 +306,44 @@ HoennSeek_EventScript_BerrySoil::
 HoennSeek_EventScript_BerrySoilEnd:
 	release
 	end
+
+@ Watering. HnS has no script for it: the WAILMER PAIL used from the BAG wet the
+@ soil without a word, and a growing tree only said it wasn't ripe. The BERRY
+@ MASTER (H5, hoenn_stories_h1_h9.inc) counts wet patches, so both ways water it
+@ in plain sight now. Without the PAIL, a growing tree is as it always was.
+HoennSeek_EventScript_BerryWater::
+	checkitem ITEM_WAILMER_PAIL
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_BerrySoilEnd
+	special ObjectEventInteractionGetBerryName
+	msgbox HoennSeek_Text_BerryWater, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_BerrySoilEnd
+	goto HoennSeek_EventScript_BerryWaterIt
+HoennSeek_EventScript_BerryWaterFromBag::
+	special ObjectEventInteractionGetBerryTreeData
+	lockall
+HoennSeek_EventScript_BerryWaterIt:
+	special ObjectEventInteractionGetBerryName
+	message HoennSeek_Text_BerryWatered
+	waitmessage
+	special ObjectEventInteractionWaterBerryTree
+	special DoWateringBerryTreeAnim
+	waitstate
+	message HoennSeek_Text_BerryDelighted
+	waitmessage
+	waitbuttonpress
+	releaseall
+	end
+
+@ Emerald's own words (berry_tree.inc has them only in the other games' half).
+HoennSeek_Text_BerryWater:
+	.string "Want to water the {STR_VAR_1} with the\n"
+	.string "WAILMER PAIL?$"
+
+HoennSeek_Text_BerryWatered:
+	.string "{PLAYER} watered the {STR_VAR_1}.$"
+
+HoennSeek_Text_BerryDelighted:
+	.string "The plant seems to be delighted.$"
 
 HoennSeek_Text_BerrySoil:
 	.string "It's soft, loamy soil.\n"

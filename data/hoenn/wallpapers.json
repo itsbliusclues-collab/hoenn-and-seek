@@ -121,6 +121,15 @@
       "icons": [{"species": "mew", "at": [7, 4]}, {"species": "celebi", "at": [2, 9]},
                 {"species": "jirachi", "at": [12, 9], "flip": true}]
     },
-    {"key": "LINKED", "name": "LINKED", "set": "JOHTO_KANTO", "base": "city", "tint": {"hue": 200, "sat": 1.0, "val": 1.0}, "header": {"layout": "LAYOUT_ROUTE114", "x": 350, "y": 544, "scale": 2}, "icons": [{"species": "ditto", "at": [7, 4]}, {"species": "porygon", "at": [2, 9]}, {"species": "porygon2", "at": [12, 9], "flip": true}]}
+    {"key": "LINKED", "name": "LINKED", "set": "JOHTO_KANTO", "base": "city", "tint": {"hue": 200, "sat": 1.0, "val": 1.0}, "header": {"layout": "LAYOUT_ROUTE114", "x": 350, "y": 544, "scale": 2}, "icons": [{"species": "ditto", "at": [7, 4]}, {"species": "porygon", "at": [2, 9]}, {"species": "porygon2", "at": [12, 9], "flip": true}]},
+    {
+      "key": "TITANS", "name": "TWO TEAMS", "set": "HOENN",
+      "base": "volcano", "tint": {"hue": 0, "sat": 1.0, "val": 1.0},
+      "header": {"layout": "LAYOUT_ROUTE20_HNS", "x": 440, "y": 128, "scale": 2},
+      "icons": [
+        {"species": "camerupt", "at": [2, 9]},
+        {"species": "sharpedo", "at": [12, 9], "flip": true}
+      ]
+    }
   ]
 }

@@ -1859,3 +1859,13 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Water the BERRY MASTER's patches with the real WAILMER PAIL on three days (the emulator set the wet soil directly).
 - [ ] SCOTT's five tests with your own team: is ROSCO's "one against two" too hard?
 - [ ] After the interview, does somebody in HOENN bring up what you said on TV?
+## The stolen ORBS (H69, Dec 23; `notes/orbs-story.md`)
+- [ ] MAGMA's dig: is the steam fair on foot, on the BIKE and running, or does it catch you too often?
+- [ ] The sunken shrine's currents: do they feel like a small puzzle, and is the way back out clear?
+- [ ] SEAFOAM's double (sun against rain) at your own level: hard enough for the end of a story?
+- [ ] With your own titan already caught, does the last scene still land?
+- [ ] RAYQUAZA: is it clear that both titans have to be in your party for SKY PILLAR's carving, without looking it up?
+- [ ] The green light in the EMBEDDED TOWER and the music stopping before it: right mood on a real screen, with sound?
+- [ ] The MANAPHY temple's streams: fun to ride, or slow on the way back?
+- [ ] Leave MANAPHY with DITTO at the day care: the EGG is PHIONE's.
+- [ ] DIVE back down from the temple's pool, and use an ESCAPE ROPE in the crown's room.

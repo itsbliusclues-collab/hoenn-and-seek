@@ -1907,6 +1907,15 @@
     "OlivineCity_Shipwright_2F_hoenn",
     "OlivineCity_KeepersHouse_2F_hoenn",
     "IlexForest_Past_hoenn",
-    "FortreeCity_Treehouse_hoenn"
+    "FortreeCity_Treehouse_hoenn",
+    "MagmaHideout_Dig_hoenn",
+    "Underwater_SunkenShrine_hoenn",
+    "SunkenShrine_Hall_hoenn",
+    "SunkenShrine_Currents_hoenn",
+    "SunkenShrine_Orb_hoenn",
+    "Underwater_SeaTemple_hoenn",
+    "SeaTemple_Hall_hoenn",
+    "SeaTemple_Streams_hoenn",
+    "SeaTemple_Cradle_hoenn"
   ]
 }

@@ -366,6 +366,15 @@ gStdScripts_End::
 	.include "data/maps/Route111_Oasis_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H44
 	.include "data/maps/SootopolisCity_AirPocket_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H65
 	.include "data/maps/FortreeCity_Treehouse_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H6
+	.include "data/maps/MagmaHideout_Dig_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/Underwater_SunkenShrine_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Hall_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Currents_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Orb_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/Underwater_SeaTemple_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
+	.include "data/maps/SeaTemple_Hall_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
+	.include "data/maps/SeaTemple_Streams_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
+	.include "data/maps/SeaTemple_Cradle_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
 	.include "data/maps/IlexForest_Past_hoenn/scripts.inc" @ Hoenn & Seek (Dec 23): the forest of the past
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
@@ -1205,6 +1214,9 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_stories_teams.inc" @ Hoenn & Seek 2.3: AQUA and MAGMA's stories, H70-H75
 	.include "data/scripts/hoenn_stories_h1_h9.inc" @ Hoenn & Seek 2.3: Hoenn stories H1-H9
 	.include "data/scripts/hoenn_fortree_treehouse.inc" @ Hoenn & Seek 2.3 H6: FORTREE with the newlyweds' treehouse (generated)
+	.include "data/scripts/hoenn_stories_orbs.inc" @ 2.3 H69: the stolen ORBS
+	.include "data/scripts/hoenn_stories_sky.inc" @ 2.3: RAYQUAZA's story, after H69
+	.include "data/scripts/hoenn_stories_temple.inc" @ 2.3 H76: the MANAPHY temple
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them

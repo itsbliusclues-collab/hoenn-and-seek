@@ -1180,6 +1180,7 @@
 
 // The Sinnoh visitors (Dec 20): their own save block.
 #include "constants/hoenn_events_sinnoh.h"
+#include "constants/hoenn_events_orbs.h"
 
 // WALLY and the MOSSDEEP launch (H18-H23, Dec 23): their own row of numbers.
 #include "constants/hoenn_events_wally.h"

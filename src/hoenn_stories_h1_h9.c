@@ -20,6 +20,7 @@
 // layout is in constants/hoenn_events_2_3.h.
 #include "global.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "berry.h"
 #include "data.h"
 #include "event_data.h"
@@ -466,6 +467,17 @@ u16 HoennScoutPass(void)
 {
     SetVarBits(VAR_HOENN_GROWERS, HOENN_SCOUT_SHIFT + gSpecialVar_0x8004, 1, 1);
     return HoennScoutsPassed();
+}
+
+// SCOTT's four single battles are RIVAL_BATTLE_HEAL_AFTER: win or lose, everybody is
+// rested up again. So a faint there isn't a NUZLOCKE death (battle_main.c asks). It
+// couldn't be: ROSCO's and HALDEN's parties are only made for the test, and burying
+// someone closes the gap, so the Done functions below would copy the wrong Pokémon
+// back. And losing one would leave you standing there without a party.
+bool32 HoennFaintedAreHealedAfter(void)
+{
+    return (gBattleTypeFlags & BATTLE_TYPE_TRAINER) && GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL
+        && (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER);
 }
 
 // special HoennScoutOnlyMon: party slot VAR_0x8004 goes in alone.
