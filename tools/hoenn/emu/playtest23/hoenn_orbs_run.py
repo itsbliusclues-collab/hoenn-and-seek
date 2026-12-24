@@ -9,7 +9,8 @@ between  one ORB, then both: the leaders leave, SEAFOAM
 sea      ROUTE 19's rain, ROUTE 20's sun, the double, the thanks -> DONE
 after    BLAZE's camp, RIPTIDE's hideout, the leaders back, the fog-day gate
 lose     knocked out at SEAFOAM: they're still there; one Pokémon: sent away; from the right
-save     saved in the middle, and read back by a fresh emulator; a full BAG at the stand
+save     saved in the middle, and read back by a fresh emulator
+full     a full BAG at both stands and at SEAFOAM: nothing is lost, and it comes later
 calls    MAY's call once the ORBS are gone, BRENDAN's when they're safe
 gate     the titans' weather needs the story's end, whatever is in the BAG
 doors    every new map on foot (or swimming) from its entrance to its end, and the currents back
@@ -33,7 +34,7 @@ C = resolve(*[f"FLAG_HOENN_ORBS_{f}" for f in F], "VAR_HOENN_ORBS_STATE", "FLAG_
             "FLAG_HOENN_BM_PHONE", "FLAG_HAS_MATCH_CALL", "FLAG_HOENN_CALL_ORBS_STOLEN", "FLAG_HOENN_CALL_ORBS_SAFE",
             "FLAG_DISABLE_TRAINERS", "VAR_REPEL_STEP_COUNT", "FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE",
             "FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE", "FLAG_HIDE_MT_PYRE_SUMMIT_TEAM_AQUA")
-C.update(item_ids("ITEM_RED_ORB", "ITEM_BLUE_ORB", "ITEM_STAR_PIECE"))
+C.update(item_ids("ITEM_RED_ORB", "ITEM_BLUE_ORB", "ITEM_STAR_PIECE", "ITEM_REPEL"))
 V = C["VAR_HOENN_ORBS_STATE"]
 FAIL = []
 
@@ -444,7 +445,40 @@ def doors():
     check("the dig, from the door to the drill", E.where(out)[1:3] == (16, 8))
 
 
-ALL = dict(pyre=pyre, red=red, vents=vents, blue=blue, between=between, sea=sea, after=after, lose=lose, save=save, calls=calls, gate=gate, doors=doors, legacy=legacy)
+def bag(state, name, full):
+    """Fill the ITEMS pocket's empty slots with REPELS (a stack each), or take them out."""
+    out = f"{OUT}/{name}.ss"
+    sb2 = E.read_words(state, E.s("gSaveBlock2Ptr"), 1)[0]
+    key = E.read_words(state, sb2 + pt.SB2_ENCRYPTION_KEY, 1)[0] & 0xFFFF
+    slots, cap = E.read_words(state, E.s("gBagPockets"), 2)
+    cmds = [f"loadstate {state}"]
+    for k, w in enumerate(E.read_words(state, slots, cap & 0x3FF)):
+        if full and w & 0xFFFF == 0:
+            cmds.append(f"w32 {slots + 4 * k:x} {((999 ^ key) << 16) | C['ITEM_REPEL']}")
+        elif not full and w & 0xFFFF == C["ITEM_REPEL"]:
+            cmds.append(f"w32 {slots + 4 * k:x} {key << 16}")
+    E.run(cmds + ["wait 2", f"savestate {out}"])
+    return out
+
+
+def full():
+    s = bag(base(1, on=[fl("BLAZE_GONE"), fl("RIPTIDE_GONE")]), "f0", True)
+    for m, y, orb, back in (("MagmaHideout_Dig_hoenn", 8, "ITEM_RED_ORB", "RED_BACK"),
+                            ("SunkenShrine_Orb_hoenn", 11, "ITEM_BLUE_ORB", "BLUE_BACK")):
+        x = 16 if back == "RED_BACK" else 11
+        st, t = talk_at(s, m, x, y, "UP", "full" + back)
+        check(f"{orb}: no room, it stays", has(t, "no room") and not E.getflag(st, fl(back)) and not E.has_item(st, C[orb]))
+        st, t = talk_at(bag(st, "fe" + back, False), m, x, y, "UP", "room" + back)
+        check(f"{orb}: with room", E.has_item(st, C[orb]) and E.getflag(st, fl(back)))
+    s = bag(base(3, on=[fl("RED_BACK"), fl("BLUE_BACK")]), "f3", True)
+    st, t = battle(s, "Route20_hns", 32, 11, "LEFT", "fullsea", moves=(129,) * 4)
+    check("SEAFOAM: DONE, the STAR PIECES owed", E.getvar(st, V) == 6 and not E.has_item(st, C["ITEM_STAR_PIECE"])
+          and not E.getflag(st, fl("REWARDED")))
+    st, t = talk_at(bag(st, "f4", False), "MtPyre_Summit", 23, 8, "LEFT", "fullpyre", presses=3)
+    check("MAXIE hands them over", E.has_item(st, C["ITEM_STAR_PIECE"]) and E.getflag(st, fl("REWARDED")))
+
+
+ALL = dict(pyre=pyre, red=red, vents=vents, blue=blue, between=between, sea=sea, after=after, lose=lose, save=save, calls=calls, full=full, gate=gate, doors=doors, legacy=legacy)
 if __name__ == "__main__":
     want = sys.argv[1:] or ["all"]
     for k, f in ALL.items():
