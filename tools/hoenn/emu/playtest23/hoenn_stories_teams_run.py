@@ -110,7 +110,7 @@ def win(s, tag, **kw):
     """Win the battle that's on, then read what comes after."""
     E.run([f"loadstate {s}", "wait 400", f"savestate {OUT}/{tag}_i.ss"])  # past the intro, or the bot can pick RUN
     s = f"{OUT}/{tag}_i.ss"
-    for i in range(16):
+    for i in range(45):
         t, still = E.fight(s, f"{OUT}/{tag}_f.ss", rounds=12, guard=True, **kw)
         s = f"{OUT}/{tag}_f.ss"
         if not still:
