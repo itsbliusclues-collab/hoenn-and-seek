@@ -84,7 +84,7 @@ def shoot(name, spec):
     s = f"gb/{name}.ss"
     on = [int(e[1:], 0) for e in extras if e[0] == "+"]
     off = [int(e[1:], 0) for e in extras if e[0] == "-"]
-    vars_ = {e.split("=")[0]: int(e.split("=")[1], 0) for e in extras if "=" in e}
+    vars_ = {int(e.split("=")[0], 0): int(e.split("=")[1], 0) for e in extras if "=" in e}
     lead = next(e[5:] for e in extras if e.startswith("lead:"))
     E.set_hour(start_state(lead), s, hour)
     if on or off or vars_:

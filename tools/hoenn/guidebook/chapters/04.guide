@@ -71,7 +71,7 @@ map BurnedTower_B1F 11,11 > BurnedTower_1F
 boss TRAINER_RIVAL_CHIKORITA_3_HNS,TRAINER_RIVAL_CYNDAQUIL_3_HNS,TRAINER_RIVAL_TOTODILE_3_HNS | Rival battle | Burned Tower 1F
   text He has four now. WEEPINBELL is the dangerous one, because it puts you to sleep. Burn it first.
 catch RAIKOU,ENTEI | Roam Johto from now on
-quest CYNDAQUIL_TOWER
+quest CYNDAQUIL_TOWER | TYPHLOSION bring their young down here at night. If you chose CYNDAQUIL, let it walk behind you when you visit: it gets CHARCOAL from the family.
 quest BEASTS
 tip You can try the beasts now, but they run on the first turn. MEAN LOOK or a sleep move keeps them there. Most people wait for ULTRA BALLS.
 

@@ -18,7 +18,7 @@ A visual strategy guide in 18 chapters: the best route, every map with the way d
 
 ## The book files (`bookfile.py`)
 
-- `python3 tools/hoenn/guidebook/bookfile.py SITE OUT` turns the built page into an EPUB, a PDF (637 sheets), an offline web copy and a zip of all three, in about 4 minutes. They aren't in git: hand them out from there.
+- `python3 tools/hoenn/guidebook/bookfile.py SITE OUT` turns the built page into an EPUB, a PDF (about 660 sheets), an offline web copy and a zip of all three, in about 4 minutes. They aren't in git: hand them out from there.
 - `bookprint.js` rearranges the page into sheets and fills in page numbers; `print.css` is their look. The EPUB is one picture per sheet with the words and links laid over it, because reflowing text breaks maps with pins.
 - Don't run it, or `book.py`, while `regen_all.sh` or a build is running: they read files the other is rewriting.
 - After changing a layout, look for nearly empty sheets and check the EPUB (`pip install epubcheck`).

@@ -60,6 +60,8 @@ catch SLAKING | Petalburg Woods, only at noon
 quest SLAKING_NOON
 quest LOST_RESEARCHER
 quest SHROOMISH_RING
+quest PEEKO | MR. BRINEY's cottage is on ROUTE 104's beach. Follow PEEKO down the sand, then along ROUTE 106's beach by GRANITE CAVE. SURF up to DEWFORD's cliff on the east side to find the nest. He gives you TM101 AQUA TAIL and a MYSTIC WATER.
+quest PETAL_SEEDS | The PRETTY PETAL on ROUTE 104 wants six seeds: ROUTE 119 on its storm day, ROUTE 113, MT. PYRE's slope at night, FORTREE, the SAFARI ZONE's south, and the BERRY MASTER on ROUTE 123. The prize is a SHINY STONE, and she sells rare BERRIES from then on.
 map Route104 11,30 > RustboroCity ; crop 0,0,40,36 ; label Route 104, north
 pin 5,18 Pretty Petal Flower Shop | Berries and plants for your secret base.
 quest MASQUERAIN
@@ -111,6 +113,7 @@ map Route105 Route104 > Route106
 map Route106 Route105 > GraniteCave_1F ; then GraniteCave_1F > DewfordTown
 map DewfordTown Route106 > DewfordTown_Gym
 quest TRENDY_PHRASE
+quest FISHING_DERBY | The old fisherman picks a POKéMON and a sea route each week. Catch one there, bring it to him, and about one in three is big enough. The first win also pays a POWER BELT.
 quest JENNY_SANDCASTLES
 quest CAVE_TOUR
 
@@ -145,6 +148,7 @@ map Route109 Route108 > SlateportCity
 pin 25,18 Soft Sand | A girl on the beach gives you some.
 quest SURF_SCHOOL
 quest SEASHORE_DRINK
+quest BEACH_MATCH | Once you've beaten MAXIE and ARCHIE on MT. PYRE, two grunts at the top of this beach need a referee. Round one goes to AQUA and round two to MAGMA. Then you play both of them. You win a SCOPE LENS and twelve bottles of SODA POP.
 
 == Route 110, north
 - The CYCLING ROAD runs over your head. Walk the grass below it to MAUVILLE.
@@ -211,6 +215,8 @@ map FieryPath 26,36 > 26,4 ; also 26,36 > 8,3 > 7,32
 nowild Route 111
 quest WINSTRATE_LETTER
 quest MAGMA_TORKOAL
+quest SCOOP | GABBY and TY stand by the road on ROUTES 111, 118 and 120. Beat them once, then tell them about a sight you've found, and meet them there to film it. A new one every week.
+quest SCOOP_INTERVIEW | After five scoops the story is you. Two STAR PIECES, and people all over HOENN quote what you said on TV.
 
 == Mt. Chimney
 shot chimney MtChimney 14,17 14 | TEAM MAGMA's camp on the summit. They study the volcano now.
@@ -221,6 +227,7 @@ map Route112 JaggedPass > LavaridgeTown ; crop 0,38,28,20 ; label Route 112, wes
 quest CABLE_CAR
 quest LAVA_COOKIES
 quest SPOINK_PEARL
+quest CORE_SAMPLES | After MAGMA's own quest, the camp's scientist wants rock from the FIERY PATH, JAGGED PASS, ROUTE 113 and METEOR FALLS. She pays two STAR PIECES and a HEAT ROCK.
 
 == Lavaridge Town
 shot lavaridge LavaridgeTown 7,11 10 | LAVARIDGE's hot springs. The old woman with the EGG is always close by.
@@ -230,6 +237,7 @@ pin 4,7 The egg | A WYNAUT hatches from it.
 catch WYNAUT | Egg from Lavaridge's hot springs
 catch HAPPINY | The second egg, a day later
 quest SECOND_EGG
+quest OUT_OF_PLACE | Three old grunts have the wrong jobs: here at the hot spring, at the fish counter in SLATEPORT's harbor, and in PETALBURG's GYM. Meet all three. Then send the one here to the GYM, the one at the harbor to the spring, and the one in the GYM to the harbor. Three RARE CANDIES.
 
 == Lavaridge Town Gym
 - Holes in the floor drop you to B1F, and geysers shoot you back up. Follow the numbers from floor to floor: odd ones are holes on 1F, even ones are geysers on B1F. Any other hole only costs you time.

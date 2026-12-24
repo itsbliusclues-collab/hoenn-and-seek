@@ -40,6 +40,32 @@ map AquaHideout_B1F AquaHideout_1F > 30,4 ; label Archie
 map AquaHideout_B1F AquaHideout_1F > 15,11 ; label The way to the Master Ball
 boss TRAINER_ARCHIE | Archie | Aqua Hideout
   text He battles you to say thanks. ELECTRIC and GRASS do most of the work.
+quest SEA_RESCUES | The desk upstairs has one call a week. Two people want a ride to shore, three are in trouble with a wild POKéMON, and three need something from your BAG: an ESCAPE ROPE, an ANTIDOTE, or a cold drink. It pays in DIVE BALLS, BIG PEARLS and STAR PIECES.
+quest APOLOGY_TOUR | Once you've beaten MAXIE and ARCHIE together on MT. PYRE, offer to go along. They say sorry at the WEATHER INSTITUTE, the SPACE CENTER, in SOOTOPOLIS and at SLATEPORT's museum, in that order. You get LEFTOVERS and SAFETY GOGGLES.
+
+== Captain Stern's submarine
+- After ARCHIE's quest, CAPT. STERN in SLATEPORT's shipyard wants his stolen submarine back. It lies under ROUTE 128 in three pieces.
+- Dive on ROUTE 128. The hull plate needs ROCK SMASH, the engine is in the open, and the log is still in the submarine, in front of the SEAFLOOR CAVERN's door.
+- He pays with a DEEP SEA TOOTH or a DEEP SEA SCALE. You choose.
+map Underwater_Route128 ; crop 18,8,40,22 ; label Under Route 128 ; called The pieces of the submarine
+do 26,21 1. The hull plate | Use ROCK SMASH.
+do 48,13 2. The engine
+do 38,27 3. The log | Swim in through the SEAFLOOR CAVERN's door. The submarine is parked inside.
+quest SALVAGE | One submarine in three pieces. MR. BRINEY can use what's left of it, too.
+quest LAST_SAIL | After PEEKO's story, MR. BRINEY wants to sail to PACIFIDLOG. CUT the marked tree in PETALBURG WOODS for timber, buy sailcloth at SLATEPORT's market for 3,000, and ask CAPT. STERN for the submarine's rudder. From then on his boat takes you between ROUTE 104, DEWFORD, SLATEPORT and PACIFIDLOG.
+quest PASSENGER | After the submarine, read the passenger list upstairs in SLATEPORT's museum. Take the name to the DUSKULL on the ABANDONED SHIP's deck, at night. You get a REAPER CLOTH, and TM103 POWER GEM from the chest in TOBY's cabin on 1F.
+
+== The diver's crates
+- The treasure hunter's map on ROUTE 124 marks five crates. Dive in the dark water nearest to each one.
+nowild
+map Underwater_Route124 ; label Under Route 124 ; called Crates here
+do 59,13 1. A BIG PEARL
+do 41,50 2. A STAR PIECE
+map Underwater_Route126 ; label Under Route 126 ; called Crates here
+do 42,12 3. A PEARL STRING
+do 46,70 4. A BIG PEARL
+map Underwater_Route127 ; crop 16,40,40,40 ; label Under Route 127 ; called Crates here
+do 36,58 5. A FOCUS SASH
 
 == The Seafloor Cavern
 shot seafloor SeafloorCavern_Room9 13,8 12 | KYOGRE's old cavern. It's quiet now, and the TM is still here.
@@ -66,6 +92,8 @@ catch HORSEA | Trade a Bagon in Pacifidlog Town
 quest JENNY_SNORING
 quest WAILORD_STRAIT
 quest CORSOLA_REEF
+quest RAFTS | MR. BRINEY's storm tore three rafts loose. On ROUTE 131 a scared AZURILL needs you to wait without crowding it, and a fisherman needs his rod, which floats nearby. On ROUTE 132 a boy wants a battle first. The prize is a WAILMER DOLL.
+quest BOTTLES | A fisherman is stranded on ROUTE 131's flat rock. His torn chart is in five bottles, on ROUTES 105, 109, 128, 132 and 134. Bring him all five for TM113 VACUUM WAVE.
 
 == The currents to Slateport
 - West of PACIFIDLOG the sea only goes one way. Pick your line at the start, because you can't swim back.
@@ -149,3 +177,16 @@ boss TRAINER_BRENDAN_LILYCOVE_MUDKIP,TRAINER_MAY_LILYCOVE_MUDKIP | Brendan and M
   use GARCHOMP | Gabite at Lv 48 | EARTHQUAKE from the SEAFLOOR CAVERN
   use LAPRAS | Union Cave on Fridays | ICE for SCEPTILE, WATER for BLAZIKEN
   fight BRENDAN + MAY
+
+== Now that you're champion
+- HOENN has a few last stories for its champion. None of them are in a hurry.
+- WALLY trains at PROF. BIRCH's lab. Walk him home through RUSTURF TUNNEL first: his other two stories follow from that one.
+- SCOTT's five tests each have a rule. One POKéMON only, in RUSTBORO. Everyone at level 50, in FALLARBOR. Only POKéMON you met in HOENN, in LILYCOVE. Nobody may faint, in MOSSDEEP. A tag battle beside a stranger, in EVER GRANDE. Losing costs nothing.
+map DesertUnderpass ; crop 54,4,42,19 ; label The Desert Underpass ; called Where to dig
+do 75,20 The skeleton | On the lower path, behind three rockfalls. Bring ROCK SMASH.
+quest WALLY_HOME | WALLY can only walk a little at a time, so let him rest when he stops. He battles you on ROUTE 104, and his father gives you a SOOTHE BELL.
+quest WALLY_REMEDY | WALLY's mother needs a remedy from LAVARIDGE's HERB SHOP. Pick the herb by the river in ROUTE 119's south, on its storm day or the day after. For the steam, visit the CAMERUPT in LAVARIDGE's spring in the evening, or with a POKéMON that knows SUNNY DAY.
+quest WALLY_ROAD | WALLY walks VICTORY ROAD alone. Look for him at the bottom of the first ladder, then at the far end. He gives you a DAWN STONE, and battles you for a prize every week after that.
+quest LOST_SKELETON | The FOSSIL MANIAC on ROUTE 114 hears something hollow behind his tunnel. Break through to the skeleton in the DESERT UNDERPASS for a BLACK AUGURITE. He lets you choose between the ROOT FOSSIL and the CLAW FOSSIL.
+quest SEA_EXHIBIT | After the skeleton, the curator upstairs in SLATEPORT's museum wants a fossil from the sea. It glitters on the floor of ROUTE 124's trench at night. Two STAR PIECES, and the FOSSIL MANIAC gives you his other FOSSIL.
+quest SCOTT_SCOUTS | SCOTT is at his house at the BATTLE FRONTIER. Beat all five of his scouts for three STAR PIECES.
