@@ -169,6 +169,8 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
             return TRUE;
     if (HoennIsVisitorTrainer(trainer)) // the Sinnoh visitors (src/hoenn_visitors.c)
         return TRUE;
+    if (HoennIsSeaStoryTrainer(trainer)) // H10-H17 (src/hoenn_stories_sea.c)
+        return TRUE;
     return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)
 }
 
@@ -431,6 +433,8 @@ u16 HoennStoriesDueCall(void)
      && VarGet(VAR_HOENN_ROBIN_TRAINED) >= HOENN_ROBIN_SESSIONS
      && ((gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum) != MAP_ROUTE22_HNS)
         return HOENN_CALL_ROBIN;
+    if (HoennSeaDueCall() != HOENN_CALL_NONE) // H10-H17 (src/hoenn_stories_sea.c)
+        return HoennSeaDueCall();
     return HoennVsSeekerDueCall(); // 2.3: the Vs. Seeker's calls come last (src/hoenn_vs_seeker.c)
 }
 
@@ -539,6 +543,7 @@ void HoennUpdateStories(void)
     bool32 hypnoOut = IsNight() && !FlagGet(FLAG_HOENN_HYPNO_DONE);
 
     HoennUpdateStoriesHoenn(); // the Hoenn stories (src/hoenn_stories_hoenn.c)
+    HoennUpdateStoriesSea();   // ... and the sea's, H10-H17 (src/hoenn_stories_sea.c)
     HoennUpdateErrands();      // errands' own people (src/hoenn_errands.c)
     HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
     HoennUpdateVisitors();     // the Sinnoh visitors (src/hoenn_visitors.c)

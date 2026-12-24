@@ -453,6 +453,20 @@ extern const u8 HoennSeek_Text_JournalVisitorZoeyRumor[];
 static const u8 sPlaces_VISITOR_ZOEY[] = { MAPSEC_LILYCOVE_CITY };
 extern const u8 HoennSeek_Text_JournalVisitorRileyRumor[];
 static const u8 sPlaces_VISITOR_RILEY[] = { MAPSEC_MT_SILVER };
+extern const u8 HoennSeek_Text_JournalSalvageRumor[];
+static const u8 sPlaces_SALVAGE[] = { MAPSEC_SLATEPORT_CITY, MAPSEC_ROUTE_128 };
+extern const u8 HoennSeek_Text_JournalPeekoRumor[];
+static const u8 sPlaces_PEEKO[] = { MAPSEC_ROUTE_104 };
+extern const u8 HoennSeek_Text_JournalLastSailRumor[];
+static const u8 sPlaces_LAST_SAIL[] = { MAPSEC_PACIFIDLOG_TOWN };
+extern const u8 HoennSeek_Text_JournalRaftsRumor[];
+static const u8 sPlaces_RAFTS[] = { MAPSEC_PACIFIDLOG_TOWN, MAPSEC_ROUTE_131, MAPSEC_ROUTE_132 };
+extern const u8 HoennSeek_Text_JournalDiveMapRumor[];
+static const u8 sPlaces_DIVE_MAP[] = { MAPSEC_ROUTE_124 };
+extern const u8 HoennSeek_Text_JournalFishingDerbyRumor[];
+static const u8 sPlaces_FISHING_DERBY[] = { MAPSEC_DEWFORD_TOWN };
+extern const u8 HoennSeek_Text_JournalPassengerRumor[];
+static const u8 sPlaces_PASSENGER[] = { MAPSEC_ABANDONED_SHIP, MAPSEC_SLATEPORT_CITY };
 static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalChikoritaMeadowRumor, sPlaces_CHIKORITA_MEADOW, 1, 0, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, NULL, 0, FALSE }, // CHIKORITA_MEADOW
     { HoennSeek_Text_JournalCyndaquilTowerRumor, sPlaces_CYNDAQUIL_TOWER, 2, 1, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, NULL, 0, FALSE }, // CYNDAQUIL_TOWER
@@ -590,6 +604,13 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalVisitorPaulRumor, sPlaces_VISITOR_PAUL, 2, 224, FLAG_HOENN_HEARD_VISITOR_PAUL, NULL, 0, FALSE }, // VISITOR_PAUL
     { HoennSeek_Text_JournalVisitorZoeyRumor, sPlaces_VISITOR_ZOEY, 1, 225, FLAG_HOENN_HEARD_VISITOR_ZOEY, NULL, 0, FALSE }, // VISITOR_ZOEY
     { HoennSeek_Text_JournalVisitorRileyRumor, sPlaces_VISITOR_RILEY, 1, 226, FLAG_HOENN_HEARD_VISITOR_RILEY, NULL, 0, FALSE }, // VISITOR_RILEY
+    { HoennSeek_Text_JournalSalvageRumor, sPlaces_SALVAGE, 2, 227, FLAG_HOENN_HEARD_SALVAGE, NULL, 0, FALSE }, // SALVAGE
+    { HoennSeek_Text_JournalPeekoRumor, sPlaces_PEEKO, 1, 228, FLAG_HOENN_HEARD_PEEKO, NULL, 0, FALSE }, // PEEKO
+    { HoennSeek_Text_JournalLastSailRumor, sPlaces_LAST_SAIL, 1, 229, FLAG_HOENN_HEARD_LAST_SAIL, NULL, 0, FALSE }, // LAST_SAIL
+    { HoennSeek_Text_JournalRaftsRumor, sPlaces_RAFTS, 3, 230, FLAG_HOENN_HEARD_RAFTS, NULL, 0, FALSE }, // RAFTS
+    { HoennSeek_Text_JournalDiveMapRumor, sPlaces_DIVE_MAP, 1, 232, FLAG_HOENN_HEARD_DIVE_MAP, NULL, 0, FALSE }, // DIVE_MAP
+    { HoennSeek_Text_JournalFishingDerbyRumor, sPlaces_FISHING_DERBY, 1, 233, FLAG_HOENN_HEARD_FISHING_DERBY, NULL, 0, FALSE }, // FISHING_DERBY
+    { HoennSeek_Text_JournalPassengerRumor, sPlaces_PASSENGER, 2, 234, FLAG_HOENN_HEARD_PASSENGER, NULL, 0, FALSE }, // PASSENGER
 };
 
 static const struct NewsLeader sNewsLeaders[] = {

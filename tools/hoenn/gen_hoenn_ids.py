@@ -181,6 +181,8 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # 2.3 stories, H10-H17 (the sea)
+    "TRAINER_CINDY_3",              # H15: the raft kid, "captain" JONAH
 ]
 
 def rd(p):

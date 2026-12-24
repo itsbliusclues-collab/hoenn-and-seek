@@ -83,10 +83,12 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Ending:** BRINEY's boat (if *One more sail* is done) or the AQUA rescue crew picks him up.
 - **Reward:** TM113 TAILWIND; he moves to DEWFORD and joins the fishing derby (H12).
 - **Decide:** **the five notes in order** or any order (default: any order; the fifth one you read says where).
+**Built (sea, Dec 23):** any order. Each note is written on a piece of his torn sea chart, so a boat needs all five to get in.
 **H11. The diver's map (M)**
 - **Where / who:** the DIVING TREASURE HUNTER (`Route124_DivingTreasureHuntersHouse`, Emerald's shard trader).
 - **Story:** he sells you a map of sunken things on ROUTES 124, 126 and 127: five dive spots marked. Each has a hidden item.
 - **Reward:** BIG PEARLS, a PEARL STRING, a FOCUS SASH.
+**Built (sea, Dec 23):** as designed; the map costs ¥5,000 and there's a STAR PIECE too.
 **H12. The fishing derby ⭐ (M)**
 - **Where / who:** DEWFORD's fisherman (the OLD ROD man).
 - **Story:** every week, the biggest of one species on one sea route ("the biggest TENTACRUEL on ROUTE 107"). Bring it in; he measures it. Emerald's SEEDOT/LOTAD size record code (`src/pokemon_size_record.c`) measures any species.
@@ -94,21 +96,25 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Build:** a week → species/route table; the size code generalised to a var species.
 - **Decide:** **one species a week** (default).
 - **Needs from you:** nothing for all three.
+**Built (sea, Dec 23):** nine species and routes in turn. A Pokémon wins at the size only a third of them reach, not by beating the last one you showed.
 
 ### H13–H15. The old sailor ⭐
 **H13. PEEKO's flight (M)**
 - **Where / who:** MR. BRINEY (`Route104_MrBrineysHouse`), PEEKO (WINGULL object), ROUTES 104–106 beaches, DEWFORD's cliff.
 - **Story:** PEEKO flew off in a storm. Follow its feathers: the follow-the-lights engine with a WINGULL that lands at each stop. The trail ends on DEWFORD's cliffs: PEEKO has a mate and a nest.
 - **Reward:** TM101 AQUA TAIL, MYSTIC WATER; two WINGULL at BRINEY's house afterwards.
+**Built (sea, Dec 23):** two beaches, then the nest from the water. BRINEY also gives a free lift between ROUTE 104 and DEWFORD from the start.
 **H14. One more sail (M–L)**
 - **Story:** BRINEY wants one last voyage. Timber from PETALBURG WOODS (a CUT tree that drops wood), sailcloth from SLATEPORT's market, a rudder from STERN's shipyard (needs H16 started). Then you sail with him (the S.S. TIDAL's "watch the voyage" shot engine, with BRINEY's boat). A storm hits near PACIFIDLOG.
 - **Reward:** **BRINEY's boat route**: ROUTE 104, DEWFORD, SLATEPORT, PACIFIDLOG, any time.
+**Built (sea, Dec 23):** as designed; four shots at sea, the last in the storm.
 **H15. PACIFIDLOG adrift (M)**
 - **Story:** after the storm, three rafts drifted out on ROUTES 131/132's currents with families aboard. SURF out to each and tie it on. Each family has a small problem (a scared AZURILL won't jump across; a fishing rod lost in the current; a kid who wants to stay adrift).
 - **Reward:** a WAILORD doll; OFFICER JENNY (PACIFIDLOG) and the raft girl react.
 - **Build:** a raft object that moves (or three raft spots as metatile groups), current tiles already exist, BRINEY's ferry menu.
 - **Decide:** **BRINEY's boat route stops** (default the four above).
 - **Needs from you:** nothing.
+**Built (sea, Dec 23):** the rafts are painted on the water, two tiles wide, and you help from your Pokémon's back. The game has no WAILORD doll, so it's a WAILMER DOLL. JENNY doesn't mention it.
 
 ### H16–H17. STERN's deep
 **H16. Salvage rights (M)**
@@ -116,11 +122,13 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Needs:** ARCHIE's quest done, DIVE. Too early: "My sub's at the bottom of the sea, and AQUA's the only one who knows where. You'd need to be on their good side, and able to DIVE."
 - **Story:** recover the hull plate, the engine and the log from three dive spots. The log isn't ARCHIE's: it's from STERN's grandfather's expedition fifty years ago, and names the ship it launched from.
 - **Reward:** DEEPSEATOOTH or DEEPSEASCALE (your choice), a rudder for H14.
+**Built (sea, Dec 23):** as designed; the ship is the S.S. CACTUS, today's ABANDONED SHIP. STERN stands in his shipyard for it.
 **H17. The last passenger (S–M)**
 - **Where / who:** the ABANDONED SHIP at night, a DUSKULL with a bell, the museum's passenger list (2F).
 - **Story:** one name on the list was never crossed off: a boy who stayed aboard with his DUSKULL. Read the name out to the DUSKULL on the deck at night. It rings the bell once and fades.
 - **Reward:** REAPER CLOTH; the sealed cabin opens: TM103 POWER GEM inside.
 - **Decide / needs:** nothing.
+**Built (sea, Dec 23):** the list is on the MUSEUM's records computer. Every cabin is already open, so the sealed cabin became the boy's locked sea chest on 1F.
 
 ### H18–H20. WALLY's way
 **H18. The long way home (M)**

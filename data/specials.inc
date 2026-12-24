@@ -1013,3 +1013,10 @@ gSpecials::
 	def_special HoennMewtwoWatches            @ Dec 23: MEWTWO senses MEW (hoenn_mew_sense.c)
 	def_special HoennMewtwoStepsAfter
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
+	def_special HoennBrineySail               @ Dec 23: the sea stories, H10-H17 (hoenn_stories_sea.c)
+	def_special HoennSeaMapOnLoad
+	def_special HoennRaftsHome
+	def_special HoennNotesFound
+	def_special HoennCratesFound
+	def_special HoennDerbyTarget
+	def_special HoennDerbyJudge

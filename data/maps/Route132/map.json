@@ -170,6 +170,47 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_HOENN_RAFT_KID",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_M",
+      "x": 60,
+      "y": 19,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_RaftKid",
+      "flag": "FLAG_HOENN_SEA_HIDE_RAFT_3"
+    },
+    {
+      "local_id": "LOCALID_HOENN_RAFT_FATHER",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 61,
+      "y": 20,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_RaftFather",
+      "flag": "FLAG_HOENN_SEA_HIDE_RAFT_3"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 33,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_Bottle4",
+      "flag": "FLAG_HOENN_NOTE_4"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_TENTACRUEL",
       "x": 72,
       "y": 35,

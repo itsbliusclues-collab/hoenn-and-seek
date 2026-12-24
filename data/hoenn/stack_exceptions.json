@@ -144,6 +144,16 @@
       "map": "CeladonCity_hns",
       "events": ["LOCALID_HOENN_GREEN_STRANGER", "LOCALID_HOENN_GREEN_DITTO"],
       "reason": "GREEN's DITTO is the stranger: the reveal removes her and adds the DITTO on her tile (hoenn_green.inc), and HoennUpdateGreen sets the DITTO's flag on every load."
+    },
+    {
+      "map": "DewfordTown",
+      "events": ["LOCALID_DEWFORD_BRINEY", "LOCALID_DEWFORD_BOAT"],
+      "reason": "Emerald's sailing scripts moved BRINEY onto his boat's tile. Nothing runs them since H14 (Dec 23): he and the boat are placed by HoennUpdateStoriesSea (src/hoenn_stories_sea.c), each on its own tile."
+    },
+    {
+      "map": "Route109",
+      "events": ["LOCALID_ROUTE109_BOAT", "LOCALID_ROUTE109_BRINEY"],
+      "reason": "Emerald's sailing scripts moved BRINEY onto his boat's tile. Nothing runs them since H14 (Dec 23): he and the boat are placed by HoennUpdateStoriesSea (src/hoenn_stories_sea.c), each on its own tile."
     }
   ]
 }

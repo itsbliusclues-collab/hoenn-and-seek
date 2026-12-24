@@ -10463,3 +10463,40 @@ Ability: Thick Fat
 - Shadow Claw
 - Sucker Punch
 
+=== TRAINER_CINDY_3 ===
+Name: JONAH
+Class: Tuber M
+Pic: Tuber M
+Gender: Male
+Music: Girl
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Corphish @ Oran Berry
+Level: 44
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crabhammer
+- Night Slash
+- Protect
+- Aqua Jet
+
+Wailmer @ Sitrus Berry
+Level: 45
+Nature: Quiet
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Pulse
+- Rollout
+- Body Slam
+- Astonish
+
+Pelipper @ Mystic Water
+Level: 47
+Nature: Modest
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Air Slash
+- Protect
+- Roost
+

@@ -79,6 +79,8 @@
    "avoid_objects": true,
    "end_script": "HoennSeek_EventScript_CaravanEnd",
    "scatter_script": "HoennSeek_EventScript_CaravanScatter"
-  }
+  },
+  {"name": "PEEKO_104", "map": "Route104", "local_id": "LOCALID_HOENN_PEEKO_104", "start": [16, 54], "end": [25, 75], "spacing": 6, "near": 2, "lost": 11, "stage_var": "VAR_TEMP_A", "avoid_objects": true, "end_script": "HoennSeek_EventScript_Peeko104End", "scatter_script": "HoennSeek_EventScript_PeekoLost"},
+  {"name": "PEEKO_106", "map": "Route106", "local_id": "LOCALID_HOENN_PEEKO_106", "start": [42, 11], "end": [65, 16], "spacing": 6, "near": 2, "lost": 11, "stage_var": "VAR_TEMP_B", "avoid_objects": true, "end_script": "HoennSeek_EventScript_Peeko106End", "scatter_script": "HoennSeek_EventScript_PeekoLost"}
  ]
 }

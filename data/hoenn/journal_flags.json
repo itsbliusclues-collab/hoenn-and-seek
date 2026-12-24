@@ -228,6 +228,14 @@
     "VISITOR_LOOKER": 224,
     "VISITOR_PAUL": 225,
     "VISITOR_ZOEY": 226,
-    "VISITOR_RILEY": 227
+    "VISITOR_RILEY": 227,
+    "SALVAGE": 238,
+    "PEEKO": 239,
+    "LAST_SAIL": 240,
+    "RAFTS": 241,
+    "BOTTLES": 242,
+    "DIVE_MAP": 243,
+    "FISHING_DERBY": 244,
+    "PASSENGER": 245
   }
 }

@@ -19,6 +19,7 @@ PacifidlogTown_EventScript_Girl::
 	lock
 	faceplayer
 	call HoennSeek_EventScript_JennyMention_SNORING_0 @ Hoenn & Seek 2.3 P11c
+	call HoennSeek_EventScript_RaftGirl @ Hoenn & Seek 2.3 H15
 	msgbox PacifidlogTown_Text_FastRunningCurrent, MSGBOX_DEFAULT
 	release
 	end
