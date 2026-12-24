@@ -10463,3 +10463,281 @@ Ability: Thick Fat
 - Shadow Claw
 - Sucker Punch
 
+/* 2.3 P11d: OFFICER JENNY on her night patrol (src/hoenn_jenny_patrol.c). Police dogs
+   first, ARCANINE last. Levels are floors: src/hoenn_scaling.c raises the whole team
+   to SILVER's ladder, so the low JOHTO teams start at the first gym's level. */
+
+=== TRAINER_VALERIE_2 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Snubbull
+Level: 8
+Ability: Intimidate
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Tackle
+- Bite
+- Charm
+- Tail Whip
+
+Houndour
+Level: 9
+Ability: Flash Fire
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Bite
+- Howl
+- Leer
+
+Growlithe @ Oran Berry
+Level: 10
+Ability: Intimidate
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Bite
+- Howl
+- Flame Wheel
+
+=== TRAINER_VALERIE_3 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Super Potion
+
+Mightyena
+Level: 22
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Bite
+- Howl
+- Swagger
+- Thunder Fang
+
+Granbull
+Level: 23
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Play Rough
+- Bite
+- Headbutt
+- Roar
+
+Houndoom
+Level: 23
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flamethrower
+- Bite
+- Smog
+- Roar
+
+Arcanine @ Sitrus Berry
+Level: 24
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flame Wheel
+- Bite
+- Extreme Speed
+- Bulldoze
+
+=== TRAINER_VALERIE_4 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion / Hyper Potion
+
+Mightyena @ Silk Scarf
+Level: 52
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Play Rough
+- Sucker Punch
+- Fire Fang
+
+Granbull @ Leftovers
+Level: 53
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Earthquake
+- Thunder Wave
+- Crunch
+
+Manectric @ Magnet
+Level: 53
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Thunder Wave
+
+Luxray @ Expert Belt
+Level: 54
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Superpower
+
+Houndoom @ Black Glasses
+Level: 54
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Will-O-Wisp
+
+Arcanine @ Sitrus Berry
+Level: 56
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+=== TRAINER_SAWYER_2 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion / Hyper Potion
+
+Granbull @ Leftovers
+Level: 47
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Earthquake
+- Thunder Wave
+- Roar
+
+Umbreon
+Level: 47
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Confuse Ray
+- Moonlight
+- Toxic
+
+Electivire @ Expert Belt
+Level: 48
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder Punch
+- Ice Punch
+- Cross Chop
+- Fire Punch
+
+Machamp @ Black Belt
+Level: 48
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Chop
+- Knock Off
+- Stone Edge
+- Bullet Punch
+
+Houndoom @ Life Orb
+Level: 49
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Arcanine @ Sitrus Berry
+Level: 50
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Close Combat
+- Morning Sun
+
+=== TRAINER_SAWYER_3 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Items: Hyper Potion / Hyper Potion
+
+Linoone @ Silk Scarf
+Level: 47
+Ability: Pickup
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Shadow Claw
+- Seed Bomb
+- Thunder Wave
+
+Mightyena @ Black Glasses
+Level: 47
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Play Rough
+- Sucker Punch
+- Fire Fang
+
+Manectric @ Magnet
+Level: 48
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Thunder Wave
+
+Granbull @ Leftovers
+Level: 48
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Earthquake
+- Heal Bell
+- Crunch
+
+Lucario @ Expert Belt
+Level: 49
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Extreme Speed
+
+Arcanine @ Sitrus Berry
+Level: 50
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Crunch
+

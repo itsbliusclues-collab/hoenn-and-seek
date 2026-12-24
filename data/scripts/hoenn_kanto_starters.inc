@@ -1505,6 +1505,7 @@ HoennSeek_EventScript_HomecomingWalkOff:
 @ ---- OFFICER JENNY's lines in VERMILION while the case is open ----
 @ (HoennSeek_EventScript_JennyVermilion sends her REMIND state here.)
 HoennSeek_EventScript_VermilionOfficer::
+	callnative HoennSeek_JennyHalt @ 2.3 P11d: she may be walking her beat
 	lock
 	faceplayer
 	call HoennSeek_EventScript_SquadNormalizeState
@@ -1515,24 +1516,19 @@ HoennSeek_EventScript_VermilionOfficer::
 	case HOENN_SQUAD_SICK, HoennSeek_EventScript_OfficerSick
 	case HOENN_SQUAD_MEDICINE, HoennSeek_EventScript_OfficerMedicine
 	msgbox HoennSeek_Text_OfficerAfter, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_OfficerPitfalls:
 	msgbox HoennSeek_Text_OfficerPitfalls, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_OfficerMet:
 	msgbox HoennSeek_Text_OfficerMet, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_OfficerSick:
 	msgbox HoennSeek_Text_OfficerSick, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_OfficerMedicine:
 	msgbox HoennSeek_Text_OfficerMedicine, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 
 HoennSeek_Movement_SquadHopRight:
 	jump_in_place_right

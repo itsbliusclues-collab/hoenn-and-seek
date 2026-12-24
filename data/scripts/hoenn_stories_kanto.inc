@@ -1485,28 +1485,25 @@ HoennSeek_Text_MaidenGastly:
 @ JENNY in VIRIDIAN once her cases are done (from HoennSeek_EventScript_JennyViridian).
 HoennSeek_EventScript_JennySafe::
 	goto_if_unset FLAG_BADGE16_GET, HoennSeek_EventScript_Jenny
+	callnative HoennSeek_JennyHalt @ 2.3 P11d: she may be walking her beat
 	lock
 	faceplayer
 	goto_if_set FLAG_HOENN_SAFE_OPEN, HoennSeek_EventScript_JennySafeAfter
 	goto_if_set FLAG_HOENN_SAFE_TOLD, HoennSeek_EventScript_JennySafeWaiting
 	msgbox HoennSeek_Text_JennySafe, MSGBOX_DEFAULT
 	setflag FLAG_HOENN_SAFE_TOLD
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_JennySafeWaiting:
 	msgbox HoennSeek_Text_JennySafeWaiting, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_JennySafeAfter:
 	goto_if_ge VAR_HOENN_STORY_LAB, HOENN_LAB_DONE, HoennSeek_EventScript_JennySafeLabDone
 	msgbox HoennSeek_Text_JennySafeAfter, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 HoennSeek_EventScript_JennySafeLabDone:
 	call HoennSeek_EventScript_JennyGreenFile
 	msgbox HoennSeek_Text_JennySafeLabDone, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 
 @ The GYM's statues (called first from ViridianCity_Gym_EventScript_GymStatue).
 HoennSeek_EventScript_SafeStatue::

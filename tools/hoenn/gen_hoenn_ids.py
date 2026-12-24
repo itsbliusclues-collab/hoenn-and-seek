@@ -181,6 +181,12 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # 2.3 P11d: OFFICER JENNY on her night patrol (src/hoenn_jenny_patrol.c; top-90 ladder, like SILVER)
+    "TRAINER_VALERIE_2",            # JOHTO, fewer than 3 badges
+    "TRAINER_VALERIE_3",            # JOHTO, fewer than 8
+    "TRAINER_VALERIE_4",            # JOHTO, all 8
+    "TRAINER_SAWYER_2",             # KANTO
+    "TRAINER_SAWYER_3",             # HOENN
 ]
 
 def rd(p):

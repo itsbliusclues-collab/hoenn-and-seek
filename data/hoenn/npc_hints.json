@@ -404,6 +404,21 @@
     "STORY_ROWAN_JOHTO": {"kind": "story", "if": [{"flag": "FLAG_SYS_GAME_CLEAR"}, {"not_flag": "FLAG_HOENN_ROWAN_DONE_JOHTO"}], "text": ["A stern old professor from SINNOH is visiting PROF. ELM's lab.", "He brought two assistants, and he looks at every trainer like he's grading them!"]},
     "STORY_ROWAN_KANTO": {"kind": "story", "if": [{"flag": "FLAG_HOENN_ROWAN_DONE_JOHTO"}, {"flag": "FLAG_IS_KANTO_CHAMPION"}, {"not_flag": "FLAG_HOENN_ROWAN_DONE_KANTO"}], "text": ["PROF. OAK has a guest from SINNOH, PROF. ROWAN.", "They're old friends, but they argue about evolution all day."]},
     "STORY_ROWAN_HOENN": {"kind": "story", "if": [{"flag": "FLAG_HOENN_ROWAN_DONE_KANTO"}, {"flag": "FLAG_HOENN_STAMP_WALLACE"}, {"not_flag": "FLAG_HOENN_ROWAN_GIFT_GIVEN"}], "text": ["A professor from SINNOH is in PROF. BIRCH's lab with two kids.", "The girl keeps saying 'No need to worry!' I wasn't worried!"]},
+    "STORY_JENNY_PATROL_J": {
+      "kind": "story",
+      "if": [{"var": "VAR_HOENN_JENNY_JOHTO", "min": 1}, {"not_flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_JOHTO"}],
+      "text": ["I don't sleep much, so I look out of the window. OFFICER JENNY walks by every night.", "Someone stopped her for a battle once. She said it keeps her team sharp."]
+    },
+    "STORY_JENNY_PATROL_K": {
+      "kind": "story",
+      "if": [{"var": "VAR_HOENN_JENNY_KANTO", "min": 1}, {"not_flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_KANTO"}],
+      "text": ["We dock at night. The first person I see is always OFFICER JENNY, out on her beat.", "I asked her for a battle. Never again. Her ARCANINE is fast!"]
+    },
+    "STORY_JENNY_PATROL_H": {
+      "kind": "story",
+      "if": [{"var": "VAR_HOENN_JENNY_HOENN", "min": 1}, {"not_flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_HOENN"}],
+      "text": ["OFFICER JENNY walks round the houses at night, humming. I can hear her from my bed.", "She told me she battles anyone who's still up. It keeps her awake!"]
+    },
     "STORY_LOOKER_JOHTO": {"kind": "story", "if": [{"var": "VAR_HOENN_JENNY_JOHTO", "min": 20}, {"var": "VAR_HOENN_LOOKER", "below": 1}], "text": ["There's an old hiker by the GYM who keeps writing in a notebook.", "He asked me if I'd seen a scientist with a white mustache. Odd hiker."]},
     "STORY_LOOKER_KANTO": {"kind": "story", "if": [{"var": "VAR_HOENN_LOOKER", "min": 1}, {"var": "VAR_HOENN_JENNY_KANTO", "min": 20}, {"var": "VAR_HOENN_LOOKER", "below": 2}], "text": ["A sailor's been standing next to OFFICER JENNY all day.", "He's never been near a boat, I bet. He holds his net upside down!"]},
     "STORY_LOOKER_HOENN": {"kind": "story", "if": [{"var": "VAR_HOENN_LOOKER", "min": 2}, {"var": "VAR_HOENN_JENNY_HOENN", "min": 20}, {"var": "VAR_HOENN_LOOKER", "below": 3}], "text": ["There's a new fisherman on the rafts. He fishes without bait.", "He keeps asking which way the MAGMA HIDEOUT is. That's not a fishing spot!"]},
@@ -878,7 +893,7 @@
   "field_notes": {"map": "LittlerootTown_ProfessorBirchsLab", "script": "LittlerootTown_ProfessorBirchsLab_EventScript_Aide"},
 
   "npcs": [
-    {"map": "CherrygroveCity_PokemonCenter_hns", "script": "CherryGrove_Pokecenter_EventScript_Gentleman", "lines": ["TIP_CLOCK", "TIP_TIMES", "STORY_ANAMARIA", "STORY_ERRAND_HOTSHOT", "ERRAND2_CHERRYGROVE_FISHING", "ERRAND2_CHERRYGROVE_FISHING_AFTER"]},
+    {"map": "CherrygroveCity_PokemonCenter_hns", "script": "CherryGrove_Pokecenter_EventScript_Gentleman", "lines": ["TIP_CLOCK", "TIP_TIMES", "STORY_ANAMARIA", "STORY_ERRAND_HOTSHOT", "ERRAND2_CHERRYGROVE_FISHING", "ERRAND2_CHERRYGROVE_FISHING_AFTER", "STORY_JENNY_PATROL_J"]},
     {"map": "VioletCity_PokemonCenter_hns",      "script": "VioletCity_PokemonCenter_EventScript_Man",             "lines": ["TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES", "RUMOR_UNOWN_CIPHER", "STORY_ERRAND_UNOWN_SHAPES", "STORY_TRADE_HOOTHOOT"]},
     {"map": "AzaleaTown_PokemonCenter_hns",      "script": "AzaleaPokeCenter_EventScript_Gentleman",       "lines": ["TIP_JK_BASES", "RUMOR_SAGE", "RUMOR_LAPRAS", "ERRAND2_BREEDER_HATCHED", "ERRAND2_BREEDER_HATCHED_AFTER", "STORY_VISITOR_AARON"]},
     {"map": "GoldenrodCity_PokemonCenter_hns",   "script": "GoldenrodCity_PokemonCenter_EventScript_Granny",       "lines": ["TIP_NAMERATER_JK", "RUMOR_SCIZOR", "RUMOR_FOREST_OFFERINGS", "STORY_FESTIVAL_MARKET", "STORY_VS_SEEKER_RUMOR", "STORY_ERRAND_COACH", "STORY_ERRAND_HATCHED", "ERRAND2_GOLDENROD_MILTANK", "ERRAND2_GOLDENROD_MILTANK_AFTER"]},
@@ -889,11 +904,11 @@
     {"map": "BlackthornCity_PokemonCenter_hns",  "script": "BlackthornCity_PokemonCenter_EventScript_Gent",        "lines": ["TIP_JK_BASES", "TIP_REMINDER_JK", "STORY_ERRAND_DRAGON_HATCHED", "STORY_LOOKER_JOHTO"]},
     {"map": "PewterCity_PokemonCenter_hns",      "script": "PewterCity_PokemonCenter_EventScript_Teacher",         "lines": ["TIP_JK_BASES", "TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES", "STORY_DAN", "STORY_FOSSIL_DIG", "ERRAND2_BADGE_FAN_8", "ERRAND2_BADGE_FAN_8_AFTER", "STORY_VISITOR_ROARK"]},
     {"map": "CeruleanCity_PokemonCenter_hns",    "script": "CeruleanCity_PokemonCenter_EventScript_Guy",           "lines": ["TIP_TIMES", "STORY_CERULEAN_CHARMANDER", "TIP_WEATHER", "STORY_GREEN_NOTES", "ERRAND2_BIKE_PIKACHU", "ERRAND2_BIKE_PIKACHU_AFTER", "ERRAND2_SWIM_BALLET", "ERRAND2_SWIM_BALLET_AFTER"]},
-    {"map": "VermilionCity_PokemonCenter_hns",   "script": "VermilionPokeCenter_EventScript_Sailor",       "lines": ["STORY_FERRY", "TIP_CLOCK", "TIP_TIMES", "STORY_RYAN_J", "STORY_TRADE_MAGIKARP", "ERRAND2_VERMILION_PIKACHU", "ERRAND2_VERMILION_PIKACHU_AFTER", "ERRAND2_BUG_CLUB_JOIN", "ERRAND2_BUG_CLUB_JOIN_AFTER"]},
+    {"map": "VermilionCity_PokemonCenter_hns",   "script": "VermilionPokeCenter_EventScript_Sailor",       "lines": ["STORY_FERRY", "TIP_CLOCK", "TIP_TIMES", "STORY_RYAN_J", "STORY_TRADE_MAGIKARP", "ERRAND2_VERMILION_PIKACHU", "ERRAND2_VERMILION_PIKACHU_AFTER", "ERRAND2_BUG_CLUB_JOIN", "ERRAND2_BUG_CLUB_JOIN_AFTER", "STORY_JENNY_PATROL_K"]},
     {"map": "LavenderTown_PokemonCenter_hns",    "script": "LavenderTown_PokemonCenter_EventScript_Gent",          "lines": ["RUMOR_GENGAR", "TIP_REMINDER_JK", "ERRAND2_MUSIC_BOX", "ERRAND2_MUSIC_BOX_AFTER"]},
     {"map": "SaffronCity_PokemonCenter_hns",     "script": "SaffronCity_PokemonCenter_EventScript_Teacher",        "lines": ["STORY_SQUIRTLE_SQUAD", "TIP_NAMERATER_JK", "STORY_BUG_CLUB", "STORY_ERRAND_TEA_GUARD", "ERRAND2_DOLLS_25", "ERRAND2_DOLLS_25_AFTER", "STORY_VISITOR_LUCIAN"]},
     {"map": "CeladonCity_PokemonCenter_hns",     "script": "CeladonCity_PokemonCenter_EventScript_Pharmacist",     "lines": ["STORY_FERRY", "STORY_BARRY_KANTO", "TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES", "STORY_VS_SEEKER_SIGNAL", "STORY_VS_SEEKER_FAME", "STORY_PERFUMER", "STORY_STOCK_CLERK", "ERRAND2_EATATHON", "ERRAND2_EATATHON_AFTER", "ERRAND2_REPORTER_120", "ERRAND2_REPORTER_120_AFTER", "ERRAND2_ROUTE16_FLY", "ERRAND2_ROUTE16_FLY_AFTER", "STORY_VISITOR_GARDENIA"]},
-    {"map": "OldaleTown_PokemonCenter_1F",       "script": "OldaleTown_PokemonCenter_1F_EventScript_Gentleman",    "lines": ["TIP_TIMES", "RUMOR_MASQUERAIN", "RUMOR_METAGROSS", "ERRAND2_OLDALE_ZIGZAGOON", "ERRAND2_OLDALE_ZIGZAGOON_AFTER"]},
+    {"map": "OldaleTown_PokemonCenter_1F",       "script": "OldaleTown_PokemonCenter_1F_EventScript_Gentleman",    "lines": ["TIP_TIMES", "RUMOR_MASQUERAIN", "RUMOR_METAGROSS", "ERRAND2_OLDALE_ZIGZAGOON", "ERRAND2_OLDALE_ZIGZAGOON_AFTER", "STORY_JENNY_PATROL_H"]},
     {"map": "SlateportCity_PokemonCenter_1F",    "script": "SlateportCity_PokemonCenter_1F_EventScript_Woman",     "lines": ["STORY_NORMAN", "TIP_NAMERATER_H", "RUMOR_CHIMECHO", "STORY_RYAN_H", "STORY_FESTIVAL_FISH", "STORY_NAME_MIXUP", "STORY_VS_SEEKER_FAME", "ERRAND2_DEWFORD_GUARDIANS", "ERRAND2_DEWFORD_GUARDIANS_AFTER"]},
     {"map": "MauvilleCity_PokemonCenter_1F",     "script": "MauvilleCity_PokemonCenter_1F_EventScript_Woman1",     "lines": ["STORY_WATTSON", "RUMOR_CASTFORM", "RUMOR_BAGON", "STORY_BARD_SONG", "STORY_CASTFORM_TEST", "ERRAND2_VERDANTURF_KIRLIA", "ERRAND2_VERDANTURF_KIRLIA_AFTER"]},
     {"map": "FallarborTown_PokemonCenter_1F",    "script": "FallarborTown_PokemonCenter_1F_EventScript_Girl",      "lines": ["STORY_METEORITE", "RUMOR_MUNCHLAX", "RUMOR_SPINDA", "RUMOR_FEUD", "TIP_REMINDER_H", "TIP_SITES"]},

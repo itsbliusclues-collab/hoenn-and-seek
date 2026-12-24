@@ -478,121 +478,121 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalRegiDoorsRumor, sPlaces_REGI_DOORS, 1, 21, FLAG_HOENN_HEARD_REGI_DOORS, NULL, 0, FALSE }, // REGI_DOORS
     { HoennSeek_Text_JournalWhitneyWeekendsRumor, sPlaces_WHITNEY_WEEKENDS, 1, 33, FLAG_HOENN_HEARD_WHITNEY_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_GOLDENROD_CITY_GYM, 0}}, 1, TRUE }, // WHITNEY_WEEKENDS
     { HoennSeek_Text_JournalMortyWeekendsRumor, sPlaces_MORTY_WEEKENDS, 1, 34, FLAG_HOENN_HEARD_MORTY_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_ECRUTEAK_CITY_GYM, 0}}, 1, TRUE }, // MORTY_WEEKENDS
-    { HoennSeek_Text_JournalBulbasaurGardenRumor, sPlaces_BULBASAUR_GARDEN, 1, 48, FLAG_HOENN_HEARD_BULBASAUR_GARDEN, NULL, 0, FALSE }, // BULBASAUR_GARDEN
-    { HoennSeek_Text_JournalCharmanderRainRumor, sPlaces_CHARMANDER_RAIN, 1, 49, FLAG_HOENN_HEARD_CHARMANDER_RAIN, NULL, 0, FALSE }, // CHARMANDER_RAIN
-    { HoennSeek_Text_JournalSquirtleSquadRumor, sPlaces_SQUIRTLE_SQUAD, 1, 50, FLAG_HOENN_HEARD_SQUIRTLE_SQUAD, NULL, 0, FALSE }, // SQUIRTLE_SQUAD
-    { HoennSeek_Text_JournalGengarShadowRumor, sPlaces_GENGAR_SHADOW, 1, 51, FLAG_HOENN_HEARD_GENGAR_SHADOW, NULL, 0, FALSE }, // GENGAR_SHADOW
-    { HoennSeek_Text_JournalZapdosStormRumor, sPlaces_ZAPDOS_STORM, 2, 52, FLAG_HOENN_HEARD_ZAPDOS_STORM, NULL, 0, FALSE }, // ZAPDOS_STORM
-    { HoennSeek_Text_JournalOnixBoreRumor, sPlaces_ONIX_BORE, 1, 55, FLAG_HOENN_HEARD_ONIX_BORE, NULL, 0, FALSE }, // ONIX_BORE
-    { HoennSeek_Text_JournalTangelaVinesRumor, sPlaces_TANGELA_VINES, 1, 56, FLAG_HOENN_HEARD_TANGELA_VINES, NULL, 0, FALSE }, // TANGELA_VINES
-    { HoennSeek_Text_JournalFossilDigRumor, sPlaces_FOSSIL_DIG, 2, 57, FLAG_HOENN_HEARD_FOSSIL_DIG, NULL, 0, FALSE }, // FOSSIL_DIG
-    { HoennSeek_Text_JournalKangaBabyRumor, sPlaces_KANGA_BABY, 1, 58, FLAG_HOENN_HEARD_KANGA_BABY, NULL, 0, FALSE }, // KANGA_BABY
-    { HoennSeek_Text_JournalTaurosStampedeRumor, sPlaces_TAUROS_STAMPEDE, 1, 59, FLAG_HOENN_HEARD_TAUROS_STAMPEDE, NULL, 0, FALSE }, // TAUROS_STAMPEDE
-    { HoennSeek_Text_JournalSeafoamTitansRumor, sPlaces_SEAFOAM_TITANS, 1, 60, FLAG_HOENN_HEARD_SEAFOAM_TITANS, NULL, 0, FALSE }, // SEAFOAM_TITANS
-    { HoennSeek_Text_JournalEnigmaLatiRumor, sPlaces_ENIGMA_LATI, 2, 61, FLAG_HOENN_HEARD_ENIGMA_LATI, NULL, 0, FALSE }, // ENIGMA_LATI
-    { HoennSeek_Text_JournalMansionJournalRumor, sPlaces_MANSION_JOURNAL, 1, 62, FLAG_HOENN_HEARD_MANSION_JOURNAL, NULL, 0, FALSE }, // MANSION_JOURNAL
-    { HoennSeek_Text_JournalMewBlurRumor, sPlaces_MEW_BLUR, 3, 63, FLAG_HOENN_HEARD_MEW_BLUR, NULL, 0, FALSE }, // MEW_BLUR
-    { HoennSeek_Text_JournalCelebiMemoryRumor, sPlaces_CELEBI_MEMORY, 1, 64, FLAG_HOENN_HEARD_CELEBI_MEMORY, NULL, 0, FALSE }, // CELEBI_MEMORY
-    { HoennSeek_Text_JournalJirachiWishesRumor, sPlaces_JIRACHI_WISHES, 1, 65, FLAG_HOENN_HEARD_JIRACHI_WISHES, NULL, 0, FALSE }, // JIRACHI_WISHES
-    { HoennSeek_Text_JournalBrockWeekendsRumor, sPlaces_BROCK_WEEKENDS, 1, 66, FLAG_HOENN_HEARD_BROCK_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_PEWTER_GYM, 0}}, 1, TRUE }, // BROCK_WEEKENDS
-    { HoennSeek_Text_JournalMistyWeekendsRumor, sPlaces_MISTY_WEEKENDS, 1, 67, FLAG_HOENN_HEARD_MISTY_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_CERULEAN_GYM, 0}}, 1, TRUE }, // MISTY_WEEKENDS
-    { HoennSeek_Text_JournalBlueWeekendsRumor, sPlaces_BLUE_WEEKENDS, 2, 68, FLAG_HOENN_HEARD_BLUE_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_VIRIDIAN_GYM, 0}}, 1, TRUE }, // BLUE_WEEKENDS
-    { HoennSeek_Text_JournalSabrinaWeekendsRumor, sPlaces_SABRINA_WEEKENDS, 1, 69, FLAG_HOENN_HEARD_SABRINA_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_SAFFRON_GYM, 0}}, 1, TRUE }, // SABRINA_WEEKENDS
-    { HoennSeek_Text_JournalCopycatDittoRumor, sPlaces_COPYCAT_DITTO, 1, 80, FLAG_HOENN_HEARD_COPYCAT_DITTO, NULL, 0, TRUE }, // COPYCAT_DITTO
-    { HoennSeek_Text_JournalHypnoNaptimeRumor, sPlaces_HYPNO_NAPTIME, 1, 81, FLAG_HOENN_HEARD_HYPNO_NAPTIME, NULL, 0, TRUE }, // HYPNO_NAPTIME
-    { HoennSeek_Text_JournalTwoSchoolsRumor, sPlaces_TWO_SCHOOLS, 1, 82, FLAG_HOENN_HEARD_TWO_SCHOOLS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_SAFFRON_GYM, 0}}, 1, TRUE }, // TWO_SCHOOLS
-    { HoennSeek_Text_JournalFujiFamiliesRumor, sPlaces_FUJI_FAMILIES, 2, 83, FLAG_HOENN_HEARD_FUJI_FAMILIES, NULL, 0, TRUE }, // FUJI_FAMILIES
-    { HoennSeek_Text_JournalWaitingMaidenRumor, sPlaces_WAITING_MAIDEN, 1, 85, FLAG_HOENN_HEARD_WAITING_MAIDEN, NULL, 0, TRUE }, // WAITING_MAIDEN
-    { HoennSeek_Text_JournalLostInCaveRumor, sPlaces_LOST_IN_CAVE, 3, 87, FLAG_HOENN_HEARD_LOST_IN_CAVE, NULL, 0, TRUE }, // LOST_IN_CAVE
-    { HoennSeek_Text_JournalClefairyShipRumor, sPlaces_CLEFAIRY_SHIP, 1, 90, FLAG_HOENN_HEARD_CLEFAIRY_SHIP, NULL, 0, TRUE }, // CLEFAIRY_SHIP
-    { HoennSeek_Text_JournalOldChallengerRumor, sPlaces_OLD_CHALLENGER, 2, 91, FLAG_HOENN_HEARD_OLD_CHALLENGER, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_BADGE16_GET, 0}}, 1, TRUE }, // OLD_CHALLENGER
-    { HoennSeek_Text_JournalNuggetReunionRumor, sPlaces_NUGGET_REUNION, 1, 92, FLAG_HOENN_HEARD_NUGGET_REUNION, NULL, 0, TRUE }, // NUGGET_REUNION
-    { HoennSeek_Text_JournalSeaVoiceRumor, sPlaces_SEA_VOICE, 1, 97, FLAG_HOENN_HEARD_SEA_VOICE, NULL, 0, TRUE }, // SEA_VOICE
-    { HoennSeek_Text_JournalRoute3RockslideRumor, sPlaces_ROUTE3_ROCKSLIDE, 2, 98, FLAG_HOENN_HEARD_ROUTE3_ROCKSLIDE, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_PEWTER_GYM, 0}}, 1, TRUE }, // ROUTE3_ROCKSLIDE
-    { HoennSeek_Text_JournalJynxHomeRumor, sPlaces_JYNX_HOME, 1, 99, FLAG_HOENN_HEARD_JYNX_HOME, NULL, 0, TRUE }, // JYNX_HOME
-    { HoennSeek_Text_JournalHiddenStudentsRumor, sPlaces_HIDDEN_STUDENTS, 1, 100, FLAG_HOENN_HEARD_HIDDEN_STUDENTS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_FUCHSIA_GYM, 0}}, 1, TRUE }, // HIDDEN_STUDENTS
-    { HoennSeek_Text_JournalCyclingGangRumor, sPlaces_CYCLING_GANG, 1, 101, FLAG_HOENN_HEARD_CYCLING_GANG, NULL, 0, TRUE }, // CYCLING_GANG
-    { HoennSeek_Text_JournalBlaineQuizRumor, sPlaces_BLAINE_QUIZ, 1, 103, FLAG_HOENN_HEARD_BLAINE_QUIZ, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_CINNABAR_ISLAND_GYM, 0}}, 1, TRUE }, // BLAINE_QUIZ
-    { HoennSeek_Text_JournalErikaGardenRumor, sPlaces_ERIKA_GARDEN, 1, 107, FLAG_HOENN_HEARD_ERIKA_GARDEN, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_JENNY_KANTO, 12}}, 1, TRUE }, // ERIKA_GARDEN
-    { HoennSeek_Text_JournalMudkipPondRumor, sPlaces_MUDKIP_POND, 1, 114, FLAG_HOENN_HEARD_MUDKIP_POND, NULL, 0, FALSE }, // MUDKIP_POND
-    { HoennSeek_Text_JournalRaltsGuardRumor, sPlaces_RALTS_GUARD, 1, 115, FLAG_HOENN_HEARD_RALTS_GUARD, NULL, 0, FALSE }, // RALTS_GUARD
-    { HoennSeek_Text_JournalMunchlaxNapRumor, sPlaces_MUNCHLAX_NAP, 1, 116, FLAG_HOENN_HEARD_MUNCHLAX_NAP, NULL, 0, FALSE }, // MUNCHLAX_NAP
-    { HoennSeek_Text_JournalSpindaDanceRumor, sPlaces_SPINDA_DANCE, 1, 117, FLAG_HOENN_HEARD_SPINDA_DANCE, NULL, 0, FALSE }, // SPINDA_DANCE
-    { HoennSeek_Text_JournalSlakingNoonRumor, sPlaces_SLAKING_NOON, 1, 118, FLAG_HOENN_HEARD_SLAKING_NOON, NULL, 0, FALSE }, // SLAKING_NOON
-    { HoennSeek_Text_JournalTropiusOrchardRumor, sPlaces_TROPIUS_ORCHARD, 1, 119, FLAG_HOENN_HEARD_TROPIUS_ORCHARD, NULL, 0, FALSE }, // TROPIUS_ORCHARD
-    { HoennSeek_Text_JournalFeebasPondRumor, sPlaces_FEEBAS_POND, 1, 120, FLAG_HOENN_HEARD_FEEBAS_POND, NULL, 0, FALSE }, // FEEBAS_POND
-    { HoennSeek_Text_JournalZangooseFeudRumor, sPlaces_ZANGOOSE_FEUD, 1, 121, FLAG_HOENN_HEARD_ZANGOOSE_FEUD, NULL, 0, FALSE }, // ZANGOOSE_FEUD
-    { HoennSeek_Text_JournalAbsolRidgeRumor, sPlaces_ABSOL_RIDGE, 1, 122, FLAG_HOENN_HEARD_ABSOL_RIDGE, NULL, 0, FALSE }, // ABSOL_RIDGE
-    { HoennSeek_Text_JournalWailordStraitRumor, sPlaces_WAILORD_STRAIT, 1, 123, FLAG_HOENN_HEARD_WAILORD_STRAIT, NULL, 0, FALSE }, // WAILORD_STRAIT
-    { HoennSeek_Text_JournalChimechoChimesRumor, sPlaces_CHIMECHO_CHIMES, 1, 124, FLAG_HOENN_HEARD_CHIMECHO_CHIMES, NULL, 0, FALSE }, // CHIMECHO_CHIMES
-    { HoennSeek_Text_JournalAltariaChorusRumor, sPlaces_ALTARIA_CHORUS, 1, 125, FLAG_HOENN_HEARD_ALTARIA_CHORUS, NULL, 0, FALSE }, // ALTARIA_CHORUS
-    { HoennSeek_Text_JournalBagonLeapRumor, sPlaces_BAGON_LEAP, 1, 126, FLAG_HOENN_HEARD_BAGON_LEAP, NULL, 0, FALSE }, // BAGON_LEAP
-    { HoennSeek_Text_JournalMetagrossFusionRumor, sPlaces_METAGROSS_FUSION, 1, 127, FLAG_HOENN_HEARD_METAGROSS_FUSION, NULL, 0, FALSE }, // METAGROSS_FUSION
-    { HoennSeek_Text_JournalDesertSongRumor, sPlaces_DESERT_SONG, 1, 128, FLAG_HOENN_HEARD_DESERT_SONG, NULL, 0, FALSE }, // DESERT_SONG
-    { HoennSeek_Text_JournalMirageFlygonRumor, sPlaces_MIRAGE_FLYGON, 1, 129, FLAG_HOENN_HEARD_MIRAGE_FLYGON, NULL, 0, FALSE }, // MIRAGE_FLYGON
-    { HoennSeek_Text_JournalNightDiveRumor, sPlaces_NIGHT_DIVE, 1, 130, FLAG_HOENN_HEARD_NIGHT_DIVE, NULL, 0, FALSE }, // NIGHT_DIVE
-    { HoennSeek_Text_JournalTrenchGuardiansRumor, sPlaces_TRENCH_GUARDIANS, 1, 131, FLAG_HOENN_HEARD_TRENCH_GUARDIANS, NULL, 0, FALSE }, // TRENCH_GUARDIANS
-    { HoennSeek_Text_JournalIceChamberRumor, sPlaces_ICE_CHAMBER, 1, 132, FLAG_HOENN_HEARD_ICE_CHAMBER, NULL, 0, FALSE }, // ICE_CHAMBER
-    { HoennSeek_Text_JournalIceFroslassRumor, sPlaces_ICE_FROSLASS, 1, 133, FLAG_HOENN_HEARD_ICE_FROSLASS, NULL, 0, FALSE }, // ICE_FROSLASS
-    { HoennSeek_Text_JournalMoltresFlyoverRumor, sPlaces_MOLTRES_FLYOVER, 1, 136, FLAG_HOENN_HEARD_MOLTRES_FLYOVER, NULL, 0, FALSE }, // MOLTRES_FLYOVER
-    { HoennSeek_Text_JournalDeoxysSignalRumor, sPlaces_DEOXYS_SIGNAL, 1, 137, FLAG_HOENN_HEARD_DEOXYS_SIGNAL, NULL, 0, FALSE }, // DEOXYS_SIGNAL
-    { HoennSeek_Text_JournalJuanWeekendsRumor, sPlaces_JUAN_WEEKENDS, 1, 161, FLAG_HOENN_HEARD_JUAN_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_STAMP_GYM_8, 0}}, 1, TRUE }, // JUAN_WEEKENDS
-    { HoennSeek_Text_JournalBirchPagesRumor, sPlaces_BIRCH_PAGES, 3, 162, FLAG_HOENN_HEARD_BIRCH_PAGES, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_RECEIVED_MUDKIP, 0}}, 1, TRUE }, // BIRCH_PAGES
-    { HoennSeek_Text_JournalTwinsRaceRumor, sPlaces_TWINS_RACE, 1, 163, FLAG_HOENN_HEARD_TWINS_RACE, NULL, 0, FALSE }, // TWINS_RACE
-    { HoennSeek_Text_JournalMaysRecipeRumor, sPlaces_MAYS_RECIPE, 1, 164, FLAG_HOENN_HEARD_MAYS_RECIPE, NULL, 0, TRUE }, // MAYS_RECIPE
-    { HoennSeek_Text_JournalLostResearcherRumor, sPlaces_LOST_RESEARCHER, 1, 165, FLAG_HOENN_HEARD_LOST_RESEARCHER, NULL, 0, FALSE }, // LOST_RESEARCHER
-    { HoennSeek_Text_JournalShroomishRingRumor, sPlaces_SHROOMISH_RING, 2, 166, FLAG_HOENN_HEARD_SHROOMISH_RING, NULL, 0, FALSE }, // SHROOMISH_RING
-    { HoennSeek_Text_JournalBreederRandallRumor, sPlaces_BREEDER_RANDALL, 1, 167, FLAG_HOENN_HEARD_BREEDER_RANDALL, NULL, 0, FALSE }, // BREEDER_RANDALL
-    { HoennSeek_Text_JournalDevonCourierRumor, sPlaces_DEVON_COURIER, 1, 168, FLAG_HOENN_HEARD_DEVON_COURIER, NULL, 0, FALSE }, // DEVON_COURIER
-    { HoennSeek_Text_JournalRoxanneClassRumor, sPlaces_ROXANNE_CLASS, 1, 169, FLAG_HOENN_HEARD_ROXANNE_CLASS, NULL, 0, FALSE }, // ROXANNE_CLASS
-    { HoennSeek_Text_JournalWandaRingRumor, sPlaces_WANDA_RING, 1, 170, FLAG_HOENN_HEARD_WANDA_RING, NULL, 0, FALSE }, // WANDA_RING
-    { HoennSeek_Text_JournalCaveTourRumor, sPlaces_CAVE_TOUR, 2, 171, FLAG_HOENN_HEARD_CAVE_TOUR, NULL, 0, FALSE }, // CAVE_TOUR
-    { HoennSeek_Text_JournalSurfSchoolRumor, sPlaces_SURF_SCHOOL, 1, 172, FLAG_HOENN_HEARD_SURF_SCHOOL, NULL, 0, FALSE }, // SURF_SCHOOL
-    { HoennSeek_Text_JournalSeashoreDrinkRumor, sPlaces_SEASHORE_DRINK, 1, 173, FLAG_HOENN_HEARD_SEASHORE_DRINK, NULL, 0, FALSE }, // SEASHORE_DRINK
-    { HoennSeek_Text_JournalTrendyPhraseRumor, sPlaces_TRENDY_PHRASE, 1, 174, FLAG_HOENN_HEARD_TRENDY_PHRASE, NULL, 0, FALSE }, // TRENDY_PHRASE
-    { HoennSeek_Text_JournalNameMixupRumor, sPlaces_NAME_MIXUP, 1, 175, FLAG_HOENN_HEARD_NAME_MIXUP, NULL, 0, FALSE }, // NAME_MIXUP
-    { HoennSeek_Text_JournalMarketSkittyRumor, sPlaces_MARKET_SKITTY, 1, 176, FLAG_HOENN_HEARD_MARKET_SKITTY, NULL, 0, FALSE }, // MARKET_SKITTY
-    { HoennSeek_Text_JournalLightsOutRumor, sPlaces_LIGHTS_OUT, 2, 177, FLAG_HOENN_HEARD_LIGHTS_OUT, NULL, 0, FALSE }, // LIGHTS_OUT
-    { HoennSeek_Text_JournalNewMauvilleWiringRumor, sPlaces_NEW_MAUVILLE_WIRING, 1, 178, FLAG_HOENN_HEARD_NEW_MAUVILLE_WIRING, NULL, 0, FALSE }, // NEW_MAUVILLE_WIRING
-    { HoennSeek_Text_JournalRydelRecordRumor, sPlaces_RYDEL_RECORD, 1, 179, FLAG_HOENN_HEARD_RYDEL_RECORD, NULL, 0, FALSE }, // RYDEL_RECORD
-    { HoennSeek_Text_JournalBardSongRumor, sPlaces_BARD_SONG, 1, 180, FLAG_HOENN_HEARD_BARD_SONG, NULL, 0, FALSE }, // BARD_SONG
-    { HoennSeek_Text_JournalVolbeatShowRumor, sPlaces_VOLBEAT_SHOW, 1, 181, FLAG_HOENN_HEARD_VOLBEAT_SHOW, NULL, 0, FALSE }, // VOLBEAT_SHOW
-    { HoennSeek_Text_JournalWinstrateLetterRumor, sPlaces_WINSTRATE_LETTER, 1, 182, FLAG_HOENN_HEARD_WINSTRATE_LETTER, NULL, 0, FALSE }, // WINSTRATE_LETTER
-    { HoennSeek_Text_JournalCableCarRumor, sPlaces_CABLE_CAR, 2, 183, FLAG_HOENN_HEARD_CABLE_CAR, NULL, 0, FALSE }, // CABLE_CAR
-    { HoennSeek_Text_JournalNumelCaravanRumor, sPlaces_NUMEL_CARAVAN, 1, 184, FLAG_HOENN_HEARD_NUMEL_CARAVAN, NULL, 0, FALSE }, // NUMEL_CARAVAN
-    { HoennSeek_Text_JournalGlassOrdersRumor, sPlaces_GLASS_ORDERS, 1, 185, FLAG_HOENN_HEARD_GLASS_ORDERS, NULL, 0, FALSE }, // GLASS_ORDERS
-    { HoennSeek_Text_JournalMeteorThiefRumor, sPlaces_METEOR_THIEF, 1, 186, FLAG_HOENN_HEARD_METEOR_THIEF, NULL, 0, FALSE }, // METEOR_THIEF
-    { HoennSeek_Text_JournalRoxanneTripRumor, sPlaces_ROXANNE_TRIP, 2, 187, FLAG_HOENN_HEARD_ROXANNE_TRIP, NULL, 0, FALSE }, // ROXANNE_TRIP
-    { HoennSeek_Text_JournalFlanneryGrandpaRumor, sPlaces_FLANNERY_GRANDPA, 1, 188, FLAG_HOENN_HEARD_FLANNERY_GRANDPA, NULL, 0, FALSE }, // FLANNERY_GRANDPA
-    { HoennSeek_Text_JournalSecondEggRumor, sPlaces_SECOND_EGG, 1, 189, FLAG_HOENN_HEARD_SECOND_EGG, NULL, 0, FALSE }, // SECOND_EGG
-    { HoennSeek_Text_JournalSpoinkPearlRumor, sPlaces_SPOINK_PEARL, 2, 190, FLAG_HOENN_HEARD_SPOINK_PEARL, NULL, 0, FALSE }, // SPOINK_PEARL
-    { HoennSeek_Text_JournalLavaCookiesRumor, sPlaces_LAVA_COOKIES, 1, 191, FLAG_HOENN_HEARD_LAVA_COOKIES, NULL, 0, FALSE }, // LAVA_COOKIES
-    { HoennSeek_Text_JournalKecleonShopRumor, sPlaces_KECLEON_SHOP, 1, 192, FLAG_HOENN_HEARD_KECLEON_SHOP, NULL, 0, FALSE }, // KECLEON_SHOP
-    { HoennSeek_Text_JournalWinonaSwabluRumor, sPlaces_WINONA_SWABLU, 1, 193, FLAG_HOENN_HEARD_WINONA_SWABLU, NULL, 0, FALSE }, // WINONA_SWABLU
-    { HoennSeek_Text_JournalBogReadingsRumor, sPlaces_BOG_READINGS, 3, 194, FLAG_HOENN_HEARD_BOG_READINGS, NULL, 0, FALSE }, // BOG_READINGS
-    { HoennSeek_Text_JournalCastformTestRumor, sPlaces_CASTFORM_TEST, 1, 195, FLAG_HOENN_HEARD_CASTFORM_TEST, NULL, 0, FALSE }, // CASTFORM_TEST
-    { HoennSeek_Text_JournalPelipperPostRumor, sPlaces_PELIPPER_POST, 2, 196, FLAG_HOENN_HEARD_PELIPPER_POST, NULL, 0, FALSE }, // PELIPPER_POST
-    { HoennSeek_Text_JournalPainterDragonsRumor, sPlaces_PAINTER_DRAGONS, 1, 197, FLAG_HOENN_HEARD_PAINTER_DRAGONS, NULL, 0, FALSE }, // PAINTER_DRAGONS
-    { HoennSeek_Text_JournalLotteryForgeryRumor, sPlaces_LOTTERY_FORGERY, 1, 199, FLAG_HOENN_HEARD_LOTTERY_FORGERY, NULL, 0, FALSE }, // LOTTERY_FORGERY
-    { HoennSeek_Text_JournalPyreVisitorRumor, sPlaces_PYRE_VISITOR, 1, 200, FLAG_HOENN_HEARD_PYRE_VISITOR, NULL, 0, FALSE }, // PYRE_VISITOR
-    { HoennSeek_Text_JournalStevensAronRumor, sPlaces_STEVENS_ARON, 1, 201, FLAG_HOENN_HEARD_STEVENS_ARON, NULL, 0, FALSE }, // STEVENS_ARON
-    { HoennSeek_Text_JournalShoalBellRumor, sPlaces_SHOAL_BELL, 2, 202, FLAG_HOENN_HEARD_SHOAL_BELL, NULL, 0, FALSE }, // SHOAL_BELL
-    { HoennSeek_Text_JournalDivingDareRumor, sPlaces_DIVING_DARE, 1, 203, FLAG_HOENN_HEARD_DIVING_DARE, NULL, 0, FALSE }, // DIVING_DARE
-    { HoennSeek_Text_JournalDoorGuardRumor, sPlaces_DOOR_GUARD, 2, 204, FLAG_HOENN_HEARD_DOOR_GUARD, NULL, 0, FALSE }, // DOOR_GUARD
-    { HoennSeek_Text_JournalCorsolaReefRumor, sPlaces_CORSOLA_REEF, 1, 205, FLAG_HOENN_HEARD_CORSOLA_REEF, NULL, 0, FALSE }, // CORSOLA_REEF
-    { HoennSeek_Text_JournalE4OpenHouseRumor, sPlaces_E4_OPEN_HOUSE, 1, 206, FLAG_HOENN_HEARD_E4_OPEN_HOUSE, NULL, 0, FALSE }, // E4_OPEN_HOUSE
-    { HoennSeek_Text_JournalGreenGRumor, sPlaces_GREEN_G, 3, 207, FLAG_HOENN_HEARD_GREEN_G, NULL, 0, FALSE }, // GREEN_G
-    { HoennSeek_Text_JournalVisitorMayleneRumor, sPlaces_VISITOR_MAYLENE, 1, 208, FLAG_HOENN_HEARD_VISITOR_MAYLENE, NULL, 0, FALSE }, // VISITOR_MAYLENE
-    { HoennSeek_Text_JournalVisitorWakeRumor, sPlaces_VISITOR_WAKE, 1, 209, FLAG_HOENN_HEARD_VISITOR_WAKE, NULL, 0, FALSE }, // VISITOR_WAKE
-    { HoennSeek_Text_JournalVisitorCandiceRumor, sPlaces_VISITOR_CANDICE, 2, 211, FLAG_HOENN_HEARD_VISITOR_CANDICE, NULL, 0, FALSE }, // VISITOR_CANDICE
-    { HoennSeek_Text_JournalVisitorAaronRumor, sPlaces_VISITOR_AARON, 1, 212, FLAG_HOENN_HEARD_VISITOR_AARON, NULL, 0, FALSE }, // VISITOR_AARON
-    { HoennSeek_Text_JournalVisitorRoarkRumor, sPlaces_VISITOR_ROARK, 1, 213, FLAG_HOENN_HEARD_VISITOR_ROARK, NULL, 0, FALSE }, // VISITOR_ROARK
-    { HoennSeek_Text_JournalVisitorLucianRumor, sPlaces_VISITOR_LUCIAN, 1, 215, FLAG_HOENN_HEARD_VISITOR_LUCIAN, NULL, 0, FALSE }, // VISITOR_LUCIAN
-    { HoennSeek_Text_JournalVisitorVolknerRumor, sPlaces_VISITOR_VOLKNER, 1, 219, FLAG_HOENN_HEARD_VISITOR_VOLKNER, NULL, 0, FALSE }, // VISITOR_VOLKNER
-    { HoennSeek_Text_JournalVisitorCynthiaRumor, sPlaces_VISITOR_CYNTHIA, 1, 220, FLAG_HOENN_HEARD_VISITOR_CYNTHIA, NULL, 0, FALSE }, // VISITOR_CYNTHIA
-    { HoennSeek_Text_JournalVisitorPaulRumor, sPlaces_VISITOR_PAUL, 2, 224, FLAG_HOENN_HEARD_VISITOR_PAUL, NULL, 0, FALSE }, // VISITOR_PAUL
-    { HoennSeek_Text_JournalVisitorZoeyRumor, sPlaces_VISITOR_ZOEY, 1, 225, FLAG_HOENN_HEARD_VISITOR_ZOEY, NULL, 0, FALSE }, // VISITOR_ZOEY
-    { HoennSeek_Text_JournalVisitorRileyRumor, sPlaces_VISITOR_RILEY, 1, 226, FLAG_HOENN_HEARD_VISITOR_RILEY, NULL, 0, FALSE }, // VISITOR_RILEY
+    { HoennSeek_Text_JournalBulbasaurGardenRumor, sPlaces_BULBASAUR_GARDEN, 1, 49, FLAG_HOENN_HEARD_BULBASAUR_GARDEN, NULL, 0, FALSE }, // BULBASAUR_GARDEN
+    { HoennSeek_Text_JournalCharmanderRainRumor, sPlaces_CHARMANDER_RAIN, 1, 50, FLAG_HOENN_HEARD_CHARMANDER_RAIN, NULL, 0, FALSE }, // CHARMANDER_RAIN
+    { HoennSeek_Text_JournalSquirtleSquadRumor, sPlaces_SQUIRTLE_SQUAD, 1, 51, FLAG_HOENN_HEARD_SQUIRTLE_SQUAD, NULL, 0, FALSE }, // SQUIRTLE_SQUAD
+    { HoennSeek_Text_JournalGengarShadowRumor, sPlaces_GENGAR_SHADOW, 1, 52, FLAG_HOENN_HEARD_GENGAR_SHADOW, NULL, 0, FALSE }, // GENGAR_SHADOW
+    { HoennSeek_Text_JournalZapdosStormRumor, sPlaces_ZAPDOS_STORM, 2, 53, FLAG_HOENN_HEARD_ZAPDOS_STORM, NULL, 0, FALSE }, // ZAPDOS_STORM
+    { HoennSeek_Text_JournalOnixBoreRumor, sPlaces_ONIX_BORE, 1, 56, FLAG_HOENN_HEARD_ONIX_BORE, NULL, 0, FALSE }, // ONIX_BORE
+    { HoennSeek_Text_JournalTangelaVinesRumor, sPlaces_TANGELA_VINES, 1, 57, FLAG_HOENN_HEARD_TANGELA_VINES, NULL, 0, FALSE }, // TANGELA_VINES
+    { HoennSeek_Text_JournalFossilDigRumor, sPlaces_FOSSIL_DIG, 2, 58, FLAG_HOENN_HEARD_FOSSIL_DIG, NULL, 0, FALSE }, // FOSSIL_DIG
+    { HoennSeek_Text_JournalKangaBabyRumor, sPlaces_KANGA_BABY, 1, 59, FLAG_HOENN_HEARD_KANGA_BABY, NULL, 0, FALSE }, // KANGA_BABY
+    { HoennSeek_Text_JournalTaurosStampedeRumor, sPlaces_TAUROS_STAMPEDE, 1, 60, FLAG_HOENN_HEARD_TAUROS_STAMPEDE, NULL, 0, FALSE }, // TAUROS_STAMPEDE
+    { HoennSeek_Text_JournalSeafoamTitansRumor, sPlaces_SEAFOAM_TITANS, 1, 61, FLAG_HOENN_HEARD_SEAFOAM_TITANS, NULL, 0, FALSE }, // SEAFOAM_TITANS
+    { HoennSeek_Text_JournalEnigmaLatiRumor, sPlaces_ENIGMA_LATI, 2, 62, FLAG_HOENN_HEARD_ENIGMA_LATI, NULL, 0, FALSE }, // ENIGMA_LATI
+    { HoennSeek_Text_JournalMansionJournalRumor, sPlaces_MANSION_JOURNAL, 1, 63, FLAG_HOENN_HEARD_MANSION_JOURNAL, NULL, 0, FALSE }, // MANSION_JOURNAL
+    { HoennSeek_Text_JournalMewBlurRumor, sPlaces_MEW_BLUR, 3, 64, FLAG_HOENN_HEARD_MEW_BLUR, NULL, 0, FALSE }, // MEW_BLUR
+    { HoennSeek_Text_JournalCelebiMemoryRumor, sPlaces_CELEBI_MEMORY, 1, 65, FLAG_HOENN_HEARD_CELEBI_MEMORY, NULL, 0, FALSE }, // CELEBI_MEMORY
+    { HoennSeek_Text_JournalJirachiWishesRumor, sPlaces_JIRACHI_WISHES, 1, 66, FLAG_HOENN_HEARD_JIRACHI_WISHES, NULL, 0, FALSE }, // JIRACHI_WISHES
+    { HoennSeek_Text_JournalBrockWeekendsRumor, sPlaces_BROCK_WEEKENDS, 1, 67, FLAG_HOENN_HEARD_BROCK_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_PEWTER_GYM, 0}}, 1, TRUE }, // BROCK_WEEKENDS
+    { HoennSeek_Text_JournalMistyWeekendsRumor, sPlaces_MISTY_WEEKENDS, 1, 68, FLAG_HOENN_HEARD_MISTY_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_CERULEAN_GYM, 0}}, 1, TRUE }, // MISTY_WEEKENDS
+    { HoennSeek_Text_JournalBlueWeekendsRumor, sPlaces_BLUE_WEEKENDS, 2, 69, FLAG_HOENN_HEARD_BLUE_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_VIRIDIAN_GYM, 0}}, 1, TRUE }, // BLUE_WEEKENDS
+    { HoennSeek_Text_JournalSabrinaWeekendsRumor, sPlaces_SABRINA_WEEKENDS, 1, 70, FLAG_HOENN_HEARD_SABRINA_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_SAFFRON_GYM, 0}}, 1, TRUE }, // SABRINA_WEEKENDS
+    { HoennSeek_Text_JournalCopycatDittoRumor, sPlaces_COPYCAT_DITTO, 1, 81, FLAG_HOENN_HEARD_COPYCAT_DITTO, NULL, 0, TRUE }, // COPYCAT_DITTO
+    { HoennSeek_Text_JournalHypnoNaptimeRumor, sPlaces_HYPNO_NAPTIME, 1, 82, FLAG_HOENN_HEARD_HYPNO_NAPTIME, NULL, 0, TRUE }, // HYPNO_NAPTIME
+    { HoennSeek_Text_JournalTwoSchoolsRumor, sPlaces_TWO_SCHOOLS, 1, 83, FLAG_HOENN_HEARD_TWO_SCHOOLS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_SAFFRON_GYM, 0}}, 1, TRUE }, // TWO_SCHOOLS
+    { HoennSeek_Text_JournalFujiFamiliesRumor, sPlaces_FUJI_FAMILIES, 2, 84, FLAG_HOENN_HEARD_FUJI_FAMILIES, NULL, 0, TRUE }, // FUJI_FAMILIES
+    { HoennSeek_Text_JournalWaitingMaidenRumor, sPlaces_WAITING_MAIDEN, 1, 86, FLAG_HOENN_HEARD_WAITING_MAIDEN, NULL, 0, TRUE }, // WAITING_MAIDEN
+    { HoennSeek_Text_JournalLostInCaveRumor, sPlaces_LOST_IN_CAVE, 3, 88, FLAG_HOENN_HEARD_LOST_IN_CAVE, NULL, 0, TRUE }, // LOST_IN_CAVE
+    { HoennSeek_Text_JournalClefairyShipRumor, sPlaces_CLEFAIRY_SHIP, 1, 91, FLAG_HOENN_HEARD_CLEFAIRY_SHIP, NULL, 0, TRUE }, // CLEFAIRY_SHIP
+    { HoennSeek_Text_JournalOldChallengerRumor, sPlaces_OLD_CHALLENGER, 2, 92, FLAG_HOENN_HEARD_OLD_CHALLENGER, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_BADGE16_GET, 0}}, 1, TRUE }, // OLD_CHALLENGER
+    { HoennSeek_Text_JournalNuggetReunionRumor, sPlaces_NUGGET_REUNION, 1, 93, FLAG_HOENN_HEARD_NUGGET_REUNION, NULL, 0, TRUE }, // NUGGET_REUNION
+    { HoennSeek_Text_JournalSeaVoiceRumor, sPlaces_SEA_VOICE, 1, 98, FLAG_HOENN_HEARD_SEA_VOICE, NULL, 0, TRUE }, // SEA_VOICE
+    { HoennSeek_Text_JournalRoute3RockslideRumor, sPlaces_ROUTE3_ROCKSLIDE, 2, 99, FLAG_HOENN_HEARD_ROUTE3_ROCKSLIDE, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_PEWTER_GYM, 0}}, 1, TRUE }, // ROUTE3_ROCKSLIDE
+    { HoennSeek_Text_JournalJynxHomeRumor, sPlaces_JYNX_HOME, 1, 100, FLAG_HOENN_HEARD_JYNX_HOME, NULL, 0, TRUE }, // JYNX_HOME
+    { HoennSeek_Text_JournalHiddenStudentsRumor, sPlaces_HIDDEN_STUDENTS, 1, 101, FLAG_HOENN_HEARD_HIDDEN_STUDENTS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_FUCHSIA_GYM, 0}}, 1, TRUE }, // HIDDEN_STUDENTS
+    { HoennSeek_Text_JournalCyclingGangRumor, sPlaces_CYCLING_GANG, 1, 102, FLAG_HOENN_HEARD_CYCLING_GANG, NULL, 0, TRUE }, // CYCLING_GANG
+    { HoennSeek_Text_JournalBlaineQuizRumor, sPlaces_BLAINE_QUIZ, 1, 104, FLAG_HOENN_HEARD_BLAINE_QUIZ, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_DEFEATED_CINNABAR_ISLAND_GYM, 0}}, 1, TRUE }, // BLAINE_QUIZ
+    { HoennSeek_Text_JournalErikaGardenRumor, sPlaces_ERIKA_GARDEN, 1, 108, FLAG_HOENN_HEARD_ERIKA_GARDEN, (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_JENNY_KANTO, 12}}, 1, TRUE }, // ERIKA_GARDEN
+    { HoennSeek_Text_JournalMudkipPondRumor, sPlaces_MUDKIP_POND, 1, 115, FLAG_HOENN_HEARD_MUDKIP_POND, NULL, 0, FALSE }, // MUDKIP_POND
+    { HoennSeek_Text_JournalRaltsGuardRumor, sPlaces_RALTS_GUARD, 1, 116, FLAG_HOENN_HEARD_RALTS_GUARD, NULL, 0, FALSE }, // RALTS_GUARD
+    { HoennSeek_Text_JournalMunchlaxNapRumor, sPlaces_MUNCHLAX_NAP, 1, 117, FLAG_HOENN_HEARD_MUNCHLAX_NAP, NULL, 0, FALSE }, // MUNCHLAX_NAP
+    { HoennSeek_Text_JournalSpindaDanceRumor, sPlaces_SPINDA_DANCE, 1, 118, FLAG_HOENN_HEARD_SPINDA_DANCE, NULL, 0, FALSE }, // SPINDA_DANCE
+    { HoennSeek_Text_JournalSlakingNoonRumor, sPlaces_SLAKING_NOON, 1, 119, FLAG_HOENN_HEARD_SLAKING_NOON, NULL, 0, FALSE }, // SLAKING_NOON
+    { HoennSeek_Text_JournalTropiusOrchardRumor, sPlaces_TROPIUS_ORCHARD, 1, 120, FLAG_HOENN_HEARD_TROPIUS_ORCHARD, NULL, 0, FALSE }, // TROPIUS_ORCHARD
+    { HoennSeek_Text_JournalFeebasPondRumor, sPlaces_FEEBAS_POND, 1, 121, FLAG_HOENN_HEARD_FEEBAS_POND, NULL, 0, FALSE }, // FEEBAS_POND
+    { HoennSeek_Text_JournalZangooseFeudRumor, sPlaces_ZANGOOSE_FEUD, 1, 122, FLAG_HOENN_HEARD_ZANGOOSE_FEUD, NULL, 0, FALSE }, // ZANGOOSE_FEUD
+    { HoennSeek_Text_JournalAbsolRidgeRumor, sPlaces_ABSOL_RIDGE, 1, 123, FLAG_HOENN_HEARD_ABSOL_RIDGE, NULL, 0, FALSE }, // ABSOL_RIDGE
+    { HoennSeek_Text_JournalWailordStraitRumor, sPlaces_WAILORD_STRAIT, 1, 124, FLAG_HOENN_HEARD_WAILORD_STRAIT, NULL, 0, FALSE }, // WAILORD_STRAIT
+    { HoennSeek_Text_JournalChimechoChimesRumor, sPlaces_CHIMECHO_CHIMES, 1, 125, FLAG_HOENN_HEARD_CHIMECHO_CHIMES, NULL, 0, FALSE }, // CHIMECHO_CHIMES
+    { HoennSeek_Text_JournalAltariaChorusRumor, sPlaces_ALTARIA_CHORUS, 1, 126, FLAG_HOENN_HEARD_ALTARIA_CHORUS, NULL, 0, FALSE }, // ALTARIA_CHORUS
+    { HoennSeek_Text_JournalBagonLeapRumor, sPlaces_BAGON_LEAP, 1, 127, FLAG_HOENN_HEARD_BAGON_LEAP, NULL, 0, FALSE }, // BAGON_LEAP
+    { HoennSeek_Text_JournalMetagrossFusionRumor, sPlaces_METAGROSS_FUSION, 1, 128, FLAG_HOENN_HEARD_METAGROSS_FUSION, NULL, 0, FALSE }, // METAGROSS_FUSION
+    { HoennSeek_Text_JournalDesertSongRumor, sPlaces_DESERT_SONG, 1, 129, FLAG_HOENN_HEARD_DESERT_SONG, NULL, 0, FALSE }, // DESERT_SONG
+    { HoennSeek_Text_JournalMirageFlygonRumor, sPlaces_MIRAGE_FLYGON, 1, 130, FLAG_HOENN_HEARD_MIRAGE_FLYGON, NULL, 0, FALSE }, // MIRAGE_FLYGON
+    { HoennSeek_Text_JournalNightDiveRumor, sPlaces_NIGHT_DIVE, 1, 131, FLAG_HOENN_HEARD_NIGHT_DIVE, NULL, 0, FALSE }, // NIGHT_DIVE
+    { HoennSeek_Text_JournalTrenchGuardiansRumor, sPlaces_TRENCH_GUARDIANS, 1, 132, FLAG_HOENN_HEARD_TRENCH_GUARDIANS, NULL, 0, FALSE }, // TRENCH_GUARDIANS
+    { HoennSeek_Text_JournalIceChamberRumor, sPlaces_ICE_CHAMBER, 1, 133, FLAG_HOENN_HEARD_ICE_CHAMBER, NULL, 0, FALSE }, // ICE_CHAMBER
+    { HoennSeek_Text_JournalIceFroslassRumor, sPlaces_ICE_FROSLASS, 1, 134, FLAG_HOENN_HEARD_ICE_FROSLASS, NULL, 0, FALSE }, // ICE_FROSLASS
+    { HoennSeek_Text_JournalMoltresFlyoverRumor, sPlaces_MOLTRES_FLYOVER, 1, 137, FLAG_HOENN_HEARD_MOLTRES_FLYOVER, NULL, 0, FALSE }, // MOLTRES_FLYOVER
+    { HoennSeek_Text_JournalDeoxysSignalRumor, sPlaces_DEOXYS_SIGNAL, 1, 138, FLAG_HOENN_HEARD_DEOXYS_SIGNAL, NULL, 0, FALSE }, // DEOXYS_SIGNAL
+    { HoennSeek_Text_JournalJuanWeekendsRumor, sPlaces_JUAN_WEEKENDS, 1, 162, FLAG_HOENN_HEARD_JUAN_WEEKENDS, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_STAMP_GYM_8, 0}}, 1, TRUE }, // JUAN_WEEKENDS
+    { HoennSeek_Text_JournalBirchPagesRumor, sPlaces_BIRCH_PAGES, 3, 163, FLAG_HOENN_HEARD_BIRCH_PAGES, (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_RECEIVED_MUDKIP, 0}}, 1, TRUE }, // BIRCH_PAGES
+    { HoennSeek_Text_JournalTwinsRaceRumor, sPlaces_TWINS_RACE, 1, 164, FLAG_HOENN_HEARD_TWINS_RACE, NULL, 0, FALSE }, // TWINS_RACE
+    { HoennSeek_Text_JournalMaysRecipeRumor, sPlaces_MAYS_RECIPE, 1, 165, FLAG_HOENN_HEARD_MAYS_RECIPE, NULL, 0, TRUE }, // MAYS_RECIPE
+    { HoennSeek_Text_JournalLostResearcherRumor, sPlaces_LOST_RESEARCHER, 1, 166, FLAG_HOENN_HEARD_LOST_RESEARCHER, NULL, 0, FALSE }, // LOST_RESEARCHER
+    { HoennSeek_Text_JournalShroomishRingRumor, sPlaces_SHROOMISH_RING, 2, 167, FLAG_HOENN_HEARD_SHROOMISH_RING, NULL, 0, FALSE }, // SHROOMISH_RING
+    { HoennSeek_Text_JournalBreederRandallRumor, sPlaces_BREEDER_RANDALL, 1, 168, FLAG_HOENN_HEARD_BREEDER_RANDALL, NULL, 0, FALSE }, // BREEDER_RANDALL
+    { HoennSeek_Text_JournalDevonCourierRumor, sPlaces_DEVON_COURIER, 1, 169, FLAG_HOENN_HEARD_DEVON_COURIER, NULL, 0, FALSE }, // DEVON_COURIER
+    { HoennSeek_Text_JournalRoxanneClassRumor, sPlaces_ROXANNE_CLASS, 1, 170, FLAG_HOENN_HEARD_ROXANNE_CLASS, NULL, 0, FALSE }, // ROXANNE_CLASS
+    { HoennSeek_Text_JournalWandaRingRumor, sPlaces_WANDA_RING, 1, 171, FLAG_HOENN_HEARD_WANDA_RING, NULL, 0, FALSE }, // WANDA_RING
+    { HoennSeek_Text_JournalCaveTourRumor, sPlaces_CAVE_TOUR, 2, 172, FLAG_HOENN_HEARD_CAVE_TOUR, NULL, 0, FALSE }, // CAVE_TOUR
+    { HoennSeek_Text_JournalSurfSchoolRumor, sPlaces_SURF_SCHOOL, 1, 173, FLAG_HOENN_HEARD_SURF_SCHOOL, NULL, 0, FALSE }, // SURF_SCHOOL
+    { HoennSeek_Text_JournalSeashoreDrinkRumor, sPlaces_SEASHORE_DRINK, 1, 174, FLAG_HOENN_HEARD_SEASHORE_DRINK, NULL, 0, FALSE }, // SEASHORE_DRINK
+    { HoennSeek_Text_JournalTrendyPhraseRumor, sPlaces_TRENDY_PHRASE, 1, 175, FLAG_HOENN_HEARD_TRENDY_PHRASE, NULL, 0, FALSE }, // TRENDY_PHRASE
+    { HoennSeek_Text_JournalNameMixupRumor, sPlaces_NAME_MIXUP, 1, 176, FLAG_HOENN_HEARD_NAME_MIXUP, NULL, 0, FALSE }, // NAME_MIXUP
+    { HoennSeek_Text_JournalMarketSkittyRumor, sPlaces_MARKET_SKITTY, 1, 177, FLAG_HOENN_HEARD_MARKET_SKITTY, NULL, 0, FALSE }, // MARKET_SKITTY
+    { HoennSeek_Text_JournalLightsOutRumor, sPlaces_LIGHTS_OUT, 2, 178, FLAG_HOENN_HEARD_LIGHTS_OUT, NULL, 0, FALSE }, // LIGHTS_OUT
+    { HoennSeek_Text_JournalNewMauvilleWiringRumor, sPlaces_NEW_MAUVILLE_WIRING, 1, 179, FLAG_HOENN_HEARD_NEW_MAUVILLE_WIRING, NULL, 0, FALSE }, // NEW_MAUVILLE_WIRING
+    { HoennSeek_Text_JournalRydelRecordRumor, sPlaces_RYDEL_RECORD, 1, 180, FLAG_HOENN_HEARD_RYDEL_RECORD, NULL, 0, FALSE }, // RYDEL_RECORD
+    { HoennSeek_Text_JournalBardSongRumor, sPlaces_BARD_SONG, 1, 181, FLAG_HOENN_HEARD_BARD_SONG, NULL, 0, FALSE }, // BARD_SONG
+    { HoennSeek_Text_JournalVolbeatShowRumor, sPlaces_VOLBEAT_SHOW, 1, 182, FLAG_HOENN_HEARD_VOLBEAT_SHOW, NULL, 0, FALSE }, // VOLBEAT_SHOW
+    { HoennSeek_Text_JournalWinstrateLetterRumor, sPlaces_WINSTRATE_LETTER, 1, 183, FLAG_HOENN_HEARD_WINSTRATE_LETTER, NULL, 0, FALSE }, // WINSTRATE_LETTER
+    { HoennSeek_Text_JournalCableCarRumor, sPlaces_CABLE_CAR, 2, 184, FLAG_HOENN_HEARD_CABLE_CAR, NULL, 0, FALSE }, // CABLE_CAR
+    { HoennSeek_Text_JournalNumelCaravanRumor, sPlaces_NUMEL_CARAVAN, 1, 185, FLAG_HOENN_HEARD_NUMEL_CARAVAN, NULL, 0, FALSE }, // NUMEL_CARAVAN
+    { HoennSeek_Text_JournalGlassOrdersRumor, sPlaces_GLASS_ORDERS, 1, 186, FLAG_HOENN_HEARD_GLASS_ORDERS, NULL, 0, FALSE }, // GLASS_ORDERS
+    { HoennSeek_Text_JournalMeteorThiefRumor, sPlaces_METEOR_THIEF, 1, 187, FLAG_HOENN_HEARD_METEOR_THIEF, NULL, 0, FALSE }, // METEOR_THIEF
+    { HoennSeek_Text_JournalRoxanneTripRumor, sPlaces_ROXANNE_TRIP, 2, 188, FLAG_HOENN_HEARD_ROXANNE_TRIP, NULL, 0, FALSE }, // ROXANNE_TRIP
+    { HoennSeek_Text_JournalFlanneryGrandpaRumor, sPlaces_FLANNERY_GRANDPA, 1, 189, FLAG_HOENN_HEARD_FLANNERY_GRANDPA, NULL, 0, FALSE }, // FLANNERY_GRANDPA
+    { HoennSeek_Text_JournalSecondEggRumor, sPlaces_SECOND_EGG, 1, 190, FLAG_HOENN_HEARD_SECOND_EGG, NULL, 0, FALSE }, // SECOND_EGG
+    { HoennSeek_Text_JournalSpoinkPearlRumor, sPlaces_SPOINK_PEARL, 2, 191, FLAG_HOENN_HEARD_SPOINK_PEARL, NULL, 0, FALSE }, // SPOINK_PEARL
+    { HoennSeek_Text_JournalLavaCookiesRumor, sPlaces_LAVA_COOKIES, 1, 192, FLAG_HOENN_HEARD_LAVA_COOKIES, NULL, 0, FALSE }, // LAVA_COOKIES
+    { HoennSeek_Text_JournalKecleonShopRumor, sPlaces_KECLEON_SHOP, 1, 193, FLAG_HOENN_HEARD_KECLEON_SHOP, NULL, 0, FALSE }, // KECLEON_SHOP
+    { HoennSeek_Text_JournalWinonaSwabluRumor, sPlaces_WINONA_SWABLU, 1, 194, FLAG_HOENN_HEARD_WINONA_SWABLU, NULL, 0, FALSE }, // WINONA_SWABLU
+    { HoennSeek_Text_JournalBogReadingsRumor, sPlaces_BOG_READINGS, 3, 195, FLAG_HOENN_HEARD_BOG_READINGS, NULL, 0, FALSE }, // BOG_READINGS
+    { HoennSeek_Text_JournalCastformTestRumor, sPlaces_CASTFORM_TEST, 1, 196, FLAG_HOENN_HEARD_CASTFORM_TEST, NULL, 0, FALSE }, // CASTFORM_TEST
+    { HoennSeek_Text_JournalPelipperPostRumor, sPlaces_PELIPPER_POST, 2, 197, FLAG_HOENN_HEARD_PELIPPER_POST, NULL, 0, FALSE }, // PELIPPER_POST
+    { HoennSeek_Text_JournalPainterDragonsRumor, sPlaces_PAINTER_DRAGONS, 1, 198, FLAG_HOENN_HEARD_PAINTER_DRAGONS, NULL, 0, FALSE }, // PAINTER_DRAGONS
+    { HoennSeek_Text_JournalLotteryForgeryRumor, sPlaces_LOTTERY_FORGERY, 1, 200, FLAG_HOENN_HEARD_LOTTERY_FORGERY, NULL, 0, FALSE }, // LOTTERY_FORGERY
+    { HoennSeek_Text_JournalPyreVisitorRumor, sPlaces_PYRE_VISITOR, 1, 201, FLAG_HOENN_HEARD_PYRE_VISITOR, NULL, 0, FALSE }, // PYRE_VISITOR
+    { HoennSeek_Text_JournalStevensAronRumor, sPlaces_STEVENS_ARON, 1, 202, FLAG_HOENN_HEARD_STEVENS_ARON, NULL, 0, FALSE }, // STEVENS_ARON
+    { HoennSeek_Text_JournalShoalBellRumor, sPlaces_SHOAL_BELL, 2, 203, FLAG_HOENN_HEARD_SHOAL_BELL, NULL, 0, FALSE }, // SHOAL_BELL
+    { HoennSeek_Text_JournalDivingDareRumor, sPlaces_DIVING_DARE, 1, 204, FLAG_HOENN_HEARD_DIVING_DARE, NULL, 0, FALSE }, // DIVING_DARE
+    { HoennSeek_Text_JournalDoorGuardRumor, sPlaces_DOOR_GUARD, 2, 205, FLAG_HOENN_HEARD_DOOR_GUARD, NULL, 0, FALSE }, // DOOR_GUARD
+    { HoennSeek_Text_JournalCorsolaReefRumor, sPlaces_CORSOLA_REEF, 1, 206, FLAG_HOENN_HEARD_CORSOLA_REEF, NULL, 0, FALSE }, // CORSOLA_REEF
+    { HoennSeek_Text_JournalE4OpenHouseRumor, sPlaces_E4_OPEN_HOUSE, 1, 207, FLAG_HOENN_HEARD_E4_OPEN_HOUSE, NULL, 0, FALSE }, // E4_OPEN_HOUSE
+    { HoennSeek_Text_JournalGreenGRumor, sPlaces_GREEN_G, 3, 208, FLAG_HOENN_HEARD_GREEN_G, NULL, 0, FALSE }, // GREEN_G
+    { HoennSeek_Text_JournalVisitorMayleneRumor, sPlaces_VISITOR_MAYLENE, 1, 209, FLAG_HOENN_HEARD_VISITOR_MAYLENE, NULL, 0, FALSE }, // VISITOR_MAYLENE
+    { HoennSeek_Text_JournalVisitorWakeRumor, sPlaces_VISITOR_WAKE, 1, 210, FLAG_HOENN_HEARD_VISITOR_WAKE, NULL, 0, FALSE }, // VISITOR_WAKE
+    { HoennSeek_Text_JournalVisitorCandiceRumor, sPlaces_VISITOR_CANDICE, 2, 212, FLAG_HOENN_HEARD_VISITOR_CANDICE, NULL, 0, FALSE }, // VISITOR_CANDICE
+    { HoennSeek_Text_JournalVisitorAaronRumor, sPlaces_VISITOR_AARON, 1, 213, FLAG_HOENN_HEARD_VISITOR_AARON, NULL, 0, FALSE }, // VISITOR_AARON
+    { HoennSeek_Text_JournalVisitorRoarkRumor, sPlaces_VISITOR_ROARK, 1, 214, FLAG_HOENN_HEARD_VISITOR_ROARK, NULL, 0, FALSE }, // VISITOR_ROARK
+    { HoennSeek_Text_JournalVisitorLucianRumor, sPlaces_VISITOR_LUCIAN, 1, 216, FLAG_HOENN_HEARD_VISITOR_LUCIAN, NULL, 0, FALSE }, // VISITOR_LUCIAN
+    { HoennSeek_Text_JournalVisitorVolknerRumor, sPlaces_VISITOR_VOLKNER, 1, 220, FLAG_HOENN_HEARD_VISITOR_VOLKNER, NULL, 0, FALSE }, // VISITOR_VOLKNER
+    { HoennSeek_Text_JournalVisitorCynthiaRumor, sPlaces_VISITOR_CYNTHIA, 1, 221, FLAG_HOENN_HEARD_VISITOR_CYNTHIA, NULL, 0, FALSE }, // VISITOR_CYNTHIA
+    { HoennSeek_Text_JournalVisitorPaulRumor, sPlaces_VISITOR_PAUL, 2, 225, FLAG_HOENN_HEARD_VISITOR_PAUL, NULL, 0, FALSE }, // VISITOR_PAUL
+    { HoennSeek_Text_JournalVisitorZoeyRumor, sPlaces_VISITOR_ZOEY, 1, 226, FLAG_HOENN_HEARD_VISITOR_ZOEY, NULL, 0, FALSE }, // VISITOR_ZOEY
+    { HoennSeek_Text_JournalVisitorRileyRumor, sPlaces_VISITOR_RILEY, 1, 227, FLAG_HOENN_HEARD_VISITOR_RILEY, NULL, 0, FALSE }, // VISITOR_RILEY
 };
 
 static const struct NewsLeader sNewsLeaders[] = {

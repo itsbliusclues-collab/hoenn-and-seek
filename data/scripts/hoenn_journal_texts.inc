@@ -706,6 +706,24 @@ HoennSeek_Text_JournalJennyIceThiefStep1::
 HoennSeek_Text_JournalJennyIceThiefStep2::
 	.string "The ICE PATH thief was a SNEASEL,\nand you got its stash back. Tell\lOFFICER JENNY in BLACKTHORN.$"
 
+HoennSeek_Text_JournalJennyPatrolHint::
+	.string "Steps at night?$"
+
+HoennSeek_Text_JournalJennyPatrolTitle::
+	.string "Night patrol$"
+
+HoennSeek_Text_JournalJennyPatrolRumor::
+	.string "At night, OFFICER JENNY and her\nsisters each walk a beat round the\lcity they're working in. They like\la battle to stay sharp.$"
+
+HoennSeek_Text_JournalJennyPatrolFoundText::
+	.string "I've beaten all three JENNYs on\ntheir night beats: JOHTO's,\lKANTO's and HOENN's. They still\lwant a battle every night.$"
+
+HoennSeek_Text_JournalJennyPatrolWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalJennyPatrolStep1::
+	.string "JENNYs beaten on their night\nbeats: {STR_VAR_2}.\lStill to\lfind: {STR_VAR_3}.$"
+
 HoennSeek_Text_JournalVsSeekerHint::
 	.string "A trainer signal?$"
 

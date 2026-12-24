@@ -146,6 +146,18 @@ void HoennUpdateJenny(void);
 void HoennStarterWatchedFixup(void);
 bool32 HoennJennyCallDue(void);
 void HoennSeek_JennyText(struct ScriptContext *ctx); // callnative
+const u8 (*HoennJennyBeat(u32 region, u32 *len))[2];
+bool32 HoennJennyBeatOpen(u32 region);
+u16 HoennJennyHideFlag(u32 region);
+bool32 HoennJennyTakeover(void);
+// 2.3 P11d: her night patrol (src/hoenn_jenny_patrol.c)
+void HoennUpdateJennyPatrol(void);
+void HoennJennyPatrolUpdate(void);
+void HoennSeek_JennyHalt(struct ScriptContext *ctx); // callnative
+u16 HoennJennySparTeam(void); // specialvar
+bool32 HoennJennySparTonight(u32 region);
+bool32 HoennJennyPatrolCallDue(void);
+bool32 HoennIsJennySparTrainer(const struct Trainer *trainer);
 void HoennRyanMet(void); // special
 void HoennSeek_RyanLine(struct ScriptContext *ctx);      // callnative
 // 2.1-05: the SEEKER'S JOURNAL (src/hoenn_journal.c, lane A)

@@ -2355,6 +2355,15 @@ HoennSeek_Text_Hint_LineStoryRowanKanto::
 HoennSeek_Text_Hint_LineStoryRowanHoenn::
 	.string "A professor from SINNOH is in\nPROF. BIRCH's lab with two kids.\pThe girl keeps saying 'No need to\nworry!' I wasn't worried!$"
 
+HoennSeek_Text_Hint_LineStoryJennyPatrolJ::
+	.string "I don't sleep much, so I look out\nof the window. OFFICER JENNY walks\lby every night.\pSomeone stopped her for a battle\nonce. She said it keeps her\lteam sharp.$"
+
+HoennSeek_Text_Hint_LineStoryJennyPatrolK::
+	.string "We dock at night. The first person\nI see is always OFFICER JENNY, out\lon her beat.\pI asked her for a battle. Never\nagain. Her ARCANINE is fast!$"
+
+HoennSeek_Text_Hint_LineStoryJennyPatrolH::
+	.string "OFFICER JENNY walks round the\nhouses at night, humming. I can\lhear her from my bed.\pShe told me she battles anyone\nwho's still up. It keeps\lher awake!$"
+
 HoennSeek_Text_Hint_LineStoryLookerJohto::
 	.string "There's an old hiker by the GYM\nwho keeps writing in a notebook.\pHe asked me if I'd seen a\nscientist with a white mustache.\lOdd hiker.$"
 

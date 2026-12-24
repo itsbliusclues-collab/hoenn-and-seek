@@ -899,6 +899,7 @@ gSpecials::
 	def_special HoennJennyFinale
 	def_special HoennJennyFinaleOwed
 	def_special HoennJennyCallBegin
+	def_special HoennJennySparTeam @ P11d (hoenn_jenny_patrol.c)
 
 	@ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise (hoenn_cruise.c)
 	def_special HoennCruiseIsSailingDay

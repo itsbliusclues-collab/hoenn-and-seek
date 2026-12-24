@@ -33,7 +33,7 @@ Every case is a row in `data/hoenn/jenny_cases.json` (its `_comment` documents e
 
 *Dec 4, Bryan; artists' permission with credit, in `CREDITS.md`*
 
-`OBJ_EVENT_GFX_OFFICER_JENNY` (554, palette tag 0x11A3, its own slot on screen; every region's `"gfx"`, the standoff and ELM's lab officer `LOCALID_COP`) and `TRAINER_PIC_FRONT_OFFICER_JENNY` (`Pic: Officer Jenny`; nothing battles her yet). `tools/hoenn/install_jenny_sprites.py` makes both from the artists' sheets in `hoenn-docs/2.3-mockups/jenny/` (its header says how). `peoples_pokemon.json` gives her a GROWLITHE like HnS's officer.
+`OBJ_EVENT_GFX_OFFICER_JENNY` (554, palette tag 0x11A3, its own slot on screen; every region's `"gfx"`, the standoff and ELM's lab officer `LOCALID_COP`) and `TRAINER_PIC_FRONT_OFFICER_JENNY` (`Pic: Officer Jenny`; you battle her on her night patrol). `tools/hoenn/install_jenny_sprites.py` makes both from the artists' sheets in `hoenn-docs/2.3-mockups/jenny/` (its header says how). `peoples_pokemon.json` gives her a GROWLITHE like HnS's officer.
 
 ## KANTO's cases and the VIRIDIAN gauntlet (2.3 P11b)
 
@@ -59,6 +59,22 @@ Five cases in VERMILION, CERULEAN, CELADON, LAVENDER and VIRIDIAN.
 
 - `tools/hoenn/emu/playtest23/`: `jenny_run.py` (Johto; sets every other call's flag so only hers rings), `jenny_kanto_run.py` (stages `all`, `3`, `5`), `jenny_hoenn_run.py`, `jenny_calls_run.py` (ROCKET already beaten), `jenny_early_run.py [johto|kanto|hoenn|all]` (every case with the world ahead of her), `jenny_azalea_run.py`, `jenny_phone_run.py` (8 states).
 - Gates are var pokes (`VAR_AZALEA_TOWN_STATE` 5, `VAR_GOLDENROD_CITY_STATE` 6/10).
+
+## Her night patrol (2.3 P11d)
+
+*Bryan, Dec 4: at night she walks a beat and battles you once "to stay sharp"; Aidan, Dec 24: build this, drop the daily routines*
+
+`src/hoenn_jenny_patrol.c` (its header explains the walking), scripts and texts in `data/scripts/hoenn_jenny_patrol.inc`. Each city's `beat` in `jenny_cases.json` is a loop of corners that starts at her post; the file's `_comment` has the keys.
+
+- **At night** she walks the loop with her GROWLITHE on the tile behind her, and stops at the post when morning comes. Out of your view she keeps walking as a template and comes back in at the screen's edge.
+- **She waits** for you, for a passer-by, and for a GROWLITHE cut off from her. A test that leaves the player (or the Pokémon following them) on the beat sees her stand still: that's right.
+- **She stands at her post instead** while LOOKER is with her, while a grunt blocks AZALEA's GYM, while PETREL is out in CELADON and while VIRIDIAN's gauntlet is open (`beat_if`, `beat_quiet`). During ROCKET's takeover she's at the standoff.
+- **Case talk comes first.** Her wait, remind and all-done talks end in the offer; a briefing or a report doesn't. A NO costs nothing. A win or a loss uses up the night, per sister (`FLAG_HOENN_DAILY_JENNY_SPAR`, in `sNightlyFlags`).
+- **Teams:** VALERIE_2/3/4 (JOHTO: under 3 badges, under 8, all 8), SAWYER_2 (KANTO), SAWYER_3 (HOENN), on the ladder SILVER uses. No tag battles: she has no back sprite.
+- **`callnative HoennSeek_JennyHalt` goes before `lock`** in any script on her or her GROWLITHE, or it freezes them between two tiles.
+- **`gen_hoenn_jenny.py` checks a beat:** no walls, doors, triggers or other people's tiles, one elevation, and no turning straight back where a GROWLITHE is behind her. `check_screens.py` counts her at every tile of it, so a long beat in a full city fails there: shorten it.
+- **Told by** three POKéMON CENTER people (CHERRYGROVE, VERMILION, OLDALE), her call after dark (`HOENN_CALL_JENNY_PATROL`), her phone page and the journal row JENNY_PATROL, found once all three sisters are beaten.
+- **Test:** `playtest23/jenny_patrol_run.py [beats|post|talk|battle|save|phone|hints|leave]`.
 
 ## HOENN's sister (2.3 P11c)
 

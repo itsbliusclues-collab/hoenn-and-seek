@@ -1821,3 +1821,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## OFFICER JENNY's night patrol (Dec 24; `notes/officer-jenny.md`)
+- [ ] Follow her round a city or two after dark at normal speed: does the walk look natural, with GROWLITHE a step behind and her looks round at the corners?
+- [ ] Battle her in JOHTO early, in KANTO and in HOENN: a good warm-up, not a wall? (The emulator checked the teams and levels, not how hard they feel.)
+- [ ] Do the three sisters sound different when they ask, lose and win?
