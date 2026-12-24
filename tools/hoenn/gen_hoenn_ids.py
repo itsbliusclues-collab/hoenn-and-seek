@@ -183,6 +183,9 @@ LATE_TRAINERS = [
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
     # 2.3 stories, H10-H17 (the sea)
     "TRAINER_CINDY_3",              # H15: the raft kid, "captain" JONAH
+    # 2.3 stories H18-H23 (src/hoenn_stories_wally.c; story ladder)
+    "TRAINER_ERNEST_2",             # H18: WALLY, outside PETALBURG
+    "TRAINER_ERNEST_3",             # H20: WALLY, at VICTORY ROAD's end and in EVER GRANDE
 ]
 
 def rd(p):

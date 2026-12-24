@@ -140,6 +140,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MossdeepCity_SpaceCenter_2F_EventScript_Maxie",
       "flag": "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA"
+    },
+    {
+      "local_id": "LOCALID_HOENN_WINDOW_LUNATONE",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_LUNATONE",
+      "x": 9,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_WindowLunatone",
+      "flag": "FLAG_HOENN_HIDE_LUNATONE_2F"
     }
   ],
   "warp_events": [

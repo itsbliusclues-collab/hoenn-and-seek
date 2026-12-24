@@ -40,6 +40,7 @@ HoennSeek_EventScript_SeekerNeighborNoRoom:
 @ From HoennSeek_EventScript_LabWally (hoenn_arrival.inc) once you've beaten him
 @ at VICTORY ROAD. His rematch team, any time you talk to him, like the leaders.
 HoennSeek_EventScript_LabWallyRematch::
+	call HoennSeek_EventScript_WallyLabStory @ 2.3 H18, H20 (hoenn_stories_wally.inc)
 	msgbox HoennSeek_Text_LabWallyRematch, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennSeek_EventScript_LabWallyRematchNo
 	cleartrainerflag TRAINER_WALLY_VR_5
@@ -60,6 +61,8 @@ HoennSeek_EventScript_PhoneEventVsSeeker::
 	case HOENN_CALL_SEEKER_HOENN, HoennSeek_EventScript_CallSeekerHoenn
 	case HOENN_CALL_GREEN_HOME, HoennSeek_EventScript_CallGreenHome
 	case HOENN_CALL_SINNOH, HoennSeek_EventScript_CallSinnoh
+	case HOENN_CALL_WALLY, HoennSeek_EventScript_CallWally @ hoenn_stories_wally.inc
+	case HOENN_CALL_LAUNCH, HoennSeek_EventScript_CallLaunch
 	releaseall @ no call matched: the end of the chain
 	end
 

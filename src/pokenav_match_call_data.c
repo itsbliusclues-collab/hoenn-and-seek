@@ -336,11 +336,13 @@ static const struct MatchCallStructNPC sBrendanMatchCallHeader =
 static const match_call_text_data_t sWallyTextScripts[] = {
     { HoennSeek_Text_WallyPhone0, ALWAYS_AVAILABLE,              NO_FLAG_TO_SET },
     { HoennSeek_Text_WallyPhone1, FLAG_HOENN_STAMP_WALLACE,      NO_FLAG_TO_SET },
+    { HoennSeek_Text_WallyPhone2, FLAG_HOENN_CALL_WALLY,         NO_FLAG_TO_SET }, // H20
     MATCH_CALL_TEXT_END
 };
 
 static const struct MatchCallLocationOverride sWallyLocationData[] = {
-    { ALWAYS_AVAILABLE,                       MAPSEC_LITTLEROOT_TOWN }, // 2.3: at PROF. BIRCH's lab once he registers
+    { FLAG_HOENN_CALL_WALLY,                  MAPSEC_LITTLEROOT_TOWN }, // 2.3: at PROF. BIRCH's lab once he registers
+    { ALWAYS_AVAILABLE,                       MAPSEC_EVER_GRANDE_CITY }, // H20: from his VICTORY ROAD call on
     { 0xFFFF,                                 MAPSEC_NONE }
 };
 

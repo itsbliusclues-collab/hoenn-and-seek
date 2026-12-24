@@ -4591,6 +4591,98 @@
         "SLATEPORT's MUSEUM put an old passenger list on show upstairs. It's from the ABANDONED SHIP.",
         "My cousin sailed past that ship at night. He swears he heard a bell on the deck."
       ]
+    },
+    "STORY_WALLY_HOME": {
+      "kind": "story",
+      "if": [
+        {
+          "defeated": "TRAINER_WALLY_VR_2"
+        },
+        {
+          "var": "VAR_HOENN_STORY_WALLY",
+          "below": 5
+        }
+      ],
+      "text": [
+        "WALLY's mother says he hasn't been home since he went off to train.",
+        "He's at PROF. BIRCH's lab in LITTLEROOT these days. I wonder what's keeping him."
+      ]
+    },
+    "STORY_WALLY_REMEDY": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_STORY_WALLY",
+          "min": 5
+        },
+        {
+          "var": "VAR_HOENN_STORY_WALLY",
+          "below": 9
+        }
+      ],
+      "text": [
+        "The herbalist in our HERB SHOP knows a remedy for the lungs.",
+        "She'd need our spring's steam for it, though, and a film star won't get out of the water!"
+      ]
+    },
+    "STORY_WALLY_ROAD": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_STORY_WALLY",
+          "min": 9
+        },
+        {
+          "var": "VAR_HOENN_STORY_WALLY",
+          "below": 12
+        }
+      ],
+      "text": [
+        "There's a boy with a GARDEVOIR who wants to walk all of VICTORY ROAD alone.",
+        "He stops to rest, then he gets up again. The challengers all talk about him."
+      ]
+    },
+    "STORY_LAUNCH_GULLS": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_GULLS_DONE"
+        }
+      ],
+      "text": [
+        "No launch this week. WINGULL are nesting all around the pad!",
+        "The scientist in the SPACE CENTER is at his wits' end. He'd thank anyone who could coax them off."
+      ]
+    },
+    "STORY_WINDOW_LUNATONE": {
+      "kind": "story",
+      "if": [
+        {
+          "not_flag": "FLAG_HOENN_LUNATONE_HOME"
+        }
+      ],
+      "text": [
+        "I saw it from the beach! Something round was glowing in the SPACE CENTER's upstairs window.",
+        "It's only there at night. It looked like a little moon."
+      ]
+    },
+    "STORY_LAUNCH": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_LUNATONE_HOME"
+        },
+        {
+          "flag": "FLAG_HOENN_GULLS_DONE"
+        },
+        {
+          "not_flag": "FLAG_HOENN_LAUNCH_DONE"
+        }
+      ],
+      "text": [
+        "The launch crew are only two parts short now!",
+        "When that rocket goes up, the whole island will be on the front lawn. I've packed already."
+      ]
     }
   },
   "rumors": {
@@ -5514,7 +5606,9 @@
         "TIP_LEVEL_CAP",
         "RUMOR_WAILORD",
         "RUMOR_NIGHT_DIVE",
-        "STORY_ERRAND_BASE_FAN"
+        "STORY_ERRAND_BASE_FAN",
+        "STORY_WINDOW_LUNATONE",
+        "STORY_LAUNCH_GULLS"
       ]
     },
     {
@@ -5629,7 +5723,8 @@
         "TIP_TIMES",
         "RUMOR_SLAKING",
         "RUMOR_RALTS",
-        "STORY_ERRAND_TYPE_KID"
+        "STORY_ERRAND_TYPE_KID",
+        "STORY_WALLY_HOME"
       ]
     },
     {
@@ -5997,7 +6092,8 @@
       "lines": [
         "STORY_WISH_MONDAY",
         "STORY_WISHES",
-        "RUMOR_JIRACHI"
+        "RUMOR_JIRACHI",
+        "STORY_WINDOW_LUNATONE"
       ]
     },
     {
@@ -6006,7 +6102,8 @@
       "key": "SpaceCenterWoman",
       "lines": [
         "STORY_SIGNAL",
-        "RUMOR_DEOXYS"
+        "RUMOR_DEOXYS",
+        "STORY_LAUNCH"
       ]
     },
     {
@@ -6243,7 +6340,8 @@
       "script": "PetalburgCity_EventScript_Gentleman",
       "key": "React_PetalburgGentleman",
       "lines": [
-        "STORY_ERRAND_TYPE_KID"
+        "STORY_ERRAND_TYPE_KID",
+        "STORY_WALLY_HOME"
       ],
       "react": true
     },
@@ -6469,7 +6567,8 @@
         "STORY_SPOINK_PEARL",
         "STORY_SECOND_EGG",
         "STORY_ERRAND_HOT_EGG",
-        "STORY_VISITOR_BERTHA"
+        "STORY_VISITOR_BERTHA",
+        "STORY_WALLY_REMEDY"
       ]
     },
     {
@@ -6512,7 +6611,9 @@
       "script": "MossdeepCity_EventScript_Woman",
       "key": "H63_MossdeepWoman",
       "lines": [
-        "STORY_STEVENS_ARON"
+        "STORY_STEVENS_ARON",
+        "STORY_LAUNCH_GULLS",
+        "STORY_LAUNCH"
       ]
     },
     {
@@ -6550,7 +6651,8 @@
       "script": "EverGrandeCity_PokemonCenter_1F_EventScript_Woman",
       "key": "H68_EverGrandePCWoman",
       "lines": [
-        "STORY_E4_OPEN_HOUSE"
+        "STORY_E4_OPEN_HOUSE",
+        "STORY_WALLY_ROAD"
       ]
     },
     {

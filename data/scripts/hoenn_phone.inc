@@ -221,6 +221,7 @@ HoennSeek_EventScript_BirchGivesNumbers::
 @ Replaces VictoryRoad_1F_EventScript_ExitWally (map.json swap). He asks for your
 @ number after the first win; his calls arm the rematch (src/hoenn_phone.c).
 HoennSeek_EventScript_VRWally::
+	goto_if_eq VAR_HOENN_STORY_WALLY, HOENN_WALLY_MET, HoennSeek_EventScript_WallyFinal @ 2.3 H20 (hoenn_stories_wally.inc)
 	trainerbattle_single TRAINER_WALLY_VR_2, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat, HoennSeek_EventScript_VRWallyRegister
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_VRWallyRematch
@@ -555,6 +556,21 @@ HoennSeek_Text_WallyCallLab::
 	.string "the POKéMON at his lab.\p"
 	.string "Come by anytime. I'll always\n"
 	.string "be ready for a battle!$"
+
+HoennSeek_Text_WallyPhone2::
+	.string "WALLY: Hi, {PLAYER}! I'm in\n"
+	.string "VICTORY ROAD, or at the far side\l"
+	.string "of it, in EVER GRANDE CITY.\p"
+	.string "It's my road now. Come and walk\n"
+	.string "it with me sometime!$"
+
+HoennSeek_Text_WallyCallEverGrande::
+	.string "{PLAYER}, it's WALLY!\p"
+	.string "You can see the whole LEAGUE\n"
+	.string "from EVER GRANDE CITY at night.\p"
+	.string "Dad called just to say good\n"
+	.string "night. He didn't ask me to come\l"
+	.string "home once!$"
 
 HoennSeek_Text_WallyRegister::
 	.string "WALLY: That was amazing… Can I\n"

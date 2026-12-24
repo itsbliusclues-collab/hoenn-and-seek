@@ -377,6 +377,15 @@ u16 HoennDerbyJudge(void);                // H12
 // 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
 void HoennUpdateStoriesHoenn(void);
+
+// 2.3 Hoenn stories H18-H23: WALLY and the MOSSDEEP launch (src/hoenn_stories_wally.c)
+void HoennUpdateStoriesWally(void);        // every map load, after HoennUpdateVsSeeker
+bool32 HoennIsWallyStoryTrainer(const struct Trainer *trainer);
+bool32 HoennWallyFollowerOverride(u32 *species, bool32 *shiny, bool32 *female);
+const u8 *HoennWallyFollowerScript(void);
+bool32 HoennIsWallyFollowGfx(u32 species); // SpeciesToGraphicsInfo
+bool32 HoennWallyOnStep(void);             // TryStartStepCountScript
+u16 HoennWallyDueCall(void);               // the event-call chain
 u16 HoennPagesFound(void);                // H24
 u16 HoennTwinsRaceWinner(void);           // H25
 void HoennGiveRecipePokeblocks(void);     // H26

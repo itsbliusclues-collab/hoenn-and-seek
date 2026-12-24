@@ -1928,6 +1928,24 @@ HoennSeek_Text_Hint_LineStoryLotteryForgery::
 HoennSeek_Text_Hint_LineStoryStevensAron::
 	.string "Something has been chewing on the\nmetal in STEVEN's house while\lhe's away.\pI heard a little “ron, ron”\nthrough the window. An ARON, all\lthe way out here?$"
 
+HoennSeek_Text_Hint_LineStoryWallyHome::
+	.string "WALLY's mother says he hasn't been\nhome since he went off to train.\pHe's at PROF. BIRCH's lab in\nLITTLEROOT these days. I wonder\lwhat's keeping him.$"
+
+HoennSeek_Text_Hint_LineStoryWallyRemedy::
+	.string "The herbalist in our HERB SHOP\nknows a remedy for the lungs.\pShe'd need our spring's steam for\nit, though, and a film star won't\lget out of the water!$"
+
+HoennSeek_Text_Hint_LineStoryWallyRoad::
+	.string "There's a boy with a GARDEVOIR who\nwants to walk all of VICTORY\lROAD alone.\pHe stops to rest, then he gets up\nagain. The challengers all talk\labout him.$"
+
+HoennSeek_Text_Hint_LineStoryLaunchGulls::
+	.string "No launch this week. WINGULL are\nnesting all around the pad!\pThe scientist in the SPACE CENTER\nis at his wits' end. He'd thank\lanyone who could coax them off.$"
+
+HoennSeek_Text_Hint_LineStoryWindowLunatone::
+	.string "I saw it from the beach! Something\nround was glowing in the SPACE\lCENTER's upstairs window.\pIt's only there at night. It\nlooked like a little moon.$"
+
+HoennSeek_Text_Hint_LineStoryLaunch::
+	.string "The launch crew are only two parts\nshort now!\pWhen that rocket goes up, the\nwhole island will be on the front\llawn. I've packed already.$"
+
 HoennSeek_Text_Hint_LineStoryShoalBell::
 	.string "The old man in SHOAL CAVE makes\nSHELL BELLS from the cave's salt\land shells.\pThey say he wants to make one big\nenough for our lake.$"
 

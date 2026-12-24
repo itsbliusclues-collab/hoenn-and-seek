@@ -1088,7 +1088,8 @@ HoennSeek_Text_ClassRoxanneBye:
 @ house; he dug the tunnel by hand to reach her) wants to propose, and lost the
 @ ring in the rubble. Three rocks appear in the tunnel's south side; the ring
 @ is under the third, where a WHISMUR naps (talk to it first). A slice of the
-@ wedding cake: a RARE CANDY. (WALLY at the wedding waits for H18.)
+@ wedding cake: a RARE CANDY. After H18, WALLY
+@ carries the rings.
 HoennSeek_EventScript_WandasBoyfriend::
 	lock
 	faceplayer
@@ -1118,8 +1119,13 @@ HoennSeek_EventScript_RingReturn:
 	end
 HoennSeek_EventScript_RingEngaged:
 	msgbox HoennSeek_Text_RingEngaged, MSGBOX_DEFAULT
+	call_if_ge VAR_HOENN_STORY_WALLY, HOENN_WALLY_TOLD_THEM, HoennSeek_EventScript_RingWally @ H18
 	release
 	end
+
+HoennSeek_EventScript_RingWally:
+	msgbox HoennSeek_Text_RingWally, MSGBOX_DEFAULT
+	return
 
 @ The three rubble rocks (one script; the ring is under rock 3). ROCK SMASH as
 @ in EventScript_RockSmash, without its wild encounter.
@@ -1264,6 +1270,11 @@ HoennSeek_Text_RingEngaged:
 	.string "Thank you for finding the ring.\n"
 	.string "She still doesn't know it was\l"
 	.string "lost. Let's keep it that way.$"
+
+HoennSeek_Text_RingWally:
+	.string "WALLY's carrying the rings! He\n"
+	.string "says he won't stop to rest once,\l"
+	.string "all the way down the aisle.$"
 
 HoennSeek_Text_RingGravel:
 	.string "Just gravel under this one.$"

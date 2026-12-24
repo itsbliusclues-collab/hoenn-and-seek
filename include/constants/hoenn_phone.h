@@ -124,6 +124,8 @@
 #define HOENN_CALL_23_STORIES_FIRST 200
 #define HOENN_CALL_23_STORIES_LAST  229
 #define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
+#define HOENN_CALL_WALLY (HOENN_CALL_23_STORIES_FIRST + 9) // H20: WALLY is going into VICTORY ROAD alone (src/hoenn_stories_wally.c)
+#define HOENN_CALL_LAUNCH (HOENN_CALL_23_STORIES_FIRST + 10) // H23: MAY, it's launch day in MOSSDEEP
 
 // H10-H17 (205-208): src/hoenn_stories_sea.c, data/scripts/hoenn_stories_sea.inc
 #define HOENN_CALL_PEEKO  (HOENN_CALL_23_STORIES_FIRST + 5) // H13, MAY: BRINEY's WINGULL is missing

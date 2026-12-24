@@ -159,6 +159,10 @@ DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
 # Flag groups whose objects are never visible at the same time: (side A, side B).
 # Each must be a story fact, checked in the scripts that set the flags.
 EXCLUSIVE = [
+    # H19: the film crew stops while BERTHA soaks (HoennUpdateStoriesWally, src/hoenn_stories_wally.c).
+    ({"FLAG_HOENN_HIDE_VISITOR_BERTHA"}, {"FLAG_HOENN_HIDE_SPRING_FILM"}),
+    # H21, H23: launch day comes after all six WINGULL have flown off (same file).
+    ({"FLAG_HOENN_HIDE_GULLS_FRONT", "FLAG_HOENN_HIDE_GULLS_CLIFF", "FLAG_HOENN_HIDE_GULLS_BACK"}, {"FLAG_HOENN_HIDE_LAUNCH_CROWD"}),
     # Sinnoh visitors S5: VIRIDIAN's CONTEST LOBBY BLACK BELT steps out while
     # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
     # clears the other).

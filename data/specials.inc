@@ -1020,3 +1020,14 @@ gSpecials::
 	def_special HoennCratesFound
 	def_special HoennDerbyTarget
 	def_special HoennDerbyJudge
+	def_special HoennWallyWalkStart           @ 2.3 H18-H23 (hoenn_stories_wally.c), down to HoennLaunchSmoke
+	def_special HoennPlaceWhereFollowerIs
+	def_special HoennSpringLightIsRight
+	def_special HoennTakePokeblock
+	def_special HoennGiveGullPokeblock
+	def_special HoennHasAnyRod
+	def_special HoennPartyCanSplash
+	def_special HoennLaunchIsToday
+	def_special HoennLaunchBegun
+	def_special HoennLaunchSmoke
+	def_special HoennWallyWeeklyPrize
