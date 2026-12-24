@@ -24,6 +24,22 @@ OlivineCity_Shipwright_hoenn_EventScript_Sign1::
 	msgbox OlivineCity_Shipwright_hoenn_Text_Sign1, MSGBOX_SIGN
 	end
 
+OlivineCity_Shipwright_hoenn_EventScript_Sign2::
+	msgbox OlivineCity_Shipwright_hoenn_Text_Sign2, MSGBOX_SIGN
+	end
+
+OlivineCity_Shipwright_hoenn_EventScript_Sign3::
+	msgbox OlivineCity_Shipwright_hoenn_Text_Sign3, MSGBOX_SIGN
+	end
+
+OlivineCity_Shipwright_hoenn_EventScript_Sign4::
+	msgbox OlivineCity_Shipwright_hoenn_Text_Sign4, MSGBOX_SIGN
+	end
+
+OlivineCity_Shipwright_hoenn_EventScript_Sign5::
+	msgbox OlivineCity_Shipwright_hoenn_Text_Sign5, MSGBOX_SIGN
+	end
+
 OlivineCity_Shipwright_hoenn_Text_Npc0:
 	.string "We repair every ship that docks\nin OLIVINE.\pThe shipyard in SLATEPORT sent us\nthese plans so we can fix their\lferry when it's in port.$"
 
@@ -34,7 +50,19 @@ OlivineCity_Shipwright_hoenn_Text_Npc2:
 	.string "Steel hulls, strong as a STEELIX!\nWell, almost.$"
 
 OlivineCity_Shipwright_hoenn_Text_Sign0:
-	.string "Blueprints for a new ferry.\nThey're stamped “S.S. TIDAL,\lSLATEPORT SHIPYARD.”$"
+	.string "Saws, planes and hammers. Every\none hangs in its place.$"
 
 OlivineCity_Shipwright_hoenn_Text_Sign1:
-	.string "Blueprints for a new ferry.\nThey're stamped “S.S. TIDAL,\lSLATEPORT SHIPYARD.”$"
+	.string "Saws, planes and hammers. Every\none hangs in its place.$"
+
+OlivineCity_Shipwright_hoenn_Text_Sign2:
+	.string "Saws, planes and hammers. Every\none hangs in its place.$"
+
+OlivineCity_Shipwright_hoenn_Text_Sign3:
+	.string "Crates of bolts and planks, marked\n“S.S. AQUA, SPARE PARTS.”$"
+
+OlivineCity_Shipwright_hoenn_Text_Sign4:
+	.string "Crates of bolts and planks, marked\n“S.S. AQUA, SPARE PARTS.”$"
+
+OlivineCity_Shipwright_hoenn_Text_Sign5:
+	.string "Crates of bolts and planks, marked\n“S.S. AQUA, SPARE PARTS.”$"

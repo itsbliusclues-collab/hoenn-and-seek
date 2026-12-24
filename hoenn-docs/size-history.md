@@ -480,3 +480,4 @@ Add your row at the end.
 | TRAINER STATS replaces TRAINER IVs and TRAINER EVs; one Pokémon can fight double battles with PARTY LIMIT 1; LUCAS and EVO LIMIT (Dec 23, Brock): +720 B release, +144 B debug | 26,453,636 / 6,934 KB | 26,570,196 / 6,822 KB | 256,376 B (97.80%, release, unchanged) |
 | Start-of-game settings and TRAINER STATS, merged with the night lights and the runs that limit catching (Dec 23, Brock) | 26,458,580 / 6,929 KB | 26,574,884 / 6,815 KB | 256,376 B (97.80%, release, unchanged) |
 | ABSOL roams ROUTES 119 to 121, ROUTE 121 storms (Dec 23, Dec 9 plan section 1): +400 B release, +336 B debug | 26,458,980 / 6,929 KB | 26,575,220 / 6,815 KB | 256,380 B (97.80%, release, +4 B) |
+| New rooms for six OLIVINE buildings, each with an upstairs, and ECRUTEAK's dance teacher (Dec 23): +11,264 B release, +11,280 B debug | 26,469,844 / 6,918 KB | 26,586,164 / 6,804 KB | 256,376 B (97.80%, release, unchanged) |

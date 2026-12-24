@@ -19,6 +19,22 @@ OlivineCity_TackleShop_hoenn_EventScript_Sign1::
 	msgbox OlivineCity_TackleShop_hoenn_Text_Sign1, MSGBOX_SIGN
 	end
 
+OlivineCity_TackleShop_hoenn_EventScript_Sign2::
+	msgbox OlivineCity_TackleShop_hoenn_Text_Sign2, MSGBOX_SIGN
+	end
+
+OlivineCity_TackleShop_hoenn_EventScript_Sign3::
+	msgbox OlivineCity_TackleShop_hoenn_Text_Sign3, MSGBOX_SIGN
+	end
+
+OlivineCity_TackleShop_hoenn_EventScript_Sign4::
+	msgbox OlivineCity_TackleShop_hoenn_Text_Sign4, MSGBOX_SIGN
+	end
+
+OlivineCity_TackleShop_hoenn_EventScript_Sign5::
+	msgbox OlivineCity_TackleShop_hoenn_Text_Sign5, MSGBOX_SIGN
+	end
+
 OlivineCity_TackleShop_hoenn_Text_Npc1:
 	.string "A LURE BALL for anything you hook,\na NET BALL for WATER and\lBUG types…\pAnd a DIVE BALL for anything you\nmeet under the waves. This shop\lhas all three!$"
 
@@ -26,4 +42,16 @@ OlivineCity_TackleShop_hoenn_Text_Sign0:
 	.string "Fishing line, hooks and lures,\nsorted by size.$"
 
 OlivineCity_TackleShop_hoenn_Text_Sign1:
+	.string "Fishing line, hooks and lures,\nsorted by size.$"
+
+OlivineCity_TackleShop_hoenn_Text_Sign2:
+	.string "Fishing line, hooks and lures,\nsorted by size.$"
+
+OlivineCity_TackleShop_hoenn_Text_Sign3:
+	.string "Fishing line, hooks and lures,\nsorted by size.$"
+
+OlivineCity_TackleShop_hoenn_Text_Sign4:
+	.string "Fishing line, hooks and lures,\nsorted by size.$"
+
+OlivineCity_TackleShop_hoenn_Text_Sign5:
 	.string "Fishing line, hooks and lures,\nsorted by size.$"

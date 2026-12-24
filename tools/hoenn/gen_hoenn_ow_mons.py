@@ -63,10 +63,10 @@ def tileset_attrs():
     standing on top)."""
     sym2path = {}
     for m in re.finditer(r"const u16 (gMetatile(?:s|Attributes)_\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\)",
-                         open(P("src/data/tilesets/metatiles.h")).read()):
+                         open(P("src/data/tilesets/metatiles.h")).read() + open(P("src/data/tilesets/hoenn_harbor.h")).read()):
         sym2path[m.group(1)] = m.group(2)
     ts = {}
-    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};", open(P("src/data/tilesets/headers.h")).read(), re.S):
+    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};", open(P("src/data/tilesets/headers.h")).read() + open(P("src/data/tilesets/hoenn_harbor.h")).read(), re.S):
         a = re.search(r"\.metatileAttributes = (\w+)", m.group(2))
         g = re.search(r"\.metatiles = (\w+)", m.group(2))
         if a and a.group(1) in sym2path and g and g.group(1) in sym2path:

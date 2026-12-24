@@ -17,7 +17,7 @@ for line in enum.splitlines():
         names[v] = m.group(1); v += 1
 
 def tileset_attr_path(sym):
-    t = open(os.path.join(ROOT, "src/data/tilesets/metatiles.h")).read()
+    t = "".join(open(os.path.join(ROOT, "src/data/tilesets", h)).read() for h in ("metatiles.h", "hoenn_harbor.h"))
     m = re.search(r"gMetatileAttributes_" + sym + r"\[\] = INCBIN_U(16|32)\(\"([^\"]+)\"\)", t)
     return (m.group(2), int(m.group(1)) // 8) if m else (None, None)
 

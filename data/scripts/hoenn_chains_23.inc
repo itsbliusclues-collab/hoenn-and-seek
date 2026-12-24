@@ -336,7 +336,7 @@ HoennSeek_EventScript_ChainMortyTowerAfter:
 	release
 	end
 
-@ The dance teacher's house (EcruteakCity_DanceTeacher_hoenn, 5,4, between the two
+@ The dance teacher's house (EcruteakCity_DanceTeacher_hoenn, 3,4, between the two
 @ students; its object is in buildings.json): step 3, then the rest of that weekend.
 HoennSeek_EventScript_ChainMortyDance::
 	lock

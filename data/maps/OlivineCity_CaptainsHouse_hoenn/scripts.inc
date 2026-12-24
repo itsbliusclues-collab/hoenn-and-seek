@@ -15,8 +15,22 @@ OlivineCity_CaptainsHouse_hoenn_EventScript_Npc1::
 	release
 	end
 
+OlivineCity_CaptainsHouse_hoenn_EventScript_Sign0::
+	msgbox OlivineCity_CaptainsHouse_hoenn_Text_Sign0, MSGBOX_SIGN
+	end
+
+OlivineCity_CaptainsHouse_hoenn_EventScript_Sign1::
+	msgbox OlivineCity_CaptainsHouse_hoenn_Text_Sign1, MSGBOX_SIGN
+	end
+
 OlivineCity_CaptainsHouse_hoenn_Text_Npc1:
 	.string "My husband still tells the story\nof the night a LAPRAS led his ship\lthrough the fog off CIANWOOD.\pI've heard it three hundred times.\nI still like it.$"
+
+OlivineCity_CaptainsHouse_hoenn_Text_Sign0:
+	.string "Forty years of logbooks, and one\nvery worn book about LAPRAS.$"
+
+OlivineCity_CaptainsHouse_hoenn_Text_Sign1:
+	.string "Forty years of logbooks, and one\nvery worn book about LAPRAS.$"
 
 OlivineCity_CaptainsHouse_hoenn_Text_RateIntro::
 	.string "Forty years I captained ships out\nof this port. You learn to read\la crew.\pLet's have a look at\nyour {STR_VAR_1}…$"

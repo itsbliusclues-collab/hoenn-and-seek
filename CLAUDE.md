@@ -66,6 +66,7 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 
 - **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** `hoenn-docs/last-content-plan.md` has the order, who has what, and the flags and vars each part may use: read it before you start one. It's what these lists in `hoenn-docs/` give as left: `2.3-plan.md` (P3's rooms, P11's routines and night patrol), `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 1, 2, 3 and 5). What Bryan shelved there stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
 - **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** It's what these lists in `hoenn-docs/` give as left: `2.3-plan.md` (P3's rooms, P11's routines and night patrol), `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 2 to 5). What Bryan shelved there stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
+- **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** It's what these lists in `hoenn-docs/` give as left: `2.3-plan.md` (P11's routines and night patrol), `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 1 to 5). What Bryan shelved there stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
 - **`hoenn` is the only branch to build on.** 1.0, 2.0, 2.1, 2.2 (PANGEA) and everything finished of 2.3 are in it. The `hoenn-2.1` and `hoenn-2.2` branches, the builder lanes and the reviewer are history; "lane A" and "lane B" in file, flag and var names are left over from them and mean nothing else.
 - **The last build that went out is v2.2.1**, a playtest build (Dec 6). `HOENN_PLAYTEST_UNLOCK_SETTINGS` (`include/config/hoenn_playtest.h`) is still on, and must be off before a stable release.
 
@@ -90,6 +91,12 @@ What's left after roaming ABSOL, Dec 23 (the linker prints the first two at the 
 |---|---|---|
 | ROM | 26,458,980 B release, 26,575,220 B debug | 6,929 KB, 6,815 KB |
 | **EWRAM** | 256,380 B (97.80%) | **5,764 B** |
+What's left after OLIVINE's new rooms, Dec 23 (the linker prints the first two at the end of a build):
+
+| | Used | Left |
+|---|---|---|
+| ROM | 26,469,844 B release, 26,586,164 B debug | 6,918 KB, 6,804 KB |
+| **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 

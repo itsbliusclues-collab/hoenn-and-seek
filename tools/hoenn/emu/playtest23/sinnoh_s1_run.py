@@ -19,7 +19,7 @@ E = Emu("pt.gba", "pt.elf")
 V = [
     ("MAYLENE", "CianwoodCity_hns", (16, 33), ("MON", 9), "SUN", "ITEM_FOCUS_SASH"),
     ("WAKE", "LakeOfRage_hns", (49, 32), ("SAT", 12), "MON", "ITEM_CHOICE_BAND"),
-    ("FANTINA", "EcruteakCity_DanceTeacher_hoenn", (9, 6), ("THU", 22), "MON", "ITEM_DUSK_STONE"),
+    ("FANTINA", "EcruteakCity_DanceTeacher_hoenn", (6, 3), ("THU", 22), "MON", "ITEM_DUSK_STONE"),
     ("CANDICE", "Mahoganytown_hns", (19, 13), ("SUN", 12), "MON", "ITEM_ICY_ROCK"),
     ("AARON", "NationalPark_Normal_hns", (28, 26), ("TUE", 9), "MON", "ITEM_BRIGHT_POWDER"),
 ]

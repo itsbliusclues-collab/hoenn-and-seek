@@ -1054,6 +1054,7 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){43, 44, 299, 300}, 4, FALSE, FALSE }, // PalletTown_House2_hns
     { (const u16[]){9, 2}, 2, FALSE, FALSE }, // Route34_FishingShack_hoenn
     { (const u16[]){46, 12}, 2, FALSE, FALSE }, // OlivineCity_HarborOffice_hoenn
+    { (const u16[]){204, 3}, 2, FALSE, FALSE }, // OlivineCity_HarborOffice_2F_hoenn
     { (const u16[]){11, 13}, 2, FALSE, FALSE }, // OlivineCity_SailorsHouse_hoenn
     { (const u16[]){56}, 1, FALSE, FALSE }, // OlivineCity_CaptainsHouse_hoenn
     { (const u16[]){9}, 1, FALSE, FALSE }, // OlivineCity_TackleShop_hoenn

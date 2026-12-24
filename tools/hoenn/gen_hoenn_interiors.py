@@ -23,7 +23,8 @@ top layer only). This tool turns those rooms into real layouts:
   - stairs: the mockups stack HnS's own staircases (NewBarkTown_PlayersHouse_1F/2F's) with
     room.py's up_stairs/down_stairs. A stacked primary piece keeps the drawing on both of its
     layers (see the merge below), so the steps come out whole over the room's own wall. The up
-    mat is an east-arrow warp (stand on it, press right), the down mat a west-arrow warp.
+    mat is an east-arrow warp (stand on it, press right), the down mat a west-arrow warp. The
+    OLIVINE homes use the lighthouse's own staircases, whose down mat is an east arrow too.
 
 data/hoenn/interiors.json lists the rooms: {name: the map folder, mockup: the start of the
 mockup building's title, floor: which of its floors (0 = 1F), exit: [x, y] (optional),
@@ -62,6 +63,7 @@ SOLID_PIECES = {
 NOT_WARP_PIECES = {
     'gTileset_SilphCo_Hns': {892},
 }
+HARBOR = 'gTileset_OlivineHarbor_Hoenn'   # our copies of port and lighthouse pieces (harbor.py)
 TWO_LAYER_PIECES = {235, 236, 243, 244, 251, 252, 242, 250, 218, 219, 220, 226, 227, 228}
 
 
@@ -108,7 +110,7 @@ def load_mockups():
     PIL.Image.open = lambda *a, **k: Dummy()     # kanto.py prints the saved sheet's size
     argv, cwd = sys.argv, os.getcwd()
     try:
-        for n in ("ecruteak", "kanto", "saffron"):
+        for n in ("ecruteak", "kanto", "saffron", "olivine"):
             sys.argv = ["mockup", os.devnull]
             runpy.run_path(os.path.join(MOCKUPS, n + ".py"), run_name="__main__")
     finally:
@@ -125,8 +127,9 @@ SYM_DIRS = {}
 def tileset_dir(sym):
     """gTileset_Foo_Hns -> data/tilesets/secondary/foo_hns (from src/data/tilesets/headers.h)."""
     if not SYM_DIRS:
-        heads = open(P("src/data/tilesets/headers.h")).read()
-        mets = open(P("src/data/tilesets/metatiles.h")).read()
+        ours = open(P("src/data/tilesets/hoenn_harbor.h")).read()   # gen_hoenn_harbor_tiles.py's
+        heads = open(P("src/data/tilesets/headers.h")).read() + ours
+        mets = open(P("src/data/tilesets/metatiles.h")).read() + ours
         for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};", heads, re.S):
             mt = re.search(r"\.metatiles\s*=\s*(\w+)", m.group(2))
             if not mt:
@@ -197,6 +200,7 @@ def main():
 
     votes = vote_table(layouts, ours)
     buildings, pairs = load_mockups()
+    import harbor  # noqa: E402  (load_mockups puts the mockups' folder on the path)
 
     p_syms = {}
     for k, (prim, sec) in {
@@ -209,6 +213,7 @@ def main():
             'SS': ('gTileset_Johto_Building_Hns', 'gTileset_ssaqua_Hns'),
             'DAY': ('gTileset_Johto_Building_Hns', 'gTileset_PokemonDayCare_Hns'),
             'SILPH': ('gTileset_Johto_Building_Hns', 'gTileset_SilphCo_Hns'),
+            'HB': ('gTileset_Johto_Building_Hns', HARBOR),
             'CELA': ('gTileset_Johto_Building_Hns', 'gTileset_CeladonApartments_Hns')}.items():
         p_syms[k] = (prim, sec)
 
@@ -299,7 +304,16 @@ def main():
                 t = S_ts
             return t, t.layers(m), t.attr(m)
 
+        def solid(k, entry):
+            """An entry whose tile has no see-through pixel (so nothing under it shows)."""
+            t = entry & 0x3FF
+            return t != 0 and all(c for line in pairs(k).tiles[t] for c in line)
+
         def vote(m):
+            if sec == HARBOR and m - 640 in range(len(harbor.PIECES)):   # as in the tileset it's from
+                src, m0 = harbor.PIECES[m - 640]
+                c = votes.get((p_syms[src][1], m0))
+                return c.most_common(1)[0][0] if c else None
             c = votes.get((prim if m < 640 else sec, m))
             return c.most_common(1)[0][0] if c else None
 
@@ -341,6 +355,8 @@ def main():
                             piece = lp[4:8] if any(e & 0x3FF for e in lp[4:8]) else lp[0:4]
                             for i in range(4):
                                 if piece[i] & 0x3FF:
+                                    if solid(key, entries[4 + i]):   # the lighthouse draws its walls on
+                                        entries[i] = entries[4 + i]  # the top layer: keep them behind
                                     entries[4 + i] = piece[i]
                         if (ap & 0xFF) or not (attr & 0xFF):
                             attr = ap
@@ -372,6 +388,8 @@ def main():
             sys.exit("%s: %d exit mats %s (set \"exit\")" % (rc["name"], len(exits), exits))
         ups = [(x, y) for (b_, x, y) in warp_tiles if b_ == MB_EAST_ARROW_WARP]
         downs = [(x, y) for (b_, x, y) in warp_tiles if b_ == MB_WEST_ARROW_WARP]
+        if rc.get("floor", 0) and not downs:    # the lighthouse's stairs down by a right wall: an east arrow
+            ups, downs = [], ups
         warps_out[rc["name"]] = {"exit": list(exits[0]) if exits else None,
                                  "up": list(ups[0]) if ups else None,
                                  "down": list(downs[0]) if downs else None,

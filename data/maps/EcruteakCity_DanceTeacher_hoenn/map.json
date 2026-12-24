@@ -17,8 +17,8 @@
     {
       "local_id": "LOCALID_ECRUTEAK_CITY_DANCE_TEACHER_HOENN_0",
       "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN_HNS",
-      "x": 5,
-      "y": 7,
+      "x": 3,
+      "y": 6,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -31,7 +31,7 @@
     {
       "local_id": "LOCALID_ECRUTEAK_CITY_DANCE_TEACHER_HOENN_1",
       "graphics_id": "OBJ_EVENT_GFX_KIMONO_HNS",
-      "x": 4,
+      "x": 2,
       "y": 4,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
@@ -45,7 +45,7 @@
     {
       "local_id": "LOCALID_ECRUTEAK_CITY_DANCE_TEACHER_HOENN_2",
       "graphics_id": "OBJ_EVENT_GFX_KIMONO_HNS",
-      "x": 6,
+      "x": 4,
       "y": 4,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
@@ -60,7 +60,7 @@
       "local_id": "LOCALID_ECRUTEAK_CITY_DANCE_TEACHER_HOENN_3",
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_EEVEE",
       "x": 7,
-      "y": 6,
+      "y": 7,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -73,8 +73,8 @@
     {
       "local_id": "LOCALID_ECRUTEAK_CITY_DANCE_TEACHER_HOENN_4",
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_UMBREON",
-      "x": 10,
-      "y": 3,
+      "x": 8,
+      "y": 5,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -87,7 +87,7 @@
     {
       "local_id": "LOCALID_HOENN_CHAIN_MORTY_DANCE",
       "graphics_id": "OBJ_EVENT_GFX_MORTY_HNS",
-      "x": 5,
+      "x": 3,
       "y": 4,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -101,10 +101,10 @@
     {
       "local_id": "LOCALID_HOENN_VISITOR_FANTINA",
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_FANTINA",
-      "x": 9,
-      "y": 6,
+      "x": 6,
+      "y": 3,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -115,8 +115,8 @@
     {
       "local_id": "LOCALID_HOENN_VISITOR_FANTINA_MON",
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MISMAGIUS",
-      "x": 10,
-      "y": 6,
+      "x": 7,
+      "y": 3,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -129,7 +129,7 @@
   ],
   "warp_events": [
     {
-      "x": 4,
+      "x": 5,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_ECRUTEAK_CITY_HNS",

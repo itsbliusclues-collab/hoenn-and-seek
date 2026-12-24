@@ -28,26 +28,6 @@ OlivineCity_HarborOffice_hoenn_EventScript_Sign2::
 	msgbox OlivineCity_HarborOffice_hoenn_Text_Sign2, MSGBOX_SIGN
 	end
 
-OlivineCity_HarborOffice_hoenn_EventScript_Sign3::
-	msgbox OlivineCity_HarborOffice_hoenn_Text_Sign3, MSGBOX_SIGN
-	end
-
-OlivineCity_HarborOffice_hoenn_EventScript_Sign4::
-	msgbox OlivineCity_HarborOffice_hoenn_Text_Sign4, MSGBOX_SIGN
-	end
-
-OlivineCity_HarborOffice_hoenn_EventScript_Sign5::
-	msgbox OlivineCity_HarborOffice_hoenn_Text_Sign5, MSGBOX_SIGN
-	end
-
-OlivineCity_HarborOffice_hoenn_EventScript_Sign6::
-	msgbox OlivineCity_HarborOffice_hoenn_Text_Sign6, MSGBOX_SIGN
-	end
-
-OlivineCity_HarborOffice_hoenn_EventScript_Sign7::
-	msgbox OlivineCity_HarborOffice_hoenn_Text_Sign7, MSGBOX_SIGN
-	end
-
 OlivineCity_HarborOffice_hoenn_Text_Npc0:
 	.string "Welcome to the OLIVINE\nHARBOR OFFICE!\pThe S.S. AQUA sails between\nOLIVINE and VERMILION CITY. The\lboard at the port has its\lsailing days.$"
 
@@ -58,25 +38,10 @@ OlivineCity_HarborOffice_hoenn_Text_Npc2:
 	.string "I've waited an hour to ask about\nmy lost luggage. The clerk keeps\ltalking about the weather!$"
 
 OlivineCity_HarborOffice_hoenn_Text_Sign0:
-	.string "Logbooks of every ship that has\ndocked in OLIVINE, going back\lfifty years.$"
+	.string "The sailing board.\pS.S. AQUA: OLIVINE to VERMILION\nand back. HOENN ferry: leaves\lfrom VERMILION.$"
 
 OlivineCity_HarborOffice_hoenn_Text_Sign1:
-	.string "Logbooks of every ship that has\ndocked in OLIVINE, going back\lfifty years.$"
+	.string "The sailing board.\pS.S. AQUA: OLIVINE to VERMILION\nand back. HOENN ferry: leaves\lfrom VERMILION.$"
 
 OlivineCity_HarborOffice_hoenn_Text_Sign2:
 	.string "Tide tables for the waters around\nOLIVINE and CIANWOOD.$"
-
-OlivineCity_HarborOffice_hoenn_Text_Sign3:
-	.string "Tide tables for the waters around\nOLIVINE and CIANWOOD.$"
-
-OlivineCity_HarborOffice_hoenn_Text_Sign4:
-	.string "A chart of the sea routes.\pA line runs from OLIVINE to\nVERMILION, and a long dotted one\lfrom VERMILION far to the south,\lto SLATEPORT CITY in HOENN.$"
-
-OlivineCity_HarborOffice_hoenn_Text_Sign5:
-	.string "A chart of the sea routes.\pA line runs from OLIVINE to\nVERMILION, and a long dotted one\lfrom VERMILION far to the south,\lto SLATEPORT CITY in HOENN.$"
-
-OlivineCity_HarborOffice_hoenn_Text_Sign6:
-	.string "The ship-to-shore radio crackles:\n“…calm seas past CIANWOOD…\llight winds…”$"
-
-OlivineCity_HarborOffice_hoenn_Text_Sign7:
-	.string "The ship-to-shore radio crackles:\n“…calm seas past CIANWOOD…\llight winds…”$"

@@ -54,6 +54,10 @@ OlivineCity_KeepersHouse_hoenn_EventScript_Npc1::
 	msgbox OlivineCity_KeepersHouse_hoenn_Text_Npc1, MSGBOX_NPC
 	end
 
+OlivineCity_KeepersHouse_hoenn_EventScript_Sign0::
+	msgbox OlivineCity_KeepersHouse_hoenn_Text_Sign0, MSGBOX_SIGN
+	end
+
 OlivineCity_KeepersHouse_hoenn_Text_Npc0_Intro:
 	.string "The tide leaves all sorts of\nthings on the rocks below the\lLIGHTHOUSE. I go down every\lmorning. Here's today's find!$"
 
@@ -68,3 +72,6 @@ OlivineCity_KeepersHouse_hoenn_Text_Npc0_Done:
 
 OlivineCity_KeepersHouse_hoenn_Text_Npc1:
 	.string "I've kept the LIGHTHOUSE for\nthirty years, and AMPHY lights the\llamp now.\pJASMINE climbs up every evening\nafter the GYM closes, just to say\lgoodnight to it.$"
+
+OlivineCity_KeepersHouse_hoenn_Text_Sign0:
+	.string "A small stone statue from the\nLIGHTHOUSE. Someone polishes it\levery day.$"

@@ -10,7 +10,7 @@ Status: **everyone is built (Dec 21, PR #374) and has their own battle picture a
 |---|---|---|---|---|
 | MAYLENE | CIANWOOD beach by CHUCK's GYM (16,33) | MON/WED/FRI, morning + day | LUCARIO | FOCUS SASH |
 | CRASHER WAKE | LAKE OF RAGE's south shore (49,32) | TUE/SAT, day + evening | FLOATZEL | CHOICE BAND |
-| FANTINA | ECRUTEAK's dance teacher's house (9,6) | TUE/THU, evening + night | MISMAGIUS | DUSK STONE |
+| FANTINA | ECRUTEAK's dance teacher's house (6,3) | TUE/THU, evening + night | MISMAGIUS | DUSK STONE |
 | CANDICE | MAHOGANY, by the north houses (19,13) | WED/SAT/SUN, morning to evening | FROSLASS | ICY ROCK |
 | AARON | NATIONAL PARK, the Bug-Catching Contest days (28,26) | TUE/THU/SAT, morning + day | DRAPION | BRIGHT POWDER |
 
