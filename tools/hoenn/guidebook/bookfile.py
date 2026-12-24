@@ -10,7 +10,7 @@ How it works
      the second prints those page numbers. If numbers moved anything, it prints again until they hold still.
   3. EPUB: every sheet becomes a picture with the words and links laid invisibly on top (a "fixed layout" EPUB, how
      scanned strategy guides are made). A normal EPUB lets the reader app reflow the text, which breaks maps with pins.
-Needs node with Playwright, and Python's PyMuPDF and Pillow.
+Needs node with Playwright, and Python's PyMuPDF and Pillow, plus imagequant and pyoxipng, which keep the EPUB small.
 """
 import html, io, json, re, shutil, subprocess, sys, urllib.request, zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -65,12 +65,27 @@ def finish_pdf(pdf, chapters):
     doc = pymupdf.open(pdf)
     doc.set_toc([[1, name, page] for name, page in chapters])
     doc.set_metadata({"title": TITLE})
-    doc.save(str(pdf) + ".new", garbage=3, deflate=True)
+    doc.save(str(pdf) + ".new", garbage=3, deflate=True, use_objstms=1)
     Path(str(pdf) + ".new").replace(pdf)
 
 
+def few_colors(im):
+    """The picture as a PNG with as few colors as it can have and still look the same. Most sheets need only
+    64, which makes the EPUB about 30% smaller than 256 colors would. No dithering, which would speckle the pixel art and cost more."""
+    import imagequant, oxipng
+    for most, quality in ((64, 70), (128, 70), (256, 0)):  # quality: 0 to 100, how close it has to come
+        try:
+            small = imagequant.quantize_pil_image(im, dithering_level=0, max_colors=most, min_quality=quality)
+            break
+        except RuntimeError:  # can't come that close with so few colors
+            continue
+    png = io.BytesIO()
+    small.save(png, "PNG")
+    return oxipng.optimize_from_memory(png.getvalue(), level=2)
+
+
 def draw(job):
-    """One sheet: (number, png or jpg, picture bytes, its words and links as HTML)."""
+    """One sheet: (number, picture, its words and links as HTML)."""
     import pymupdf
     from PIL import Image
     pdf, first, last = job
@@ -80,11 +95,6 @@ def draw(job):
         k = W / page.rect.width
         pix = page.get_pixmap(matrix=pymupdf.Matrix(PICTURE / page.rect.width, PICTURE / page.rect.width), alpha=False)
         im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-        # Pixel art and flat color are smallest and sharpest as a 256-color PNG; the few busy sheets do better as a JPEG.
-        png, jpg = io.BytesIO(), io.BytesIO()
-        im.quantize(256).save(png, "PNG", optimize=True)
-        im.save(jpg, "JPEG", quality=82, optimize=True)
-        kind, buf = min(("png", png), ("jpg", jpg), key=lambda k: len(k[1].getvalue()))
         box = lambda r: f"left:{r[0] * k:.0f}px;top:{r[1] * k:.0f}px;width:{(r[2] - r[0]) * k:.0f}px;height:{(r[3] - r[1]) * k:.0f}px"
         words = ""
         for b in page.get_text("dict")["blocks"]:
@@ -96,7 +106,7 @@ def draw(job):
             to = l.get("page", -1)
             if to >= 0:
                 words += f'<a href="p{to + 1:03d}.xhtml" aria-label="Page {to + 1}" style="{box(l["from"])}"></a>\n'
-        out.append((n + 1, kind, buf.getvalue(), words))
+        out.append((n + 1, few_colors(im), words))
     return out
 
 
@@ -114,10 +124,10 @@ def epub(pdf, chapters, to):
         put("OEBPS/page.css", f"html,body{{margin:0;padding:0;width:{W}px;height:{H}px;overflow:hidden}}\nbody{{position:relative}}\nimg{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}\n"
             "p{position:absolute;margin:0;color:transparent;white-space:nowrap;line-height:1;overflow:hidden}\na{position:absolute;display:block}\n")
         for some in pool.map(draw, jobs):
-            for n, kind, picture, words in some:
-                z.writestr(f"OEBPS/img/p{n:03d}.{kind}", picture, zipfile.ZIP_STORED)
-                put(f"OEBPS/p{n:03d}.xhtml", f'{head}<title>Page {n}</title><meta name="viewport" content="width={W}, height={H}"/><link rel="stylesheet" type="text/css" href="page.css"/></head>\n<body><img src="img/p{n:03d}.{kind}" alt=""/>\n{words}</body></html>')
-                items += f'<item id="p{n}" href="p{n:03d}.xhtml" media-type="application/xhtml+xml"/>\n<item id="i{n}" href="img/p{n:03d}.{kind}" media-type="image/{kind.replace("jpg", "jpeg")}"{" properties=" + chr(34) + "cover-image" + chr(34) if n == 1 else ""}/>\n'
+            for n, picture, words in some:
+                z.writestr(f"OEBPS/img/p{n:03d}.png", picture, zipfile.ZIP_STORED)
+                put(f"OEBPS/p{n:03d}.xhtml", f'{head}<title>Page {n}</title><meta name="viewport" content="width={W}, height={H}"/><link rel="stylesheet" type="text/css" href="page.css"/></head>\n<body><img src="img/p{n:03d}.png" alt=""/>\n{words}</body></html>')
+                items += f'<item id="p{n}" href="p{n:03d}.xhtml" media-type="application/xhtml+xml"/>\n<item id="i{n}" href="img/p{n:03d}.png" media-type="image/png"{" properties=" + chr(34) + "cover-image" + chr(34) if n == 1 else ""}/>\n'
                 spine += f'<itemref idref="p{n}"/>\n'
         toc = "".join(f'<li><a href="p{p:03d}.xhtml">{html.escape(name, quote=False)}</a></li>' for name, p in chapters)
         put("OEBPS/nav.xhtml", f'{head}<title>Contents</title></head><body><nav epub:type="toc"><h1>Contents</h1><ol>{toc}</ol></nav></body></html>')
