@@ -491,3 +491,5 @@ Add your row at the end.
 | RAYQUAZA's story on SKY PILLAR and at the EMBEDDED TOWER (Dec 24): +6,624 B release, +6,288 B debug | 26,500,068 / 6,889 KB | 26,616,196 / 6,775 KB | 256,376 B (97.80%, release, unchanged) |
 | 2.3 H76: the MANAPHY temple, four maps, its own tileset (Dec 24): +20,640 B release, +20,800 B debug | 26,520,708 / 6,869 KB | 26,636,996 / 6,755 KB | 256,376 B (97.80%, release, unchanged) |
 | #409–#418 together, with four fixes (Dec 24, Brock's Claude): scouts that don't flee, the derby's prize, the WAILMER PAIL, journal entries past 255 | 26,700,324 / 6,694 KB | 26,813,172 / 6,584 KB | 256,448 B (97.83%, release) |
+| OFFICER JENNY's night patrol (2.3 P11d, Dec 24): +9,056 B release, +8,400 B debug, +8 B EWRAM | 26,467,636 / 6,920 KB | 26,583,284 / 6,807 KB | 256,384 B (97.80%, release) |
+| #409–#418 and #420 together (Dec 24, Brock's Claude) | 26,709,428 / 6,685 KB | 26,821,940 / 6,575 KB | 256,436 B (97.82%, release) |

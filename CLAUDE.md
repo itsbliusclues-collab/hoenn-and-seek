@@ -66,7 +66,7 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 
 ## Where things stand (Dec 24, 2026)
 
-- **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** Only P11's routines and night patrol are left (`hoenn-docs/2.3-plan.md`). `hoenn-docs/last-content-plan.md` has who has what, and the flags and vars each part may use: read it before you start. What Bryan shelved stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
+- **All planned content is built** (Dec 24): the last of it was Aidan's Claude's, listed in `hoenn-docs/last-content-plan.md`. What Bryan shelved stays shelved. Don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
 - **`hoenn` is the only branch to build on.** 1.0, 2.0, 2.1, 2.2 (PANGEA) and everything finished of 2.3 are in it. The `hoenn-2.1` and `hoenn-2.2` branches, the builder lanes and the reviewer are history; "lane A" and "lane B" in file, flag and var names are left over from them and mean nothing else.
 - **The last build that went out is v2.2.1**, a playtest build (Dec 6). `HOENN_PLAYTEST_UNLOCK_SETTINGS` (`include/config/hoenn_playtest.h`) is still on, and must be off before a stable release.
 
@@ -85,12 +85,12 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 - **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 2 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
 - **Patches:** `tools/hoenn/build_patch.sh [--debug] baserom/emerald.gba` → `dist/`.
 
-What's left after #409–#418 together, Dec 24 (the linker prints the first two at the end of a build):
+What's left after #409–#418 and #420, Dec 24 (the linker prints the first two at the end of a build):
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,700,324 B release, 26,813,172 B debug | 6,694 KB, 6,584 KB |
-| **EWRAM** | 256,448 B (97.83%) | **5,696 B** |
+| ROM | 26,709,428 B release, 26,821,940 B debug | 6,685 KB, 6,575 KB |
+| **EWRAM** | 256,436 B (97.82%) | **5,708 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 

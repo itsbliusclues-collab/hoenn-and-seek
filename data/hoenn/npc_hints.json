@@ -5023,6 +5023,54 @@
         "I fish off ROUTE 129 at night. There's a pale light under the water, over on the east side.",
         "It's never there when the sun's up. I don't cast my line near it."
       ]
+    },
+    "STORY_JENNY_PATROL_J": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_JENNY_JOHTO",
+          "min": 1
+        },
+        {
+          "not_flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_JOHTO"
+        }
+      ],
+      "text": [
+        "I don't sleep much, so I look out of the window. OFFICER JENNY walks by every night.",
+        "Someone stopped her for a battle once. She said it keeps her team sharp."
+      ]
+    },
+    "STORY_JENNY_PATROL_K": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_JENNY_KANTO",
+          "min": 1
+        },
+        {
+          "not_flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_KANTO"
+        }
+      ],
+      "text": [
+        "We dock at night. The first person I see is always OFFICER JENNY, out on her beat.",
+        "I asked her for a battle. Never again. Her ARCANINE is fast!"
+      ]
+    },
+    "STORY_JENNY_PATROL_H": {
+      "kind": "story",
+      "if": [
+        {
+          "var": "VAR_HOENN_JENNY_HOENN",
+          "min": 1
+        },
+        {
+          "not_flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_HOENN"
+        }
+      ],
+      "text": [
+        "OFFICER JENNY walks round the houses at night, humming. I can hear her from my bed.",
+        "She told me she battles anyone who's still up. It keeps her awake!"
+      ]
     }
   },
   "rumors": {
@@ -5662,7 +5710,8 @@
         "STORY_ANAMARIA",
         "STORY_ERRAND_HOTSHOT",
         "ERRAND2_CHERRYGROVE_FISHING",
-        "ERRAND2_CHERRYGROVE_FISHING_AFTER"
+        "ERRAND2_CHERRYGROVE_FISHING_AFTER",
+        "STORY_JENNY_PATROL_J"
       ]
     },
     {
@@ -5808,7 +5857,8 @@
         "ERRAND2_VERMILION_PIKACHU",
         "ERRAND2_VERMILION_PIKACHU_AFTER",
         "ERRAND2_BUG_CLUB_JOIN",
-        "ERRAND2_BUG_CLUB_JOIN_AFTER"
+        "ERRAND2_BUG_CLUB_JOIN_AFTER",
+        "STORY_JENNY_PATROL_K"
       ]
     },
     {
@@ -5864,7 +5914,8 @@
         "RUMOR_MASQUERAIN",
         "RUMOR_METAGROSS",
         "ERRAND2_OLDALE_ZIGZAGOON",
-        "ERRAND2_OLDALE_ZIGZAGOON_AFTER"
+        "ERRAND2_OLDALE_ZIGZAGOON_AFTER",
+        "STORY_JENNY_PATROL_H"
       ]
     },
     {

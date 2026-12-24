@@ -20,6 +20,7 @@ HoennSeek_EventScript_PhoneEvent21LaneB::
 	case HOENN_CALL_JUAN_CHAIN, HoennSeek_EventScript_CallJuanChain @ 2.3 P9d
 	case HOENN_CALL_FESTIVALS, HoennSeek_EventScript_CallFestivals @ 2.3 P6 (hoenn_festivals.inc)
 	case HOENN_CALL_JENNY, HoennSeek_EventScript_CallJenny @ 2.3 P11 (hoenn_jenny.inc)
+	case HOENN_CALL_JENNY_PATROL, HoennSeek_EventScript_CallJennyPatrol @ 2.3 P11d (hoenn_jenny_patrol.inc)
 	case HOENN_CALL_CRUISE, HoennSeek_EventScript_CallCruise @ 2.3 P17 (hoenn_cruise.inc)
 	goto HoennSeek_EventScript_PhoneEvent22LaneA @ 2.2's calls (hoenn_pangea_lane_a.inc)
 
@@ -62,6 +63,7 @@ HoennSeek_Text_TeleportCancel:
 @ run this. The script name is how the generator finds them again, so it must stay
 @ its own label; it plays the cry like the trainer followers.
 HoennSeek_EventScript_PeoplesPet::
+	callnative HoennSeek_JennyHalt @ 2.3 P11d: her GROWLITHE may be walking (src/hoenn_jenny_patrol.c)
 	goto HoennSeek_EventScript_TrainerFollower
 
 @ ---------------------------------------------------------------- 2.1-18 to 20: leaders' weekends

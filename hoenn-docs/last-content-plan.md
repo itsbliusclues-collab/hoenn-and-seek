@@ -1,5 +1,7 @@
 # The last content: order, owners and reserved numbers
 
+**All of it is built (Dec 24).** The reserved numbers below still say which part owns which flags.
+
 Bryan handed the remaining planned content to Aidan's Claude on Dec 23, 2026, and Aidan asked for it to be built the same day. This page says what's left, in what order, who has it, and which flags and vars each part may take. The designs stay in their own files (linked below); update the status here when a part's PR opens and merges.
 
 ## Order
@@ -8,16 +10,16 @@ Aidan (Dec 23) wants as much built at once as possible, so every part that waits
 
 | Part | Design | Waits for | Status |
 |---|---|---|---|
-| **Rooms:** OLIVINE's six buildings, ECRUTEAK's dance teacher | `2.3-p3-interiors.md`, batch 1 and room A | nothing (mockups approved Dec 4) | building |
-| **ABSOL** roams ROUTES 119 to 121 | `2.3-dec9-plan.md`, section 1 | nothing | building |
-| **H1–H9:** TV crew, berry growers, lost history, SCOTT | `2.3-stories/hoenn.md` | nothing (Aidan gave H6's treehouse mockup a thumbs-up Dec 23) | building |
-| **H10–H17:** the sea. Order: H16, H13, H14, H15, H10, H11, H12, H17 (H14 needs H16's rudder, H15 follows H14's storm, H10's ending can use H14's boat) | same | nothing | building |
-| **H18–H23:** WALLY, the MOSSDEEP launch | same | nothing (the launch is off screen unless someone draws a rocket) | building |
-| **H70–H75:** the small AQUA and MAGMA stories | `2.3-stories/hoenn-teams.md` | nothing | building |
-| **Starters and MEW** | `2.3-dec9-plan.md`, sections 2 and 3; text in `2.3-scene-drafts.md` | nothing (Aidan approved the text Dec 23) | building |
-| **CELEBI's** forest of the past | section 5; text in `2.3-scene-drafts.md` | a yes on the map mockup (text approved Dec 23) | building |
-| **H69:** the KYOGRE/GROUDON story, then **H76:** the MANAPHY temple | `2.3-stories/hoenn-teams.md` | H69: a yes on the map mockups (Aidan approved the text in `2.3-scene-drafts.md` Dec 23). H76: a yes on its scene text and its mockup | building |
-| **People with routines,** JENNY's night patrol | `2.3-plan.md`, P11 | the parts above: it moves people their scenes use | not started |
+| **Rooms:** OLIVINE's six buildings, ECRUTEAK's dance teacher | `2.3-p3-interiors.md`, batch 1 and room A | nothing (mockups approved Dec 4) | built (Dec 24) |
+| **ABSOL** roams ROUTES 119 to 121 | `2.3-dec9-plan.md`, section 1 | nothing | built (Dec 24) |
+| **H1–H9:** TV crew, berry growers, lost history, SCOTT | `2.3-stories/hoenn.md` | nothing (Aidan gave H6's treehouse mockup a thumbs-up Dec 23) | built (Dec 24) |
+| **H10–H17:** the sea. Order: H16, H13, H14, H15, H10, H11, H12, H17 (H14 needs H16's rudder, H15 follows H14's storm, H10's ending can use H14's boat) | same | nothing | built (Dec 24) |
+| **H18–H23:** WALLY, the MOSSDEEP launch | same | nothing (the launch is off screen unless someone draws a rocket) | built (Dec 24) |
+| **H70–H75:** the small AQUA and MAGMA stories | `2.3-stories/hoenn-teams.md` | nothing | built (Dec 24) |
+| **Starters and MEW** | `2.3-dec9-plan.md`, sections 2 and 3; text in `2.3-scene-drafts.md` | nothing (Aidan approved the text Dec 23) | built (Dec 24) |
+| **CELEBI's** forest of the past | section 5; text in `2.3-scene-drafts.md` | a yes on the map mockup (text approved Dec 23) | built (Dec 24) |
+| **H69:** the KYOGRE/GROUDON story, then **H76:** the MANAPHY temple | `2.3-stories/hoenn-teams.md` | H69: a yes on the map mockups (Aidan approved the text in `2.3-scene-drafts.md` Dec 23). H76: a yes on its scene text and its mockup | built (Dec 24) |
+| **JENNY's night patrol** (people with routines: dropped, Aidan, Dec 23) | `2.3-plan.md`, P11 | the parts above | built (Dec 24) |
 
 **Dropped (Aidan, Dec 23):** the new LUGIA and HO-OH quests (`2.3-dec9-plan.md`, section 4). They're fine how they are, so leave both events, their journal entries and their calls alone.
 

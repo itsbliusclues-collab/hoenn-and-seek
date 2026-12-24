@@ -315,6 +315,9 @@ static const u16 sNightlyFlags[] = {
     FLAG_HOENN_DAILY_JIRACHI_GONE,    // part 37 (fixed in 38): knocked out tonight
     FLAG_HOENN_DAILY_LAUNCH_SIGNAL,   // H23: the night after a MOSSDEEP launch
     FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX, // Kanto errands B: the music box plays a little each night
+    FLAG_HOENN_DAILY_JENNY_SPAR + HOENN_JENNY_JOHTO, // 2.3 P11d: one battle a night with each JENNY on patrol
+    FLAG_HOENN_DAILY_JENNY_SPAR + HOENN_JENNY_KANTO,
+    FLAG_HOENN_DAILY_JENNY_SPAR + HOENN_JENNY_HOENN,
 };
 
 static bool32 IsNightlyFlag(u16 flag)

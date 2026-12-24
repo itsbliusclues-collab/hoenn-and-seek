@@ -1935,6 +1935,67 @@
       ]
     },
     {
+      "key": "JENNY_PATROL",
+      "page": "johto",
+      "hint": "Steps at night?",
+      "title": "Night patrol",
+      "rumor": "At night, OFFICER JENNY and her sisters each walk a beat round the city they're working in. They like a battle to stay sharp.",
+      "found_text": "I've beaten all three JENNYs on their night beats: JOHTO's, KANTO's and HOENN's. They still want a battle every night.",
+      "found": [
+        {
+          "flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_JOHTO"
+        },
+        {
+          "flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_KANTO"
+        },
+        {
+          "flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_HOENN"
+        }
+      ],
+      "heard": {
+        "lines": [
+          "STORY_JENNY_PATROL_J",
+          "STORY_JENNY_PATROL_K",
+          "STORY_JENNY_PATROL_H"
+        ],
+        "calls": [
+          "HOENN_CALL_JENNY_PATROL"
+        ]
+      },
+      "when": {
+        "times": [
+          "night"
+        ],
+        "repeat": true
+      },
+      "progress": [
+        {
+          "list": [
+            {
+              "if": {
+                "flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_JOHTO"
+              },
+              "name": "JOHTO"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_KANTO"
+              },
+              "name": "KANTO"
+            },
+            {
+              "if": {
+                "flag": "FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_HOENN"
+              },
+              "name": "HOENN"
+            }
+          ],
+          "list_min": 1,
+          "text": "JENNYs beaten on their night beats: {STR_VAR_2}. Still to find: {STR_VAR_3}."
+        }
+      ]
+    },
+    {
       "key": "VS_SEEKER",
       "page": "johto",
       "hint": "A trainer signal?",

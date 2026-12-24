@@ -58,7 +58,7 @@ A `journal.json` entry may have `"progress"`, steps in story order (its `_commen
 
 ## Room for entries (Dec 19)
 
-- **The journal holds 384 entries**, one heard flag each, numbers never reused: 156 are free on Dec 21 (227 entries and one retired number). `gen_hoenn_journal.py` fills three flag blocks in order (0x25C0, 0x2A00, 0x2380) and stops at the 385th key.
+- **The journal holds 384 entries**, one heard flag each, numbers never reused: 259 entries on Dec 24. 0–227 are all used, 228–299 were shared out for the last content (`hoenn-docs/last-content-plan.md`), so there are gaps. `gen_hoenn_journal.py` fills three flag blocks in order (0x25C0, 0x2A00, 0x2380) and stops at the 385th key.
 - **Row ids on the POKéGEAR page are u16.** Special rows start at 0x8000 (`include/hoenn.h`): PANGEA's five conditions 0x8000, its biomes 0x8008, its night row 0x8014 and shiny row 0x8015, the VS. SEEKER's training rows 0x8016–0x8018. New special rows go after them; `src/hoenn_journal.c` asserts entry ids stay below.
 - **There are more than 255 entries since Dec 24**, so an entry number needs a u16 everywhere (the VS. SEEKER news table had a u8).
 - Tested with 383 entries. More room later would need the last spare flags or a new SaveBlock3 block, which is nearly full.

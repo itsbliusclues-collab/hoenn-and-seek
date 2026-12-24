@@ -142,6 +142,7 @@
 #define HOENN_CALL_ORBS_SAFE   (HOENN_CALL_23_STORIES_FIRST + 18) // H69: BRENDAN, MAXIE phoned NORMAN
 #define HOENN_CALL_SKY         (HOENN_CALL_23_STORIES_FIRST + 19) // RAYQUAZA: MAY, the WEATHER INSTITUTE
 #define HOENN_CALL_TEMPLE      (HOENN_CALL_23_STORIES_FIRST + 20) // H76: BRENDAN, jumping WAILMER
+#define HOENN_CALL_JENNY_PATROL (HOENN_CALL_23_STORIES_FIRST + 27) // P11d: OFFICER JENNY walks a beat at night now
 
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230

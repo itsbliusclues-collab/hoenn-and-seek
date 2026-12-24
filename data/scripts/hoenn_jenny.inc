@@ -19,6 +19,7 @@ HoennSeek_EventScript_Jenny_HOENN::
 
 @ VAR_0x8004 = the region. HoennJennyState says what this talk does.
 HoennSeek_EventScript_Jenny::
+	callnative HoennSeek_JennyHalt @ she may be walking her beat (P11d, hoenn_jenny_patrol.inc)
 	lock
 	faceplayer
 	specialvar VAR_RESULT, HoennJennyState
@@ -34,8 +35,7 @@ HoennSeek_EventScript_JennyWait:
 	callnative HoennSeek_JennyText
 	.byte HOENN_JENNY_TEXT_WAIT
 	callstd MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol
 
 HoennSeek_EventScript_JennyBrief:
 	callnative HoennSeek_JennyText
@@ -58,8 +58,7 @@ HoennSeek_EventScript_JennyRemind:
 	callnative HoennSeek_JennyText
 	.byte HOENN_JENNY_TEXT_REMIND
 	callstd MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol
 
 @ The report: her thanks, the reward, the case solved, then where she's off to.
 @ She walks off until she's off screen (her GROWLITHE follows, HoennJennyLeave); the next map load keeps her away. After the
@@ -120,8 +119,7 @@ HoennSeek_EventScript_JennyDone:
 	callnative HoennSeek_JennyText
 	.byte HOENN_JENNY_TEXT_DONE
 	callstd MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol
 
 @ ---------------------------------------------------------------- the finale
 @ The first region you finish gives the GROWLITHE DOLL (Aidan, Dec 4: a plush
@@ -342,6 +340,7 @@ HoennSeek_Text_JennyThanksBagFull:
 
 	.include "data/scripts/hoenn_jenny_kanto.inc"
 	.include "data/scripts/hoenn_jenny_cases.inc"
+	.include "data/scripts/hoenn_jenny_patrol.inc"
 
 @ ---------------------------------------------------------------- her POKéGEAR contact
 @ Dec 11 (Bryan): calling her from the contact list. src/hoenn_jenny.c
@@ -381,6 +380,12 @@ HoennSeek_Text_JennyPhoneReport::
 	.string "You found something?\n"
 	.string "Good work! Come and tell me.\l"
 	.string "I'm in {STR_VAR_1}.$"
+
+@ P11d: added after the case's own text on a night she's walking and hasn't battled you.
+HoennSeek_Text_JennyPhonePatrol::
+	.string "\pI'm walking my beat in\n"
+	.string "{STR_VAR_1} tonight.\l"
+	.string "Come find me for a battle!$"
 
 @ AZALEA (Dec 13, Bryan): while OFFICER JENNY is in AZALEA (JOHTO tracker 4-7), she stands
 @ below the grunt blocking the GYM door, so he has a line for her. One `call` in

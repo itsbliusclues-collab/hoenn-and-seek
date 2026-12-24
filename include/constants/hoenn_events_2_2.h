@@ -166,4 +166,18 @@
 #define HOENN_PANGEA_TIME_DAY   1 // day (shown as 1 PM)
 #define HOENN_PANGEA_TIME_NIGHT 2 // night (shown as 10 PM)
 
+// ---- 2.3 P11d: OFFICER JENNY's night patrol (src/hoenn_jenny_patrol.c) -----
+// From the numbers hoenn-docs/last-content-plan.md keeps for this part.
+#define FLAG_HOENN_JENNY_SPAR_WON     (HOENN_22_FLAGS_SHARED + 0x2B) // + HOENN_JENNY_<REGION>: beaten on patrol (3)
+#define FLAG_HOENN_CALL_JENNY_PATROL  (HOENN_22_FLAGS_SHARED + 0x2E) // she's called about it
+#define FLAG_HOENN_DAILY_JENNY_SPAR   (HOENN_22_SHARED_DAILY + 0)    // + HOENN_JENNY_<REGION>: tonight's battle is over (3, nightly)
+
+// HoennJennySparTeam: the team she'd battle you with.
+#define HOENN_JENNY_SPAR_NONE    0 // no battle now
+#define HOENN_JENNY_SPAR_JOHTO_1 1 // fewer than 3 JOHTO badges
+#define HOENN_JENNY_SPAR_JOHTO_2 2 // fewer than 8
+#define HOENN_JENNY_SPAR_JOHTO_3 3
+#define HOENN_JENNY_SPAR_KANTO   4
+#define HOENN_JENNY_SPAR_HOENN   5
+
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_2_2_H

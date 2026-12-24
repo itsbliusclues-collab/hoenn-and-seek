@@ -2770,6 +2770,15 @@ HoennSeek_Text_Hint_LineStoryTempleEcho::
 HoennSeek_Text_Hint_LineStoryTempleLight::
 	.string "I fish off ROUTE 129 at night.\nThere's a pale light under the\lwater, over on the east side.\pIt's never there when the sun's\nup. I don't cast my line near it.$"
 
+HoennSeek_Text_Hint_LineStoryJennyPatrolJ::
+	.string "I don't sleep much, so I look out\nof the window. OFFICER JENNY walks\lby every night.\pSomeone stopped her for a battle\nonce. She said it keeps her\lteam sharp.$"
+
+HoennSeek_Text_Hint_LineStoryJennyPatrolK::
+	.string "We dock at night. The first person\nI see is always OFFICER JENNY, out\lon her beat.\pI asked her for a battle. Never\nagain. Her ARCANINE is fast!$"
+
+HoennSeek_Text_Hint_LineStoryJennyPatrolH::
+	.string "OFFICER JENNY walks round the\nhouses at night, humming. I can\lhear her from my bed.\pShe told me she battles anyone\nwho's still up. It keeps\lher awake!$"
+
 HoennSeek_Text_Hint_ReactTvLilycove::
 	.string "I saw you on TV! You said LILYCOVE\nis your favorite place.\lGood taste!$"
 

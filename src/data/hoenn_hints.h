@@ -468,6 +468,9 @@ extern const u8 HoennSeek_Text_Hint_LineStoryOrbsFerry[];
 extern const u8 HoennSeek_Text_Hint_LineStorySkyCircles[];
 extern const u8 HoennSeek_Text_Hint_LineStoryTempleEcho[];
 extern const u8 HoennSeek_Text_Hint_LineStoryTempleLight[];
+extern const u8 HoennSeek_Text_Hint_LineStoryJennyPatrolJ[];
+extern const u8 HoennSeek_Text_Hint_LineStoryJennyPatrolK[];
+extern const u8 HoennSeek_Text_Hint_LineStoryJennyPatrolH[];
 extern const u8 HoennSeek_Text_Hint_ReactTvLilycove[];
 extern const u8 HoennSeek_Text_Hint_ReactTvFortree[];
 extern const u8 HoennSeek_Text_Hint_ReactTvSea[];
@@ -1005,10 +1008,13 @@ static const struct HoennHintLine sHintLines[] = {
     { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_SKY_STATE, 1}, {HINT_IF_VAR_BELOW, VAR_HOENN_SKY_STATE, 2}}, 2, HoennSeek_Text_Hint_LineStorySkyCircles, HINT_STORY, 0 }, // STORY_SKY_CIRCLES
     { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_ORBS_STATE, 6}, {HINT_IF_NOT_FLAG, FLAG_HOENN_DAILY_ORBS_OVER, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_TEMPLE_TOLD_CREW, 0}}, 3, HoennSeek_Text_Hint_LineStoryTempleEcho, HINT_STORY, 0 }, // STORY_TEMPLE_ECHO
     { (const struct HoennHintCond[]){{HINT_IF_FLAG, FLAG_HOENN_TEMPLE_TOLD_RIPTIDE, 0}, {HINT_IF_NOT_FLAG, FLAG_HOENN_TEMPLE_GOT_EGG, 0}}, 2, HoennSeek_Text_Hint_LineStoryTempleLight, HINT_STORY, 0 }, // STORY_TEMPLE_LIGHT
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_JENNY_JOHTO, 1}, {HINT_IF_NOT_FLAG, FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_JOHTO, 0}}, 2, HoennSeek_Text_Hint_LineStoryJennyPatrolJ, HINT_STORY, 0 }, // STORY_JENNY_PATROL_J
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_JENNY_KANTO, 1}, {HINT_IF_NOT_FLAG, FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_KANTO, 0}}, 2, HoennSeek_Text_Hint_LineStoryJennyPatrolK, HINT_STORY, 0 }, // STORY_JENNY_PATROL_K
+    { (const struct HoennHintCond[]){{HINT_IF_VAR_MIN, VAR_HOENN_JENNY_HOENN, 1}, {HINT_IF_NOT_FLAG, FLAG_HOENN_JENNY_SPAR_WON + HOENN_JENNY_HOENN, 0}}, 2, HoennSeek_Text_Hint_LineStoryJennyPatrolH, HINT_STORY, 0 }, // STORY_JENNY_PATROL_H
 };
 
 static const struct HoennHintNpc sHintNpcs[] = {
-    { (const u16[]){2, 3, 7, 250, 357, 358}, 6, FALSE, FALSE }, // CherrygroveCity_PokemonCenter_hns
+    { (const u16[]){2, 3, 7, 250, 357, 358, 419}, 7, FALSE, FALSE }, // CherrygroveCity_PokemonCenter_hns
     { (const u16[]){8, 2, 3, 205, 246, 271}, 6, FALSE, FALSE }, // VioletCity_PokemonCenter_hns
     { (const u16[]){19, 63, 58, 377, 378, 278, 396}, 7, FALSE, FALSE }, // AzaleaTown_PokemonCenter_hns
     { (const u16[]){11, 61, 210, 199, 25, 257, 256, 363, 364, 396}, 10, FALSE, FALSE }, // GoldenrodCity_PokemonCenter_hns
@@ -1019,11 +1025,11 @@ static const struct HoennHintNpc sHintNpcs[] = {
     { (const u16[]){19, 10, 255, 291}, 4, FALSE, FALSE }, // BlackthornCity_PokemonCenter_hns
     { (const u16[]){19, 8, 2, 3, 4, 5, 307, 308, 279}, 9, FALSE, FALSE }, // PewterCity_PokemonCenter_hns
     { (const u16[]){3, 47, 9, 41, 305, 306, 309, 310}, 8, FALSE, FALSE }, // CeruleanCity_PokemonCenter_hns
-    { (const u16[]){48, 2, 3, 49, 270, 311, 312, 327, 328}, 9, FALSE, FALSE }, // VermilionCity_PokemonCenter_hns
+    { (const u16[]){48, 2, 3, 49, 270, 311, 312, 327, 328, 420}, 10, FALSE, FALSE }, // VermilionCity_PokemonCenter_hns
     { (const u16[]){62, 10, 313, 314}, 4, FALSE, FALSE }, // LavenderTown_PokemonCenter_hns
     { (const u16[]){212, 11, 235, 247, 319, 320, 281}, 7, FALSE, FALSE }, // SaffronCity_PokemonCenter_hns
     { (const u16[]){48, 286, 8, 2, 3, 26, 27, 230, 231, 315, 316, 321, 322, 325, 326, 280}, 16, FALSE, FALSE }, // CeladonCity_PokemonCenter_hns
-    { (const u16[]){3, 57, 74, 329, 330}, 5, FALSE, FALSE }, // OldaleTown_PokemonCenter_1F
+    { (const u16[]){3, 57, 74, 329, 330, 421}, 6, FALSE, FALSE }, // OldaleTown_PokemonCenter_1F
     { (const u16[]){51, 13, 71, 50, 202, 92, 27, 333, 334, 381, 389, 404, 412}, 13, FALSE, FALSE }, // SlateportCity_PokemonCenter_1F
     { (const u16[]){52, 55, 73, 123, 108, 337, 338, 405, 406}, 9, FALSE, FALSE }, // MauvilleCity_PokemonCenter_1F
     { (const u16[]){53, 64, 65, 68, 12, 20, 411}, 7, FALSE, FALSE }, // FallarborTown_PokemonCenter_1F

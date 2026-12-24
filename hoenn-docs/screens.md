@@ -124,8 +124,9 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | Route22_hns | 13 | 9 | 636 | (21, 10), (24, 10) |
 | Route40_hns | 13 | 9 | 480 | (18, 16), (11, 23) |
 | BlackthornCity_hns | 12 | 9 | 432 | (30, 45), (30, 45) |
-| CeladonCity_hns | 12 | 9 | 552 | (46, 21), (15, 22) |
+| CeladonCity_hns | 12 | 9 | 612 | (46, 21), (41, 14) |
 | FuchsiaCity_hns | 12 | 9 | 512 | (23, 12), (23, 13) |
+| MauvilleCity | 12 | 9 | 512 | (13, 7), (13, 7) |
 | Route6_hns | 12 | 9 | 424 | (38, 25), (38, 25) |
 | BattleFrontier_OutsideWest_hns | 11 | 9 | 320 | (11, 11), (39, 20) |
 | BurnedTower_1F_hns | 11 | 9 | 424 | (10, 10), (10, 10) |
@@ -135,7 +136,6 @@ Measured in the emulator (2.2-03; each Pokémon's loaded range matched the table
 | AzaleaTown_hns | 10 | 9 | 528 | (17, 17), (17, 17) |
 | CeladonCity_Apartments_2F_hns | 10 | 9 | 624 | (3, 9), (3, 9) |
 | FuchsiaCity_SafariZoneEntrance_hns | 10 | 9 | 160 | (4, 4), (4, 4) |
-| PalletTown_Lab_hns | 10 | 9 | 136 | (8, 10), (8, 10) |
 | CinnabarIsland_hns | 7 | 6 | 640 | (43, 30), (49, 16) |
 | PalletTown_hns | 9 | 9 | 624 | (10, 12), (10, 12) |
 | AkalaIsle_hns | 8 | 8 | 608 | (15, 17), (15, 17) |

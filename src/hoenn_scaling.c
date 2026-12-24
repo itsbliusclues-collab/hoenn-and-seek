@@ -84,6 +84,8 @@ static u32 GetGymRole(const struct Trainer *trainer)
         return GYM_ROLE_SILVER;
     if (GetTrainerStructFromId(TRAINER_CORY_5) == trainer) // GREEN at the cape: SILVER's top-90 ladder (src/hoenn_green.c)
         return GYM_ROLE_SILVER;
+    if (HoennIsJennySparTrainer(trainer)) // 2.3 P11d: JENNY on patrol (src/hoenn_jenny_patrol.c)
+        return GYM_ROLE_SILVER;
     if (HoennIsFriendTrainer(trainer)) // 2.1-12: the friend trainers (src/hoenn_friends.c)
         return GYM_ROLE_FRIEND;
     if (HoennIsJennyTrainer(trainer)) // 2.3 P11b: JENNY's KANTO cases (src/hoenn_jenny.c)

@@ -1873,3 +1873,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] SCOTT's scouts now battle with full AI and never run: are they still a fair fight?
 - [ ] Water a BERRY patch anywhere in JOHTO, KANTO and HOENN with the WAILMER PAIL, by talking and by SELECT: is the question in the way when you only wanted to look?
 - [ ] BRENDAN's and MAY's calls: with this many stories, do they come too often?
+## OFFICER JENNY's night patrol (Dec 24; `notes/officer-jenny.md`)
+- [ ] Follow her round a city or two after dark at normal speed: does the walk look natural, with GROWLITHE a step behind and her looks round at the corners?
+- [ ] Battle her in JOHTO early, in KANTO and in HOENN: a good warm-up, not a wall? (The emulator checked the teams and levels, not how hard they feel.)
+- [ ] Do the three sisters sound different when they ask, lose and win?
