@@ -43,7 +43,7 @@ Decision (2.1-04): the pocket grows from 60 to 80 slots (`HOENN_KEY_ITEMS_EXTRA`
 | FROST_FEATHER | data/scripts/hoenn_hidden.inc |  |
 | THUNDER_FEATHER | data/scripts/hoenn_lane_b.inc |  |
 | FLAME_FEATHER | data/scripts/hoenn_lane_b.inc |  |
-| JADE_ORB | data/scripts/hoenn_lane_b.inc |  |
+| JADE_ORB | data/scripts/hoenn_lane_b.inc, data/scripts/hoenn_stories_sky.inc |  |
 | ENIGMA_STONE | data/scripts/hoenn_lane_b.inc |  |
 | CRUISE_TICKET | data/scripts/hoenn_cruise.inc |  |
 | EON_TICKET | data/maps/FuchsiaCity_SafariZoneEntrance_hns/scripts.inc, data/scripts/cable_club.inc, data/scripts/hoenn_safari_classic.inc |  |
