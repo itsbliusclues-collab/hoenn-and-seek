@@ -177,6 +177,7 @@
     "STORY_FEEBAS":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FEEBAS_PRISM_GIVEN"}], "text": ["Nobody looks twice at the fish in that little pond up the route.", "Grandpa says it only bites after dark, and only on an OLD ROD."]},
     "STORY_FEUD":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_FEUD_MET"}], "text": ["Every SUNDAY night, same island on ROUTE 114's lake, same fight.", "ZANGOOSE and SEVIPER. Surf out there if you dare!"]},
     "STORY_ABSOL":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ABSOL_WOKEN"}], "text": ["The white one stands on the cliff when the storm rolls in.", "On ROUTE 120, up on the ridge between the paths. Only on the stormy nights, mind you."]},
+    "STORY_ABSOL_ROAMS":  {"kind": "story", "if": [{"flag": "FLAG_HOENN_ABSOL_WOKEN"}, {"not_flag": "FLAG_HOENN_ABSOL_CAUGHT"}], "text": ["The white one's come down from its cliff. I hear it cry on both sides of town now.", "Stormy nights, it roams ROUTES 119, 120 and 121. Not in the grass here? Try the next route over."]},
     "STORY_WAILORD":  {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_WAILORD_MOVED"}], "text": ["There's a WAILORD asleep in the rocks off ROUTE 131. Been there since spring.", "It's always listening for its little ones. SATURDAY mornings, it nearly wakes up."]},
     "STORY_CHIMECHO": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHIMECHO_CAUGHT"}], "text": ["On still nights, the chimes up here ring by themselves.", "Follow the sound between the graves, if you're brave enough."]},
     "STORY_CHORUS":   {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_CHORUS_WATCHED"}], "text": ["SATURDAY mornings, you can hear singing from the top of METEOR FALLS. ALTARIA, I'd bet.", "There's a way up past the first waterfall. Keep your head down behind the rocks!"]},
@@ -667,7 +668,7 @@
     "ABSOL": {
       "found": [{"flag": "FLAG_HOENN_ABSOL_WOKEN"}],
       "before": ["They say a white POKéMON stands over ROUTE 120 on stormy nights. Nobody's ever caught it."],
-      "after": "Somebody saw the white one on ROUTE 120's ridge! Now it runs through the grass on stormy nights.",
+      "after": "Somebody saw the white one on ROUTE 120's ridge! On stormy nights it runs from ROUTE 119 to ROUTE 121 and back.",
       "notes": "On ROUTE 120's storm nights, something white watches from the ridge between the paths."
     },
     "WAILORD": {
@@ -920,7 +921,7 @@
     {"map": "FortreeCity",                       "script": "FortreeCity_EventScript_GameboyKid",                   "lines": ["STORY_TROPIUS", "STORY_PELIPPER_POST"]},
     {"map": "Route119",                          "script": "Route119_EventScript_Boy2",                            "lines": ["STORY_FEEBAS", "STORY_BOG_READINGS", "STORY_ERRAND_WINGULL"]},
     {"map": "FallarborTown",                     "script": "FallarborTown_EventScript_ExpertM",                    "lines": ["STORY_FEUD", "STORY_METEOR_BLAME"]},
-    {"map": "FortreeCity",                       "script": "FortreeCity_EventScript_OldMan",                       "lines": ["STORY_ABSOL", "STORY_KECLEON_SHOP"]},
+    {"map": "FortreeCity",                       "script": "FortreeCity_EventScript_OldMan",                       "lines": ["STORY_ABSOL", "STORY_ABSOL_ROAMS", "STORY_KECLEON_SHOP"]},
     {"map": "PacifidlogTown",                    "script": "PacifidlogTown_EventScript_Fisherman",                 "lines": ["STORY_WAILORD", "STORY_TRENCH_PEARLS", "STORY_ERRAND_LOGS", "ERRAND2_PACIFIDLOG_SKY", "ERRAND2_PACIFIDLOG_SKY_AFTER"]},
     {"map": "MtPyre_Summit",                     "script": "MtPyre_Summit_EventScript_OldLady",                    "lines": ["STORY_CHIMECHO"]},
     {"map": "Route115",                          "script": "Route115_EventScript_Woman",                           "lines": ["STORY_CHORUS"]},
@@ -1066,13 +1067,12 @@
     {"map": "Route19_hns", "if": [{"flag": "FLAG_HOENN_GOT_ORBS"}, {"not_flag": "FLAG_HOENN_CAUGHT_KYOGRE"}], "text": ["Fog is due over ROUTE 19 {STR_VAR_1}.", "Odd… the rain gauges out there keep twitching anyway."]},
     {"map": "Route20_hns", "if": [{"flag": "FLAG_HOENN_GOT_ORBS"}, {"not_flag": "FLAG_HOENN_CAUGHT_GROUDON"}], "text": ["Fog is due over ROUTE 20 {STR_VAR_1}.", "Strange… the SEAFOAM thermometers keep climbing."]},
     {"map": "Route10_hns", "if": [{"not_flag": "FLAG_HOENN_GOT_THUNDER_FEATHER"}], "text": ["Thunderstorms are coming to ROUTE 10's POWER PLANT {STR_VAR_1}.", "The plant's manager says that's when his generator acts up!"]},
-    {"map": "Route120", "if": [{"not_flag": "FLAG_HOENN_ABSOL_CAUGHT"}], "text": ["Storms are rolling in around ROUTE 120 {STR_VAR_1}.", "Folks say that's when the white one walks."]},
+    {"map": "Route120", "if": [{"not_flag": "FLAG_HOENN_ABSOL_CAUGHT"}], "text": ["Storms are rolling in over ROUTES 119 to 121 {STR_VAR_1}.", "Folks say that's when the white one walks."]},
     {"map": "Route120", "if": [{"not_caught": "CASTFORM"}], "text": ["Our instruments say ROUTE 120 gets a thunderstorm {STR_VAR_1}.", "CASTFORM come out in weather like that!"]},
     {"map": "Route119", "if": [{"not_caught": "CASTFORM"}], "text": ["Our instruments say a thunderstorm reaches ROUTE 119 {STR_VAR_1}.", "CASTFORM come out in weather like that!"]},
     {"map": "Route123", "if": [{"not_caught": "CASTFORM"}], "text": ["Our instruments say heavy rain reaches ROUTE 123 {STR_VAR_1}.", "CASTFORM come out in weather like that!"]},
     {"map": "Route104", "if": [{"not_caught": "MASQUERAIN"}], "text": ["Rain is coming to ROUTES 101 to 104 {STR_VAR_1}.", "That's when MASQUERAIN flutter out of the grass!"]},
     {"map": "Route117", "if": [{"not_caught": "MASQUERAIN"}], "text": ["Rain is coming to the routes around MAUVILLE {STR_VAR_1}.", "That's when MASQUERAIN flutter out of the grass!"]},
-    {"map": "Route114", "if": [{"not_caught": "MASQUERAIN"}], "text": ["Rain is coming to ROUTES 114 and 115 {STR_VAR_1}.", "That's when MASQUERAIN flutter out of the grass!"]},
-    {"map": "Route121", "if": [{"not_caught": "MASQUERAIN"}], "text": ["Rain is coming to ROUTE 121 {STR_VAR_1}.", "That's when MASQUERAIN flutter out of the grass!"]}
+    {"map": "Route114", "if": [{"not_caught": "MASQUERAIN"}], "text": ["Rain is coming to ROUTES 114 and 115 {STR_VAR_1}.", "That's when MASQUERAIN flutter out of the grass!"]}
   ]
 }

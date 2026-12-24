@@ -65,6 +65,7 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 ## Where things stand (Dec 23, 2026)
 
 - **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** `hoenn-docs/last-content-plan.md` has the order, who has what, and the flags and vars each part may use: read it before you start one. It's what these lists in `hoenn-docs/` give as left: `2.3-plan.md` (P3's rooms, P11's routines and night patrol), `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 1, 2, 3 and 5). What Bryan shelved there stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
+- **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** It's what these lists in `hoenn-docs/` give as left: `2.3-plan.md` (P3's rooms, P11's routines and night patrol), `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 2 to 5). What Bryan shelved there stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
 - **`hoenn` is the only branch to build on.** 1.0, 2.0, 2.1, 2.2 (PANGEA) and everything finished of 2.3 are in it. The `hoenn-2.1` and `hoenn-2.2` branches, the builder lanes and the reviewer are history; "lane A" and "lane B" in file, flag and var names are left over from them and mean nothing else.
 - **The last build that went out is v2.2.1**, a playtest build (Dec 6). `HOENN_PLAYTEST_UNLOCK_SETTINGS` (`include/config/hoenn_playtest.h`) is still on, and must be off before a stable release.
 
@@ -83,12 +84,12 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 - **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 2 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
 - **Patches:** `tools/hoenn/build_patch.sh [--debug] baserom/emerald.gba` → `dist/`.
 
-What's left after the start-of-game settings fixes, Dec 23 (the linker prints the first two at the end of a build):
+What's left after roaming ABSOL, Dec 23 (the linker prints the first two at the end of a build):
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,458,580 B release, 26,574,884 B debug | 6,929 KB, 6,815 KB |
-| **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
+| ROM | 26,458,980 B release, 26,575,220 B debug | 6,929 KB, 6,815 KB |
+| **EWRAM** | 256,380 B (97.80%) | **5,764 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 

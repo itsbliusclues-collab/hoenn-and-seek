@@ -36,7 +36,7 @@
     { MAP_ROUTE115,                WEATHER_RAIN,              0, FALSE }, // Hoenn: Route 115 coast
     { MAP_ROUTE112,                WEATHER_RAIN,              2, FALSE }, // Hoenn: Route 112 (2.3 H46: the cable car's day off)
     { MAP_ROUTE120,                WEATHER_RAIN_THUNDERSTORM, 1, FALSE }, // Hoenn: Route 120 (Absol's storm day)
-    { MAP_ROUTE121,                WEATHER_RAIN,              1, FALSE }, // Hoenn: Safari and Mt. Pyre
+    { MAP_ROUTE121,                WEATHER_RAIN_THUNDERSTORM, 1, FALSE }, // Hoenn: Route 121 (Absol roams here too, 2.3)
     { MAP_ROUTE122,                WEATHER_FOG_HORIZONTAL,    3, FALSE }, // Hoenn: Mt. Pyre's sea
     { MAP_ROUTE124,                WEATHER_RAIN_THUNDERSTORM, 2, FALSE }, // Hoenn: eastern seas
     { MAP_ROUTE125,                WEATHER_RAIN_THUNDERSTORM, 2, FALSE }, // Hoenn: eastern seas
