@@ -87,7 +87,7 @@ What's left after Hoenn stories H1–H9, Dec 23 (the linker prints the first two
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,498,756 B release, 26,615,252 B debug | 6,890 KB, 6,776 KB |
+| ROM | 26,498,900 B release, 26,615,380 B debug | 6,890 KB, 6,776 KB |
 | **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |

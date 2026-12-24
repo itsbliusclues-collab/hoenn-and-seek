@@ -190,6 +190,7 @@ static const struct WindowTemplate sInfoWindowTemplate =
 // Reading an entry: Match Call's message box, made tall enough for a name,
 // a two-line "when" and a five-line rumor in FONT_SHORT (14 px lines).
 #define ENTRY_LINE_HEIGHT 14
+#define ENTRY_TEXT_WIDTH (28 * 8 - 4) // the window, less a margin on each side
 static const struct WindowTemplate sEntryWindowTemplate =
 {
     .bg = 1,
@@ -551,6 +552,37 @@ static void PrintTabInfo(struct Pokenav_JournalGfx *gfx)
     CopyWindowToVram(gfx->infoWindowId, COPYWIN_FULL);
 }
 
+// A list of names filled in at run time ("Still missing: A, B, C and D") can run
+// past the window, where the text was wrapped without knowing it. Such a text is
+// wrapped again here, word by word; one that fits is left alone.
+static void RewrapIfTooWide(u8 *text)
+{
+    u8 *line = text, *space = NULL, *c;
+
+    if (GetStringWidth(FONT_SHORT, text, 0) <= ENTRY_TEXT_WIDTH)
+        return;
+    for (c = text; *c != EOS; c++)
+        if (*c == CHAR_NEWLINE)
+            *c = CHAR_SPACE;
+    for (c = text; ; c++)
+    {
+        u8 end = *c;
+
+        if (end != CHAR_SPACE && end != EOS)
+            continue;
+        *c = EOS; // measure the line up to the end of this word
+        if (space != NULL && GetStringWidth(FONT_SHORT, line, 0) > ENTRY_TEXT_WIDTH)
+        {
+            *space = CHAR_NEWLINE;
+            line = space + 1;
+        }
+        *c = end;
+        if (end == EOS)
+            break;
+        space = c;
+    }
+}
+
 // Prints `text` (placeholders expanded) from line `line`, one printed line
 // per text line; message-box breaks (\l, \p) become plain line breaks.
 // Returns the line after the last one.
@@ -564,6 +596,7 @@ static u32 PrintEntryLines(u16 windowId, const u8 *text, u32 line, const u8 *col
         if (*c == CHAR_PROMPT_SCROLL || *c == CHAR_PROMPT_CLEAR)
             *c = CHAR_NEWLINE;
     }
+    RewrapIfTooWide(gStringVar4);
     AddTextPrinterParameterized4(windowId, FONT_SHORT, 2, 1 + line * ENTRY_LINE_HEIGHT, 0, 0, colors, TEXT_SKIP_DRAW, gStringVar4);
     for (c = gStringVar4; *c != EOS; c++)
     {

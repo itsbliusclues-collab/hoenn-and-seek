@@ -14,6 +14,8 @@ scouts:   SCOTT, then the first two tests, and LILYCOVE's rule. local, unhurt, p
           three. lost: losing costs nothing. The party always comes back whole. reward: SCOTT's.
 walkin:   the skeleton and the curator, on foot from their real doors.
 tvset:    every scoop on TV, and what a girl in FORTREE says after the interview.
+saves:    save and reload halfway, and an older save if there is an old.sav. full: a full BAG.
+journal:  pictures of the eight entries halfway.
 calls:    BRENDAN's and MAY's.
 Screenshots + log in ./h1h9/."""
 import glob, os, re, sys
@@ -566,7 +568,93 @@ def reward():
     check("the scouts have gone home", on(st, "HIDE_SCOUTS"))
 
 
-PARTS = dict(tv=tv, chorus=lambda: crew([0]), interview=interview, crew=crew, growers=growers, house=house, fossil=fossil, scouts=scouts, local=local, unhurt=unhurt, lost=lost, pair=pair, walkin=walkin, tvset=tvset, calls=calls, reward=reward)
+def save_reload(st, tag, sav=None):
+    """SAVE from the START menu into a .sav, then boot a fresh emulator from it and CONTINUE.
+    With `sav`, just the second half: an existing save (one made before the change)."""
+    out = f"{OUT}/{tag}r.ss"
+    if not sav:
+        sav = f"{OUT}/{tag}.sav"
+        if os.path.exists(sav):
+            os.remove(sav)
+        E.run([f"load {sav}", f"loadstate {st}", "press B 4", "wait 30", "press START 4", "wait 40"]
+              + ["press DOWN 4", "wait 10"] * SAVE_ROW + ["press A 4", "wait 60", f"shot {OUT}/{tag}_save.png", "mash A 10 40", "wait 300"])
+    check(f"{tag}: a .sav to load", os.path.exists(sav))
+    E.run([f"load {sav}", "wait 300", "mash START 6 40", "mash A 3 60", "wait 400", "press B 4", "wait 60",
+           f"shot {OUT}/{tag}_loaded.png", f"savestate {out}"])
+    return out
+
+
+SAVE_ROW = 3  # rows down to SAVE in the START menu: POKeMON, BAG, the player (no POKeDEX in the base save)
+
+
+def saves():
+    """Save and reload halfway through every line; a full BAG at each reward; and, with old.sav in
+    the working folder (made on a ROM from before these stories), that save too."""
+    s = poke(base(), "y0", ["SCOOP_TOLD", "SCOOP_ASSIGNED", "WAILORD_MOVED", "SEEDS_TOLD", "GARDEN_TOLD", "TREEHOUSE_TOLD",
+                            "TREEHOUSE_BUILT", "SKELETON_TOLD", "SCOUTS_TOLD", "STAMP_WALLACE"], vars_={"SCOOP": 3 | 2 << 3, "GROWERS": 0b0010101000110})
+    s = at(s, "FortreeCity", 32, 13, "y1")
+    r = save_reload(s, "y2")
+    check("still in FORTREE", E.where(r)[:3] == E.where(s)[:3])
+    check("both vars and the flags are back", var(r, "SCOOP") == var(s, "SCOOP") and var(r, "GROWERS") == var(s, "GROWERS")
+          and all(on(r, f) for f in ("SCOOP_ASSIGNED", "SEEDS_TOLD", "TREEHOUSE_BUILT", "SKELETON_TOLD", "SCOUTS_TOLD")))
+    st, t = talk_at(r, "Route131_Atoll_hoenn", 10, 30, "UP", "y3", presses=14)
+    check("the scoop goes on after the reload", on(st, "WEEKLY_SCOOP"))
+    if os.path.exists("old.sav"):
+        r = save_reload(None, "z0", sav="old.sav")
+        check("an older save: nothing of ours is set", var(r, "SCOOP") == 0 and var(r, "GROWERS") == 0
+              and not any(on(r, f) for f in ("SCOOP_TOLD", "SEEDS_TOLD", "GARDEN_TOLD", "SKELETON_TOLD", "SCOUTS_TOLD")))
+        r = E.menu(r, f"{OUT}/z1.ss")
+        for m, x, y in (("RustboroCity", 24, 23), ("FortreeCity", 32, 13), ("Route102", 38, 11)):
+            g = at(r, m, x, y, "z2" + m)
+            check(f"an older save on {m}: only who should be there", on(g, "HIDE_SCOUTS") and on(g, "HIDE_SCOOP_CREW")
+                  and on(g, "HIDE_SEEDS") and not on(g, "HIDE_NEWLYWEDS"))
+    else:
+        print("   (no old.sav: skipped)")
+
+
+def full():
+    """A full BAG: every reward waits, and nothing is marked done."""
+    s = base()
+    sb2 = E.read_words(s, E.s("gSaveBlock2Ptr"), 1)[0]
+    key = E.read_words(s, sb2 + pt.SB2_ENCRYPTION_KEY, 1)[0] & 0xFFFF
+    # Every slot of ITEMS holds 999 POTIONS. The FOSSIL MANIAC's gift isn't here: fossils go in
+    # KEY ITEMS, which has a slot for every key item there is (HOENN_KEY_POCKET_CAPACITY).
+    slots, cap = E.read_words(s, E.s("gBagPockets"), 2)
+    potion = item_ids("ITEM_POTION")["ITEM_POTION"]
+    E.run([f"loadstate {s}"] + [c for i in range(cap & 0x3FF) for c in (f"w16 {slots + 4 * i:x} {potion}", f"w16 {slots + 4 * i + 2:x} {999 ^ key}")]
+          + ["wait 2", f"savestate {OUT}/n0.ss"])
+    s = write8(f"{OUT}/n0.ss", "n0", (SB1_GABBY_BATTLES, 7))
+    for tag, flags, vars_, where, done in (
+            ("n1", ["SCOOP_TOLD", "SCOOP_ASSIGNED", "WAILORD_MOVED"], {"SCOOP": 3}, ("Route131_Atoll_hoenn", 10, 30, "UP"), "WEEKLY_SCOOP"),
+            ("n2", ["SCOOP_TOLD", "SCOOP_INTERVIEW_DUE"], {}, ("Route118", 33, 9, "UP"), "SCOOP_INTERVIEWED"),
+            ("n3", ["SEEDS_TOLD"], {"GROWERS": 63}, ("Route104_PrettyPetalFlowerShop", 4, 7, "UP"), "SEEDS_DONE"),
+            ("n4", ["TREEHOUSE_BUILT"], {}, ("FortreeCity_Treehouse_hoenn", 5, 5, "UP"), "TREEHOUSE_WARMED"),
+            ("n5", ["SKELETON_TOLD"], {}, ("DesertUnderpass", 75, 21, "UP"), "SKELETON_FOUND"),
+            ("n7", ["EXHIBIT_TOLD", "EXHIBIT_FOSSIL"], {}, ("SlateportCity_OceanicMuseum_2F", 7, 5, "UP"), "EXHIBIT_DONE"),
+            ("n8", ["STAMP_WALLACE", "SCOUTS_TOLD"], {"GROWERS": 0x1F00}, ("BattleFrontier_ScottsHouse_hns", 2, 4, "UP"), "SCOUTS_DONE")):
+        st = poke(s, tag, flags, vars_=vars_)
+        st = E.poke(st, f"{OUT}/{tag}q.ss", flags_on=[C["FLAG_SCOTT_GIVES_BATTLE_POINTS"]])
+        st, t = talk_at(st, *where, tag, presses=12)
+        check(f"full BAG: {done} waits", not on(st, done))
+
+
+def journal():
+    """The eight entries, halfway: read j_*.png."""
+    s = poke(base(), "j0", ["SCOOP_TOLD", "SCOOP_ASSIGNED", "SCOOP_FIRST", "SEEDS_TOLD", "GARDEN_TOLD", "TREEHOUSE_TOLD", "SKELETON_TOLD",
+                            "EXHIBIT_TOLD", "SCOUTS_TOLD", "STAMP_WALLACE"], vars_={"SCOOP": 3 | 1 << 3, "GROWERS": 0b0001001000001})
+    gear = [2194, 582, 606, 771, 2204]
+    s = E.poke(s, f"{OUT}/j1.ss", flags_on=gear + list(resolve("FLAG_HOENN_GOT_SEEKERS_JOURNAL").values()))
+    s = E.poke(at(s, "FortreeCity", 32, 14, "j2"), f"{OUT}/j3.ss", flags_on=gear)
+    keys = lambda seq, gap=20: sum([[f"press {k} 4", f"wait {gap}"] for k in seq], [])
+    cmds = [f"loadstate {s}"] + keys(["B", "B", "B"]) + ["wait 30"] + keys(["START", "DOWN", "A"]) + ["wait 150", f"shot {OUT}/j_gear.png"]
+    cmds += keys(["DOWN"] * 4) + keys(["A"]) + ["wait 120", f"shot {OUT}/j_today.png"] + keys(["L"]) + ["wait 60"]
+    cmds += keys(["DOWN"] * 130, 8) + ["wait 30", f"shot {OUT}/j_end.png"]
+    for k in range(8):
+        cmds += keys(["A"]) + ["wait 60", f"shot {OUT}/j_{k}.png"] + keys(["B", "UP"])
+    E.run(cmds)
+
+
+PARTS = dict(tv=tv, chorus=lambda: crew([0]), interview=interview, crew=crew, growers=growers, house=house, fossil=fossil, scouts=scouts, local=local, unhurt=unhurt, lost=lost, pair=pair, walkin=walkin, tvset=tvset, calls=calls, saves=saves, full=full, journal=journal, reward=reward)
 
 
 def main():
