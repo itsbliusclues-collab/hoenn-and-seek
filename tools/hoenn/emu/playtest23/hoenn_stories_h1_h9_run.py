@@ -483,7 +483,8 @@ def unhurt():
 
 def lost():
     s = ready("x0")
-    for i, keys in ((0, ["A"] * 8), (1, ["A"] * 6)):
+    # ROSCO only: with a full party the robot can't pick who's next. aidan_fixes_run.py does HALDEN and CASPIAN.
+    for i, keys in ((0, ["A"] * 8),):
         st = scout_fight(s, i, f"x{i}", keys, end="lose")
         check("lost: still here, not passed, no white-out", var(st, "GROWERS") == 0 and E.where(st)[:2] == E.where(at(s, *SCOUTS[i][1:4], "xw"))[:2])
 

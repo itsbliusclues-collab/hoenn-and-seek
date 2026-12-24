@@ -1869,3 +1869,7 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] The MANAPHY temple's streams: fun to ride, or slow on the way back?
 - [ ] Leave MANAPHY with DITTO at the day care: the EGG is PHIONE's.
 - [ ] DIVE back down from the temple's pool, and use an ESCAPE ROPE in the crown's room.
+## #409–#418 together (Dec 24)
+- [ ] SCOTT's scouts now battle with full AI and never run: are they still a fair fight?
+- [ ] Water a BERRY patch anywhere in JOHTO, KANTO and HOENN with the WAILMER PAIL, by talking and by SELECT: is the question in the way when you only wanted to look?
+- [ ] BRENDAN's and MAY's calls: with this many stories, do they come too often?

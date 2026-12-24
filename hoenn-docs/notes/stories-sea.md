@@ -33,7 +33,7 @@ Most of these people are only out for a short while, so their hide flags are `FL
 
 - **H10:** the five bottles use their note flags as hide flags. The castaway's rock is ROUTE 131 (22,17), reached from the water below it.
 - **H11:** the map comes from ROUTE 124's treasure hunter (¥5,000), a `call` after his greeting. Every crate was checked against the dive spots above it.
-- **H12:** the derby replaces the OLD ROD fisherman's "How's your fishing?" once you have his rod. The week picks the species and route from `sDerbyWeeks` and the prize from `sDerbyPrizes`. Sizes are Emerald's SEEDOT/LOTAD measure, compared in tenths of a meter, as shown. About a third of wild ones are big enough.
+- **H12:** the derby replaces the OLD ROD fisherman's "How's your fishing?" once you have his rod. The week picks the species and route from `sDerbyWeeks` and the prize from `sDerbyPrizes`. Sizes are Emerald's SEEDOT/LOTAD measure, compared in tenths of a meter, as shown. About a third of wild ones are big enough. The first win gives the POWER BELT and the week's prize together, so he waits until there's room for both.
 - **H16:** the sub stays outside the SEAFLOOR CAVERN until STERN has it back (`FLAG_HOENN_SALVAGE_DONE`; Emerald took it away when KYOGRE escaped).
 - **H17:** the list is on the MUSEUM's records computer (2F, after H16). DUSKULL is on the deck at night only. The design's sealed cabin became TOBY's locked chest in a 1F cabin, as every cabin is already open.
 
