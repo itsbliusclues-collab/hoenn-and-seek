@@ -1,6 +1,6 @@
 # 2.3 P3 interior mockups
 
-Draws the themed-interior mockup sheets in `hoenn-docs/2.3-mockups/p3/` from the game's own tiles. Nothing here touches the ROM.
+Draws the themed-interior mockup sheets in `hoenn-docs/2.3-mockups/p3/` from the game's own tiles. `gen_hoenn_interiors.py` builds the ROM's rooms from the same scripts, so a change here changes the game at the next `regen_all.sh`.
 
     python3 tools/hoenn/p3_mockups/olivine.py    # batch 1, Olivine's six harbor buildings
     python3 tools/hoenn/p3_mockups/ecruteak.py   # batch 2, Ecruteak + Cianwood
@@ -11,6 +11,7 @@ Each script writes its sheet over the one in `hoenn-docs/2.3-mockups/p3/` (or to
 
 - `mt.py`: loads a tileset pair (through `tools/hoenn/render_layout.py`) and draws one metatile, whole or top layer only.
 - `room.py`: a room is a grid of cells. Each cell is a stack of (tileset pair, metatile, whole/top) layers, so a mockup can put furniture from one tileset on a floor from another.
+- `harbor.py`: the port and lighthouse pieces that make up OLIVINE's harbor tileset (`gen_hoenn_harbor_tiles.py`).
 - `styles.py`: one room builder per look: port, lighthouse, theater, barn, House_Lab house, Celadon Mansion, Silph Co., Fan Club and S.S. Aqua.
 - `sheet.py`: draws the exterior crop with the building outlined, the floor grids, the NPC/stair tags and the page layout.
 - `ids.py LAYOUT x0 y0 x1 y1 out.png`: prints a layout's metatile ids over its picture. Use it to find pieces to stamp.

@@ -490,6 +490,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_anims.h"
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
+#include "data/hoenn_remedy_herb.h" // Hoenn & Seek (2.3 H19)
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 #include "data/object_events/hoenn_friend_graphics_info.h" // Hoenn & Seek 2.1-13
@@ -652,6 +653,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Hollis, OBJ_EVENT_PAL_TAG_HOLLIS},
     {gObjectEventPal_Percy, OBJ_EVENT_PAL_TAG_PERCY},
     {gObjectEventPal_Anamaria, OBJ_EVENT_PAL_TAG_ANAMARIA},
+    {gObjectEventPal_PastLight, OBJ_EVENT_PAL_TAG_PAST_LIGHT},
+    {gObjectEventPal_Blaze, OBJ_EVENT_PAL_TAG_BLAZE},
+    {gObjectEventPal_Riptide, OBJ_EVENT_PAL_TAG_RIPTIDE},
+    {gObjectEventPal_MagmaDrill, OBJ_EVENT_PAL_TAG_MAGMA_DRILL},
+    {gObjectEventPal_StandRedOrb, OBJ_EVENT_PAL_TAG_STAND_RED_ORB},
+    {gObjectEventPal_StandBlueOrb, OBJ_EVENT_PAL_TAG_STAND_BLUE_ORB},
+    {gObjectEventPal_DiveBuoy, OBJ_EVENT_PAL_TAG_DIVE_BUOY},
+    {gObjectEventPal_SeaCrown, OBJ_EVENT_PAL_TAG_SEA_CROWN},
+    {gObjectEventPal_TempleLight, OBJ_EVENT_PAL_TAG_TEMPLE_LIGHT},
 #endif // IS_HNS
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},
@@ -2362,6 +2372,8 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u32 species, bool32 
 #if IS_HNS
     if (HoennIsKangaBabyGfx(species)) // Hoenn & Seek (2.0 part 30a)
         return &sHoennKangaBabyGraphicsInfo;
+    if (HoennIsWallyFollowGfx(species)) // Hoenn & Seek 2.3 H18: WALLY walks behind you
+        return GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_WALLY);
 #endif
 #if OW_POKEMON_OBJECT_EVENTS
     switch (species)

@@ -50,7 +50,10 @@ Hoenn & Seek's scripts are `data/scripts/hoenn_*.inc`, its specials are at the e
 - **`LOCALID_*` names are global**: the same name on two maps is a redefinition [27b]. Never use a numeric local ID: generators move objects down the list.
 - **`trainerbattle` takes a constant**, so one script for several trainers needs a stub each. Clear the trainer flag first to make a battle repeatable.
 - **`Special_ViewWallClock` ends the script** (it returns with `CB2_ReturnToField`); so do `warp` and a map reload. Nothing after them runs.
-- **Silent failures:** `giveitem` with a full key-item pocket and `givedecoration` with no room print nothing. Check `VAR_RESULT` and say it in the script.
+- **Silent failures:** `giveitem` with a full pocket and `givedecoration` with no room print nothing. Check `VAR_RESULT` and say it in the script.
+- **Two rewards at once:** a `checkitemspace` for each counts the pocket's last free slot twice, so the second item is lost. Use `HoennSeek_EventScript_TeamsRoomForTwo` (`hoenn_stories_teams.inc`), and test with exactly one free slot.
+- **A menu that leaves the map undoes `lock`:** after `ChoosePartyMon` people walk again, so `lock` and `faceplayer` before you go on talking (the DEWFORD derby, Dec 24).
+- **`trainerbattle_earlyrival` with `RIVAL_BATTLE_HEAL_AFTER`** is the way to a trainer battle you can lose without a white-out. `RIVAL_BATTLE_TUTORIAL` is two bits and `HEAL_AFTER` is one of them: test for both (`src/battle_setup.c`), or the battle becomes the lab tutorial (weak AI, the opponent flees at your 20% HP). NUZLOCKE leaves the fainted alone after it (`HoennFaintedAreHealedAfter`), so the script has to heal them (Dec 24).
 - **`waitfieldeffect` hangs** on `FLDEFF_SAND_HOLE` (it loops forever; use `FLDEFF_DUST`) [24a] and on Emerald's Hall of Fame record effect (HnS removes `FLDEFF_HALL_OF_FAME_RECORD_FRLG`) [13b].
 
 ## Messages
@@ -99,6 +102,7 @@ Hoenn & Seek's scripts are `data/scripts/hoenn_*.inc`, its specials are at the e
 
 - **A scripted follower replaces your own.** `HoennFollowerOverride` (`src/hoenn_lane_b.c`, hooked into `GetFollowerInfo`) reports another species while a flag is set, and `HoennFollowerScript` swaps its talk script. The KANGASKHAN baby, the AMPHAROS, the JYNX, STEVEN's ARON and your CELEBI in PANGEA use it. Run `updatefollowingmon` after changing the flag [30a, 32, K25, H63, 2.2-40].
 - **NPC followers are off in this save layout**, so people only "follow" by a flag and reappear at the next spot [H28].
+- **`applymovement` on anyone else, the camera too, puts your follower back in its ball.** `setflag FLAG_SAFE_FOLLOWER_MOVEMENT` first if it should stay out; `end` clears it [starter families].
 - `FLAG_TEMP_HIDE_FOLLOWER` hides the follower while a scene needs its sprite memory [27b]. HnS only lets Pokémon up to 32×32 follow you indoors.
 
 ## Battles

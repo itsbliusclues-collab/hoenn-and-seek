@@ -19,6 +19,7 @@ def pair(key):
                 'WHITE': ('gTileset_Johto_Building_Hns','gTileset_PokemonCenter_White_Hns'),
                 'SILPH': ('gTileset_Johto_Building_Hns','gTileset_SilphCo_Hns'),
                 'CELA': ('gTileset_Johto_Building_Hns','gTileset_CeladonApartments_Hns'),
+                'HB': ('gTileset_Johto_Building_Hns','gTileset_OlivineHarbor_Hoenn'),   # harbor.py
                 }[key]
         PAIRS[key] = Pair(*spec)
     return PAIRS[key]
@@ -61,11 +62,12 @@ class Room:
 # stacked cell as a new metatile and finds the warps from the mats' behaviours.
 STAIRS_UP_PH = [[235, 236], [243, 244], [251, 252]]   # rows 1-3, two columns
 STAIRS_DOWN_PH = [[218, 219, 220], [226, 227, 228]]   # 220 is the mat (west-arrow warp)
-def up_stairs(r, x, mark=True):
-    """Stairs up at columns x, x+1 (rows 1-3); the mat is at (x-1, 2) with its lower edge below."""
-    r.stamp(x, 1, 'PH', STAIRS_UP_PH)
-    r.add(x - 1, 2, ('PH', 242, 't')); r.add(x - 1, 3, ('PH', 250, 't'))
-    if mark: r.mark(x, 4, "to 2F", (60, 140, 220))
+def up_stairs(r, x, y=1, mark=True):
+    """Stairs up at columns x, x+1 (rows y..y+2); the mat is at (x-1, y+1) with its lower edge
+    below. y is the wall's last row: 1 in HnS's houses, 2 where the wall is three rows tall."""
+    r.stamp(x, y, 'PH', STAIRS_UP_PH)
+    r.add(x - 1, y + 1, ('PH', 242, 't')); r.add(x - 1, y + 2, ('PH', 250, 't'))
+    if mark: r.mark(x, y + 3, "to 2F", (60, 140, 220))
 def down_stairs(r, x, y=2, mark=True):
     """Stairs down at columns x..x+2, rows y, y+1; the mat is the right column's top."""
     r.stamp(x, y, 'PH', STAIRS_DOWN_PH)

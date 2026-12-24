@@ -1,5 +1,10 @@
 MagmaHideout_3F_1R_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, MagmaHideout_3F_1R_OnLoad @ Hoenn & Seek 2.3 H69: the unsealed dig
 	.byte 0
+
+MagmaHideout_3F_1R_OnLoad:
+	call HoennSeek_EventScript_OrbsHideoutOnLoad
+	end
 
 MagmaHideout_3F_1R_EventScript_Grunt9::
 	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_9, MagmaHideout_3F_1R_Text_Grunt9Intro, MagmaHideout_3F_1R_Text_Grunt9Defeat

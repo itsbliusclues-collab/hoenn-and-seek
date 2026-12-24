@@ -29,7 +29,8 @@ tile the player can stand on and counts what can be loaded at once:
 The window is the engine's own: an object spawns while it is inside
 x in [player - 9, player + 10], y in [player - 7, player + 9]
 (TrySpawnObjectEvents / RemoveObjectEventsOutsideView, src/event_object_movement.c),
-widened by a wandering object's movement range.
+widened by a wandering object's movement range, and at night by the round OFFICER
+JENNY and her GROWLITHE walk (P11d, "beat" in data/hoenn/jenny_cases.json).
 
 What can't be on screen together counts once:
   - objects hidden by FLAG_DAY_POKEMON vs FLAG_NIGHT_POKEMON: the worse of day
@@ -159,6 +160,12 @@ DAY_FLAG, NIGHT_FLAG = "FLAG_DAY_POKEMON", "FLAG_NIGHT_POKEMON"
 # Flag groups whose objects are never visible at the same time: (side A, side B).
 # Each must be a story fact, checked in the scripts that set the flags.
 EXCLUSIVE = [
+    # H19: the film crew stops while BERTHA soaks (HoennUpdateStoriesWally, src/hoenn_stories_wally.c).
+    ({"FLAG_HOENN_HIDE_VISITOR_BERTHA"}, {"FLAG_HOENN_HIDE_SPRING_FILM"}),
+    # H21, H23: launch day comes after all six WINGULL have flown off (same file).
+    ({"FLAG_HOENN_HIDE_GULLS_FRONT", "FLAG_HOENN_HIDE_GULLS_CLIFF", "FLAG_HOENN_HIDE_GULLS_BACK"}, {"FLAG_HOENN_HIDE_LAUNCH_CROWD"}),
+    # H69: MISTY stays away from SEAFOAM while BLAZE and RIPTIDE are on its beach (HoennUpdateOrbs)
+    ({"FLAG_HOENN_HIDE_ORBS_THIEVES", "FLAG_HOENN_HIDE_ORBS_LEADERS"}, {"FLAG_HOENN_WEEKEND_SPOT_MISTY"}),
     # Sinnoh visitors S5: VIRIDIAN's CONTEST LOBBY BLACK BELT steps out while
     # FANTINA's weekend spot there is out (HoennUpdateVisitors sets one as it
     # clears the other).
@@ -205,6 +212,16 @@ EXCLUSIVE = [
     # (its errand's show condition), when the juggler by the slots (FLAG_DAY_POKEMON,
     # HnS's day-only flag) has gone home.
     ({"FLAG_HOENN_ERRAND_GAMECORNER_MEOWTH_HIDE"}, {"FLAG_DAY_POKEMON"}),
+    # H72's tour and H74's ex-grunts (Dec 23): Emerald's own scenes on these maps are
+    # hidden for good by the post-Emerald new game (hoenn_new_game.inc): the museum's
+    # AQUA grunts, the SPACE CENTER's MAGMA grunts and STEVEN, LAVARIDGE's rival.
+    ({"FLAG_HOENN_HIDE_TEAM_SCENE"}, {"FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS",
+                                      "FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_FAMILIAR_AQUA_GRUNT",
+                                      "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA",
+                                      "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN",
+                                      "FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE"}),
+    ({"FLAG_HOENN_HIDE_JOBS_OLD", "FLAG_HOENN_HIDE_JOBS_NEW"}, {"FLAG_HIDE_LAVARIDGE_TOWN_RIVAL",
+                                                                "FLAG_HIDE_LAVARIDGE_TOWN_RIVAL_ON_BIKE"}),
 ]
 # Objects only shown while a scene holds the player on one tile (shown on
 # arrival, removed before the scene ends): flag -> (map folder, (x, y)). They
@@ -294,9 +311,40 @@ def standable(layout_id):
 
 # ---------------------------------------------------------------- counting
 
-def coverage(h, w, obj):
+def jenny_beats():
+    """{map id: (hide flag, [(x, y), ...], [flag, ...])}: every tile of the map's night
+    beat, and the hide flags that have to be set for her to walk it ("beat_if")."""
+    from gen_hoenn_jenny import beat_tiles
+    spec = json.load(open(os.path.join(ROOT, "data/hoenn/jenny_cases.json")))
+    hide = {r["key"]: r["hide"] for r in spec["regions"]}
+    out = {}
+    for c in spec["cases"]:
+        path = os.path.join(ROOT, "data/maps", c["city"]["map"], "map.json")
+        out[json.load(open(path))["id"]] = (hide[c["region"]], beat_tiles(c["key"], c["city"]["beat"]),
+                                            [i["flag"] for i in c["city"].get("beat_if", []) if "flag" in i])
+    return out
+
+
+JENNY_BEATS = None
+ON_BEAT = "(JENNY walks her beat)"  # in a scenario's hidden flags: she does tonight
+
+
+def beat_on(m):
+    """The map's jenny_beats() entry, or None."""
+    global JENNY_BEATS
+    if JENNY_BEATS is None:
+        JENNY_BEATS = jenny_beats()
+    return JENNY_BEATS.get(m.get("id"))
+
+
+def coverage(h, w, obj, beat=None):
     """Bool array [h][w]: player tiles from which `obj` can be alive."""
     x, y = int(obj["x"]), int(obj["y"])
+    if beat:
+        c = np.zeros((h, w), dtype=bool)
+        for bx, by in beat:
+            c[max(0, by - WIN_DOWN):by + WIN_UP + 1, max(0, bx - WIN_RIGHT):bx + WIN_LEFT + 1] = True
+        return c
     rx, ry = int(obj.get("movement_range_x", 0) or 0), int(obj.get("movement_range_y", 0) or 0)
     mt = obj.get("movement_type", "")
     if not mt.startswith(("MOVEMENT_TYPE_WANDER", "MOVEMENT_TYPE_WALK")) or "IN_PLACE" in mt:
@@ -320,6 +368,10 @@ def scenarios(m=None):
     for a, b in EXCLUSIVE:
         if here is None or (a & here and b & here):
             out = [h | side for h in out for side in (a, b)]
+    # P11d: a night when JENNY walks her beat, besides one when she stands at her post.
+    beat = None if m is None else beat_on(m)
+    if beat:
+        out += [h | {ON_BEAT, *beat[2]} for h in out if DAY_FLAG in h]
     return out
 
 
@@ -345,6 +397,7 @@ def count_map(m, scenario):
         if (o["graphics_id"], o.get("trainer_sight_or_berry_tree_id")) == HOENN_LAMP:
             continue
         objs.append(o)
+    beat = beat_on(m) if ON_BEAT in hidden else None
     groups = {}
     for o in objs:
         groups.setdefault((int(o["x"]), int(o["y"])), []).append(o)
@@ -355,7 +408,8 @@ def count_map(m, scenario):
     sheet_cover = {} # Pokémon sheet -> (tiles, where a single object needs it)
     multi = []       # (coverage, palettes, members) of tiles shared by several objects
     for tile, members in groups.items():
-        cov = coverage(h, w, max(members, key=lambda o: int(o.get("movement_range_x", 0) or 0)))
+        cov = coverage(h, w, max(members, key=lambda o: int(o.get("movement_range_x", 0) or 0)),
+                       beat[1] if beat and members[0].get("flag") == beat[0] else None)
         scene = [SCENE_ONLY[o.get("flag")][1] for o in members if o.get("flag") in SCENE_ONLY]
         if scene:
             only = np.zeros_like(cov)

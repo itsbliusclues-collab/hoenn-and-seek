@@ -680,7 +680,10 @@ static bool32 LegendMoment(u32 legend)
 bool16 HoennLegendState(void)
 {
     u32 legend = LegendIndex();
-    bool32 here = !FlagGet(FLAG_HOENN_CAUGHT_KYOGRE + legend)
+    // 2.3 H69: an ORB you've only just taken back can't wake its titan before the
+    // story hands you both (old saves have this flag already).
+    bool32 here = (legend > HOENN_LEGEND_GROUDON || FlagGet(FLAG_HOENN_GOT_ORBS))
+               && !FlagGet(FLAG_HOENN_CAUGHT_KYOGRE + legend)
                && !FlagGet(FLAG_HOENN_DAILY_KYOGRE_GONE + legend)
                && CheckBagHasItem(sLegendKeys[legend], 1)
                && LegendMoment(legend);
@@ -729,6 +732,8 @@ u8 HoennOrbWeather(u8 weather)
 {
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
 
+    if (!FlagGet(FLAG_HOENN_GOT_ORBS)) // 2.3 H69
+        return weather;
     if (map == MAP_ROUTE19_HNS && CheckBagHasItem(ITEM_BLUE_ORB, 1) && !FlagGet(FLAG_HOENN_CAUGHT_KYOGRE))
         return WEATHER_DOWNPOUR;
     if (map == MAP_ROUTE20_HNS && CheckBagHasItem(ITEM_RED_ORB, 1) && !FlagGet(FLAG_HOENN_CAUGHT_GROUDON))
@@ -819,24 +824,26 @@ u16 HoennSeaMapPieceCount(void)
     return count;
 }
 
+// Is a blur (HOENN_MEW_*) playing in its grass now? At dawn, until its piece is
+// found, and never once Mew is caught.
+bool32 HoennMewBlurDue(u32 place)
+{
+    RtcCalcLocalTime();
+    return gLocalTime.hours >= HOENN_MEW_DAWN_BEGIN && gLocalTime.hours < HOENN_MEW_DAWN_END
+        && !FlagGet(FLAG_HOENN_SEA_MAP_PIECE_1 + place)
+        && !FlagGet(FLAG_CAUGHT_MEW);
+}
+
 // specialvar VAR_RESULT, HoennMewBlurState: a blur map's OnTransition, with
-// HOENN_MEW_* in VAR_0x8009. The blur is there at dawn until its piece is
-// found, and never once the map is whole or Mew is caught.
+// HOENN_MEW_* in VAR_0x8009. Since 2.3 nobody sees the blur on their own: it's
+// hidden on every arrival until a MEWTWO with you senses it
+// (src/hoenn_mew_sense.c). Answers whether there's one to sense.
 bool16 HoennMewBlurState(void)
 {
     u32 place = gSpecialVar_0x8009 < HOENN_MEW_SIGHTINGS ? gSpecialVar_0x8009 : HOENN_MEW_ROUTE1;
-    bool32 here;
 
-    RtcCalcLocalTime();
-    here = gLocalTime.hours >= HOENN_MEW_DAWN_BEGIN && gLocalTime.hours < HOENN_MEW_DAWN_END
-        && !FlagGet(FLAG_HOENN_SEA_MAP_PIECE_1 + place)
-        && !FlagGet(FLAG_CAUGHT_MEW);
-
-    if (here)
-        FlagClear(FLAG_HOENN_HIDE_MEW_BLUR);
-    else
-        FlagSet(FLAG_HOENN_HIDE_MEW_BLUR);
-    return here;
+    FlagSet(FLAG_HOENN_HIDE_MEW_BLUR);
+    return HoennMewBlurDue(place);
 }
 
 #endif // IS_HNS

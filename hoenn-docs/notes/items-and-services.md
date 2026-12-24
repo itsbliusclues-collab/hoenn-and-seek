@@ -112,4 +112,4 @@ Emerald's unused link-games building (`MossdeepCity_GameCorner_1F`) is the guru'
 - **The set menu holds 7 rows** (`menuItems[7]`), so WALDA's FRIENDS lives in AWARDS. `HoennSeek_EventScript_WallpaperNews` (`data/scripts/hoenn_wallpapers.inc`; `specialvar HoennWallpaperTakeNews`, a bit per wallpaper in `VAR_HOENN_WALLPAPER_NEWS`, lane A var +0x09) is called after each chain's last step and after a friend win.
 - **Testing:** debug menu PC/Bag → Access PC → SOMEONE'S PC → MOVE POKéMON, UP to the box title, A, DOWN, A; `VAR_HOENN_CHAIN_BROCK` is 0x7124, `VAR_HOENN_FRIEND_LV_BRIDGETTE` 0x7109.
 - **`HoennSeek_EventScript_WallpaperNews` loops** until every new wallpaper is named.
-- **16 wallpapers today** (5 JOHTO-KANTO, 5 HOENN, 6 AWARDS). `VAR_HOENN_WALLPAPER_NEWS` has a bit per wallpaper and is full: a 17th needs a second var for its news.
+- **17 wallpapers today** (5 JOHTO-KANTO, 6 HOENN, 6 AWARDS). `VAR_HOENN_WALLPAPER_NEWS` has a bit per wallpaper and is full: the 17th (TWO TEAMS) is named by the scene that gives it. An 18th has to do the same, or needs a second var.

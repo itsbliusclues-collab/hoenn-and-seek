@@ -12,138 +12,283 @@
   "exceptions": [
     {
       "map": "EverGrandeCity_PokemonCenter_1F",
-      "events": ["EXPERT_M@EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM", "LOCALID_HOENN_OPEN_HOUSE_PHOEBE"],
+      "events": [
+        "EXPERT_M@EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM",
+        "LOCALID_HOENN_OPEN_HOUSE_PHOEBE"
+      ],
       "reason": "H68: PHOEBE takes the EXPERT's chair on open-house SUNDAYS; HoennUpdateStoriesHoenn sets FLAG_HOENN_E4_OPEN_HOUSE_AWAY (his flag) exactly when it clears FLAG_HOENN_HIDE_E4_OPEN_HOUSE (hers)."
     },
     {
       "map": "CeruleanCity_PokemonCenter_hns",
-      "events": ["LOCALID_HOENN_CHARMANDER_TRAINER_PC", "warp to MAP_CERULEAN_CITY_HNS"],
+      "events": [
+        "LOCALID_HOENN_CHARMANDER_TRAINER_PC",
+        "warp to MAP_CERULEAN_CITY_HNS"
+      ],
       "reason": "DAMIAN only exists while he walks in through the door to claim CHARMANDER (FLAG_TEMP_1, set by the Center's OnTransition; hoenn_kanto_starters.inc)."
     },
     {
       "map": "CinnabarIsland_Lab_hoenn",
-      "events": ["LOCALID_LAB_MEWTWO", "LOCALID_LAB_MEWTWO_FREE"],
+      "events": [
+        "LOCALID_LAB_MEWTWO",
+        "LOCALID_LAB_MEWTWO_FREE"
+      ],
       "reason": "The armored MEWTWO is swapped for the freed one when its armor breaks: HoennUpdateStories hides the armored one once FLAG_HOENN_ARMOR_BROKEN is set, and the freed one only exists during that scene."
     },
     {
       "map": "CinnabarIsland_hns",
-      "events": ["LOCALID_CINNABAR_BLUE", "LOCALID_LAB_BLAINE"],
+      "events": [
+        "LOCALID_CINNABAR_BLUE",
+        "LOCALID_LAB_BLAINE"
+      ],
       "reason": "HoennUpdateStories hides K5's BLAINE while BLUE's CINNABAR flag is clear (src/hoenn_stories.c)."
     },
     {
       "map": "FuchsiaCity_SafariZoneHighland_hoenn",
-      "events": ["LOCALID_HOENN_LEAD_BULL_COMBAT", "LOCALID_HOENN_LEAD_BULL_BLAZE", "LOCALID_HOENN_LEAD_BULL_AQUA"],
+      "events": [
+        "LOCALID_HOENN_LEAD_BULL_COMBAT",
+        "LOCALID_HOENN_LEAD_BULL_BLAZE",
+        "LOCALID_HOENN_LEAD_BULL_AQUA"
+      ],
       "reason": "One breed of lead bull a week: the map's OnTransition hides all three, then shows the one HoennStampedeBreed picks (hoenn_lane_b.inc)."
     },
     {
       "map": "LavaridgeTown",
-      "events": ["MON_BASE+SPECIES_GRUMPIG@HoennSeek_EventScript_SpringGrumpig", "MON_BASE+SPECIES_SPOINK@HoennSeek_EventScript_SpringSpoink"],
+      "events": [
+        "MON_BASE+SPECIES_GRUMPIG@HoennSeek_EventScript_SpringGrumpig",
+        "MON_BASE+SPECIES_SPOINK@HoennSeek_EventScript_SpringSpoink"
+      ],
       "reason": "H52: the SPOINK takes the GRUMPIG's place in the hot spring. HoennUpdateStoriesHoenn hides the GRUMPIG once FLAG_HOENN_SPOINK_PEARL is set and shows the SPOINK only from FLAG_HOENN_SPOINK_DONE, which comes after it."
     },
     {
       "map": "LilycoveCity_ContestLobby_hoenn",
-      "events": ["LOCALID_BLEND_MASTER", "OLD_MAN_2_HNS@LilycoveCity_ContestLobby_EventScript_BlendMaster_hns"],
+      "events": [
+        "LOCALID_BLEND_MASTER",
+        "OLD_MAN_2_HNS@LilycoveCity_ContestLobby_EventScript_BlendMaster_hns"
+      ],
       "reason": "Copied from HnS's own lobby: the BLEND MASTER and the man who fills in for him. HnS has no flags for them (both are 0), so both are there, and the one in front covers the other."
     },
     {
       "map": "LittlerootTown",
-      "events": ["LOCALID_LITTLEROOT_TWIN", "LittlerootTown_EventScript_NeedPokemonTriggerLeft"],
+      "events": [
+        "LOCALID_LITTLEROOT_TWIN",
+        "LittlerootTown_EventScript_NeedPokemonTriggerLeft"
+      ],
       "reason": "Emerald's 'you need a POKéMON' trigger only fires at VAR_LITTLEROOT_TOWN_STATE 0; the post-Emerald new game sets it past that (newgame_overrides.json)."
     },
     {
       "map": "NewBarkTown_Lab_hns",
-      "events": ["NewBarkTown_Lab_EventScript_TriggerReturnPlayer", "HoennSeek_EventScript_LabNeighborStopLeft", "HoennSeek_EventScript_LabNeighborStop", "HoennSeek_EventScript_LabNeighborStopRight"],
+      "events": [
+        "NewBarkTown_Lab_EventScript_TriggerReturnPlayer",
+        "HoennSeek_EventScript_LabNeighborStopLeft",
+        "HoennSeek_EventScript_LabNeighborStop",
+        "HoennSeek_EventScript_LabNeighborStopRight"
+      ],
       "reason": "ELM's 'come back' trigger is VAR_NEWBARKTOWN_LABSTATE 1 (before you pick a starter); ETHAN or LYRA's waiting state starts at the end of the errand scene, when the lab state is 2 or more."
     },
     {
       "map": "RockTunnel_OnixBore_hoenn",
-      "events": ["LOCALID_HOENN_BORE_ONIX", "hidden ITEM_METAL_COAT"],
+      "events": [
+        "LOCALID_HOENN_BORE_ONIX",
+        "hidden ITEM_METAL_COAT"
+      ],
       "reason": "The METAL COAT is buried where the ONIX sleeps: it's only there at night, and the item is found by day or once it's caught."
     },
     {
       "map": "Route10_PowerPlantEntrance_hns",
-      "events": ["LOCALID_POWERPLANT_COP", "LOCALID_HOENN_POWERPLANT_JENNY"],
+      "events": [
+        "LOCALID_POWERPLANT_COP",
+        "LOCALID_HOENN_POWERPLANT_JENNY"
+      ],
       "reason": "The entrance's OnTransition sets exactly one of FLAG_TEMP_1 (JENNY) and FLAG_TEMP_2 (the officer) by VAR_HOENN_JENNY_KANTO."
     },
     {
       "map": "Route124_Trench_hoenn",
-      "events": ["LOCALID_HOENN_TRENCH_HUNTAIL", "LOCALID_HOENN_TRENCH_GOREBYSS", "LOCALID_HOENN_TRENCH_RELICANTH"],
+      "events": [
+        "LOCALID_HOENN_TRENCH_HUNTAIL",
+        "LOCALID_HOENN_TRENCH_GOREBYSS",
+        "LOCALID_HOENN_TRENCH_RELICANTH"
+      ],
       "reason": "One guardian a night: the OnTransition hides all three, then shows the one for HoennNightWeekday (hoenn_hidden.inc)."
     },
     {
       "map": "Route21_hns",
-      "events": ["LOCALID_HOENN_ISLET_TANGELA", "hidden ITEM_MIRACLE_SEED"],
+      "events": [
+        "LOCALID_HOENN_ISLET_TANGELA",
+        "hidden ITEM_MIRACLE_SEED"
+      ],
       "reason": "The MIRACLE SEED lies under the TANGELA: found once it's caught or knocked out for the day."
     },
     {
       "map": "Route21_hns",
-      "events": ["LOCALID_HOENN_ISLET_VINE_3", "hidden ITEM_STAR_PIECE"],
+      "events": [
+        "LOCALID_HOENN_ISLET_VINE_3",
+        "hidden ITEM_STAR_PIECE"
+      ],
       "reason": "The vines step back every morning (Route 21's OnTransition moves VINE_3 to (9,34)) and are gone once the TANGELA is caught, so the hidden STAR PIECE is there to find."
     },
     {
       "map": "Route25_Garden_hoenn",
-      "events": ["LOCALID_HOENN_GARDEN_YOUNG_1", "LOCALID_HOENN_GARDEN_YOUNG_2", "LOCALID_HOENN_GARDEN_YOUNG_3", "LOCALID_HOENN_GARDEN_IVYSAUR_1", "LOCALID_HOENN_GARDEN_IVYSAUR_2", "LOCALID_HOENN_GARDEN_IVYSAUR_3"],
+      "events": [
+        "LOCALID_HOENN_GARDEN_YOUNG_1",
+        "LOCALID_HOENN_GARDEN_YOUNG_2",
+        "LOCALID_HOENN_GARDEN_YOUNG_3",
+        "LOCALID_HOENN_GARDEN_IVYSAUR_1",
+        "LOCALID_HOENN_GARDEN_IVYSAUR_2",
+        "LOCALID_HOENN_GARDEN_IVYSAUR_3"
+      ],
       "reason": "The ceremony evolves each young BULBASAUR in place: the garden shows the young ones before FLAG_HOENN_BULBASAUR_SCENE and the IVYSAUR after it, never both (hoenn_kanto_starters.inc)."
     },
     {
       "map": "Route45_hns",
-      "events": ["LOCALID_HOENN_HONEY_TEDDI_2", "LOCALID_HOENN_HONEY_URSARING"],
+      "events": [
+        "LOCALID_HOENN_HONEY_TEDDI_2",
+        "LOCALID_HOENN_HONEY_URSARING"
+      ],
       "reason": "Route 45's OnTransition hides both, then shows the cubs or their mother, never both (hoenn_lane_b.inc)."
     },
     {
       "map": "Route6_hns",
-      "events": ["LOCALID_HOENN_SQUAD_NURSE", "LOCALID_HOENN_SQUAD_LADY", "LOCALID_HOENN_SQUAD_JENNY", "HoennSeek_EventScript_Route6Pitfall"],
+      "events": [
+        "LOCALID_HOENN_SQUAD_NURSE",
+        "LOCALID_HOENN_SQUAD_LADY",
+        "LOCALID_HOENN_SQUAD_JENNY",
+        "HoennSeek_EventScript_Route6Pitfall"
+      ],
       "reason": "The pitfall is armed (VAR_TEMP_1 1) only before your first fall; the townsfolk wait there only for the homecoming, long after."
     },
     {
       "map": "SaffronCity_FightingDojoVIP_hns",
-      "events": ["MART_EMPLOYEE_HNS@SaffronCity_FightingDojo_EventScript_Chased", "MON_BASE+SPECIES_MAGMAR@SaffronCity_FightingDojoVIP_EventScript_Magmar"],
+      "events": [
+        "MART_EMPLOYEE_HNS@SaffronCity_FightingDojo_EventScript_Chased",
+        "MON_BASE+SPECIES_MAGMAR@SaffronCity_FightingDojoVIP_EventScript_Magmar"
+      ],
       "reason": "Heart & Soul's own chase: the MAGMAR runs after the employee round the same loop (the weekend generator only renamed their shared flag)."
     },
     {
       "map": "ShoalCave_IceChamber_hoenn",
-      "events": ["LOCALID_HOENN_ICE_FROSLASS", "sign HoennSeek_EventScript_IcePillar"],
+      "events": [
+        "LOCALID_HOENN_ICE_FROSLASS",
+        "sign HoennSeek_EventScript_IcePillar"
+      ],
       "reason": "The chase: the FROSLASS hides on one ice pillar after another, and the pillar you check is how you find her (the object is found before the pillar's sign)."
     },
     {
       "map": "SinjohRuins_hns",
-      "events": ["LOCALID_HOENN_REGI_SEAL_ROCK", "warp to MAP_SINJOH_RUINS_REGIROCK_ROOM_HNS"],
+      "events": [
+        "LOCALID_HOENN_REGI_SEAL_ROCK",
+        "warp to MAP_SINJOH_RUINS_REGIROCK_ROOM_HNS"
+      ],
       "reason": "The boulder seals the REGIROCK door until its plates are set; that's its job."
     },
     {
       "map": "SinjohRuins_hns",
-      "events": ["LOCALID_HOENN_REGI_SEAL_ICE", "warp to MAP_SINJOH_RUINS_REGICE_ROOM_HNS"],
+      "events": [
+        "LOCALID_HOENN_REGI_SEAL_ICE",
+        "warp to MAP_SINJOH_RUINS_REGICE_ROOM_HNS"
+      ],
       "reason": "The boulder seals the REGICE door until its plates are set."
     },
     {
       "map": "SinjohRuins_hns",
-      "events": ["LOCALID_HOENN_REGI_SEAL_STEEL", "warp to MAP_SINJOH_RUINS_REGISTEEL_ROOM_HNS"],
+      "events": [
+        "LOCALID_HOENN_REGI_SEAL_STEEL",
+        "warp to MAP_SINJOH_RUINS_REGISTEEL_ROOM_HNS"
+      ],
       "reason": "The boulder seals the REGISTEEL door until its plates are set."
     },
     {
       "map": "SlateportCity_Harbor",
-      "events": ["BEAUTY@HoennSeek_EventScript_SlateportFerry", "LOCALID_SLATEPORT_HARBOR_ARCHIE"],
+      "events": [
+        "BEAUTY@HoennSeek_EventScript_SlateportFerry",
+        "LOCALID_SLATEPORT_HARBOR_ARCHIE"
+      ],
       "reason": "Emerald's ARCHIE scene is over in the post-Emerald state: the new game sets FLAG_HIDE_SLATEPORT_CITY_HARBOR_ARCHIE and only Emerald's skipped story scripts clear it."
     },
     {
       "map": "UnionCave_B1F_hns",
-      "events": ["MON_BASE+SPECIES_UNOWN_N@HoennSeek_EventScript_GlyphRing", "hidden ITEM_REVIVE"],
+      "events": [
+        "MON_BASE+SPECIES_UNOWN_N@HoennSeek_EventScript_GlyphRing",
+        "hidden ITEM_REVIVE"
+      ],
       "reason": "The UNOWN ring is out only on its weekday's nights until you take its fragment; HnS's REVIVE is there every other time."
     },
     {
       "map": "VermilionCity_PortOutside_hns",
-      "events": ["SURGE_HNS@HoennSeek_EventScript_Weekend_SURGE", "HoennSeek_EventScript_PortSilver16"],
+      "events": [
+        "SURGE_HNS@HoennSeek_EventScript_Weekend_SURGE",
+        "HoennSeek_EventScript_PortSilver16"
+      ],
       "reason": "SILVER's pier scene needs no KANTO BADGE; SURGE only comes to the pier on weekends once you've beaten him."
     },
     {
       "map": "ViridianCity_hns",
-      "events": ["LOCALID_HOENN_GAUNTLET_GRUNT_M", "LOCALID_HOENN_GAUNTLET_GRUNT_F", "LOCALID_HOENN_GAUNTLET_PROTON", "LOCALID_HOENN_GAUNTLET_PETREL", "LOCALID_HOENN_GAUNTLET_ARCHER", "LOCALID_HOENN_GAUNTLET_ARIANA", "LOCALID_HOENN_GAUNTLET_ARBOK", "warp to MAP_VIRIDIAN_CITY_GYM_HNS"],
+      "events": [
+        "LOCALID_HOENN_GAUNTLET_GRUNT_M",
+        "LOCALID_HOENN_GAUNTLET_GRUNT_F",
+        "LOCALID_HOENN_GAUNTLET_PROTON",
+        "LOCALID_HOENN_GAUNTLET_PETREL",
+        "LOCALID_HOENN_GAUNTLET_ARCHER",
+        "LOCALID_HOENN_GAUNTLET_ARIANA",
+        "LOCALID_HOENN_GAUNTLET_ARBOK",
+        "warp to MAP_VIRIDIAN_CITY_GYM_HNS"
+      ],
       "reason": "The gauntlet brings ROCKET out of the GYM's side door one at a time: each is added on the door and walks off before the next (hoenn_jenny_kanto.inc); their flags are set again on every load."
     },
     {
       "map": "CeladonCity_hns",
-      "events": ["LOCALID_HOENN_GREEN_STRANGER", "LOCALID_HOENN_GREEN_DITTO"],
+      "events": [
+        "LOCALID_HOENN_GREEN_STRANGER",
+        "LOCALID_HOENN_GREEN_DITTO"
+      ],
       "reason": "GREEN's DITTO is the stranger: the reveal removes her and adds the DITTO on her tile (hoenn_green.inc), and HoennUpdateGreen sets the DITTO's flag on every load."
+    },
+    {
+      "map": "DewfordTown",
+      "events": [
+        "LOCALID_DEWFORD_BRINEY",
+        "LOCALID_DEWFORD_BOAT"
+      ],
+      "reason": "Emerald's sailing scripts moved BRINEY onto his boat's tile. Nothing runs them since H14 (Dec 23): he and the boat are placed by HoennUpdateStoriesSea (src/hoenn_stories_sea.c), each on its own tile."
+    },
+    {
+      "map": "Route109",
+      "events": [
+        "LOCALID_ROUTE109_BOAT",
+        "LOCALID_ROUTE109_BRINEY"
+      ],
+      "reason": "Emerald's sailing scripts moved BRINEY onto his boat's tile. Nothing runs them since H14 (Dec 23): he and the boat are placed by HoennUpdateStoriesSea (src/hoenn_stories_sea.c), each on its own tile."
+    },
+    {
+      "map": "RusturfTunnel",
+      "events": [
+        "LOCALID_RUSTURF_TUNNEL_PEEKO",
+        "LOCALID_HOENN_WALLY_WHISMUR"
+      ],
+      "reason": "PEEKO is here during Emerald's story, before the tunnel is opened; WALLY's walk (H18) needs FLAG_RUSTURF_TUNNEL_OPENED."
+    },
+    {
+      "map": "LavaridgeTown",
+      "events": [
+        "MAGMA_MEMBER_M@HoennSeek_EventScript_JobSpring",
+        "AQUA_MEMBER_M@HoennSeek_EventScript_JobNewSpring"
+      ],
+      "reason": "H74: the second takes over the first one's job. HoennUpdateStoriesTeams sets FLAG_HOENN_HIDE_JOBS_NEW exactly when it clears FLAG_HOENN_HIDE_JOBS_OLD."
+    },
+    {
+      "map": "SlateportCity_Harbor",
+      "events": [
+        "AQUA_MEMBER_M@HoennSeek_EventScript_JobHarbor",
+        "AQUA_MEMBER_F@HoennSeek_EventScript_JobNewHarbor"
+      ],
+      "reason": "H74: as in LAVARIDGE, the two flags are always opposite."
+    },
+    {
+      "map": "PetalburgCity_Gym",
+      "events": [
+        "AQUA_MEMBER_F@HoennSeek_EventScript_JobGym",
+        "MAGMA_MEMBER_M@HoennSeek_EventScript_JobNewGym"
+      ],
+      "reason": "H74: as in LAVARIDGE, the two flags are always opposite."
     }
   ]
 }

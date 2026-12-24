@@ -28,7 +28,7 @@ that would crowd a screen past check_screens' budget drops its last mons.
 Generated objects run HoennSeek_EventScript_OWMon (cry);
 the script name is how re-runs find and replace them. Placement is deterministic per map.
 """
-import json, os, random, re, struct, sys, zlib
+import glob, json, os, random, re, struct, sys, zlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 P = lambda *a: os.path.join(ROOT, *a)
@@ -61,12 +61,13 @@ def tileset_attrs():
     """Per tileset: (attributes, covered) where covered[i] is True if metatile i draws
     anything on its top layer (a roof edge or treetop that would hide a mon or show it
     standing on top)."""
+    ours = "".join(open(p).read() for p in sorted(glob.glob(P("src/data/tilesets/hoenn_*.h"))))
     sym2path = {}
     for m in re.finditer(r"const u16 (gMetatile(?:s|Attributes)_\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\)",
-                         open(P("src/data/tilesets/metatiles.h")).read()):
+                         open(P("src/data/tilesets/metatiles.h")).read() + ours):
         sym2path[m.group(1)] = m.group(2)
     ts = {}
-    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};", open(P("src/data/tilesets/headers.h")).read(), re.S):
+    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};", open(P("src/data/tilesets/headers.h")).read() + ours, re.S):
         a = re.search(r"\.metatileAttributes = (\w+)", m.group(2))
         g = re.search(r"\.metatiles = (\w+)", m.group(2))
         if a and a.group(1) in sym2path and g and g.group(1) in sym2path:

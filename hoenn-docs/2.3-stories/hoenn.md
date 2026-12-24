@@ -31,6 +31,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Decide:** **one scoop a week** (default) or one a day; **do the TV shows replace any Emerald show?** (Default: they're added, not replaced.)
 - **Needs from you:** nothing.
 
+**Built (Dec 23):** H1–H3: eight leads (ALTARIA chorus, night chimes, lanterns, WAILORD lagoon, the H7 skeleton, MUDKIP pond, BAGON, hidden orchard), five themes that take turns, one scoop a week. They wait at the spot whenever the sight is there. ABSOL and the desert song aren't leads (they have their own quests). No POWER LENS: SCOPE LENS, WIDE LENS and ZOOM LENS come first, then STAR PIECES and rare BERRIES. The show is ours, on every HOENN TV; Emerald's shows stay.
+
 ### H4–H6. The berry growers ⭐
 **H4. The PRETTY PETAL's seeds (M)**
 - **Where / who:** `Route104_PrettyPetalFlowerShop` (the sisters).
@@ -49,6 +51,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Decide:** **which six seeds and where** (Claude picks); **does the BERRY MASTER's garden need the WAILMER PAIL** (yes, HnS has the SQUIRTBOTTLE / pail).
 - **Needs from you:** a yes on the FORTREE treehouse room mockup.
 
+**Built (Dec 23):** H4: sprouts on the ground, ROUTE 119's on its rain day, the BERRY MASTER's after H5. H5: four wet patches on three days. H6: LEIF and WILLA, a treehouse on FORTREE's long bridge (Aidan liked the mockup).
+
 ### H7–H8. Hoenn's lost history
 **H7. The FOSSIL MANIAC's brother (M)**
 - **Where / who:** `Route114_FossilManiacsHouse`, `Route114_FossilManiacsTunnel`, `DesertUnderpass`.
@@ -61,6 +65,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Reward:** 2 STAR PIECES and the exhibit (a display bg event on 2F).
 - **Build:** rubble objects, a museum bg event that changes, a dive spot item.
 - **Needs from you:** nothing.
+
+**Built (Dec 23):** H7: three rockfalls shut the skeleton in, in the DESERT UNDERPASS's lower path. The other FOSSIL comes after H8. H8: a sea lily slab on ROUTE 124's trench floor, at night.
 
 ### H9. SCOTT's scouting ⭐ (M)
 - **Where / who:** SCOTT (`BattleFrontier_ReceptionGate_hns` has him); he travels to five Hoenn places.
@@ -76,6 +82,8 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Decide:** **one test a week** or any order any time (default: any order).
 - **Needs from you:** nothing.
 
+**Built (Dec 23):** SCOTT asks from his house at the BATTLE FRONTIER; any order, losing costs nothing. RUSTBORO is one against two; MOSSDEEP's rule is that nobody faints (no items couldn't be checked reliably).
+
 ### H10–H12. Under the sea
 **H10. The bottle notes ⭐ (M)**
 - **Where / who:** bottles (item-ball objects with a bottle look, or bg events) on beaches of ROUTES 105, 109, 128, 132, 134; a stranded fisherman on a sea-route islet.
@@ -83,10 +91,12 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Ending:** BRINEY's boat (if *One more sail* is done) or the AQUA rescue crew picks him up.
 - **Reward:** TM113 TAILWIND; he moves to DEWFORD and joins the fishing derby (H12).
 - **Decide:** **the five notes in order** or any order (default: any order; the fifth one you read says where).
+**Built (sea, Dec 23):** any order. Each note is written on a piece of his torn sea chart, so a boat needs all five to get in.
 **H11. The diver's map (M)**
 - **Where / who:** the DIVING TREASURE HUNTER (`Route124_DivingTreasureHuntersHouse`, Emerald's shard trader).
 - **Story:** he sells you a map of sunken things on ROUTES 124, 126 and 127: five dive spots marked. Each has a hidden item.
 - **Reward:** BIG PEARLS, a PEARL STRING, a FOCUS SASH.
+**Built (sea, Dec 23):** as designed; the map costs ¥5,000 and there's a STAR PIECE too.
 **H12. The fishing derby ⭐ (M)**
 - **Where / who:** DEWFORD's fisherman (the OLD ROD man).
 - **Story:** every week, the biggest of one species on one sea route ("the biggest TENTACRUEL on ROUTE 107"). Bring it in; he measures it. Emerald's SEEDOT/LOTAD size record code (`src/pokemon_size_record.c`) measures any species.
@@ -94,21 +104,25 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Build:** a week → species/route table; the size code generalised to a var species.
 - **Decide:** **one species a week** (default).
 - **Needs from you:** nothing for all three.
+**Built (sea, Dec 23):** nine species and routes in turn. A Pokémon wins at the size only a third of them reach, not by beating the last one you showed.
 
 ### H13–H15. The old sailor ⭐
 **H13. PEEKO's flight (M)**
 - **Where / who:** MR. BRINEY (`Route104_MrBrineysHouse`), PEEKO (WINGULL object), ROUTES 104–106 beaches, DEWFORD's cliff.
 - **Story:** PEEKO flew off in a storm. Follow its feathers: the follow-the-lights engine with a WINGULL that lands at each stop. The trail ends on DEWFORD's cliffs: PEEKO has a mate and a nest.
 - **Reward:** TM101 AQUA TAIL, MYSTIC WATER; two WINGULL at BRINEY's house afterwards.
+**Built (sea, Dec 23):** two beaches, then the nest from the water. BRINEY also gives a free lift between ROUTE 104 and DEWFORD from the start.
 **H14. One more sail (M–L)**
 - **Story:** BRINEY wants one last voyage. Timber from PETALBURG WOODS (a CUT tree that drops wood), sailcloth from SLATEPORT's market, a rudder from STERN's shipyard (needs H16 started). Then you sail with him (the S.S. TIDAL's "watch the voyage" shot engine, with BRINEY's boat). A storm hits near PACIFIDLOG.
 - **Reward:** **BRINEY's boat route**: ROUTE 104, DEWFORD, SLATEPORT, PACIFIDLOG, any time.
+**Built (sea, Dec 23):** as designed; four shots at sea, the last in the storm.
 **H15. PACIFIDLOG adrift (M)**
 - **Story:** after the storm, three rafts drifted out on ROUTES 131/132's currents with families aboard. SURF out to each and tie it on. Each family has a small problem (a scared AZURILL won't jump across; a fishing rod lost in the current; a kid who wants to stay adrift).
 - **Reward:** a WAILORD doll; OFFICER JENNY (PACIFIDLOG) and the raft girl react.
 - **Build:** a raft object that moves (or three raft spots as metatile groups), current tiles already exist, BRINEY's ferry menu.
 - **Decide:** **BRINEY's boat route stops** (default the four above).
 - **Needs from you:** nothing.
+**Built (sea, Dec 23):** the rafts are painted on the water, two tiles wide, and you help from your Pokémon's back. The game has no WAILORD doll, so it's a WAILMER DOLL. JENNY doesn't mention it.
 
 ### H16–H17. STERN's deep
 **H16. Salvage rights (M)**
@@ -116,11 +130,13 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Needs:** ARCHIE's quest done, DIVE. Too early: "My sub's at the bottom of the sea, and AQUA's the only one who knows where. You'd need to be on their good side, and able to DIVE."
 - **Story:** recover the hull plate, the engine and the log from three dive spots. The log isn't ARCHIE's: it's from STERN's grandfather's expedition fifty years ago, and names the ship it launched from.
 - **Reward:** DEEPSEATOOTH or DEEPSEASCALE (your choice), a rudder for H14.
+**Built (sea, Dec 23):** as designed; the ship is the S.S. CACTUS, today's ABANDONED SHIP. STERN stands in his shipyard for it.
 **H17. The last passenger (S–M)**
 - **Where / who:** the ABANDONED SHIP at night, a DUSKULL with a bell, the museum's passenger list (2F).
 - **Story:** one name on the list was never crossed off: a boy who stayed aboard with his DUSKULL. Read the name out to the DUSKULL on the deck at night. It rings the bell once and fades.
 - **Reward:** REAPER CLOTH; the sealed cabin opens: TM103 POWER GEM inside.
 - **Decide / needs:** nothing.
+**Built (sea, Dec 23):** the list is on the MUSEUM's records computer. Every cabin is already open, so the sealed cabin became the boy's locked sea chest on 1F.
 
 ### H18–H20. WALLY's way
 **H18. The long way home (M)**
@@ -135,6 +151,7 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Reward:** DAWN STONE ("for when you need it"); WALLY moves to EVER GRANDE's PC and offers a weekly rematch.
 - **Build:** follow code (WALLY walks behind you), his existing trainer at new levels.
 - **Decide:** **WALLY's team at the end** (Claude scales his Emerald team on the ladder).
+- *Built (Dec 23): as designed. The HERB SHOP already sold the planned reward, so it adds BIG ROOT, MENTAL HERB, WHITE HERB and POWER HERB. His last team is Lv 86–89.*
 - **Needs from you:** nothing.
 
 ### H21–H23. MOSSDEEP launch
@@ -152,6 +169,7 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Reward:** COMET SHARD; a launch every fourth SUNDAY afterwards (a smaller scene).
 - **Build:** the launch itself has no rocket sprite in the game. Options: off-screen (smoke rising from behind the SPACE CENTER, shake, a light streak), or a new rocket sprite.
 - **Decide:** **off-screen launch** (default) or a rocket sprite.
+- *Built (Dec 23): H21–H23, with the off-screen launch. Nothing in H18–H23 needs H1–H17.*
 - **Needs from you:** a rocket sprite only if you want it seen.
 
 ---
@@ -208,7 +226,7 @@ From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHO
 - **Story:** her boyfriend dug RUSTURF by hand to reach her. Now he wants to propose and dropped the ring in the tunnel's rubble. ROCK SMASH the right rocks (three rocks; WHISMUR in the way).
 - **Reward:** a slice of wedding cake (a RARE CANDY); WALLY's at the wedding if H18 is done.
 
-**Built (Hoenn 2):** the three rocks show in RUSTURF's east end once he's asked; the WHISMUR naps against the third (talk to it first). He proposes on the spot. The WALLY line waits for H18.
+**Built (Hoenn 2):** the three rocks show in RUSTURF's east end once he's asked; the WHISMUR naps against the third (talk to it first). He proposes on the spot. WALLY's line came with H18.
 
 ---
 

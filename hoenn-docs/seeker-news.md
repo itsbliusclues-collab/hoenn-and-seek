@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-137 entries can be news; 76 trainers have a nearby list.
+161 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -42,7 +42,6 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - SEAFOAM_TITANS: SEAFOAM_ISLANDS
 - ENIGMA_LATI: SOUTHERN_ISLAND, PEWTER_CITY (no phone trainer near it)
 - MANSION_JOURNAL: CINNABAR_ISLAND
-- MEW_BLUR: ROUTE_101, ROUTE_22, ROUTE_1
 - CELEBI_MEMORY: ROUTE_22
 - JIRACHI_WISHES: MT_MOON (no phone trainer near it)
 - BROCK_WEEKENDS: PEWTER_CITY (no phone trainer near it)
@@ -87,6 +86,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - ICE_FROSLASS: SHOAL_CAVE
 - MOLTRES_FLYOVER: ROUTE_113
 - DEOXYS_SIGNAL: MOSSDEEP_CITY
+- ORBS_STOLEN: MT_PYRE
 - JUAN_WEEKENDS: LILYCOVE_CITY
 - BIRCH_PAGES: ROUTE_101, ROUTE_102, ROUTE_103
 - TWINS_RACE: ROUTE_103
@@ -144,6 +144,30 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - VISITOR_PAUL: BATTLE_FRONTIER, ROUTE_34
 - VISITOR_ZOEY: LILYCOVE_CITY
 - VISITOR_RILEY: MT_SILVER
+- SALVAGE: SLATEPORT_CITY, ROUTE_128
+- PEEKO: ROUTE_104
+- LAST_SAIL: PACIFIDLOG_TOWN (no phone trainer near it)
+- RAFTS: PACIFIDLOG_TOWN, ROUTE_131, ROUTE_132 (no phone trainer near it)
+- DIVE_MAP: ROUTE_124
+- FISHING_DERBY: DEWFORD_TOWN (no phone trainer near it)
+- PASSENGER: ABANDONED_SHIP, SLATEPORT_CITY
+- WALLY_HOME: PETALBURG_CITY
+- WALLY_REMEDY: LAVARIDGE_TOWN, PETALBURG_CITY
+- WALLY_ROAD: VICTORY_ROAD, VICTORY_ROAD_HNS
+- LAUNCH_GULLS: MOSSDEEP_CITY
+- WINDOW_LUNATONE: MOSSDEEP_CITY
+- MOSSDEEP_LAUNCH: MOSSDEEP_CITY
+- SEA_RESCUES: LILYCOVE_CITY
+- CORE_SAMPLES: MT_CHIMNEY
+- APOLOGY_TOUR: MT_PYRE
+- BEACH_MATCH: ROUTE_109
+- OLD_SHARPEDO: LILYCOVE_CITY
+- PETAL_SEEDS: ROUTE_104
+- BERRY_GARDEN: ROUTE_123
+- NEWLYWEDS: FORTREE_CITY
+- LOST_SKELETON: ROUTE_114
+- SEA_EXHIBIT: SLATEPORT_CITY
+- SCOTT_SCOUTS: BATTLE_FRONTIER (no phone trainer near it)
 
 ## Left out
 
@@ -151,6 +175,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - POWER_PLANT: no hint line feeds it
 - ARTICUNO_ROOST: no hint line feeds it
 - MOLTRES_ROOST: no hint line feeds it
+- MEW_BLUR: no place in its rumor
 - EEVEE_BROTHERS: no hint line feeds it
 - MAROWAK_STONE: no hint line feeds it
 - UNOPENED_SAFE: no hint line feeds it
@@ -168,6 +193,8 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - AQUA_SCANNER: no hint line feeds it
 - MAGMA_TORKOAL: no hint line feeds it
 - TEAMS_SUMMIT: no hint line feeds it
+- SKY_RESTLESS: no place in its rumor
+- SEA_TEMPLE: no place in its rumor
 - VISITOR_FANTINA: no place in its rumor
 - VISITOR_GARDENIA: no place in its rumor
 - VISITOR_BYRON: no place in its rumor
@@ -176,6 +203,10 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - VISITOR_BARRY: no place in its rumor
 - VISITOR_ROWAN: no place in its rumor
 - VISITOR_LOOKER: no place in its rumor
+- BOTTLES: no place in its rumor
+- OUT_OF_PLACE: no place in its rumor
+- SCOOP: no place in its rumor
+- SCOOP_INTERVIEW: no place in its rumor
 
 ## Trainers
 

@@ -850,6 +850,224 @@
 #define FLAG_HOENN_E4_OPEN_HOUSE_AWAY   (HOENN_23_HOENN_FLAGS + 0xAB) // the table's usual EXPERT (and his MEDITITE) is out while they sit there
 #define FLAG_HOENN_E4_OPEN_HOUSE_MET    (HOENN_23_HOENN_FLAGS + 0xAC) // you talked to one of them
 
+// ---- Hoenn stories H10-H17: the sea (Dec 23; src/hoenn_stories_sea.c) ------
+//
+// Reserved in hoenn-docs/last-content-plan.md: flags +0xCD..+0xFF, daily
+// +0x10..+0x13, weekly +0x0D..+0x11, vars +0x13..+0x15.
+
+// H16, salvage rights: CAPT. STERN (his shipyard, 1F) wants his stolen sub back
+// in three pieces: the hull plate, the engine and the log. DEEPSEATOOTH or
+// DEEPSEASCALE, and a rudder for BRINEY (H14).
+#define FLAG_HOENN_SALVAGE_TOLD         (HOENN_23_HOENN_FLAGS + 0xCD) // he asked you (needs ARCHIE's quest)
+#define FLAG_HOENN_SALVAGE_PLATE        (HOENN_23_HOENN_FLAGS + 0xCE) // the hull plate, west of ROUTE 128's trench
+#define FLAG_HOENN_SALVAGE_ENGINE       (HOENN_23_HOENN_FLAGS + 0xCF) // the engine, north of it
+#define FLAG_HOENN_SALVAGE_LOG          (HOENN_23_HOENN_FLAGS + 0xD0) // the log, aboard the sub by the SEAFLOOR CAVERN
+#define FLAG_HOENN_SALVAGE_DONE         (HOENN_23_HOENN_FLAGS + 0xD1) // all three back: reward given, the sub is raised
+#define FLAG_HOENN_SALVAGE_TOOK_TOOTH   (HOENN_23_HOENN_FLAGS + 0xD2) // set = you took the DEEPSEATOOTH; clear with DONE = the SCALE (H69 gives the other)
+
+// H13, PEEKO's flight: BRINEY's WINGULL is gone. Follow it down ROUTE 104's
+// beach, along ROUTE 106's, to a nest on DEWFORD's cliff. TM101, MYSTIC WATER.
+#define FLAG_HOENN_PEEKO_TOLD           (HOENN_23_HOENN_FLAGS + 0xD3) // BRINEY asked you
+#define FLAG_HOENN_PEEKO_104            (HOENN_23_HOENN_FLAGS + 0xD4) // followed it down ROUTE 104: it flew south
+#define FLAG_HOENN_PEEKO_106            (HOENN_23_HOENN_FLAGS + 0xD5) // followed it along ROUTE 106: it flew to DEWFORD
+#define FLAG_HOENN_PEEKO_FOUND          (HOENN_23_HOENN_FLAGS + 0xD6) // you saw the nest
+#define FLAG_HOENN_PEEKO_DONE           (HOENN_23_HOENN_FLAGS + 0xD7) // BRINEY knows: rewards given, both WINGULL live with him
+
+// H14, one more sail: timber, sailcloth and a rudder for BRINEY's boat, then the
+// voyage to PACIFIDLOG through a storm. Afterwards he sails between four stops.
+// VAR_BRINEY_LOCATION (Emerald's) is where he is: HOENN_BRINEY_AT_*.
+#define FLAG_HOENN_SAIL_TOLD            (HOENN_23_HOENN_FLAGS + 0xD8) // he asked for the three things
+#define FLAG_HOENN_SAIL_TIMBER          (HOENN_23_HOENN_FLAGS + 0xD9) // the tree in PETALBURG WOODS
+#define FLAG_HOENN_SAIL_CLOTH           (HOENN_23_HOENN_FLAGS + 0xDA) // SLATEPORT's market
+#define FLAG_HOENN_SAIL_RUDDER          (HOENN_23_HOENN_FLAGS + 0xDB) // STERN, once H16 is done
+#define FLAG_HOENN_SAIL_DONE            (HOENN_23_HOENN_FLAGS + 0xDC) // you sailed through the storm: the boat route is open
+#define HOENN_BRINEY_AT_HOME            1
+#define HOENN_BRINEY_AT_DEWFORD         2
+#define HOENN_BRINEY_AT_SLATEPORT       3
+#define HOENN_BRINEY_AT_PACIFIDLOG      4
+
+// H15, PACIFIDLOG adrift: the storm tore three rafts loose. Two are on ROUTE
+// 131, one on ROUTE 132 (drawn on load by HoennSeaMapOnLoad).
+#define FLAG_HOENN_RAFTS_TOLD           (HOENN_23_HOENN_FLAGS + 0xDD) // the raft girl told you
+#define FLAG_HOENN_RAFT_AZURILL         (HOENN_23_HOENN_FLAGS + 0xDE) // tied up again: the scared AZURILL's raft
+#define FLAG_HOENN_RAFT_FISHER          (HOENN_23_HOENN_FLAGS + 0xDF) // ... the fisherman's
+#define FLAG_HOENN_RAFT_KID             (HOENN_23_HOENN_FLAGS + 0xE0) // ... the kid's who wanted to stay adrift
+#define FLAG_HOENN_RAFT_ROD             (HOENN_23_HOENN_FLAGS + 0xE1) // you fished the fisherman's rod out of the current
+#define FLAG_HOENN_RAFTS_DONE           (HOENN_23_HOENN_FLAGS + 0xE2) // the raft girl thanked you: WAILMER DOLL
+
+// H10, the bottle notes: five bottles on five beaches, each with a piece of a
+// stranded fisherman's chart. He's on ROUTE 131's flat rock. TM113; he moves to
+// DEWFORD. The five NOTE flags are also the bottles' object flags, in a row.
+#define FLAG_HOENN_NOTE_1               (HOENN_23_HOENN_FLAGS + 0xE3) // ROUTE 105
+#define FLAG_HOENN_NOTE_2               (HOENN_23_HOENN_FLAGS + 0xE4) // ROUTE 109
+#define FLAG_HOENN_NOTE_3               (HOENN_23_HOENN_FLAGS + 0xE5) // ROUTE 128
+#define FLAG_HOENN_NOTE_4               (HOENN_23_HOENN_FLAGS + 0xE6) // ROUTE 132
+#define FLAG_HOENN_NOTE_5               (HOENN_23_HOENN_FLAGS + 0xE7) // ROUTE 134
+#define HOENN_NOTE_COUNT                5
+#define FLAG_HOENN_CASTAWAY_MET         (HOENN_23_HOENN_FLAGS + 0xE8) // you've talked to him on his rock
+#define FLAG_HOENN_CASTAWAY_DONE        (HOENN_23_HOENN_FLAGS + 0xE9) // picked up: TM113 given
+
+// H11, the diver's map: the treasure hunter's map shows five crates under ROUTES
+// 124, 126 and 127. The five CRATE flags are in a row.
+#define FLAG_HOENN_DIVE_MAP             (HOENN_23_HOENN_FLAGS + 0xEA) // you bought it
+#define FLAG_HOENN_CRATE_1              (HOENN_23_HOENN_FLAGS + 0xEB) // ROUTE 124: BIG PEARL
+#define FLAG_HOENN_CRATE_2              (HOENN_23_HOENN_FLAGS + 0xEC) // ROUTE 124: STAR PIECE
+#define FLAG_HOENN_CRATE_3              (HOENN_23_HOENN_FLAGS + 0xED) // ROUTE 126: PEARL STRING
+#define FLAG_HOENN_CRATE_4              (HOENN_23_HOENN_FLAGS + 0xEE) // ROUTE 126: BIG PEARL
+#define FLAG_HOENN_CRATE_5              (HOENN_23_HOENN_FLAGS + 0xEF) // ROUTE 127: FOCUS SASH
+#define HOENN_CRATE_COUNT               5
+
+// H12, the fishing derby: DEWFORD's OLD ROD fisherman measures one species from
+// one sea route a week (HoennDerbyTarget). POWER BELT for the first win.
+#define FLAG_HOENN_DERBY_TOLD           (HOENN_23_HOENN_FLAGS + 0xF0) // he explained it
+#define FLAG_HOENN_DERBY_WON            (HOENN_23_HOENN_FLAGS + 0xF1) // you've won a week: POWER BELT given
+#define FLAG_HOENN_WEEKLY_DERBY         (HOENN_23_HOENN_WEEKLY + 0x0D) // this week's prize is yours
+
+// H17, the last passenger: a name on the S.S. CACTUS's passenger list (museum
+// 2F, after H16), read to the DUSKULL on the ABANDONED SHIP's deck at night.
+// REAPER CLOTH, and the boy's sea chest (ROOMS 1F) opens: TM103.
+#define FLAG_HOENN_PASSENGER_READ       (HOENN_23_HOENN_FLAGS + 0xF2) // you read the list
+#define FLAG_HOENN_PASSENGER_BELL       (HOENN_23_HOENN_FLAGS + 0xF3) // the DUSKULL heard the name: the cloth given
+#define FLAG_HOENN_PASSENGER_CHEST      (HOENN_23_HOENN_FLAGS + 0xF4) // the chest is empty: TM103 given
+
+// Event calls 205-208 (HoennSeaDueCall).
+#define FLAG_HOENN_CALL_PEEKO           (HOENN_23_HOENN_FLAGS + 0xF5) // MAY: BRINEY's WINGULL is missing
+#define FLAG_HOENN_CALL_SAIL            (HOENN_23_HOENN_FLAGS + 0xF6) // BRENDAN: BRINEY sails the whole sea again
+#define FLAG_HOENN_CALL_BOTTLE          (HOENN_23_HOENN_FLAGS + 0xF7) // MAY: other bottles on other beaches
+#define FLAG_HOENN_CALL_LIST            (HOENN_23_HOENN_FLAGS + 0xF8) // BRENDAN: the museum's new passenger list
+// (0xF9-0xFF of this range are free for the sea stories)
+
+// Hide flags for the people and things above. They're FLAG_TEMP_* because the
+// update recomputes them from the flags above on every map load, and so cost
+// no save space. The whole sea is one connected world, where a temp flag keeps
+// its value from map to map, so each name on the surface has its own number, and
+// none is used by another map script out there (FLAG_TEMP_E hides the follower,
+// 11-1F are cut trees and MIRAGE ISLAND). Underwater and indoors you always warp
+// in, so those start over.
+#define FLAG_HOENN_SEA_HIDE_AQUA_DIVER  FLAG_TEMP_3  // ROUTE 128's beach (H16)
+#define FLAG_HOENN_SEA_HIDE_PEEKO_104   FLAG_TEMP_4  // the WINGULL to follow (H13)
+#define FLAG_HOENN_SEA_HIDE_PEEKO_106   FLAG_TEMP_5
+#define FLAG_HOENN_SEA_HIDE_NEST        FLAG_TEMP_6  // the two WINGULL on DEWFORD's cliff
+#define FLAG_HOENN_SEA_HIDE_RAFT_1      FLAG_TEMP_7  // each drifting raft's people (H15)
+#define FLAG_HOENN_SEA_HIDE_RAFT_2      FLAG_TEMP_8
+#define FLAG_HOENN_SEA_HIDE_RAFT_3      FLAG_TEMP_9
+#define FLAG_HOENN_SEA_HIDE_ROD         FLAG_TEMP_A
+#define FLAG_HOENN_SEA_HIDE_RAFT_HOME   FLAG_TEMP_B  // the AZURILL's family back in PACIFIDLOG
+#define FLAG_HOENN_SEA_HIDE_CASTAWAY    FLAG_TEMP_C  // the fisherman on ROUTE 131's rock (H10)
+#define FLAG_HOENN_SEA_HIDE_CASTAWAY_HOME FLAG_TEMP_D // ... and in DEWFORD
+#define FLAG_HOENN_SEA_HIDE_BRINEY_PACIFIDLOG FLAG_TEMP_F // BRINEY and his boat at PACIFIDLOG's south pier
+#define FLAG_HOENN_SEA_HIDE_PLATE       FLAG_TEMP_3  // underwater: H16's plate and engine
+#define FLAG_HOENN_SEA_HIDE_ENGINE      FLAG_TEMP_4
+#define FLAG_HOENN_SEA_HIDE_CRATE_1     FLAG_TEMP_5  // underwater: H11's five crates, in a row
+#define FLAG_HOENN_SEA_HIDE_CRATE_2     FLAG_TEMP_6
+#define FLAG_HOENN_SEA_HIDE_CRATE_3     FLAG_TEMP_7
+#define FLAG_HOENN_SEA_HIDE_CRATE_4     FLAG_TEMP_8
+#define FLAG_HOENN_SEA_HIDE_CRATE_5     FLAG_TEMP_9
+#define FLAG_HOENN_SEA_HIDE_TIMBER      FLAG_TEMP_3  // PETALBURG WOODS: the tree BRINEY needs (H14)
+#define FLAG_HOENN_SEA_HIDE_DUSKULL     FLAG_TEMP_3  // the ABANDONED SHIP's deck (H17)
+// H1-H9 (Dec 23, 2026): GABBY & TY, the BERRY growers, the lost history and
+// SCOTT. Scenes: data/scripts/hoenn_stories_h1_h9.inc, code:
+// src/hoenn_stories_h1_h9.c. Everything countable shares two vars, bit by bit.
+//
+// H1/H2, GABBY & TY's scoop: they ask about a kind of sight, you name one
+// you've found, and they meet you there to film it. H3: after five, they
+// interview you.
+#define FLAG_HOENN_SCOOP_TOLD           (HOENN_23_HOENN_FLAGS + 0xAD) // GABBY asked you for a scoop
+#define FLAG_HOENN_SCOOP_ASSIGNED       (HOENN_23_HOENN_FLAGS + 0xAE) // they're waiting at the spot you named (lead in VAR_HOENN_SCOOP)
+#define FLAG_HOENN_HIDE_SCOOP_CREW      (HOENN_23_HOENN_FLAGS + 0xAF) // the pair on the eight filming maps (set by HoennUpdateStoriesH1H9)
+#define FLAG_HOENN_SCOOP_FIRST          (HOENN_23_HOENN_FLAGS + 0xB0) // the first scoop aired
+#define FLAG_HOENN_SCOOP_INTERVIEW_DUE  (HOENN_23_HOENN_FLAGS + 0xB1) // five scoops aired: the next one is you
+#define FLAG_HOENN_SCOOP_INTERVIEWED    (HOENN_23_HOENN_FLAGS + 0xB2) // H3 done: 2 STAR PIECES
+#define FLAG_HOENN_SCOOP_INTERVIEW_ON_TV (HOENN_23_HOENN_FLAGS + 0xB3) // the interview hasn't been on TV yet
+
+// H4, the PRETTY PETAL's seeds: six seeds all over HOENN.
+#define FLAG_HOENN_SEEDS_TOLD           (HOENN_23_HOENN_FLAGS + 0xB5) // the owner asked you
+#define FLAG_HOENN_SEEDS_DONE           (HOENN_23_HOENN_FLAGS + 0xB6) // all six planted: SHINY STONE, she sells BERRIES
+
+// H5, the BERRY MASTER's garden: water his patches on three days.
+#define FLAG_HOENN_GARDEN_TOLD          (HOENN_23_HOENN_FLAGS + 0xB7) // he asked you
+#define FLAG_HOENN_GARDEN_DONE          (HOENN_23_HOENN_FLAGS + 0xB8) // three days tended: a rare BERRY a day from now on
+
+// H6, the newlyweds' treehouse in FORTREE.
+#define FLAG_HOENN_TREEHOUSE_TOLD       (HOENN_23_HOENN_FLAGS + 0xB9) // they asked for flowers and fruit
+#define FLAG_HOENN_TREEHOUSE_BOUQUET    (HOENN_23_HOENN_FLAGS + 0xBA) // you're carrying (or gave) the PRETTY PETAL's bouquet
+#define FLAG_HOENN_TREEHOUSE_FRUIT      (HOENN_23_HOENN_FLAGS + 0xBB) // ...and the hidden orchard's fruit
+#define FLAG_HOENN_TREEHOUSE_BUILT      (HOENN_23_HOENN_FLAGS + 0xBC) // the house stands on the bridge (FORTREE's OnLoad draws it)
+#define FLAG_HOENN_TREEHOUSE_WARMED     (HOENN_23_HOENN_FLAGS + 0xBD) // the housewarming: SHELL BELL given
+#define FLAG_HOENN_HIDE_NEWLYWEDS       (HOENN_23_HOENN_FLAGS + 0xBE) // the couple and their boxes on the grass (gone once it's built)
+
+// H7, the FOSSIL MANIAC's lost skeleton, in the DESERT UNDERPASS.
+#define FLAG_HOENN_SKELETON_TOLD        (HOENN_23_HOENN_FLAGS + 0xBF) // the MANIAC asked you
+#define FLAG_HOENN_SKELETON_FOUND       (HOENN_23_HOENN_FLAGS + 0xC0) // you dug through to it
+#define FLAG_HOENN_SKELETON_FOSSIL      (HOENN_23_HOENN_FLAGS + 0xC1) // he gave you the FOSSIL you picked
+#define FLAG_HOENN_SKELETON_OTHER       (HOENN_23_HOENN_FLAGS + 0xC2) // ...and, after H8, the other one
+
+// H8, the OCEANIC MUSEUM's lost exhibit.
+#define FLAG_HOENN_EXHIBIT_TOLD         (HOENN_23_HOENN_FLAGS + 0xC3) // the curator asked you
+#define FLAG_HOENN_EXHIBIT_FOSSIL       (HOENN_23_HOENN_FLAGS + 0xC4) // you brought the sea lily up from the trench
+#define FLAG_HOENN_EXHIBIT_DONE         (HOENN_23_HOENN_FLAGS + 0xC5) // it's on show on 2F: 2 STAR PIECES
+#define FLAG_HOENN_HIDE_SEA_LILY        (HOENN_23_HOENN_FLAGS + 0xC6) // the stone on the trench floor (nights, while you look for it)
+
+// H9, SCOTT's search: five scouts, five tests, any order.
+#define FLAG_HOENN_SCOUTS_TOLD          (HOENN_23_HOENN_FLAGS + 0xC7) // SCOTT asked you
+#define FLAG_HOENN_SCOUTS_DONE          (HOENN_23_HOENN_FLAGS + 0xC8) // all five passed and told: 3 STAR PIECES
+#define FLAG_HOENN_HIDE_SCOUTS          (HOENN_23_HOENN_FLAGS + 0xC9) // the scouts in five cities (between those two)
+
+// Shared.
+#define FLAG_HOENN_HIDE_SEEDS           (HOENN_23_HOENN_FLAGS + 0xCA) // H4's seed on the current map (one flag, one seed a map; set by HoennUpdateStoriesH1H9)
+#define FLAG_HOENN_CALL_SCOTT_DONE      (HOENN_23_HOENN_FLAGS + 0xCB) // BRENDAN's call about SCOTT
+#define FLAG_HOENN_CALL_SCOOP_DONE      (HOENN_23_HOENN_FLAGS + 0xCC) // MAY's call about GABBY & TY
+
+// (0xB4 is this block's spare.)
+#define FLAG_HOENN_DAILY_GARDEN         (HOENN_23_HOENN_DAILY + 0x0B)  // H5: today's watering counted
+#define FLAG_HOENN_DAILY_RARE_BERRY     (HOENN_23_HOENN_DAILY + 0x0C)  // H5: today's rare BERRY given
+#define FLAG_HOENN_WEEKLY_SCOOP         (HOENN_23_HOENN_WEEKLY + 0x08) // H2: this week's scoop aired
+
+// VAR_HOENN_SCOOP: bits 0-2 the lead they're filming (HOENN_SCOOP_*), bits 3-6
+// scoops aired (15, then back to 10: it only has to count to five and rotate),
+// bits 7-15 H3's answers, one bit for each of 3 questions x 3 answers.
+#define VAR_HOENN_SCOOP                 (HOENN_23_HOENN_VARS + 0x11)
+#define HOENN_SCOOP_CHORUS              0
+#define HOENN_SCOOP_CHIMES              1
+#define HOENN_SCOOP_LANTERNS            2
+#define HOENN_SCOOP_WAILORD             3
+#define HOENN_SCOOP_SKELETON            4
+#define HOENN_SCOOP_POND                5
+#define HOENN_SCOOP_BAGON               6
+#define HOENN_SCOOP_ORCHARD             7
+#define HOENN_SCOOP_LEAD_COUNT          8
+#define HOENN_SCOOP_AIRED_SHIFT         3
+#define HOENN_SCOOP_ANSWER_SHIFT        7
+#define HOENN_SCOOPS_FOR_INTERVIEW      5
+#define HOENN_SCOOP_THEME_SINGS         0
+#define HOENN_SCOOP_THEME_LITTLE        1
+#define HOENN_SCOOP_THEME_HUGE          2
+#define HOENN_SCOOP_THEME_NIGHT         3
+#define HOENN_SCOOP_THEME_HIDDEN        4
+#define HOENN_SCOOP_THEME_COUNT         5
+
+// VAR_HOENN_GROWERS: bits 0-5 H4's seeds, bits 6-7 H5's days, bits 8-12 H9's
+// scouts passed, bit 13 which FOSSIL you took in H7 (set: ROOT).
+#define VAR_HOENN_GROWERS               (HOENN_23_HOENN_VARS + 0x12)
+#define HOENN_SEED_RAIN                 0 // ROUTE 119, on its rain day
+#define HOENN_SEED_ASH                  1 // ROUTE 113
+#define HOENN_SEED_GRAVE                2 // MT. PYRE's slope, at night
+#define HOENN_SEED_MASTER               3 // the BERRY MASTER, for H5
+#define HOENN_SEED_TREETOP              4 // FORTREE
+#define HOENN_SEED_SAFARI               5 // HOENN's SAFARI ZONE
+#define HOENN_SEED_COUNT                6
+#define HOENN_GARDEN_SHIFT              6
+#define HOENN_GARDEN_DAYS               3
+#define HOENN_GARDEN_PATCHES            4 // patches to water each day
+#define HOENN_SCOUT_SHIFT               8
+#define HOENN_SCOUT_ONE                 0 // RUSTBORO: one POKéMON
+#define HOENN_SCOUT_FIFTY               1 // FALLARBOR: Lv 50
+#define HOENN_SCOUT_LOCAL               2 // LILYCOVE: caught in HOENN
+#define HOENN_SCOUT_UNHURT              3 // MOSSDEEP: nobody faints
+#define HOENN_SCOUT_PAIR                4 // EVER GRANDE: beside a stranger
+#define HOENN_SCOUT_COUNT               5
+#define HOENN_GROWERS_ROOT_BIT          13
+
 // KIRK's SHUCKIE (Dec 15, Aidan): HnS's VAR_SHUCKIE is 3 whether you returned
 // it or he let you keep it; giving it back now sets this value instead, and
 // the SHUCKLE then sits in his CIANWOOD house (data/scripts/hoenn_tweaks.inc).
@@ -962,6 +1180,14 @@
 
 // The Sinnoh visitors (Dec 20): their own save block.
 #include "constants/hoenn_events_sinnoh.h"
+#include "constants/hoenn_events_orbs.h"
+
+// WALLY and the MOSSDEEP launch (H18-H23, Dec 23): their own row of numbers.
+#include "constants/hoenn_events_wally.h"
+// CELEBI and the forest of the past (Dec 23).
+#include "constants/hoenn_past_forest.h"
+// TEAM AQUA and TEAM MAGMA's stories, H70 to H75 (Dec 23).
+#include "constants/hoenn_events_teams.h"
 
 // How someone leaves (VAR_0x8005 for HoennSeek_EventScript_LeaveOffScreen,
 // data/scripts/hoenn_leave.inc).

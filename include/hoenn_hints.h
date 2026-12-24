@@ -47,7 +47,12 @@ enum HoennHintCondType
     HINT_IF_PARTY_RIBBON,     // a party Pokémon (not an egg) has a contest RIBBON
     HINT_IF_UNOWN_LETTERS_MIN, // at least value different UNOWN letters in the party and the PC boxes
     HINT_IF_PARTY_HATCHED,    // a party Pokémon hatched from an EGG (met at level 0); id a TYPE, or TYPE_NONE for any
+    HINT_IF_STARTER_PARTY,    // a Pokémon of your starter's line is in the party; its nickname is in STR_VAR_1
+    HINT_IF_VAR_BITS,         // bits of var id hold a number (HINT_VAR_BITS): a story that packs several counts in one var
 };
+
+// HINT_IF_VAR_BITS's value: `width` bits (1-4) from bit `shift` equal `value`.
+#define HINT_VAR_BITS(shift, width, value) ((shift) | (((width) - 1) << 4) | ((value) << 8))
 
 // HINT_IF_WEATHER's groups (gen_hoenn_hints.py's WEATHER_GROUPS).
 enum HoennHintWeather

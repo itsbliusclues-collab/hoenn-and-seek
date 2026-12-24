@@ -479,3 +479,17 @@ Add your row at the end.
 | Start-of-game settings (Dec 23): NUZLOCKE areas for HOENN and PANGEA, POKéMON CENTER: NO closes the places it missed, clearer descriptions: +128 B release, +272 B debug | 26,452,916 / 6,935 KB | 26,570,052 / 6,822 KB | 256,376 B (97.80%, release, unchanged) |
 | TRAINER STATS replaces TRAINER IVs and TRAINER EVs; one Pokémon can fight double battles with PARTY LIMIT 1; LUCAS and EVO LIMIT (Dec 23, Brock): +720 B release, +144 B debug | 26,453,636 / 6,934 KB | 26,570,196 / 6,822 KB | 256,376 B (97.80%, release, unchanged) |
 | Start-of-game settings and TRAINER STATS, merged with the night lights and the runs that limit catching (Dec 23, Brock) | 26,458,580 / 6,929 KB | 26,574,884 / 6,815 KB | 256,376 B (97.80%, release, unchanged) |
+| ABSOL roams ROUTES 119 to 121, ROUTE 121 storms (Dec 23, Dec 9 plan section 1): +400 B release, +336 B debug | 26,458,980 / 6,929 KB | 26,575,220 / 6,815 KB | 256,380 B (97.80%, release, +4 B) |
+| New rooms for six OLIVINE buildings, each with an upstairs, and ECRUTEAK's dance teacher (Dec 23): +11,264 B release, +11,280 B debug | 26,469,844 / 6,918 KB | 26,586,164 / 6,804 KB | 256,376 B (97.80%, release, unchanged) |
+| Your starter meets its family, and MEWTWO senses MEW (Dec 23, 2.3 Dec 9 notes sections 2 and 3): +8,640 B release, +8,224 B debug | 26,467,220 / 6,921 KB | 26,583,108 / 6,807 KB | 256,420 B (97.82%, release, +44 B) |
+| Hoenn's sea stories, H10–H17 (Dec 23, Aidan): +31,584 B release, +31,232 B debug | 26,490,164 / 6,898 KB | 26,606,116 / 6,785 KB | 256,380 B (97.80%, release, +4) |
+| WALLY's way and the MOSSDEEP launch (H18–H23, Dec 23): +30,080 B release, +29,248 B debug | 26,488,660 / 6,900 KB | 26,604,132 / 6,787 KB | 256,376 B (97.80%, release, unchanged) |
+| CELEBI's forest of the past (Dec 23, Aidan): +27,792 B release, +27,600 B debug | 26,486,372 / 6,902 KB | 26,602,484 / 6,789 KB | 256,376 B (97.80%, release, unchanged) |
+| AQUA and MAGMA's stories H70–H75 (Dec 23, Aidan): +26,096 B release | 26,484,676 / 6,903 KB | 26,600,724 / 6,789 KB | 256,376 B (97.80%, release, unchanged) |
+| Hoenn stories H1–H9 (Dec 23, Aidan): GABBY & TY's scoops and own teams, the PRETTY PETAL's seeds, the BERRY garden, FORTREE's new treehouse, the lost skeleton, the MUSEUM's exhibit, SCOTT's scouts: +40,176 B release, +40,368 B debug | 26,498,900 / 6,890 KB | 26,615,380 / 6,776 KB | 256,376 B (97.80%, release, unchanged) |
+| 2.3 H69: the stolen ORBS, BLAZE and RIPTIDE, five maps, eight trainers (Dec 23): +34,864 B release, +35,024 B debug | 26,493,444 / 6,895 KB | 26,609,908 / 6,781 KB | 256,376 B (97.80%, release, unchanged) |
+| RAYQUAZA's story on SKY PILLAR and at the EMBEDDED TOWER (Dec 24): +6,624 B release, +6,288 B debug | 26,500,068 / 6,889 KB | 26,616,196 / 6,775 KB | 256,376 B (97.80%, release, unchanged) |
+| 2.3 H76: the MANAPHY temple, four maps, its own tileset (Dec 24): +20,640 B release, +20,800 B debug | 26,520,708 / 6,869 KB | 26,636,996 / 6,755 KB | 256,376 B (97.80%, release, unchanged) |
+| #409–#418 together, with four fixes (Dec 24, Brock's Claude): scouts that don't flee, the derby's prize, the WAILMER PAIL, journal entries past 255 | 26,700,324 / 6,694 KB | 26,813,172 / 6,584 KB | 256,448 B (97.83%, release) |
+| OFFICER JENNY's night patrol (2.3 P11d, Dec 24): +9,056 B release, +8,400 B debug, +8 B EWRAM | 26,467,636 / 6,920 KB | 26,583,284 / 6,807 KB | 256,384 B (97.80%, release) |
+| #409–#418 and #420 together (Dec 24, Brock's Claude) | 26,709,428 / 6,685 KB | 26,821,940 / 6,575 KB | 256,436 B (97.82%, release) |

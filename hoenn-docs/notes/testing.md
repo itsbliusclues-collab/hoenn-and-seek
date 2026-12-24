@@ -83,3 +83,5 @@ A `mkbase.sh` save has the 8 Johto badge flags, the HMs and the debug party, but
 - `hoenn-docs/2.1-playtest.md` (scripts in `playtest21/`), `2.1-prepass.md`, `full-playtest.md` (Nov 29, level cap NORMAL, `playtest_full/`), `combat-playthrough.md` (Dec 22, `playtest_cap/`), `2.2-prepass.md`, `polish-playthrough.md`, `event-review.md` (Dec 22: every event, 1,070 branches).
 - **`script_status`** (`sGlobalScriptContextStatus` 2 and `sLockFieldControls` 0) is the harness's test that a talk really ended. `spots_next_to` also offers water tiles, and talking to a land object from the water does nothing; an arrival scene (Silver in Mt. Moon) can move you a tile.
 - `playtest23/dec20_fixes_run.py [heidi|doors|steven|safari|hidden|all]` (14 doors in and out, HEIDI's battle text, STEVEN at VERMILION and SILPH, the SAFARI welcome, a hidden STAR PIECE).
+
+**A test that lands on ABILITY_NONE (-7, -7)** couldn't load its last save state: it was made on a bad frame in the middle of a warp, and the emulator started over. Before you look for a crash, save a few frames later (Dec 24, `past_forest_run.py turns`).

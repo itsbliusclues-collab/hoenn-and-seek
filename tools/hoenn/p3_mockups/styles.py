@@ -1,4 +1,5 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from room import *
+from harbor import port, lh
 # ---- Olivine industrial (port building pieces) ----
 def port_room(w, h, windows=(), door=None):
     r = Room(w, h, ('PORT', 641, 'f'))
@@ -325,4 +326,67 @@ def silph_room2(w, h, door=None, wall_items=()):
             r.set(door - 1 + i, h - 2, (K, m, 'f'))
         for i, m in enumerate((26, 27, 28)):
             r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Olivine's harbor rooms (2.3 P3 step 2) -------------------------------------------------------
+# The frame of HnS's OlivineCity_PortInside_hns: the red wall (top, face, stripe; both ends turn
+# towards you), a shadowed row of concrete under it and down the left. HnS's houses' door mat on
+# the last floor row, its bottom half in the black row. The pieces are OlivineHarbor_Hoenn's
+# (harbor.py), so the primary's furniture and staircases fit in.
+def port_room2(w, h, windows=(), door=None):
+    K = 'HB'
+    r = Room(w, h, (K, port(641), 'f'))
+    for x in range(w):
+        ends = (707, 715, 708, 716) if x == 0 else (709, 717, 710, 718)
+        column = ends if x in (0, w - 1) else (727, 711 if x in windows else 725, 726, 642)
+        for y, m in enumerate(column):
+            r.set(x, y, (K, port(m), 'f'))
+    for y in range(4, h):
+        r.set(0, y, (K, port(642), 'f'))
+    if door is not None:
+        for x in range(w):
+            r.set(x, h - 1, (K, 8, 'f'))
+        for i, m in enumerate((840, 841, 842)):
+            r.add(door - 1 + i, h - 2, (K, lh(m), 't'))
+        for i, m in enumerate((26, 27, 28)):
+            r.set(door - 1 + i, h - 1, (K, m, 'f'))
+    return r
+
+
+# ---- Olivine's harbor homes (2.3 P3 step 2) --------------------------------------------------------
+# The frame of HnS's OlivineCity_Lighthouse_hns: purple pillars down both sides, the cream wall on
+# its dark panelling, brick floor with its shadow down the left, the ledge along the bottom (open
+# at the door, whose mat is the lighthouse's own). The staircases are the lighthouse's too: up
+# ones climb against the right wall, down ones sink against it, so 1F and 2F line up.
+LH_STAIRS_UP = [[725, 726, 727], [733, 734, 735], [741, 742, 743], [914, 915, 916]]     # 733 is the mat
+LH_STAIRS_DOWN = [[898, 899, 900], [906, 907, 908], [914, 915, 916]]                    # 898 is the mat
+LH_BED = [[966, 967], [974, 975], [982, 983]]
+LH_RUG_TABLE = [[944, 945, 945, 945, 945, 946], [947, 75, 76, 77, 78, 927],
+                [947, 75, 84, 85, 78, 927], [948, 949, 949, 949, 949, 935]]
+def lh_room2(w, h, windows=(), door=None, stairs=None):
+    """windows: each one's left column (they're two wide). stairs: 'up', 'down' or None."""
+    K = 'LH'
+    r = Room(w, h, (K, 644, 'f'))
+    last = h - 1 if door is None else h - 2         # the ledge's row
+    for x in range(w):
+        for y, m in enumerate((674, 682, 690)):
+            r.set(x, y, (K, m, 'f'))
+        r.set(x, last, (K, 668, 'f'))
+        if door is not None:
+            r.set(x, h - 1, (K, 8, 'f'))
+    for x in windows:
+        r.stamp(x, 1, K, [[888, 889], [896, 897]], 'f')
+    r.stamp(0, 0, K, [[821]] + [[680]] * (last - 1) + [[813]], 'f')
+    r.stamp(w - 1, 0, K, [[822]] + [[684]] * (last - 1) + [[814]], 'f')
+    for y in range(3, last):
+        r.set(1, y, (K, 652, 'f'))
+    if door is not None:
+        r.stamp(door - 2, last, K, [[748, 644, 841, 644, 747]], 'f')
+        r.add(door - 1, last, (K, 840, 't')); r.add(door + 1, last, (K, 842, 't'))   # 840 alone has a corridor's shadow
+        r.stamp(door - 1, h - 1, K, [[26, 27, 28]], 'f')
+    if stairs == 'up':
+        r.stamp(w - 4, 2, K, LH_STAIRS_UP, 'f'); r.mark(w - 3, 5, "to 2F", (60, 140, 220))
+    elif stairs == 'down':
+        r.stamp(w - 4, 3, K, LH_STAIRS_DOWN, 'f'); r.mark(w - 3, 6, "to 1F", (60, 140, 220))
     return r

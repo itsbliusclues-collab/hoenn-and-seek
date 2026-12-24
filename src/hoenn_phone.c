@@ -34,6 +34,7 @@ extern const u8 HoennSeek_EventScript_PhoneEvent[];
 extern const u8 HoennSeek_Text_WallyCall1[];
 extern const u8 HoennSeek_Text_WallyCall2[];
 extern const u8 HoennSeek_Text_WallyCallLab[];
+extern const u8 HoennSeek_Text_WallyCallEverGrande[];
 
 #define EVENT_CALL_STEP_INTERVAL 16 // look for a due call every 16 steps
 
@@ -211,7 +212,10 @@ const u8 *HoennPhoneCallText(u16 trainerId, bool32 *newRematchRequest)
     {
     case 0:  return HoennSeek_Text_WallyCall1;
     case 1:  return HoennSeek_Text_WallyCall2;
-    default: return HoennSeek_Text_WallyCallLab;
+    default: // 2.3 H18-H20: only while the lab is where he is
+        if (FlagGet(FLAG_HOENN_CALL_WALLY))
+            return HoennSeek_Text_WallyCallEverGrande;
+        return FlagGet(FLAG_HOENN_HIDE_LAB_WALLY) ? HoennSeek_Text_WallyCall1 : HoennSeek_Text_WallyCallLab;
     }
 }
 

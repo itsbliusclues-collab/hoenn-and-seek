@@ -124,6 +124,25 @@
 #define HOENN_CALL_23_STORIES_FIRST 200
 #define HOENN_CALL_23_STORIES_LAST  229
 #define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
+#define HOENN_CALL_WALLY (HOENN_CALL_23_STORIES_FIRST + 9) // H20: WALLY is going into VICTORY ROAD alone (src/hoenn_stories_wally.c)
+#define HOENN_CALL_LAUNCH (HOENN_CALL_23_STORIES_FIRST + 10) // H23: MAY, it's launch day in MOSSDEEP
+
+// H10-H17 (205-208): src/hoenn_stories_sea.c, data/scripts/hoenn_stories_sea.inc
+#define HOENN_CALL_PEEKO  (HOENN_CALL_23_STORIES_FIRST + 5) // H13, MAY: BRINEY's WINGULL is missing
+#define HOENN_CALL_SAIL   (HOENN_CALL_23_STORIES_FIRST + 6) // H14, BRENDAN: BRINEY's boat route is open
+#define HOENN_CALL_BOTTLE (HOENN_CALL_23_STORIES_FIRST + 7) // H10, MAY: you found one bottle, there are more
+#define HOENN_CALL_LIST   (HOENN_CALL_23_STORIES_FIRST + 8) // H17, BRENDAN: the museum has the S.S. CACTUS's passenger list
+
+#define HOENN_CALL_PAST_FOREST (HOENN_CALL_23_STORIES_FIRST + 26) // ETHAN or LYRA: the ILEX shrine is glowing (src/hoenn_past_forest.c)
+#define HOENN_CALL_BEACH_MATCH (HOENN_CALL_23_STORIES_FIRST + 13) // H73: MAY saw AQUA and MAGMA on ROUTE 109's beach (src/hoenn_stories_teams.c)
+#define HOENN_CALL_SCOTT (HOENN_CALL_23_STORIES_FIRST + 1) // H9: BRENDAN, SCOTT is looking for somebody
+#define HOENN_CALL_SCOOP (HOENN_CALL_23_STORIES_FIRST + 2) // H1: MAY, GABBY & TY want a scoop
+
+#define HOENN_CALL_ORBS_STOLEN (HOENN_CALL_23_STORIES_FIRST + 17) // H69: MAY, somebody took the ORBS (217 to 222 are H69's, RAYQUAZA's and H76's)
+#define HOENN_CALL_ORBS_SAFE   (HOENN_CALL_23_STORIES_FIRST + 18) // H69: BRENDAN, MAXIE phoned NORMAN
+#define HOENN_CALL_SKY         (HOENN_CALL_23_STORIES_FIRST + 19) // RAYQUAZA: MAY, the WEATHER INSTITUTE
+#define HOENN_CALL_TEMPLE      (HOENN_CALL_23_STORIES_FIRST + 20) // H76: BRENDAN, jumping WAILMER
+#define HOENN_CALL_JENNY_PATROL (HOENN_CALL_23_STORIES_FIRST + 27) // P11d: OFFICER JENNY walks a beat at night now
 
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230

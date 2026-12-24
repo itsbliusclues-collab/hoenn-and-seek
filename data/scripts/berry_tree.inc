@@ -4,7 +4,7 @@ BerryTreeScript::
 	special ObjectEventInteractionGetBerryTreeData
 	switch VAR_0x8004
 	case BERRY_STAGE_SPARKLING, BerryTree_EventScript_Hns_NotRipe
-	case BERRY_STAGE_NO_BERRY, HoennSeek_EventScript_BerrySoil @ Hoenn & Seek 2.1-07: plant in Hoenn's empty soil (hoenn_2_1_a.inc)
+	case BERRY_STAGE_NO_BERRY, HoennSeek_EventScript_BerrySoil @ Hoenn & Seek 2.1-07: plant in Hoenn's empty soil (hoenn_2_1_lane_a.inc)
 	case BERRY_STAGE_PLANTED, BerryTree_EventScript_Hns_NotRipe
 	case BERRY_STAGE_SPROUTED, BerryTree_EventScript_Hns_NotRipe
 	case BERRY_STAGE_TALLER, BerryTree_EventScript_Hns_NotRipe
@@ -17,8 +17,7 @@ BerryTree_EventScript_Hns_NotRipe::
 	message BerryTree_Text_Hns_NotRipe
 	waitmessage
 	waitbuttonpress
-	release
-	end
+	goto HoennSeek_EventScript_BerryWater @ Hoenn & Seek H5: with the WAILMER PAIL (hoenn_2_1_lane_a.inc)
 
 BerryTree_EventScript_Hns_FullyGrown::
 	buffernumberstring STR_VAR_2, VAR_0x8006
@@ -60,7 +59,7 @@ BerryTree_EventScript_ItemUsePlantBerry::
 	end
 
 BerryTree_EventScript_ItemUseWailmerPail::
-	end
+	goto HoennSeek_EventScript_BerryWaterFromBag
 
 BerryTree_Text_Hns_NotRipe:
 	.string "It's a BERRY tree!\n"

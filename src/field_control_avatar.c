@@ -810,9 +810,13 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
 #if IS_HNS
+    if (HoennWallyOnStep()) // Hoenn & Seek 2.3 H18, H22: WALLY and the LUNATONE walking with you
+        return TRUE;
     if (HoennLightsOnStep()) // Hoenn & Seek: follow-the-lights (2.0 part 25a)
         return TRUE;
     if (HoennLaneAOnStep()) // Hoenn & Seek: the Ampharos ride ashore (2.0 part 32)
+        return TRUE;
+    if (HoennMewSenseOnStep()) // Hoenn & Seek: MEWTWO senses MEW (2.3)
         return TRUE;
 #endif
 

@@ -181,6 +181,45 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # 2.3 stories, H10-H17 (the sea)
+    "TRAINER_CINDY_3",              # H15: the raft kid, "captain" JONAH
+    # 2.3 stories H18-H23 (src/hoenn_stories_wally.c; story ladder)
+    "TRAINER_ERNEST_2",             # H18: WALLY, outside PETALBURG
+    "TRAINER_ERNEST_3",             # H20: WALLY, at VICTORY ROAD's end and in EVER GRANDE
+    # TEAM AQUA and TEAM MAGMA's stories, H70 to H75 (src/hoenn_stories_teams.c; story ladder)
+    "TRAINER_JACKI_2",              # H71: the MAGMA digger on ROUTE 113
+    "TRAINER_JACKI_3",              # H73: AQUA's champion in the beach match
+    "TRAINER_JACKI_4",              # H73: MAGMA's
+    # 2.3 stories H1-H9: SCOTT's scouts (H9, src/hoenn_stories_h1_h9.c)
+    "TRAINER_ANDRES_4",             # ROSCO, RUSTBORO
+    "TRAINER_BENJAMIN_4",           # HALDEN, FALLARBOR (always Lv 50)
+    "TRAINER_BERNIE_4",             # ODETTA, LILYCOVE
+    "TRAINER_ANNA_AND_MEG_2",       # CASPIAN, MOSSDEEP
+    "TRAINER_ANNA_AND_MEG_3",       # TULLY, EVER GRANDE
+    "TRAINER_ANNA_AND_MEG_4",       # FREYA, EVER GRANDE
+    # H1-H3: GABBY & TY's six teams. Their script (data/scripts/gabby_and_ty.inc) isn't a file this
+    # reads, so until Dec 23 they had no Hoenn IDs and fought with JOHTO trainers 51-56's teams.
+    "TRAINER_GABBY_AND_TY_1",
+    "TRAINER_GABBY_AND_TY_2",
+    "TRAINER_GABBY_AND_TY_3",
+    "TRAINER_GABBY_AND_TY_4",
+    "TRAINER_GABBY_AND_TY_5",
+    "TRAINER_GABBY_AND_TY_6",
+    # 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c)
+    "TRAINER_MARIELA",              # the dig's grunts
+    "TRAINER_GEORGIA",
+    "TRAINER_JAMES_2",              # the sunken shrine's grunts
+    "TRAINER_JAMES_3",
+    "TRAINER_MARTHA",               # BLAZE, in the dig
+    "TRAINER_MARIA_2",              # RIPTIDE, in the shrine
+    "TRAINER_MARIA_3",              # BLAZE and RIPTIDE together, at SEAFOAM
+    "TRAINER_MARIA_4",
+    # 2.3 P11d: OFFICER JENNY on her night patrol (src/hoenn_jenny_patrol.c; top-90 ladder, like SILVER)
+    "TRAINER_VALERIE_2",            # JOHTO, fewer than 3 badges
+    "TRAINER_VALERIE_3",            # JOHTO, fewer than 8
+    "TRAINER_VALERIE_4",            # JOHTO, all 8
+    "TRAINER_SAWYER_2",             # KANTO
+    "TRAINER_SAWYER_3",             # HOENN
 ]
 
 def rd(p):
@@ -351,6 +390,11 @@ def main():
     # 2.1-12: trainers added from 2.1 on (the friend trainers' renamed Emerald slots)
     # take IDs after the sorted ones, in this order, so no earlier trainer's ID (and
     # its defeated flag in a 2.0 save) moves. Add new ones at the end of the list.
+    # A script that fights a curated-out name would get no Hoenn ID and load whichever
+    # Johto trainer has its Emerald number, so stop here (H69's BLAZE was a ROCKET GRUNT).
+    lost = [t for t in LATE_TRAINERS if t not in trainers]
+    if lost:
+        sys.exit(f"LATE_TRAINERS that no script uses, or that trainer_roles.json excludes: {lost}")
     late = [t for t in LATE_TRAINERS if t in trainers]
     hoenn_trainers = sorted(trainers - set(late)) + late
     if len(hoenn_trainers) > HOENN_TRAINER_FLAGS_COUNT:

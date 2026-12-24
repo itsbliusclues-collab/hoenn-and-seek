@@ -39,7 +39,9 @@ And by topic:
 | Starter scenes, the Squirtle Squad, the smaller species events | `events-starters-and-species.md` |
 | Hidden places and long chains: ABSOL, METEOR FALLS, the desert song, night dives, the ice chamber, the UNOWN cipher, the stampede and more | `events-hidden-places.md` |
 | Legendary and mythical Pokémon | `events-legendaries.md` |
-| 2.3's story lines, K1–K34 and H24–H68 | `stories-kanto.md`, `stories-hoenn.md` |
+| The stolen ORBS: BLAZE and RIPTIDE, MAGMA's dig, the sunken shrine, SEAFOAM's storm; RAYQUAZA's story; the MANAPHY temple | `orbs-story.md` |
+| Hoenn's sea stories, H10–H17: MR. BRINEY and his boat, CAPT. STERN, the rafts, the fishing derby | `stories-sea.md` |
+| 2.3's story lines, K1–K34, H1–H9, H18–H68 and H70–H75 | `stories-kanto.md`, `stories-hoenn.md` |
 | Errands, in-game trades, GREEN | `errands-trades-green.md` |
 | PANGEA: unlock, streaming, behaviours, reactions, CELEBI, the finale | `pangea-systems.md` |
 | PANGEA's twelve maps, their joins and vignettes | `pangea-maps.md` |
@@ -62,9 +64,9 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 | `data/maps/<Map>/map.json` | objects, warps, triggers. Generators write here too, so an object they own goes back to where their JSON says |
 | `hoenn-docs/` | notes, plans, logs and generated lists |
 
-## Where things stand (Dec 23, 2026)
+## Where things stand (Dec 24, 2026)
 
-- **Content left to build (Bryan, Dec 23): Aidan's Claude is taking it.** It's what these lists in `hoenn-docs/` give as left: `2.3-plan.md` (P3's rooms, P11's routines and night patrol), `2.3-stories/README.md` (H1–H23 and H69–H76), `2.3-dec9-plan.md` (sections 1 to 5). What Bryan shelved there stays shelved. Everything else is finished: don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
+- **All planned content is built** (Dec 24): the last of it was Aidan's Claude's, listed in `hoenn-docs/last-content-plan.md`. What Bryan shelved stays shelved. Don't start anything new unless Bryan, Aidan or Brock asks. Bryan's final playtest comes next.
 - **`hoenn` is the only branch to build on.** 1.0, 2.0, 2.1, 2.2 (PANGEA) and everything finished of 2.3 are in it. The `hoenn-2.1` and `hoenn-2.2` branches, the builder lanes and the reviewer are history; "lane A" and "lane B" in file, flag and var names are left over from them and mean nothing else.
 - **The last build that went out is v2.2.1**, a playtest build (Dec 6). `HOENN_PLAYTEST_UNLOCK_SETTINGS` (`include/config/hoenn_playtest.h`) is still on, and must be off before a stable release.
 
@@ -83,12 +85,12 @@ One tree builds three games: Emerald, FireRed/LeafGreen and HnS. C code switches
 - **`tools/hoenn/regen_all.sh`** runs every generator in the right order, then every check, and stops on a failure (about 2 minutes). Run it after changing anything in `data/hoenn/`, a map or a script's flags. `--check` on a clean tree proves nothing is out of date.
 - **Patches:** `tools/hoenn/build_patch.sh [--debug] baserom/emerald.gba` → `dist/`.
 
-What's left after the start-of-game settings fixes, Dec 23 (the linker prints the first two at the end of a build):
+What's left after #409–#418 and #420, Dec 24 (the linker prints the first two at the end of a build):
 
 | | Used | Left |
 |---|---|---|
-| ROM | 26,458,580 B release, 26,574,884 B debug | 6,929 KB, 6,815 KB |
-| **EWRAM** | 256,376 B (97.80%) | **5,768 B** |
+| ROM | 26,709,428 B release, 26,821,940 B debug | 6,685 KB, 6,575 KB |
+| **EWRAM** | 256,436 B (97.82%) | **5,708 B** |
 | **SaveBlock3** | 1,612 of 1,624 B | **12 B** |
 | Flags, vars, trainers, journal entries | | `ids-and-saves.md`, `journal.md` |
 

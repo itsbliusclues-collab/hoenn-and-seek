@@ -118,6 +118,8 @@ struct HoennJournalEntry
     const u16 *needs;    // species it takes: groups ended by SPECIES_NONE, one of each (NULL: none)
     u8 needsCount;       // with the SPECIES_NONEs
     bool8 needsEvolving; // one of them only comes from a second evolution
+    const u8 *foundTextBefore; // shown instead of foundText until foundTextFlag is set (NULL: never):
+    u16 foundTextFlag;         // an old save finished the entry before its ending existed
 };
 
 struct HoennJournalCall
@@ -328,6 +330,8 @@ const u8 *HoennJournalEntryText(u32 entry)
     {
     case HOENN_JOURNAL_FOUND:
         HoennVsSeekerBufferJournal(); // 2.3: the VS_SEEKER entry's counts ({STR_VAR_1}, {STR_VAR_2})
+        if (sJournalEntries[entry].foundTextBefore != NULL && !FlagGet(sJournalEntries[entry].foundTextFlag))
+            return sJournalEntries[entry].foundTextBefore;
         return sJournalEntries[entry].foundText;
     case HOENN_JOURNAL_HEARD:
     {

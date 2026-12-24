@@ -899,6 +899,7 @@ gSpecials::
 	def_special HoennJennyFinale
 	def_special HoennJennyFinaleOwed
 	def_special HoennJennyCallBegin
+	def_special HoennJennySparTeam @ P11d (hoenn_jenny_patrol.c)
 
 	@ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise (hoenn_cruise.c)
 	def_special HoennCruiseIsSailingDay
@@ -1005,4 +1006,69 @@ gSpecials::
 	def_special HoennRileyAuraRead
 	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)
 	def_special HasEnoughMonsForTrainerDouble @ Dec 23: PARTY LIMIT 1 and double battles (script_pokemon_util.c)
+	def_special HoennFollowerKin              @ Dec 23: your starter meets its family (hoenn_starter_family.c)
+	def_special HoennStarterFamilyDue
+	def_special HoennFollowerStepsUp
+	def_special HoennFamilyWalkUp
+	def_special HoennFamilyWalkHome
+	def_special HoennMewtwoWatches            @ Dec 23: MEWTWO senses MEW (hoenn_mew_sense.c)
+	def_special HoennMewtwoStepsAfter
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
+	def_special HoennBrineySail               @ Dec 23: the sea stories, H10-H17 (hoenn_stories_sea.c)
+	def_special HoennSeaMapOnLoad
+	def_special HoennRaftsHome
+	def_special HoennNotesFound
+	def_special HoennCratesFound
+	def_special HoennDerbyTarget
+	def_special HoennDerbyJudge
+	def_special HoennWallyWalkStart           @ 2.3 H18-H23 (hoenn_stories_wally.c), down to HoennLaunchSmoke
+	def_special HoennPlaceWhereFollowerIs
+	def_special HoennSpringLightIsRight
+	def_special HoennTakePokeblock
+	def_special HoennGiveGullPokeblock
+	def_special HoennHasAnyRod
+	def_special HoennPartyCanSplash
+	def_special HoennLaunchIsToday
+	def_special HoennLaunchBegun
+	def_special HoennLaunchSmoke
+	def_special HoennWallyWeeklyPrize
+	def_special HoennPastForestShowTextBox   @ ... its text on the white screen (hoenn_past_forest.c)
+	def_special HoennLightsRestore            @ Dec 23: the forest of the past (hoenn_lights.c)
+	def_special HoennRescueState              @ Dec 23: H70-H75 (hoenn_stories_teams.c)
+	def_special HoennRescueCall
+	def_special HoennRescueStart
+	def_special HoennRescueSolved
+	def_special HoennRescueReward
+	def_special HoennRescuePaid
+	def_special HoennCoreSamples
+	def_special HoennJobsSettled
+	def_special HoennTeamsOrbsRunning
+	def_special HoennScoopTheme             @ Dec 23: Hoenn stories H1-H9 (hoenn_stories_h1_h9.c)
+	def_special HoennScoopPushLeads
+	def_special HoennScoopAssign
+	def_special HoennScoopLead
+	def_special HoennScoopReward
+	def_special HoennScoopAir
+	def_special HoennScoopOnTV
+	def_special HoennScoopAnswer
+	def_special HoennScoopRoadPair
+	def_special HoennSeedCount
+	def_special HoennSeedTake
+	def_special HoennGardenWatered
+	def_special HoennGardenDays
+	def_special HoennGardenDayDone
+	def_special HoennRareBerry
+	def_special HoennFossilPicked
+	def_special HoennFossilOther
+	def_special HoennScoutsPassed
+	def_special HoennScoutIsPassed
+	def_special HoennScoutPass
+	def_special HoennScoutOnlyMon
+	def_special HoennScoutOnlyMonDone
+	def_special HoennScoutFifty
+	def_special HoennScoutFiftyDone
+	def_special HoennScoutAllLocal
+	def_special HoennScoutNobodyFell
+	def_special HoennDigVentsStart            @ H69 (hoenn_stories_orbs.c)
+	def_special HoennSkyLight                 @ RAYQUAZA's story (hoenn_stories_sky.c)
+	def_special HoennTempleDoorOpen           @ H76 (hoenn_stories_temple.c)

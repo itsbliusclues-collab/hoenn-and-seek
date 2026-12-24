@@ -31,8 +31,10 @@
 #define DECOR_PONYTA_DOLL 138
 // Dec 19 errands: SAFFRON's doll collector's prize for 25 dolls (not sold)
 #define DECOR_PORYGON_DOLL 139
+// 2.3 H69: the copy of the RED ORB, if you had already caught its titans (not sold)
+#define DECOR_REPLICA_ORB 140
 
 #define HOENN_DECORATIONS_START DECOR_SUDOWOODO_DOLL
-#define HOENN_DECORATIONS_END   DECOR_PORYGON_DOLL
+#define HOENN_DECORATIONS_END   DECOR_REPLICA_ORB
 
 #endif

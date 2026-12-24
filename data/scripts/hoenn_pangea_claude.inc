@@ -81,6 +81,7 @@ HoennSeek_EventScript_PangeaWakeArmEnd:
 
 HoennSeek_IlexForest_PangeaFrameTable::
 	map_script_2 VAR_TEMP_1, 1, HoennSeek_EventScript_PangeaWake
+	map_script_2 VAR_TEMP_1, 2, HoennSeek_EventScript_PastForestHome @ hoenn_past_forest.inc
 	.2byte 0
 
 HoennSeek_EventScript_PangeaWake::

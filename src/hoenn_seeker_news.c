@@ -70,7 +70,7 @@ struct NewsEvent
     const u8 *rumor;
     const u8 *places;
     u8 placeCount;
-    u8 entry;
+    u16 entry; // past 255 since the last content came together (Dec 24)
     u16 heardFlag;
     const struct HoennHintCond *gate;
     u8 gateCount;

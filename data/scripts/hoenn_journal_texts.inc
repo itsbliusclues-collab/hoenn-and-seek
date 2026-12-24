@@ -302,7 +302,7 @@ HoennSeek_Text_JournalCelebiOfferingsRumor::
 	.string "The ILEX FOREST shrine has three\nempty dishes. Something grown in\lthree forests might fill them.$"
 
 HoennSeek_Text_JournalCelebiOfferingsFoundText::
-	.string "BERRIES grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
+	.string "CELEBI took you back to before the\nshrine was built. KURT's\lgrandfather still told the story,\lyears later.$"
 
 HoennSeek_Text_JournalCelebiOfferingsStep1::
 	.string "Berries planted in the soil of:\n{STR_VAR_2}. Come\lback the next day to see\lwhat grew.$"
@@ -311,7 +311,16 @@ HoennSeek_Text_JournalCelebiOfferingsStep2::
 	.string "Glowing berries gathered: {STR_VAR_1}\nof 3. Forests still to grow\lone: {STR_VAR_3}.$"
 
 HoennSeek_Text_JournalCelebiOfferingsStep3::
-	.string "All three glowing berries! Lay\nthem in the ILEX FOREST\lshrine's dishes.$"
+	.string "Lay the BERRIES down, then bring\nthe GS BALL to the shrine at dawn.$"
+
+HoennSeek_Text_JournalCelebiOfferingsStep4::
+	.string "The BERRIES are in the shrine's\ndishes. Bring the GS BALL there\lat dawn.$"
+
+HoennSeek_Text_JournalCelebiOfferingsStep5::
+	.string "The forest of long ago. Follow the\nlight, and don't lose it.$"
+
+HoennSeek_Text_JournalCelebiOfferingsFoundTextBefore::
+	.string "BERRIES grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
 
 HoennSeek_Text_JournalHoneyTrailHint::
 	.string "Honey on a pine?$"
@@ -705,6 +714,24 @@ HoennSeek_Text_JournalJennyIceThiefStep1::
 
 HoennSeek_Text_JournalJennyIceThiefStep2::
 	.string "The ICE PATH thief was a SNEASEL,\nand you got its stash back. Tell\lOFFICER JENNY in BLACKTHORN.$"
+
+HoennSeek_Text_JournalJennyPatrolHint::
+	.string "Steps at night?$"
+
+HoennSeek_Text_JournalJennyPatrolTitle::
+	.string "Night patrol$"
+
+HoennSeek_Text_JournalJennyPatrolRumor::
+	.string "At night, OFFICER JENNY and her\nsisters each walk a beat round the\lcity they're working in. They like\la battle to stay sharp.$"
+
+HoennSeek_Text_JournalJennyPatrolFoundText::
+	.string "I've beaten all three JENNYs on\ntheir night beats: JOHTO's,\lKANTO's and HOENN's. They still\lwant a battle every night.$"
+
+HoennSeek_Text_JournalJennyPatrolWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalJennyPatrolStep1::
+	.string "JENNYs beaten on their night\nbeats: {STR_VAR_2}.\lStill to\lfind: {STR_VAR_3}.$"
 
 HoennSeek_Text_JournalVsSeekerHint::
 	.string "A trainer signal?$"
@@ -1133,7 +1160,7 @@ HoennSeek_Text_JournalMewBlurTitle::
 	.string "The pink blur$"
 
 HoennSeek_Text_JournalMewBlurRumor::
-	.string "Something pink zips through the\ngrass at first light, on ROUTE 1,\lROUTE 22, even HOENN's ROUTE 101!$"
+	.string "Something pink hides in the grass\nat dawn, on ROUTES 1, 22 and 101.\lOnly MEWTWO, walking with you, can\lsense where.$"
 
 HoennSeek_Text_JournalMewBlurFoundText::
 	.string "A MEW at dawn, gone before you\ncould look twice. It left a scrap\lof an old sea map behind.$"
@@ -2354,7 +2381,7 @@ HoennSeek_Text_JournalAbsolRidgeRumor::
 	.string "A white POKéMON stands on ROUTE\n120's ridge when the storm\lrolls in.$"
 
 HoennSeek_Text_JournalAbsolRidgeFoundText::
-	.string "ABSOL on the ridge in the storm.\nIt only roams ROUTE 120 on\lstormy nights.$"
+	.string "ABSOL on the ridge in the storm.\nOn stormy nights it roams ROUTES\l119, 120 and 121.$"
 
 HoennSeek_Text_JournalAbsolRidgeWhen::
 	.string "Storm day on ROUTE 120! From 6 PM\nuntil dawn.$"
@@ -2593,6 +2620,9 @@ HoennSeek_Text_JournalDeoxysSignalFoundText::
 HoennSeek_Text_JournalDeoxysSignalWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalDeoxysSignalStep1::
+	.string "MOSSDEEP's rocket went up today,\nand the signal answered it.\lTonight it's twice as strong, so\lthe scientist's readings count for\ltwo nights.$"
+
 HoennSeek_Text_JournalRyanRunsHint::
 	.string "A loud trainer?$"
 
@@ -2778,6 +2808,81 @@ HoennSeek_Text_JournalTeamsSummitRumor::
 
 HoennSeek_Text_JournalTeamsSummitFoundText::
 	.string "MAXIE and ARCHIE battled you\ntogether on MT. PYRE's summit.\lAfterwards they said GROUDON and\lKYOGRE rest under the\lSEAFOAM waters.$"
+
+HoennSeek_Text_JournalOrbsStolenHint::
+	.string "Bare stands?$"
+
+HoennSeek_Text_JournalOrbsStolenTitle::
+	.string "The stolen ORBS$"
+
+HoennSeek_Text_JournalOrbsStolenRumor::
+	.string "Something is wrong at MT. PYRE's\nsummit. The old man who looks\lafter the ORBS wants to talk\lto you.$"
+
+HoennSeek_Text_JournalOrbsStolenFoundText::
+	.string "BLAZE and RIPTIDE stole the ORBS\nto call the titans home. MAXIE and\lARCHIE brought them home instead,\lfrom a beach at SEAFOAM.$"
+
+HoennSeek_Text_JournalOrbsStolenStep1::
+	.string "Two old followers robbed MT. PYRE.\nAsk TABITHA in the MAGMA HIDEOUT\labout the red ORB, and the AQUA\lcrew on ROUTE 124 about the\lblue one.$"
+
+HoennSeek_Text_JournalOrbsStolenStep2::
+	.string "An old dig under the MAGMA HIDEOUT\nis open again. It starts on 3F,\lbehind the ledge. Cross its vents\lwhile they're quiet.$"
+
+HoennSeek_Text_JournalOrbsStolenStep3::
+	.string "The AQUA crew left a buoy off the\nwest side of ROUTE 129. Dive\lbeside it, then swim to the cave\lin the northeast.$"
+
+HoennSeek_Text_JournalOrbsStolenStep4::
+	.string "The red ORB is safe. The blue one\nis under ROUTE 129. The AQUA crew\lon ROUTE 124 knows the spot.$"
+
+HoennSeek_Text_JournalOrbsStolenStep5::
+	.string "The blue ORB is safe. The red one\nis under the MAGMA HIDEOUT.\lTABITHA knows the way down.$"
+
+HoennSeek_Text_JournalOrbsStolenStep6::
+	.string "Both ORBS are safe. Tell MAXIE and\nARCHIE on MT. PYRE.$"
+
+HoennSeek_Text_JournalOrbsStolenStep7::
+	.string "BLAZE and RIPTIDE took the ferry\nto KANTO. Look for them at the\lSEAFOAM ISLANDS, on ROUTE 20.$"
+
+HoennSeek_Text_JournalSkyRestlessHint::
+	.string "Rain and sun?$"
+
+HoennSeek_Text_JournalSkyRestlessTitle::
+	.string "The sky's answer$"
+
+HoennSeek_Text_JournalSkyRestlessRumor::
+	.string "KYOGRE and GROUDON travel with one\ntrainer now, and HOENN's weather\lcan't make up its mind.$"
+
+HoennSeek_Text_JournalSkyRestlessFoundText::
+	.string "RAYQUAZA came down to see who\nstands between the sea and the\lland. The old man on MT. PYRE has\la new ending for his legend.$"
+
+HoennSeek_Text_JournalSkyRestlessStep1::
+	.string "Something is circling over SKY\nPILLAR. Carry KYOGRE and GROUDON\lup there together, and read the\lcarving at the top. MAXIE and\lARCHIE are waiting outside.$"
+
+HoennSeek_Text_JournalSkyRestlessStep2::
+	.string "RAYQUAZA flew west. Carry the JADE\nORB to the EMBEDDED TOWER off\lROUTE 47 at noon, on a day\lwithout rain.$"
+
+HoennSeek_Text_JournalSkyRestlessStep3::
+	.string "All three travel with you now. The\nold man on MT. PYRE will want to\lhear about it.$"
+
+HoennSeek_Text_JournalSeaTempleHint::
+	.string "Two echoes?$"
+
+HoennSeek_Text_JournalSeaTempleTitle::
+	.string "The sea's prince$"
+
+HoennSeek_Text_JournalSeaTempleRumor::
+	.string "AQUA's sonar found a second shrine\nunder the sea. It's only there\lat night.$"
+
+HoennSeek_Text_JournalSeaTempleFoundText::
+	.string "The crown in the temple was a\ncradle. You carried the prince of\lthe sea out in both hands, and\lRIPTIDE left the crown where\lit was.$"
+
+HoennSeek_Text_JournalSeaTempleStep1::
+	.string "RIPTIDE wants to see the second\nshrine, but ARCHIE says only if\lyou go too. Find RIPTIDE in AQUA's\lhideout in LILYCOVE.$"
+
+HoennSeek_Text_JournalSeaTempleStep2::
+	.string "At night, a pale light shines on\nthe east side of ROUTE 129. DIVE\lthere, and look for a door on the\lsea floor.$"
+
+HoennSeek_Text_JournalSeaTempleStep3::
+	.string "The crown is a cradle, with an EGG\ninside. Come back with a free\lplace in your party. RIPTIDE is\lkeeping watch.$"
 
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
@@ -4104,4 +4209,613 @@ HoennSeek_Text_JournalVisitorRileyFoundText::
 
 HoennSeek_Text_JournalVisitorRileyStep1::
 	.string "RILEY trains with his LUCARIO\noutside MT. SILVER. He'll battle\lyou once a week.$"
+
+HoennSeek_Text_JournalSalvageHint::
+	.string "A lost submarine?$"
+
+HoennSeek_Text_JournalSalvageTitle::
+	.string "Salvage rights$"
+
+HoennSeek_Text_JournalSalvageRumor::
+	.string "CAPT. STERN's stolen submarine\nlies on the seafloor off ROUTE\l128. He's back in SLATEPORT's\lshipyard, and AQUA knows where\lit sank.$"
+
+HoennSeek_Text_JournalSalvageFoundText::
+	.string "I brought up CAPT. STERN's hull\nplate, engine and log. The log was\lhis grandfather's, from a voyage\lon the S.S. CACTUS.$"
+
+HoennSeek_Text_JournalSalvageStep1::
+	.string "Under ROUTE 128: a hull plate to\nthe west and an engine to the\lnorth. The log is still in the\lsubmarine, outside the\lSEAFLOOR CAVERN.$"
+
+HoennSeek_Text_JournalSalvageStep2::
+	.string "Raised\n{STR_VAR_2}\lfor CAPT. STERN. Still under ROUTE\l128:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalSalvageStep3::
+	.string "I have all three pieces of the\nsubmarine. CAPT. STERN is in\lSLATEPORT's shipyard.$"
+
+HoennSeek_Text_JournalPeekoHint::
+	.string "A lost WINGULL?$"
+
+HoennSeek_Text_JournalPeekoTitle::
+	.string "PEEKO's flight$"
+
+HoennSeek_Text_JournalPeekoRumor::
+	.string "MR. BRINEY's WINGULL, PEEKO, never\ncame home after a storm. He lives\lin the cottage on ROUTE 104.$"
+
+HoennSeek_Text_JournalPeekoFoundText::
+	.string "PEEKO had found a mate on\nDEWFORD's cliff. Now both WINGULL\llive in MR. BRINEY's cottage.$"
+
+HoennSeek_Text_JournalPeekoStep1::
+	.string "PEEKO's feathers were on ROUTE\n104's beach, just below MR.\lBRINEY's cottage.$"
+
+HoennSeek_Text_JournalPeekoStep2::
+	.string "PEEKO flew south over the sea,\ntoward ROUTE 106's beach by\lGRANITE CAVE.$"
+
+HoennSeek_Text_JournalPeekoStep3::
+	.string "PEEKO flew up to DEWFORD's cliffs.\nI should look from the water, on\lthe east side of town.$"
+
+HoennSeek_Text_JournalPeekoStep4::
+	.string "PEEKO is safe on DEWFORD's cliff,\nwith a mate. MR. BRINEY\lshould know.$"
+
+HoennSeek_Text_JournalLastSailHint::
+	.string "An old boat?$"
+
+HoennSeek_Text_JournalLastSailTitle::
+	.string "One more sail$"
+
+HoennSeek_Text_JournalLastSailRumor::
+	.string "MR. BRINEY wants to make one more\nbig voyage, all the way to\lPACIFIDLOG. His boat needs\lwork first.$"
+
+HoennSeek_Text_JournalLastSailFoundText::
+	.string "MR. BRINEY and I sailed through a\nstorm to PACIFIDLOG. His boat now\lruns between ROUTE 104, DEWFORD,\lSLATEPORT and PACIFIDLOG.$"
+
+HoennSeek_Text_JournalLastSailStep1::
+	.string "MR. BRINEY's boat needs timber\nfrom PETALBURG WOODS, sailcloth\lfrom SLATEPORT's market, and a\lrudder from CAPT. STERN.$"
+
+HoennSeek_Text_JournalLastSailStep2::
+	.string "For MR. BRINEY's boat I have\n{STR_VAR_2}.\lStill needed:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalLastSailStep3::
+	.string "The boat has everything it needs.\nMR. BRINEY is waiting in his\lcottage on ROUTE 104.$"
+
+HoennSeek_Text_JournalRaftsHint::
+	.string "Missing rafts?$"
+
+HoennSeek_Text_JournalRaftsTitle::
+	.string "PACIFIDLOG adrift$"
+
+HoennSeek_Text_JournalRaftsRumor::
+	.string "The storm tore three rafts off\nPACIFIDLOG TOWN. Two drifted out\lto ROUTE 131 and one to ROUTE 132.$"
+
+HoennSeek_Text_JournalRaftsFoundText::
+	.string "I towed all three rafts home to\nPACIFIDLOG. The girl on the south\lraft gave me her WAILMER DOLL.$"
+
+HoennSeek_Text_JournalRaftsStep1::
+	.string "Three rafts are adrift: two on\nROUTE 131 and one on ROUTE 132. I\lcan SURF up to them.$"
+
+HoennSeek_Text_JournalRaftsStep2::
+	.string "Rafts home:\n{STR_VAR_2}.\lStill adrift:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalRaftsStep3::
+	.string "All three rafts are tied up again.\nThe girl on PACIFIDLOG's south\lraft will want to know.$"
+
+HoennSeek_Text_JournalBottlesHint::
+	.string "Notes in bottles?$"
+
+HoennSeek_Text_JournalBottlesTitle::
+	.string "The bottle notes$"
+
+HoennSeek_Text_JournalBottlesRumor::
+	.string "Bottles with notes inside are\nwashing up on the beaches of\lHOENN's sea routes. Somebody out\lthere is stranded.$"
+
+HoennSeek_Text_JournalBottlesFoundText::
+	.string "Five notes made one sea chart. The\ncastaway on ROUTE 131's rock went\lhome by boat, and he fishes in\lDEWFORD now.$"
+
+HoennSeek_Text_JournalBottlesStep1::
+	.string "A fisherman is stranded on ROUTE\n131's flat rock. A boat needs his\ltorn chart, which he put in\lfive bottles.$"
+
+HoennSeek_Text_JournalBottlesStep2::
+	.string "Pieces of the chart found on\n{STR_VAR_2}.\lThe others washed up on\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalBottlesStep3::
+	.string "The five notes make one chart. It\nleads to a flat rock on ROUTE 131,\least of PACIFIDLOG.$"
+
+HoennSeek_Text_JournalDiveMapHint::
+	.string "Sunken crates?$"
+
+HoennSeek_Text_JournalDiveMapTitle::
+	.string "The diver's map$"
+
+HoennSeek_Text_JournalDiveMapRumor::
+	.string "ROUTE 124's treasure hunter has a\nmap of five crates that sank with\la cargo ship. He'd sell it.$"
+
+HoennSeek_Text_JournalDiveMapFoundText::
+	.string "I found all five crates on the\ndiver's map, under ROUTES 124, 126\land 127.$"
+
+HoennSeek_Text_JournalDiveMapStep1::
+	.string "The diver's map marks five crates:\ntwo under ROUTE 124, two under\lROUTE 126 and one under ROUTE 127.$"
+
+HoennSeek_Text_JournalDiveMapStep2::
+	.string "Crates opened:\n{STR_VAR_2}.\lStill down there:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalFishingDerbyHint::
+	.string "A fishing contest?$"
+
+HoennSeek_Text_JournalFishingDerbyTitle::
+	.string "The fishing derby$"
+
+HoennSeek_Text_JournalFishingDerbyRumor::
+	.string "DEWFORD's old fisherman picks a\nPOKéMON and a sea route each week.\lBring him a big one and win\la prize.$"
+
+HoennSeek_Text_JournalFishingDerbyFoundText::
+	.string "I won DEWFORD's fishing derby!\nThere's a new POKéMON, a new route\land a new prize every week.$"
+
+HoennSeek_Text_JournalFishingDerbyStep1::
+	.string "The derby's fisherman in DEWFORD\nsays which POKéMON and which route\lcount this week, and how big it\lhas to be.$"
+
+HoennSeek_Text_JournalPassengerHint::
+	.string "A name on a list?$"
+
+HoennSeek_Text_JournalPassengerTitle::
+	.string "The last passenger$"
+
+HoennSeek_Text_JournalPassengerRumor::
+	.string "SLATEPORT's MUSEUM has the\nABANDONED SHIP's passenger list,\lupstairs. One name was\lnever ticked.$"
+
+HoennSeek_Text_JournalPassengerFoundText::
+	.string "I read TOBY's name to his DUSKULL\non the ABANDONED SHIP's deck. The\lbell rang, and his sea\lchest opened.$"
+
+HoennSeek_Text_JournalPassengerWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalPassengerStep1::
+	.string "TOBY, age 9, never came ashore\nfrom the S.S. CACTUS. At night,\lsomething rings a bell on\lits deck.$"
+
+HoennSeek_Text_JournalPassengerStep2::
+	.string "DUSKULL is gone, and a lock\nclicked open below deck. TOBY's\lcabin was on 1F of the\lABANDONED SHIP.$"
+
+HoennSeek_Text_JournalWallyHomeHint::
+	.string "A long way home?$"
+
+HoennSeek_Text_JournalWallyHomeTitle::
+	.string "WALLY goes home$"
+
+HoennSeek_Text_JournalWallyHomeRumor::
+	.string "WALLY trains at PROF. BIRCH's lab\nnow, and he hasn't been home to\lPETALBURG once. Something's on\lhis mind.$"
+
+HoennSeek_Text_JournalWallyHomeFoundText::
+	.string "I walked WALLY through RUSTURF\nTUNNEL and he told his parents\lhe's staying a trainer. His father\lgave me the SOOTHE BELL he wore as\la boy.$"
+
+HoennSeek_Text_JournalWallyHomeStep1::
+	.string "WALLY wants to walk home through\nRUSTURF TUNNEL with me. He's\lwaiting at his cousin WANDA's\lhouse in VERDANTURF.$"
+
+HoennSeek_Text_JournalWallyHomeStep2::
+	.string "WALLY is just inside RUSTURF\nTUNNEL, by VERDANTURF. The way out\lto ROUTE 116 is at the west end.$"
+
+HoennSeek_Text_JournalWallyHomeStep3::
+	.string "WALLY wants to battle me on ROUTE\n104, where the road turns in\lto PETALBURG.$"
+
+HoennSeek_Text_JournalWallyHomeStep4::
+	.string "WALLY went on to his parents'\nhouse in PETALBURG. He asked me to\lcome too.$"
+
+HoennSeek_Text_JournalWallyRemedyHint::
+	.string "A whistle?$"
+
+HoennSeek_Text_JournalWallyRemedyTitle::
+	.string "Air at LAVARIDGE$"
+
+HoennSeek_Text_JournalWallyRemedyRumor::
+	.string "The herbalist in LAVARIDGE's HERB\nSHOP knows a remedy for the lungs.\lWALLY's mother in PETALBURG might\lwant to hear of it.$"
+
+HoennSeek_Text_JournalWallyRemedyFoundText::
+	.string "I brought WALLY's mother a remedy\nmade from ROUTE 119's REVIVAL HERB\land LAVARIDGE's steam. The HERB\lSHOP sells rarer herbs now.$"
+
+HoennSeek_Text_JournalWallyRemedyStep1::
+	.string "WALLY's mother wants something for\nhis breathing. The herbalist in\lLAVARIDGE's HERB SHOP may know\la remedy.$"
+
+HoennSeek_Text_JournalWallyRemedyStep2::
+	.string "The herbalist needs a fresh herb\nfrom the river in ROUTE 119's\lsouth, right after a storm, and\lsteam from the spring a CAMERUPT\lwon't leave.$"
+
+HoennSeek_Text_JournalWallyRemedyStep3::
+	.string "I have the fresh herb. Now for the\nhot spring's steam. The CAMERUPT\lin it wants an evening sun, or\lSUNNY DAY.$"
+
+HoennSeek_Text_JournalWallyRemedyStep4::
+	.string "I have the steam. A fresh herb\ncomes up by the river in ROUTE\l119's south on a storm day and the\lday after.$"
+
+HoennSeek_Text_JournalWallyRemedyStep5::
+	.string "I have the herb and the steam.\nBack to LAVARIDGE's HERB SHOP!$"
+
+HoennSeek_Text_JournalWallyRemedyStep6::
+	.string "The remedy's ready. WALLY's mother\nis waiting for it in PETALBURG.$"
+
+HoennSeek_Text_JournalWallyRoadHint::
+	.string "Eleven rests?$"
+
+HoennSeek_Text_JournalWallyRoadTitle::
+	.string "WALLY alone$"
+
+HoennSeek_Text_JournalWallyRoadRumor::
+	.string "WALLY promised his father he'd\nwalk all of VICTORY ROAD, end to\lend, on his own.$"
+
+HoennSeek_Text_JournalWallyRoadFoundText::
+	.string "WALLY walked all of VICTORY ROAD\nand gave me a DAWN STONE. He lives\lat EVER GRANDE's POKéMON CENTER\lnow, with a prize for me every\lweek I win.$"
+
+HoennSeek_Text_JournalWallyRoadStep1::
+	.string "WALLY is about to walk VICTORY\nROAD alone. He'll call me, or I\lcan see him at PROF. BIRCH's lab.$"
+
+HoennSeek_Text_JournalWallyRoadStep2::
+	.string "WALLY went into VICTORY ROAD\nalone. He said to look for him\lpast the first ladder down.$"
+
+HoennSeek_Text_JournalWallyRoadStep3::
+	.string "WALLY and his GARDEVOIR will be at\nVICTORY ROAD's far end, by the way\lout to the LEAGUE.$"
+
+HoennSeek_Text_JournalLaunchGullsHint::
+	.string "Launch on hold?$"
+
+HoennSeek_Text_JournalLaunchGullsTitle::
+	.string "Gulls on the pad$"
+
+HoennSeek_Text_JournalLaunchGullsRumor::
+	.string "MOSSDEEP's launch is on hold:\nWINGULL are nesting all around the\lSPACE CENTER's pad.$"
+
+HoennSeek_Text_JournalLaunchGullsFoundText::
+	.string "I coaxed three pairs of WINGULL\noff MOSSDEEP's launch pad: with a\lsnack, a fishing line and a\lsplash. The scientist gave me a\lSTAR PIECE.$"
+
+HoennSeek_Text_JournalLaunchGullsStep1::
+	.string "Three WINGULL pairs, three ways: a\nPOKéBLOCK in front, a fishing rod\lon the east side, a splash behind\lthe building. Moved: {STR_VAR_1}\lof 3.$"
+
+HoennSeek_Text_JournalWindowLunatoneHint::
+	.string "A moon indoors?$"
+
+HoennSeek_Text_JournalWindowLunatoneTitle::
+	.string "Moon over MOSSDEEP$"
+
+HoennSeek_Text_JournalWindowLunatoneRumor::
+	.string "Something round glows in the\nupstairs window of MOSSDEEP's\lSPACE CENTER at night.$"
+
+HoennSeek_Text_JournalWindowLunatoneFoundText::
+	.string "I led the LUNATONE from the SPACE\nCENTER's window home to METEOR\lFALLS. It left me a MOON STONE,\land the scientist turned its hum\linto TM120 SIGNAL BEAM.$"
+
+HoennSeek_Text_JournalWindowLunatoneWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalWindowLunatoneStep1::
+	.string "The LUNATONE is following me. It\nwants to go to METEOR FALLS, and\lit only travels by night.$"
+
+HoennSeek_Text_JournalMossdeepLaunchHint::
+	.string "Countdown?$"
+
+HoennSeek_Text_JournalMossdeepLaunchTitle::
+	.string "MOSSDEEP launch$"
+
+HoennSeek_Text_JournalMossdeepLaunchRumor::
+	.string "MOSSDEEP's launch crew are two\nparts short of their next rocket.$"
+
+HoennSeek_Text_JournalMossdeepLaunchFoundText::
+	.string "I saw MOSSDEEP's rocket off from\nthe SPACE CENTER's front lawn and\lgot a COMET SHARD. They launch\levery fourth SUNDAY now.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep1::
+	.string "The SPACE CENTER needs WATTSON's\nbattery from MAUVILLE, once his\lbet with LT. SURGE is over, and a\lguidance chip from DEVON's 2F.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep2::
+	.string "I have WATTSON's battery. The\nguidance chip is on DEVON's 2F\lin RUSTBORO.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep3::
+	.string "I have DEVON's chip. WATTSON in\nMAUVILLE gives up his battery once\lhis bet with LT. SURGE is over.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep4::
+	.string "I have both parts! Now to bring\nthem to MOSSDEEP's SPACE CENTER.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep5::
+	.string "The rocket launches on the next\nSUNDAY, before dark. Everyone\lmeets on the SPACE CENTER's\lfront lawn.$"
+
+HoennSeek_Text_JournalSeaRescuesHint::
+	.string "Calls for help?$"
+
+HoennSeek_Text_JournalSeaRescuesTitle::
+	.string "AQUA's rescue desk$"
+
+HoennSeek_Text_JournalSeaRescuesRumor::
+	.string "TEAM AQUA's dispatch desk in the\nLILYCOVE hideout takes volunteers\lfor calls its crews can't reach.$"
+
+HoennSeek_Text_JournalSeaRescuesFoundText::
+	.string "I brought someone home safe for\nTEAM AQUA's dispatch desk. There's\la new call every week.$"
+
+HoennSeek_Text_JournalSeaRescuesStep1::
+	.string "Someone needs help at sea. The\ndispatch desk in the LILYCOVE\lhideout repeats the call if I ask.$"
+
+HoennSeek_Text_JournalSeaRescuesStep2::
+	.string "They're safe! I should tell the\ndispatch desk in the\lLILYCOVE hideout.$"
+
+HoennSeek_Text_JournalCoreSamplesHint::
+	.string "Rocks wanted?$"
+
+HoennSeek_Text_JournalCoreSamplesTitle::
+	.string "Core samples$"
+
+HoennSeek_Text_JournalCoreSamplesRumor::
+	.string "The scientist at the MAGMA camp on\nMT. CHIMNEY needs rock from four\lplaces, and nobody can go.$"
+
+HoennSeek_Text_JournalCoreSamplesFoundText::
+	.string "FIERY PATH, JAGGED PASS, ROUTE 113\nand METEOR FALLS: four samples for\lMAGMA's scientist, one of them\lfrom a digger who took me for\la spy.$"
+
+HoennSeek_Text_JournalCoreSamplesStep1::
+	.string "Rock samples for MT. CHIMNEY's\nscientist: {STR_VAR_1} of\l{STR_VAR_2}.\lStill to visit:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalApologyTourHint::
+	.string "Saying sorry?$"
+
+HoennSeek_Text_JournalApologyTourTitle::
+	.string "The apology tour$"
+
+HoennSeek_Text_JournalApologyTourRumor::
+	.string "MAXIE and ARCHIE want to apologize\nto the places they hurt, but\lneither will go first. They're on\lMT. PYRE's summit.$"
+
+HoennSeek_Text_JournalApologyTourFoundText::
+	.string "MAXIE and ARCHIE said sorry at the\nWEATHER INSTITUTE, the SPACE\lCENTER, in SOOTOPOLIS and at\lSLATEPORT's museum. I went\lwith them.$"
+
+HoennSeek_Text_JournalApologyTourStep1::
+	.string "MAXIE and ARCHIE's first stop is\nROUTE 119's WEATHER INSTITUTE.$"
+
+HoennSeek_Text_JournalApologyTourStep2::
+	.string "1 of 4 apologies made. MAXIE and\nARCHIE's next stop is MOSSDEEP's\lSPACE CENTER.$"
+
+HoennSeek_Text_JournalApologyTourStep3::
+	.string "2 of 4 apologies made. MAXIE and\nARCHIE's next stop is SOOTOPOLIS,\lby the workers on the east shore.$"
+
+HoennSeek_Text_JournalApologyTourStep4::
+	.string "3 of 4 apologies made. The last\nstop is SLATEPORT's\lOCEANIC MUSEUM.$"
+
+HoennSeek_Text_JournalBeachMatchHint::
+	.string "Red against blue?$"
+
+HoennSeek_Text_JournalBeachMatchTitle::
+	.string "The friendly match$"
+
+HoennSeek_Text_JournalBeachMatchRumor::
+	.string "TEAM AQUA and TEAM MAGMA are\nplaying a match on ROUTE 109's\lbeach. They need a referee.$"
+
+HoennSeek_Text_JournalBeachMatchFoundText::
+	.string "I judged two rounds on ROUTE 109's\nbeach, one each. Then I beat both\lteams' champions, so now they can\llose together.$"
+
+HoennSeek_Text_JournalOutOfPlaceHint::
+	.string "The wrong job?$"
+
+HoennSeek_Text_JournalOutOfPlaceTitle::
+	.string "Grunts at work$"
+
+HoennSeek_Text_JournalOutOfPlaceRumor::
+	.string "Some old AQUA and MAGMA grunts\nhave found honest work around\lHOENN. They're all terrible at it.$"
+
+HoennSeek_Text_JournalOutOfPlaceFoundText::
+	.string "Three old grunts, three swapped\njobs: PETALBURG GYM, LAVARIDGE's\lhot spring and SLATEPORT's fish\lcounter. Everyone's happy.$"
+
+HoennSeek_Text_JournalOutOfPlaceStep1::
+	.string "Old grunts in the wrong jobs: I've\nmet {STR_VAR_1} of\l{STR_VAR_2}.\lStill to meet:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalOutOfPlaceStep2::
+	.string "I've met all three grunts:\nLAVARIDGE's spring, SLATEPORT's\lharbor, PETALBURG's GYM. Each\lwould be good at another's job.$"
+
+HoennSeek_Text_JournalOldSharpedoHint::
+	.string "Where does it go?$"
+
+HoennSeek_Text_JournalOldSharpedoTitle::
+	.string "ARCHIE's SHARPEDO$"
+
+HoennSeek_Text_JournalOldSharpedoRumor::
+	.string "ARCHIE's old SHARPEDO keeps\nslipping out of the LILYCOVE\lhideout. He'd love to know where\lit goes.$"
+
+HoennSeek_Text_JournalOldSharpedoFoundText::
+	.string "ARCHIE's old SHARPEDO swims to the\nspot on ROUTE 124 where he first\lcaught it, to visit the young\lCARVANHA there.$"
+
+HoennSeek_Text_JournalOldSharpedoStep1::
+	.string "Follow ARCHIE's old SHARPEDO on\nROUTE 124, east of LILYCOVE. Not\ltoo close, and don't fall behind.$"
+
+HoennSeek_Text_JournalOldSharpedoStep2::
+	.string "I know where the old SHARPEDO\ngoes. ARCHIE's waiting in the\lLILYCOVE hideout.$"
+
+HoennSeek_Text_JournalScoopHint::
+	.string "A TV scoop?$"
+
+HoennSeek_Text_JournalScoopTitle::
+	.string "The first scoop$"
+
+HoennSeek_Text_JournalScoopRumor::
+	.string "GABBY and TY want to film\nsomething nobody has ever seen.\lThey stand by the road on ROUTES\l111, 118 and 120.$"
+
+HoennSeek_Text_JournalScoopFoundText::
+	.string "GABBY and TY filmed something I\nhad found, and it was on every TV\lin HOENN! They want a new story\levery week.$"
+
+HoennSeek_Text_JournalScoopStep1::
+	.string "GABBY and TY want a scoop. Tell\nthem about something amazing I've\lfound in HOENN.$"
+
+HoennSeek_Text_JournalScoopStep2::
+	.string "Meet GABBY & TY above METEOR FALLS\non a SATURDAY morning. They're\lfilming the ALTARIA chorus.$"
+
+HoennSeek_Text_JournalScoopStep3::
+	.string "Meet GABBY & TY on MT. PYRE's\nsummit at night. They're filming\lthe chimes.$"
+
+HoennSeek_Text_JournalScoopStep4::
+	.string "Meet GABBY & TY on MT. PYRE's\nsummit on a MONDAY night. They're\lfilming the lanterns.$"
+
+HoennSeek_Text_JournalScoopStep5::
+	.string "Meet GABBY & TY in the lagoon off\nROUTE 131. They're filming the\lWAILORD's resting place.$"
+
+HoennSeek_Text_JournalScoopStep6::
+	.string "Meet GABBY & TY in the DESERT\nUNDERPASS. They're filming the\lskeleton in the wall.$"
+
+HoennSeek_Text_JournalScoopStep7::
+	.string "Meet GABBY & TY by ROUTE 102's\npond in the morning. They're\lfilming the MUDKIP.$"
+
+HoennSeek_Text_JournalScoopStep8::
+	.string "Meet GABBY & TY at the bottom of\nMETEOR FALLS in the morning.\lThey're filming the BAGON\lthat jumps.$"
+
+HoennSeek_Text_JournalScoopStep9::
+	.string "Meet GABBY & TY in the hidden\norchard off ROUTE 119 in\lthe morning.$"
+
+HoennSeek_Text_JournalScoopInterviewHint::
+	.string "Who's on TV?$"
+
+HoennSeek_Text_JournalScoopInterviewTitle::
+	.string "The interview$"
+
+HoennSeek_Text_JournalScoopInterviewRumor::
+	.string "GABBY and TY want a new scoop\nevery week. After enough of them,\lwho knows what they'll ask?$"
+
+HoennSeek_Text_JournalScoopInterviewFoundText::
+	.string "After five scoops, the story was\nme. Now strangers in HOENN tell me\lwhat I said on TV.$"
+
+HoennSeek_Text_JournalScoopInterviewStep1::
+	.string "One scoop is on TV! GABBY and TY\nwant a new one every week. I can\lfind them by the road.$"
+
+HoennSeek_Text_JournalScoopInterviewStep2::
+	.string "Meet GABBY & TY above METEOR FALLS\non a SATURDAY morning. They're\lfilming the ALTARIA chorus.$"
+
+HoennSeek_Text_JournalScoopInterviewStep3::
+	.string "Meet GABBY & TY on MT. PYRE's\nsummit at night. They're filming\lthe chimes.$"
+
+HoennSeek_Text_JournalScoopInterviewStep4::
+	.string "Meet GABBY & TY on MT. PYRE's\nsummit on a MONDAY night. They're\lfilming the lanterns.$"
+
+HoennSeek_Text_JournalScoopInterviewStep5::
+	.string "Meet GABBY & TY in the lagoon off\nROUTE 131. They're filming the\lWAILORD's resting place.$"
+
+HoennSeek_Text_JournalScoopInterviewStep6::
+	.string "Meet GABBY & TY in the DESERT\nUNDERPASS. They're filming the\lskeleton in the wall.$"
+
+HoennSeek_Text_JournalScoopInterviewStep7::
+	.string "Meet GABBY & TY by ROUTE 102's\npond in the morning. They're\lfilming the MUDKIP.$"
+
+HoennSeek_Text_JournalScoopInterviewStep8::
+	.string "Meet GABBY & TY at the bottom of\nMETEOR FALLS in the morning.\lThey're filming the BAGON\lthat jumps.$"
+
+HoennSeek_Text_JournalScoopInterviewStep9::
+	.string "Meet GABBY & TY in the hidden\norchard off ROUTE 119 in\lthe morning.$"
+
+HoennSeek_Text_JournalScoopInterviewStep10::
+	.string "Five scoops! GABBY and TY want to\nsee me by the road, and this time\lthe story is me.$"
+
+HoennSeek_Text_JournalPetalSeedsHint::
+	.string "Rare seeds?$"
+
+HoennSeek_Text_JournalPetalSeedsTitle::
+	.string "HOENN in Bloom$"
+
+HoennSeek_Text_JournalPetalSeedsRumor::
+	.string "The PRETTY PETAL on ROUTE 104 is\nlooking for six rare seeds from\lall over HOENN.$"
+
+HoennSeek_Text_JournalPetalSeedsFoundText::
+	.string "All six seeds are growing in the\nPRETTY PETAL's window. The shop\lsells rare BERRIES now!$"
+
+HoennSeek_Text_JournalPetalSeedsStep1::
+	.string "The PRETTY PETAL wants six seeds:\nROUTE 119 in the rain, ROUTE 113,\lMT. PYRE's slope at night,\lFORTREE, the SAFARI ZONE, and the\lBERRY MASTER.$"
+
+HoennSeek_Text_JournalPetalSeedsStep2::
+	.string "I have {STR_VAR_1} of the PRETTY\nPETAL's six seeds. Still missing:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalPetalSeedsStep3::
+	.string "I have all six seeds! The PRETTY\nPETAL is on ROUTE 104.$"
+
+HoennSeek_Text_JournalBerryGardenHint::
+	.string "A hurt gardener?$"
+
+HoennSeek_Text_JournalBerryGardenTitle::
+	.string "The BERRY garden$"
+
+HoennSeek_Text_JournalBerryGardenRumor::
+	.string "The BERRY MASTER on ROUTE 123 has\nhurt his back, and his patches are\ldrying out.$"
+
+HoennSeek_Text_JournalBerryGardenFoundText::
+	.string "I looked after the BERRY MASTER's\npatches for three days. He gives\lme a rare BERRY every day now.$"
+
+HoennSeek_Text_JournalBerryGardenStep1::
+	.string "Keep four of the patches by the\nBERRY MASTER's house growing in\lwet soil, on three days. The\lWAILMER PAIL helps.$"
+
+HoennSeek_Text_JournalBerryGardenStep2::
+	.string "One day done in the BERRY MASTER's\ngarden. Two more days of four\lwet patches.$"
+
+HoennSeek_Text_JournalBerryGardenStep3::
+	.string "Two days done in the BERRY\nMASTER's garden. One more day of\lfour wet patches!$"
+
+HoennSeek_Text_JournalNewlywedsHint::
+	.string "No home yet?$"
+
+HoennSeek_Text_JournalNewlywedsTitle::
+	.string "Treehouse for two$"
+
+HoennSeek_Text_JournalNewlywedsRumor::
+	.string "A pair of newlyweds sleeps on the\ngrass in FORTREE, waiting for\ltheir treehouse.$"
+
+HoennSeek_Text_JournalNewlywedsFoundText::
+	.string "LEIF and WILLA live on FORTREE's\nlong bridge now. I was their very\lfirst guest.$"
+
+HoennSeek_Text_JournalNewlywedsStep1::
+	.string "FORTREE's newlyweds need flowers\nfrom the PRETTY PETAL on ROUTE\l104, and fruit from the TROPIUS's\lhidden orchard off ROUTE 119.$"
+
+HoennSeek_Text_JournalNewlywedsStep2::
+	.string "I have the PRETTY PETAL's flowers.\nNext, fruit from the TROPIUS's\lhidden orchard off ROUTE 119.$"
+
+HoennSeek_Text_JournalNewlywedsStep3::
+	.string "I have the orchard's fruit. Next,\nflowers from the PRETTY PETAL on\lROUTE 104.$"
+
+HoennSeek_Text_JournalNewlywedsStep4::
+	.string "Flowers and fruit! LEIF and WILLA\nare waiting on the grass\lin FORTREE.$"
+
+HoennSeek_Text_JournalNewlywedsStep5::
+	.string "The treehouse is up on FORTREE's\nlong bridge. LEIF and WILLA\lare inside.$"
+
+HoennSeek_Text_JournalLostSkeletonHint::
+	.string "Knocking on rock?$"
+
+HoennSeek_Text_JournalLostSkeletonTitle::
+	.string "The lost skeleton$"
+
+HoennSeek_Text_JournalLostSkeletonRumor::
+	.string "The FOSSIL MANIAC on ROUTE 114\nknocks on the walls of his tunnel\lall night. Something giant is\ldown there.$"
+
+HoennSeek_Text_JournalLostSkeletonFoundText::
+	.string "I dug through to a giant skeleton\nunder the desert. The FOSSIL\lMANIAC gave me a FOSSIL of\lhis own.$"
+
+HoennSeek_Text_JournalLostSkeletonStep1::
+	.string "Something is behind three\nrockfalls on the lower path of the\lDESERT UNDERPASS. I need ROCK\lSMASH. The way in is behind the\lFOSSIL MANIAC's tunnel.$"
+
+HoennSeek_Text_JournalLostSkeletonStep2::
+	.string "A giant skeleton! The FOSSIL\nMANIAC in his tunnel on ROUTE 114\lhas to hear this.$"
+
+HoennSeek_Text_JournalSeaExhibitHint::
+	.string "An empty table?$"
+
+HoennSeek_Text_JournalSeaExhibitTitle::
+	.string "A new exhibit$"
+
+HoennSeek_Text_JournalSeaExhibitRumor::
+	.string "A curator on the second floor of\nSLATEPORT's MUSEUM is looking for\lHOENN's oldest life.$"
+
+HoennSeek_Text_JournalSeaExhibitFoundText::
+	.string "A rib and a sea lily lie side by\nside in SLATEPORT's MUSEUM. My\lname is on the sign!$"
+
+HoennSeek_Text_JournalSeaExhibitStep1::
+	.string "The MUSEUM's curator needs a\nfossil from the sea. Something\lglitters on the floor of ROUTE\l124's trench at night.$"
+
+HoennSeek_Text_JournalSeaExhibitStep2::
+	.string "I have the sea lily slab. The\ncurator is on the second floor of\lSLATEPORT's MUSEUM.$"
+
+HoennSeek_Text_JournalScottScoutsHint::
+	.string "Who's asking?$"
+
+HoennSeek_Text_JournalScottScoutsTitle::
+	.string "SCOTT's scouts$"
+
+HoennSeek_Text_JournalScottScoutsRumor::
+	.string "SCOTT of the BATTLE FRONTIER is\nasking people about me. He's at\lhis house there.$"
+
+HoennSeek_Text_JournalScottScoutsFoundText::
+	.string "All five of SCOTT's scouts put in\na word for me. He tells everyone\labout me now.$"
+
+HoennSeek_Text_JournalScottScoutsStep1::
+	.string "SCOTT sent out five scouts, each\nwith a battle that has a rule:\lRUSTBORO, FALLARBOR, LILYCOVE,\lMOSSDEEP and EVER GRANDE.$"
+
+HoennSeek_Text_JournalScottScoutsStep2::
+	.string "{STR_VAR_1} of SCOTT's five scouts\nare happy with me. Still waiting:\l{STR_VAR_3}.$"
+
+HoennSeek_Text_JournalScottScoutsStep3::
+	.string "All five scouts are happy with me!\nSCOTT is at his house at the\lBATTLE FRONTIER.$"
 

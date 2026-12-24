@@ -6,7 +6,7 @@ The journal is a POKéGEAR page. Main files: `data/hoenn/journal.json` (the entr
 
 ## Adding an entry
 
-1. Add it to `data/hoenn/journal.json`, on its region's page (227 entries on Dec 21: 98 Hoenn, 77 Kanto, 52 Johto), in the place it should appear.
+1. Add it to `data/hoenn/journal.json`, on its region's page (235 entries on Dec 23: 106 Hoenn, 77 Kanto, 52 Johto), in the place it should appear.
 2. **Give it a way to be heard:** a hint line, a rumor, an event call or a radio segment (each feeds one entry only; the generator checks), a scene that runs `setflag FLAG_HOENN_HEARD_<KEY>`, or a `heard.if` condition.
 3. **`found`** is a list of hint conditions (`text-and-hints.md`).
 4. **`when`** if it depends on a weekday, time, tide or weather, so it shows on TODAY. The when-line does say the hours.
@@ -19,7 +19,7 @@ Two open PRs that both add entries take the same numbers. The one that merges se
 
 ## Entries, states and heard flags (2.1-05)
 
-`gen_hoenn_journal.py` (in `regen_all.sh` right after the hints) writes `include/constants/hoenn_journal.h` (`FLAG_HOENN_HEARD_<KEY>`), `src/data/hoenn_journal.h`, `src/data/hoenn_journal_hints.h` and `data/scripts/hoenn_journal_texts.inc` (wrapped like the hint texts).
+`gen_hoenn_journal.py` (in `regen_all.sh` right after the hints) writes `include/constants/hoenn_journal.h` (`FLAG_HOENN_HEARD_<KEY>`), `src/data/hoenn_journal.h`, `src/data/hoenn_journal_hints.h` and `data/scripts/hoenn_journal_texts.inc` (wrapped like the hint texts). A list of names filled in at run time can still come out wider than the page, so `RewrapIfTooWide` (`src/hoenn_journal_page.c`) wraps such a text again when it is drawn.
 
 - An entry is **???**, **heard** (its flag, any `heard.if` condition, a holding progress step, or found) or **found**.
 - **What sets the heard flag:** `HoennSeek_NpcHint` for the line it actually shows (its tables are sized against the hint tables at build time, so regenerate both together), `HoennTryEventCall` through `HoennJournalHeardCall`, a radio segment's `"heard"`, or a scene's own `setflag`.
@@ -58,7 +58,8 @@ A `journal.json` entry may have `"progress"`, steps in story order (its `_commen
 
 ## Room for entries (Dec 19)
 
-- **The journal holds 384 entries**, one heard flag each, numbers never reused: 156 are free on Dec 21 (227 entries and one retired number). `gen_hoenn_journal.py` fills three flag blocks in order (0x25C0, 0x2A00, 0x2380) and stops at the 385th key.
+- **The journal holds 384 entries**, one heard flag each, numbers never reused: 259 entries on Dec 24. 0–227 are all used, 228–299 were shared out for the last content (`hoenn-docs/last-content-plan.md`), so there are gaps. `gen_hoenn_journal.py` fills three flag blocks in order (0x25C0, 0x2A00, 0x2380) and stops at the 385th key.
 - **Row ids on the POKéGEAR page are u16.** Special rows start at 0x8000 (`include/hoenn.h`): PANGEA's five conditions 0x8000, its biomes 0x8008, its night row 0x8014 and shiny row 0x8015, the VS. SEEKER's training rows 0x8016–0x8018. New special rows go after them; `src/hoenn_journal.c` asserts entry ids stay below.
+- **There are more than 255 entries since Dec 24**, so an entry number needs a u16 everywhere (the VS. SEEKER news table had a u8).
 - Tested with 383 entries. More room later would need the last spare flags or a new SaveBlock3 block, which is nearly full.
 - **"You still need X" steps** are a `…_TOLD_NEED` flag set by whoever tells you.

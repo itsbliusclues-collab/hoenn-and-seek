@@ -125,6 +125,11 @@ struct HoennJennyCase
     u8 variantCount;
     const u16 *callMaps; // MAP_*: her call from this city only rings on these (NULL: anywhere)
     u8 callMapCount;
+    const u8 (*beat)[2]; // the tiles where her night walk turns (P11d, src/hoenn_jenny_patrol.c)
+    u8 beatLen;
+    bool8 beatQuiet; // she only walks it while no case is open here
+    const struct HoennHintCond *beatIf; // ...and while these hold
+    u8 beatIfCount;
     const u8 *texts[HOENN_JENNY_TEXT_COUNT]; // HOENN_JENNY_TEXT_* (TEXT_DONE comes from the region)
 };
 
@@ -237,6 +242,48 @@ void HoennUpdateJenny(void)
         FlagClear(FLAG_HOENN_JENNY_HIDE_STANDOFF);
     else
         FlagSet(FLAG_HOENN_JENNY_HIDE_STANDOFF);
+}
+
+// P11d: the round `region`'s JENNY walks at night on this map, or NULL if she isn't
+// here or has a reason to stay where she is (src/hoenn_jenny_patrol.c).
+const u8 (*HoennJennyBeat(u32 region, u32 *len))[2]
+{
+    const struct HoennJennyRegion *r = &sJennyRegions[region];
+    const struct HoennJennyCase *c;
+
+    if (FlagGet(r->hideFlag) || !HoennJennyBeatOpen(region))
+        return NULL;
+    c = CurrentCase(r);
+    if (c->cityMap != CurrentMap())
+        return NULL;
+    *len = c->beatLen;
+    return c->beat;
+}
+
+// Whether nothing in the story keeps `region`'s JENNY at her post, whichever map you're on.
+bool32 HoennJennyBeatOpen(u32 region)
+{
+    const struct HoennJennyRegion *r = &sJennyRegions[region];
+    const struct HoennJennyCase *c;
+
+    if (r->caseCount == 0)
+        return FALSE;
+    c = CurrentCase(r);
+    if (!HoennHintConditionsHold(c->appears, c->appearsCount) || !HoennHintConditionsHold(c->beatIf, c->beatIfCount))
+        return FALSE;
+    return !(c->beatQuiet && Solved(r) < r->caseCount
+          && (Step(r) != HOENN_JENNY_STEP_NEW || HoennHintConditionsHold(c->gate, c->gateCount)));
+}
+
+u16 HoennJennyHideFlag(u32 region)
+{
+    return sJennyRegions[region].hideFlag;
+}
+
+// Whether she's holding off TEAM ROCKET in GOLDENROD (no time for a call, or a beat).
+bool32 HoennJennyTakeover(void)
+{
+    return RocketTakeover();
 }
 
 // Vs. Seeker part 5: the city of a region's current case while she's working
@@ -914,6 +961,7 @@ extern const u8 HoennSeek_Text_JennyPhoneSister[];
 extern const u8 HoennSeek_Text_JennyPhoneCome[];
 extern const u8 HoennSeek_Text_JennyPhoneRemind[];
 extern const u8 HoennSeek_Text_JennyPhoneReport[];
+extern const u8 HoennSeek_Text_JennyPhonePatrol[]; // P11d
 
 static u32 RegionOfMap(void)
 {
@@ -991,7 +1039,9 @@ void HoennJennyPhoneMessage(u8 *dest)
     if (r->caseCount == 0 || !RegionOpen(region))
     {
         end = StringExpandPlaceholders(dest, HoennSeek_Text_JennyPhoneHello);
-        StringExpandPlaceholders(end, r->doneText);
+        end = StringExpandPlaceholders(end, r->doneText);
+        if (r->caseCount != 0 && HoennJennySparTonight(region))
+            StringExpandPlaceholders(end, HoennSeek_Text_JennyPhonePatrol);
         return;
     }
     // Her own case texts (wait, call) fill the box's lines, so "JENNY: " gets a
@@ -1037,7 +1087,10 @@ void HoennJennyPhoneMessage(u8 *dest)
     if (text != HoennSeek_Text_JennyPhoneCome && text != HoennSeek_Text_JennyPhoneReport
      && state != HOENN_JENNY_REMIND)
         end = StringExpandPlaceholders(dest, HoennSeek_Text_JennyPhoneHello);
-    StringExpandPlaceholders(end, text);
+    end = StringExpandPlaceholders(end, text);
+    // P11d: she's walking her beat, with a battle for you if you find her.
+    if ((state == HOENN_JENNY_WAIT || state == HOENN_JENNY_REMIND) && HoennJennySparTonight(region))
+        StringExpandPlaceholders(end, HoennSeek_Text_JennyPhonePatrol);
 }
 
 #endif // IS_HNS

@@ -68,6 +68,17 @@ u16 HoennLaneADueCall(void); // src/hoenn_lane_a.c (lane setup, Nov 27)
 u32 HoennObjectPaletteSpecies(u32 species); // src/hoenn_lane_a.c (part 27b)
 struct ObjectEvent;
 bool32 HoennPangeaPassesThrough(const struct ObjectEvent *obj); // src/hoenn_pangea_stream.c (2.2 fixes, Dec 4)
+// Your starter meets its family (2.3, src/hoenn_starter_family.c)
+struct ObjectEvent;
+struct Pokemon *HoennVisibleFollowerMon(void);
+bool32 HoennBufferStarterPartner(void);
+bool32 HoennTileOnScreen(s32 x, s32 y);
+u32 HoennDirToward(s32 x, s32 y, s32 toX, s32 toY);
+bool32 HoennOpenTileFor(struct ObjectEvent *obj, s32 x, s32 y);
+void HoennStartMoves(struct ObjectEvent *obj, const u8 *moves);
+// MEWTWO senses MEW (2.3, src/hoenn_mew_sense.c)
+bool32 HoennMewBlurDue(u32 place); // src/hoenn_lane_b.c
+bool32 HoennMewSenseOnStep(void);
 bool32 HoennLaneAOnStep(void); // src/hoenn_lane_a.c (part 32: the Ampharos ride)
 bool32 HoennLaneAFollowerOverride(u32 *species, bool32 *shiny, bool32 *female); // src/hoenn_lane_a.c (part 32)
 u16 HoennLaneBDueCall(void); // src/hoenn_lane_b.c
@@ -146,6 +157,18 @@ void HoennUpdateJenny(void);
 void HoennStarterWatchedFixup(void);
 bool32 HoennJennyCallDue(void);
 void HoennSeek_JennyText(struct ScriptContext *ctx); // callnative
+const u8 (*HoennJennyBeat(u32 region, u32 *len))[2];
+bool32 HoennJennyBeatOpen(u32 region);
+u16 HoennJennyHideFlag(u32 region);
+bool32 HoennJennyTakeover(void);
+// 2.3 P11d: her night patrol (src/hoenn_jenny_patrol.c)
+void HoennUpdateJennyPatrol(void);
+void HoennJennyPatrolUpdate(void);
+void HoennSeek_JennyHalt(struct ScriptContext *ctx); // callnative
+u16 HoennJennySparTeam(void); // specialvar
+bool32 HoennJennySparTonight(u32 region);
+bool32 HoennJennyPatrolCallDue(void);
+bool32 HoennIsJennySparTrainer(const struct Trainer *trainer);
 void HoennRyanMet(void); // special
 void HoennSeek_RyanLine(struct ScriptContext *ctx);      // callnative
 // 2.1-05: the SEEKER'S JOURNAL (src/hoenn_journal.c, lane A)
@@ -283,6 +306,7 @@ void HoennForestSoilPlant(void);
 void HoennForestSoilTake(void);
 u16 HoennForestOfferings(void);
 bool32 HoennLightsOnStep(void); // follow-the-lights (src/hoenn_lights.c, 2.0 part 25a)
+void HoennLightsRestore(void);
 void HoennTuneWildMon(void);
 void HoennTuneWildMonSlot(void);
 void HoennSetupScaledWildDouble(void);
@@ -298,6 +322,7 @@ struct Pokemon;
 bool32 HoennIsAbsolRoamer(u32 roamerIndex);
 bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum);
 void HoennGetAbsolLocation(u8 *mapGroup, u8 *mapNum);
+void HoennAbsolWander(void);
 bool32 HoennRoamerSlotReserved(u32 roamerIndex);
 void HoennTuneRoamerMon(u32 roamerIndex, struct Pokemon *mon);
 void HoennRoamerBattleEnded(u32 roamerIndex);
@@ -316,7 +341,8 @@ void HoennUpdateErrands(void);
 void HoennUpdateGreen(void); // src/hoenn_green.c
 u16 HoennGreenDueCall(void);  // src/hoenn_green.c: BRENDAN's call once she's home
 void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
-u16 HoennSinnohDueCall(void); // src/hoenn_visitors.c: ETHAN or LYRA about the SINNOH visitors (end of the call chain)
+u16 HoennSinnohDueCall(void); // src/hoenn_visitors.c: ETHAN or LYRA about the SINNOH visitors
+u16 HoennPastForestDueCall(void); // src/hoenn_past_forest.c: ETHAN or LYRA about the ILEX shrine (end of the call chain)
 bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
 const struct Trainer *HoennCynthiaOverride(const struct Trainer *trainer);
 void HoennUpdateBarry(void); // src/hoenn_barry.c (BARRY's region battles)
@@ -351,9 +377,63 @@ u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)
 u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's level
+// 2.3 Hoenn stories of the sea, H10-H17 (src/hoenn_stories_sea.c)
+bool32 HoennIsSeaStoryTrainer(const struct Trainer *trainer);
+void HoennUpdateStoriesSea(void);
+u16 HoennSeaDueCall(void);
+void HoennBrineySail(void);               // H14
+void HoennSeaMapOnLoad(void);             // H15
+u16 HoennRaftsHome(void);                 // H15
+u16 HoennNotesFound(void);                // H10
+u16 HoennCratesFound(void);               // H11
+void HoennDerbyTarget(void);              // H12
+u16 HoennDerbyJudge(void);                // H12
+// 2.3 Hoenn stories H1-H9 (src/hoenn_stories_h1_h9.c)
+bool32 HoennIsH1H9Trainer(const struct Trainer *trainer); // H9
+u16 HoennScoopTheme(void);
+void HoennScoopPushLeads(void);
+void HoennScoopAssign(void);
+u16 HoennScoopLead(void);
+u16 HoennScoopReward(void);
+void HoennScoopAir(void);
+u16 HoennScoopOnTV(void);
+void HoennScoopAnswer(void);
+void HoennScoopRoadPair(void);
+u16 HoennSeedCount(void);
+u16 HoennSeedTake(void);
+u16 HoennGardenWatered(void);
+u16 HoennGardenDays(void);
+u16 HoennGardenDayDone(void);
+u16 HoennRareBerry(void);
+void HoennFossilPicked(void);
+u16 HoennFossilOther(void);
+u16 HoennScoutsPassed(void);
+u16 HoennScoutIsPassed(void);
+u16 HoennScoutPass(void);
+void HoennScoutOnlyMon(void);
+void HoennScoutOnlyMonDone(void);
+void HoennScoutFifty(void);
+void HoennScoutFiftyDone(void);
+bool32 HoennFaintedAreHealedAfter(void);
+u16 HoennScoutAllLocal(void);
+u16 HoennScoutNobodyFell(void);
+void HoennUpdateStoriesH1H9(void);
+u16 HoennStoriesH1H9DueCall(void);
 // 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
 void HoennUpdateStoriesHoenn(void);
+
+// 2.3 Hoenn stories H18-H23: WALLY and the MOSSDEEP launch (src/hoenn_stories_wally.c)
+void HoennUpdateStoriesWally(void);        // every map load, after HoennUpdateVsSeeker
+bool32 HoennIsWallyStoryTrainer(const struct Trainer *trainer);
+bool32 HoennWallyFollowerOverride(u32 *species, bool32 *shiny, bool32 *female);
+const u8 *HoennWallyFollowerScript(void);
+bool32 HoennIsWallyFollowGfx(u32 species); // SpeciesToGraphicsInfo
+bool32 HoennWallyOnStep(void);             // TryStartStepCountScript
+u16 HoennWallyDueCall(void);               // the event-call chain
+bool32 HoennIsTeamsStoryTrainer(const struct Trainer *trainer); // src/hoenn_stories_teams.c: H70-H75
+void HoennUpdateStoriesTeams(void);
+u16 HoennTeamsDueCall(void);
 u16 HoennPagesFound(void);                // H24
 u16 HoennTwinsRaceWinner(void);           // H25
 void HoennGiveRecipePokeblocks(void);     // H26
@@ -389,6 +469,16 @@ void HoennPortraitShow(void);
 u16 HoennForgeryWatch(void);
 bool32 HoennE4OpenHouseToday(void);     // H68
 u16 HoennE4OpenHouse(void);              // H68
+void HoennUpdateOrbs(void);                // H69 (src/hoenn_stories_orbs.c)
+u8 HoennOrbsStormWeather(void);
+u16 HoennOrbsDueCall(void);
+void HoennDigVentsStart(void);
+void HoennUpdateSky(void);                 // RAYQUAZA's story (src/hoenn_stories_sky.c)
+u16 HoennSkyDueCall(void);
+void HoennSkyLight(void);
+void HoennUpdateTemple(void);              // H76 (src/hoenn_stories_temple.c)
+u16 HoennTempleDueCall(void);
+u16 HoennTempleDoorOpen(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42
@@ -397,6 +487,7 @@ void HoennBardBufferVerse(void);          // H42
 static inline bool32 HoennIsAbsolRoamer(u32 roamerIndex) { (void)roamerIndex; return FALSE; }
 static inline bool32 HoennAbsolIsAt(u32 roamerIndex, u8 mapGroup, u8 mapNum) { return FALSE; }
 static inline void HoennGetAbsolLocation(u8 *mapGroup, u8 *mapNum) { }
+static inline void HoennAbsolWander(void) { }
 static inline bool32 HoennRoamerSlotReserved(u32 roamerIndex) { return FALSE; }
 static inline void HoennTuneRoamerMon(u32 roamerIndex, struct Pokemon *mon) { }
 static inline void HoennRoamerBattleEnded(u32 roamerIndex) { }

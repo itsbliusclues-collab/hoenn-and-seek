@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Hoenn & Seek 2.3 H6: the newlyweds' treehouse in FORTREE CITY, inside and out.
+
+Inside: FortreeCity_Treehouse_hoenn is FORTREE's own round treehouse room, two tiles wider
+and one deeper, with furniture from Emerald's other houses. FORTREE's floor has no
+furniture metatiles of its own, so this tool makes them: a metatile's bottom layer from
+the floor (or wall) and its top layer from the furniture piece. Emerald draws every
+piece's furniture on the top layer, so nothing has to be redrawn, and the tiles and
+palettes are gTileset_GenericBuilding's. The room gets a small tileset of its own
+(gTileset_FortreeTreehouse_hoenn, src/data/tilesets/hoenn_fortree_treehouse.h) because
+GenericBuilding's 512 metatile slots are all taken.
+
+Outside: the treehouse goes up on the long bridge, at FORTREE (26-30, 11-15). The layout
+itself doesn't change: once the house stands, FORTREE's OnLoad draws it with
+HoennSeek_EventScript_DrawTreehouse, which this tool writes
+(data/scripts/hoenn_fortree_treehouse.inc) from FORTREE House 2's blocks.
+
+    gen_fortree_treehouse.py            write everything
+    gen_fortree_treehouse.py --mock F   also draw the room and both outsides to F
+"""
+import argparse, json, os, struct, sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+P = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+SECONDARY = "data/tilesets/secondary/generic_building"
+OUT_TILESET = "data/tilesets/secondary/fortree_treehouse_hoenn"
+OUT_LAYOUT = "data/layouts/FortreeCity_Treehouse_hoenn"
+LAYOUT_ID = "LAYOUT_FORTREE_CITY_TREEHOUSE_HOENN"
+FIRST = 512  # a secondary tileset's first metatile
+
+# ---- The room. Each cell is "base" or "base+piece", in GenericBuilding's metatile
+# numbers (hex): the base gives the bottom layer (and its own top layer, if there is no
+# piece), the piece the top layer. A "." piece-less floor cell is walkable; "!" blocks.
+ROOM = [
+    "3c8!  3c9!     3c9!     3c9!     3be! 3bf! 3c9!     3c9!     3c9!     3ca!",
+    "3d0!  3d1+28e! 3d1+28f! 3d1+290! 3be! 3bf! 3d1+290! 3d1!     21e!     3d2!",
+    "3d8   3d9+296! 3d9+297! 3d9+298! 3be! 3bf! 3d9+298! 3d9      3d3!     3da",
+    "3d9   3d9      3d9      3dc      3c6! 3c7! 3db      3d9      3d9      3d9",
+    "3d9   3d9      3d9+3aa! 3d9+3ab! 3d9  3d9  3d9      3d9+25a! 3d9+25b! 3d9",
+    "3d9   3d9+3ae  3d9+3b2! 3d9+3b3! 3d9+3af 3d9  3d9   3d9+262! 3d9+263! 3d9",
+    "3cc!  3d9      3d9      3d9      3d4  3d5  3d9      3d9      3d9      3cd!",
+]
+BORDER = 0x201  # plain black, the border of FORTREE's other rooms (added last to the room's tileset)
+
+# ---- Outside: the blocks of FORTREE House 2 (a treehouse with a bridge on both sides
+# and no ladder), copied from (15,1) to (26,11), five by five.
+HOUSE_SRC, HOUSE_DST, HOUSE_W, HOUSE_H = (15, 1), (26, 11), 5, 5
+# The bush below the platform's east end becomes a whole tree, like the ones beside it.
+EXTRA = {(30, 16): 0x04C7}
+
+
+def u16(path):
+    d = open(P(path), "rb").read()
+    return list(struct.unpack("<%dH" % (len(d) // 2), d))
+
+
+def write_u16(path, vals):
+    os.makedirs(os.path.dirname(P(path)), exist_ok=True)
+    with open(P(path), "wb") as f:
+        f.write(struct.pack("<%dH" % len(vals), *vals))
+
+
+def build_room():
+    """(metatiles, attributes, blocks): the room's own tileset and its map."""
+    src, attr = u16(SECONDARY + "/metatiles.bin"), u16(SECONDARY + "/metatile_attributes.bin")
+    metatiles, attributes, blocks, index = [], [], [], {}
+    for row in ROOM:
+        for cell in row.split():
+            solid, cell = cell.endswith("!"), cell.rstrip("!")
+            if cell not in index:
+                base, _, piece = cell.partition("+")
+                b = int(base, 16) - FIRST
+                tiles = src[b * 8:b * 8 + 8]
+                a = attr[b]
+                if piece:
+                    p = int(piece, 16) - FIRST
+                    tiles = tiles[:4] + src[p * 8 + 4:p * 8 + 8]
+                    a = attr[p]
+                index[cell] = FIRST + len(attributes)
+                metatiles += tiles
+                attributes.append(a)
+            blocks.append(index[cell] | (0x0400 if solid else 0x3000))
+    metatiles += src[(BORDER - FIRST) * 8:(BORDER - FIRST) * 8 + 8]
+    attributes.append(attr[BORDER - FIRST])
+    return metatiles, attributes, blocks
+
+
+def fortree(path="data/layouts/FortreeCity/map.bin"):
+    w = 40
+    v = u16(path)
+    return [v[i:i + w] for i in range(0, len(v), w)]
+
+
+def with_house():
+    """FORTREE's grid once the treehouse stands."""
+    now, g = fortree(), fortree()
+    for y in range(HOUSE_H):
+        for x in range(HOUSE_W):
+            g[HOUSE_DST[1] + y][HOUSE_DST[0] + x] = now[HOUSE_SRC[1] + y][HOUSE_SRC[0] + x]
+    for (x, y), b in EXTRA.items():
+        g[y][x] = b
+    return g
+
+
+def draw_script():
+    out = ["@ Generated by tools/hoenn/gen_fortree_treehouse.py. Do not edit.",
+           "@ Hoenn & Seek 2.3 H6: the newlyweds' treehouse, drawn on",
+           "@ FORTREE's long bridge once it's built (called from FORTREE's OnLoad).",
+           "HoennSeek_EventScript_DrawTreehouse::"]
+    now, then = fortree(), with_house()
+    for y, row in enumerate(then):
+        for x, b in enumerate(row):
+            if now[y][x] != b:
+                out.append("\tsetmetatile %d, %d, 0x%03X, %s" % (x, y, b & 0x3FF, "TRUE" if b & 0x0C00 else "FALSE"))
+    return "\n".join(out + ["\treturn", ""])
+
+
+def mock(path):
+    from PIL import Image
+    import render_layout
+    lay = "LAYOUT_FORTREE_CITY"
+    grids = {"now": fortree(), "house": with_house()}
+    ims = []
+    for name, g in grids.items():
+        tmp = "/tmp/_treehouse_%s.bin" % name
+        with open(tmp, "wb") as f:
+            f.write(b"".join(struct.pack("<40H", *r) for r in g))
+        ims.append(render_layout.render_image(lay, None, (), tmp).convert("RGB").crop((16 * 14, 16 * 6, 16 * 40, 16 * 18)))
+    ims.append(render_layout.render_image(LAYOUT_ID).convert("RGB"))
+    w = max(i.width for i in ims)
+    sheet = Image.new("RGB", (w, sum(i.height + 8 for i in ims)), (255, 255, 255))
+    y = 0
+    for i in ims:
+        sheet.paste(i, ((w - i.width) // 2, y))
+        y += i.height + 8
+    sheet.resize((sheet.width * 3, sheet.height * 3), Image.NEAREST).save(path)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mock")
+    args = ap.parse_args()
+    metatiles, attributes, blocks = build_room()
+    write_u16(OUT_TILESET + "/metatiles.bin", metatiles)
+    write_u16(OUT_TILESET + "/metatile_attributes.bin", attributes)
+    write_u16(OUT_LAYOUT + "/map.bin", blocks)
+    write_u16(OUT_LAYOUT + "/border.bin", [FIRST + len(attributes) - 1] * 4)
+    open(P("data/scripts/hoenn_fortree_treehouse.inc"), "w").write(draw_script())
+    print("treehouse: %d metatiles, %dx%d room" % (len(attributes), len(ROOM[0].split()), len(ROOM)))
+    if args.mock:
+        mock(args.mock)
+
+
+if __name__ == "__main__":
+    main()

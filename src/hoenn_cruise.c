@@ -32,6 +32,7 @@
 #include "field_screen_effect.h"
 #include "fieldmap.h"
 #include "hoenn.h"
+#include "hoenn_cruise.h"
 #include "overworld.h"
 #include "rtc.h"
 #include "script.h"
@@ -47,15 +48,8 @@
 
 #if IS_HNS
 
-struct CruiseShot
-{
-    u16 map;
-    s16 anchorX, anchorY;   // where you (hidden) stand: the camera
-    s16 shipX, shipY;       // where the ship starts
-    u8 dir;                 // DIR_WEST or DIR_EAST
-    u8 tiles;               // how far it sails
-    u8 kind;                // HOENN_CRUISE_SHOT_*
-};
+// struct CruiseShot is in hoenn_cruise.h: MR. BRINEY's voyages (2.3 H14,
+// src/hoenn_stories_sea.c) are shots of the same kind, with his boat.
 
 // The ship's sprite is 96 pixels wide (6 tiles) and drawn over the 3 tiles to its
 // object's left and 2 to its right, so a pass starts and ends well off screen.
@@ -99,6 +93,8 @@ static const struct CruiseShot *CurrentShot(void)
     u32 scene = VarGet(VAR_HOENN_CRUISE_SCENE);
     u32 trip = scene >> 4, shot = (scene & 0xF) - 1;
 
+    if (trip >= HOENN_CRUISE_BRINEY_FIRST)
+        return HoennBrineyShot(trip, shot);
     if (scene == 0 || trip >= ARRAY_COUNT(sTrips) || sTrips[trip] == NULL || shot >= sTripShots[trip])
         return NULL;
     return &sTrips[trip][shot];
@@ -117,7 +113,7 @@ static void WarpToCoords(u16 map, s16 x, s16 y)
     gSaveBlock1Ptr->dynamicWarp = saved;
 }
 
-static void WarpToShot(const struct CruiseShot *shot)
+void HoennCruiseWarpToShot(const struct CruiseShot *shot)
 {
     sShotStarted = FALSE;
     Overworld_SetSavedMusic(MUS_SAILING);
@@ -260,7 +256,7 @@ void HoennCruiseBegin(void)
     if (trip >= ARRAY_COUNT(sTrips) || sTrips[trip] == NULL)
         return;
     VarSet(VAR_HOENN_CRUISE_SCENE, (trip << 4) | 1);
-    WarpToShot(&sTrips[trip][0]);
+    HoennCruiseWarpToShot(&sTrips[trip][0]);
 }
 
 // special HoennCruiseBoard (then waitstate): VAR_0x8004 = HOENN_CRUISE_TO_*. Aboard to
@@ -315,18 +311,21 @@ void HoennCruiseNap(void)
 void HoennCruiseShotSetup(void)
 {
     const struct CruiseShot *shot = CurrentShot();
+    u16 ship = OBJ_EVENT_GFX_SS_TIDAL;
     u32 i;
 
     gSpecialVar_0x8007 = shot ? shot->kind : HOENN_CRUISE_SHOT_HARBOR;
-    if (shot == NULL || shot->kind == HOENN_CRUISE_SHOT_HARBOR)
+    if (shot == NULL || shot->kind == HOENN_CRUISE_SHOT_HARBOR || shot->kind == HOENN_CRUISE_SHOT_BRINEY)
         return;
+    if ((VarGet(VAR_HOENN_CRUISE_SCENE) >> 4) >= HOENN_CRUISE_BRINEY_FIRST)
+        ship = OBJ_EVENT_GFX_MR_BRINEYS_BOAT;
     // The docked ship at OLIVINE's pier is where the arriving one stops: out of sight until then.
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         if (gObjectEvents[i].active && gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_SS_TIDAL)
             gObjectEvents[i].invisible = TRUE;
     }
-    i = SpawnSpecialObjectEventParameterized(OBJ_EVENT_GFX_SS_TIDAL, MOVEMENT_TYPE_NONE,
+    i = SpawnSpecialObjectEventParameterized(ship, MOVEMENT_TYPE_NONE,
                                             LOCALID_HOENN_CRUISE_SHIP_SPAWN, shot->shipX + MAP_OFFSET, shot->shipY + MAP_OFFSET, 1);
     if (i < OBJECT_EVENTS_COUNT)
         SetObjectEventDirection(&gObjectEvents[i], shot->dir);
@@ -396,7 +395,7 @@ void HoennCruiseNextShot(void)
         ScriptContext_Enable();
         return;
     }
-    WarpToShot(shot);
+    HoennCruiseWarpToShot(shot);
 }
 
 // special HoennCruiseArrive: the voyage is over. You're back where the camera was,
@@ -407,8 +406,11 @@ void HoennCruiseArrive(void)
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     u32 i;
 
-    StringCopy(gStringVar1, (shot && shot->map == MAP_OLIVINE_CITY_PORT_OUTSIDE_HNS)
-                            ? COMPOUND_STRING("OLIVINE CITY") : COMPOUND_STRING("LILYCOVE CITY"));
+    if (shot && shot->kind == HOENN_CRUISE_SHOT_BRINEY)
+        HoennBrineyBufferStop();
+    else
+        StringCopy(gStringVar1, (shot && shot->map == MAP_OLIVINE_CITY_PORT_OUTSIDE_HNS)
+                                ? COMPOUND_STRING("OLIVINE CITY") : COMPOUND_STRING("LILYCOVE CITY"));
     RemoveObjectEventByLocalIdAndMap(LOCALID_HOENN_CRUISE_SHIP_SPAWN, 0, 0);
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
@@ -416,7 +418,8 @@ void HoennCruiseArrive(void)
             gObjectEvents[i].invisible = FALSE;
     }
     VarSet(VAR_HOENN_CRUISE_SCENE, 0);
-    FlagSet(FLAG_HOENN_CRUISE_TAKEN);
+    if (shot == NULL || shot->kind != HOENN_CRUISE_SHOT_BRINEY)
+        FlagSet(FLAG_HOENN_CRUISE_TAKEN);
     player->invisible = FALSE;
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && player->fieldEffectSpriteId < MAX_SPRITES)
         gSprites[player->fieldEffectSpriteId].invisible = FALSE;

@@ -153,9 +153,9 @@ quest VISITOR_BYRON
 shot route120 Route120 15,54 12 | ABSOL's ridge. On a storm day, look up here after dark.
 - Back at the bridge, use the scope on the KECLEON. Catch it: it's the easiest one you'll find.
 map Route120 FortreeCity > Route121
-pin 15,50 The ridge | On a stormy evening ABSOL stands here. After that it roams this route on storm nights.
+pin 15,50 The ridge | On a stormy evening ABSOL stands here. After that it roams Routes 119, 120 and 121 on storm nights.
 catch KECLEON | On Route 120's bridge, with the Devon Scope
-catch ABSOL | Route 120, stormy evenings and nights
+catch ABSOL | Routes 119 to 121, stormy evenings and nights
 quest ABSOL_RIDGE
 
 == Route 121

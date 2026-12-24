@@ -102,6 +102,8 @@ void HoennUpdateLeaderWeekends(void)
     HoennStarterWatchedFixup(); // Dec 9: your own starter's scene ticks its journal entry
     HoennUpdateTradedMons(); // Dec 16: the Pokémon you traded away, at their new homes (src/hoenn_trade_memory.c)
     HoennUpdateVsSeeker();   // 2.3: the GOLDENROD walk-up, WALLY at PROF. BIRCH's lab (src/hoenn_vs_seeker.c)
+    HoennUpdateStoriesWally(); // 2.3 H18-H23: after the line above, so WALLY is where his story says (src/hoenn_stories_wally.c)
+    HoennUpdateJennyPatrol(); // 2.3 P11d: whether OFFICER JENNY walks tonight (needs LOOKER's flags from HoennUpdateStories)
 }
 
 // TRUE while any leader is at their weekend spot (May's call).
@@ -153,6 +155,9 @@ u16 Hoenn21LaneBDueCall(void)
     // 2.3 P11: OFFICER JENNY calls from the city she's moved to (she took your number from her report).
     if (HoennJennyCallDue())
         return HOENN_CALL_JENNY;
+    // 2.3 P11d: she walks a beat at night now, and would like a battle (src/hoenn_jenny_patrol.c).
+    if (HoennJennyPatrolCallDue())
+        return HOENN_CALL_JENNY_PATROL;
     // 2.3 P17: May, the S.S. TIDAL's weekend cruise to JOHTO (her mom saw LILYCOVE's posters).
     if (FlagGet(FLAG_HOENN_BM_PHONE) && FlagGet(FLAG_VISITED_LILYCOVE_CITY) && !FlagGet(FLAG_HOENN_CALL_CRUISE))
         return HOENN_CALL_CRUISE;

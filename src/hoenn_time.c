@@ -336,6 +336,8 @@ u8 HoennCycleMapWeather(u8 headerWeather)
 {
     s32 i = FindWeatherCycleMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
 
+    if (HoennOrbsStormWeather() != WEATHER_NONE) // 2.3 H69: the split sky over ROUTES 19 and 20, on any day
+        return HoennOrbsStormWeather();
     if (i < 0 || sWeatherCycleMaps[i].emerald || !HoennIsSpecialWeatherDay(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
         return headerWeather;
     return HoennOrbWeather(sWeatherCycleMaps[i].weather); // 2.0 part 36: the ORBS' weather

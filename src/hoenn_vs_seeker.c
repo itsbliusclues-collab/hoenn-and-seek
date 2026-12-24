@@ -227,6 +227,8 @@ u16 HoennVsSeekerDueCall(void)
     if (!FlagGet(FLAG_HOENN_CALL_SEEKER_HOENN) && FlagGet(FLAG_HOENN_SEEKER_GIVEN)
      && FlagGet(FLAG_HOENN_BM_PHONE) && IsHoennMapSec(gMapHeader.regionMapSectionId))
         return HOENN_CALL_SEEKER_HOENN;
+    if (HoennWallyDueCall() != HOENN_CALL_NONE) // 2.3 H20, H23 (src/hoenn_stories_wally.c)
+        return HoennWallyDueCall();
     return HoennGreenDueCall(); // GREEN's call comes after these (src/hoenn_green.c)
 }
 

@@ -1,7 +1,12 @@
 Route20_hns_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route20_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SetTimeEncounters
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Route20_hns_OnFrame @ Hoenn & Seek 2.3 H69: the split sky
 	.byte 0
+
+Route20_hns_OnFrame:
+	map_script_2 VAR_HOENN_ORBS_STATE, HOENN_ORBS_SEAFOAM, HoennSeek_EventScript_OrbsStormRoute20
+	.2byte 0
 
 Route20_EventScript_ShellBell::
 	finditem ITEM_SHELL_BELL

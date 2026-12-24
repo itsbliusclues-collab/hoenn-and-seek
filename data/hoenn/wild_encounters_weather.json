@@ -7988,7 +7988,7 @@
     },
     {
       "map": "MAP_ROUTE121",
-      "base_label": "gHoenn_Route121_hns_Rain",
+      "base_label": "gHoenn_Route121_hns_Storm",
       "land_mons": {
         "encounter_rate": 20,
         "mons": [
@@ -8025,22 +8025,22 @@
           {
             "min_level": 55,
             "max_level": 55,
-            "species": "SPECIES_BANETTE"
+            "species": "SPECIES_PELIPPER"
           },
           {
             "min_level": 55,
             "max_level": 55,
-            "species": "SPECIES_PELIPPER"
+            "species": "SPECIES_BANETTE"
           },
           {
             "min_level": 51,
             "max_level": 51,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_MANECTRIC"
           },
           {
             "min_level": 53,
             "max_level": 53,
-            "species": "SPECIES_MASQUERAIN"
+            "species": "SPECIES_PLUSLE"
           },
           {
             "min_level": 55,
@@ -8050,7 +8050,7 @@
           {
             "min_level": 49,
             "max_level": 49,
-            "species": "SPECIES_MIGHTYENA"
+            "species": "SPECIES_MINUN"
           }
         ]
       },
@@ -8075,12 +8075,12 @@
           {
             "min_level": 53,
             "max_level": 54,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_LANTURN"
           },
           {
             "min_level": 53,
             "max_level": 54,
-            "species": "SPECIES_MASQUERAIN"
+            "species": "SPECIES_PELIPPER"
           }
         ]
       },

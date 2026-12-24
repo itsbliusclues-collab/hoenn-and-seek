@@ -1,0 +1,3 @@
+SunkenShrine_Orb_hoenn_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, HoennSeek_EventScript_ShrineRoomOnResume
+	.byte 0

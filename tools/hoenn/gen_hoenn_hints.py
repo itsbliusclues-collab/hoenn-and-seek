@@ -62,6 +62,8 @@ COND_TYPES = {  # JSON key -> (C enum, needs a second value?)
     # Johto errands part C: party_hatched TYPE name, or true for any type (a party POKéMON
     # hatched from an EGG).
     "party_hatched": "HINT_IF_PARTY_HATCHED",
+    # Dec 23: starter_in_party true (one of your starter's line; {STR_VAR_1} is its nickname).
+    "starter_in_party": "HINT_IF_STARTER_PARTY",
 }
 WEEKDAYS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
 WEATHER_GROUPS = ("rain", "snow", "fog", "sand", "ash", "sun")  # enum HoennHintWeather
@@ -96,6 +98,9 @@ def wrap(text):
 
 def cond_c(cond):
     """One JSON condition -> a C initializer {type, id, value}."""
+    if "bits" in cond:  # {"var": V, "bits": [shift, width], "is": n}: part of a var that packs several counts
+        shift, width = cond["bits"]
+        return "{HINT_IF_VAR_BITS, %s, HINT_VAR_BITS(%d, %d, %d)}" % (cond["var"], shift, width, cond["is"])
     if "var" in cond:
         if "min" in cond:
             return "{HINT_IF_VAR_MIN, %s, %d}" % (cond["var"], cond["min"])
@@ -106,7 +111,7 @@ def cond_c(cond):
         return "{%s, SPECIES_%s, 0}" % (kind, val)
     if key in ("flag", "not_flag", "defeated"):
         return "{%s, %s, 0}" % (kind, val)
-    if key in ("level_cap", "follower_any", "follower_shiny", "party_egg", "party_ribbon"):
+    if key in ("level_cap", "follower_any", "follower_shiny", "party_egg", "party_ribbon", "starter_in_party"):
         return "{%s, 0, 0}" % kind
     if key == "follower_type":
         return "{%s, TYPE_%s, 0}" % (kind, val)

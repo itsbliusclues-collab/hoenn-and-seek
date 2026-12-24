@@ -5,7 +5,7 @@ Brock: "Kanto and Hoenn feel empty and lifeless." These are small story lines in
 - `overview.md`: how a story works in the journal, the three reward pools (MAHOGANY's shop items, TM100–TM123, items for raising Pokémon), every decision with its default, and what Brock provides.
 - `kanto.md`: K1–K34, with Brock's answers at the top (Dec 11, 7:51 PM CT).
 - `hoenn.md`: H1–H68.
-- `hoenn-teams.md`: the AQUA/MAGMA stories H69–H76. Brock picked option C (8:27 PM CT): H69 is the KYOGRE/GROUDON story, the MANAPHY sea temple is a smaller AQUA story after it (H76), no HEATRAN for now.
+- `hoenn-teams.md`: the AQUA/MAGMA stories H69–H76. **H69 is built** (Dec 23, `notes/orbs-story.md`). Brock picked option C (8:27 PM CT): H69 is the KYOGRE/GROUDON story, the MANAPHY sea temple is a smaller AQUA story after it (H76, **built** Dec 24), no HEATRAN for now. RAYQUAZA's story (Aidan, Dec 23) is built on top of it.
 
 ## Standing rules (Brock)
 
@@ -60,6 +60,10 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Hoenn 11 | LILYCOVE and MT. PYRE: H59 the painter's dragons, H60 a partner's portrait, H61 the LOTTERY forgery, H62 the visitor at MT. PYRE | built (branch `claude/project-thread-69m77y`, stacked on 10b). |
 | Hoenn 12 | MOSSDEEP, SHOAL CAVE and SOOTOPOLIS: H63 the ARON in STEVEN's house, H64 the bell for SOOTOPOLIS, H65 the diving dare, H66 the door guard retires | built (branch `claude/project-thread-69m77y`, stacked on 11). |
 | Hoenn 13 | PACIFIDLOG and EVER GRANDE: H67 the CORSOLA reef, H68 the ELITE FOUR's open house (the LEAGUE closes on those SUNDAYS) | built (branch `claude/project-thread-69m77y`, stacked on 12). H24–H68 are all built; **next: the bigger ⭐ stories H1–H23.** |
+| Hoenn, the sea | H10–H17: the bottle notes, the diver's map, the fishing derby, PEEKO, BRINEY's last voyage, the drifting rafts, STERN's submarine, the last passenger | built (Dec 23, `notes/stories-sea.md`) |
+| Hoenn H18–H23 | WALLY goes home, his remedy, VICTORY ROAD alone; the WINGULL, the LUNATONE and the MOSSDEEP launch | built (branch `claude/project-thread-hj3qok`). |
+| Hoenn teams | TEAM AQUA and TEAM MAGMA: H70 rescues, H71 core samples, H72 the apology tour, H73 the beach match, H74 the ex-grunts' jobs, H75 ARCHIE's SHARPEDO | built (branch `claude/project-thread-6rh3qp`) |
+| Hoenn H1–H9 | GABBY & TY, the BERRY growers, the lost history, SCOTT's scouts | built (branch `claude/project-thread-mg0mx7`, Dec 23) |
 
 **Kanto and Hoenn are built by two threads at once (Dec 12).** The split: Hoenn takes only the `HOENN_23_HOENN_*` flag, daily, weekly and var slices; spare flags 0x2980–0x29BF are Kanto's and 0x29C0–0x29FF Hoenn's, spare vars 0x7168–0x716F Kanto's and 0x7170–0x717F Hoenn's; journal heard numbers up to 163 are Kanto's, 164 on Hoenn's (pin them in `journal_flags.json`: the generator would hand out the lowest free one); `LATE_TRAINERS` names A–L are Kanto's, M–Z Hoenn's (no leader, WALLY or TATE slots); event calls 200–214 Kanto, 215–229 Hoenn. Hoenn's code is in `src/hoenn_stories_hoenn.c` and `data/scripts/hoenn_stories_hoenn.inc`. Where both touch a shared file (specials, `hoenn.h`, the notes, the checklist), a merge keeps both sides.
 

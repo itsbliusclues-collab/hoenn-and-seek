@@ -9,7 +9,8 @@
 @                         and joins you (Lv 5 with an egg move)
 @ No gate since part 17r (Bryan): every scene is there from the start of Johto.
 @ Elm calls about the escapee after your first Johto badge, and his aide
-@ gives hints. Each scene has a "family" (the evolved parent and one young one)
+@ gives hints. If your own starter (or what it became) follows you, its family
+@ greets it: hoenn_starter_family.inc (2.3, Dec 23). Each scene has a "family" (the evolved parent and one young one)
 @ and one young one that can stay behind; their hide flags are decided on every
 @ arrival, so the time of day is checked when you walk in.
 @ Totodile (part 17r, back to the plan): the cove family is watch-only; the
@@ -61,9 +62,10 @@ HoennSeek_EventScript_Route46Aroma::
 @ Meadow trigger tiles (row 11 since 2.2.1 grew the map; row 5 before): the first sighting, once.
 HoennSeek_EventScript_MeadowFirstSight::
 	setvar VAR_TEMP_1, 1
-	goto_if_set FLAG_HOENN_CHIKORITA_SCENE, HoennSeek_EventScript_StarterEnd
+	goto_if_set FLAG_HOENN_CHIKORITA_SCENE, HoennSeek_EventScript_MeadowSeenBefore
 	goto_if_set FLAG_HOENN_HIDE_MEADOW_CHIKORITA, HoennSeek_EventScript_StarterEnd
 	lockall
+	call HoennSeek_EventScript_StarterFamilyKeepPartnerOut
 	setflag FLAG_HOENN_CHIKORITA_SCENE
 	call HoennSeek_EventScript_StarterPanDown
 	msgbox HoennSeek_Text_MeadowArrive, MSGBOX_DEFAULT
@@ -100,24 +102,58 @@ HoennSeek_EventScript_MeadowFamilyScene:
 	msgbox HoennSeek_Text_MeadowFamilyWatch, MSGBOX_DEFAULT
 	closemessage
 	call HoennSeek_EventScript_StarterPanBack
+	call HoennSeek_EventScript_MeadowFamilyVars
+	call HoennSeek_EventScript_StarterFamilyMeets
+	call_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_MeadowRearm
 	releaseall
 	end
 
+@ On a later visit, the family still has to meet your partner
+@ (hoenn_starter_family.inc). The tiles stay armed until they have.
+HoennSeek_EventScript_MeadowSeenBefore:
+	goto_if_set FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_StarterEnd
+	goto_if_set FLAG_HOENN_HIDE_MEADOW_FAMILY, HoennSeek_EventScript_StarterEnd
+	call HoennSeek_EventScript_MeadowFamilyVars
+	call HoennSeek_EventScript_StarterFamilyMeetsOnTile
+	call_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_MeadowRearm
+	end
+HoennSeek_EventScript_MeadowRearm:
+	setvar VAR_TEMP_1, 0
+	return
+
 HoennSeek_EventScript_MeadowMeganium::
 	lock
+	call HoennSeek_EventScript_MeadowFamilyVars
+	call HoennSeek_EventScript_StarterFamilyTalk @ the meeting, or a gift that waited
 	faceplayer
 	playmoncry SPECIES_MEGANIUM, CRY_MODE_NORMAL
+	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_MeadowMeganiumKin
 	msgbox HoennSeek_Text_MeadowMeganiumTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_MeadowMeganiumTalk, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_MeadowMeganiumKin:
+	msgbox HoennSeek_Text_MeadowMeganiumTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_MeadowMeganiumKin, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
 
 HoennSeek_EventScript_MeadowChikoritaFamily::
 	lock
+	call HoennSeek_EventScript_MeadowFamilyVars
+	call HoennSeek_EventScript_StarterFamilyTalk @ the meeting, or a gift that waited
 	faceplayer
 	playmoncry SPECIES_CHIKORITA, CRY_MODE_NORMAL
+	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_MeadowChikoritaKin
 	msgbox HoennSeek_Text_MeadowChikoritaTalk, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_MeadowChikoritaKin:
+	msgbox HoennSeek_Text_MeadowChikoritaTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_MeadowChikoritaKin, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
@@ -164,16 +200,21 @@ HoennSeek_EventScript_BurnedTowerOnTransition::
 HoennSeek_EventScript_BurnedTowerFamily:
 	clearflag FLAG_HOENN_HIDE_BT_FAMILY
 	clearflag FLAG_HOENN_HIDE_BT_CYNDAQUIL
-	goto_if_set FLAG_HOENN_CYNDAQUIL_SCENE, HoennSeek_EventScript_StarterReturn
+	goto_if_unset FLAG_HOENN_CYNDAQUIL_SCENE, HoennSeek_EventScript_BurnedTowerArm
+	goto_if_set FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_StarterReturn
+HoennSeek_EventScript_BurnedTowerArm: @ also until your partner has met them
 	setvar VAR_TEMP_4, 1
 	return
 
 @ The first sighting: the family warms itself by the embers while you watch
 @ from behind a pillar. Watch-only (you chose Cyndaquil): they all leave.
-@ Otherwise one Cyndaquil stays behind.
+@ Otherwise one Cyndaquil stays behind. With your own partner of that line
+@ behind you, nobody leaves: they've noticed it (hoenn_starter_family.inc).
 HoennSeek_EventScript_BurnedTowerFirstSight::
+	goto_if_set FLAG_HOENN_CYNDAQUIL_SCENE, HoennSeek_EventScript_BurnedTowerSeenBefore
 	lockall
 	setvar VAR_TEMP_4, 0
+	call HoennSeek_EventScript_StarterFamilyKeepPartnerOut
 	setflag FLAG_HOENN_CYNDAQUIL_SCENE
 	setvar VAR_0x8008, 17
 	setvar VAR_0x8009, 14
@@ -193,6 +234,9 @@ HoennSeek_EventScript_BurnedTowerFirstSight::
 	waitse
 	playmoncry SPECIES_CYNDAQUIL, CRY_MODE_NORMAL
 	waitmoncry
+	specialvar VAR_RESULT, HoennFollowerKin
+	goto_if_eq VAR_STARTER_MON, 1, HoennSeek_EventScript_BurnedTowerMaybeKin
+HoennSeek_EventScript_BurnedTowerTheyLeave:
 	msgbox HoennSeek_Text_BurnedTowerCopy, MSGBOX_DEFAULT
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -206,6 +250,22 @@ HoennSeek_EventScript_BurnedTowerFirstSight::
 	closemessage
 	call HoennSeek_EventScript_StarterPanBack
 	releaseall
+	end
+HoennSeek_EventScript_BurnedTowerMaybeKin:
+	goto_if_eq VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_BurnedTowerTheyLeave
+	msgbox HoennSeek_Text_BurnedTowerCopyStay, MSGBOX_DEFAULT
+	closemessage
+	call HoennSeek_EventScript_StarterPanBack
+	call HoennSeek_EventScript_BurnedTowerFamilyVars
+	call HoennSeek_EventScript_StarterFamilyMeets
+	call_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_BurnedTowerArm
+	releaseall
+	end
+HoennSeek_EventScript_BurnedTowerSeenBefore:
+	call HoennSeek_EventScript_BurnedTowerFamilyVars
+	call HoennSeek_EventScript_StarterFamilyMeetsOnTile
+	goto_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_StarterEnd
+	setvar VAR_TEMP_4, 0
 	end
 HoennSeek_EventScript_BurnedTowerAllLeave:
 	removeobject LOCALID_HOENN_BT_CYNDAQUIL
@@ -222,19 +282,37 @@ HoennSeek_EventScript_BurnedTowerStayedTag:
 
 HoennSeek_EventScript_BurnedTowerTyphlosion::
 	lock
+	call HoennSeek_EventScript_BurnedTowerFamilyVars
+	call HoennSeek_EventScript_StarterFamilyTalk @ the meeting, or a gift that waited
 	faceplayer
 	playmoncry SPECIES_TYPHLOSION, CRY_MODE_NORMAL
+	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_BurnedTowerTyphlosionKin
 	msgbox HoennSeek_Text_BurnedTowerTyphlosionTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_BurnedTowerTyphlosionTalk, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_BurnedTowerTyphlosionKin:
+	msgbox HoennSeek_Text_BurnedTowerTyphlosionTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_BurnedTowerTyphlosionKin, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
 
 HoennSeek_EventScript_BurnedTowerCyndaquilFamily::
 	lock
+	call HoennSeek_EventScript_BurnedTowerFamilyVars
+	call HoennSeek_EventScript_StarterFamilyTalk @ the meeting, or a gift that waited
 	faceplayer
 	playmoncry SPECIES_CYNDAQUIL, CRY_MODE_NORMAL
+	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_BurnedTowerCyndaquilKin
 	msgbox HoennSeek_Text_BurnedTowerCyndaquilTalk, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_BurnedTowerCyndaquilKin:
+	msgbox HoennSeek_Text_BurnedTowerCyndaquilTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_BurnedTowerCyndaquilKin, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
@@ -277,8 +355,8 @@ HoennSeek_EventScript_LakeOnTransition::
 	goto_if_unset FLAG_HOENN_TOTODILE_SCENE, HoennSeek_EventScript_LakeArm
 	clearflag FLAG_HOENN_HIDE_LAKE_FAMILY
 	clearflag FLAG_HOENN_HIDE_LAKE_TOTODILE
-	return
-HoennSeek_EventScript_LakeArm:
+	goto_if_set FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_StarterReturn
+HoennSeek_EventScript_LakeArm: @ also until your partner has met them
 	setvar VAR_TEMP_2, 1
 	return
 
@@ -287,7 +365,9 @@ HoennSeek_EventScript_LakeArm:
 @ water's elevation), so the second young one surfaces at (28,37) and hops
 @ onto the shore at (28,38) (setobjectxyperm lasts until you leave).
 HoennSeek_EventScript_LakeFirstSight::
+	goto_if_set FLAG_HOENN_TOTODILE_SCENE, HoennSeek_EventScript_LakeSeenBefore
 	lockall
+	call HoennSeek_EventScript_StarterFamilyKeepPartnerOut
 	setvar VAR_TEMP_2, 0
 	setflag FLAG_HOENN_TOTODILE_SCENE
 	msgbox HoennSeek_Text_LakeArrive, MSGBOX_DEFAULT
@@ -318,15 +398,34 @@ HoennSeek_EventScript_LakeFirstSight::
 	applymovement LOCALID_HOENN_LAKE_TOTODILE, HoennSeek_Movement_LakeHopAshore
 	waitmovement 0
 	msgbox HoennSeek_Text_LakeWatched, MSGBOX_DEFAULT
+	closemessage
+	call HoennSeek_EventScript_LakeFamilyVars
+	call HoennSeek_EventScript_StarterFamilyMeets
+	call_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_LakeArm
 	releaseall
+	end
+HoennSeek_EventScript_LakeSeenBefore: @ a later visit, before your partner has met them
+	call HoennSeek_EventScript_LakeFamilyVars
+	call HoennSeek_EventScript_StarterFamilyMeetsOnTile
+	goto_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_StarterEnd
+	setvar VAR_TEMP_2, 0
 	end
 
 HoennSeek_EventScript_LakeFeraligatr::
 	lock
+	call HoennSeek_EventScript_LakeFamilyVars
+	call HoennSeek_EventScript_StarterFamilyTalk @ the meeting, or a gift that waited
 	faceplayer
 	playmoncry SPECIES_FERALIGATR, CRY_MODE_NORMAL
+	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_LakeFeraligatrKin
 	msgbox HoennSeek_Text_LakeFeraligatrTalkSound, MSGBOX_DEFAULT
 	msgbox HoennSeek_Text_LakeFeraligatrTalk, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_LakeFeraligatrKin:
+	msgbox HoennSeek_Text_LakeFeraligatrTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_LakeFeraligatrKin, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
@@ -334,9 +433,18 @@ HoennSeek_EventScript_LakeFeraligatr::
 HoennSeek_EventScript_LakeTotodileFamily::
 HoennSeek_EventScript_LakeTotodile::
 	lock
+	call HoennSeek_EventScript_LakeFamilyVars
+	call HoennSeek_EventScript_StarterFamilyTalk @ the meeting, or a gift that waited
 	faceplayer
 	playmoncry SPECIES_TOTODILE, CRY_MODE_NORMAL
+	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_LakeTotodileKin
 	msgbox HoennSeek_Text_LakeTotodileTalk, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+HoennSeek_EventScript_LakeTotodileKin:
+	msgbox HoennSeek_Text_LakeTotodileTalkSound, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_LakeTotodileKin, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
@@ -689,6 +797,11 @@ HoennSeek_Text_BurnedTowerCopy::
 	.string "When the embers die down, the\n"
 	.string "TYPHLOSION heads out into\l"
 	.string "the night…$"
+
+@ The same first box, for when they stay.
+HoennSeek_Text_BurnedTowerCopyStay::
+	.string "Two CYNDAQUIL copy it, puffing\n"
+	.string "little flames from their backs.$"
 
 HoennSeek_Text_BurnedTowerWatched::
 	.string "…and the two CYNDAQUIL trot\n"

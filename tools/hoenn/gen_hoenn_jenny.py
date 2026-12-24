@@ -29,9 +29,12 @@ Dec 14 (polish playthrough): a talk or trainer lead walks off the same way once 
 scene is done (a wild lead still fades), and the lead may name its own "leave" (the
 way its text says it goes: the ZIGZAGOON toward OLDALE). With no straight way off
 screen both take the shortest winding one.
+P11d (Dec 24): a city's "beat" is the round she walks at night (src/hoenn_jenny_patrol.c).
+check_beat() walks it tile by tile: open ground at her own height, no warp or the tile
+in front of a door, no trigger, no other object or the ground one wanders over.
 Deterministic; regen_all.sh runs it. Re-run after editing the JSON, then rebuild.
 """
-import glob, json, os, re, sys
+import glob, json, os, re, struct, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_hoenn_hints import wrap, conds_c  # same wrapping and conditions as the hint lines
@@ -103,6 +106,83 @@ def obj(local_id, gfx, x, y, facing, script, flag, elevation):
             "movement_type": FACING[facing], "movement_range_x": 0, "movement_range_y": 0,
             "trainer_type": "TRAINER_TYPE_NONE", "trainer_sight_or_berry_tree_id": "0",
             "script": script, "flag": flag}
+
+
+DELTA = {"DOWN": (0, 1), "UP": (0, -1), "LEFT": (-1, 0), "RIGHT": (1, 0)}
+
+
+def beat_tiles(key, beat):
+    """Every step of a beat in order, from its first tile round to it again: [(x, y), ...]."""
+    out = [tuple(beat[0])]
+    for x, y in [tuple(b) for b in beat[1:]] + [tuple(beat[0])]:
+        px, py = out[-1]
+        if (px == x) == (py == y):
+            sys.exit(f"{key}: beat: ({px},{py}) to ({x},{y}) isn't a straight line")
+        dx, dy = (x > px) - (x < px), (y > py) - (y < py)
+        while out[-1] != (x, y):
+            out.append((out[-1][0] + dx, out[-1][1] + dy))
+    return out
+
+
+def object_ground(o):
+    """The tiles an object may stand on: its own, or its whole range if it walks about."""
+    kind = o.get("movement_type", "")
+    x, y = o["x"], o["y"]
+    rx = ry = 0
+    if kind.startswith(("MOVEMENT_TYPE_WANDER", "MOVEMENT_TYPE_WALK")) and "IN_PLACE" not in kind:
+        # The engine makes a range of 0 into 1 for these.
+        rx, ry = max(1, o["movement_range_x"]), max(1, o["movement_range_y"])
+        if kind.endswith("LEFT_AND_RIGHT"):
+            ry = 0
+        elif kind.endswith("UP_AND_DOWN"):
+            rx = 0
+    return {(x + dx, y + dy) for dx in range(-rx, rx + 1) for dy in range(-ry, ry + 1)}
+
+
+def check_beat(c, regions):
+    """Stop on a beat she couldn't walk, or that would put her in somebody's way."""
+    key, city = c["key"], c["city"]
+    d = json.load(open(P("data/maps", city["map"], "map.json")))
+    hide = next(r["hide"] for r in regions if r["key"] == c["region"])
+    layouts = json.load(open(P("data/layouts/layouts.json")))["layouts"]
+    lay = next(l for l in layouts if l.get("id") == d["layout"])
+    raw = open(P(lay["blockdata_filepath"]), "rb").read()
+    block = lambda x, y: struct.unpack_from("<H", raw, 2 * (y * lay["width"] + x))[0]
+    objs = d.get("object_events") or []
+    hers = [o for o in objs if o.get("flag") == hide]
+    me = next((o for o in hers if o.get("local_id") == city.get("local_id", "%s_%s" % (LOCAL_PREFIX, key))), None)
+    home = (city["x"], city["y"]) if "x" in city else (me["x"], me["y"])
+    tiles = beat_tiles(key, city["beat"])
+    if tiles[0] != home:
+        sys.exit(f"{key}: the beat starts at {tiles[0]}, but she stands on {home}")
+    if len(hers) > 1:  # her GROWLITHE is a step behind her, so she can't turn round into it
+        steps = [(b[0] - a[0], b[1] - a[1]) for a, b in zip(tiles, tiles[1:])]
+        for a, b in zip(steps, steps[1:] + steps[:1]):
+            if a == (-b[0], -b[1]):
+                sys.exit(f"{key}: the beat turns straight back on itself, into her GROWLITHE")
+    taken = {}
+    for w in d.get("warp_events") or []:
+        taken[(w["x"], w["y"])] = "a warp"
+        taken.setdefault((w["x"], w["y"] + 1), "the tile in front of a door")
+    for t in d.get("coord_events") or []:
+        taken[(t["x"], t["y"])] = "a trigger"
+    for o in objs:
+        # LOOKER stands beside her once a region is done; she stays put while he's there.
+        if o.get("flag") == hide or "HIDE_LOOKER" in str(o.get("flag")) or str(o.get("flag")) in city.get("beat_ignore", []):
+            continue
+        for t in object_ground(o):
+            taken.setdefault(t, "%s at (%d,%d)" % (o["graphics_id"], o["x"], o["y"]))
+    # One height all the way: a 0 joins two others, and is often a stair taken sideways
+    # (CERULEAN's), which carries her a row up or down and off the beat.
+    height = block(*home) >> 12
+    for x, y in tiles:
+        b = block(x, y)
+        if (b >> 10) & 3:
+            sys.exit(f"{key}: the beat walks into a wall at ({x},{y})")
+        if b >> 12 != height:
+            sys.exit(f"{key}: the beat steps from height {height} to {b >> 12} at ({x},{y})")
+        if (x, y) in taken:
+            sys.exit(f"{key}: the beat crosses {taken[(x, y)]} at ({x},{y})")
 
 
 def lead_script(c, region, key):
@@ -246,11 +326,16 @@ def main():
             if lead_leave not in (None, "north", "south", "east", "west"):
                 sys.exit(f"{key}: the lead's leave must be north, south, east or west")
             lead_leave = "DIR_" + lead_leave.upper() if lead_leave else "DIR_NONE"
-            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %s, %s, %d, %s, {%s}},  // %s %d: %s"
+            check_beat(c, regions)
+            tables += ["static const u8 sJennyBeat_%s[][2] = {%s};"
+                       % (key, ", ".join("{%d, %d}" % tuple(b) for b in city["beat"])), ""]
+            beat = "sJennyBeat_%s, %d, %s, %s" % (key, len(city["beat"]), "TRUE" if city.get("beat_quiet") else "FALSE",
+                                                  conds_c(city.get("beat_if", [])))
+            rows.append("    {%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %s, %s, %d, %s, %s, {%s}},  // %s %d: %s"
                         % (map_id(city["map"]), lead_map, KINDS[lead["kind"]], reward[1], reward[0], leave, lead_leave,
                            conds_c(c.get("appears", [])), conds_c(c["gate"]), conds_c(lead.get("done", [])),
                            conds_c(lead.get("appears", [])),
-                           "sJennyVariants_%s" % key if vrows else "NULL", len(vrows), near,
+                           "sJennyVariants_%s" % key if vrows else "NULL", len(vrows), near, beat,
                            slots, r["key"], n + 1, key))
             script = city.get("script", "HoennSeek_EventScript_Jenny_%s" % r["key"])
             if "local_id" in city:

@@ -15,7 +15,8 @@
 #define PARTNER_BRENDAN_KANTO 10 // Hoenn & Seek 2.3 K30: BRENDAN at SAFFRON's DOJO (src/hoenn_stories.c scales him)
 #define PARTNER_MAY_KANTO 11     // MAY at the CERULEAN CAPE
 #define PARTNER_GREEN 12         // GREEN on ROUTE 25's cape (plan part 6)
-#define PARTNER_COUNT 13
+#define PARTNER_JULES 13         // H9: the stranger in EVER GRANDE (SCOTT's fifth test)
+#define PARTNER_COUNT 14
 //Tests need PARTNER_COUNT to be at least 3 so we add a dummy partner
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

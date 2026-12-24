@@ -1,5 +1,6 @@
 FortreeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, HoennSeek_EventScript_FortreeOnLoad @ Hoenn & Seek 2.3 H6: the newlyweds' treehouse
 	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_OnResume
 	.byte 0
 

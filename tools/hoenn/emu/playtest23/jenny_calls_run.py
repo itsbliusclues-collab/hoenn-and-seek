@@ -21,7 +21,7 @@ E = Emu("pt.gba", "pt.elf")
 C = resolve("VAR_HOENN_JENNY_JOHTO", "VAR_HOENN_JENNY_KANTO", "VAR_HOENN_JENNY_HOENN", "VAR_HOENN_JENNY_CALLS",
             "VAR_NEWBARKTOWN_LABSTATE", "VAR_AZALEA_TOWN_STATE", "VAR_GOLDENROD_CITY_STATE",
             "VAR_KANTO_ROCKET_STORY_STATE", "FLAG_RETURNED_MACHINE_PART", "FLAG_HOENN_SQUIRTLE_DONE",
-            "FLAG_HAS_MATCH_CALL", "FLAG_SYS_GAME_CLEAR")
+            "FLAG_HAS_MATCH_CALL", "FLAG_SYS_GAME_CLEAR", "FLAG_HIDE_AZALEA_TOWN_ROCKETS")
 CALL_FLAGS = sorted({m for f in glob.glob(os.path.join(pt.ROOT, "include/constants/*.h"))
                      for m in re.findall(r"#define (FLAG_HOENN_\w*CALL\w*)", open(f).read())})
 CF = resolve(*CALL_FLAGS)
@@ -133,13 +133,14 @@ s = E.set_hour(s, f"{OUT}/_3.ss", 12)
 base = E.poke(s, f"{OUT}/start.ss", flags_on=[C["FLAG_HAS_MATCH_CALL"], C["FLAG_SYS_GAME_CLEAR"]] + CALL_ON,
               vars_={C["VAR_NEWBARKTOWN_LABSTATE"]: 5, C["VAR_AZALEA_TOWN_STATE"]: 0,
                      C["VAR_GOLDENROD_CITY_STATE"]: 0, C["VAR_KANTO_ROCKET_STORY_STATE"]: 0},
-              flags_off=[C["FLAG_RETURNED_MACHINE_PART"]])
+              flags_off=[C["FLAG_RETURNED_MACHINE_PART"], C["FLAG_HIDE_AZALEA_TOWN_ROCKETS"]])
 AZ, GR, KR = C["VAR_AZALEA_TOWN_STATE"], C["VAR_GOLDENROD_CITY_STATE"], C["VAR_KANTO_ROCKET_STORY_STATE"]
 
 # JOHTO 1 -> AZALEA: the WELL not cleared yet (the old lines), then already cleared.
 scenario(base, "SENTRET", "j1_plain", {}, "CherrygroveCity_hns", "Route33_hns",
          "Something's going on at the SLOWPOKE WELL", "The rest are in the SLOWPOKE WELL")
-scenario(base, "SENTRET", "j1_well", {"vars": {AZ: 3}}, "CherrygroveCity_hns", "AzaleaTown_hns",
+# Beating PROTON sets both; her lines go by the flag, like the grunt at the GYM (P11d).
+scenario(base, "SENTRET", "j1_well", {"vars": {AZ: 3}, "on": [C["FLAG_HIDE_AZALEA_TOWN_ROCKETS"]]}, "CherrygroveCity_hns", "AzaleaTown_hns",
          "a TRAINER already chased them out", "who cleared ROCKET out of the WELL", near=(40, 18),
          wait_words="KURT can't stop talking about it")
 # JOHTO 3 -> GOLDENROD: the RADIO TOWER untouched, held (6-9) and freed (10+).

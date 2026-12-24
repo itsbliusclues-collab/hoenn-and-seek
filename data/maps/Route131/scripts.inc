@@ -1,5 +1,6 @@
 Route131_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route131_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, HoennSeek_EventScript_SeaMapOnLoad @ Hoenn & Seek 2.3 H15
 	.byte 0
 
 Route131_OnTransition:

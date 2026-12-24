@@ -25,7 +25,7 @@ Part 8a checked every HnS door that leads nowhere (`tools/hoenn/find_fake_doors.
 | 15 | 11 ✅ | Melemele Island | 11,21 | island house | **Island family home.** Alola-style lines and pets. |
 | 16 | 11 ✅ | Melemele Island | 20,25 | island house | **Surf shop.** Surfing tips and Wailmer talk. |
 
-Every building gets 1–4 NPCs, at least one of them a hint NPC (`"hints"` in `data/hoenn/buildings.json`). Each uses one of HnS's 13×10 house layouts. Gifts, trades and marts need flags or scripts beyond plain text, so they come with their part.
+Every building gets 1–4 NPCs, at least one of them a hint NPC (`"hints"` in `data/hoenn/buildings.json`). Each uses one of HnS's 13×10 house layouts, except #2 to #8, which got rooms of their own on Dec 23 (`2.3-p3-interiors.md`; Olivine's also got a 2F each). Gifts, trades and marts need flags or scripts beyond plain text, so they come with their part.
 
 ## Not buildings (left as they are)
 

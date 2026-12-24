@@ -523,15 +523,13 @@ HoennSeek_EventScript_JennyGreenFile::
 	goto_if_unset FLAG_HOENN_GREEN_DITTO_SEEN, HoennSeek_EventScript_GreenTieNone
 	goto_if_set FLAG_HOENN_GREEN_HOME, HoennSeek_EventScript_JennyGreenClosed
 	msgbox HoennSeek_Text_JennyGreenFile, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 
 HoennSeek_EventScript_JennyGreenClosed:
 	random 2
 	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_GreenTieNone
 	msgbox HoennSeek_Text_JennyGreenClosed, MSGBOX_DEFAULT
-	release
-	end
+	goto HoennSeek_EventScript_JennyPatrol @ 2.3 P11d
 
 @ BRENDAN once she's home.
 HoennSeek_EventScript_CallGreenHome::

@@ -7049,3 +7049,1236 @@ Ability: Thick Fat
 - Body Slam
 - Shadow Claw
 - Sucker Punch
+
+=== TRAINER_CINDY_3 ===
+Name: JONAH
+Class: Tuber M
+Pic: Tuber M
+Gender: Male
+Music: Girl
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Corphish @ Oran Berry
+Level: 44
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crabhammer
+- Night Slash
+- Protect
+- Aqua Jet
+
+Wailmer @ Sitrus Berry
+Level: 45
+Nature: Quiet
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Pulse
+- Rollout
+- Body Slam
+- Astonish
+
+Pelipper @ Mystic Water
+Level: 47
+Nature: Modest
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Air Slash
+- Protect
+- Roost
+
+/* 2.3 stories H18 and H20 (Dec 23): WALLY. The road team is the lead of his VICTORY ROAD
+   one, with the GARDEVOIR he finally trusts to close; the last team is his rematch team,
+   three levels up. */
+=== TRAINER_ERNEST_2 ===
+Name: WALLY
+Class: Rival
+Pic: Wally
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Altaria @ Lum Berry
+Ability: Natural Cure
+Level: 78
+Nature: Adamant
+EVs: 4 HP / 252 Atk / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Roost
+
+Roserade @ Life Orb
+Ability: Natural Cure
+Level: 78
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Sleep Powder
+
+Magnezone @ Choice Specs
+Ability: Magnet Pull
+Level: 79
+Nature: Modest
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+Gardevoir @ Expert Belt
+Ability: Trace
+Level: 80
+Nature: Modest
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Psychic
+- Mystical Fire
+- Calm Mind
+
+=== TRAINER_ERNEST_3 ===
+Name: WALLY
+Class: Rival
+Pic: Wally
+Gender: Male
+Music: Male
+Items: Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Altaria @ Lum Berry
+Ability: Natural Cure
+Level: 86
+Nature: Adamant
+EVs: 4 HP / 252 Atk / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Roost
+
+Delcatty @ Leftovers
+Ability: Wonder Skin
+Level: 86
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double-Edge
+- Sucker Punch
+- Wild Charge
+- Fake Out
+
+Roserade @ Life Orb
+Ability: Natural Cure
+Level: 87
+Nature: Timid
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Sleep Powder
+
+Magnezone @ Choice Specs
+Ability: Magnet Pull
+Level: 87
+Nature: Modest
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Tri Attack
+
+Gallade @ Choice Band
+Ability: Sharpness
+Level: 88
+Nature: Jolly
+EVs: 4 HP / 252 Atk / 252 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sacred Sword
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+
+Gardevoir @ Expert Belt
+Ability: Trace
+Level: 89
+Nature: Modest
+EVs: 4 HP / 252 SpA / 252 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Moonblast
+- Psychic
+- Mystical Fire
+- Calm Mind
+
+/* H70-H75, AQUA and MAGMA's stories (src/hoenn_stories_teams.c; story ladder) */
+/* H71: the MAGMA digger on ROUTE 113, sure that you're a spy */
+=== TRAINER_JACKI_2 ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Smart Trainer
+
+Torkoal @ Heat Rock
+Level: 47
+Ability: White Smoke
+- Lava Plume
+- Rapid Spin
+- Yawn
+- Protect
+
+Sandslash
+Level: 47
+Ability: Sand Veil
+- Earthquake
+- Slash
+- Rock Slide
+- Swords Dance
+
+Camerupt @ Sitrus Berry
+Level: 49
+Ability: Solid Rock
+- Lava Plume
+- Earth Power
+- Rock Slide
+- Will-O-Wisp
+
+/* H73: the beach match, both teams' champions in one double */
+=== TRAINER_JACKI_3 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena @ Sitrus Berry
+Level: 49
+Ability: Intimidate
+- Crunch
+- Thunder Fang
+- Play Rough
+- Protect
+
+Crawdaunt @ Mystic Water
+Level: 49
+Ability: Hyper Cutter
+- Crabhammer
+- Night Slash
+- Aerial Ace
+- Protect
+
+Sharpedo @ Focus Sash
+Level: 51
+Ability: Speed Boost
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+=== TRAINER_JACKI_4 ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Smart Trainer
+
+Weezing @ Black Sludge
+Level: 49
+Ability: Levitate
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+- Protect
+
+Claydol @ Leftovers
+Level: 49
+Ability: Levitate
+- Earth Power
+- Psychic
+- Ice Beam
+- Protect
+
+Houndoom @ Charcoal
+Level: 51
+Ability: Flash Fire
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+/* 2.3 H9, SCOTT's scouts (src/hoenn_stories_h1_h9.c). The aces follow your progress, gaps kept; HALDEN stays at Lv 50. */
+
+=== TRAINER_ANDRES_4 ===
+Name: ROSCO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Breloom @ Black Belt
+Level: 46
+Ability: Effect Spore
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Mach Punch
+- Seed Bomb
+- Headbutt
+- Leech Seed
+
+Manectric @ Magnet
+Level: 50
+Ability: Static
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Bite
+- Quick Attack
+- Thunder Wave
+
+=== TRAINER_BENJAMIN_4 ===
+Name: HALDEN
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Hariyama @ Black Belt
+Level: 50
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fake Out
+- Brick Break
+- Rock Slide
+- Bulk Up
+
+Claydol @ Soft Sand
+Level: 50
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Earthquake
+- Ice Beam
+- Cosmic Power
+
+Milotic @ Leftovers
+Level: 50
+Ability: Marvel Scale
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Recover
+- Dragon Pulse
+
+Salamence @ Dragon Fang
+Level: 50
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Claw
+- Fly
+- Earthquake
+- Crunch
+
+=== TRAINER_BERNIE_4 ===
+Name: ODETTA
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Delcatty @ Silk Scarf
+Level: 47
+Ability: Cute Charm
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Body Slam
+- Sing
+- Shadow Ball
+- Iron Tail
+
+Tropius @ Sitrus Berry
+Level: 48
+Ability: Chlorophyll
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Leaf Blade
+- Fly
+- Synthesis
+- Leech Seed
+
+Swampert @ Mystic Water
+Level: 49
+Ability: Torrent
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Earthquake
+- Ice Punch
+- Protect
+
+Altaria @ Dragon Fang
+Level: 50
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Pulse
+- Fly
+- Dragon Dance
+- Perish Song
+
+=== TRAINER_ANNA_AND_MEG_2 ===
+Name: CASPIAN
+Class: Psychic
+Pic: Psychic M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Lunatone @ Sitrus Berry
+Level: 48
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Rock Slide
+- Hypnosis
+- Calm Mind
+
+Solrock @ Charcoal
+Level: 48
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flamethrower
+- Rock Slide
+- Zen Headbutt
+- Sunny Day
+
+Starmie @ Mystic Water
+Level: 49
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Thunderbolt
+- Recover
+- Confuse Ray
+
+Gardevoir @ Twisted Spoon
+Level: 50
+Ability: Trace
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Moonblast
+- Will-O-Wisp
+- Calm Mind
+
+=== TRAINER_ANNA_AND_MEG_3 ===
+Name: TULLY
+Class: Triathlete
+Pic: Running Triathlete M
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Smart Trainer
+
+Ninjask @ Bright Powder
+Level: 48
+Ability: Speed Boost
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- X-Scissor
+- Aerial Ace
+- Protect
+- Swords Dance
+
+Swellow @ Silk Scarf
+Level: 49
+Ability: Guts
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Facade
+- Aerial Ace
+- Quick Attack
+- Steel Wing
+
+Manectric @ Magnet
+Level: 50
+Ability: Lightning Rod
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Flamethrower
+- Protect
+- Quick Attack
+
+=== TRAINER_ANNA_AND_MEG_4 ===
+Name: FREYA
+Class: Battle Girl
+Pic: Battle Girl
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Hitmontop @ Black Belt
+Level: 48
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fake Out
+- Close Combat
+- Rock Slide
+- Mach Punch
+
+Medicham @ Twisted Spoon
+Level: 49
+Ability: Pure Power
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Protect
+
+Aggron @ Metal Coat
+Level: 50
+Ability: Sturdy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Iron Head
+- Rock Slide
+- Protect
+- Iron Tail
+
+/* GABBY & TY (H1): Emerald's six teams, grown up. The aces follow your progress, gaps kept. */
+
+=== TRAINER_GABBY_AND_TY_1 ===
+AI: Basic Trainer
+
+Magneton
+Level: 48
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Thunder Wave
+- Metal Sound
+- Swift
+
+Loudred
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Stomp
+- Bite
+- Uproar
+- Howl
+
+=== TRAINER_GABBY_AND_TY_2 ===
+AI: Basic Trainer
+
+Magneton
+Level: 49
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Thunder Wave
+- Mirror Shot
+- Protect
+
+Exploud
+Level: 50
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Stomp
+- Bite
+- Uproar
+- Howl
+
+=== TRAINER_GABBY_AND_TY_3 ===
+AI: Basic Trainer
+
+Magneton
+Level: 49
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud
+Level: 50
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Stomp
+- Crunch
+- Hyper Voice
+- Roar
+
+=== TRAINER_GABBY_AND_TY_4 ===
+AI: Basic Trainer
+
+Magnezone
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Stomp
+- Crunch
+- Hyper Voice
+- Screech
+
+=== TRAINER_GABBY_AND_TY_5 ===
+AI: Basic Trainer
+
+Magnezone
+Level: 50
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud
+Level: 50
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Shadow Ball
+- Fire Fang
+- Hyper Voice
+- Protect
+
+=== TRAINER_GABBY_AND_TY_6 ===
+AI: Basic Trainer
+
+Magnezone @ Sitrus Berry
+Level: 50
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud @ Chople Berry
+Level: 50
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Ball
+- Flamethrower
+- Hyper Voice
+- Protect
+
+/* 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c) */
+=== TRAINER_MARIELA ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Houndoom
+Level: 64
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flamethrower
+- Crunch
+- Will-O-Wisp
+- Sludge Bomb
+
+Crobat
+Level: 64
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Poison
+- Fly
+- Confuse Ray
+- U-turn
+
+Camerupt
+Level: 65
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Earthquake
+- Rock Slide
+- Yawn
+
+=== TRAINER_GEORGIA ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt F
+Gender: Female
+Music: Magma
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena
+Level: 64
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Play Rough
+- Fire Fang
+- Swagger
+
+Torkoal
+Level: 64
+Ability: White Smoke
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Body Slam
+- Protect
+- Curse
+
+Claydol
+Level: 65
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earth Power
+- Psychic
+- Ancient Power
+- Cosmic Power
+
+=== TRAINER_JAMES_2 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt M
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena
+Level: 64
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Ice Fang
+- Play Rough
+- Swagger
+
+Crobat
+Level: 64
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Cross Poison
+- Fly
+- Confuse Ray
+- U-turn
+
+Sharpedo
+Level: 65
+Ability: Rough Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crunch
+- Waterfall
+- Ice Fang
+- Aqua Jet
+
+=== TRAINER_JAMES_3 ===
+Name: GRUNT
+Class: Team Aqua
+Pic: Aqua Grunt F
+Gender: Female
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Muk
+Level: 64
+Ability: Sticky Hold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Shadow Sneak
+- Minimize
+- Brick Break
+
+Lanturn
+Level: 64
+Ability: Volt Absorb
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
+
+Walrein
+Level: 65
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Body Slam
+- Yawn
+
+=== TRAINER_MARTHA ===
+Name: BLAZE
+Class: Team Magma
+Pic: Blaze
+Gender: Male
+Music: Magma
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Houndoom @ Charcoal
+Level: 68
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flamethrower
+- Dark Pulse
+- Nasty Plot
+- Sludge Bomb
+
+Weezing @ Black Sludge
+Level: 67
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Sludge Bomb
+- Fire Blast
+- Will-O-Wisp
+- Thunderbolt
+
+Magcargo @ Leftovers
+Level: 67
+Ability: Flame Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Earth Power
+- Recover
+- Ancient Power
+
+Claydol @ Light Clay
+Level: 67
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Earth Power
+- Psychic
+- Reflect
+- Light Screen
+
+Camerupt @ Sitrus Berry
+Level: 70
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Eruption
+- Earth Power
+- Flash Cannon
+- Yawn
+
+=== TRAINER_MARIA_2 ===
+Name: RIPTIDE
+Class: Team Aqua
+Pic: Riptide
+Gender: Male
+Music: Aqua
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer
+
+Sharpedo @ Mystic Water
+Level: 68
+Ability: Speed Boost
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Muk @ Black Sludge
+Level: 67
+Ability: Sticky Hold
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Gunk Shot
+- Brick Break
+- Shadow Sneak
+- Minimize
+
+Whiscash @ Sitrus Berry
+Level: 67
+Ability: Oblivious
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Earthquake
+- Dragon Dance
+- Rest
+
+Tentacruel @ Leftovers
+Level: 67
+Ability: Clear Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Scald
+- Sludge Bomb
+- Ice Beam
+- Toxic Spikes
+
+Wailord @ Chesto Berry
+Level: 70
+Ability: Water Veil
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Spout
+- Ice Beam
+- Amnesia
+- Rest
+
+=== TRAINER_MARIA_3 ===
+Name: BLAZE
+Class: Team Magma
+Pic: Blaze
+Gender: Male
+Music: Magma
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Torkoal @ Heat Rock
+Level: 71
+Ability: White Smoke
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Lava Plume
+- Body Slam
+- Protect
+- Yawn
+
+Houndoom @ Life Orb
+Level: 71
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Camerupt @ Sitrus Berry
+Level: 72
+Ability: Solid Rock
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Heat Wave
+- Earth Power
+- Rock Slide
+- Protect
+
+=== TRAINER_MARIA_4 ===
+Name: RIPTIDE
+Class: Team Aqua
+Pic: Riptide
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer
+
+Pelipper @ Damp Rock
+Level: 71
+Ability: Keen Eye
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Air Slash
+- Tailwind
+- Protect
+
+Sharpedo @ Focus Sash
+Level: 71
+Ability: Speed Boost
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Waterfall
+- Crunch
+- Ice Fang
+- Protect
+
+Wailord @ Sitrus Berry
+Level: 72
+Ability: Water Veil
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Spout
+- Ice Beam
+- Icy Wind
+- Protect
+/* 2.3 P11d: OFFICER JENNY on her night patrol (src/hoenn_jenny_patrol.c). Police dogs
+   first, ARCANINE last. Levels are floors: src/hoenn_scaling.c raises the whole team
+   to SILVER's ladder, so the low JOHTO teams start at the first gym's level. */
+=== TRAINER_VALERIE_2 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Snubbull
+Level: 8
+Ability: Intimidate
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Tackle
+- Bite
+- Charm
+- Tail Whip
+
+Houndour
+Level: 9
+Ability: Flash Fire
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Bite
+- Howl
+- Leer
+
+Growlithe @ Oran Berry
+Level: 10
+Ability: Intimidate
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Ember
+- Bite
+- Howl
+- Flame Wheel
+
+=== TRAINER_VALERIE_3 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena
+Level: 22
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Bite
+- Howl
+- Swagger
+- Thunder Fang
+
+Granbull
+Level: 23
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Play Rough
+- Bite
+- Headbutt
+- Roar
+
+Houndoom
+Level: 23
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flamethrower
+- Bite
+- Smog
+- Roar
+
+Arcanine @ Sitrus Berry
+Level: 24
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flame Wheel
+- Bite
+- Extreme Speed
+- Bulldoze
+
+=== TRAINER_VALERIE_4 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Mightyena @ Silk Scarf
+Level: 52
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Play Rough
+- Sucker Punch
+- Fire Fang
+
+Granbull @ Leftovers
+Level: 53
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Earthquake
+- Thunder Wave
+- Crunch
+
+Manectric @ Magnet
+Level: 53
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Thunder Wave
+
+Luxray @ Expert Belt
+Level: 54
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Superpower
+
+Houndoom @ Black Glasses
+Level: 54
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Will-O-Wisp
+
+Arcanine @ Sitrus Berry
+Level: 56
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Morning Sun
+
+=== TRAINER_SAWYER_2 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Granbull @ Leftovers
+Level: 47
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Earthquake
+- Thunder Wave
+- Roar
+
+Umbreon
+Level: 47
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Foul Play
+- Confuse Ray
+- Moonlight
+- Toxic
+
+Electivire @ Expert Belt
+Level: 48
+Ability: Motor Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder Punch
+- Ice Punch
+- Cross Chop
+- Fire Punch
+
+Machamp @ Black Belt
+Level: 48
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Chop
+- Knock Off
+- Stone Edge
+- Bullet Punch
+
+Houndoom @ Life Orb
+Level: 49
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Arcanine @ Sitrus Berry
+Level: 50
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Close Combat
+- Morning Sun
+
+=== TRAINER_SAWYER_3 ===
+Name: JENNY
+Class: Officer Hns
+Pic: Officer Jenny
+Gender: Female
+Music: Female
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer
+
+Linoone @ Silk Scarf
+Level: 47
+Ability: Pickup
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Shadow Claw
+- Seed Bomb
+- Thunder Wave
+
+Mightyena @ Black Glasses
+Level: 47
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crunch
+- Play Rough
+- Sucker Punch
+- Fire Fang
+
+Manectric @ Magnet
+Level: 48
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flamethrower
+- Volt Switch
+- Thunder Wave
+
+Granbull @ Leftovers
+Level: 48
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Earthquake
+- Heal Bell
+- Crunch
+
+Lucario @ Expert Belt
+Level: 49
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Extreme Speed
+
+Arcanine @ Sitrus Berry
+Level: 50
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Extreme Speed
+- Wild Charge
+- Crunch

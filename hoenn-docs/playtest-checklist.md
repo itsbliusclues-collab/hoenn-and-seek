@@ -299,10 +299,11 @@ Hint NPCs (one per Pokémon Center in most towns, list in `data/hoenn/npc_hints.
 
 ## 2.0 part 22a — Absol, the storm wanderer
 - [ ] Find the ridge from the hints on a real storm evening (the forecast on a TV the day before should say so).
-- [ ] Catch it: trap it first (Mean Look, Block, Shadow Tag, Arena Trap). Catching wasn't tested; the caught flag should keep the ridge empty for good, and the roamer slot should free up.
+- [ ] Catch it: trap it first (Mean Look, Block, Shadow Tag, Arena Trap). A MASTER BALL catch is emulator-tested (Dec 23): the ridge stays empty.
 - [ ] Wear it down over two storm nights: its HP and status should carry over between battles (only a one-hit knock-out was tested).
-- [ ] The roamer peek on arrival in Route 120 (HnS's animation, random).
-- [ ] The Pokédex area page for Absol shows Route 120 while it roams.
+- [ ] The roamer peek on arrival in Routes 119, 120 or 121 (HnS's animation, random).
+- [ ] Chase it over the three routes on one storm night: is half the time per map edge a fun chase, or too slippery?
+- [ ] The Pokédex area page follows it from route to route (emulator-tested on all three).
 - [ ] A Hall of Fame rerun (Johto) while Absol is knocked out: Raikou and Entei come back and Absol still returns at the ridge.
 - [ ] May's call rings once; Fortree's old man, the Lilycove Pokémon Center boy's rumor, the field notes.
 
@@ -1821,3 +1822,58 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## OLIVINE's harbor rooms and the dance teacher (Dec 23; `2.3-p3-interiors.md`)
+- [ ] Walk through all six OLIVINE buildings, upstairs too, and the dance teacher's house: does each look like a place someone works or lives in? Anything you bump into that looks walkable, or the other way round?
+- [ ] New people upstairs: the radio operator and a fisherman (harbor office), the stock boy (tackle shop), the foreman (shipwright), the keeper's daughter. Do their lines fit?
+- [ ] MORTY's lesson (his weekend chain's third stop) and FANTINA's evenings in the new dance room.
+## Starter families, and MEW with MEWTWO (Dec 23)
+- [ ] Visit your starter's family with your starter walking behind you: does the parent walking up to it look natural at normal speed? The big ones overlap you a little when they stand below you.
+- [ ] Evolve your starter all the way and come back: does the "all grown up" version feel earned?
+- [ ] Walk MEWTWO through ROUTE 1, ROUTE 22 and ROUTE 101 at dawn: is it clear that MEWTWO found MEW, not you?
+## Hoenn's sea stories, H10–H17 (Dec 23; `notes/stories-sea.md`)
+- [ ] H14: does the storm feel like one, with sound? The thunder, the shake and PEEKO's cry haven't been heard.
+- [ ] H13: is PEEKO easy to follow down both beaches with a follower behind you and TRAINERS about?
+- [ ] H12: does the derby take a fair number of catches? About one in three is big enough.
+- [ ] H15: SURF all the way round each raft. Does anything look odd at its edges, or with a big Pokémon?
+- [ ] H17: is the scene on the ABANDONED SHIP too sad, or just right?
+## WALLY and the MOSSDEEP launch (H18–H23, Dec 23; `notes/stories-hoenn.md`)
+- [ ] Walk the whole of RUSTURF TUNNEL with WALLY: does he rest often enough to feel like him, without getting in the way? Running tires him twice as fast.
+- [ ] A wild battle in the tunnel, or saving and loading there: he's still behind you.
+- [ ] WALLY outside PETALBURG (Lv 78–80) and at VICTORY ROAD's end (Lv 86–89): hard enough? The emulator tests win automatically.
+- [ ] VICTORY ROAD: do you walk past WALLY under the first ladder without looking for him?
+- [ ] Launch SUNDAY: the smoke, the shaking and the sounds together.
+## CELEBI's forest of the past (Dec 23; `notes/events-legendaries.md`)
+- [ ] The white flash into the past, with the text on white, and the SINJOU RUINS music once you land: does it feel like leaving your own time?
+- [ ] Follow the light at walking, running and SPEED UP pace. Is it easy to keep in sight, and is losing it fair?
+- [ ] Take a wrong turn on purpose. Is it clear that the forest turned you around?
+- [ ] Do you notice that the carpenter looks like KURT before KURT tells you?
+## AQUA and MAGMA's small stories, H70–H75 (Dec 23; `notes/stories-hoenn.md`)
+- [ ] The rescue desk: can you find each caller from the desk's directions alone, without the journal?
+- [ ] ROUTE 124: is ARCHIE's SHARPEDO easy to follow on your POKéMON, or does it scatter too often?
+- [ ] ROUTE 113's digger and ROUTE 109's double: hard enough at your level?
+- [ ] The apology tour: does the pair leaving behind a fade after each stop feel right?
+## Hoenn stories H1–H9 (Dec 23; `notes/stories-hoenn.md`)
+- [ ] GABBY & TY by the road: are their new teams a fair fight for where you are? (They used to have the wrong teams.)
+- [ ] One scoop a week, five before the interview: too slow?
+- [ ] Water the BERRY MASTER's patches with the real WAILMER PAIL on three days (the emulator set the wet soil directly).
+- [ ] SCOTT's five tests with your own team: is ROSCO's "one against two" too hard?
+- [ ] After the interview, does somebody in HOENN bring up what you said on TV?
+## The stolen ORBS (H69, Dec 23; `notes/orbs-story.md`)
+- [ ] MAGMA's dig: is the steam fair on foot, on the BIKE and running, or does it catch you too often?
+- [ ] The sunken shrine's currents: do they feel like a small puzzle, and is the way back out clear?
+- [ ] SEAFOAM's double (sun against rain) at your own level: hard enough for the end of a story?
+- [ ] With your own titan already caught, does the last scene still land?
+- [ ] RAYQUAZA: is it clear that both titans have to be in your party for SKY PILLAR's carving, without looking it up?
+- [ ] The green light in the EMBEDDED TOWER and the music stopping before it: right mood on a real screen, with sound?
+- [ ] The MANAPHY temple's streams: fun to ride, or slow on the way back?
+- [ ] Leave MANAPHY with DITTO at the day care: the EGG is PHIONE's.
+- [ ] DIVE back down from the temple's pool, and use an ESCAPE ROPE in the crown's room.
+## #409–#418 together (Dec 24)
+- [ ] SCOTT's scouts now battle with full AI and never run: are they still a fair fight?
+- [ ] Water a BERRY patch anywhere in JOHTO, KANTO and HOENN with the WAILMER PAIL, by talking and by SELECT: is the question in the way when you only wanted to look?
+- [ ] BRENDAN's and MAY's calls: with this many stories, do they come too often?
+## OFFICER JENNY's night patrol (Dec 24; `notes/officer-jenny.md`)
+- [ ] Follow her round a city or two after dark at normal speed: does the walk look natural, with GROWLITHE a step behind and her looks round at the corners?
+- [ ] Battle her in JOHTO early, in KANTO and in HOENN: a good warm-up, not a wall? (The emulator checked the teams and levels, not how hard they feel.)
+- [ ] Do the three sisters sound different when they ask, lose and win?

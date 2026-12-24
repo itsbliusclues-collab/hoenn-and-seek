@@ -298,6 +298,12 @@ gStdScripts_End::
 	.include "data/maps/LilycoveCity_ContestLobby_hns/scripts.inc"
 	.include "data/maps/LilycoveCity_ContestLobby_hoenn/scripts.inc" @ Hoenn & Seek
 	.include "data/maps/LilycoveCity_ContestHall_hoenn/scripts.inc" @ Hoenn & Seek
+	.include "data/maps/OlivineCity_KeepersHouse_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_Shipwright_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_TackleShop_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_CaptainsHouse_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_SailorsHouse_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
+	.include "data/maps/OlivineCity_HarborOffice_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/CinnabarIsland_Mart_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/CinnabarIsland_House_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
 	.include "data/maps/SaffronCity_ReporterHouse_hoenn/scripts.inc" @ Hoenn & Seek 2.0 (generated building)
@@ -359,7 +365,18 @@ gStdScripts_End::
 	.include "data/maps/FuchsiaCity_House1_2F_hoenn/scripts.inc" @ Hoenn & Seek 2.3 K7
 	.include "data/maps/Route111_Oasis_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H44
 	.include "data/maps/SootopolisCity_AirPocket_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H65
+	.include "data/maps/FortreeCity_Treehouse_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H6
+	.include "data/maps/MagmaHideout_Dig_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/Underwater_SunkenShrine_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Hall_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Currents_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/SunkenShrine_Orb_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H69
+	.include "data/maps/Underwater_SeaTemple_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
+	.include "data/maps/SeaTemple_Hall_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
+	.include "data/maps/SeaTemple_Streams_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
+	.include "data/maps/SeaTemple_Cradle_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H76
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
+	.include "data/maps/IlexForest_Past_hoenn/scripts.inc" @ Hoenn & Seek (Dec 23): the forest of the past
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
 	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
 	.include "data/maps/Pangea_Dunes_hoenn/scripts.inc" @ Hoenn & Seek 2.2-15
@@ -1175,6 +1192,8 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_trade_memory.inc" @ Hoenn & Seek (Dec 16): traded-away Pokémon at their new homes
 	.include "data/scripts/hoenn_trades_23.inc" @ Hoenn & Seek (Dec 20): plan part 5, four in-game trades
 	.include "data/scripts/hoenn_pangea_lane_a.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane A
+	.include "data/scripts/hoenn_starter_family.inc" @ Hoenn & Seek 2.3 (Dec 23): your starter meets its family
+	.include "data/scripts/hoenn_mew_sense.inc" @ Hoenn & Seek 2.3 (Dec 23): MEWTWO senses MEW
 	.include "data/scripts/hoenn_catch_limits.inc" @ Hoenn & Seek (Dec 23): SAMSON OAK on runs that limit catching
 	.include "data/scripts/hoenn_pangea_claude.inc" @ Hoenn & Seek 2.2-30: CLAUDE, the finale and the credits (lane A)
 	.include "data/scripts/hoenn_pangea_lane_b.inc" @ Hoenn & Seek 2.2 (Pangea), builder lane B
@@ -1190,6 +1209,14 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_jenny.inc" @ Hoenn & Seek 2.3 P11: OFFICER JENNY's city cases
 	.include "data/scripts/hoenn_stories_kanto.inc" @ Hoenn & Seek 2.3: the Kanto stories
 	.include "data/scripts/hoenn_stories_hoenn.inc" @ Hoenn & Seek 2.3: the Hoenn stories
+	.include "data/scripts/hoenn_stories_sea.inc" @ Hoenn & Seek 2.3: the Hoenn stories of the sea, H10-H17
+	.include "data/scripts/hoenn_stories_wally.inc" @ Hoenn & Seek 2.3 H18-H23: WALLY, the MOSSDEEP launch
+	.include "data/scripts/hoenn_stories_teams.inc" @ Hoenn & Seek 2.3: AQUA and MAGMA's stories, H70-H75
+	.include "data/scripts/hoenn_stories_h1_h9.inc" @ Hoenn & Seek 2.3: Hoenn stories H1-H9
+	.include "data/scripts/hoenn_fortree_treehouse.inc" @ Hoenn & Seek 2.3 H6: FORTREE with the newlyweds' treehouse (generated)
+	.include "data/scripts/hoenn_stories_orbs.inc" @ 2.3 H69: the stolen ORBS
+	.include "data/scripts/hoenn_stories_sky.inc" @ 2.3: RAYQUAZA's story, after H69
+	.include "data/scripts/hoenn_stories_temple.inc" @ 2.3 H76: the MANAPHY temple
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them
@@ -1206,6 +1233,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_sinnoh_extras.inc"
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hoenn_quiet_people.inc" @ HS2 (Dec 23): people who had nothing to say
+	.include "data/scripts/hoenn_past_forest.inc" @ HS2 (Dec 23): CELEBI and the forest of the past
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
@@ -1215,6 +1243,7 @@ gStdScripts_End::
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
 .if IS_HNS
+	clearflag FLAG_HOENN_PAST_INSIDE @ Hoenn & Seek: whiting out takes you home from the forest of the past
 	clearflag FLAG_NO_WILD_CATCHING
 	clearflag FLAG_NO_WILD_RUNNING
 	clearflag FLAG_SMART_WILD_AI

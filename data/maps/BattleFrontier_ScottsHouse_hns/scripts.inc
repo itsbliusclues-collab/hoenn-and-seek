@@ -4,6 +4,7 @@ BattleFrontier_ScottsHouse_hns_MapScripts::
 BattleFrontier_ScottsHouse_EventScript_Scott_hns::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_ScottScouts @ Hoenn & Seek 2.3 H9
 	goto_if_set FLAG_TEMP_4, BattleFrontier_ScottsHouse_EventScript_GivenBerry_hns
 	goto_if_set FLAG_TEMP_3, BattleFrontier_ScottsHouse_EventScript_GivenShield_hns
 	goto_if_set FLAG_TEMP_2, BattleFrontier_ScottsHouse_EventScript_GivenBattlePoints_hns
@@ -66,6 +67,7 @@ BattleFrontier_ScottsHouse_EventScript_GivenBerry_hns::
 	end
 
 BattleFrontier_ScottsHouse_EventScript_RandomComment_hns::
+	call HoennSeek_EventScript_ScottComment @ Hoenn & Seek 2.3 H9
 	random 3
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_ScottsHouse_EventScript_FrontierBrainComment_hns
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_ScottsHouse_EventScript_ArtisanCaveComment_hns

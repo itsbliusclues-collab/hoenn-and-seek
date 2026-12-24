@@ -585,5 +585,298 @@
     "hint"
    ]
   ]
+ },
+ "OlivineCity_HarborOffice_hoenn": {
+  "exit": [
+   5,
+   10
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    3,
+    4,
+    "clerk"
+   ],
+   [
+    7,
+    7,
+    "sailor"
+   ],
+   [
+    3,
+    8,
+    "gentleman"
+   ]
+  ]
+ },
+ "OlivineCity_HarborOffice_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   8,
+   3
+  ],
+  "marks": [
+   [
+    2,
+    4,
+    "radio op"
+   ],
+   [
+    7,
+    7,
+    "hint"
+   ]
+  ]
+ },
+ "OlivineCity_SailorsHouse_hoenn": {
+  "exit": [
+   4,
+   10
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    2,
+    4,
+    "mom"
+   ],
+   [
+    7,
+    5,
+    "kid"
+   ]
+  ]
+ },
+ "OlivineCity_SailorsHouse_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   6,
+   3
+  ],
+  "marks": [
+   [
+    3,
+    6,
+    "kid"
+   ],
+   [
+    7,
+    7,
+    "Wingull"
+   ]
+  ]
+ },
+ "OlivineCity_CaptainsHouse_hoenn": {
+  "exit": [
+   4,
+   10
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    4,
+    5,
+    "captain"
+   ],
+   [
+    8,
+    7,
+    "wife"
+   ]
+  ]
+ },
+ "OlivineCity_CaptainsHouse_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   6,
+   3
+  ],
+  "marks": [
+   [
+    5,
+    4,
+    "ship's gauges"
+   ]
+  ]
+ },
+ "OlivineCity_TackleShop_hoenn": {
+  "exit": [
+   5,
+   10
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    3,
+    4,
+    "clerk"
+   ],
+   [
+    4,
+    9,
+    "fisherman"
+   ],
+   [
+    8,
+    5,
+    "Magikarp"
+   ]
+  ]
+ },
+ "OlivineCity_TackleShop_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   8,
+   3
+  ],
+  "marks": [
+   [
+    4,
+    6,
+    "stock boy"
+   ]
+  ]
+ },
+ "OlivineCity_Shipwright_hoenn": {
+  "exit": [
+   5,
+   10
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    3,
+    8,
+    "shipwright"
+   ],
+   [
+    7,
+    8,
+    "worker"
+   ],
+   [
+    6,
+    6,
+    "engineer"
+   ]
+  ]
+ },
+ "OlivineCity_Shipwright_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   8,
+   3
+  ],
+  "marks": [
+   [
+    4,
+    6,
+    "foreman"
+   ]
+  ]
+ },
+ "OlivineCity_KeepersHouse_hoenn": {
+  "exit": [
+   4,
+   10
+  ],
+  "up": [
+   6,
+   3
+  ],
+  "down": null,
+  "marks": [
+   [
+    5,
+    5,
+    "keeper"
+   ],
+   [
+    2,
+    4,
+    "wife: daily item"
+   ],
+   [
+    8,
+    6,
+    "Mareep"
+   ]
+  ]
+ },
+ "OlivineCity_KeepersHouse_2F_hoenn": {
+  "exit": null,
+  "up": null,
+  "down": [
+   6,
+   3
+  ],
+  "marks": [
+   [
+    3,
+    6,
+    "daughter"
+   ]
+  ]
+ },
+ "EcruteakCity_DanceTeacher_hoenn": {
+  "exit": [
+   5,
+   8
+  ],
+  "up": null,
+  "down": null,
+  "marks": [
+   [
+    2,
+    4,
+    "student"
+   ],
+   [
+    4,
+    4,
+    "student"
+   ],
+   [
+    3,
+    6,
+    "teacher"
+   ],
+   [
+    7,
+    7,
+    "Eevee"
+   ],
+   [
+    8,
+    5,
+    "Umbreon"
+   ]
+  ]
  }
 }
