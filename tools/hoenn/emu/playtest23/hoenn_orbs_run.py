@@ -12,12 +12,14 @@ lose     knocked out at SEAFOAM: they're still there; one Pokémon: sent away; f
 save     saved in the middle, and read back by a fresh emulator; a full BAG at the stand
 calls    MAY's call once the ORBS are gone, BRENDAN's when they're safe
 gate     the titans' weather needs the story's end, whatever is in the BAG
+doors    every new map on foot (or swimming) from its entrance to its end, and the currents back
 legacy   had the ORBS already: copies, no items; caught: the other lines and the REPLICA ORB
 Screenshots go in ./orbs/. Sections can run side by side, each in its own copy of
 ~/emu (harness, pt.gba, pt.elf, pt/birch1.ss): they share state files otherwise."""
-import os, re, sys
+import json, os, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
+import pt
 from pt import Emu, ROOT, map_of, resolve
 from hoenn_items import item_ids
 
@@ -325,7 +327,8 @@ def calls():
     done = [v for k, v in ev.items() if v and not k.endswith(("ORBS_STOLEN", "ORBS_SAFE"))]
     for state, word, flag, tag in ((1, "MT. PYRE", "FLAG_HOENN_CALL_ORBS_STOLEN", "stolen"),
                                    (6, "SEAFOAM", "FLAG_HOENN_CALL_ORBS_SAFE", "safe")):
-        s = base(state, on=[C["FLAG_HOENN_BM_PHONE"], C["FLAG_HAS_MATCH_CALL"], *done])
+        s = poke(base(state, on=[C["FLAG_HOENN_BM_PHONE"], *done]), tag + "p",
+                 flags_on=[C["FLAG_HAS_MATCH_CALL"]])  # base() keeps the phone off
         g = at(s, "LittlerootTown", 10, 10, tag + "g")
         out, t = f"{OUT}/{tag}.ss", []
         for _ in range(5):
@@ -352,7 +355,96 @@ def gate():
     check("the BLUE ORB's downpour only after the story", seen["hunt"] != seen["done"])
 
 
-ALL = dict(pyre=pyre, red=red, vents=vents, blue=blue, between=between, sea=sea, after=after, lose=lose, save=save, calls=calls, gate=gate, legacy=legacy)
+def currents_path(start, goal):
+    """The sunken shrine's currents: the shortest swim, sliding along every current."""
+    m = "SunkenShrine_Currents_hoenn"
+    lay = next(x for x in json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"]
+               if x.get("name") == m + "_Layout")
+    w = lay["width"]
+    blocks = struct.unpack(f"<{w * lay['height']}H", open(os.path.join(ROOT, lay["blockdata_filepath"]), "rb").read())
+    attrs = b"".join(open(os.path.join(ROOT, "data/tilesets", t, "metatile_attributes.bin"), "rb").read().ljust(n, b"\0")
+                     for t, n in (("primary/general", 1024), ("secondary/pacifidlog", 0)))
+    flow = {0x50: (1, 0), 0x51: (-1, 0), 0x52: (0, -1), 0x53: (0, 1)}  # MB_EASTWARD_CURRENT…
+    walls = pt.grid(m)
+
+    def free(x, y): return walls[y][x] == "." or walls[y][x] == "~" or (x, y) == goal
+
+    def slide(x, y):
+        for _ in range(99):
+            d = flow.get(attrs[2 * (blocks[y * w + x] & 0x3FF)])
+            if not d or not free(x + d[0], y + d[1]):
+                break
+            x, y = x + d[0], y + d[1]
+        return x, y
+
+    prev, q = {start: None}, [start]
+    for c in q:
+        for k, (dx, dy) in dict(U=(0, -1), D=(0, 1), L=(-1, 0), R=(1, 0)).items():
+            if free(c[0] + dx, c[1] + dy):
+                n = slide(c[0] + dx, c[1] + dy)
+                if n not in prev:
+                    prev[n] = (c, k)
+                    q.append(n)
+    path, c = [], goal
+    while prev.get(c):
+        c, k = prev[c]
+        path.append((k, c))
+    return path[::-1]
+
+
+def drive(g, path, out):
+    """Press each step until it lands where the plan says it does, currents and all."""
+    keys = dict(U="UP", D="DOWN", L="LEFT", R="RIGHT")
+    E.steps(g, out, [])
+    for i, (k, frm) in enumerate(path):
+        want = path[i + 1][1] if i + 1 < len(path) else None
+        for _ in range(4):  # a press can be spent on turning, or on getting on and off the Pokémon
+            E.run([f"loadstate {out}", f"press {keys[k]} 6", "wait 200", f"savestate {out}"])
+            if E.where(out)[1:3] != frm:
+                break
+            # at the water's edge: talk to it, YES, and the Pokémon swims out one tile
+            E.run([f"loadstate {out}", "press A 4", "wait 100", "press A 4", "wait 100", "press A 4", "wait 300",
+                   f"savestate {out}"])
+            finish(out)
+            if E.where(out)[1:3] != frm:
+                break
+        if want and E.where(out)[1:3] != want:
+            print("     off course at step", i, E.where(out), "wanted", want)
+            return out
+    return out
+
+
+def doors():
+    m = "SunkenShrine_Currents_hoenn"
+    s = base(1, on=[fl("TOLD_CREW"), fl("RIPTIDE_GONE"), fl("BLAZE_GONE")])
+    for tag, start, goal, to in (("in", (5, 19), (18, 2), "SunkenShrine_Orb_hoenn"),
+                                 ("out", (18, 4), (5, 20), "SunkenShrine_Hall_hoenn")):
+        p = currents_path(start, goal)
+        print(f"     currents {tag}: {len(p)} presses,", "".join(k for k, _ in p))
+        check(f"currents {tag}: there's a way", len(p) > 0)
+        out = drive(at(s, m, *start, "cg" + tag), p, f"{OUT}/c{tag}.ss")
+        if E.where(out)[1:3] == goal:  # the way out is a mat: step off it, south
+            E.run([f"loadstate {out}", "press DOWN 16", "wait 120", f"savestate {out}"])
+        E.run([f"loadstate {out}", "wait 120", f"savestate {out}", f"shot {OUT}/c{tag}.png"])
+        check(f"currents {tag}: through the door", E.where(out)[0] == to)
+    # The dig: around the guards, timing the vents, up to the drill.
+    m, out = "MagmaHideout_Dig_hoenn", f"{OUT}/dw.ss"
+    E.steps(at(s, m, 18, 42, "dg"), out, [])
+    pushed = 0
+    for _ in range(140):
+        x, y = E.where(out)[1:3]
+        if (x, y) == (16, 8):
+            break
+        k = pt.bfs_path(m, (x, y), (16, 8))[0]
+        E.run([f"loadstate {out}", f"press {dict(U='UP', D='DOWN', L='LEFT', R='RIGHT')[k]} 6", "wait 20", f"savestate {out}"])
+        if not idle(out):
+            pushed += 1
+            finish(out)
+    print("     the dig: pushed back", pushed, "times")
+    check("the dig, from the door to the drill", E.where(out)[1:3] == (16, 8))
+
+
+ALL = dict(pyre=pyre, red=red, vents=vents, blue=blue, between=between, sea=sea, after=after, lose=lose, save=save, calls=calls, gate=gate, doors=doors, legacy=legacy)
 if __name__ == "__main__":
     want = sys.argv[1:] or ["all"]
     for k, f in ALL.items():
