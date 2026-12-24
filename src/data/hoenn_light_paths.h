@@ -9,6 +9,9 @@ extern const u8 HoennSeek_EventScript_KoffingCaveEnd[];
 extern const u8 HoennSeek_EventScript_KoffingMountainEnd[];
 extern const u8 HoennSeek_EventScript_LanturnLightsEnd[];
 extern const u8 HoennSeek_EventScript_LightsScatter[];
+extern const u8 HoennSeek_EventScript_PastLightEnd[];
+extern const u8 HoennSeek_EventScript_PastLightHalfway[];
+extern const u8 HoennSeek_EventScript_PastLightLost[];
 
 // NIGHT_DIVE: 73 steps, 13 stops
 static const u8 sLightRoute_NIGHT_DIVE[] = {
@@ -139,11 +142,54 @@ static const struct HoennLightStop sLightStops_NUMEL_CARAVAN[] = {
     {44, 33, 102},
 };
 
+// PAST_FOREST: 119 steps, 21 stops
+static const u8 sLightRoute_PAST_FOREST[] = {
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+    DIR_NORTH, DIR_EAST, DIR_NORTH, DIR_NORTH, DIR_EAST, DIR_NORTH, DIR_NORTH, DIR_EAST,
+    DIR_EAST, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH,
+    DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST,
+    DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST,
+    DIR_WEST, DIR_WEST, DIR_WEST, DIR_WEST, DIR_NORTH, DIR_WEST, DIR_WEST, DIR_WEST,
+    DIR_WEST, DIR_WEST, DIR_WEST, DIR_NORTH, DIR_NORTH, DIR_WEST, DIR_WEST, DIR_WEST,
+    DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_EAST,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_NORTH,
+    DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_EAST, DIR_NORTH, DIR_NORTH,
+    DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_WEST, DIR_NORTH, DIR_NORTH, DIR_NORTH,
+    DIR_NORTH, DIR_WEST, DIR_WEST, DIR_WEST, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH,
+    DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH, DIR_NORTH,
+};
+static const struct HoennLightStop sLightStops_PAST_FOREST[] = {
+    {0, 16, 55},
+    {6, 22, 55},
+    {12, 28, 55},
+    {18, 33, 54},
+    {24, 35, 50},
+    {30, 36, 45},
+    {36, 36, 39},
+    {42, 30, 39},
+    {48, 24, 39},
+    {54, 19, 38},
+    {60, 14, 37},
+    {66, 11, 34},
+    {72, 12, 29},
+    {78, 18, 29},
+    {84, 24, 29},
+    {90, 29, 28},
+    {96, 33, 26},
+    {102, 32, 21},
+    {108, 29, 18},
+    {114, 29, 12},
+    {119, 29, 7},
+};
+
 static const struct HoennLightPath sHoennLightPaths[] = {
-    {MAP_UNDERWATER_ROUTE124, LOCALID_HOENN_DIVE_LIGHT, sLightRoute_NIGHT_DIVE, sLightStops_NIGHT_DIVE, ARRAY_COUNT(sLightStops_NIGHT_DIVE), 2, 11, VAR_TEMP_2, HoennSeek_EventScript_DiveLightsEnd, HoennSeek_EventScript_LightsScatter},
-    {MAP_ROUTE41_HNS, LOCALID_HOENN_LANTURN_LIGHT, sLightRoute_LANTURN_LIGHTS, sLightStops_LANTURN_LIGHTS, ARRAY_COUNT(sLightStops_LANTURN_LIGHTS), 2, 11, VAR_TEMP_2, HoennSeek_EventScript_LanturnLightsEnd, HoennSeek_EventScript_LightsScatter},
-    {MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH_HNS, LOCALID_HOENN_KOFFING_BEACH, sLightRoute_KOFFING_BEACH, sLightStops_KOFFING_BEACH, ARRAY_COUNT(sLightStops_KOFFING_BEACH), 2, 11, VAR_TEMP_7, HoennSeek_EventScript_KoffingBeachEnd, HoennSeek_EventScript_LightsScatter},
-    {MAP_FUCHSIA_CITY_SAFARI_ZONE_MOUNTAIN_HNS, LOCALID_HOENN_KOFFING_MOUNTAIN, sLightRoute_KOFFING_MOUNTAIN, sLightStops_KOFFING_MOUNTAIN, ARRAY_COUNT(sLightStops_KOFFING_MOUNTAIN), 2, 11, VAR_TEMP_8, HoennSeek_EventScript_KoffingMountainEnd, HoennSeek_EventScript_LightsScatter},
-    {MAP_FUCHSIA_CITY_SAFARI_ZONE_CAVE_HNS, LOCALID_HOENN_KOFFING_CAVE, sLightRoute_KOFFING_CAVE, sLightStops_KOFFING_CAVE, ARRAY_COUNT(sLightStops_KOFFING_CAVE), 2, 11, VAR_TEMP_9, HoennSeek_EventScript_KoffingCaveEnd, HoennSeek_EventScript_LightsScatter},
-    {MAP_ROUTE111, LOCALID_HOENN_CARAVAN_NUMEL, sLightRoute_NUMEL_CARAVAN, sLightStops_NUMEL_CARAVAN, ARRAY_COUNT(sLightStops_NUMEL_CARAVAN), 2, 11, VAR_TEMP_7, HoennSeek_EventScript_CaravanEnd, HoennSeek_EventScript_CaravanScatter},
+    {MAP_UNDERWATER_ROUTE124, LOCALID_HOENN_DIVE_LIGHT, sLightRoute_NIGHT_DIVE, sLightStops_NIGHT_DIVE, ARRAY_COUNT(sLightStops_NIGHT_DIVE), 2, 11, VAR_TEMP_2, HoennSeek_EventScript_DiveLightsEnd, HoennSeek_EventScript_LightsScatter, NULL, 0, 0},
+    {MAP_ROUTE41_HNS, LOCALID_HOENN_LANTURN_LIGHT, sLightRoute_LANTURN_LIGHTS, sLightStops_LANTURN_LIGHTS, ARRAY_COUNT(sLightStops_LANTURN_LIGHTS), 2, 11, VAR_TEMP_2, HoennSeek_EventScript_LanturnLightsEnd, HoennSeek_EventScript_LightsScatter, NULL, 0, 0},
+    {MAP_FUCHSIA_CITY_SAFARI_ZONE_BEACH_HNS, LOCALID_HOENN_KOFFING_BEACH, sLightRoute_KOFFING_BEACH, sLightStops_KOFFING_BEACH, ARRAY_COUNT(sLightStops_KOFFING_BEACH), 2, 11, VAR_TEMP_7, HoennSeek_EventScript_KoffingBeachEnd, HoennSeek_EventScript_LightsScatter, NULL, 0, 0},
+    {MAP_FUCHSIA_CITY_SAFARI_ZONE_MOUNTAIN_HNS, LOCALID_HOENN_KOFFING_MOUNTAIN, sLightRoute_KOFFING_MOUNTAIN, sLightStops_KOFFING_MOUNTAIN, ARRAY_COUNT(sLightStops_KOFFING_MOUNTAIN), 2, 11, VAR_TEMP_8, HoennSeek_EventScript_KoffingMountainEnd, HoennSeek_EventScript_LightsScatter, NULL, 0, 0},
+    {MAP_FUCHSIA_CITY_SAFARI_ZONE_CAVE_HNS, LOCALID_HOENN_KOFFING_CAVE, sLightRoute_KOFFING_CAVE, sLightStops_KOFFING_CAVE, ARRAY_COUNT(sLightStops_KOFFING_CAVE), 2, 11, VAR_TEMP_9, HoennSeek_EventScript_KoffingCaveEnd, HoennSeek_EventScript_LightsScatter, NULL, 0, 0},
+    {MAP_ROUTE111, LOCALID_HOENN_CARAVAN_NUMEL, sLightRoute_NUMEL_CARAVAN, sLightStops_NUMEL_CARAVAN, ARRAY_COUNT(sLightStops_NUMEL_CARAVAN), 2, 11, VAR_TEMP_7, HoennSeek_EventScript_CaravanEnd, HoennSeek_EventScript_CaravanScatter, NULL, 0, 0},
+    {MAP_ILEX_FOREST_PAST_HOENN, LOCALID_HOENN_PAST_LIGHT, sLightRoute_PAST_FOREST, sLightStops_PAST_FOREST, ARRAY_COUNT(sLightStops_PAST_FOREST), 2, 17, VAR_HOENN_PAST_LIGHT, HoennSeek_EventScript_PastLightEnd, HoennSeek_EventScript_PastLightLost, HoennSeek_EventScript_PastLightHalfway, FLAG_HOENN_PAST_HALFWAY, 6},
 };

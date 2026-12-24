@@ -657,7 +657,10 @@
 #define OBJ_EVENT_GFX_HOLLIS                    603
 #define OBJ_EVENT_GFX_PERCY                     604
 #define OBJ_EVENT_GFX_ANAMARIA                  605
-#define NUM_OBJ_EVENT_GFX                        606
+// Hoenn & Seek: the forest of the past (CELEBI)
+#define OBJ_EVENT_GFX_PAST_CARPENTER            606 // KURT's grandfather: KURT's sprite in red work clothes
+#define OBJ_EVENT_GFX_PAST_LIGHT                607 // the green light he can't catch
+#define NUM_OBJ_EVENT_GFX                        608
 
 
 // These are dynamic object gfx ids.
@@ -913,6 +916,7 @@
 #define OBJ_EVENT_PAL_TAG_HOLLIS                  0x11D0
 #define OBJ_EVENT_PAL_TAG_PERCY                   0x11D1
 #define OBJ_EVENT_PAL_TAG_ANAMARIA                0x11D2
+#define OBJ_EVENT_PAL_TAG_PAST_LIGHT              0x11D3
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

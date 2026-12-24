@@ -283,6 +283,7 @@ void HoennForestSoilPlant(void);
 void HoennForestSoilTake(void);
 u16 HoennForestOfferings(void);
 bool32 HoennLightsOnStep(void); // follow-the-lights (src/hoenn_lights.c, 2.0 part 25a)
+void HoennLightsRestore(void);
 void HoennTuneWildMon(void);
 void HoennTuneWildMonSlot(void);
 void HoennSetupScaledWildDouble(void);
@@ -316,7 +317,8 @@ void HoennUpdateErrands(void);
 void HoennUpdateGreen(void); // src/hoenn_green.c
 u16 HoennGreenDueCall(void);  // src/hoenn_green.c: BRENDAN's call once she's home
 void HoennUpdateVisitors(void); // src/hoenn_visitors.c (the Sinnoh visitors)
-u16 HoennSinnohDueCall(void); // src/hoenn_visitors.c: ETHAN or LYRA about the SINNOH visitors (end of the call chain)
+u16 HoennSinnohDueCall(void); // src/hoenn_visitors.c: ETHAN or LYRA about the SINNOH visitors
+u16 HoennPastForestDueCall(void); // src/hoenn_past_forest.c: ETHAN or LYRA about the ILEX shrine (end of the call chain)
 bool32 HoennIsVisitorTrainer(const struct Trainer *trainer);
 const struct Trainer *HoennCynthiaOverride(const struct Trainer *trainer);
 void HoennUpdateBarry(void); // src/hoenn_barry.c (BARRY's region battles)

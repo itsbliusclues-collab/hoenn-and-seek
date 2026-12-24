@@ -261,6 +261,8 @@
     "STORY_SQUIRTLE_SQUAD": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_SQUIRTLE_DONE"}],
       "text": ["Have you been down ROUTE 6? A gang of SQUIRTLE plays south of the pond, mornings and days.", "Their leader wears sunglasses! And watch out for piles of leaves around there."]},
 
+    "STORY_SHRINE_DAWN": {"kind": "story", "if": [{"flag": "FLAG_HOENN_SHRINE_OFFERED"}, {"not_flag": "FLAG_HOENN_PAST_FOREST_DONE"}, {"var": "VAR_AZALEA_TOWN_STATE", "below": 10}],
+      "text": ["I walked home through ILEX FOREST last night. The dishes at the shrine were glowing!", "My granny says it's no use going at night. Whatever lives there comes at first light."]},
     "STORY_HERBALIST_MINT": {"kind": "story", "if": [{"not_flag": "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED"}],
       "text": ["The old lady in the house east of the GYM brews MINTS from forest leaves. One cup changes how a POKéMON's nature shows in its stats!"]},
     "STORY_HERBALIST_MINT_AFTER": {"kind": "story", "if": [{"flag": "FLAG_HOENN_ERRAND_HERBALIST_MINT_ASKED"}],
@@ -880,8 +882,8 @@
   "npcs": [
     {"map": "CherrygroveCity_PokemonCenter_hns", "script": "CherryGrove_Pokecenter_EventScript_Gentleman", "lines": ["TIP_CLOCK", "TIP_TIMES", "STORY_ANAMARIA", "STORY_ERRAND_HOTSHOT", "ERRAND2_CHERRYGROVE_FISHING", "ERRAND2_CHERRYGROVE_FISHING_AFTER"]},
     {"map": "VioletCity_PokemonCenter_hns",      "script": "VioletCity_PokemonCenter_EventScript_Man",             "lines": ["TIP_LEVEL_CAP", "TIP_CLOCK", "TIP_TIMES", "RUMOR_UNOWN_CIPHER", "STORY_ERRAND_UNOWN_SHAPES", "STORY_TRADE_HOOTHOOT"]},
-    {"map": "AzaleaTown_PokemonCenter_hns",      "script": "AzaleaPokeCenter_EventScript_Gentleman",       "lines": ["TIP_JK_BASES", "RUMOR_SAGE", "RUMOR_LAPRAS", "ERRAND2_BREEDER_HATCHED", "ERRAND2_BREEDER_HATCHED_AFTER", "STORY_VISITOR_AARON"]},
-    {"map": "GoldenrodCity_PokemonCenter_hns",   "script": "GoldenrodCity_PokemonCenter_EventScript_Granny",       "lines": ["TIP_NAMERATER_JK", "RUMOR_SCIZOR", "RUMOR_FOREST_OFFERINGS", "STORY_FESTIVAL_MARKET", "STORY_VS_SEEKER_RUMOR", "STORY_ERRAND_COACH", "STORY_ERRAND_HATCHED", "ERRAND2_GOLDENROD_MILTANK", "ERRAND2_GOLDENROD_MILTANK_AFTER"]},
+    {"map": "AzaleaTown_PokemonCenter_hns",      "script": "AzaleaPokeCenter_EventScript_Gentleman",       "lines": ["TIP_JK_BASES", "RUMOR_SAGE", "RUMOR_LAPRAS", "ERRAND2_BREEDER_HATCHED", "ERRAND2_BREEDER_HATCHED_AFTER", "STORY_VISITOR_AARON", "STORY_SHRINE_DAWN"]},
+    {"map": "GoldenrodCity_PokemonCenter_hns",   "script": "GoldenrodCity_PokemonCenter_EventScript_Granny",       "lines": ["TIP_NAMERATER_JK", "RUMOR_SCIZOR", "RUMOR_FOREST_OFFERINGS", "STORY_FESTIVAL_MARKET", "STORY_VS_SEEKER_RUMOR", "STORY_ERRAND_COACH", "STORY_ERRAND_HATCHED", "ERRAND2_GOLDENROD_MILTANK", "ERRAND2_GOLDENROD_MILTANK_AFTER", "STORY_SHRINE_DAWN"]},
     {"map": "EcruteakCity_PokemonCenter_hns",    "script": "EcruteakCity_PokemonCenter_EventScript_Hiker",         "lines": ["TIP_TIMES", "TIP_WEATHER", "RUMOR_HOOH_DAWN", "STORY_FESTIVAL_DANCE", "STORY_ERRAND_BEASTS", "STORY_ERRAND_TIN_BELLS", "STORY_ERRAND_WOODSMAN", "ERRAND2_UNOWN_26", "ERRAND2_UNOWN_26_AFTER", "STORY_VISITOR_FANTINA"]},
     {"map": "OlivineCity_PokemonCenter_hns",     "script": "OlivineCity_EventScript_Teacher",        "lines": ["STORY_FERRY", "STORY_BARRY_JOHTO", "TIP_REMINDER_JK", "RUMOR_AMPHAROS_RESCUE", "STORY_ERRAND_MELODY", "STORY_PAUL"]},
     {"map": "CianwoodPokecenter_hns",            "script": "CianwoodPokecenter_EventScript_Nerd",                  "lines": ["TIP_LEVEL_CAP", "TIP_WEATHER", "RUMOR_MACHAMP", "RUMOR_LANTURN_LIGHTS", "STORY_ERRAND_LETTER", "STORY_VISITOR_MAYLENE"]},

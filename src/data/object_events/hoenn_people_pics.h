@@ -98,3 +98,6 @@ const u32 gObjectEventPic_Percy[] = INCBIN_U32("graphics/hoenn/people/percy_over
 const u16 gObjectEventPal_Percy[] = INCBIN_U16("graphics/hoenn/people/percy_overworld.gbapal");
 const u32 gObjectEventPic_Anamaria[] = INCBIN_U32("graphics/hoenn/people/anamaria_overworld.4bpp");
 const u16 gObjectEventPal_Anamaria[] = INCBIN_U16("graphics/hoenn/people/anamaria_overworld.gbapal");
+// The light in the forest of the past (tools/hoenn/draw_past_light.py)
+const u32 gObjectEventPic_PastLight[] = INCBIN_U32("graphics/hoenn/people/past_light.4bpp");
+const u16 gObjectEventPal_PastLight[] = INCBIN_U16("graphics/hoenn/people/past_light.gbapal");

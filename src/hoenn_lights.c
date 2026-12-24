@@ -26,6 +26,14 @@
 // - Whether the light is out at all is its object's flag (the map's
 //   OnTransition decides it), so this code never needs to know the time.
 //
+// - A path whose map reloads on the way (the forest of the past, whose wrong
+//   turns warp you back) uses a saved var instead, and its map's OnTransition
+//   calls `special HoennLightsRestore` to put the light back at its stop.
+//
+// A path can also have one stop where the light waits to be noticed: the first
+// time you come near it there, its script runs, and it drifts on with your
+// next step ("wait_stop" in the JSON).
+//
 // Hook: HoennLightsOnStep() runs on every player step from
 // TryStartStepCountScript (src/field_control_avatar.c).
 #include "global.h"
@@ -63,6 +71,9 @@ struct HoennLightPath
     u16 stageVar; // current stop index
     const u8 *endScript;
     const u8 *scatterScript; // what the player is told when the lights scatter
+    const u8 *waitScript; // run once at waitStop (NULL: none)
+    u16 waitFlag;         // set when it has
+    u8 waitStop;
 };
 
 
@@ -170,6 +181,13 @@ bool32 HoennLightsOnStep(void)
             ScriptContext_SetupScript(path->endScript);
             return TRUE;
         }
+        if (path->waitScript != NULL && stage == path->waitStop && !FlagGet(path->waitFlag))
+        {
+            FlagSet(path->waitFlag);
+            gSpecialVar_0x8005 = path->localId;
+            ScriptContext_SetupScript(path->waitScript);
+            return TRUE;
+        }
         // Drift on to the next stop. The var and the template move first, so a
         // drift that's cut short still ends with the light at its stop.
         VarSet(path->stageVar, stage + 1);
@@ -193,6 +211,20 @@ bool32 HoennLightsOnStep(void)
         return TRUE;
     }
     return FALSE;
+}
+
+// special HoennLightsRestore, from OnTransition: the light stands at the stop
+// its var names, not at the map.json spot the map load gave it.
+void HoennLightsRestore(void)
+{
+    u32 index, stage;
+    const struct HoennLightPath *path = GetPathHere(&index);
+
+    if (path == NULL)
+        return;
+    stage = VarGet(path->stageVar);
+    if (stage < path->stopCount)
+        SetObjEventTemplateCoords(path->localId, path->stops[stage].x, path->stops[stage].y);
 }
 
 #endif // IS_HNS

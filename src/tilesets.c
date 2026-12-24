@@ -6,3 +6,4 @@
 #include "data/tilesets/metatiles.h"
 #include "data/tilesets/headers.h"
 #include "data/tilesets/hoenn_tilesets.h" // Hoenn & Seek (generated)
+#include "data/tilesets/hoenn_past_forest.h" // Hoenn & Seek: CELEBI's forest of the past

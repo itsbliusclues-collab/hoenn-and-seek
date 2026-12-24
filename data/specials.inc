@@ -1006,3 +1006,5 @@ gSpecials::
 	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)
 	def_special HasEnoughMonsForTrainerDouble @ Dec 23: PARTY LIMIT 1 and double battles (script_pokemon_util.c)
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
+	def_special HoennPastForestShowTextBox   @ ... its text on the white screen (hoenn_past_forest.c)
+	def_special HoennLightsRestore            @ Dec 23: the forest of the past (hoenn_lights.c)

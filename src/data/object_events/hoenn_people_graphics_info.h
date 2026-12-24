@@ -604,3 +604,13 @@ static const struct SpriteFrameImage sPicTable_Anamaria[] = {
     overworld_frame(gObjectEventPic_Anamaria, 2, 4, 8),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Anamaria = {TAG_NONE, OBJ_EVENT_PAL_TAG_ANAMARIA, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 5, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Anamaria, gDummySpriteAffineAnimTable};
+
+// The forest of the past: KURT's grandfather is KURT's own sprite in the red
+// clothes of the first NPC palette, so the family likeness shows before anyone
+// says it. The light is one frame; the engine walks it around.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PastCarpenter = {TAG_NONE, OBJ_EVENT_PAL_TAG_NPC_1_HNS, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 2, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Kurt_hns, gDummySpriteAffineAnimTable};
+
+static const struct SpriteFrameImage sPicTable_PastLight[] = {
+    overworld_frame(gObjectEventPic_PastLight, 2, 2, 0),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PastLight = {TAG_NONE, OBJ_EVENT_PAL_TAG_PAST_LIGHT, OBJ_EVENT_PAL_TAG_NONE, 128, 16, 16, 5, SHADOW_SIZE_NONE, TRUE, FALSE, TRACKS_NONE, &gObjectEventBaseOam_16x16, sOamTables_16x16, sAnimTable_Inanimate, sPicTable_PastLight, gDummySpriteAffineAnimTable};

@@ -360,6 +360,7 @@ gStdScripts_End::
 	.include "data/maps/Route111_Oasis_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H44
 	.include "data/maps/SootopolisCity_AirPocket_hoenn/scripts.inc" @ Hoenn & Seek 2.3 H65
 	.include "data/maps/Route41_Lagoon_hoenn/scripts.inc" @ Hoenn & Seek 2.0 part 32
+	.include "data/maps/IlexForest_Past_hoenn/scripts.inc" @ Hoenn & Seek (Dec 23): the forest of the past
 	.include "data/maps/Pangea_Edge_hoenn/scripts.inc" @ Hoenn & Seek 2.2-12
 	.include "data/maps/Pangea_Highlands_hoenn/scripts.inc" @ Hoenn & Seek 2.2-14
 	.include "data/maps/Pangea_Dunes_hoenn/scripts.inc" @ Hoenn & Seek 2.2-15
@@ -1206,6 +1207,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_sinnoh_extras.inc"
 	.include "data/scripts/hoenn_errand_services.inc" @ errand services (the MINT menu, ...)
 	.include "data/scripts/hoenn_quiet_people.inc" @ HS2 (Dec 23): people who had nothing to say
+	.include "data/scripts/hoenn_past_forest.inc" @ HS2 (Dec 23): CELEBI and the forest of the past
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 
@@ -1215,6 +1217,7 @@ gStdScripts_End::
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
 .if IS_HNS
+	clearflag FLAG_HOENN_PAST_INSIDE @ Hoenn & Seek: whiting out takes you home from the forest of the past
 	clearflag FLAG_NO_WILD_CATCHING
 	clearflag FLAG_NO_WILD_RUNNING
 	clearflag FLAG_SMART_WILD_AI

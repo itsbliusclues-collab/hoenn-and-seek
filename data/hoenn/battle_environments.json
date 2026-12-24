@@ -614,6 +614,16 @@
     "background": "woods"
    },
    {
+    "_": "indoors to the engine (hoenn_past_forest.inc), so its battle asks for BUILDING",
+    "map": "IlexForest_Past_hoenn",
+    "environment": [
+     "BUILDING",
+     "PLAIN",
+     "GRASS"
+    ],
+    "background": "woods"
+   },
+   {
     "map": "ViridianForest_hns",
     "environment": [
      "GRASS",

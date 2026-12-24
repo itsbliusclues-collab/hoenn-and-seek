@@ -1821,3 +1821,9 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## CELEBI's forest of the past (Dec 23; `notes/events-legendaries.md`)
+- [ ] The white flash into the past, with the text on white, and the SINJOU RUINS music once you land: does it feel like leaving your own time?
+- [ ] Follow the light at walking, running and SPEED UP pace. Is it easy to keep in sight, and is losing it fair?
+- [ ] Take a wrong turn on purpose. Is it clear that the forest turned you around?
+- [ ] Do you notice that the carpenter looks like KURT before KURT tells you?
