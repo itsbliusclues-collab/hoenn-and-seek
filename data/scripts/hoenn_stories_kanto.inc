@@ -2949,6 +2949,8 @@ HoennSeek_EventScript_CallRobin::
 HoennSeek_EventScript_PhoneEventStories::
 	switch VAR_0x8004
 	case HOENN_CALL_ROBIN, HoennSeek_EventScript_CallRobin
+	case HOENN_CALL_SCOTT, HoennSeek_EventScript_CallScott @ H9 (hoenn_stories_h1_h9.inc)
+	case HOENN_CALL_SCOOP, HoennSeek_EventScript_CallScoop @ H1
 	goto HoennSeek_EventScript_PhoneEventVsSeeker @ the Vs. Seeker's calls (hoenn_vs_seeker.inc), the end of the chain
 
 HoennSeek_Text_NameRobin::

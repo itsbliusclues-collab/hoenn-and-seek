@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-137 entries can be news; 76 trainers have a nearby list.
+143 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -144,6 +144,12 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - VISITOR_PAUL: BATTLE_FRONTIER, ROUTE_34
 - VISITOR_ZOEY: LILYCOVE_CITY
 - VISITOR_RILEY: MT_SILVER
+- PETAL_SEEDS: ROUTE_104
+- BERRY_GARDEN: ROUTE_123
+- NEWLYWEDS: FORTREE_CITY
+- LOST_SKELETON: ROUTE_114
+- SEA_EXHIBIT: SLATEPORT_CITY
+- SCOTT_SCOUTS: BATTLE_FRONTIER (no phone trainer near it)
 
 ## Left out
 
@@ -176,6 +182,8 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - VISITOR_BARRY: no place in its rumor
 - VISITOR_ROWAN: no place in its rumor
 - VISITOR_LOOKER: no place in its rumor
+- SCOOP: no place in its rumor
+- SCOOP_INTERVIEW: no place in its rumor
 
 ## Trainers
 

@@ -16959,6 +16959,18 @@
       "blockdata_filepath": "data/layouts/SootopolisCity_AirPocket_hoenn/map.bin",
       "game_version": "hns",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FORTREE_CITY_TREEHOUSE_HOENN",
+      "name": "FortreeCity_Treehouse_hoenn_Layout",
+      "width": 10,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FortreeTreehouse_hoenn",
+      "border_filepath": "data/layouts/FortreeCity_Treehouse_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/FortreeCity_Treehouse_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "emerald"
     }
   ]
 }

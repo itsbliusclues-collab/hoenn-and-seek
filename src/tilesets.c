@@ -6,3 +6,4 @@
 #include "data/tilesets/metatiles.h"
 #include "data/tilesets/headers.h"
 #include "data/tilesets/hoenn_tilesets.h" // Hoenn & Seek (generated)
+#include "data/tilesets/hoenn_fortree_treehouse.h" // Hoenn & Seek 2.3 H6

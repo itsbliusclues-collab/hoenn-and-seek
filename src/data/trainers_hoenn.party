@@ -10463,3 +10463,391 @@ Ability: Thick Fat
 - Shadow Claw
 - Sucker Punch
 
+/* 2.3 H9, SCOTT's scouts (src/hoenn_stories_h1_h9.c). The aces follow your progress, gaps kept; HALDEN stays at Lv 50. */
+
+=== TRAINER_ANDRES_4 ===
+Name: ROSCO
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Breloom @ Black Belt
+Level: 46
+Ability: Effect Spore
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Mach Punch
+- Seed Bomb
+- Headbutt
+- Leech Seed
+
+Manectric @ Magnet
+Level: 50
+Ability: Static
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Bite
+- Quick Attack
+- Thunder Wave
+
+=== TRAINER_BENJAMIN_4 ===
+Name: HALDEN
+Class: Expert
+Pic: Expert M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Hariyama @ Black Belt
+Level: 50
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fake Out
+- Brick Break
+- Rock Slide
+- Bulk Up
+
+Claydol @ Soft Sand
+Level: 50
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Earthquake
+- Ice Beam
+- Cosmic Power
+
+Milotic @ Leftovers
+Level: 50
+Ability: Marvel Scale
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Ice Beam
+- Recover
+- Dragon Pulse
+
+Salamence @ Dragon Fang
+Level: 50
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Claw
+- Fly
+- Earthquake
+- Crunch
+
+=== TRAINER_BERNIE_4 ===
+Name: ODETTA
+Class: Beauty
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+Delcatty @ Silk Scarf
+Level: 47
+Ability: Cute Charm
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Body Slam
+- Sing
+- Shadow Ball
+- Iron Tail
+
+Tropius @ Sitrus Berry
+Level: 48
+Ability: Chlorophyll
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Leaf Blade
+- Fly
+- Synthesis
+- Leech Seed
+
+Swampert @ Mystic Water
+Level: 49
+Ability: Torrent
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Earthquake
+- Ice Punch
+- Protect
+
+Altaria @ Dragon Fang
+Level: 50
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Dragon Pulse
+- Fly
+- Dragon Dance
+- Perish Song
+
+=== TRAINER_ANNA_AND_MEG_2 ===
+Name: CASPIAN
+Class: Psychic
+Pic: Psychic M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Lunatone @ Sitrus Berry
+Level: 48
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Rock Slide
+- Hypnosis
+- Calm Mind
+
+Solrock @ Charcoal
+Level: 48
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Flamethrower
+- Rock Slide
+- Zen Headbutt
+- Sunny Day
+
+Starmie @ Mystic Water
+Level: 49
+Ability: Natural Cure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Thunderbolt
+- Recover
+- Confuse Ray
+
+Gardevoir @ Twisted Spoon
+Level: 50
+Ability: Trace
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Psychic
+- Moonblast
+- Will-O-Wisp
+- Calm Mind
+
+=== TRAINER_ANNA_AND_MEG_3 ===
+Name: TULLY
+Class: Triathlete
+Pic: Running Triathlete M
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Smart Trainer
+
+Ninjask @ Bright Powder
+Level: 48
+Ability: Speed Boost
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- X-Scissor
+- Aerial Ace
+- Protect
+- Swords Dance
+
+Swellow @ Silk Scarf
+Level: 49
+Ability: Guts
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Facade
+- Aerial Ace
+- Quick Attack
+- Steel Wing
+
+Manectric @ Magnet
+Level: 50
+Ability: Lightning Rod
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Thunderbolt
+- Flamethrower
+- Protect
+- Quick Attack
+
+=== TRAINER_ANNA_AND_MEG_4 ===
+Name: FREYA
+Class: Battle Girl
+Pic: Battle Girl
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Smart Trainer
+
+Hitmontop @ Black Belt
+Level: 48
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Fake Out
+- Close Combat
+- Rock Slide
+- Mach Punch
+
+Medicham @ Twisted Spoon
+Level: 49
+Ability: Pure Power
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- High Jump Kick
+- Zen Headbutt
+- Ice Punch
+- Protect
+
+Aggron @ Metal Coat
+Level: 50
+Ability: Sturdy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Iron Head
+- Rock Slide
+- Protect
+- Iron Tail
+
+/* GABBY & TY (H1): Emerald's six teams, grown up. The aces follow your progress, gaps kept. */
+
+=== TRAINER_GABBY_AND_TY_1 ===
+Name: GABBY & TY
+Class: Interviewer
+Pic: Interviewer
+Gender: Male
+Music: Interviewer
+Double Battle: Yes
+AI: Basic Trainer
+
+Magneton
+Level: 48
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Thunderbolt
+- Thunder Wave
+- Metal Sound
+- Swift
+
+Loudred
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Stomp
+- Bite
+- Uproar
+- Howl
+
+=== TRAINER_GABBY_AND_TY_2 ===
+Name: GABBY & TY
+Class: Interviewer
+Pic: Interviewer
+Gender: Male
+Music: Interviewer
+Double Battle: Yes
+AI: Basic Trainer
+
+Magneton
+Level: 49
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Thunder Wave
+- Mirror Shot
+- Protect
+
+Exploud
+Level: 50
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Stomp
+- Bite
+- Uproar
+- Howl
+
+=== TRAINER_GABBY_AND_TY_3 ===
+Name: GABBY & TY
+Class: Interviewer
+Pic: Interviewer
+Gender: Male
+Music: Interviewer
+Double Battle: Yes
+AI: Basic Trainer
+
+Magneton
+Level: 49
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud
+Level: 50
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Stomp
+- Crunch
+- Hyper Voice
+- Roar
+
+=== TRAINER_GABBY_AND_TY_4 ===
+Name: GABBY & TY
+Class: Interviewer
+Pic: Interviewer
+Gender: Male
+Music: Interviewer
+Double Battle: Yes
+AI: Basic Trainer
+
+Magnezone
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Stomp
+- Crunch
+- Hyper Voice
+- Screech
+
+=== TRAINER_GABBY_AND_TY_5 ===
+Name: GABBY & TY
+Class: Interviewer
+Pic: Interviewer
+Gender: Male
+Music: Interviewer
+Double Battle: Yes
+AI: Basic Trainer
+
+Magnezone
+Level: 50
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud
+Level: 50
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Shadow Ball
+- Fire Fang
+- Hyper Voice
+- Protect
+
+=== TRAINER_GABBY_AND_TY_6 ===
+Name: GABBY & TY
+Class: Interviewer
+Pic: Interviewer
+Gender: Male
+Music: Interviewer
+Double Battle: Yes
+AI: Basic Trainer
+
+Magnezone @ Sitrus Berry
+Level: 50
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Thunderbolt
+- Thunder Wave
+- Flash Cannon
+- Protect
+
+Exploud @ Chople Berry
+Level: 50
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Ball
+- Flamethrower
+- Hyper Voice
+- Protect
+

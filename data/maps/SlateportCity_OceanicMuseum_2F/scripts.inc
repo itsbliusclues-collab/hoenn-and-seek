@@ -1,4 +1,5 @@
 SlateportCity_OceanicMuseum_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSeek_EventScript_MuseumOnTransition @ Hoenn & Seek 2.3 H8
 	.byte 0
 
 SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::

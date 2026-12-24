@@ -1926,6 +1926,33 @@ HoennSeek_Text_Hint_LineStoryCorsolaReef::
 HoennSeek_Text_Hint_LineStoryE4OpenHouse::
 	.string "The LEAGUE closes on SUNDAYS. The\nELITE FOUR come down here instead.\pThey sit at that table and play\ncards all day. SIDNEY\lalways loses!$"
 
+HoennSeek_Text_Hint_LineStoryScoop::
+	.string "GABBY and TY, the TV crew, are\nlooking for a real story.\lSomething nobody has ever filmed!\pIf you've beaten them once, talk\nto them by the road on ROUTE 111,\l118 or 120.$"
+
+HoennSeek_Text_Hint_LineStoryScoopAfter::
+	.string "Did you see GABBY and TY's scoop?\nI've lived in HOENN all my life\land I never knew!$"
+
+HoennSeek_Text_Hint_LineStorySeeds::
+	.string "The PRETTY PETAL on ROUTE 104\nwants to fill its window with\lplants from all over HOENN.\pMy sister works there. She says\nthe seeds are so rare, they need a\lreal traveler to find them.$"
+
+HoennSeek_Text_Hint_LineStoryGarden::
+	.string "The BERRY MASTER on ROUTE 123 has\nhurt his back. I went to buy\lBERRIES, and he was lying on\lthe floor!\pHe needs somebody to water his\npatches for a few days.$"
+
+HoennSeek_Text_Hint_LineStoryNewlyweds::
+	.string "LEIF and WILLA just got married!\nThey're sleeping on the grass by\lthe long bridge until their\ltreehouse is up.\pGo and say hello. I think they're\nmissing something for it.$"
+
+HoennSeek_Text_Hint_LineStoryTreehouseUp::
+	.string "The new treehouse is up on the\nlong bridge! I pulled on the third\lrope. My arms still hurt.$"
+
+HoennSeek_Text_Hint_LineStorySkeleton::
+	.string "You can hear knocking on ROUTE 114\nat night. It's the FOSSIL MANIAC,\lin his tunnel.\pHe told me there's something giant\nbehind the wall down there. He\lwas shaking!$"
+
+HoennSeek_Text_Hint_LineStoryExhibit::
+	.string "There's an empty table on the\nMUSEUM's second floor. The curator\ljust got a parcel for it, from\lROUTE 114.\pShe was crying when she opened it.\nHappy crying, I think.$"
+
+HoennSeek_Text_Hint_LineStoryScouts::
+	.string "A man in a loud shirt asked me\nabout you! SCOTT, from the\lBATTLE FRONTIER.\pHe wrote down everything I said.\nYou should go and see him at his\lhouse there.$"
+
 HoennSeek_Text_Hint_LineStoryDoorGuard::
 	.string "The old man at the CAVE OF\nORIGIN's door would love\lto retire.\pHe won't hand it over to just\nanyone. Someone JUAN\ltrusts, maybe.$"
 
@@ -2621,6 +2648,33 @@ HoennSeek_Text_Hint_LineErrand2BreederHatchedAfter::
 
 HoennSeek_Text_Hint_LineErrand3CherrygroveFishing::
 	.string "Grandpa used to win the fishing\ncontest here. Then a kid with a\lTOTODILE beat him and he\lstopped fishing.$"
+
+HoennSeek_Text_Hint_ReactTvLilycove::
+	.string "I saw you on TV! You said LILYCOVE\nis your favorite place.\lGood taste!$"
+
+HoennSeek_Text_Hint_ReactTvFortree::
+	.string "You're the one from TV who loves\nFORTREE! Do the bridges make you\ldizzy, too?$"
+
+HoennSeek_Text_Hint_ReactTvSea::
+	.string "You're on TV! “The open sea,” you\nsaid. My grandpa stood up\land clapped.$"
+
+HoennSeek_Text_Hint_ReactTvPartner::
+	.string "You told GABBY you count on your\npartner the most. I hugged my\lPOKéMON after that!$"
+
+HoennSeek_Text_Hint_ReactTvRivals::
+	.string "On TV, you said you count on your\nrivals. I called mine right away.\lHe was so confused!$"
+
+HoennSeek_Text_Hint_ReactTvMom::
+	.string "You said MOM! On TV! My mom made\nme watch it twice.$"
+
+HoennSeek_Text_Hint_ReactTvBattle::
+	.string "“A harder battle!” That's what you\ntold GABBY. I got goosebumps.$"
+
+HoennSeek_Text_Hint_ReactTvRoad::
+	.string "You told the whole of HOENN you're\noff to a new place next. Send\la postcard!$"
+
+HoennSeek_Text_Hint_ReactTvNap::
+	.string "“A long nap!” That was the best\nthing on TV all year.$"
 
 HoennSeek_Text_Hint_ReactFollowShiny::
 	.string "Hey! Your {STR_VAR_1}'s colors are\nall different! Is it a shiny one?!$"

@@ -181,6 +181,21 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # 2.3 stories H1-H9: SCOTT's scouts (H9, src/hoenn_stories_h1_h9.c)
+    "TRAINER_ANDRES_4",             # ROSCO, RUSTBORO
+    "TRAINER_BENJAMIN_4",           # HALDEN, FALLARBOR (always Lv 50)
+    "TRAINER_BERNIE_4",             # ODETTA, LILYCOVE
+    "TRAINER_ANNA_AND_MEG_2",       # CASPIAN, MOSSDEEP
+    "TRAINER_ANNA_AND_MEG_3",       # TULLY, EVER GRANDE
+    "TRAINER_ANNA_AND_MEG_4",       # FREYA, EVER GRANDE
+    # H1-H3: GABBY & TY's six teams. Their script (data/scripts/gabby_and_ty.inc) isn't a file this
+    # reads, so until Dec 23 they had no Hoenn IDs and fought with JOHTO trainers 51-56's teams.
+    "TRAINER_GABBY_AND_TY_1",
+    "TRAINER_GABBY_AND_TY_2",
+    "TRAINER_GABBY_AND_TY_3",
+    "TRAINER_GABBY_AND_TY_4",
+    "TRAINER_GABBY_AND_TY_5",
+    "TRAINER_GABBY_AND_TY_6",
 ]
 
 def rd(p):

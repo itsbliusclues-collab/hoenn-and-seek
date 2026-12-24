@@ -96,6 +96,9 @@ def wrap(text):
 
 def cond_c(cond):
     """One JSON condition -> a C initializer {type, id, value}."""
+    if "bits" in cond:  # {"var": V, "bits": [shift, width], "is": n}: part of a var that packs several counts
+        shift, width = cond["bits"]
+        return "{HINT_IF_VAR_BITS, %s, HINT_VAR_BITS(%d, %d, %d)}" % (cond["var"], shift, width, cond["is"])
     if "var" in cond:
         if "min" in cond:
             return "{HINT_IF_VAR_MIN, %s, %d}" % (cond["var"], cond["min"])

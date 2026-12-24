@@ -351,6 +351,36 @@ u16 HoennDittoShowFace(void);
 u16 HoennDittoFacesSeen(void);
 void HoennFamilyAdopt(void);                // 2.3 K8: VAR_0x8004 = the pick (1-3)
 u16 HoennStoryGiftLevel(void);            // 2.3 K9: a story gift Pokémon's level
+// 2.3 Hoenn stories H1-H9 (src/hoenn_stories_h1_h9.c)
+bool32 HoennIsH1H9Trainer(const struct Trainer *trainer); // H9
+u16 HoennScoopTheme(void);
+void HoennScoopPushLeads(void);
+void HoennScoopAssign(void);
+u16 HoennScoopLead(void);
+u16 HoennScoopReward(void);
+void HoennScoopAir(void);
+u16 HoennScoopOnTV(void);
+void HoennScoopAnswer(void);
+void HoennScoopRoadPair(void);
+u16 HoennSeedCount(void);
+u16 HoennSeedTake(void);
+u16 HoennGardenWatered(void);
+u16 HoennGardenDays(void);
+u16 HoennGardenDayDone(void);
+u16 HoennRareBerry(void);
+void HoennFossilPicked(void);
+u16 HoennFossilOther(void);
+u16 HoennScoutsPassed(void);
+u16 HoennScoutIsPassed(void);
+u16 HoennScoutPass(void);
+void HoennScoutOnlyMon(void);
+void HoennScoutOnlyMonDone(void);
+void HoennScoutFifty(void);
+void HoennScoutFiftyDone(void);
+u16 HoennScoutAllLocal(void);
+u16 HoennScoutNobodyFell(void);
+void HoennUpdateStoriesH1H9(void);
+u16 HoennStoriesH1H9DueCall(void);
 // 2.3 Hoenn stories (src/hoenn_stories_hoenn.c)
 bool32 HoennIsHoennStoryTrainer(const struct Trainer *trainer);
 void HoennUpdateStoriesHoenn(void);

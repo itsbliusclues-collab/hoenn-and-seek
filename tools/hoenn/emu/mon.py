@@ -26,9 +26,12 @@ def info(e, state, slot):
     w = struct.unpack_from('<I', s3, 8)[0]
     return dict(species=species, item=item, friendship=friend, abilityNum=(w >> 29) & 3)
 def set_friendship(e, state_in, state_out, slot, val):
+    return set_byte(e, state_in, state_out, slot, 0, 9, val)
+def set_met_location(e, state_in, state_out, slot, mapsec):
+    return set_byte(e, state_in, state_out, slot, 3, 1, mapsec)
+def set_byte(e, state_in, state_out, slot, substruct, offset, val):
     base, raw, sec, subs, pers, otid = read_mon(e, state_in, slot)
-    i0 = OFF[0][pers % 24] * 12
-    sec[i0 + 9] = val
+    sec[OFF[substruct][pers % 24] * 12 + offset] = val
     chk = 0
     for i in range(12):
         v = struct.unpack_from('<I', sec, i*4)[0]

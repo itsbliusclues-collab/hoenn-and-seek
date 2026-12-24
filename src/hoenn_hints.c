@@ -411,6 +411,8 @@ static bool32 CondHolds(const struct HoennHintCond *cond)
     case HINT_IF_PARTY_RIBBON:     return PartyHasContestRibbon();
     case HINT_IF_UNOWN_LETTERS_MIN: return UnownLetterCount() >= cond->value;
     case HINT_IF_PARTY_HATCHED:    return PartyHasHatched(cond->id);
+    case HINT_IF_VAR_BITS:
+        return ((VarGet(cond->id) >> (cond->value & 0xF)) & ((2 << ((cond->value >> 4) & 0x3)) - 1)) == cond->value >> 8;
     }
     return FALSE;
 }

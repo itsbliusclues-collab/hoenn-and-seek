@@ -441,6 +441,7 @@ HoennSeek_Movement_TropiusShake:
 HoennSeek_EventScript_OrchardTree::
 	lock
 	goto_if_unset FLAG_HOENN_TROPIUS_MET, HoennSeek_EventScript_OrchardTreeHigh
+	call HoennSeek_EventScript_TreehouseFruit @ 2.3 H6: a basket for FORTREE's newlyweds
 	goto_if_set FLAG_HOENN_DAILY_ORCHARD_BERRY, HoennSeek_EventScript_OrchardTreeBare
 	gettimeofday
 	goto_if_ne VAR_0x8000, HOENN_TIME_MORNING, HoennSeek_EventScript_OrchardTreeLater

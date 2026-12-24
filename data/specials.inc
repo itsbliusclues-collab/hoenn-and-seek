@@ -1006,3 +1006,29 @@ gSpecials::
 	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)
 	def_special HasEnoughMonsForTrainerDouble @ Dec 23: PARTY LIMIT 1 and double battles (script_pokemon_util.c)
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
+	def_special HoennScoopTheme             @ Dec 23: Hoenn stories H1-H9 (hoenn_stories_h1_h9.c)
+	def_special HoennScoopPushLeads
+	def_special HoennScoopAssign
+	def_special HoennScoopLead
+	def_special HoennScoopReward
+	def_special HoennScoopAir
+	def_special HoennScoopOnTV
+	def_special HoennScoopAnswer
+	def_special HoennScoopRoadPair
+	def_special HoennSeedCount
+	def_special HoennSeedTake
+	def_special HoennGardenWatered
+	def_special HoennGardenDays
+	def_special HoennGardenDayDone
+	def_special HoennRareBerry
+	def_special HoennFossilPicked
+	def_special HoennFossilOther
+	def_special HoennScoutsPassed
+	def_special HoennScoutIsPassed
+	def_special HoennScoutPass
+	def_special HoennScoutOnlyMon
+	def_special HoennScoutOnlyMonDone
+	def_special HoennScoutFifty
+	def_special HoennScoutFiftyDone
+	def_special HoennScoutAllLocal
+	def_special HoennScoutNobodyFell

@@ -1,6 +1,6 @@
-# 2.3 stories: HOENN (H24–H68)
+# 2.3 stories: HOENN
 
-Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H24–H68 are built; the bigger ones (H1–H23, and AQUA and MAGMA's H69–H76) aren't.
+Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H1–H9 and H24–H68 are built; H10–H23 and AQUA and MAGMA's H69–H76 are being built separately (plan in PR #409).
 
 **How a story is built:** like Kanto's (`stories-kanto.md`, top), with `src/hoenn_stories_hoenn.c` (`HoennUpdateStoriesHoenn()` runs first in `HoennUpdateStories`), `data/scripts/hoenn_stories_hoenn.inc` and `HOENN_23_HOENN_FLAGS`. Trainers are `LATE_TRAINERS` slots named M–Z. Tests: `tools/hoenn/emu/playtest23/hoenn_stories_h<N>_run.py [story|all]`.
 
@@ -184,3 +184,21 @@ Flags `HOENN_23_HOENN_FLAGS` + 0xA9–0xAC, daily + 0x0A, var + 0x10; journal 20
 - **H68:** `HoennE4OpenHouseToday()` (WALLACE beaten and `GetDayOfWeek()` SUNDAY; `specialvar HoennE4OpenHouse`) decides `FLAG_HOENN_HIDE_E4_OPEN_HOUSE` (SIDNEY (10,6), PHOEBE (10,7), GLACIA (13,6), DRAKE (11,8) in `EverGrandeCity_PokemonCenter_1F`) and `FLAG_HOENN_E4_OPEN_HOUSE_AWAY`, which the table's EXPERT takes (so his generated MEDITITE does too; PHOEBE sits on his chair, a `stack_exceptions.json` entry).
 - **The LEAGUE is closed on those days:** the LEAGUE 1F OnTransition `call`s `HoennSeek_EventScript_LeagueSundayArm` before the guards are placed (it clears `FLAG_ENTERED_ELITE_FOUR`, so they block the door again) and the door guard script `call`s `HoennSeek_EventScript_LeagueSundayClosed` after `lockall`.
 - **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_h13_run.py [reef|house|all]` (the base save has no Hoenn BADGES: the test pokes 0x1BC0–0x1BC7 before the MONDAY guard check).
+
+## H1–H9: GABBY & TY, the BERRY growers, the lost history, SCOTT
+
+*Dec 23, Aidan*
+
+Own files: `src/hoenn_stories_h1_h9.c` (its header explains the design), `data/scripts/hoenn_stories_h1_h9.inc`, `tools/hoenn/gen_fortree_treehouse.py`. Flags `HOENN_23_HOENN_FLAGS` + 0xAD–0xCC (0xB4 spare), daily + 0x0B–0x0C, weekly + 8, vars + 0x11 (`VAR_HOENN_SCOOP`) and + 0x12 (`VAR_HOENN_GROWERS`), both split into bits because there were no save bytes left; journal 228–235; calls 201 (BRENDAN: SCOTT) and 202 (MAY: GABBY & TY).
+
+- **H1, H2 (scoops):** all twelve of Emerald's GABBY & TY battle scripts `call HoennSeek_EventScript_ScoopTalk` first; it returns until you've beaten them once (`GabbyAndTyGetBattleNum`). Themes and leads are the two tables in the C file: to add a lead, add its row, a theme bit, its texts, its journal step and a crew pair on its map (three bits hold the lead: eight is full). While they're away on a scoop both roadside pairs stay hidden (`ScoopRoads`, from `UpdateLocation`), so they're never in two places. HOENN's TVs say where they are, then show the scoop all week.
+- **GABBY & TY's teams:** their six trainer names had no Hoenn IDs, because `gen_hoenn_ids.py` doesn't read `gabby_and_ty.inc`, so they fought with the teams of JOHTO's trainers 51–56. They're in `LATE_TRAINERS` now, and named in a comment in our `.inc` so the scan finds them.
+- **H3:** the answers are nine bits of `VAR_HOENN_SCOOP`, read by nine `TV_*` reactions with the `bits` condition (`text-and-hints.md`).
+- **H4:** a seed is Emerald's sprout sprite; one flag (`FLAG_HOENN_HIDE_SEEDS`) serves all five maps, set for the map you're loading. The owner's script `call`s `PetalSeeds` after H43's.
+- **H5:** counts patches watered in the stage they're in now (`BerryTree.watered`), four of ROUTE 123's twelve. Nothing new stands outside: ROUTE 123 is over the screen budget.
+- **H6:** the house is a metatile patch on FORTREE's long bridge (OnLoad `HoennSeek_EventScript_DrawTreehouse`, generated) with a warp that's always there and only a door once it's built. The fruit comes from the hidden orchard's tree, any time once TROPIUS has met you.
+- **H7:** the skeleton (DESERT UNDERPASS (75,20)) is shut in by three rockfalls, one from the west and two from the east; `check_reach.py` can't see through them. The FOSSIL MANIAC stands at (6,5) after the credits (his OnTransition).
+- **H8:** the exhibit is an object (`FLAG_TEMP_11`), the sea lily shows at night once the curator has asked.
+- **H9:** one POKéMON and Lv 50 change your party: `SavePlayerParty` before, put back after, and what a POKéMON learned at its own level is kept. The battles are `trainerbattle_earlyrival` (no white-out), so losing costs nothing. The plan's "no items" test became "nobody faints": a trainer battle doesn't count items used in a way we can trust.
+- **Not leads:** ABSOL and the desert song have quests a film crew would walk into.
+- **Test:** `hoenn_stories_h1_h9_run.py [tv|interview|crew|chorus|growers|house|fossil|scouts|local|unhurt|lost|pair|walkin|tvset|calls|reward|all]`. Each part starts from the base save, so copies of `~/emu` can run them side by side.
