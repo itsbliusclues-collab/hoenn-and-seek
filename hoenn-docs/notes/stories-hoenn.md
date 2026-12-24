@@ -234,7 +234,7 @@ Own files: `src/hoenn_stories_h1_h9.c` (its header explains the design), `data/s
 - **H3:** the answers are nine bits of `VAR_HOENN_SCOOP`, read by nine `TV_*` reactions with the `bits` condition (`text-and-hints.md`).
 - **H4:** a seed is Emerald's sprout sprite; one flag (`FLAG_HOENN_HIDE_SEEDS`) serves all five maps, set for the map you're loading. The owner's script `call`s `PetalSeeds` after H43's.
 - **H5:** counts patches watered in the stage they're in now (`BerryTree.watered`), four of ROUTE 123's twelve. Nothing new stands outside: ROUTE 123 is over the screen budget.
-  The WAILMER PAIL works by talking to a patch or by SELECT (`HoennSeek_EventScript_BerryWater`, `hoenn_2_1_lane_a.inc`); HnS had it water without a word.
+  The WAILMER PAIL works by talking to a patch or by SELECT (`HoennSeek_EventScript_BerryWater`, `hoenn_2_1_lane_a.inc`); HnS had it water without a word, and its watering sprites were BRENDAN's and MAY's in the wrong colors (`tools/hoenn/draw_watering.py` makes the right ones).
 - **H6:** the house is a metatile patch on FORTREE's long bridge (OnLoad `HoennSeek_EventScript_DrawTreehouse`, generated) with a warp that's always there and only a door once it's built. The fruit comes from the hidden orchard's tree, any time once TROPIUS has met you.
 - **H7:** the skeleton (DESERT UNDERPASS (75,20)) is shut in by three rockfalls, one from the west and two from the east; `check_reach.py` can't see through them. The FOSSIL MANIAC stands at (6,5) after the credits (his OnTransition).
 - **H8:** the exhibit is an object (`FLAG_TEMP_11`), the sea lily shows at night once the curator has asked.

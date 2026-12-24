@@ -317,7 +317,10 @@ def turns():
         near = min((i for i in range(1, len(STOPS)) if dist(i) > 5), key=dist)
         s = e.poke(S("trip"), S("_t1"), flags_on=[C["FLAG_HOENN_PAST_HALFWAY"]], vars_={C["VAR_HOENN_PAST_LIGHT"]: near})
         s = e.go(s, *PAST, *want, S("_t2"))
-        e.walk(s, S("_t3"), path(want, (x, y)))
+        # The wait: one frame in the middle of the warp makes a save state that doesn't load
+        # (the emulator starts over, as if the game had crashed; it hadn't).
+        keys = [{"U": "UP", "D": "DOWN", "L": "LEFT", "R": "RIGHT"}[k] for k in path(want, (x, y))]
+        e.steps(s, S("_t3"), keys + [("wait", 4)], gap=2)
         before = var(S("_t3"), "VAR_HOENN_PAST_LIGHT")
         e.run([f"loadstate {S('_t3')}", "wait 200", f"savestate {S('_t4')}"])
         t = read(S("_t4"), S("_t5"), f"turns_{side}", 3)
