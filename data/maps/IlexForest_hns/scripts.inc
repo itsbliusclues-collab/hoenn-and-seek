@@ -6,6 +6,7 @@ IlexForest_hns_MapScripts::
 
 IlexForest_OnTransition: 
 	call HoennSeek_EventScript_PangeaWakeArm @ Hoenn & Seek 2.2-30: waking after the credits
+	call HoennSeek_EventScript_PastForestHomeArm @ Hoenn & Seek: back from the forest of the past
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 1, IlexForest_EventScript_ReenterWhenFarfetchdLeaving
 	call_if_eq VAR_ILEX_FOREST_FARFETCHD, 2, IlexForest_EventScript_ReenterDuringCutScene
 	callnative SetTimeBasedEncounters
@@ -223,7 +224,7 @@ IlexForest_EventScript_BugcatcherWayne::
 
 IlexForest_EventScript_Shrine::
 	lock
-	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, IlexForest_EventScript_Celebi_Event
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, HoennSeek_EventScript_PastShrine @ Hoenn & Seek: was IlexForest_EventScript_Celebi_Event (hoenn_past_forest.inc)
 	msgbox IlexForest_Text_Shrine, MSGBOX_DEFAULT
 	closemessage
 	release

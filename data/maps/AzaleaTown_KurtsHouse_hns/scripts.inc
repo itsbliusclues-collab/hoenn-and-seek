@@ -208,6 +208,7 @@ AzaleaTown_KurtsHouse_EventScript_KurtGsBall2::
 
 AzaleaTown_KurtsHouse_EventScript_KurtGsBall3::
 	msgbox KurtsHouse_Text_Forest, MSGBOX_DEFAULT
+	msgbox HoennSeek_Text_PastKurtHint, MSGBOX_DEFAULT @ Hoenn & Seek: hoenn_past_forest.inc
 	closemessage
 	delay 30
 	msgbox KurtsHouse_Text_BallAnyway, MSGBOX_DEFAULT

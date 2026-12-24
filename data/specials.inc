@@ -1031,3 +1031,5 @@ gSpecials::
 	def_special HoennLaunchBegun
 	def_special HoennLaunchSmoke
 	def_special HoennWallyWeeklyPrize
+	def_special HoennPastForestShowTextBox   @ ... its text on the white screen (hoenn_past_forest.c)
+	def_special HoennLightsRestore            @ Dec 23: the forest of the past (hoenn_lights.c)

@@ -52,6 +52,7 @@ HoennSeek_EventScript_PangeaShrineCheck::
 	setvar VAR_0x8009, 0
 	checkspecies SPECIES_CELEBI
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaShrine
+	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, HoennSeek_EventScript_PangeaShrineReturn @ the GS BALL comes first (hoenn_past_forest.inc)
 	specialvar VAR_RESULT, HoennCatchLimited
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_PangeaShrineOwnCelebi
 	lockall
@@ -60,7 +61,6 @@ HoennSeek_EventScript_PangeaShrineCheck::
 	end
 
 HoennSeek_EventScript_PangeaShrineOwnCelebi:
-	goto_if_eq VAR_AZALEA_TOWN_STATE, 9, HoennSeek_EventScript_PangeaShrineReturn
 	setvar VAR_0x8009, 1
 	goto HoennSeek_EventScript_PangeaShrine
 

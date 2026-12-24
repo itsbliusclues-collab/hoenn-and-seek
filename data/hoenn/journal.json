@@ -915,10 +915,15 @@
       "hint": "Empty dishes?",
       "title": "Forest offerings",
       "rumor": "The ILEX FOREST shrine has three empty dishes. Something grown in three forests might fill them.",
-      "found_text": "BERRIES grown in ILEX FOREST, VIRIDIAN FOREST and PETALBURG WOODS, set before the shrine.",
+      "found_text": "CELEBI took you back to before the shrine was built. KURT's grandfather still told the story, years later.",
+      "found_text_before": {
+        "flag": "FLAG_HOENN_PAST_FOREST_DONE",
+        "text": "BERRIES grown in ILEX FOREST, VIRIDIAN FOREST and PETALBURG WOODS, set before the shrine."
+      },
       "found": [
         {
-          "flag": "FLAG_HOENN_SHRINE_OFFERED"
+          "var": "VAR_AZALEA_TOWN_STATE",
+          "min": 10
         }
       ],
       "heard": {
@@ -997,7 +1002,23 @@
             }
           ],
           "list_min": 3,
-          "text": "All three glowing berries! Lay them in the ILEX FOREST shrine's dishes."
+          "text": "Lay the BERRIES down, then bring the GS BALL to the shrine at dawn."
+        },
+        {
+          "if": [
+            {
+              "flag": "FLAG_HOENN_SHRINE_OFFERED"
+            }
+          ],
+          "text": "The BERRIES are in the shrine's dishes. Bring the GS BALL there at dawn."
+        },
+        {
+          "if": [
+            {
+              "flag": "FLAG_HOENN_PAST_INSIDE"
+            }
+          ],
+          "text": "The forest of long ago. Follow the light, and don't lose it."
         }
       ]
     },

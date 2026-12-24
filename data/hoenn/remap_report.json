@@ -19,6 +19,7 @@
   "FLAG_CAUGHT_ALL_MELEMELE": "kept 0x46d",
   "FLAG_CAUGHT_ALL_PONI": "kept 0x46b",
   "FLAG_CAUGHT_ALL_ULAULA": "kept 0x46a",
+  "FLAG_CAUGHT_CELEBI": "kept 0x240",
   "FLAG_CAUGHT_LUGIA": "kept 0x23d",
   "FLAG_CAUGHT_MEW": "kept 0x241",
   "FLAG_CHOSE_CLAW_FOSSIL": "remapped: was 0 (no-op)",

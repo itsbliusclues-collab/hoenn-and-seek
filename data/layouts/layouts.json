@@ -17103,6 +17103,18 @@
       "blockdata_filepath": "data/layouts/OlivineCity_KeepersHouse_2F_hoenn/map.bin",
       "game_version": "hns",
       "layout_version": "hns"
+    },
+    {
+      "id": "LAYOUT_ILEX_FOREST_PAST_HOENN",
+      "name": "IlexForest_Past_hoenn_Layout",
+      "width": 60,
+      "height": 70,
+      "primary_tileset": "gTileset_JohtoSouth_PastHoenn",
+      "secondary_tileset": "gTileset_IlexForest_PastHoenn",
+      "border_filepath": "data/layouts/IlexForest_Past_hoenn/border.bin",
+      "blockdata_filepath": "data/layouts/IlexForest_Past_hoenn/map.bin",
+      "game_version": "hns",
+      "layout_version": "hns"
     }
   ]
 }

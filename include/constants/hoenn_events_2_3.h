@@ -1081,6 +1081,8 @@
 
 // WALLY and the MOSSDEEP launch (H18-H23, Dec 23): their own row of numbers.
 #include "constants/hoenn_events_wally.h"
+// CELEBI and the forest of the past (Dec 23).
+#include "constants/hoenn_past_forest.h"
 
 // How someone leaves (VAR_0x8005 for HoennSeek_EventScript_LeaveOffScreen,
 // data/scripts/hoenn_leave.inc).

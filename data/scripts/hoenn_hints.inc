@@ -2156,6 +2156,9 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
 
+HoennSeek_Text_Hint_LineStoryShrineDawn::
+	.string "I walked home through ILEX FOREST\nlast night. The dishes at the\lshrine were glowing!\pMy granny says it's no use going\nat night. Whatever lives there\lcomes at first light.$"
+
 HoennSeek_Text_Hint_LineStoryHerbalistMint::
 	.string "The old lady in the house east of\nthe GYM brews MINTS from forest\lleaves. One cup changes how a\lPOKéMON's nature shows in\lits stats!$"
 

@@ -1,12 +1,18 @@
 {
- "_comment": "Hoenn & Seek 2.0 part 25a: follow-the-lights paths. tools/hoenn/gen_hoenn_lights.py finds the shortest walkable route from start to end on the layout and puts a stop every `spacing` steps (and one at the end); it writes src/data/hoenn_light_paths.h for src/hoenn_lights.c, which explains the mechanic. The light is the map object `local_id` (placed at `start` in its map.json). `near`: how close (in tiles, any direction) the player must come before the light drifts on; `lost`: how far away the player may get once it has started before the lights scatter back to the start. `stage_var` is a VAR_TEMP_* the map's own scripts don't use. Keep `spacing` at 6 or less so the next stop is on screen. Optional: \"water_only\" keeps the route on surf water (elevation 1), \"avoid_objects\" keeps it off the tiles of the map's other objects. \"scatter_script\" names the script run when the player falls behind (default HoennSeek_EventScript_LightsScatter); NUMEL_CARAVAN (2.3 H44) is a NUMEL, not a light. LANTURN_LIGHTS (part 32) is the Lugia chain's path on Route 41's surface.",
+ "_comment": "Hoenn & Seek 2.0 part 25a: follow-the-lights paths. tools/hoenn/gen_hoenn_lights.py finds the shortest walkable route from start to end on the layout and puts a stop every `spacing` steps (and one at the end); it writes src/data/hoenn_light_paths.h for src/hoenn_lights.c, which explains the mechanic. The light is the map object `local_id` (placed at `start` in its map.json). `near`: how close (in tiles, any direction) the player must come before the light drifts on; `lost`: how far away the player may get once it has started before the lights scatter back to the start. `stage_var` is a VAR_TEMP_* the map's own scripts don't use. Keep `spacing` at 6 or less so the next stop is on screen. Optional: \"water_only\" keeps the route on surf water (elevation 1), \"avoid_objects\" keeps it off the tiles of the map's other objects. \"scatter_script\" names the script run when the player falls behind (default HoennSeek_EventScript_LightsScatter); NUMEL_CARAVAN (2.3 H44) is a NUMEL, not a light. \"wait_stop\", \"wait_script\" and \"wait_flag\" give the light one stop where a short script plays the first time you reach it (PAST_FOREST, which also keeps its stop in a saved var: see src/hoenn_lights.c). LANTURN_LIGHTS (part 32) is the Lugia chain's path on Route 41's surface.",
  "paths": [
   {
    "name": "NIGHT_DIVE",
    "map": "Underwater_Route124",
    "local_id": "LOCALID_HOENN_DIVE_LIGHT",
-   "start": [13, 5],
-   "end": [44, 37],
+   "start": [
+    13,
+    5
+   ],
+   "end": [
+    44,
+    37
+   ],
    "spacing": 6,
    "near": 2,
    "lost": 11,
@@ -17,8 +23,14 @@
    "name": "LANTURN_LIGHTS",
    "map": "Route41_hns",
    "local_id": "LOCALID_HOENN_LANTURN_LIGHT",
-   "start": [41, 16],
-   "end": [57, 55],
+   "start": [
+    41,
+    16
+   ],
+   "end": [
+    57,
+    55
+   ],
    "spacing": 6,
    "near": 2,
    "lost": 11,
@@ -31,8 +43,14 @@
    "name": "KOFFING_BEACH",
    "map": "FuchsiaCity_SafariZoneBeach_hns",
    "local_id": "LOCALID_HOENN_KOFFING_BEACH",
-   "start": [20, 33],
-   "end": [6, 1],
+   "start": [
+    20,
+    33
+   ],
+   "end": [
+    6,
+    1
+   ],
    "spacing": 6,
    "near": 2,
    "lost": 11,
@@ -44,8 +62,14 @@
    "name": "KOFFING_MOUNTAIN",
    "map": "FuchsiaCity_SafariZoneMountain_hns",
    "local_id": "LOCALID_HOENN_KOFFING_MOUNTAIN",
-   "start": [55, 17],
-   "end": [32, 11],
+   "start": [
+    55,
+    17
+   ],
+   "end": [
+    32,
+    11
+   ],
    "spacing": 6,
    "near": 2,
    "lost": 11,
@@ -57,8 +81,14 @@
    "name": "KOFFING_CAVE",
    "map": "FuchsiaCity_SafariZoneCave_hns",
    "local_id": "LOCALID_HOENN_KOFFING_CAVE",
-   "start": [20, 18],
-   "end": [14, 6],
+   "start": [
+    20,
+    18
+   ],
+   "end": [
+    14,
+    6
+   ],
    "spacing": 6,
    "near": 2,
    "lost": 11,
@@ -70,8 +100,14 @@
    "name": "NUMEL_CARAVAN",
    "map": "Route111",
    "local_id": "LOCALID_HOENN_CARAVAN_NUMEL",
-   "start": [27, 66],
-   "end": [33, 102],
+   "start": [
+    27,
+    66
+   ],
+   "end": [
+    33,
+    102
+   ],
    "spacing": 6,
    "near": 2,
    "lost": 11,
@@ -80,7 +116,70 @@
    "end_script": "HoennSeek_EventScript_CaravanEnd",
    "scatter_script": "HoennSeek_EventScript_CaravanScatter"
   },
-  {"name": "PEEKO_104", "map": "Route104", "local_id": "LOCALID_HOENN_PEEKO_104", "start": [16, 54], "end": [25, 75], "spacing": 6, "near": 2, "lost": 11, "stage_var": "VAR_TEMP_A", "avoid_objects": true, "end_script": "HoennSeek_EventScript_Peeko104End", "scatter_script": "HoennSeek_EventScript_PeekoLost"},
-  {"name": "PEEKO_106", "map": "Route106", "local_id": "LOCALID_HOENN_PEEKO_106", "start": [42, 11], "end": [65, 16], "spacing": 6, "near": 2, "lost": 11, "stage_var": "VAR_TEMP_B", "avoid_objects": true, "end_script": "HoennSeek_EventScript_Peeko106End", "scatter_script": "HoennSeek_EventScript_PeekoLost"}
+  {
+   "name": "PEEKO_104",
+   "map": "Route104",
+   "local_id": "LOCALID_HOENN_PEEKO_104",
+   "start": [
+    16,
+    54
+   ],
+   "end": [
+    25,
+    75
+   ],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_A",
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_Peeko104End",
+   "scatter_script": "HoennSeek_EventScript_PeekoLost"
+  },
+  {
+   "name": "PEEKO_106",
+   "map": "Route106",
+   "local_id": "LOCALID_HOENN_PEEKO_106",
+   "start": [
+    42,
+    11
+   ],
+   "end": [
+    65,
+    16
+   ],
+   "spacing": 6,
+   "near": 2,
+   "lost": 11,
+   "stage_var": "VAR_TEMP_B",
+   "avoid_objects": true,
+   "end_script": "HoennSeek_EventScript_Peeko106End",
+   "scatter_script": "HoennSeek_EventScript_PeekoLost"
+  },
+  {
+   "name": "PAST_FOREST",
+   "map": "IlexForest_Past_hoenn",
+   "local_id": "LOCALID_HOENN_PAST_LIGHT",
+   "start": [
+    16,
+    55
+   ],
+   "end": [
+    29,
+    7
+   ],
+   "spacing": 6,
+   "near": 2,
+   "lost": 17,
+   "stage_var": "VAR_HOENN_PAST_LIGHT",
+   "end_script": "HoennSeek_EventScript_PastLightEnd",
+   "scatter_script": "HoennSeek_EventScript_PastLightLost",
+   "wait_stop": [
+    33,
+    39
+   ],
+   "wait_script": "HoennSeek_EventScript_PastLightHalfway",
+   "wait_flag": "FLAG_HOENN_PAST_HALFWAY"
+  }
  ]
 }

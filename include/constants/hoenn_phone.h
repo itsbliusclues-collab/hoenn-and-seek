@@ -133,6 +133,8 @@
 #define HOENN_CALL_BOTTLE (HOENN_CALL_23_STORIES_FIRST + 7) // H10, MAY: you found one bottle, there are more
 #define HOENN_CALL_LIST   (HOENN_CALL_23_STORIES_FIRST + 8) // H17, BRENDAN: the museum has the S.S. CACTUS's passenger list
 
+#define HOENN_CALL_PAST_FOREST (HOENN_CALL_23_STORIES_FIRST + 26) // ETHAN or LYRA: the ILEX shrine is glowing (src/hoenn_past_forest.c)
+
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230
 #define HOENN_CALL_23_SHARED_LAST   239

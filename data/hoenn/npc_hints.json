@@ -4683,6 +4683,25 @@
         "The launch crew are only two parts short now!",
         "When that rocket goes up, the whole island will be on the front lawn. I've packed already."
       ]
+    },
+    "STORY_SHRINE_DAWN": {
+      "kind": "story",
+      "if": [
+        {
+          "flag": "FLAG_HOENN_SHRINE_OFFERED"
+        },
+        {
+          "not_flag": "FLAG_HOENN_PAST_FOREST_DONE"
+        },
+        {
+          "var": "VAR_AZALEA_TOWN_STATE",
+          "below": 10
+        }
+      ],
+      "text": [
+        "I walked home through ILEX FOREST last night. The dishes at the shrine were glowing!",
+        "My granny says it's no use going at night. Whatever lives there comes at first light."
+      ]
     }
   },
   "rumors": {
@@ -5346,7 +5365,8 @@
         "RUMOR_LAPRAS",
         "ERRAND2_BREEDER_HATCHED",
         "ERRAND2_BREEDER_HATCHED_AFTER",
-        "STORY_VISITOR_AARON"
+        "STORY_VISITOR_AARON",
+        "STORY_SHRINE_DAWN"
       ]
     },
     {
@@ -5361,7 +5381,8 @@
         "STORY_ERRAND_COACH",
         "STORY_ERRAND_HATCHED",
         "ERRAND2_GOLDENROD_MILTANK",
-        "ERRAND2_GOLDENROD_MILTANK_AFTER"
+        "ERRAND2_GOLDENROD_MILTANK_AFTER",
+        "STORY_SHRINE_DAWN"
       ]
     },
     {

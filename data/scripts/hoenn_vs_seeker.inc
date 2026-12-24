@@ -63,6 +63,7 @@ HoennSeek_EventScript_PhoneEventVsSeeker::
 	case HOENN_CALL_SINNOH, HoennSeek_EventScript_CallSinnoh
 	case HOENN_CALL_WALLY, HoennSeek_EventScript_CallWally @ hoenn_stories_wally.inc
 	case HOENN_CALL_LAUNCH, HoennSeek_EventScript_CallLaunch
+	case HOENN_CALL_PAST_FOREST, HoennSeek_EventScript_CallPastForest @ hoenn_past_forest.inc
 	releaseall @ no call matched: the end of the chain
 	end
 

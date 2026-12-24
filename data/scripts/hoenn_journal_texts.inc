@@ -302,7 +302,7 @@ HoennSeek_Text_JournalCelebiOfferingsRumor::
 	.string "The ILEX FOREST shrine has three\nempty dishes. Something grown in\lthree forests might fill them.$"
 
 HoennSeek_Text_JournalCelebiOfferingsFoundText::
-	.string "BERRIES grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
+	.string "CELEBI took you back to before the\nshrine was built. KURT's\lgrandfather still told the story,\lyears later.$"
 
 HoennSeek_Text_JournalCelebiOfferingsStep1::
 	.string "Berries planted in the soil of:\n{STR_VAR_2}. Come\lback the next day to see\lwhat grew.$"
@@ -311,7 +311,16 @@ HoennSeek_Text_JournalCelebiOfferingsStep2::
 	.string "Glowing berries gathered: {STR_VAR_1}\nof 3. Forests still to grow\lone: {STR_VAR_3}.$"
 
 HoennSeek_Text_JournalCelebiOfferingsStep3::
-	.string "All three glowing berries! Lay\nthem in the ILEX FOREST\lshrine's dishes.$"
+	.string "Lay the BERRIES down, then bring\nthe GS BALL to the shrine at dawn.$"
+
+HoennSeek_Text_JournalCelebiOfferingsStep4::
+	.string "The BERRIES are in the shrine's\ndishes. Bring the GS BALL there\lat dawn.$"
+
+HoennSeek_Text_JournalCelebiOfferingsStep5::
+	.string "The forest of long ago. Follow the\nlight, and don't lose it.$"
+
+HoennSeek_Text_JournalCelebiOfferingsFoundTextBefore::
+	.string "BERRIES grown in ILEX FOREST,\nVIRIDIAN FOREST and PETALBURG\lWOODS, set before the shrine.$"
 
 HoennSeek_Text_JournalHoneyTrailHint::
 	.string "Honey on a pine?$"

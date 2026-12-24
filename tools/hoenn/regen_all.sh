@@ -34,6 +34,7 @@ GENERATORS=(
     gen_hoenn_night_lights   # windows and street lamps that glow at night in HOENN (before anything that adds blocks to these tilesets)
     gen_hoenn_base_entrances # Johto/Kanto base entrance metatiles (before spots)
     gen_hoenn_base_spots     # secret base spots, chamber-bases
+    gen_hoenn_past_forest    # ILEX FOREST long ago: map and old colors (after the base entrances add to ILEX's tileset; Dec 23)
     gen_hoenn_squad_tiles    # the Squirtle Squad's leaves, pit and flower bed (Vermilion secondary, after the base entrances)
     gen_pangea_metatiles     # 2.2 extra metatiles for Pangea maps (before the composed maps that draw them)
     gen_pangea_mockups       # 2.2 biome mockups (their .bin is the base of each Pangea map; before composed maps)
