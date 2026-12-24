@@ -194,7 +194,9 @@ HoennSeek_EventScript_StarterFamilyTalk::
 	goto_if_ne VAR_RESULT, HOENN_KIN_NONE, HoennSeek_EventScript_StarterFamilyTalkMeets
 	goto_if_unset FLAG_HOENN_STARTER_FAMILY_MET, HoennSeek_EventScript_StarterFamilyTalkKin
 	goto_if_set FLAG_HOENN_STARTER_FAMILY_GIFT, HoennSeek_EventScript_StarterFamilyTalkKin
+	goto_if_eq VAR_STARTER_MON, 2, HoennSeek_EventScript_StarterFamilyTalkGift @ FERALIGATR is out of reach in the water: ask the TOTODILE ashore
 	goto_if_ne VAR_LAST_TALKED, VAR_0x8008, HoennSeek_EventScript_StarterFamilyTalkKin
+HoennSeek_EventScript_StarterFamilyTalkGift:
 	faceplayer
 	call HoennSeek_EventScript_StarterFamilyParentCry
 	waitmoncry

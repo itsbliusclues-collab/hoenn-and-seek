@@ -138,13 +138,13 @@ def family(which):
     s, t = play(s, F["way"], which + "_young", presses=30)
     check("first visit, first stage: scene then meeting", E.getflag(s, scene) and E.getflag(s, MET) and has(t, "noticed") and has(t, F["lines"][0]))
     check("full BAG: the gift waits", not E.getflag(s, GIFT))
-    if F["parent"]:
-        x, y, face = F["parent"]
-        s = unfill_items(s, f("unfull"))
-        s = at(s, F["map"], x, y, which + "_later")
-        t = E.talk(s, f(which + "_later2"), face=face, presses=9, shots=f"{OUT}/{which}_later")
-        show(which + " gift later", t)
-        check("the parent hands it over later", E.getflag(f(which + "_later2"), GIFT) and E.has_item(f(which + "_later2"), item))
+    # FERALIGATR is out in the water: ask the TOTODILE on the shore
+    x, y, face = F["parent"] or F["kid"]
+    s = unfill_items(s, f("unfull"))
+    s = at(s, F["map"], x, y, which + "_later")
+    t = E.talk(s, f(which + "_later2"), face=face, presses=9, shots=f"{OUT}/{which}_later")
+    show(which + " gift later", t)
+    check("the gift is handed over later", E.getflag(f(which + "_later2"), GIFT) and E.has_item(f(which + "_later2"), item))
 
 
 FILLED = []
