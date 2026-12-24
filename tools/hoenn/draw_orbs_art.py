@@ -237,7 +237,7 @@ def main():
         (rows, steam_key, 3, FLOOR, 8) for rows in STEAM])
     # Pacifidlog 0x2cb the shrine's stand
     add_metatiles("pacifidlog", list(range(384, 388)), 203, [
-        (STAND, dict(K=8, h=2, l=3, m=4, d=5), 8, 0x279 - 0x200, None)])
+        (STAND, dict(K=8, h=2, l=3, m=4, d=5), 8, 0x279 - 0x200, COVERED | 8)])
 
 
 if __name__ == "__main__":
