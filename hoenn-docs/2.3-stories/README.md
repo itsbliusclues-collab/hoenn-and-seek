@@ -61,7 +61,6 @@ Each story line is its own `v2.3-story-<slug>` branch and PR into `hoenn`.
 | Hoenn 12 | MOSSDEEP, SHOAL CAVE and SOOTOPOLIS: H63 the ARON in STEVEN's house, H64 the bell for SOOTOPOLIS, H65 the diving dare, H66 the door guard retires | built (branch `claude/project-thread-69m77y`, stacked on 11). |
 | Hoenn 13 | PACIFIDLOG and EVER GRANDE: H67 the CORSOLA reef, H68 the ELITE FOUR's open house (the LEAGUE closes on those SUNDAYS) | built (branch `claude/project-thread-69m77y`, stacked on 12). H24–H68 are all built; **next: the bigger ⭐ stories H1–H23.** |
 | Hoenn, the sea | H10–H17: the bottle notes, the diver's map, the fishing derby, PEEKO, BRINEY's last voyage, the drifting rafts, STERN's submarine, the last passenger | built (Dec 23, `notes/stories-sea.md`) |
-| Hoenn 13 | PACIFIDLOG and EVER GRANDE: H67 the CORSOLA reef, H68 the ELITE FOUR's open house (the LEAGUE closes on those SUNDAYS) | built (branch `claude/project-thread-69m77y`, stacked on 12). H24–H68 are all built. |
 | Hoenn H18–H23 | WALLY goes home, his remedy, VICTORY ROAD alone; the WINGULL, the LUNATONE and the MOSSDEEP launch | built (branch `claude/project-thread-hj3qok`). |
 | Hoenn teams | TEAM AQUA and TEAM MAGMA: H70 rescues, H71 core samples, H72 the apology tour, H73 the beach match, H74 the ex-grunts' jobs, H75 ARCHIE's SHARPEDO | built (branch `claude/project-thread-6rh3qp`) |
 | Hoenn H1–H9 | GABBY & TY, the BERRY growers, the lost history, SCOTT's scouts | built (branch `claude/project-thread-mg0mx7`, Dec 23) |

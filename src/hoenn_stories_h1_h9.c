@@ -39,6 +39,7 @@
 #include "script_menu.h"
 #include "script_pokemon_util.h"
 #include "string_util.h"
+#include "constants/battle_setup.h"
 #include "constants/berry.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"

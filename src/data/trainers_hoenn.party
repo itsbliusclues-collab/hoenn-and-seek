@@ -10471,12 +10471,38 @@ Gender: Male
 Music: Girl
 Items: Full Restore
 Double Battle: No
-AI: Check Bad Move
-/* 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c) */
+AI: Smart Trainer
 
-Linoone @ Nugget
-Level: 27
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Corphish @ Oran Berry
+Level: 44
+Nature: Adamant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Crabhammer
+- Night Slash
+- Protect
+- Aqua Jet
+
+Wailmer @ Sitrus Berry
+Level: 45
+Nature: Quiet
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Water Pulse
+- Rollout
+- Body Slam
+- Astonish
+
+Pelipper @ Mystic Water
+Level: 47
+Nature: Modest
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+- Surf
+- Air Slash
+- Protect
+- Roost
+
+/* 2.3 stories H18 and H20 (Dec 23): WALLY. The road team is the lead of his VICTORY ROAD
+   one, with the GARDEVOIR he finally trusts to close; the last team is his rematch team,
+   three levels up. */
 
 === TRAINER_ERNEST_2 ===
 Name: WALLY
@@ -10710,6 +10736,8 @@ Ability: Flash Fire
 - Flamethrower
 - Dark Pulse
 - Sludge Bomb
+- Protect
+
 /* 2.3 H9, SCOTT's scouts (src/hoenn_stories_h1_h9.c). The aces follow your progress, gaps kept; HALDEN stays at Lv 50. */
 
 === TRAINER_ANDRES_4 ===
@@ -11096,6 +11124,20 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Shadow Ball
 - Flamethrower
 - Hyper Voice
+- Protect
+
+/* 2.3 H69: the stolen ORBS (src/hoenn_stories_orbs.c) */
+
+=== TRAINER_MARIELA ===
+Name: GRUNT
+Class: Team Magma
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+Items: Full Restore
+AI: Smart Trainer
+
 Houndoom
 Level: 64
 Ability: Flash Fire
@@ -11122,46 +11164,6 @@ IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 - Earthquake
 - Rock Slide
 - Yawn
-
-=== TRAINER_MARIELA ===
-Name: GRUNT
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-Items: Full Restore
-AI: Smart Trainer
-
-Corphish @ Oran Berry
-Level: 44
-Nature: Adamant
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Crabhammer
-- Night Slash
-- Protect
-- Aqua Jet
-
-Wailmer @ Sitrus Berry
-Level: 45
-Nature: Quiet
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Water Pulse
-- Rollout
-- Body Slam
-- Astonish
-
-Pelipper @ Mystic Water
-Level: 47
-Nature: Modest
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Surf
-- Air Slash
-- Protect
-- Roost
-/* 2.3 stories H18 and H20 (Dec 23): WALLY. The road team is the lead of his VICTORY ROAD
-   one, with the GARDEVOIR he finally trusts to close; the last team is his rematch team,
-   three levels up. */
 
 === TRAINER_GEORGIA ===
 Name: GRUNT
