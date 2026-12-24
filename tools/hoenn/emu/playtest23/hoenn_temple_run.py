@@ -4,7 +4,7 @@ Run from a copy of ~/emu, like hoenn_orbs_run.py (whose helpers it borrows):
 begin    the day the ORB story ends (nothing yet), the crew, RIPTIDE's invitation
 door     ROUTE 129 by day and at night, the door both ways, up into the hall, the carvings
 streams  from the hall to the crown and back, on foot, along the streams
-crown    the scene from every tile you can talk from; the EGG and its moves; RIPTIDE is gone after
+crown    the scene from every tile you can talk from; the EGG and its moves; it hatches; RIPTIDE is gone after
 full     no room for the EGG, saved and reloaded, back with room
 after    the door for good, leaving after the EGG, ARCHIE, RIPTIDE meets MANAPHY from three sides
 call     BRENDAN
@@ -168,6 +168,16 @@ def crown():
         check(f"{tag}: the EGG", E.getflag(out, k("TEMPLE_GOT_EGG")) and sp == MANAPHY and TAIL_GLOW in moves and HEART_SWAP in moves)
         check(f"{tag}: in front of the crown", E.where(out)[1:3] == (8, 4))
         shot(out, f"{tag}_after")
+    # Hatch it: no cycles left, then walk until it does.
+    hatch = f"{OUT}/hatch.ss"
+    mon.set_friendship(E, at(out, CRADLE, 8, 9, "hg"), hatch, 1, 0)
+    E.run([f"loadstate {hatch}", "wait 10"] + ["press LEFT 16", "wait 4", "press RIGHT 16", "wait 4", "press B 4", "wait 4"] * 140
+          + sum([[f"shot {OUT}/hatch{i}.png", "press A 4", "wait 200"] for i in range(5)], []) + ["press B 4", "wait 200"] * 4 + [f"savestate {hatch}"])
+    subs = mon.read_mon(E, hatch, 1)[3]
+    sp, moves = struct.unpack_from("<H", subs[0], 0)[0] & 0x7FF, [v & 0x7FF for v in struct.unpack_from("<4H", subs[1], 0)]
+    is_egg = struct.unpack_from("<I", subs[3], 4)[0] >> 30 & 1
+    print("     hatched:", sp, moves, "still an EGG" if is_egg else "")
+    check("it hatches into MANAPHY", sp == MANAPHY and not is_egg and HEART_SWAP in moves)
     t = E.talk(out, f"{OUT}/again.ss", face="UP", presses=2)
     check("the crown again: leave it", has(t, "Leave the crown"))
     g = at(out, CRADLE, 8, 9, "later")

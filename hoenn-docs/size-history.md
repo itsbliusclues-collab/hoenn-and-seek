@@ -481,3 +481,4 @@ Add your row at the end.
 | Start-of-game settings and TRAINER STATS, merged with the night lights and the runs that limit catching (Dec 23, Brock) | 26,458,580 / 6,929 KB | 26,574,884 / 6,815 KB | 256,376 B (97.80%, release, unchanged) |
 | 2.3 H69: the stolen ORBS, BLAZE and RIPTIDE, five maps, eight trainers (Dec 23): +34,864 B release, +35,024 B debug | 26,493,444 / 6,895 KB | 26,609,908 / 6,781 KB | 256,376 B (97.80%, release, unchanged) |
 | RAYQUAZA's story on SKY PILLAR and at the EMBEDDED TOWER (Dec 24): +6,624 B release, +6,288 B debug | 26,500,068 / 6,889 KB | 26,616,196 / 6,775 KB | 256,376 B (97.80%, release, unchanged) |
+| 2.3 H76: the MANAPHY temple, four maps, its own tileset (Dec 24): +20,640 B release, +20,800 B debug | 26,520,708 / 6,869 KB | 26,636,996 / 6,755 KB | 256,376 B (97.80%, release, unchanged) |
