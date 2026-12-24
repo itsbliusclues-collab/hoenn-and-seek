@@ -1137,6 +1137,10 @@
      "found_text": "The signal, logged night after night. It came with a ticket to a far island.",
      "found": [{"flag": "FLAG_HOENN_DEOXYS_TICKET"}],
      "heard": {"rumors": ["DEOXYS_SIGNAL"], "lines": ["STORY_SIGNAL"], "calls": ["HOENN_CALL_DEOXYS"]},
+     "progress": [
+      {"if": [{"flag": "FLAG_HOENN_DAILY_LAUNCH_SIGNAL"}],
+       "text": "MOSSDEEP's rocket went up today, and the signal answered it. Tonight it's twice as strong, so the scientist's readings count for two nights."}
+     ],
      "when": {"times": ["night"]}},
     {"key": "RYAN_RUNS", "page": "hoenn", "hint": "A loud trainer?", "title": "RYAN",
      "rumor": "A man at the BATTLE FRONTIER only speaks Mandarin, and he has a lot to say. He's in a different building each day.",
@@ -1832,6 +1836,89 @@
      "found_text": "You beat RILEY outside MT. SILVER. He gave you a RIOLU EGG, and he still reads your lead POKéMON's aura whenever you visit.",
      "found": [{"flag": "FLAG_HOENN_BEAT_RILEY"}],
      "heard": {"lines": ["STORY_RILEY"]},
-     "progress": [{"if": [{"flag": "FLAG_HOENN_MET_RILEY"}], "text": "RILEY trains with his LUCARIO outside MT. SILVER. He'll battle you once a week."}]}
+     "progress": [{"if": [{"flag": "FLAG_HOENN_MET_RILEY"}], "text": "RILEY trains with his LUCARIO outside MT. SILVER. He'll battle you once a week."}]},
+    {"key": "WALLY_HOME", "page": "hoenn", "hint": "A long way home?", "title": "WALLY goes home",
+     "rumor": "WALLY trains at PROF. BIRCH's lab now, and he hasn't been home to PETALBURG once. Something's on his mind.",
+     "found_text": "I walked WALLY through RUSTURF TUNNEL and he told his parents he's staying a trainer. His father gave me the SOOTHE BELL he wore as a boy.",
+     "found": [{"var": "VAR_HOENN_STORY_WALLY", "min": 5}],
+     "heard": {"lines": ["STORY_WALLY_HOME"]},
+     "progress": [
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 1}],
+       "text": "WALLY wants to walk home through RUSTURF TUNNEL with me. He's waiting at his cousin WANDA's house in VERDANTURF."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 2}],
+       "text": "WALLY is just inside RUSTURF TUNNEL, by VERDANTURF. The way out to ROUTE 116 is at the west end."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 3}],
+       "text": "WALLY wants to battle me on ROUTE 104, where the road turns in to PETALBURG."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 4}],
+       "text": "WALLY went on to his parents' house in PETALBURG. He asked me to come too."}
+     ]},
+    {"key": "WALLY_REMEDY", "page": "hoenn", "hint": "A whistle?", "title": "Air at LAVARIDGE",
+     "rumor": "The herbalist in LAVARIDGE's HERB SHOP knows a remedy for the lungs. WALLY's mother in PETALBURG might want to hear of it.",
+     "found_text": "I brought WALLY's mother a remedy made from ROUTE 119's REVIVAL HERB and LAVARIDGE's steam. The HERB SHOP sells rarer herbs now.",
+     "found": [{"var": "VAR_HOENN_STORY_WALLY", "min": 9}],
+     "heard": {"lines": ["STORY_WALLY_REMEDY"]},
+     "progress": [
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 6}],
+       "text": "WALLY's mother wants something for his breathing. The herbalist in LAVARIDGE's HERB SHOP may know a remedy."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 7}],
+       "text": "The herbalist needs a fresh herb from the river in ROUTE 119's south, right after a storm, and steam from the spring a CAMERUPT won't leave."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 7}, {"flag": "FLAG_HOENN_REMEDY_HERB"}],
+       "text": "I have the fresh herb. Now for the hot spring's steam. The CAMERUPT in it wants an evening sun, or SUNNY DAY."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 7}, {"flag": "FLAG_HOENN_REMEDY_STEAM"}],
+       "text": "I have the steam. A fresh herb comes up by the river in ROUTE 119's south on a storm day and the day after."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 7}, {"flag": "FLAG_HOENN_REMEDY_HERB"}, {"flag": "FLAG_HOENN_REMEDY_STEAM"}],
+       "text": "I have the herb and the steam. Back to LAVARIDGE's HERB SHOP!"},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 8}],
+       "text": "The remedy's ready. WALLY's mother is waiting for it in PETALBURG."}
+     ]},
+    {"key": "WALLY_ROAD", "page": "hoenn", "hint": "Eleven rests?", "title": "WALLY alone",
+     "rumor": "WALLY promised his father he'd walk all of VICTORY ROAD, end to end, on his own.",
+     "found_text": "WALLY walked all of VICTORY ROAD and gave me a DAWN STONE. He lives at EVER GRANDE's POKéMON CENTER now, with a prize for me every week I win.",
+     "found": [{"var": "VAR_HOENN_STORY_WALLY", "min": 12}],
+     "heard": {"lines": ["STORY_WALLY_ROAD"], "calls": ["HOENN_CALL_WALLY"]},
+     "progress": [
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 9}],
+       "text": "WALLY is about to walk VICTORY ROAD alone. He'll call me, or I can see him at PROF. BIRCH's lab."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 10}],
+       "text": "WALLY went into VICTORY ROAD alone. He said to look for him past the first ladder down."},
+      {"if": [{"var": "VAR_HOENN_STORY_WALLY", "min": 11}],
+       "text": "WALLY and his GARDEVOIR will be at VICTORY ROAD's far end, by the way out to the LEAGUE."}
+     ]},
+    {"key": "LAUNCH_GULLS", "page": "hoenn", "hint": "Launch on hold?", "title": "Gulls on the pad",
+     "rumor": "MOSSDEEP's launch is on hold: WINGULL are nesting all around the SPACE CENTER's pad.",
+     "found_text": "I coaxed three pairs of WINGULL off MOSSDEEP's launch pad: with a snack, a fishing line and a splash. The scientist gave me a STAR PIECE.",
+     "found": [{"flag": "FLAG_HOENN_GULLS_DONE"}],
+     "heard": {"lines": ["STORY_LAUNCH_GULLS"]},
+     "progress": [
+      {"if": [{"flag": "FLAG_HOENN_GULLS_TOLD"}], "list": [{"if": {"flag": "FLAG_HOENN_HIDE_GULLS_FRONT"}, "name": "FRONT"}, {"if": {"flag": "FLAG_HOENN_HIDE_GULLS_CLIFF"}, "name": "EAST SIDE"}, {"if": {"flag": "FLAG_HOENN_HIDE_GULLS_BACK"}, "name": "BACK"}], "list_min": 0,
+       "text": "Three WINGULL pairs, three ways: a POKéBLOCK in front, a fishing rod on the east side, a splash behind the building. Moved: {STR_VAR_1} of 3."}
+     ]},
+    {"key": "WINDOW_LUNATONE", "page": "hoenn", "hint": "A moon indoors?", "title": "Moon over MOSSDEEP",
+     "rumor": "Something round glows in the upstairs window of MOSSDEEP's SPACE CENTER at night.",
+     "found_text": "I led the LUNATONE from the SPACE CENTER's window home to METEOR FALLS. It left me a MOON STONE, and the scientist turned its hum into TM120 SIGNAL BEAM.",
+     "found": [{"flag": "FLAG_HOENN_LUNATONE_HOME"}],
+     "heard": {"lines": ["STORY_WINDOW_LUNATONE"]},
+     "when": {"times": ["night"]},
+     "progress": [
+      {"if": [{"flag": "FLAG_HOENN_LUNATONE_FOLLOWING"}],
+       "text": "The LUNATONE is following me. It wants to go to METEOR FALLS, and it only travels by night."}
+     ]},
+    {"key": "MOSSDEEP_LAUNCH", "page": "hoenn", "hint": "Countdown?", "title": "MOSSDEEP launch",
+     "rumor": "MOSSDEEP's launch crew are two parts short of their next rocket.",
+     "found_text": "I saw MOSSDEEP's rocket off from the SPACE CENTER's front lawn and got a COMET SHARD. They launch every fourth SUNDAY now.",
+     "found": [{"flag": "FLAG_HOENN_LAUNCH_DONE"}],
+     "heard": {"lines": ["STORY_LAUNCH"], "calls": ["HOENN_CALL_LAUNCH"]},
+     "progress": [
+      {"if": [{"flag": "FLAG_HOENN_LAUNCH_TOLD"}],
+       "text": "The SPACE CENTER needs WATTSON's battery from MAUVILLE, once his bet with LT. SURGE is over, and a guidance chip from DEVON's 2F."},
+      {"if": [{"flag": "FLAG_HOENN_LAUNCH_TOLD"}, {"flag": "FLAG_HOENN_LAUNCH_BATTERY"}],
+       "text": "I have WATTSON's battery. The guidance chip is on DEVON's 2F in RUSTBORO."},
+      {"if": [{"flag": "FLAG_HOENN_LAUNCH_TOLD"}, {"flag": "FLAG_HOENN_LAUNCH_CHIP"}],
+       "text": "I have DEVON's chip. WATTSON in MAUVILLE gives up his battery once his bet with LT. SURGE is over."},
+      {"if": [{"flag": "FLAG_HOENN_LAUNCH_TOLD"}, {"flag": "FLAG_HOENN_LAUNCH_BATTERY"}, {"flag": "FLAG_HOENN_LAUNCH_CHIP"}],
+       "text": "I have both parts! Now to bring them to MOSSDEEP's SPACE CENTER."},
+      {"if": [{"flag": "FLAG_HOENN_LAUNCH_READY"}],
+       "text": "The rocket launches on the next SUNDAY, before dark. Everyone meets on the SPACE CENTER's front lawn."}
+     ]}
   ]
 }

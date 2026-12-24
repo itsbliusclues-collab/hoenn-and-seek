@@ -135,6 +135,7 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Reward:** DAWN STONE ("for when you need it"); WALLY moves to EVER GRANDE's PC and offers a weekly rematch.
 - **Build:** follow code (WALLY walks behind you), his existing trainer at new levels.
 - **Decide:** **WALLY's team at the end** (Claude scales his Emerald team on the ladder).
+- *Built (Dec 23): as designed. The HERB SHOP already sold the planned reward, so it adds BIG ROOT, MENTAL HERB, WHITE HERB and POWER HERB. His last team is Lv 86–89.*
 - **Needs from you:** nothing.
 
 ### H21–H23. MOSSDEEP launch
@@ -152,6 +153,7 @@ Emerald's roaming TV crew is on ROUTES 111, 118 and 120 already, and Emerald's T
 - **Reward:** COMET SHARD; a launch every fourth SUNDAY afterwards (a smaller scene).
 - **Build:** the launch itself has no rocket sprite in the game. Options: off-screen (smoke rising from behind the SPACE CENTER, shake, a light streak), or a new rocket sprite.
 - **Decide:** **off-screen launch** (default) or a rocket sprite.
+- *Built (Dec 23): H21–H23, with the off-screen launch. Nothing in H18–H23 needs H1–H17.*
 - **Needs from you:** a rocket sprite only if you want it seen.
 
 ---
@@ -208,7 +210,7 @@ From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHO
 - **Story:** her boyfriend dug RUSTURF by hand to reach her. Now he wants to propose and dropped the ring in the tunnel's rubble. ROCK SMASH the right rocks (three rocks; WHISMUR in the way).
 - **Reward:** a slice of wedding cake (a RARE CANDY); WALLY's at the wedding if H18 is done.
 
-**Built (Hoenn 2):** the three rocks show in RUSTURF's east end once he's asked; the WHISMUR naps against the third (talk to it first). He proposes on the spot. The WALLY line waits for H18.
+**Built (Hoenn 2):** the three rocks show in RUSTURF's east end once he's asked; the WHISMUR naps against the third (talk to it first). He proposes on the spot. WALLY's line came with H18.
 
 ---
 

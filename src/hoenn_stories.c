@@ -167,6 +167,8 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
     for (i = 0; i < ARRAY_COUNT(sStoryTrainers); i++)
         if (GetTrainerStructFromId(sStoryTrainers[i]) == trainer)
             return TRUE;
+    if (HoennIsWallyStoryTrainer(trainer)) // H18, H20 (src/hoenn_stories_wally.c)
+        return TRUE;
     if (HoennIsVisitorTrainer(trainer)) // the Sinnoh visitors (src/hoenn_visitors.c)
         return TRUE;
     return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)
@@ -638,6 +640,8 @@ extern const u8 HoennSeek_EventScript_AronFollower[];
 
 bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 {
+    if (HoennWallyFollowerOverride(species, shiny, female)) // H18 WALLY, H22 the LUNATONE
+        return TRUE;
     if (FlagGet(FLAG_HOENN_ARON_FOLLOWING))
     {
         *species = SPECIES_ARON;
@@ -656,6 +660,8 @@ bool32 HoennStoriesFollowerOverride(u32 *species, bool32 *shiny, bool32 *female)
 // Talking to her while she follows.
 const u8 *HoennStoriesFollowerScript(void)
 {
+    if (HoennWallyFollowerScript() != NULL)
+        return HoennWallyFollowerScript();
     if (FlagGet(FLAG_HOENN_ARON_FOLLOWING))
         return HoennSeek_EventScript_AronFollower;
     return FlagGet(FLAG_HOENN_JYNX_FOLLOWING) ? HoennSeek_EventScript_JynxFollower : NULL;

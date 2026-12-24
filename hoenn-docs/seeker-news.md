@@ -3,7 +3,7 @@
 Written by tools/hoenn/gen_hoenn_seeker_news.py (regen_all.sh). What each phone trainer counts as near them,
 and which journal entries their calls can tell (data/hoenn/seeker_news.json decides the rest).
 
-137 entries can be news; 76 trainers have a nearby list.
+143 entries can be news; 76 trainers have a nearby list.
 
 ## Journal entries
 
@@ -144,6 +144,12 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - VISITOR_PAUL: BATTLE_FRONTIER, ROUTE_34
 - VISITOR_ZOEY: LILYCOVE_CITY
 - VISITOR_RILEY: MT_SILVER
+- WALLY_HOME: PETALBURG_CITY
+- WALLY_REMEDY: LAVARIDGE_TOWN, PETALBURG_CITY
+- WALLY_ROAD: VICTORY_ROAD, VICTORY_ROAD_HNS
+- LAUNCH_GULLS: MOSSDEEP_CITY
+- WINDOW_LUNATONE: MOSSDEEP_CITY
+- MOSSDEEP_LAUNCH: MOSSDEEP_CITY
 
 ## Left out
 

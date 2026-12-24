@@ -144,6 +144,11 @@
       "map": "CeladonCity_hns",
       "events": ["LOCALID_HOENN_GREEN_STRANGER", "LOCALID_HOENN_GREEN_DITTO"],
       "reason": "GREEN's DITTO is the stranger: the reveal removes her and adds the DITTO on her tile (hoenn_green.inc), and HoennUpdateGreen sets the DITTO's flag on every load."
+    },
+    {
+      "map": "RusturfTunnel",
+      "events": ["LOCALID_RUSTURF_TUNNEL_PEEKO", "LOCALID_HOENN_WALLY_WHISMUR"],
+      "reason": "PEEKO is here during Emerald's story, before the tunnel is opened; WALLY's walk (H18) needs FLAG_RUSTURF_TUNNEL_OPENED."
     }
   ]
 }

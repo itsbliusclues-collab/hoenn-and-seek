@@ -1006,3 +1006,14 @@ gSpecials::
 	def_special HoennLeaveOffScreen           @ Dec 22 event review: walk, run or fly off screen (hoenn_jenny.c)
 	def_special HasEnoughMonsForTrainerDouble @ Dec 23: PARTY LIMIT 1 and double battles (script_pokemon_util.c)
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
+	def_special HoennWallyWalkStart           @ 2.3 H18-H23 (hoenn_stories_wally.c), down to HoennLaunchSmoke
+	def_special HoennPlaceWhereFollowerIs
+	def_special HoennSpringLightIsRight
+	def_special HoennTakePokeblock
+	def_special HoennGiveGullPokeblock
+	def_special HoennHasAnyRod
+	def_special HoennPartyCanSplash
+	def_special HoennLaunchIsToday
+	def_special HoennLaunchBegun
+	def_special HoennLaunchSmoke
+	def_special HoennWallyWeeklyPrize

@@ -14,6 +14,7 @@ PetalburgCity_WallysHouse_EventScript_PlayerWallysDadFaceEachOther::
 
 PetalburgCity_WallysHouse_OnFrame:
 	map_script_2 VAR_PETALBURG_CITY_STATE, 4, PetalburgCity_WallysHouse_EventScript_GiveHMSurf
+	map_script_2 VAR_HOENN_STORY_WALLY, HOENN_WALLY_AT_HOME, HoennSeek_EventScript_WallyHome @ Hoenn & Seek 2.3 H18
 	.2byte 0
 
 PetalburgCity_WallysHouse_EventScript_GiveHMSurf::

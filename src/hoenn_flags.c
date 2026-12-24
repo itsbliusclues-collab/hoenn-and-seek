@@ -313,6 +313,7 @@ static const u16 sNightlyFlags[] = {
     FLAG_HOENN_DAILY_SANCTUM_MURAL,   // part 28: once a night
     FLAG_HOENN_DAILY_AMPHAROS_BERRY,  // part 32: one BERRY a night
     FLAG_HOENN_DAILY_JIRACHI_GONE,    // part 37 (fixed in 38): knocked out tonight
+    FLAG_HOENN_DAILY_LAUNCH_SIGNAL,   // H23: the night after a MOSSDEEP launch
     FLAG_HOENN_DAILY_ERRAND_MUSIC_BOX, // Kanto errands B: the music box plays a little each night
 };
 

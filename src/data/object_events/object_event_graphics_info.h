@@ -1098,7 +1098,11 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTree = {
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeEarlyStages = {
     .tileTag = TAG_NONE,
+#if IS_HNS
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_4_HNS, // Hoenn & Seek H19: the herb on ROUTE 119. Real berry trees bring
+#else                                              // their own palette and pictures (SetBerryTreeGraphicsById)
     .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
+#endif
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
@@ -1111,7 +1115,11 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeEarlyStag
     .oam = &gObjectEventBaseOam_16x16,
     .subspriteTables = sOamTables_16x16,
     .anims = sAnimTable_BerryTree,
+#if IS_HNS
+    .images = sPicTable_HoennHerb,
+#else
     .images = sPicTable_PechaBerryTree,
+#endif
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BerryTreeLateStages = {

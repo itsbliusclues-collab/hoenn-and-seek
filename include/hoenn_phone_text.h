@@ -19,6 +19,7 @@ extern const u8 HoennSeek_Text_BrendanPhone6[];
 extern const u8 HoennSeek_Text_BrendanPhone7[];
 extern const u8 HoennSeek_Text_WallyPhone0[];
 extern const u8 HoennSeek_Text_WallyPhone1[];
+extern const u8 HoennSeek_Text_WallyPhone2[];
 
 // 2.1-15: ETHAN and LYRA, in data/scripts/hoenn_2_1_lane_a.inc.
 

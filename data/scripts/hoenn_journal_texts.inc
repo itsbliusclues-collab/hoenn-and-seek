@@ -2593,6 +2593,9 @@ HoennSeek_Text_JournalDeoxysSignalFoundText::
 HoennSeek_Text_JournalDeoxysSignalWhen::
 	.string "At night.$"
 
+HoennSeek_Text_JournalDeoxysSignalStep1::
+	.string "MOSSDEEP's rocket went up today,\nand the signal answered it.\lTonight it's twice as strong, so\lthe scientist's readings count for\ltwo nights.$"
+
 HoennSeek_Text_JournalRyanRunsHint::
 	.string "A loud trainer?$"
 
@@ -4104,4 +4107,139 @@ HoennSeek_Text_JournalVisitorRileyFoundText::
 
 HoennSeek_Text_JournalVisitorRileyStep1::
 	.string "RILEY trains with his LUCARIO\noutside MT. SILVER. He'll battle\lyou once a week.$"
+
+HoennSeek_Text_JournalWallyHomeHint::
+	.string "A long way home?$"
+
+HoennSeek_Text_JournalWallyHomeTitle::
+	.string "WALLY goes home$"
+
+HoennSeek_Text_JournalWallyHomeRumor::
+	.string "WALLY trains at PROF. BIRCH's lab\nnow, and he hasn't been home to\lPETALBURG once. Something's on\lhis mind.$"
+
+HoennSeek_Text_JournalWallyHomeFoundText::
+	.string "I walked WALLY through RUSTURF\nTUNNEL and he told his parents\lhe's staying a trainer. His father\lgave me the SOOTHE BELL he wore as\la boy.$"
+
+HoennSeek_Text_JournalWallyHomeStep1::
+	.string "WALLY wants to walk home through\nRUSTURF TUNNEL with me. He's\lwaiting at his cousin WANDA's\lhouse in VERDANTURF.$"
+
+HoennSeek_Text_JournalWallyHomeStep2::
+	.string "WALLY is just inside RUSTURF\nTUNNEL, by VERDANTURF. The way out\lto ROUTE 116 is at the west end.$"
+
+HoennSeek_Text_JournalWallyHomeStep3::
+	.string "WALLY wants to battle me on ROUTE\n104, where the road turns in\lto PETALBURG.$"
+
+HoennSeek_Text_JournalWallyHomeStep4::
+	.string "WALLY went on to his parents'\nhouse in PETALBURG. He asked me to\lcome too.$"
+
+HoennSeek_Text_JournalWallyRemedyHint::
+	.string "A whistle?$"
+
+HoennSeek_Text_JournalWallyRemedyTitle::
+	.string "Air at LAVARIDGE$"
+
+HoennSeek_Text_JournalWallyRemedyRumor::
+	.string "The herbalist in LAVARIDGE's HERB\nSHOP knows a remedy for the lungs.\lWALLY's mother in PETALBURG might\lwant to hear of it.$"
+
+HoennSeek_Text_JournalWallyRemedyFoundText::
+	.string "I brought WALLY's mother a remedy\nmade from ROUTE 119's REVIVAL HERB\land LAVARIDGE's steam. The HERB\lSHOP sells rarer herbs now.$"
+
+HoennSeek_Text_JournalWallyRemedyStep1::
+	.string "WALLY's mother wants something for\nhis breathing. The herbalist in\lLAVARIDGE's HERB SHOP may know\la remedy.$"
+
+HoennSeek_Text_JournalWallyRemedyStep2::
+	.string "The herbalist needs a fresh herb\nfrom the river in ROUTE 119's\lsouth, right after a storm, and\lsteam from the spring a CAMERUPT\lwon't leave.$"
+
+HoennSeek_Text_JournalWallyRemedyStep3::
+	.string "I have the fresh herb. Now for the\nhot spring's steam. The CAMERUPT\lin it wants an evening sun, or\lSUNNY DAY.$"
+
+HoennSeek_Text_JournalWallyRemedyStep4::
+	.string "I have the steam. A fresh herb\ncomes up by the river in ROUTE\l119's south on a storm day and the\lday after.$"
+
+HoennSeek_Text_JournalWallyRemedyStep5::
+	.string "I have the herb and the steam.\nBack to LAVARIDGE's HERB SHOP!$"
+
+HoennSeek_Text_JournalWallyRemedyStep6::
+	.string "The remedy's ready. WALLY's mother\nis waiting for it in PETALBURG.$"
+
+HoennSeek_Text_JournalWallyRoadHint::
+	.string "Eleven rests?$"
+
+HoennSeek_Text_JournalWallyRoadTitle::
+	.string "WALLY alone$"
+
+HoennSeek_Text_JournalWallyRoadRumor::
+	.string "WALLY promised his father he'd\nwalk all of VICTORY ROAD, end to\lend, on his own.$"
+
+HoennSeek_Text_JournalWallyRoadFoundText::
+	.string "WALLY walked all of VICTORY ROAD\nand gave me a DAWN STONE. He lives\lat EVER GRANDE's POKéMON CENTER\lnow, with a prize for me every\lweek I win.$"
+
+HoennSeek_Text_JournalWallyRoadStep1::
+	.string "WALLY is about to walk VICTORY\nROAD alone. He'll call me, or I\lcan see him at PROF. BIRCH's lab.$"
+
+HoennSeek_Text_JournalWallyRoadStep2::
+	.string "WALLY went into VICTORY ROAD\nalone. He said to look for him\lpast the first ladder down.$"
+
+HoennSeek_Text_JournalWallyRoadStep3::
+	.string "WALLY and his GARDEVOIR will be at\nVICTORY ROAD's far end, by the way\lout to the LEAGUE.$"
+
+HoennSeek_Text_JournalLaunchGullsHint::
+	.string "Launch on hold?$"
+
+HoennSeek_Text_JournalLaunchGullsTitle::
+	.string "Gulls on the pad$"
+
+HoennSeek_Text_JournalLaunchGullsRumor::
+	.string "MOSSDEEP's launch is on hold:\nWINGULL are nesting all around the\lSPACE CENTER's pad.$"
+
+HoennSeek_Text_JournalLaunchGullsFoundText::
+	.string "I coaxed three pairs of WINGULL\noff MOSSDEEP's launch pad: with a\lsnack, a fishing line and a\lsplash. The scientist gave me a\lSTAR PIECE.$"
+
+HoennSeek_Text_JournalLaunchGullsStep1::
+	.string "Three WINGULL pairs, three ways: a\nPOKéBLOCK in front, a fishing rod\lon the east side, a splash behind\lthe building. Moved: {STR_VAR_1}\lof 3.$"
+
+HoennSeek_Text_JournalWindowLunatoneHint::
+	.string "A moon indoors?$"
+
+HoennSeek_Text_JournalWindowLunatoneTitle::
+	.string "Moon over MOSSDEEP$"
+
+HoennSeek_Text_JournalWindowLunatoneRumor::
+	.string "Something round glows in the\nupstairs window of MOSSDEEP's\lSPACE CENTER at night.$"
+
+HoennSeek_Text_JournalWindowLunatoneFoundText::
+	.string "I led the LUNATONE from the SPACE\nCENTER's window home to METEOR\lFALLS. It left me a MOON STONE,\land the scientist turned its hum\linto TM120 SIGNAL BEAM.$"
+
+HoennSeek_Text_JournalWindowLunatoneWhen::
+	.string "At night.$"
+
+HoennSeek_Text_JournalWindowLunatoneStep1::
+	.string "The LUNATONE is following me. It\nwants to go to METEOR FALLS, and\lit only travels by night.$"
+
+HoennSeek_Text_JournalMossdeepLaunchHint::
+	.string "Countdown?$"
+
+HoennSeek_Text_JournalMossdeepLaunchTitle::
+	.string "MOSSDEEP launch$"
+
+HoennSeek_Text_JournalMossdeepLaunchRumor::
+	.string "MOSSDEEP's launch crew are two\nparts short of their next rocket.$"
+
+HoennSeek_Text_JournalMossdeepLaunchFoundText::
+	.string "I saw MOSSDEEP's rocket off from\nthe SPACE CENTER's front lawn and\lgot a COMET SHARD. They launch\levery fourth SUNDAY now.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep1::
+	.string "The SPACE CENTER needs WATTSON's\nbattery from MAUVILLE, once his\lbet with LT. SURGE is over, and a\lguidance chip from DEVON's 2F.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep2::
+	.string "I have WATTSON's battery. The\nguidance chip is on DEVON's 2F\lin RUSTBORO.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep3::
+	.string "I have DEVON's chip. WATTSON in\nMAUVILLE gives up his battery once\lhis bet with LT. SURGE is over.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep4::
+	.string "I have both parts! Now to bring\nthem to MOSSDEEP's SPACE CENTER.$"
+
+HoennSeek_Text_JournalMossdeepLaunchStep5::
+	.string "The rocket launches on the next\nSUNDAY, before dark. Everyone\lmeets on the SPACE CENTER's\lfront lawn.$"
 

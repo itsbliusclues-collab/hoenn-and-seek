@@ -124,6 +124,8 @@
 #define HOENN_CALL_23_STORIES_FIRST 200
 #define HOENN_CALL_23_STORIES_LAST  229
 #define HOENN_CALL_ROBIN (HOENN_CALL_23_STORIES_FIRST + 0) // K11: ROBIN made it to INDIGO PLATEAU
+#define HOENN_CALL_WALLY (HOENN_CALL_23_STORIES_FIRST + 9) // H20: WALLY is going into VICTORY ROAD alone (src/hoenn_stories_wally.c)
+#define HOENN_CALL_LAUNCH (HOENN_CALL_23_STORIES_FIRST + 10) // H23: MAY, it's launch day in MOSSDEEP
 
 // ---- Hoenn & Seek 2.3 shared: the Vs. Seeker (src/hoenn_vs_seeker.c, data/scripts/hoenn_vs_seeker.inc) ----
 #define HOENN_CALL_23_SHARED_FIRST  230

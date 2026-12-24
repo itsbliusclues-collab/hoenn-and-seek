@@ -1674,8 +1674,10 @@ HoennSeek_EventScript_MtMoonJirachiEnd:
 HoennSeek_EventScript_SignalScientist::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_SignalLunatone @ 2.3 H22 (hoenn_stories_wally.inc)
 	goto_if_set FLAG_HOENN_DEOXYS_TICKET, HoennSeek_EventScript_SignalAfter
 	specialvar VAR_RESULT, HoennDeoxysSignalNight
+	call HoennSeek_EventScript_SignalAfterLaunch @ 2.3 H23: the night after a launch
 	goto_if_eq VAR_RESULT, 0, HoennSeek_EventScript_SignalDay
 	goto_if_ge VAR_HOENN_DEOXYS_SIGNAL, HOENN_DEOXYS_NIGHTS, HoennSeek_EventScript_SignalTicket
 	goto_if_eq VAR_RESULT, 1, HoennSeek_EventScript_SignalSameNight

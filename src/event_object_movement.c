@@ -490,6 +490,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_anims.h"
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
+#include "data/hoenn_remedy_herb.h" // Hoenn & Seek (2.3 H19)
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 #include "data/object_events/hoenn_friend_graphics_info.h" // Hoenn & Seek 2.1-13
@@ -2362,6 +2363,8 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(u32 species, bool32 
 #if IS_HNS
     if (HoennIsKangaBabyGfx(species)) // Hoenn & Seek (2.0 part 30a)
         return &sHoennKangaBabyGraphicsInfo;
+    if (HoennIsWallyFollowGfx(species)) // Hoenn & Seek 2.3 H18: WALLY walks behind you
+        return GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_WALLY);
 #endif
 #if OW_POKEMON_OBJECT_EVENTS
     switch (species)

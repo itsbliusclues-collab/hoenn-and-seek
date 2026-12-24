@@ -541,6 +541,9 @@ u16 HoennDeoxysSignalNight(void)
     VarSet(VAR_HOENN_DEOXYS_NIGHT, night);
     if (VarGet(VAR_HOENN_DEOXYS_SIGNAL) < HOENN_DEOXYS_NIGHTS)
         VarSet(VAR_HOENN_DEOXYS_SIGNAL, VarGet(VAR_HOENN_DEOXYS_SIGNAL) + 1);
+    // 2.3 H23: the night after a launch it's twice as strong, so it counts for two.
+    if (FlagGet(FLAG_HOENN_DAILY_LAUNCH_SIGNAL) && VarGet(VAR_HOENN_DEOXYS_SIGNAL) < HOENN_DEOXYS_NIGHTS)
+        VarSet(VAR_HOENN_DEOXYS_SIGNAL, VarGet(VAR_HOENN_DEOXYS_SIGNAL) + 1);
     return 2;
 }
 

@@ -1,6 +1,6 @@
-# 2.3 stories: HOENN (H24–H68)
+# 2.3 stories: HOENN (H18–H68)
 
-Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H24–H68 are built; the bigger ones (H1–H23, and AQUA and MAGMA's H69–H76) aren't.
+Read this before you change a Hoenn story, or the towns' NPCs it hooks into. The designs, Brock's answers and his standing rules are in `hoenn-docs/2.3-stories/` (`hoenn.md`, `hoenn-teams.md`, `README.md`). H18–H68 are built; H1–H17 and AQUA and MAGMA's H69–H76 have their own threads (`hoenn-docs/last-content-plan.md`).
 
 **How a story is built:** like Kanto's (`stories-kanto.md`, top), with `src/hoenn_stories_hoenn.c` (`HoennUpdateStoriesHoenn()` runs first in `HoennUpdateStories`), `data/scripts/hoenn_stories_hoenn.inc` and `HOENN_23_HOENN_FLAGS`. Trainers are `LATE_TRAINERS` slots named M–Z. Tests: `tools/hoenn/emu/playtest23/hoenn_stories_h<N>_run.py [story|all]`.
 
@@ -184,3 +184,21 @@ Flags `HOENN_23_HOENN_FLAGS` + 0xA9–0xAC, daily + 0x0A, var + 0x10; journal 20
 - **H68:** `HoennE4OpenHouseToday()` (WALLACE beaten and `GetDayOfWeek()` SUNDAY; `specialvar HoennE4OpenHouse`) decides `FLAG_HOENN_HIDE_E4_OPEN_HOUSE` (SIDNEY (10,6), PHOEBE (10,7), GLACIA (13,6), DRAKE (11,8) in `EverGrandeCity_PokemonCenter_1F`) and `FLAG_HOENN_E4_OPEN_HOUSE_AWAY`, which the table's EXPERT takes (so his generated MEDITITE does too; PHOEBE sits on his chair, a `stack_exceptions.json` entry).
 - **The LEAGUE is closed on those days:** the LEAGUE 1F OnTransition `call`s `HoennSeek_EventScript_LeagueSundayArm` before the guards are placed (it clears `FLAG_ENTERED_ELITE_FOUR`, so they block the door again) and the door guard script `call`s `HoennSeek_EventScript_LeagueSundayClosed` after `lockall`.
 - **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_h13_run.py [reef|house|all]` (the base save has no Hoenn BADGES: the test pokes 0x1BC0–0x1BC7 before the MONDAY guard check).
+
+## WALLY's way and the MOSSDEEP launch (H18–H23)
+
+*Dec 23, Aidan*
+
+In their own files: `src/hoenn_stories_wally.c`, `data/scripts/hoenn_stories_wally.inc`, `include/constants/hoenn_events_wally.h` (every step, flag and var, with what it means). Flags 0x264C–0x266A (all used), vars 0x7166–0x7167, daily 0x2AAC–0x2AAE, weekly 0x2AEA–0x2AEC, journal 250–255, event calls 209 (WALLY) and 210 (MAY), trainers `TRAINER_ERNEST_2` and `_3`.
+
+- **Who's where:** `HoennUpdateStoriesWally()` runs after `HoennUpdateVsSeeker()`, which would otherwise put WALLY back in the lab on every map load. H18 starts at the lab once he's beaten at VICTORY ROAD.
+- **WALLY behind you (H18):** the follower object only knows a species, so he's "species none" and `HoennIsWallyFollowGfx` draws him. Any `applymovement` on someone else puts a follower in a POKé BALL, WALLY too: set `FLAG_SAFE_FOLLOWER_MOVEMENT` first in a scene he's in. Leaving RUSTURF TUNNEL puts him back at its entrance.
+- **No coord triggers:** his rests, the WHISMUR, the tunnel's west end and METEOR FALLS for the LUNATONE all come from `HoennWallyOnStep()` (`field_control_avatar.c`).
+- **The herb (H19):** out on ROUTE 119's special weather day and the day after. HnS's berry sprouts are blank pictures, so `OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES` on a normal object now shows Emerald's sprout (`src/data/hoenn_remedy_herb.h`); berry trees bring their own pictures and don't change.
+- **The film (H19)** stays away while BERTHA soaks (WEDNESDAY, FRIDAY, SATURDAY by day and evening): the screen can't hold both, and the herbalist says so. Any other evening, or SUNNY DAY at any time, gets the steam.
+- **The HERB SHOP** already sold REVIVAL HERB and ENERGY ROOT, the planned reward, so it adds BIG ROOT, MENTAL HERB, WHITE HERB and POWER HERB.
+- **WALLY after H20** lives in EVER GRANDE's POKéMON CENTER: a battle whenever you ask, a prize for the first win each week (`HoennWallyWeeklyPrize`).
+- **The LUNATONE (H22)** follows at night only; the first map load after dawn sends it back to the window.
+- **The launch (H23):** the first SUNDAY after the day you hand in the parts, not at night, then every fourth SUNDAY (`VAR_HOENN_LAUNCH_WEEK`). The rocket is never shown: a camera object looks up three tiles so the smoke (`HoennLaunchSmoke`) is on screen. The LUNATONE on the building has elevation 13, or the building covers it. That night `HoennDeoxysSignalNight` counts for two.
+- **`check_reach.py`** lists four of these: two are scenery, the LUNATONE's way is only blocked by MAGMA's grunts (Emerald's story), and the CAMERUPT can be talked to only while no GRUMPIG is in the spring (the director always can).
+- **Test:** `tools/hoenn/emu/playtest23/hoenn_stories_wally_run.py [home|remedy|road|center|all]` and `hoenn_stories_launch_run.py [gulls|lunatone|launch|calls|all]`. WATTSON is away from his GYM on weekends, so his battery is a weekday test.

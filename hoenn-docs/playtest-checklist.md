@@ -1821,3 +1821,10 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 ## Runs that limit catching (Dec 23)
 - [ ] On a NUZLOCKE, ONE TYPE or EVO LIMIT run: do ELM's call, KURT's line and the shrine's own CELEBI feel as special as the usual way into PANGEA?
 - [ ] ONE TYPE: the journal's ??? entries that your type rules out say so when you read them. Clear enough?
+
+## WALLY and the MOSSDEEP launch (H18–H23, Dec 23; `notes/stories-hoenn.md`)
+- [ ] Walk the whole of RUSTURF TUNNEL with WALLY: does he rest often enough to feel like him, without getting in the way? Running tires him twice as fast.
+- [ ] A wild battle in the tunnel, or saving and loading there: he's still behind you.
+- [ ] WALLY outside PETALBURG (Lv 78–80) and at VICTORY ROAD's end (Lv 86–89): hard enough? The emulator tests win automatically.
+- [ ] VICTORY ROAD: do you walk past WALLY under the first ladder without looking for him?
+- [ ] Launch SUNDAY: the smoke, the shaking and the sounds together.

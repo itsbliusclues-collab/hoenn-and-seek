@@ -181,6 +181,9 @@ LATE_TRAINERS = [
     "TRAINER_STEVE_2",              # PAUL, BATTLE FRONTIER dock
     "TRAINER_STEVE_3",              # RILEY, MT. SILVER
     "TRAINER_CYNDY_4",              # ZOEY, LILYCOVE CONTEST HALL
+    # 2.3 stories H18-H23 (src/hoenn_stories_wally.c; story ladder)
+    "TRAINER_ERNEST_2",             # H18: WALLY, outside PETALBURG
+    "TRAINER_ERNEST_3",             # H20: WALLY, at VICTORY ROAD's end and in EVER GRANDE
 ]
 
 def rd(p):
