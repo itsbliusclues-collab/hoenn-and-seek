@@ -58,7 +58,10 @@ def changed_tiles(name):
     out = {}
 
     def run(label):
-        body = re.search(r"^%s::?.*?\n(.*?)(?=^\w+:|\Z)" % label, text("data", "maps", name, "scripts.inc"), re.M | re.S).group(1)
+        # The map's own scripts first, then the shared event scripts (hoenn_*.inc)
+        files = [P("data", "maps", name, "scripts.inc")] + sorted(glob.glob(P("data", "scripts", "*.inc")))
+        hits = (re.search(r"^%s::?.*?\n(.*?)(?=^\w+:|\Z)" % label, text(f), re.M | re.S) for f in files)
+        body = next(h for h in hits if h).group(1)
         for line in body.split("\n"):
             w = line.split("@")[0].replace(",", " ").split()
             if w[:1] == ["call"]:
@@ -322,7 +325,8 @@ def tiles(name):
     src = "".join(open(P("src/data/tilesets", f)).read() for f in os.listdir(P("src/data/tilesets")) if "metatiles" in f or f.startswith("hoenn_"))
     for which in ("primary_tileset", "secondary_tileset"):
         sym = lay[which].replace("gTileset_", "")
-        m = re.search(r"gMetatileAttributes_%s\[\]\s*=\s*INCBIN_U(16|32)\(\"([^\"]+)\"" % sym, src)
+        own = re.search(r"struct Tileset gTileset_%s\s*=\s*\{.*?\.metatileAttributes\s*=\s*(\w+)" % sym, src + text("src/data/tilesets/headers.h"), re.S)
+        m = re.search(r"%s\[\]\s*=\s*INCBIN_U(16|32)\(\"([^\"]+)\"" % own.group(1), src)  # a recolor borrows another tileset's
         raw = open(P(m.group(2)), "rb").read()
         size = int(m.group(1)) // 8
         attrs.append(struct.unpack("<%d%s" % (len(raw) // size, "H" if size == 2 else "I"), raw))

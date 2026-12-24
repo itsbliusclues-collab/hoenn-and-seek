@@ -147,6 +147,9 @@ EXTRA = [
     ("Gift", "the CASTFORM scientist, ROUTE 119", "ITEM_HEAT_ROCK ITEM_ICY_ROCK ITEM_DAMP_ROCK ITEM_SMOOTH_ROCK"),
     ("Held", "ABSOL, the one that roams HOENN", "ITEM_RAZOR_CLAW"),
     ("Gift", "PROF. ROWAN, in JOHTO", "ITEM_SOOTHE_BELL"), ("Gift", "PROF. ROWAN, in KANTO", "ITEM_METAL_COAT"), ("Gift", "PROF. ROWAN, in HOENN", "ITEM_RAZOR_FANG"),
+    ("Gift", "the diver's crates, on the sea floor", "ITEM_BIG_PEARL ITEM_STAR_PIECE ITEM_PEARL_STRING ITEM_FOCUS_SASH"),
+    ("Gift", "the FOSSIL MANIAC, ROUTE 114, for the lost skeleton", "ITEM_ROOT_FOSSIL ITEM_CLAW_FOSSIL"),
+    ("Prize", "WALLY in EVER GRANDE, once a week", "ITEM_RARE_CANDY ITEM_PP_UP ITEM_STAR_PIECE ITEM_MAX_REVIVE"),
 ]
 # A pool in C: (kind, words, file, name of the array)
 POOLS = [
@@ -156,6 +159,9 @@ POOLS = [
     ("Gift", "the stone seller's table", "src/hoenn_specials.c", r"s(?:Evolution|Other)Stones"),
     ("Berry tree", "the hidden orchard's tree, one BERRY a day", "src/hoenn_hidden.c", "sOrchardBerries"),
     ("Made by", "KURT in AZALEA TOWN, from a BERRY", "src/shop.c", "sKurtBallShopItems"),
+    ("Prize", "the fishing derby", "src/hoenn_stories_sea.c", "sDerbyPrizes"),
+    ("Prize", "GABBY and TY, for a scoop", "src/hoenn_stories_h1_h9.c", r"s(?:First|Later)"),
+    ("Gift", "the BERRY MASTER's garden, once it's in order", "src/hoenn_stories_h1_h9.c", "sRare"),
 ]
 # Scripts that many maps share: what to say instead of a place.
 SHARED = {
@@ -164,6 +170,7 @@ SHARED = {
     "EventScript_RockSmashHeartscale": ("Rock Smash", "sometimes in a smashed rock"),
     "HoennSeek_EventScript_VisitorDuoFirstWin": ("Prize", "FLINT and VOLKNER, the first time you beat them together"),
     "HoennSeek_EventScript_JennyThirdThanks": ("Gift", "OFFICER JENNY, for solved cases"), "HoennSeek_EventScript_JennyFireStone": ("Gift", "OFFICER JENNY, for solved cases"),
+    "HoennSeek_EventScript_BrineyPeekoFound": ("Gift", "MR. BRINEY, for finding PEEKO"),
     "HoennSeek_EventScript_GymRareCandies": ("Prize", "each HOENN GYM LEADER"),
     "CableClub_EventScript_DistributeEonTicket": None,
 }

@@ -16,6 +16,7 @@ challenge Your POKéDEX is why the way is open. Every POKéMON you caught on thi
 - Finish SINJOH, then beat RED on MT. SILVER one more time.
 - Beat BRIDGETTE, AIDAN and BROCK on HARD. All their POKéMON are level 100, and so should yours be.
 - Then go to the shrine in ILEX FOREST with a CELEBI in your party.
+note A NUZLOCKE, ONE TYPE or EVO LIMIT run can't fill the POKéDEX, so PANGEA doesn't ask it to. Every other step stays the same, but you don't need a CELEBI of your own.
 note The three friends on HARD are the toughest battles in the game. Expect to lose a few times. Copy what works: held items on everyone, and a move for each of their POKéMON.
 map IlexForest Gate_AzaleaTown_IlexForest > 32,36 ; label The shrine in Ilex Forest
 pin 32,36 The shrine | Bring CELEBI.

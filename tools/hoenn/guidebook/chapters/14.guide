@@ -120,6 +120,7 @@ pin 8,13 An empty spot | Something invisible is standing here. Come back with th
 quest KECLEON_SHOP
 quest PELIPPER_POST
 quest WINONA_SWABLU
+quest NEWLYWEDS | LEIF and WILLA sleep on the grass by the long bridge. Bring flowers from the PRETTY PETAL on ROUTE 104, and fruit from the hidden orchard on ROUTE 119, where TROPIUS lives. Their treehouse goes up, and you get a SHELL BELL as its first guest.
 quest JENNY_BAD_LUCK
 
 == Fortree City Gym
@@ -195,11 +196,14 @@ quest TEAMS_SUMMIT
 - The long way back to MAUVILLE, downhill all the way. Worth it once, for the TM and the berries.
 map Route123 Route122 > Route118
 pin 108,13 TM19 Giga Drain | Show the girl a GRASS type.
+quest BERRY_GARDEN | The BERRY MASTER has hurt his back. Keep at least four of the patches by his house growing in wet soil, and see him on three different days. He gives you six rare BERRIES, then one every day.
 
 == Route 124
 - East of LILYCOVE it's open sea. Follow the line, and note the dark water: that's where you can DIVE later.
 map Route124 LilycoveCity > MossdeepCity
 quest NIGHT_DIVE
+quest DIVE_MAP | The treasure hunter's house is on this route. His map costs 5,000, and the five crates on it are worth far more. There's a FOCUS SASH in one. Where they lie is in the pictures in the next chapter.
+quest OLD_SHARPEDO | After you've helped ARCHIE, follow his old SHARPEDO here. Stay close, but not too close. He pays ten DIVE BALLS.
 quest TRENCH_GUARDIANS
 
 == Mossdeep City
@@ -209,6 +213,9 @@ map MossdeepCity Route124 > MossdeepCity_SpaceCenter_1F ; also MossdeepCity_Spac
 pin 23,13 King's Rock | From the boy on the beach.
 quest STEVENS_ARON
 quest DEOXYS_SIGNAL
+quest LAUNCH_GULLS | Three pairs of WINGULL nest around the launch pad. Give the pair in front a POKéBLOCK, fish next to the pair on the east cliff, and splash the pair behind the building with a WAILMER or the WAILMER PAIL. One STAR PIECE.
+quest WINDOW_LUNATONE | A LUNATONE stares out of the SPACE CENTER's upstairs window at night. Let it follow you, and reach METEOR FALLS before dawn. It leaves a MOON STONE, and the scientist upstairs makes TM120 SIGNAL BEAM.
+quest MOSSDEEP_LAUNCH | After both of those, the crew needs WATTSON's battery, once his bet with LT. SURGE is over, and a chip from DEVON's 2F. The rocket goes up on the next SUNDAY, before dark. You get a COMET SHARD.
 
 == Mossdeep City Gym
 - Statues and TRAINERS block the way. A floor switch moves everyone standing on that color's arrows by one tile. Where it says three times, step off the switch and on again.

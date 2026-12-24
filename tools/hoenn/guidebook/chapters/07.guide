@@ -43,7 +43,7 @@ pin 32,28 Red Gyarados | Shiny, only once.
 pin 30,37 Lance | He asks for your help.
 pin 55,15 Wesley | On WEDNESDAYS he gives you a BLACK BELT.
 spot GYARADOS | Lv 30 on the spot, with INTIMIDATE and huge ATTACK. It learns CRUNCH at Lv 39 and DRAGON DANCE at Lv 45. It can carry you to the LEAGUE.
-quest TOTODILE_COVE
+quest TOTODILE_COVE | Something keeps stealing a fisherman's bait. A FERALIGATR raises its young in the south cove. If you chose TOTODILE, let it walk behind you there, and it comes home with a MYSTIC WATER.
 quest VISITOR_WAKE
 
 == The Rocket hideout

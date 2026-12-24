@@ -19,7 +19,8 @@ catch TOTODILE | Pick one
 spot CYNDAQUIL | Our pick. It melts BUGSY's bugs, JASMINE's STEELIX and PRYCE's ice, and JOHTO has few other good FIRE types this early.
 spot TOTODILE | The steady one. No bad GYM for it in JOHTO and no standout one either. It's tough and hits hard.
 spot CHIKORITA | The brave choice. FALKNER's birds and BUGSY's bugs both beat GRASS, so bring friends for the first two GYMS.
-quest CHIKORITA_MEADOW
+quest CHIKORITA_MEADOW | A family of CHIKORITA sunbathes in a hidden meadow off ROUTE 46, by day. If you chose CHIKORITA, bring it along: let it walk behind you, and the MEGANIUM gives it a MIRACLE SEED.
+note Set up your game before you go. LEVEL CAP: NORMAL is what the GYMS are balanced around, and it's how this guide counts. TRAINER STATS: NORMAL is the game's own balance, and HARD gives every TRAINER's POKéMON perfect stats. A NUZLOCKE lets you catch one POKéMON per area, in HOENN and PANGEA too.
 
 == Route 29
 - You have no POKé BALLS yet, so keep to the path and walk west to CHERRYGROVE. The full catching trip starts on the way back.
@@ -45,6 +46,7 @@ npc OBJ_EVENT_GFX_YOUNGSTER_HNS 20,28 DOWN
 pin 35,4 Mr. Pokémon's house
 pin 26,39 Cottage | A free CHERI BERRY.
 quest JENNY_SENTRET | OFFICER JENNY in CHERRYGROVE needs help finding a girl's SENTRET once you have your POKéDEX. It bolted toward ROUTE 30's berry trees.
+quest JENNY_PATROL | At night OFFICER JENNY walks a beat round the city she's working in, with her GROWLITHE. Talk to her for a battle, once a night. Her sisters in KANTO and HOENN do the same: beat all three.
 
 == The red-haired thief
 - On ROUTE 29 your friend from next door shows you how to catch POKéMON and gives you 5 POKé BALLS.

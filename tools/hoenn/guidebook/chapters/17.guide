@@ -13,7 +13,7 @@ challenge This is where the list gets finished. Every legend here can be caught,
 - Stock up on ULTRA BALLS and DUSK BALLS. DUSK BALLS are best at night and in caves, where most of these live.
 - Bring something with a sleep move, and something that won't knock out a level 40 POKéMON.
 - Never worry about running away or knocking a legend out. It returns the next day.
-note Start these today, because they take the longest: the seven rings, JIRACHI's wishes, DEOXYS's three nights and MEW's three mornings.
+note Start these today, because they take the longest: the three forest berries for CELEBI, the seven rings, JIRACHI's wishes, DEOXYS's three nights and MEW's three mornings.
 
 == The three birds
 - BILL in GOLDENROD knows about three roosts. Each bird only lands for its own feather.
@@ -53,16 +53,25 @@ spot MEWTWO | It's the hardest catch in KANTO. Put it to sleep and throw DUSK BA
 quest MEWTWO_TRUST
 
 == Celebi in Ilex Forest
-- Take the GS BALL to ILEX FOREST. The shrine's three dishes want berries grown in three forests.
-- Plant a berry in the soft soil in each one, come back when they're ripe, and put them in the dishes.
+- The shrine's three dishes want berries grown in three forests. Plant a berry in the soft soil in each one, come back when they're ripe, and put them in the dishes.
+- Then bring KURT's GS BALL to the shrine in the morning, at first light. CELEBI takes you back to the forest as it was before anyone built a shrine.
 map IlexForest Gate_AzaleaTown_IlexForest > 32,36 ; also 32,36 > 30,35 ; label Ilex Forest
 pin 30,35 Soft soil | The first berry.
-pin 32,36 The shrine | CELEBI, Lv 40.
+pin 32,36 The shrine | Berries first, then the GS BALL in the morning.
 map ViridianForest ; crop 29,50,21,15 ; label Viridian Forest
 pin 39,59 Soft soil | The second berry.
 map PetalburgWoods ; crop 26,19,20,15 ; label Petalburg Woods
 pin 36,27 Soft soil | The third berry.
-catch CELEBI | Ilex Forest's shrine
+shot pastforest IlexForest_Past_hoenn 12,60 8 | ILEX FOREST, long before you were born. The CARPENTER is looking for the right spot.
+- Talk to the CARPENTER, then follow the green light, not the path. Let it drift ahead and stay a few steps behind. If you lose it, or take a wrong turn, you only go back a clearing.
+map IlexForest_Past 11,60 > 16,55 > 33,39 > 29,9 ; label The forest of the past ; called Follow the light
+do 16,55 1. The light starts here
+do 33,39 2. It waits for you here
+do 29,8 3. CELEBI | At level 90 after RED. It's a real battle, so bring your strongest.
+note You leave with CELEBI, or back at the shrine without it. If you didn't catch it, go again the next morning. You keep the GS BALL until you do.
+catch CELEBI | The forest of the past, from Ilex Forest's shrine
+spot CELEBI | GRASS and PSYCHIC, so BUG does four times the damage. A sleep move and a full HP bar on your side do more for you than any strong attack.
+quest CELEBI_OFFERINGS | The shrine's three dishes are full, and the GS BALL is humming. Come at first light.
 quest CELEBI_MEMORY
 
 == Mew at first light
@@ -99,9 +108,72 @@ pin 13,10 JIRACHI | In the pond, Lv 50.
 catch JIRACHI | Mt. Moon Square, Monday night
 quest JIRACHI_WISHES
 
+== The stolen Orbs
+shot thedig MagmaHideout_Dig_hoenn 10,33 12 | An old dig under the MAGMA HIDEOUT. The vents steam in turns.
+- Once you've beaten MAXIE and ARCHIE together on MT. PYRE, talk to the old man at the summit. Somebody has stolen the BLUE ORB and the RED ORB. If the two leaders are away, come back when they're home.
+- There are two thieves and two ORBS. Take them in any order.
+- For the RED ORB, talk to TABITHA. He's just inside the MAGMA HIDEOUT, behind the door on JAGGED PASS. He tells you about an old dig, and a way in opens on 3F.
+map JaggedPass MtChimney > 16,19 ; label Jagged Pass, to the hideout's door
+map MagmaHideout_1F 10,33 > 25,33 ; label Magma Hideout 1F
+pin 10,31 TABITHA | Talk to him first, or the way in stays shut.
+map MagmaHideout_2F_1R 8,3 > 17,32 ; label Magma Hideout 2F
+map MagmaHideout_3F_1R 23,4 > 5,10 ; set HoennSeek_EventScript_OrbsHideoutOnLoad ; label Magma Hideout 3F, behind the ledge
+map MagmaHideout_Dig 18,42 > 16,10 ; label The old dig ; called Past the vents
+do 10,31 1. The first two rows | They steam in turns. Step onto a row as its steam stops, wait between them, then step onto the next.
+do 16,17 2. The last row | Same again. Steam only pushes you back a little.
+do 16,9 3. BLAZE | The RED ORB is on the stand behind him.
+nowild
+boss TRAINER_MARTHA | Blaze | The old dig
+  ace 85
+  text FIRE again and again, with a WEEZING and a CLAYDOL for company. WATER does double damage to HOUNDOOM and CLAYDOL, and four times to MAGCARGO and CAMERUPT.
+  tip CAMERUPT's ERUPTION is at its worst when it's healthy. Hit it first and hit it hard.
+  use SWAMPERT | Raise Birch's Mudkip | SURF and EARTHQUAKE
+  use LAPRAS | Union Cave on Fridays | HYDRO PUMP at Lv 47
+quest ORBS_STOLEN | The old man on MT. PYRE's summit is upset. Two old followers of MAXIE and ARCHIE never changed, and now they have the ORBS.
+
+== The sunken shrine
+shot shrinehall SunkenShrine_Hall_hoenn 10,12 12 | The sunken shrine. Somebody built this for KYOGRE, long ago.
+- For the BLUE ORB, talk to AQUA's rescue crew on ROUTE 124. They leave a buoy on ROUTE 129.
+- Dive right beside the buoy, on the west side. Then swim north and east to the cave in the rock.
+- Swim up inside the cave. In the second room the water carries you, so follow the red line.
+map Route124 LilycoveCity > 60,39 ; crop 30,14,46,32 ; label Route 124, the rescue crew
+pin 60,38 The rescue crew | They know where the thief went down.
+map Route129 Route128 > 15,15 ; label Route 129 ; called Where to dive
+do 15,15 Dive here | Right beside AQUA's buoy.
+map Underwater_Route129 15,15 > 26,4 ; label Under Route 129
+map Underwater_SunkenShrine 6,9 > 7,4 ; label The shrine's cave ; called Where to come up
+do 7,4 Come up here
+map SunkenShrine_Hall 10,16 > 10,3 ; label The shrine, first room
+map SunkenShrine_Currents 5,19 > 18,3 ; label The shrine, second room ; called Ride the currents
+map SunkenShrine_Orb 11,17 > 11,13 ; label The shrine, last room
+pin 11,12 RIPTIDE | The BLUE ORB is right behind.
+nowild
+boss TRAINER_MARIA_2 | Riptide | The sunken shrine
+  ace 85
+  text ELECTRIC beats SHARPEDO, TENTACRUEL and WAILORD. WHISCASH shuts it out, but GRASS does four times the damage to WHISCASH.
+  tip MUK is the odd one out. PSYCHIC or GROUND takes care of it before it gets too small to hit.
+  use AMPHAROS | Flaaffy at Lv 30 | THUNDER at Lv 62
+  use VENUSAUR | From Bulbasaur's garden | GRASS for WHISCASH
+
+== Storm over Seafoam
+shot seafoambeach Route20_hns 32,13 12 0x7172=3 | ROUTE 20, by the SEAFOAM ISLANDS. BLAZE and RIPTIDE made it this far.
+- With both ORBS safe, tell MAXIE and ARCHIE on MT. PYRE. The thieves have taken the ferry to KANTO.
+- It pours on ROUTE 19 and burns on ROUTE 20. The two of them are on the beach by the SEAFOAM ISLANDS. Bring two healthy POKéMON, because it's a double battle.
+map Route20 CinnabarIsland > 30,12 ; label Route 20
+pin 30,11 BLAZE and RIPTIDE | MISTY won't be here on weekends until this is over.
+nowild
+boss TRAINER_MARIA_3,TRAINER_MARIA_4 | Blaze and Riptide | The beach at the Seafoam Islands
+  ace 85
+  both yes
+  text Three POKéMON each. The harsh sun over ROUTE 20 makes BLAZE's FIRE moves stronger and RIPTIDE's WATER moves weaker, so watch BLAZE first.
+  text ELECTRIC beats all three of RIPTIDE's. WATER and GROUND handle BLAZE's, but that same sun weakens your WATER moves too.
+  tip HEAT WAVE, SURF and WATER SPOUT hit both of your POKéMON. A WATER type and something that resists it make a good pair.
+  use SWAMPERT | Raise Birch's Mudkip | Good against BLAZE's whole team
+  use AMPHAROS | Flaaffy at Lv 30 | Good against RIPTIDE's whole team
+- MAXIE and ARCHIE take them home. You keep both ORBS, and get three STAR PIECES.
+
 == Kyogre and Groudon
-- Once both ARCHIE and MAXIE are beaten, the old man on MT. PYRE's summit gives you the BLUE ORB and the RED ORB.
-- One day in four there's fog around the SEAFOAM ISLANDS. With an ORB in your BAG, the fog turns to pouring rain on ROUTE 19, or blazing sun on ROUTE 20.
+- One day in four there's fog around the SEAFOAM ISLANDS. With an ORB in your BAG, the fog turns to pouring rain on ROUTE 19, or blazing sun on ROUTE 20. This only starts once the thieves are gone.
 - KYOGRE: SURF into the cave on ROUTE 19 with the BLUE ORB.
 map Route19 FuchsiaCity > 15,44
 map Route19_Cave 11,18 > 8,7
@@ -113,8 +185,10 @@ catch KYOGRE | Route 19's cave, with the Blue Orb
 catch GROUDON | Under the Seafoam Islands, with the Red Orb
 
 == Sky Pillar
-- With both of them caught, SURF to SKY PILLAR on ROUTE 131. Bring the MACH BIKE: the cracked floors only hold if you race across them.
-- On 4F, ride onto the cracks on purpose. You land in the middle of 3F, and the ladder there goes to the top.
+- When you've caught both, MAY calls: the sky doesn't know what to do. MAXIE and ARCHIE are waiting outside SKY PILLAR on ROUTE 131.
+- Put KYOGRE and GROUDON in your party, both of them. Nothing happens at the top without the two together.
+- Bring the MACH BIKE: the cracked floors only hold if you race across them. On 4F, ride onto the cracks on purpose. You land in the middle of 3F, and the ladder there goes to the top.
+- Read the carving on the roof. RAYQUAZA comes down to look at all three of you, then flies west. The JADE ORB is yours.
 map SkyPillar_Entrance 6,16 > 14,4
 map SkyPillar_Outside 17,13 > 14,5
 map SkyPillar_1F 6,13 > 10,1
@@ -127,10 +201,11 @@ do 7,3 You land here | Take the ladder right above you.
 map SkyPillar_4F 7,1 > 3,1 ; label Sky Pillar 4F, second time
 map SkyPillar_5F 3,1 > 10,1
 map SkyPillar_Top 16,14 > 14,15
-pin 14,14 The mural | The JADE ORB is set into it.
+pin 14,14 The carving | Read it with KYOGRE and GROUDON in your party.
 wild Sky Pillar 1F
 wild Sky Pillar 3F
-note CYNTHIA comes to SKY PILLAR's door on weekend mornings and days, once you hold all three titles.
+quest SKY_RESTLESS | KYOGRE and GROUDON travel with one TRAINER now, and the sky is worried. When RAYQUAZA is yours too, the old man on MT. PYRE wants to hear about it. He has three STAR PIECES for you.
+note CYNTHIA comes to SKY PILLAR's door on weekend mornings and days, once you hold all three titles. Now that you've beaten RED, she brings a stronger team, so don't walk up to her unprepared.
 
 == Rayquaza at noon
 - Carry the JADE ORB to the EMBEDDED TOWER off ROUTE 47 at noon, between 12 and 1. If it's raining on ROUTE 47, wait for another day.
@@ -142,6 +217,25 @@ pin 14,14 RAYQUAZA | Lv 70.
 catch RAYQUAZA | Embedded Tower at noon
 spot RAYQUAZA | ICE does four times the damage, so leave your ICE types at home. Sleep, then DUSK BALLS.
 quest RAYQUAZA_TOWER
+
+== The sea's prince
+shot cradle SeaTemple_Cradle_hoenn 7,6 21 +0x24F7 | The last room of the temple. The crown on the stand isn't a crown.
+- The day after you've settled things at SEAFOAM, AQUA's crew on ROUTE 124 has news: there's a second shrine under ROUTE 129, and only at night.
+- Ask RIPTIDE along. You'll find RIPTIDE in AQUA's hideout in LILYCOVE. Leave a free place in your party before you go.
+- At night, dive at the pale light on the east side of ROUTE 129. Follow the sea floor west to the temple's door. It only opens at night: by day there's nothing but smooth stone.
+map Route129 Route128 > 42,21 ; label Route 129 at night ; night ; called Where to dive
+do 42,21 Dive here | By the pale light.
+map Underwater_Route129 42,21 > 32,22 ; label Under Route 129, at night ; called The way in
+do 32,21 The door
+map Underwater_SeaTemple 9,7 ; label The temple's cave ; called Where to come up
+do 9,7 Come up here
+map SeaTemple_Hall 9,13 > 9,2 ; label The temple, first room
+map SeaTemple_Streams 6,14 > 15,2 ; label The temple, second room ; called Ride the streams
+map SeaTemple_Cradle 8,14 > 8,6 ; label The temple, last room
+pin 8,3 The crown | Take the EGG with both hands. MANAPHY hatches from it.
+nowild
+tip Leave MANAPHY at the DAY CARE with a DITTO, and the EGG is a PHIONE. Both are a bonus: they're not on PROF. OAK's list.
+quest SEA_TEMPLE | AQUA's sonar found a second shrine, and RIPTIDE wants to do one thing right.
 
 == Deoxys on Birth Island
 - MOSSDEEP's SPACE CENTER picks up a signal at night. Talk to the scientist on 2F on three different nights, and he gives you the AURORA TICKET.
@@ -184,7 +278,7 @@ catch BARBOACH | Poni Cave, Super Rod
 == The last few evolutions
 - FEEBAS becomes MILOTIC with a PRISM SCALE, or when it's beautiful enough. The one from the mirror pool already holds the scale.
 - YANMA and TANGELA evolve once they know ANCIENT POWER.
-- Use a DEEP SEA TOOTH or a DEEP SEA SCALE on CLAMPERL. Both lie in the trench below ROUTE 124, next to the guardians, and more are hidden on ROUTE 20.
+- Use a DEEP SEA TOOTH or a DEEP SEA SCALE on CLAMPERL. Both lie in the trench below ROUTE 124, next to the guardians, and more are hidden on ROUTE 20. CAPT. STERN gives you one too.
 nowild
 catch MILOTIC | Feebas with a Prism Scale
 catch YANMEGA | Yanma with Ancient Power
