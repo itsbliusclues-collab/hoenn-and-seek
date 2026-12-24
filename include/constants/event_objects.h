@@ -664,7 +664,10 @@
 #define OBJ_EVENT_GFX_STAND_RED_ORB             609
 #define OBJ_EVENT_GFX_STAND_BLUE_ORB            610
 #define OBJ_EVENT_GFX_DIVE_BUOY                 611
-#define NUM_OBJ_EVENT_GFX                        612
+// Hoenn & Seek 2.3 H76, the sea temple (tools/hoenn/draw_sea_temple.py)
+#define OBJ_EVENT_GFX_SEA_CROWN                 612
+#define OBJ_EVENT_GFX_TEMPLE_LIGHT              613
+#define NUM_OBJ_EVENT_GFX                        614
 
 
 // These are dynamic object gfx ids.
@@ -926,6 +929,8 @@
 #define OBJ_EVENT_PAL_TAG_STAND_RED_ORB           0x11D6
 #define OBJ_EVENT_PAL_TAG_STAND_BLUE_ORB          0x11D7
 #define OBJ_EVENT_PAL_TAG_DIVE_BUOY               0x11D8
+#define OBJ_EVENT_PAL_TAG_SEA_CROWN               0x11D9
+#define OBJ_EVENT_PAL_TAG_TEMPLE_LIGHT            0x11DA
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

@@ -28,3 +28,15 @@ It follows the ORB story, once both titans are caught. The header of `src/hoenn_
 - **`HoennSkyLight`** lays its color over the shaded palettes itself. A normal palette fade ends on the bare ones, and the cave stays bright after it.
 - **The three on the roof** share the screen with your follower, so the scenes put the follower away.
 - **Test:** `tools/hoenn/emu/playtest23/hoenn_sky_run.py [section…]`.
+
+## The MANAPHY temple (2.3 H76, Dec 24)
+
+RIPTIDE's second chance, from the day after the ORB story ends. The header of `src/hoenn_stories_temple.c` has the steps; it has no var, only flags, and they are the last of `HOENN_ORBS_FLAGS`. Scenes: `data/scripts/hoenn_stories_temple.inc`.
+
+- **The door is part of ROUTE 129's sea floor**, (32,21), open in the map itself. The map's ON_LOAD walls it up unless it's night and RIPTIDE is waiting. The way out lands on (32,22), in front of it, so nobody ends up inside the wall by day or after the EGG.
+- **RIPTIDE has two places:** LILYCOVE (`FLAG_HOENN_HIDE_HIDEOUT_RIPTIDE`) until invited, then by the crown (`FLAG_HOENN_HIDE_TEMPLE_RIPTIDE`) until you have the EGG. BLAZE keeps `FLAG_HOENN_HIDE_ORBS_REFORMED`.
+- **The crown** is a sprite whose frame is the way it faces: down closed, up opening, left open, right open and empty.
+- **The streams** are MB_WALK_* floor, so you ride them on foot. After changing them, run the test's `streams` section: it looks for a way through both ways.
+- **The tileset** `gTileset_SeaTempleHoenn` is WALLACE's gym plus our own metatiles, made by `tools/hoenn/draw_sea_temple.py`. The waterfalls must keep the gym's tile numbers, because they share its animation. Tools that read `headers.h` themselves need `hoenn_sea_temple.h` too.
+- **MANAPHY and PHIONE are `bonus_species`:** they have a source, but PANGEA's unlock doesn't ask for them.
+- **Test:** `tools/hoenn/emu/playtest23/hoenn_temple_run.py [section…]`.

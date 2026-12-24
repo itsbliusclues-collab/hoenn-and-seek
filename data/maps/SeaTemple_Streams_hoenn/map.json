@@ -1,0 +1,50 @@
+{
+  "id": "MAP_SEA_TEMPLE_STREAMS_HOENN",
+  "name": "SeaTemple_Streams_hoenn",
+  "layout": "LAYOUT_SEA_TEMPLE_STREAMS_HOENN",
+  "music": "MUS_UNDERWATER",
+  "region_map_section": "MAPSEC_ROUTE_129",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "game_version": "hns",
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SEA_TEMPLE_HALL_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_SEA_TEMPLE_HALL_HOENN",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 15,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_SEA_TEMPLE_CRADLE_HOENN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_SEA_TEMPLE_CRADLE_HOENN",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

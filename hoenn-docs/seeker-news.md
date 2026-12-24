@@ -170,6 +170,7 @@ and which journal entries their calls can tell (data/hoenn/seeker_news.json deci
 - MAGMA_TORKOAL: no hint line feeds it
 - TEAMS_SUMMIT: no hint line feeds it
 - SKY_RESTLESS: no place in its rumor
+- SEA_TEMPLE: no place in its rumor
 - VISITOR_FANTINA: no place in its rumor
 - VISITOR_GARDENIA: no place in its rumor
 - VISITOR_BYRON: no place in its rumor

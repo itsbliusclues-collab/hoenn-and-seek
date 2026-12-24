@@ -34,7 +34,20 @@
 #define FLAG_HOENN_HIDE_SKY_TRIO        (HOENN_ORBS_FLAGS + 0x10) // KYOGRE, GROUDON and RAYQUAZA on its roof: only the carving's scenes show them
 #define FLAG_HOENN_SKY_TOWER_SEEN       (HOENN_ORBS_FLAGS + 0x11) // RAYQUAZA came down in the EMBEDDED TOWER once
 
+// H76, the MANAPHY temple (src/hoenn_stories_temple.c). These are the block's last.
+#define FLAG_HOENN_TEMPLE_TOLD_CREW     (HOENN_ORBS_FLAGS + 0x12) // ROUTE 124's crew told you about the second shrine
+#define FLAG_HOENN_TEMPLE_TOLD_RIPTIDE  (HOENN_ORBS_FLAGS + 0x13) // RIPTIDE is waiting down there: the door opens at night
+#define FLAG_HOENN_TEMPLE_CRADLE_OPEN   (HOENN_ORBS_FLAGS + 0x14) // you've seen what the crown is, but not taken the EGG yet
+#define FLAG_HOENN_TEMPLE_GOT_EGG       (HOENN_ORBS_FLAGS + 0x15)
+#define FLAG_HOENN_CALL_TEMPLE          (HOENN_ORBS_FLAGS + 0x16) // BRENDAN called: jumping WAILMER
+#define FLAG_HOENN_HIDE_TEMPLE_LIGHT    (HOENN_ORBS_FLAGS + 0x17) // the light over ROUTE 129's door (set every map load)
+#define FLAG_HOENN_HIDE_TEMPLE_RIPTIDE  (HOENN_ORBS_FLAGS + 0x18) // RIPTIDE by the crown (set every map load)
+#define FLAG_HOENN_HIDE_HIDEOUT_RIPTIDE (HOENN_ORBS_FLAGS + 0x19) // RIPTIDE in LILYCOVE (set every map load)
+#define FLAG_HOENN_TEMPLE_TOLD_ARCHIE   (HOENN_ORBS_FLAGS + 0x1A) // ARCHIE has said how proud he is
+#define FLAG_HOENN_TEMPLE_PRINCE_SHOWN  (HOENN_ORBS_FLAGS + 0x1B) // RIPTIDE has met MANAPHY
+
 #define FLAG_HOENN_DAILY_SKY_CHART 0x26A8 // the WEATHER INSTITUTE's scientist showed you the chart today
+#define FLAG_HOENN_DAILY_ORBS_OVER 0x26A9 // the ORB story ended today: H76 starts tomorrow
 
 #define VAR_HOENN_ORBS_STATE 0x7172
 #define HOENN_ORBS_NOT_STARTED 0

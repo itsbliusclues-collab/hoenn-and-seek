@@ -1008,3 +1008,4 @@ gSpecials::
 	def_special HoennLucasEvoLimited          @ Dec 23: EVO LIMIT and LUCAS (hoenn_rowan.c)
 	def_special HoennDigVentsStart            @ H69 (hoenn_stories_orbs.c)
 	def_special HoennSkyLight                 @ RAYQUAZA's story (hoenn_stories_sky.c)
+	def_special HoennTempleDoorOpen           @ H76 (hoenn_stories_temple.c)

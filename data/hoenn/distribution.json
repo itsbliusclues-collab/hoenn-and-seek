@@ -10,7 +10,8 @@
   "extra_sources": [
     {"species": ["SPECIES_RAIKOU", "SPECIES_ENTEI"], "file": "src/roamer.c", "contains": "TryAddRoamer(SPECIES_ENTEI", "why": "Johto roamers (HnS)"},
     {"species": ["SPECIES_ABSOL"], "file": "src/hoenn_roamer.c", "contains": "roamer->species = SPECIES_ABSOL;", "why": "Route 120 storm-night roamer (2.0 part 22a)"},
-    {"species": ["SPECIES_SNEASEL"], "file": "data/scripts/hoenn_lane_a.inc", "contains": "setvar VAR_0x8004, SPECIES_SNEASEL", "why": "Ice Path Sneasel thief (2.0 part 31a)"}
+    {"species": ["SPECIES_SNEASEL"], "file": "data/scripts/hoenn_lane_a.inc", "contains": "setvar VAR_0x8004, SPECIES_SNEASEL", "why": "Ice Path Sneasel thief (2.0 part 31a)"},
+    {"species": ["SPECIES_PHIONE"], "file": "src/daycare.c", "contains": "eggSpecies == SPECIES_MANAPHY", "why": "MANAPHY and DITTO at the day care (2.3 H76)"}
   ],
   "one_of_a_kind": {
     "SPECIES_ABSOL": {"sources": ["extra:Route 120 storm-night roamer"], "family": [], "event": "2.0 part 22a"},
@@ -26,6 +27,6 @@
     "SPECIES_PHANPY": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); DONPHAN stays wild on Route 45"},
     "SPECIES_STANTLER": {"sources": ["wild:gSafariZone_"], "family": [], "event": "Johto Safari only (Dec 10, Aidan); WYRDEER stays wild on Route 49"}
   },
-  "bonus_species": ["SPECIES_RIOLU", "SPECIES_LUCARIO"],
+  "bonus_species": ["SPECIES_RIOLU", "SPECIES_LUCARIO", "SPECIES_MANAPHY", "SPECIES_PHIONE"],
   "unreachable_script_files": []
 }

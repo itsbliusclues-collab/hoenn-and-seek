@@ -2833,6 +2833,27 @@ HoennSeek_Text_JournalSkyRestlessStep2::
 HoennSeek_Text_JournalSkyRestlessStep3::
 	.string "All three travel with you now. The\nold man on MT. PYRE will want to\lhear about it.$"
 
+HoennSeek_Text_JournalSeaTempleHint::
+	.string "Two echoes?$"
+
+HoennSeek_Text_JournalSeaTempleTitle::
+	.string "The sea's prince$"
+
+HoennSeek_Text_JournalSeaTempleRumor::
+	.string "AQUA's sonar found a second shrine\nunder the sea. It's only there\lat night.$"
+
+HoennSeek_Text_JournalSeaTempleFoundText::
+	.string "The crown in the temple was a\ncradle. You carried the prince of\lthe sea out in both hands, and\lRIPTIDE left the crown where\lit was.$"
+
+HoennSeek_Text_JournalSeaTempleStep1::
+	.string "RIPTIDE wants to see the second\nshrine, but ARCHIE says only if\lyou go too. Find RIPTIDE in AQUA's\lhideout in LILYCOVE.$"
+
+HoennSeek_Text_JournalSeaTempleStep2::
+	.string "At night, a pale light shines on\nthe east side of ROUTE 129. DIVE\lthere, and look for a door on the\lsea floor.$"
+
+HoennSeek_Text_JournalSeaTempleStep3::
+	.string "The crown is a cradle, with an EGG\ninside. Come back with a free\lplace in your party. RIPTIDE is\lkeeping watch.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 

@@ -396,6 +396,9 @@ void HoennDigVentsStart(void);
 void HoennUpdateSky(void);                 // RAYQUAZA's story (src/hoenn_stories_sky.c)
 u16 HoennSkyDueCall(void);
 void HoennSkyLight(void);
+void HoennUpdateTemple(void);              // H76 (src/hoenn_stories_temple.c)
+u16 HoennTempleDueCall(void);
+u16 HoennTempleDoorOpen(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

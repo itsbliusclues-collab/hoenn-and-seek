@@ -137,6 +137,7 @@ extern const struct Tileset gTileset_SaffronCity_FightingDojoVIP_Hns;
 extern const struct Tileset gTileset_SaffronCity_Gym_Hns;
 extern const struct Tileset gTileset_ShopRooftop_Hns;
 extern const struct Tileset gTileset_SootopolisGym;
+extern const struct Tileset gTileset_SeaTempleHoenn; // Hoenn & Seek H76
 extern const struct Tileset gTileset_SoulHouse_Hns;
 extern const struct Tileset gTileset_TrainerHill_Courtyard_Hns;
 extern const struct Tileset gTileset_TrainerSchool_Hns;

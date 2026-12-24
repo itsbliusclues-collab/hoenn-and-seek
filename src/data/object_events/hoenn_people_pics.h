@@ -111,3 +111,7 @@ const u32 gObjectEventPic_StandBlueOrb[] = INCBIN_U32("graphics/hoenn/orbs/orb_b
 const u16 gObjectEventPal_StandBlueOrb[] = INCBIN_U16("graphics/hoenn/orbs/orb_blue.gbapal");
 const u32 gObjectEventPic_DiveBuoy[] = INCBIN_U32("graphics/hoenn/orbs/buoy.4bpp");
 const u16 gObjectEventPal_DiveBuoy[] = INCBIN_U16("graphics/hoenn/orbs/buoy.gbapal");
+const u32 gObjectEventPic_SeaCrown[] = INCBIN_U32("graphics/hoenn/sea_temple/crown.4bpp");
+const u16 gObjectEventPal_SeaCrown[] = INCBIN_U16("graphics/hoenn/sea_temple/crown.gbapal");
+const u32 gObjectEventPic_TempleLight[] = INCBIN_U32("graphics/hoenn/sea_temple/light.4bpp");
+const u16 gObjectEventPal_TempleLight[] = INCBIN_U16("graphics/hoenn/sea_temple/light.gbapal");

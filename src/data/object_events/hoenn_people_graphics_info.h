@@ -639,3 +639,23 @@ static const struct SpriteFrameImage sPicTable_DiveBuoy[] = {
     overworld_ascending_frames(gObjectEventPic_DiveBuoy, 2, 2),
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DiveBuoy = {TAG_NONE, OBJ_EVENT_PAL_TAG_DIVE_BUOY, OBJ_EVENT_PAL_TAG_NONE, 128, 16, 16, 5, SHADOW_SIZE_NONE, TRUE, FALSE, TRACKS_NONE, &gObjectEventBaseOam_16x16, sOamTables_16x16, sAnimTable_DiveBuoy, sPicTable_DiveBuoy, gDummySpriteAffineAnimTable};
+// The crown in the sea temple. Scripts pick its frame by turning it: down is closed,
+// up is opening, left is open, right is open and empty.
+static const union AnimCmd sAnim_SeaCrownClosed[] = {ANIMCMD_FRAME(0, 32), ANIMCMD_JUMP(0)};
+static const union AnimCmd sAnim_SeaCrownOpening[] = {ANIMCMD_FRAME(1, 32), ANIMCMD_JUMP(0)};
+static const union AnimCmd sAnim_SeaCrownOpen[] = {ANIMCMD_FRAME(2, 32), ANIMCMD_JUMP(0)};
+static const union AnimCmd sAnim_SeaCrownEmpty[] = {ANIMCMD_FRAME(3, 32), ANIMCMD_JUMP(0)};
+static const union AnimCmd *const sAnimTable_SeaCrown[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_SeaCrownClosed,
+    [ANIM_STD_FACE_NORTH] = sAnim_SeaCrownOpening,
+    [ANIM_STD_FACE_WEST] = sAnim_SeaCrownOpen,
+    [ANIM_STD_FACE_EAST] = sAnim_SeaCrownEmpty,
+};
+static const struct SpriteFrameImage sPicTable_SeaCrown[] = {
+    overworld_ascending_frames(gObjectEventPic_SeaCrown, 4, 4),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SeaCrown = {TAG_NONE, OBJ_EVENT_PAL_TAG_SEA_CROWN, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_NONE, FALSE, FALSE, TRACKS_NONE, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_SeaCrown, sPicTable_SeaCrown, gDummySpriteAffineAnimTable};
+static const struct SpriteFrameImage sPicTable_TempleLight[] = {
+    overworld_ascending_frames(gObjectEventPic_TempleLight, 4, 4),
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TempleLight = {TAG_NONE, OBJ_EVENT_PAL_TAG_TEMPLE_LIGHT, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, 5, SHADOW_SIZE_NONE, TRUE, FALSE, TRACKS_NONE, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_DiveBuoy, sPicTable_TempleLight, gDummySpriteAffineAnimTable};

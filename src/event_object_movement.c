@@ -658,6 +658,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_StandRedOrb, OBJ_EVENT_PAL_TAG_STAND_RED_ORB},
     {gObjectEventPal_StandBlueOrb, OBJ_EVENT_PAL_TAG_STAND_BLUE_ORB},
     {gObjectEventPal_DiveBuoy, OBJ_EVENT_PAL_TAG_DIVE_BUOY},
+    {gObjectEventPal_SeaCrown, OBJ_EVENT_PAL_TAG_SEA_CROWN},
+    {gObjectEventPal_TempleLight, OBJ_EVENT_PAL_TAG_TEMPLE_LIGHT},
 #endif // IS_HNS
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},

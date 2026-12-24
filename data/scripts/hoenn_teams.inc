@@ -60,6 +60,7 @@ HoennSeek_EventScript_ShellyIntro::
 HoennSeek_EventScript_Archie::
 	lock
 	faceplayer
+	call HoennSeek_EventScript_TempleArchie @ 2.3 H76, may end here
 	goto_if_set FLAG_HOENN_AQUA_DONE, HoennSeek_EventScript_ArchieAfter
 	checkitem ITEM_SCANNER
 	goto_if_eq VAR_RESULT, TRUE, HoennSeek_EventScript_ArchieScanner

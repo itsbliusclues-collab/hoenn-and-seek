@@ -1829,3 +1829,6 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] With your own titan already caught, does the last scene still land?
 - [ ] RAYQUAZA: is it clear that both titans have to be in your party for SKY PILLAR's carving, without looking it up?
 - [ ] The green light in the EMBEDDED TOWER and the music stopping before it: right mood on a real screen, with sound?
+- [ ] The MANAPHY temple's streams: fun to ride, or slow on the way back?
+- [ ] Hatch the EGG: MANAPHY knows TAIL GLOW and HEART SWAP. Leave it with DITTO at the day care: the EGG is PHIONE's.
+- [ ] DIVE back down from the temple's pool, and use an ESCAPE ROPE in the crown's room.

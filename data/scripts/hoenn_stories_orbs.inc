@@ -268,6 +268,7 @@ HoennSeek_EventScript_PhoneEventOrbs::
 	case HOENN_CALL_ORBS_STOLEN, HoennSeek_EventScript_CallOrbsStolen
 	case HOENN_CALL_ORBS_SAFE, HoennSeek_EventScript_CallOrbsSafe
 	case HOENN_CALL_SKY, HoennSeek_EventScript_CallSky @ hoenn_stories_sky.inc
+	case HOENN_CALL_TEMPLE, HoennSeek_EventScript_CallTemple @ hoenn_stories_temple.inc
 	releaseall @ no call matched: the end of the chain
 	end
 
@@ -562,6 +563,7 @@ HoennSeek_EventScript_OrbsCrewAfter:
 @ ROUTE 129 (ON_LOAD): the dive spot beside the buoy, Emerald's own for the MARINE
 @ CAVE. It stays, so the shrine can be visited again.
 HoennSeek_EventScript_OrbsRoute129OnLoad::
+	call_if_set FLAG_HOENN_TEMPLE_TOLD_RIPTIDE, AbnormalWeather_EventScript_PlaceTilesRoute129East @ H76
 	goto_if_unset FLAG_HOENN_ORBS_TOLD_CREW, Common_EventScript_NopReturn
 	call AbnormalWeather_EventScript_PlaceTilesRoute129West
 	return
@@ -839,6 +841,7 @@ HoennSeek_EventScript_SeafoamKeepOrbs:
 	msgbox HoennSeek_Text_SeafoamKeepOrbs, MSGBOX_DEFAULT
 HoennSeek_EventScript_SeafoamDone:
 	setvar VAR_HOENN_ORBS_STATE, HOENN_ORBS_DONE
+	setflag FLAG_HOENN_DAILY_ORBS_OVER @ H76 waits for tomorrow
 	setflag FLAG_HOENN_GOT_ORBS
 	clearflag FLAG_HOENN_HIDE_SUMMIT_LEADERS
 	call HoennSeek_EventScript_OrbsReward
@@ -1067,6 +1070,7 @@ HoennSeek_EventScript_RiptideHideout::
 	lock
 	faceplayer
 	setspeaker HoennSeek_Text_NameRiptide
+	call HoennSeek_EventScript_TempleRiptideHideout @ H76, may end here (hoenn_stories_temple.inc)
 	msgbox HoennSeek_Text_RiptideHideout, MSGBOX_DEFAULT
 	release
 	end

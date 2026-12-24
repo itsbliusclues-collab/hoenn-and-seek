@@ -1983,6 +1983,12 @@ HoennSeek_Text_Hint_LineStoryOrbsFerry::
 HoennSeek_Text_Hint_LineStorySkyCircles::
 	.string "I was fishing off SKY PILLAR when\nit rained on my left and burned on\lmy right!\pThen I looked up. Something long\nand green was going round and\lround the top.$"
 
+HoennSeek_Text_Hint_LineStoryTempleEcho::
+	.string "I had the radio on last night.\nAQUA's boat on ROUTE 124 keeps\lfinding a second shrine on\lits sonar.\pBy morning it's gone again. They\nthink their machine is broken!$"
+
+HoennSeek_Text_Hint_LineStoryTempleLight::
+	.string "I fish off ROUTE 129 at night.\nThere's a pale light under the\lwater, over on the east side.\pIt's never there when the sun's\nup. I don't cast my line near it.$"
+
 HoennSeek_Text_Hint_LineStoryChorus::
 	.string "SATURDAY mornings, you can hear\nsinging from the top of METEOR\lFALLS. ALTARIA, I'd bet.\pThere's a way up past the first\nwaterfall. Keep your head down\lbehind the rocks!$"
 

@@ -77,7 +77,7 @@ u16 HoennSkyDueCall(void)
 {
     if (FlagGet(FLAG_HOENN_BM_PHONE) && VarGet(VAR_HOENN_SKY_STATE) == HOENN_SKY_RESTLESS && !FlagGet(FLAG_HOENN_CALL_SKY))
         return HOENN_CALL_SKY;
-    return HOENN_CALL_NONE;
+    return HoennTempleDueCall(); // src/hoenn_stories_temple.c
 }
 
 // ---- The green light in the tower ---------------------------------------------

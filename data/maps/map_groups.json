@@ -1904,6 +1904,10 @@
     "Underwater_SunkenShrine_hoenn",
     "SunkenShrine_Hall_hoenn",
     "SunkenShrine_Currents_hoenn",
-    "SunkenShrine_Orb_hoenn"
+    "SunkenShrine_Orb_hoenn",
+    "Underwater_SeaTemple_hoenn",
+    "SeaTemple_Hall_hoenn",
+    "SeaTemple_Streams_hoenn",
+    "SeaTemple_Cradle_hoenn"
   ]
 }
