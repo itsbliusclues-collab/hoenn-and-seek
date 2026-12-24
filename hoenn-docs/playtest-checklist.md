@@ -1827,3 +1827,5 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] The sunken shrine's currents: do they feel like a small puzzle, and is the way back out clear?
 - [ ] SEAFOAM's double (sun against rain) at your own level: hard enough for the end of a story?
 - [ ] With your own titan already caught, does the last scene still land?
+- [ ] RAYQUAZA: is it clear that both titans have to be in your party for SKY PILLAR's carving, without looking it up?
+- [ ] The green light in the EMBEDDED TOWER and the music stopping before it: right mood on a real screen, with sound?

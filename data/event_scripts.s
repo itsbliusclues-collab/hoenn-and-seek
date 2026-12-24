@@ -1196,6 +1196,7 @@ gStdScripts_End::
 	.include "data/scripts/hoenn_stories_kanto.inc" @ Hoenn & Seek 2.3: the Kanto stories
 	.include "data/scripts/hoenn_stories_hoenn.inc" @ Hoenn & Seek 2.3: the Hoenn stories
 	.include "data/scripts/hoenn_stories_orbs.inc" @ 2.3 H69: the stolen ORBS
+	.include "data/scripts/hoenn_stories_sky.inc" @ 2.3: RAYQUAZA's story, after H69
 	.include "data/scripts/hoenn_cruise.inc" @ Hoenn & Seek 2.3 P17: the S.S. TIDAL's weekend cruise
 	.include "data/scripts/hoenn_cerulean_rocket.inc" @ Hoenn & Seek (Dec 11): the CERULEAN chapter of ROCKET's return
 	.include "data/scripts/hoenn_fossils.inc" @ Hoenn & Seek (Dec 11): where the fossils come from, and the RUINS OF ALPH lab revives them

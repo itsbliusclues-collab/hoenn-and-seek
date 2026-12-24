@@ -1980,6 +1980,9 @@ HoennSeek_Text_Hint_LineStoryOrbsStands::
 HoennSeek_Text_Hint_LineStoryOrbsFerry::
 	.string "A red hood and a blue bandanna got\non the KANTO ferry this morning.\lThey argued all the way up\lthe ramp!\pThey wanted to know how far it is\nto SEAFOAM.$"
 
+HoennSeek_Text_Hint_LineStorySkyCircles::
+	.string "I was fishing off SKY PILLAR when\nit rained on my left and burned on\lmy right!\pThen I looked up. Something long\nand green was going round and\lround the top.$"
+
 HoennSeek_Text_Hint_LineStoryChorus::
 	.string "SATURDAY mornings, you can hear\nsinging from the top of METEOR\lFALLS. ALTARIA, I'd bet.\pThere's a way up past the first\nwaterfall. Keep your head down\lbehind the rocks!$"
 

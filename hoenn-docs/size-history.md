@@ -480,3 +480,4 @@ Add your row at the end.
 | TRAINER STATS replaces TRAINER IVs and TRAINER EVs; one Pokémon can fight double battles with PARTY LIMIT 1; LUCAS and EVO LIMIT (Dec 23, Brock): +720 B release, +144 B debug | 26,453,636 / 6,934 KB | 26,570,196 / 6,822 KB | 256,376 B (97.80%, release, unchanged) |
 | Start-of-game settings and TRAINER STATS, merged with the night lights and the runs that limit catching (Dec 23, Brock) | 26,458,580 / 6,929 KB | 26,574,884 / 6,815 KB | 256,376 B (97.80%, release, unchanged) |
 | 2.3 H69: the stolen ORBS, BLAZE and RIPTIDE, five maps, eight trainers (Dec 23): +34,864 B release, +35,024 B debug | 26,493,444 / 6,895 KB | 26,609,908 / 6,781 KB | 256,376 B (97.80%, release, unchanged) |
+| RAYQUAZA's story on SKY PILLAR and at the EMBEDDED TOWER (Dec 24): +6,624 B release, +6,288 B debug | 26,500,068 / 6,889 KB | 26,616,196 / 6,775 KB | 256,376 B (97.80%, release, unchanged) |

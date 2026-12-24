@@ -543,6 +543,7 @@ void HoennUpdateStories(void)
     HoennUpdateGreen();        // GREEN, one step ahead (src/hoenn_green.c)
     HoennUpdateVisitors();     // the Sinnoh visitors (src/hoenn_visitors.c)
     HoennUpdateOrbs();         // H69, the stolen ORBS (src/hoenn_stories_orbs.c)
+    HoennUpdateSky();          // RAYQUAZA's story, after it (src/hoenn_stories_sky.c)
 
     // K17: the youngest brother and his EEVEE wait on ROUTE 7 while the two
     // middle brothers are there (state 1); they're all home after the battle.

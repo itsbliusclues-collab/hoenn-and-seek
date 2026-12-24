@@ -91,7 +91,7 @@ u8 HoennOrbsStormWeather(void)
     return WEATHER_NONE;
 }
 
-// The last module of the event-call chain (src/hoenn_phone.c).
+// Near the end of the event-call chain (src/hoenn_phone.c).
 u16 HoennOrbsDueCall(void)
 {
     u32 state = VarGet(VAR_HOENN_ORBS_STATE);
@@ -102,7 +102,7 @@ u16 HoennOrbsDueCall(void)
         return HOENN_CALL_ORBS_STOLEN;
     if (state == HOENN_ORBS_DONE && !FlagGet(FLAG_HOENN_CALL_ORBS_SAFE) && !ON_MAP(MAP_ROUTE20_HNS))
         return HOENN_CALL_ORBS_SAFE;
-    return HOENN_CALL_NONE;
+    return HoennSkyDueCall(); // src/hoenn_stories_sky.c
 }
 
 // ---- The dig's steam vents ---------------------------------------------------

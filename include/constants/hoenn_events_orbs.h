@@ -28,11 +28,28 @@
 #define FLAG_HOENN_HIDE_ORBS_REFORMED   (HOENN_ORBS_FLAGS + 0x0C) // BLAZE at MT. CHIMNEY, RIPTIDE in LILYCOVE (set every map load)
 #define FLAG_HOENN_ORBS_REWARDED        (HOENN_ORBS_FLAGS + 0x0D) // the STAR PIECES didn't fit until now
 
+// RAYQUAZA's story (src/hoenn_stories_sky.c)
+#define FLAG_HOENN_CALL_SKY             (HOENN_ORBS_FLAGS + 0x0E) // MAY called: the WEATHER INSTITUTE is losing its mind
+#define FLAG_HOENN_HIDE_PILLAR_LEADERS  (HOENN_ORBS_FLAGS + 0x0F) // MAXIE and ARCHIE outside SKY PILLAR (set every map load)
+#define FLAG_HOENN_HIDE_SKY_TRIO        (HOENN_ORBS_FLAGS + 0x10) // KYOGRE, GROUDON and RAYQUAZA on its roof: only the carving's scenes show them
+#define FLAG_HOENN_SKY_TOWER_SEEN       (HOENN_ORBS_FLAGS + 0x11) // RAYQUAZA came down in the EMBEDDED TOWER once
+
+#define FLAG_HOENN_DAILY_SKY_CHART 0x26A8 // the WEATHER INSTITUTE's scientist showed you the chart today
+
 #define VAR_HOENN_ORBS_STATE 0x7172
 #define HOENN_ORBS_NOT_STARTED 0
 #define HOENN_ORBS_HUNT        1 // both halves are open, in either order
 #define HOENN_ORBS_SEAFOAM     2 // both ORBS back; MAXIE and ARCHIE left for SEAFOAM
 #define HOENN_ORBS_STORM       3 // you've seen the split sky over ROUTES 19 and 20
 #define HOENN_ORBS_DONE        6 // 4 and 5 are free (H72 treats 1 to 5 as "running")
+
+#define VAR_HOENN_SKY_STATE 0x7173 // the states are explained in src/hoenn_stories_sky.c
+#define HOENN_SKY_NOT_STARTED 0
+#define HOENN_SKY_RESTLESS    1
+#define HOENN_SKY_SHOWN       2
+#define HOENN_SKY_WEST        3
+#define HOENN_SKY_ENDING      4
+#define HOENN_SKY_OWED        5
+#define HOENN_SKY_DONE        6
 
 #endif // GUARD_CONSTANTS_HOENN_EVENTS_ORBS_H

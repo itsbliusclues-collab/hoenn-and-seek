@@ -17,3 +17,14 @@ The code file's header (`src/hoenn_stories_orbs.c`) has the story and its states
 - **The TWO TEAMS wallpaper** is the 17th, and the news var is full at 16, so the scene names it itself and `HoennWallpaperTakeNews` leaves it out.
 - **Art:** `tools/hoenn/draw_orbs_art.py` draws the sprites, and adds metatiles at the end of LAVARIDGE's and PACIFIDLOG's tilesets. To change those, restore the two tilesets from before H69 first, then run it: it only appends.
 - **Test:** `tools/hoenn/emu/playtest23/hoenn_orbs_run.py [section…]`. Sections can run side by side in copies of `~/emu`.
+
+## RAYQUAZA, the sky's answer (2.3, Dec 24)
+
+It follows the ORB story, once both titans are caught. The header of `src/hoenn_stories_sky.c` has the states (`VAR_HOENN_SKY_STATE`, 0x7173) and why each one moves on; the scenes are in `data/scripts/hoenn_stories_sky.inc`. The tower's rules (noon, one day away after a knockout, level) are still part 36's.
+
+- **SKY PILLAR's carving needs KYOGRE and GROUDON in the party** to give the JADE ORB. A save that already has the ORB or RAYQUAZA skips what it has done. A save whose ORB story isn't over has to finish it first; if it never started one, the carving works the old way.
+- **MAXIE and ARCHIE stand outside SKY PILLAR** while the state is RESTLESS or SHOWN, and `FLAG_HOENN_HIDE_SUMMIT_LEADERS` is set for that time. The story waits to start while another one has them away, so a new story that borrows them must set that flag too.
+- **The first noon at the tower is a scene** (`SkyTowerArm` hides RAYQUAZA on arrival and arms the triggers). After that it simply waits there, as before.
+- **`HoennSkyLight`** lays its color over the shaded palettes itself. A normal palette fade ends on the bare ones, and the cave stays bright after it.
+- **The three on the roof** share the screen with your follower, so the scenes put the follower away.
+- **Test:** `tools/hoenn/emu/playtest23/hoenn_sky_run.py [section…]`.

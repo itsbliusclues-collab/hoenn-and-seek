@@ -393,6 +393,9 @@ void HoennUpdateOrbs(void);                // H69 (src/hoenn_stories_orbs.c)
 u8 HoennOrbsStormWeather(void);
 u16 HoennOrbsDueCall(void);
 void HoennDigVentsStart(void);
+void HoennUpdateSky(void);                 // RAYQUAZA's story (src/hoenn_stories_sky.c)
+u16 HoennSkyDueCall(void);
+void HoennSkyLight(void);
 u16 HoennBardTownHasWord(void);           // H42
 u16 HoennBardSetWord(void);               // H42
 u16 HoennBardWordCount(void);             // H42

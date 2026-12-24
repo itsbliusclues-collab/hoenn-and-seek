@@ -267,6 +267,7 @@ HoennSeek_EventScript_PhoneEventOrbs::
 	switch VAR_0x8004
 	case HOENN_CALL_ORBS_STOLEN, HoennSeek_EventScript_CallOrbsStolen
 	case HOENN_CALL_ORBS_SAFE, HoennSeek_EventScript_CallOrbsSafe
+	case HOENN_CALL_SKY, HoennSeek_EventScript_CallSky @ hoenn_stories_sky.inc
 	releaseall @ no call matched: the end of the chain
 	end
 

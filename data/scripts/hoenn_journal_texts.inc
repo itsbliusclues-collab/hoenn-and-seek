@@ -2812,6 +2812,27 @@ HoennSeek_Text_JournalOrbsStolenStep6::
 HoennSeek_Text_JournalOrbsStolenStep7::
 	.string "BLAZE and RIPTIDE took the ferry\nto KANTO. Look for them at the\lSEAFOAM ISLANDS, on ROUTE 20.$"
 
+HoennSeek_Text_JournalSkyRestlessHint::
+	.string "Rain and sun?$"
+
+HoennSeek_Text_JournalSkyRestlessTitle::
+	.string "The sky's answer$"
+
+HoennSeek_Text_JournalSkyRestlessRumor::
+	.string "KYOGRE and GROUDON travel with one\ntrainer now, and HOENN's weather\lcan't make up its mind.$"
+
+HoennSeek_Text_JournalSkyRestlessFoundText::
+	.string "RAYQUAZA came down to see who\nstands between the sea and the\lland. The old man on MT. PYRE has\la new ending for his legend.$"
+
+HoennSeek_Text_JournalSkyRestlessStep1::
+	.string "Something is circling over SKY\nPILLAR. Carry KYOGRE and GROUDON\lup there together, and read the\lcarving at the top. MAXIE and\lARCHIE are waiting outside.$"
+
+HoennSeek_Text_JournalSkyRestlessStep2::
+	.string "RAYQUAZA flew west. Carry the JADE\nORB to the EMBEDDED TOWER off\lROUTE 47 at noon, on a day\lwithout rain.$"
+
+HoennSeek_Text_JournalSkyRestlessStep3::
+	.string "All three travel with you now. The\nold man on MT. PYRE will want to\lhear about it.$"
+
 HoennSeek_Text_JournalFriendBridgetteHint::
 	.string "Still waiting?$"
 
