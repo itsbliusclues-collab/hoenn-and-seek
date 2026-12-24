@@ -626,6 +626,7 @@ HoennSeek_EventScript_Hint_AquaRescue132::
 
 @ MtChimney
 HoennSeek_EventScript_Hint_MagmaCampScientist::
+	call HoennSeek_EventScript_CoreSamples
 	callnative HoennSeek_NpcHint
 	.2byte 77
 	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MagmaCampScientist
@@ -1072,10 +1073,26 @@ HoennSeek_EventScript_Hint_GREEN_Daisy::
 	callstd MSGBOX_NPC
 	end
 
+@ Route104
+HoennSeek_EventScript_Hint_SEA_BeachGirl::
+	callnative HoennSeek_NpcHint
+	.2byte 133
+	goto_if_eq VAR_RESULT, FALSE, Route104_EventScript_Girl2
+	callstd MSGBOX_NPC
+	end
+
+@ MtChimney
+HoennSeek_EventScript_Hint_H71_MagmaCampGrunt::
+	callnative HoennSeek_NpcHint
+	.2byte 134
+	goto_if_eq VAR_RESULT, FALSE, HoennSeek_EventScript_MagmaCampGrunt
+	callstd MSGBOX_NPC
+	end
+
 @ Route34_FishingShack_hoenn
 HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 133
+	.2byte 135
 	goto_if_eq VAR_RESULT, FALSE, Route34_FishingShack_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1083,7 +1100,7 @@ HoennSeek_EventScript_Hint_Route34_FishingShack_hoenn_Npc1::
 @ OlivineCity_HarborOffice_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 134
+	.2byte 136
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_HarborOffice_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1091,7 +1108,7 @@ HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_hoenn_Npc0::
 @ OlivineCity_HarborOffice_2F_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_2F_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 135
+	.2byte 137
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_HarborOffice_2F_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1099,7 +1116,7 @@ HoennSeek_EventScript_Hint_OlivineCity_HarborOffice_2F_hoenn_Npc1::
 @ OlivineCity_SailorsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 136
+	.2byte 138
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_SailorsHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1107,7 +1124,7 @@ HoennSeek_EventScript_Hint_OlivineCity_SailorsHouse_hoenn_Npc1::
 @ OlivineCity_CaptainsHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 137
+	.2byte 139
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_CaptainsHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1115,7 +1132,7 @@ HoennSeek_EventScript_Hint_OlivineCity_CaptainsHouse_hoenn_Npc0::
 @ OlivineCity_TackleShop_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 138
+	.2byte 140
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_TackleShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1123,7 +1140,7 @@ HoennSeek_EventScript_Hint_OlivineCity_TackleShop_hoenn_Npc1::
 @ OlivineCity_Shipwright_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 139
+	.2byte 141
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_Shipwright_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1131,7 +1148,7 @@ HoennSeek_EventScript_Hint_OlivineCity_Shipwright_hoenn_Npc0::
 @ OlivineCity_KeepersHouse_hoenn
 HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 140
+	.2byte 142
 	goto_if_eq VAR_RESULT, FALSE, OlivineCity_KeepersHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1139,7 +1156,7 @@ HoennSeek_EventScript_Hint_OlivineCity_KeepersHouse_hoenn_Npc1::
 @ EcruteakCity_DanceTeacher_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 141
+	.2byte 143
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_DanceTeacher_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1148,7 +1165,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_DanceTeacher_hoenn_Npc1::
 HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_BREEDER
 	callnative HoennSeek_NpcHint
-	.2byte 142
+	.2byte 144
 	goto_if_eq VAR_RESULT, FALSE, Route34_BreedersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1156,7 +1173,7 @@ HoennSeek_EventScript_Hint_Route34_BreedersHouse_hoenn_Npc0::
 @ Route38_MoomooStoreroom_hoenn
 HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 143
+	.2byte 145
 	goto_if_eq VAR_RESULT, FALSE, Route38_MoomooStoreroom_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1164,7 +1181,7 @@ HoennSeek_EventScript_Hint_Route38_MoomooStoreroom_hoenn_Npc0::
 @ BellchimeTrail_Lodge_hoenn
 HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 144
+	.2byte 146
 	goto_if_eq VAR_RESULT, FALSE, BellchimeTrail_Lodge_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1173,7 +1190,7 @@ HoennSeek_EventScript_Hint_BellchimeTrail_Lodge_hoenn_Npc0::
 HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_BUG_CLUB
 	callnative HoennSeek_NpcHint
-	.2byte 145
+	.2byte 147
 	goto_if_eq VAR_RESULT, FALSE, Route6_BugClub_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1181,7 +1198,7 @@ HoennSeek_EventScript_Hint_Route6_BugClub_hoenn_Npc0::
 @ Route6_EngineersHouse_hoenn
 HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 	callnative HoennSeek_NpcHint
-	.2byte 146
+	.2byte 148
 	goto_if_eq VAR_RESULT, FALSE, Route6_EngineersHouse_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1189,7 +1206,7 @@ HoennSeek_EventScript_Hint_Route6_EngineersHouse_hoenn_Npc0::
 @ CeladonCity_FloristsHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 147
+	.2byte 149
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_FloristsHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1197,7 +1214,7 @@ HoennSeek_EventScript_Hint_CeladonCity_FloristsHouse_hoenn_Npc1::
 @ MelemeleIsle_IslandHome_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 148
+	.2byte 150
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_IslandHome_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1205,7 +1222,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_IslandHome_hoenn_Npc1::
 @ MelemeleIsle_SurfShop_hoenn
 HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 149
+	.2byte 151
 	goto_if_eq VAR_RESULT, FALSE, MelemeleIsle_SurfShop_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1213,7 +1230,7 @@ HoennSeek_EventScript_Hint_MelemeleIsle_SurfShop_hoenn_Npc1::
 @ Route45_BeekeeperHouse_hoenn
 HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 150
+	.2byte 152
 	goto_if_eq VAR_RESULT, FALSE, Route45_BeekeeperHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1221,7 +1238,7 @@ HoennSeek_EventScript_Hint_Route45_BeekeeperHouse_hoenn_Npc1::
 @ EcruteakCity_TeaHouse_1F_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 151
+	.2byte 153
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_TeaHouse_1F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1230,7 +1247,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_TeaHouse_1F_hoenn_Npc2::
 HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
 	call HoennSeek_EventScript_Giver_CALLIGRAPHER
 	callnative HoennSeek_NpcHint
-	.2byte 152
+	.2byte 154
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_CalligraphySchool_hoenn_EventScript_Npc3
 	callstd MSGBOX_NPC
 	end
@@ -1238,7 +1255,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_CalligraphySchool_hoenn_Npc3::
 @ EcruteakCity_LanternMaker_hoenn
 HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 153
+	.2byte 155
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_LanternMaker_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1247,7 +1264,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_LanternMaker_hoenn_Npc2::
 HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
 	call HoennSeek_EventScript_Giver_WOODSMAN
 	callnative HoennSeek_NpcHint
-	.2byte 154
+	.2byte 156
 	goto_if_eq VAR_RESULT, FALSE, EcruteakCity_WoodsmansHut_hoenn_EventScript_Npc0
 	callstd MSGBOX_NPC
 	end
@@ -1255,7 +1272,7 @@ HoennSeek_EventScript_Hint_EcruteakCity_WoodsmansHut_hoenn_Npc0::
 @ CeruleanCity_FieldStation_hoenn
 HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 155
+	.2byte 157
 	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_FieldStation_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1263,7 +1280,7 @@ HoennSeek_EventScript_Hint_CeruleanCity_FieldStation_hoenn_Npc2::
 @ VermilionCity_Bunkhouse_hoenn
 HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 156
+	.2byte 158
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Bunkhouse_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1271,7 +1288,7 @@ HoennSeek_EventScript_Hint_VermilionCity_Bunkhouse_hoenn_Npc2::
 @ ViridianCity_Herbalist_hoenn
 HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 157
+	.2byte 159
 	goto_if_eq VAR_RESULT, FALSE, ViridianCity_Herbalist_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1279,7 +1296,7 @@ HoennSeek_EventScript_Hint_ViridianCity_Herbalist_hoenn_Npc2::
 @ CeladonCity_Perfumer_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 158
+	.2byte 160
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Perfumer_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1287,7 +1304,7 @@ HoennSeek_EventScript_Hint_CeladonCity_Perfumer_hoenn_Npc1::
 @ CeladonCity_StockHouse_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 159
+	.2byte 161
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StockHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1295,7 +1312,7 @@ HoennSeek_EventScript_Hint_CeladonCity_StockHouse_hoenn_Npc1::
 @ CeladonCity_StaffDorm_hoenn
 HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 160
+	.2byte 162
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_StaffDorm_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1303,7 +1320,7 @@ HoennSeek_EventScript_Hint_CeladonCity_StaffDorm_hoenn_Npc1::
 @ SaffronCity_SilphAnnex_1F_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 161
+	.2byte 163
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_SilphAnnex_1F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1311,7 +1328,7 @@ HoennSeek_EventScript_Hint_SaffronCity_SilphAnnex_1F_hoenn_Npc2::
 @ SaffronCity_PsychicSchool_2F_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
 	callnative HoennSeek_NpcHint
-	.2byte 162
+	.2byte 164
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_PsychicSchool_2F_hoenn_EventScript_Npc2
 	callstd MSGBOX_NPC
 	end
@@ -1319,7 +1336,7 @@ HoennSeek_EventScript_Hint_SaffronCity_PsychicSchool_2F_hoenn_Npc2::
 @ SaffronCity_ReporterHouse_hoenn
 HoennSeek_EventScript_Hint_SaffronCity_ReporterHouse_hoenn_Npc1::
 	callnative HoennSeek_NpcHint
-	.2byte 163
+	.2byte 165
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_ReporterHouse_hoenn_EventScript_Npc1
 	callstd MSGBOX_NPC
 	end
@@ -1928,24 +1945,6 @@ HoennSeek_Text_Hint_LineStoryLotteryForgery::
 HoennSeek_Text_Hint_LineStoryStevensAron::
 	.string "Something has been chewing on the\nmetal in STEVEN's house while\lhe's away.\pI heard a little “ron, ron”\nthrough the window. An ARON, all\lthe way out here?$"
 
-HoennSeek_Text_Hint_LineStoryWallyHome::
-	.string "WALLY's mother says he hasn't been\nhome since he went off to train.\pHe's at PROF. BIRCH's lab in\nLITTLEROOT these days. I wonder\lwhat's keeping him.$"
-
-HoennSeek_Text_Hint_LineStoryWallyRemedy::
-	.string "The herbalist in our HERB SHOP\nknows a remedy for the lungs.\pShe'd need our spring's steam for\nit, though, and a film star won't\lget out of the water!$"
-
-HoennSeek_Text_Hint_LineStoryWallyRoad::
-	.string "There's a boy with a GARDEVOIR who\nwants to walk all of VICTORY\lROAD alone.\pHe stops to rest, then he gets up\nagain. The challengers all talk\labout him.$"
-
-HoennSeek_Text_Hint_LineStoryLaunchGulls::
-	.string "No launch this week. WINGULL are\nnesting all around the pad!\pThe scientist in the SPACE CENTER\nis at his wits' end. He'd thank\lanyone who could coax them off.$"
-
-HoennSeek_Text_Hint_LineStoryWindowLunatone::
-	.string "I saw it from the beach! Something\nround was glowing in the SPACE\lCENTER's upstairs window.\pIt's only there at night. It\nlooked like a little moon.$"
-
-HoennSeek_Text_Hint_LineStoryLaunch::
-	.string "The launch crew are only two parts\nshort now!\pWhen that rocket goes up, the\nwhole island will be on the front\llawn. I've packed already.$"
-
 HoennSeek_Text_Hint_LineStoryShoalBell::
 	.string "The old man in SHOAL CAVE makes\nSHELL BELLS from the cave's salt\land shells.\pThey say he wants to make one big\nenough for our lake.$"
 
@@ -1957,33 +1956,6 @@ HoennSeek_Text_Hint_LineStoryCorsolaReef::
 
 HoennSeek_Text_Hint_LineStoryE4OpenHouse::
 	.string "The LEAGUE closes on SUNDAYS. The\nELITE FOUR come down here instead.\pThey sit at that table and play\ncards all day. SIDNEY\lalways loses!$"
-
-HoennSeek_Text_Hint_LineStoryScoop::
-	.string "GABBY and TY, the TV crew, are\nlooking for a real story.\lSomething nobody has ever filmed!\pIf you've beaten them once, talk\nto them by the road on ROUTE 111,\l118 or 120.$"
-
-HoennSeek_Text_Hint_LineStoryScoopAfter::
-	.string "Did you see GABBY and TY's scoop?\nI've lived in HOENN all my life\land I never knew!$"
-
-HoennSeek_Text_Hint_LineStorySeeds::
-	.string "The PRETTY PETAL on ROUTE 104\nwants to fill its window with\lplants from all over HOENN.\pMy sister works there. She says\nthe seeds are so rare, they need a\lreal traveler to find them.$"
-
-HoennSeek_Text_Hint_LineStoryGarden::
-	.string "The BERRY MASTER on ROUTE 123 has\nhurt his back. I went to buy\lBERRIES, and he was lying on\lthe floor!\pHe needs somebody to water his\npatches for a few days.$"
-
-HoennSeek_Text_Hint_LineStoryNewlyweds::
-	.string "LEIF and WILLA just got married!\nThey're sleeping on the grass by\lthe long bridge until their\ltreehouse is up.\pGo and say hello. I think they're\nmissing something for it.$"
-
-HoennSeek_Text_Hint_LineStoryTreehouseUp::
-	.string "The new treehouse is up on the\nlong bridge! I pulled on the third\lrope. My arms still hurt.$"
-
-HoennSeek_Text_Hint_LineStorySkeleton::
-	.string "You can hear knocking on ROUTE 114\nat night. It's the FOSSIL MANIAC,\lin his tunnel.\pHe told me there's something giant\nbehind the wall down there. He\lwas shaking!$"
-
-HoennSeek_Text_Hint_LineStoryExhibit::
-	.string "There's an empty table on the\nMUSEUM's second floor. The curator\ljust got a parcel for it, from\lROUTE 114.\pShe was crying when she opened it.\nHappy crying, I think.$"
-
-HoennSeek_Text_Hint_LineStoryScouts::
-	.string "A man in a loud shirt asked me\nabout you! SCOTT, from the\lBATTLE FRONTIER.\pHe wrote down everything I said.\nYou should go and see him at his\lhouse there.$"
 
 HoennSeek_Text_Hint_LineStoryDoorGuard::
 	.string "The old man at the CAVE OF\nORIGIN's door would love\lto retire.\pHe won't hand it over to just\nanyone. Someone JUAN\ltrusts, maybe.$"
@@ -2182,9 +2154,6 @@ HoennSeek_Text_Hint_LineStorySsTidalCruise::
 
 HoennSeek_Text_Hint_LineStorySquirtleSquad::
 	.string "Have you been down ROUTE 6? A gang\nof SQUIRTLE plays south of the\lpond, mornings and days.\pTheir leader wears sunglasses! And\nwatch out for piles of leaves\laround there.$"
-
-HoennSeek_Text_Hint_LineStoryShrineDawn::
-	.string "I walked home through ILEX FOREST\nlast night. The dishes at the\lshrine were glowing!\pMy granny says it's no use going\nat night. Whatever lives there\lcomes at first light.$"
 
 HoennSeek_Text_Hint_LineStoryHerbalistMint::
 	.string "The old lady in the house east of\nthe GYM brews MINTS from forest\lleaves. One cup changes how a\lPOKéMON's nature shows in\lits stats!$"
@@ -2686,6 +2655,105 @@ HoennSeek_Text_Hint_LineErrand2BreederHatchedAfter::
 
 HoennSeek_Text_Hint_LineErrand3CherrygroveFishing::
 	.string "Grandpa used to win the fishing\ncontest here. Then a kid with a\lTOTODILE beat him and he\lstopped fishing.$"
+
+HoennSeek_Text_Hint_LineStorySalvage::
+	.string "CAPT. STERN is back in SLATEPORT's\nshipyard, staring at an\lempty dock.\pAQUA stole his submarine and sank\nit. He'd give a lot to have\lit back.$"
+
+HoennSeek_Text_Hint_LineStoryPeeko::
+	.string "MR. BRINEY's WINGULL flew off in a\nstorm. He's been calling PEEKO's\lname from his cottage on\lROUTE 104.\pSomebody ought to help him look.$"
+
+HoennSeek_Text_Hint_LineStoryPeekoBeach::
+	.string "There were white feathers all\nalong ROUTE 104's beach this\lmorning, just below MR.\lBRINEY's cottage.$"
+
+HoennSeek_Text_Hint_LineStorySail::
+	.string "MR. BRINEY says he's got one more\nbig voyage in him. All he needs is\la better boat!\pHe's asking for help at his\ncottage on ROUTE 104.$"
+
+HoennSeek_Text_Hint_LineStoryRafts::
+	.string "The storm tore three rafts off\nPACIFIDLOG TOWN, with people\lon them!\pOne of them drifted past here. The\ngirl on the south rafts is\lkeeping count.$"
+
+HoennSeek_Text_Hint_LineStoryBottles::
+	.string "I saw a glass bottle roll up on a\nbeach in the surf, with a note\lrolled up inside.\pThe currents bring them in all\nalong the sea routes, from ROUTE\l105 to ROUTE 134.$"
+
+HoennSeek_Text_Hint_LineStoryDiveMap::
+	.string "The treasure hunter on ROUTE 124\nused to DIVE for cargo crates. He\lsays he knows where five of\lthem sank.\pHe might part with his map, for\na price.$"
+
+HoennSeek_Text_Hint_LineStoryDerby::
+	.string "DEWFORD's old fisherman runs a\nderby. Every week it's a different\lPOKéMON, from a different stretch\lof sea.\pHe measures them himself. Get one\nof his rods and you can enter!$"
+
+HoennSeek_Text_Hint_LineStoryPassenger::
+	.string "SLATEPORT's MUSEUM put an old\npassenger list on show upstairs.\lIt's from the ABANDONED SHIP.\pMy cousin sailed past that ship at\nnight. He swears he heard a bell\lon the deck.$"
+
+HoennSeek_Text_Hint_LineStoryWallyHome::
+	.string "WALLY's mother says he hasn't been\nhome since he went off to train.\pHe's at PROF. BIRCH's lab in\nLITTLEROOT these days. I wonder\lwhat's keeping him.$"
+
+HoennSeek_Text_Hint_LineStoryWallyRemedy::
+	.string "The herbalist in our HERB SHOP\nknows a remedy for the lungs.\pShe'd need our spring's steam for\nit, though, and a film star won't\lget out of the water!$"
+
+HoennSeek_Text_Hint_LineStoryWallyRoad::
+	.string "There's a boy with a GARDEVOIR who\nwants to walk all of VICTORY\lROAD alone.\pHe stops to rest, then he gets up\nagain. The challengers all talk\labout him.$"
+
+HoennSeek_Text_Hint_LineStoryLaunchGulls::
+	.string "No launch this week. WINGULL are\nnesting all around the pad!\pThe scientist in the SPACE CENTER\nis at his wits' end. He'd thank\lanyone who could coax them off.$"
+
+HoennSeek_Text_Hint_LineStoryWindowLunatone::
+	.string "I saw it from the beach! Something\nround was glowing in the SPACE\lCENTER's upstairs window.\pIt's only there at night. It\nlooked like a little moon.$"
+
+HoennSeek_Text_Hint_LineStoryLaunch::
+	.string "The launch crew are only two parts\nshort now!\pWhen that rocket goes up, the\nwhole island will be on the front\llawn. I've packed already.$"
+
+HoennSeek_Text_Hint_LineStoryShrineDawn::
+	.string "I walked home through ILEX FOREST\nlast night. The dishes at the\lshrine were glowing!\pMy granny says it's no use going\nat night. Whatever lives there\lcomes at first light.$"
+
+HoennSeek_Text_Hint_LineStorySeaRescues::
+	.string "TEAM AQUA takes volunteers for its\nsea rescues now.\pThe dispatch desk is just inside\nthe LILYCOVE hideout. They hand\lout one call a week.$"
+
+HoennSeek_Text_Hint_LineStoryOldSharpedo::
+	.string "ARCHIE's old SHARPEDO keeps\nsneaking out to sea, and nobody\lknows where it goes.\pHe's worried sick. You could ask\nhim about it in the\lLILYCOVE hideout.$"
+
+HoennSeek_Text_Hint_LineStoryCoreSamples::
+	.string "The scientist at the MAGMA camp on\nMT. CHIMNEY wants rocks from\lfour places.\pThere's nobody free to fetch them.\nA trainer who gets around would\lbe perfect!$"
+
+HoennSeek_Text_Hint_LineStoryApologyTour::
+	.string "MAXIE and ARCHIE stand up here and\npractice saying sorry. To each\lother, to the graves, to me…\pGo and talk to them, dear. I think\nthey need somebody to walk with.$"
+
+HoennSeek_Text_Hint_LineStoryApologyTourMagma::
+	.string "MAXIE writes apologies all night,\nand tears them up in the morning.\pHe takes them to ARCHIE on MT.\nPYRE's summit. Those two will\lnever go through with it alone.$"
+
+HoennSeek_Text_Hint_LineStoryBeachMatch::
+	.string "TEAM AQUA and TEAM MAGMA are\nhaving a match, right here on\lthe beach!\pThey can't agree on who's winning.\nThey need a referee.$"
+
+HoennSeek_Text_Hint_LineStoryJobsSpring::
+	.string "The young man who minds our spring\nused to be with TEAM MAGMA. He\lmakes it hotter every hour!\pHe means well. He's just in the\nwrong job.$"
+
+HoennSeek_Text_Hint_LineStoryJobsHarbor::
+	.string "A man who used to be with TEAM\nAQUA sells fish in the harbor now.\pOnly he never sells any! He keeps\nputting them back in the sea.$"
+
+HoennSeek_Text_Hint_LineStoryScoop::
+	.string "GABBY and TY, the TV crew, are\nlooking for a real story.\lSomething nobody has ever filmed!\pIf you've beaten them once, talk\nto them by the road on ROUTE 111,\l118 or 120.$"
+
+HoennSeek_Text_Hint_LineStoryScoopAfter::
+	.string "Did you see GABBY and TY's scoop?\nI've lived in HOENN all my life\land I never knew!$"
+
+HoennSeek_Text_Hint_LineStorySeeds::
+	.string "The PRETTY PETAL on ROUTE 104\nwants to fill its window with\lplants from all over HOENN.\pMy sister works there. She says\nthe seeds are so rare, they need a\lreal traveler to find them.$"
+
+HoennSeek_Text_Hint_LineStoryGarden::
+	.string "The BERRY MASTER on ROUTE 123 has\nhurt his back. I went to buy\lBERRIES, and he was lying on\lthe floor!\pHe needs somebody to water his\npatches for a few days.$"
+
+HoennSeek_Text_Hint_LineStoryNewlyweds::
+	.string "LEIF and WILLA just got married!\nThey're sleeping on the grass by\lthe long bridge until their\ltreehouse is up.\pGo and say hello. I think they're\nmissing something for it.$"
+
+HoennSeek_Text_Hint_LineStoryTreehouseUp::
+	.string "The new treehouse is up on the\nlong bridge! I pulled on the third\lrope. My arms still hurt.$"
+
+HoennSeek_Text_Hint_LineStorySkeleton::
+	.string "You can hear knocking on ROUTE 114\nat night. It's the FOSSIL MANIAC,\lin his tunnel.\pHe told me there's something giant\nbehind the wall down there. He\lwas shaking!$"
+
+HoennSeek_Text_Hint_LineStoryExhibit::
+	.string "There's an empty table on the\nMUSEUM's second floor. The curator\ljust got a parcel for it, from\lROUTE 114.\pShe was crying when she opened it.\nHappy crying, I think.$"
+
+HoennSeek_Text_Hint_LineStoryScouts::
+	.string "A man in a loud shirt asked me\nabout you! SCOTT, from the\lBATTLE FRONTIER.\pHe wrote down everything I said.\nYou should go and see him at his\lhouse there.$"
 
 HoennSeek_Text_Hint_ReactTvLilycove::
 	.string "I saw you on TV! You said LILYCOVE\nis your favorite place.\lGood taste!$"

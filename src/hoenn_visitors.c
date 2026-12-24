@@ -634,6 +634,7 @@ u16 HoennSinnohDueCall(void)
     if (FlagGet(FLAG_SYS_GAME_CLEAR) && !FlagGet(FLAG_HOENN_CALL_SINNOH)
      && (FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_ETHAN) || FlagGet(FLAG_HOENN_NEIGHBOR_PHONE_LYRA)))
         return HOENN_CALL_SINNOH;
-    return HoennPastForestDueCall(); // CELEBI's dawn (src/hoenn_past_forest.c)
+    if (HoennPastForestDueCall() != HOENN_CALL_NONE) // CELEBI's dawn (src/hoenn_past_forest.c)
+        return HoennPastForestDueCall();
     return HoennTeamsDueCall(); // MAY about ROUTE 109's match (src/hoenn_stories_teams.c)
 }

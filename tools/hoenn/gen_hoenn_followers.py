@@ -63,19 +63,6 @@ FORCED = {v for n, v in MB.items()
 def tilesets():
     """Metatile attribute arrays per tileset symbol (behavior = low byte)."""
     # hoenn_past_forest.h holds both halves of its own tilesets.
-    read = lambda *names: "".join(open(P("src/data/tilesets/" + n)).read() for n in names)
-    sym2path = {}
-    for m in re.finditer(r"const u16 (gMetatileAttributes_\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\)",
-                         open(P("src/data/tilesets/metatiles.h")).read() + open(P("src/data/tilesets/hoenn_harbor.h")).read()):
-        sym2path[m.group(1)] = m.group(2)
-    ts = {}
-    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};",
-                         open(P("src/data/tilesets/headers.h")).read() + open(P("src/data/tilesets/hoenn_harbor.h")).read(), re.S):
-                         read("metatiles.h", "hoenn_past_forest.h")):
-        sym2path[m.group(1)] = m.group(2)
-    ts = {}
-    for m in re.finditer(r"const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};",
-                         read("headers.h", "hoenn_past_forest.h"), re.S):
     ours = "".join(open(p).read() for p in sorted(glob.glob(P("src/data/tilesets/hoenn_*.h"))))
     sym2path = {}
     for m in re.finditer(r"const u16 (gMetatileAttributes_\w+)\[\] = INCBIN_U16\(\"([^\"]+)\"\)",

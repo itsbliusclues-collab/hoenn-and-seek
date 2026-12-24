@@ -172,7 +172,9 @@ bool32 HoennIsStoryTrainer(const struct Trainer *trainer)
     if (HoennIsVisitorTrainer(trainer)) // the Sinnoh visitors (src/hoenn_visitors.c)
         return TRUE;
     if (HoennIsSeaStoryTrainer(trainer)) // H10-H17 (src/hoenn_stories_sea.c)
+        return TRUE;
     if (HoennIsTeamsStoryTrainer(trainer)) // AQUA and MAGMA's, H70-H75 (src/hoenn_stories_teams.c)
+        return TRUE;
     if (HoennIsH1H9Trainer(trainer)) // GABBY & TY, SCOTT's scouts (src/hoenn_stories_h1_h9.c)
         return TRUE;
     return HoennIsHoennStoryTrainer(trainer); // the Hoenn stories' (src/hoenn_stories_hoenn.c)

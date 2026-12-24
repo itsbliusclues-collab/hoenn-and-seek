@@ -467,6 +467,40 @@ extern const u8 HoennSeek_Text_JournalFishingDerbyRumor[];
 static const u8 sPlaces_FISHING_DERBY[] = { MAPSEC_DEWFORD_TOWN };
 extern const u8 HoennSeek_Text_JournalPassengerRumor[];
 static const u8 sPlaces_PASSENGER[] = { MAPSEC_ABANDONED_SHIP, MAPSEC_SLATEPORT_CITY };
+extern const u8 HoennSeek_Text_JournalWallyHomeRumor[];
+static const u8 sPlaces_WALLY_HOME[] = { MAPSEC_PETALBURG_CITY };
+extern const u8 HoennSeek_Text_JournalWallyRemedyRumor[];
+static const u8 sPlaces_WALLY_REMEDY[] = { MAPSEC_LAVARIDGE_TOWN, MAPSEC_PETALBURG_CITY };
+extern const u8 HoennSeek_Text_JournalWallyRoadRumor[];
+static const u8 sPlaces_WALLY_ROAD[] = { MAPSEC_VICTORY_ROAD, MAPSEC_VICTORY_ROAD_HNS };
+extern const u8 HoennSeek_Text_JournalLaunchGullsRumor[];
+static const u8 sPlaces_LAUNCH_GULLS[] = { MAPSEC_MOSSDEEP_CITY };
+extern const u8 HoennSeek_Text_JournalWindowLunatoneRumor[];
+static const u8 sPlaces_WINDOW_LUNATONE[] = { MAPSEC_MOSSDEEP_CITY };
+extern const u8 HoennSeek_Text_JournalMossdeepLaunchRumor[];
+static const u8 sPlaces_MOSSDEEP_LAUNCH[] = { MAPSEC_MOSSDEEP_CITY };
+extern const u8 HoennSeek_Text_JournalSeaRescuesRumor[];
+static const u8 sPlaces_SEA_RESCUES[] = { MAPSEC_LILYCOVE_CITY };
+extern const u8 HoennSeek_Text_JournalCoreSamplesRumor[];
+static const u8 sPlaces_CORE_SAMPLES[] = { MAPSEC_MT_CHIMNEY };
+extern const u8 HoennSeek_Text_JournalApologyTourRumor[];
+static const u8 sPlaces_APOLOGY_TOUR[] = { MAPSEC_MT_PYRE };
+extern const u8 HoennSeek_Text_JournalBeachMatchRumor[];
+static const u8 sPlaces_BEACH_MATCH[] = { MAPSEC_ROUTE_109 };
+extern const u8 HoennSeek_Text_JournalOldSharpedoRumor[];
+static const u8 sPlaces_OLD_SHARPEDO[] = { MAPSEC_LILYCOVE_CITY };
+extern const u8 HoennSeek_Text_JournalPetalSeedsRumor[];
+static const u8 sPlaces_PETAL_SEEDS[] = { MAPSEC_ROUTE_104 };
+extern const u8 HoennSeek_Text_JournalBerryGardenRumor[];
+static const u8 sPlaces_BERRY_GARDEN[] = { MAPSEC_ROUTE_123 };
+extern const u8 HoennSeek_Text_JournalNewlywedsRumor[];
+static const u8 sPlaces_NEWLYWEDS[] = { MAPSEC_FORTREE_CITY };
+extern const u8 HoennSeek_Text_JournalLostSkeletonRumor[];
+static const u8 sPlaces_LOST_SKELETON[] = { MAPSEC_ROUTE_114 };
+extern const u8 HoennSeek_Text_JournalSeaExhibitRumor[];
+static const u8 sPlaces_SEA_EXHIBIT[] = { MAPSEC_SLATEPORT_CITY };
+extern const u8 HoennSeek_Text_JournalScottScoutsRumor[];
+static const u8 sPlaces_SCOTT_SCOUTS[] = { MAPSEC_BATTLE_FRONTIER };
 static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalChikoritaMeadowRumor, sPlaces_CHIKORITA_MEADOW, 1, 0, FLAG_HOENN_HEARD_CHIKORITA_MEADOW, NULL, 0, FALSE }, // CHIKORITA_MEADOW
     { HoennSeek_Text_JournalCyndaquilTowerRumor, sPlaces_CYNDAQUIL_TOWER, 2, 1, FLAG_HOENN_HEARD_CYNDAQUIL_TOWER, NULL, 0, FALSE }, // CYNDAQUIL_TOWER
@@ -611,6 +645,23 @@ static const struct NewsEvent sNewsEvents[] = {
     { HoennSeek_Text_JournalDiveMapRumor, sPlaces_DIVE_MAP, 1, 232, FLAG_HOENN_HEARD_DIVE_MAP, NULL, 0, FALSE }, // DIVE_MAP
     { HoennSeek_Text_JournalFishingDerbyRumor, sPlaces_FISHING_DERBY, 1, 233, FLAG_HOENN_HEARD_FISHING_DERBY, NULL, 0, FALSE }, // FISHING_DERBY
     { HoennSeek_Text_JournalPassengerRumor, sPlaces_PASSENGER, 2, 234, FLAG_HOENN_HEARD_PASSENGER, NULL, 0, FALSE }, // PASSENGER
+    { HoennSeek_Text_JournalWallyHomeRumor, sPlaces_WALLY_HOME, 1, 235, FLAG_HOENN_HEARD_WALLY_HOME, NULL, 0, FALSE }, // WALLY_HOME
+    { HoennSeek_Text_JournalWallyRemedyRumor, sPlaces_WALLY_REMEDY, 2, 236, FLAG_HOENN_HEARD_WALLY_REMEDY, NULL, 0, FALSE }, // WALLY_REMEDY
+    { HoennSeek_Text_JournalWallyRoadRumor, sPlaces_WALLY_ROAD, 2, 237, FLAG_HOENN_HEARD_WALLY_ROAD, NULL, 0, FALSE }, // WALLY_ROAD
+    { HoennSeek_Text_JournalLaunchGullsRumor, sPlaces_LAUNCH_GULLS, 1, 238, FLAG_HOENN_HEARD_LAUNCH_GULLS, NULL, 0, FALSE }, // LAUNCH_GULLS
+    { HoennSeek_Text_JournalWindowLunatoneRumor, sPlaces_WINDOW_LUNATONE, 1, 239, FLAG_HOENN_HEARD_WINDOW_LUNATONE, NULL, 0, FALSE }, // WINDOW_LUNATONE
+    { HoennSeek_Text_JournalMossdeepLaunchRumor, sPlaces_MOSSDEEP_LAUNCH, 1, 240, FLAG_HOENN_HEARD_MOSSDEEP_LAUNCH, NULL, 0, FALSE }, // MOSSDEEP_LAUNCH
+    { HoennSeek_Text_JournalSeaRescuesRumor, sPlaces_SEA_RESCUES, 1, 241, FLAG_HOENN_HEARD_SEA_RESCUES, NULL, 0, FALSE }, // SEA_RESCUES
+    { HoennSeek_Text_JournalCoreSamplesRumor, sPlaces_CORE_SAMPLES, 1, 242, FLAG_HOENN_HEARD_CORE_SAMPLES, NULL, 0, FALSE }, // CORE_SAMPLES
+    { HoennSeek_Text_JournalApologyTourRumor, sPlaces_APOLOGY_TOUR, 1, 243, FLAG_HOENN_HEARD_APOLOGY_TOUR, NULL, 0, FALSE }, // APOLOGY_TOUR
+    { HoennSeek_Text_JournalBeachMatchRumor, sPlaces_BEACH_MATCH, 1, 244, FLAG_HOENN_HEARD_BEACH_MATCH, NULL, 0, FALSE }, // BEACH_MATCH
+    { HoennSeek_Text_JournalOldSharpedoRumor, sPlaces_OLD_SHARPEDO, 1, 246, FLAG_HOENN_HEARD_OLD_SHARPEDO, NULL, 0, FALSE }, // OLD_SHARPEDO
+    { HoennSeek_Text_JournalPetalSeedsRumor, sPlaces_PETAL_SEEDS, 1, 249, FLAG_HOENN_HEARD_PETAL_SEEDS, NULL, 0, FALSE }, // PETAL_SEEDS
+    { HoennSeek_Text_JournalBerryGardenRumor, sPlaces_BERRY_GARDEN, 1, 250, FLAG_HOENN_HEARD_BERRY_GARDEN, NULL, 0, FALSE }, // BERRY_GARDEN
+    { HoennSeek_Text_JournalNewlywedsRumor, sPlaces_NEWLYWEDS, 1, 251, FLAG_HOENN_HEARD_NEWLYWEDS, NULL, 0, FALSE }, // NEWLYWEDS
+    { HoennSeek_Text_JournalLostSkeletonRumor, sPlaces_LOST_SKELETON, 1, 252, FLAG_HOENN_HEARD_LOST_SKELETON, NULL, 0, FALSE }, // LOST_SKELETON
+    { HoennSeek_Text_JournalSeaExhibitRumor, sPlaces_SEA_EXHIBIT, 1, 253, FLAG_HOENN_HEARD_SEA_EXHIBIT, NULL, 0, FALSE }, // SEA_EXHIBIT
+    { HoennSeek_Text_JournalScottScoutsRumor, sPlaces_SCOTT_SCOUTS, 1, 254, FLAG_HOENN_HEARD_SCOTT_SCOUTS, NULL, 0, FALSE }, // SCOTT_SCOUTS
 };
 
 static const struct NewsLeader sNewsLeaders[] = {
