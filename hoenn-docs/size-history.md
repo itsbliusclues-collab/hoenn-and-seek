@@ -493,3 +493,4 @@ Add your row at the end.
 | #409–#418 together, with four fixes (Dec 24, Brock's Claude): scouts that don't flee, the derby's prize, the WAILMER PAIL, journal entries past 255 | 26,700,324 / 6,694 KB | 26,813,172 / 6,584 KB | 256,448 B (97.83%, release) |
 | OFFICER JENNY's night patrol (2.3 P11d, Dec 24): +9,056 B release, +8,400 B debug, +8 B EWRAM | 26,467,636 / 6,920 KB | 26,583,284 / 6,807 KB | 256,384 B (97.80%, release) |
 | #409–#418 and #420 together (Dec 24, Brock's Claude) | 26,709,428 / 6,685 KB | 26,821,940 / 6,575 KB | 256,436 B (97.82%, release) |
+| DEVON CORP's stairs and LILYCOVE's sea open again (Dec 25): -16 B in both | 26,709,412 / 6,685 KB | 26,821,924 / 6,575 KB | 256,436 B (97.82%, release, unchanged) |
