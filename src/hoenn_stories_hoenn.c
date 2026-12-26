@@ -294,6 +294,10 @@ void HoennUpdateStoriesHoenn(void)
 
     // H30: the DEVON courier waits on ROUTE 116 until he has his package back.
     FlagSetTo(FLAG_HOENN_HIDE_COURIER, FlagGet(FLAG_HOENN_COURIER_DONE));
+    // His box and the ZIGZAGOON guarding it are in the west grass from when he
+    // asks until you have it. (His script shows them too: you walk there from
+    // him without a map load.)
+    FlagSetTo(FLAG_HOENN_HIDE_COURIER_BOX, !FlagGet(FLAG_HOENN_COURIER_TOLD) || FlagGet(FLAG_HOENN_COURIER_PACKAGE));
 
     // H31: ROXANNE's TUESDAY morning class, once she's given you her BADGE and
     // until her student has learned his lesson. While she teaches, her GYM

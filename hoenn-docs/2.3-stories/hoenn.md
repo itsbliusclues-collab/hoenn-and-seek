@@ -215,7 +215,7 @@ After rain, SHROOMISH stand in a ring in a clearing. Step into the middle at the
 
 ### H30. The lost DEVON courier (S)
 An homage to Emerald's opening: a DEVON courier dropped a package on ROUTE 116. Inside: a prototype TM case. **Reward:** 2 STAR PIECES and a DEVON prototype: a SCOPE LENS.
-**Built (Hoenn 2):** the courier waits on ROUTE 116 by the TUNNELER's house; the package is a search spot in the west grass (press A). The case isn't a key item: the reward is given on the spot.
+**Built (Hoenn 2):** the courier waits on ROUTE 116 by the TUNNELER's house; the package is a box in the west grass, guarded by the ZIGZAGOON that scared him (since Dec 25; it was an unmarked search spot). The case isn't a key item: the reward is given on the spot.
 
 ### H31. The class that wouldn't listen (S–M)
 From the anime's *Gonna Rule the School!*: ROXANNE teaches at the TRAINER'S SCHOOL (`RustboroCity_PokemonSchool`) on a weekday. A show-off student thinks battles are type charts. She asks you to battle him with a Pokémon his type chart says should lose; win anyway. **Reward:** an EXPERT BELT.

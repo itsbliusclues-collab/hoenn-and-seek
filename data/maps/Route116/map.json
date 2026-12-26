@@ -407,6 +407,34 @@
       "flag": "FLAG_HOENN_HIDE_COURIER"
     },
     {
+      "local_id": "LOCALID_HOENN_COURIER_BOX",
+      "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
+      "x": 8,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_CourierZigzagoon",
+      "flag": "FLAG_HOENN_HIDE_COURIER_BOX"
+    },
+    {
+      "local_id": "LOCALID_HOENN_COURIER_ZIGZAGOON",
+      "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_ZIGZAGOON",
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HoennSeek_EventScript_CourierZigzagoon",
+      "flag": "FLAG_HOENN_HIDE_COURIER_BOX"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_MON_BASE+SPECIES_MIGHTYENA",
       "x": 84,
       "y": 17,
@@ -604,14 +632,6 @@
       "elevation": 3,
       "item": "ITEM_BLACK_GLASSES",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES"
-    },
-    {
-      "type": "sign",
-      "x": 8,
-      "y": 14,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "HoennSeek_EventScript_CourierPackage"
     }
   ]
 }

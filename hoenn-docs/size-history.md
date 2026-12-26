@@ -494,3 +494,4 @@ Add your row at the end.
 | OFFICER JENNY's night patrol (2.3 P11d, Dec 24): +9,056 B release, +8,400 B debug, +8 B EWRAM | 26,467,636 / 6,920 KB | 26,583,284 / 6,807 KB | 256,384 B (97.80%, release) |
 | #409–#418 and #420 together (Dec 24, Brock's Claude) | 26,709,428 / 6,685 KB | 26,821,940 / 6,575 KB | 256,436 B (97.82%, release) |
 | DEVON CORP's stairs and LILYCOVE's sea open again (Dec 25): -16 B in both | 26,709,412 / 6,685 KB | 26,821,924 / 6,575 KB | 256,436 B (97.82%, release, unchanged) |
+| ROUTE 116's ZIGZAGOON guards the DEVON courier's box (H30, Dec 25): +256 B release, +304 B debug | 26,709,668 / 6,684 KB | 26,822,228 / 6,575 KB | 256,436 B (97.82%, release, unchanged) |

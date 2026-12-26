@@ -481,9 +481,10 @@
 
 // H30: the lost DEVON courier (ROUTE 116)
 #define FLAG_HOENN_COURIER_TOLD         (HOENN_23_HOENN_FLAGS + 0x19) // he asked you to look for his package
-#define FLAG_HOENN_COURIER_PACKAGE      (HOENN_23_HOENN_FLAGS + 0x1A) // you found it in the west grass
+#define FLAG_HOENN_COURIER_PACKAGE      (HOENN_23_HOENN_FLAGS + 0x1A) // you got it back from the ZIGZAGOON in the west grass
 #define FLAG_HOENN_COURIER_DONE         (HOENN_23_HOENN_FLAGS + 0x1B) // handed back: 2 STAR PIECES, SCOPE LENS
 #define FLAG_HOENN_HIDE_COURIER         (HOENN_23_HOENN_FLAGS + 0x1C) // him (once he's gone back to RUSTBORO)
+#define FLAG_HOENN_HIDE_COURIER_BOX     (HOENN_23_HOENN_FLAGS + 0xF9) // the box and the ZIGZAGOON guarding it (out only while he waits for it)
 
 // H31: the class that wouldn't listen (RUSTBORO's TRAINER'S SCHOOL, TUESDAY mornings)
 #define FLAG_HOENN_HIDE_CLASS           (HOENN_23_HOENN_FLAGS + 0x1D) // ROXANNE and her student (TUESDAY mornings after her BADGE)
@@ -935,7 +936,7 @@
 #define FLAG_HOENN_CALL_SAIL            (HOENN_23_HOENN_FLAGS + 0xF6) // BRENDAN: BRINEY sails the whole sea again
 #define FLAG_HOENN_CALL_BOTTLE          (HOENN_23_HOENN_FLAGS + 0xF7) // MAY: other bottles on other beaches
 #define FLAG_HOENN_CALL_LIST            (HOENN_23_HOENN_FLAGS + 0xF8) // BRENDAN: the museum's new passenger list
-// (0xF9-0xFF of this range are free for the sea stories)
+// (0xF9 is H30's, above; 0xFA-0xFF are free)
 
 // Hide flags for the people and things above. They're FLAG_TEMP_* because the
 // update recomputes them from the flags above on every map load, and so cost
