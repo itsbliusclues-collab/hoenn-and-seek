@@ -1877,3 +1877,8 @@ Tested in the emulator: the notes before and after the KANTO title, the stranger
 - [ ] Follow her round a city or two after dark at normal speed: does the walk look natural, with GROWLITHE a step behind and her looks round at the corners?
 - [ ] Battle her in JOHTO early, in KANTO and in HOENN: a good warm-up, not a wall? (The emulator checked the teams and levels, not how hard they feel.)
 - [ ] Do the three sisters sound different when they ask, lose and win?
+
+## Emerald walls that never opened (Dec 25; `notes/hoenn-world.md`)
+
+- [ ] On a save from before this fix: DEVON CORP's stairs in RUSTBORO are open, and MR. STONE has the DEVON SCOPE once you've met the tester on ROUTE 120.
+- [ ] SURF east from LILYCOVE to ROUTE 124 and on to MOSSDEEP, with your own team.

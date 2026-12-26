@@ -3,8 +3,15 @@ RustboroCity_DevonCorp_1F_MapScripts::
 	.byte 0
 
 RustboroCity_DevonCorp_1F_OnTransition:
+#if IS_HNS
+	@ Hoenn & Seek: the stolen DEVON GOODS were three years ago, and that scene (the only
+	@ place that sets FLAG_RETURNED_DEVON_GOODS) never plays here, so the guard would keep
+	@ the player from MR. STONE and the DEVON SCOPE for good. The stairs are always open.
+	end
+#else
 	call_if_unset FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_BlockStairs
 	end
+#endif
 
 RustboroCity_DevonCorp_1F_EventScript_BlockStairs::
 	setobjectxyperm LOCALID_DEVON_CORP_STAIR_GUARD, 14, 2
@@ -33,6 +40,9 @@ RustboroCity_DevonCorp_1F_EventScript_GoodsRecovered::
 RustboroCity_DevonCorp_1F_EventScript_StairGuard::
 	lock
 	faceplayer
+#if IS_HNS
+	goto RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome
+#endif
 	goto_if_set FLAG_RETURNED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_AlwaysWelcome
 	goto_if_set FLAG_RECOVERED_DEVON_GOODS, RustboroCity_DevonCorp_1F_EventScript_GotRobbed
 	goto_if_set FLAG_DEVON_GOODS_STOLEN, RustboroCity_DevonCorp_1F_EventScript_GotRobbed

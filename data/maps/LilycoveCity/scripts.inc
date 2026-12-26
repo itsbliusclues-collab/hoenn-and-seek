@@ -12,8 +12,15 @@ LilycoveCity_OnTransition:
 	end
 
 LilycoveCity_OnLoad:
+#if IS_HNS
+	@ Hoenn & Seek: AQUA's WAILMER stopped blocking the boats years ago (the sailor on the
+	@ beach says so), and the submarine scene that clears them never plays here. Without
+	@ this they wall off the sea to ROUTE 124 and MOSSDEEP for good.
+	end
+#else
 	call_if_unset FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_SetWailmerMetatiles
 	end
+#endif
 
 LilycoveCity_EventScript_SetWailmerMetatiles::
 	setmetatile 76, 12, METATILE_Lilycove_Wailmer0, TRUE
