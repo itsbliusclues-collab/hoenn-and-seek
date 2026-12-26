@@ -2,7 +2,8 @@
 Run from ~/emu after tools/hoenn/emu/setup.sh (pt.gba/pt.elf = the debug build):
     python3 .../playtest23/hoenn_stories_h2_run.py [breeder|courier|school|ring|all]
 H27: RANDALL (after NORMAN) asks -> NORMAN with a lead below max friendship -> at max -> RANDALL's shop.
-H30: the courier asks -> the package in the west grass (nothing before he asks) -> 2 STAR PIECES, SCOPE LENS.
+H30: the courier asks -> the ZIGZAGOON's box in the west grass (nothing before he asks) -> 2 STAR PIECES, SCOPE LENS
+     (its scene from every side: courier_zigzagoon_run.py).
 H31: the class only on TUESDAY mornings (ROXANNE's GYM object hidden meanwhile) -> a lead that isn't
      weak to ROCK/GROUND is turned away -> a weak lead battles the student -> EXPERT BELT.
 H32: the boyfriend asks -> two rocks of gravel, the third blocked by the WHISMUR -> the ring -> RARE CANDY.
@@ -116,7 +117,7 @@ def courier():
     show("the courier", t)
     check("told", E.getflag(f"{OUT}/c1.ss", C["FLAG_HOENN_COURIER_TOLD"]))
     st = E.go(f"{OUT}/c1.ss", g, m, 8, 15, f"{OUT}/c2g.ss")
-    t = E.talk(st, f"{OUT}/c2.ss", face="UP", presses=4, shots=f"{OUT}/package")
+    t = E.talk(st, f"{OUT}/c2.ss", face="UP", presses=9, shots=f"{OUT}/package")
     show("the package", t)
     check("package found", E.getflag(f"{OUT}/c2.ss", C["FLAG_HOENN_COURIER_PACKAGE"]))
     st = E.go(f"{OUT}/c2.ss", g, m, 44, 12, f"{OUT}/c3g.ss")

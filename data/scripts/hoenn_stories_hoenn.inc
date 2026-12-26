@@ -863,9 +863,10 @@ HoennSeek_Text_RandallShopBye:
 
 @ ---------------------------------------------------------------- H30
 @ H30 The lost DEVON courier: an homage to Emerald's opening. A DEVON courier on
-@ ROUTE 116 dropped a package in the tall grass at the route's west end (a bg
-@ event that only works once he's asked). Bring it back: 2 STAR PIECES and a
-@ SCOPE LENS, then he goes back to RUSTBORO (removeobject sets his flag).
+@ ROUTE 116 dropped a package in the tall grass at the route's west end, and the
+@ ZIGZAGOON that scared him sits by it (both out only once he's asked). Bring it
+@ back: 2 STAR PIECES and a SCOPE LENS, then he goes back to RUSTBORO
+@ (removeobject sets his flag).
 HoennSeek_EventScript_Courier::
 	lock
 	faceplayer
@@ -873,6 +874,7 @@ HoennSeek_EventScript_Courier::
 	goto_if_set FLAG_HOENN_COURIER_TOLD, HoennSeek_EventScript_CourierWaiting
 	msgbox HoennSeek_Text_CourierLost, MSGBOX_DEFAULT
 	setflag FLAG_HOENN_COURIER_TOLD
+	clearflag FLAG_HOENN_HIDE_COURIER_BOX @ far off screen: they appear as you walk up
 	release
 	end
 HoennSeek_EventScript_CourierWaiting:
@@ -897,20 +899,82 @@ HoennSeek_EventScript_CourierThanks:
 	release
 	end
 
-@ The package, in the grass at the west end.
-HoennSeek_EventScript_CourierPackage::
-	goto_if_unset FLAG_HOENN_COURIER_TOLD, HoennSeek_EventScript_CourierNone
-	goto_if_set FLAG_HOENN_COURIER_PACKAGE, HoennSeek_EventScript_CourierNone
+@ The box and the ZIGZAGOON that guards it, side by side in the west grass. Either
+@ one starts this: it cries, zigzags off to the east, and you take the box.
+HoennSeek_EventScript_CourierZigzagoon::
 	lockall
+	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
+	msgbox HoennSeek_Text_CourierZigzagoonCry, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox HoennSeek_Text_CourierZigzagoonSits, MSGBOX_DEFAULT
+	closemessage
+	@ Objects walk through the player, so it goes round one standing east of it.
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_0x8004, 10, HoennSeek_EventScript_CourierZigzagoonGoesRound
+	applymovement LOCALID_HOENN_COURIER_ZIGZAGOON, HoennSeek_Movement_CourierZigzagoonRuns
+	goto HoennSeek_EventScript_CourierTakeBox
+HoennSeek_EventScript_CourierZigzagoonGoesRound:
+	applymovement LOCALID_HOENN_COURIER_ZIGZAGOON, HoennSeek_Movement_CourierZigzagoonGoesRound
+HoennSeek_EventScript_CourierTakeBox:
+	waitmovement 0
+	removeobject LOCALID_HOENN_COURIER_ZIGZAGOON
 	playfanfare MUS_OBTAIN_ITEM
 	message HoennSeek_Text_CourierFound
 	waitfanfare
 	waitmessage
 	waitbuttonpress
+	closemessage
+	removeobject LOCALID_HOENN_COURIER_BOX
 	setflag FLAG_HOENN_COURIER_PACKAGE
 	releaseall
-HoennSeek_EventScript_CourierNone:
 	end
+
+@ Both start at (9,14) and join at (11,15). Trees fill (14-15,14-15), so the way
+@ east is along row 16.
+HoennSeek_Movement_CourierZigzagoonRuns:
+	jump_in_place_left
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+HoennSeek_Movement_CourierZigzagoonGoesRound:
+	jump_in_place_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+HoennSeek_Text_CourierZigzagoonCry:
+	.string "Zig? Zigza!$"
+
+HoennSeek_Text_CourierZigzagoonSits:
+	.string "ZIGZAGOON is guarding a box with\n"
+	.string "the DEVON logo. It looks proud of\l"
+	.string "its find.$"
 
 HoennSeek_Text_CourierLost:
 	.string "Oh no, oh no, oh no…\p"
